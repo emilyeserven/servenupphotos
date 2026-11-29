@@ -3,9 +3,12 @@ package httpapi
 import (
 	"context"
 	"errors"
+	"fmt"
+	"io"
 	"log/slog"
 	"mime"
 	"net/http"
+	"os"
 	"strconv"
 	"sync"
 	"time"
@@ -36,9 +39,9 @@ type bookPdfBody struct {
 	Height float64 `json:"height,omitempty"`
 }
 
-// makePdfFunc prints html to a PDF of pages pages, telling report how far it
-// has got; bookpdf.Make in the app, a fake in tests.
-type makePdfFunc func(ctx context.Context, html string, pages int, report func(bookpdf.Progress)) ([]byte, error)
+// makePdfFunc prints html to a PDF of pages pages written to w, telling
+// report how far it has got; bookpdf.Make in the app, a fake in tests.
+type makePdfFunc func(ctx context.Context, html string, pages int, w io.Writer, report func(bookpdf.Progress)) error
 
 // bookPdfProgress is how far a book's PDF has got; Running is false when
 // none is being made.
@@ -85,23 +88,72 @@ func handleBookPdf(progress *pdfProgress, makePdf makePdfFunc) http.HandlerFunc 
 		ctx, cancel := context.WithTimeout(r.Context(), bookPdfTimeout)
 		defer cancel()
 		defer progress.clear(id)
-		pdf, err := makePdf(ctx, body.HTML, body.Pages, func(pr bookpdf.Progress) { progress.set(id, pr) })
+		pdf, err := makePdfFile(ctx, makePdf, body, func(pr bookpdf.Progress) { progress.set(id, pr) })
 		if err != nil {
 			status, message := bookPdfError(ctx, err, "the PDF", bookPdfTimeout)
 			slog.Error("making a photo book's PDF failed", "book", id, "err", err)
 			writeError(w, status, message)
 			return
 		}
-		if body.Width > 0 && body.Height > 0 {
-			pdf = bookpdf.SetPageSize(pdf, body.Width*72, body.Height*72)
-		}
-		w.Header().Set("Content-Type", "application/pdf")
-		w.Header().Set("Content-Length", strconv.Itoa(len(pdf)))
-		w.Header().Set("Content-Disposition", mime.FormatMediaType("attachment", map[string]string{"filename": id + ".pdf"}))
-		if _, err := w.Write(pdf); err != nil {
-			slog.Warn("sending a photo book's PDF failed", "book", id, "err", err)
-		}
+		defer removeTemp(pdf)
+		sendPdf(w, id, pdf)
 	})
+}
+
+// sendPdf sends the PDF made into file as a download named after the book
+// id.
+func sendPdf(w http.ResponseWriter, id string, file *os.File) {
+	size, err := file.Seek(0, io.SeekEnd)
+	if err == nil {
+		_, err = file.Seek(0, io.SeekStart)
+	}
+	if err != nil {
+		slog.Error("reading a photo book's PDF back failed", "book", id, "err", err)
+		writeError(w, http.StatusInternalServerError, "Couldn't read the PDF back from the backend's disk. Try again.")
+		return
+	}
+	w.Header().Set("Content-Type", "application/pdf")
+	w.Header().Set("Content-Length", strconv.FormatInt(size, 10))
+	w.Header().Set("Content-Disposition", mime.FormatMediaType("attachment", map[string]string{"filename": id + ".pdf"}))
+	if _, err := io.Copy(w, file); err != nil {
+		slog.Warn("sending a photo book's PDF failed", "book", id, "err", err)
+	}
+}
+
+// makePdfFile makes the PDF body asks for into a temporary file, with each
+// page body.Width by body.Height inches when they're set, and returns the
+// file, which the caller removes with removeTemp. The PDF holds every photo's
+// original JPEG, so it can be several gigabytes: held in memory, the backend
+// was stopped by the system for running out of it.
+//
+// > Frontend analogy: like piping a big download to a file with a stream
+// instead of awaiting response.arrayBuffer().
+func makePdfFile(ctx context.Context, makePdf makePdfFunc, body bookPdfBody, report func(bookpdf.Progress)) (*os.File, error) {
+	file, err := os.CreateTemp("", "photo-book-*.pdf")
+	if err != nil {
+		return nil, fmt.Errorf("saving the PDF to the backend's disk: %w", err)
+	}
+	var out io.Writer = file
+	var sized *bookpdf.PageSizeWriter
+	if body.Width > 0 && body.Height > 0 {
+		sized = bookpdf.NewPageSizeWriter(file, body.Width*72, body.Height*72)
+		out = sized
+	}
+	err = makePdf(ctx, body.HTML, body.Pages, out, report)
+	if err == nil && sized != nil {
+		err = sized.Flush()
+	}
+	if err != nil {
+		removeTemp(file)
+		return nil, err
+	}
+	return file, nil
+}
+
+// removeTemp closes and deletes a temporary file.
+func removeTemp(file *os.File) {
+	_ = file.Close()
+	_ = os.Remove(file.Name())
 }
 
 // bookPdfError is the status and message for err from making what, such as
