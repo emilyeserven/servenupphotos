@@ -39,7 +39,7 @@ function useSaveSpreadImages({ book, used }: SpreadImagesProps) {
     images.reset();
     setDrawing(true);
     await settle();
-    const html = drawnPages(SPREAD_ROOT_ID);
+    const html = await drawnPages(SPREAD_ROOT_ID);
     const sheet = drawnSheet();
     setDrawing(false);
     if (!html || !sheet) return;

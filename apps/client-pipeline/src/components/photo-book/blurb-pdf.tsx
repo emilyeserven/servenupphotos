@@ -44,7 +44,7 @@ async function drawEach(pdfs: BlurbPdf[], setDrawing: (drawing: Drawing) => void
   for (const pdf of pdfs) {
     setDrawing(pdf.draw);
     await settle();
-    drawn.push({ pdf, html: drawnPages() });
+    drawn.push({ pdf, html: await drawnPages() });
   }
   setDrawing(null);
   return drawn;

@@ -27,6 +27,12 @@ import {
   printSize,
   spreadSheets,
 } from "@/lib/photo-book-pdf";
+import {
+  type FontFaceSource,
+  firstFontUrl,
+  fontsUsedBy,
+  withFontSrc,
+} from "@/lib/photo-book-pdf-fonts";
 
 /** No photo is marked as on another page in the PDF or a spread's image. */
 const NOT_REPEATED = new Map<string, number[]>();
@@ -36,16 +42,64 @@ export function settle(): Promise<void> {
   return new Promise((done) => setTimeout(done, 500));
 }
 
-/** Every style sheet on this page, as text: the pipeline's Tailwind styles the pages are drawn with. */
-function pageStyles(): string {
-  return [...document.styleSheets]
-    .map((sheet) => {
-      try {
-        return [...sheet.cssRules].map((rule) => rule.cssText).join("\n");
-      } catch {
-        // A style sheet from another site can't be read; the pages don't use one.
-        return "";
-      }
+/** Every rule of every style sheet on this page, with the sheet's address; none from a sheet another site serves. */
+function pageRules(): { rule: CSSRule; base: string }[] {
+  return [...document.styleSheets].flatMap((sheet) => {
+    try {
+      return [...sheet.cssRules].map((rule) => ({ rule, base: sheet.href ?? document.baseURI }));
+    } catch {
+      // A style sheet from another site can't be read; the pages don't use one.
+      return [];
+    }
+  });
+}
+
+/** An `@font-face` rule's family, letter range and first font file's whole address, or null without one. */
+function fontFaceSource(rule: CSSRule, base: string): FontFaceSource | null {
+  if (!(rule instanceof CSSFontFaceRule)) return null;
+  const url = firstFontUrl(rule.style.getPropertyValue("src"));
+  if (!url) return null;
+  return {
+    family: rule.style.getPropertyValue("font-family").replaceAll(/["']/g, "").trim(),
+    unicodeRange: rule.style.getPropertyValue("unicode-range"),
+    url: new URL(url, base).href,
+  };
+}
+
+/**
+ * The font file at url as a data URL, to send inside the page, or null when it can't be read: the
+ * backend then prints those letters in a font of its own.
+ */
+async function fontDataUrl(url: string): Promise<[string, string] | null> {
+  try {
+    const blob = await (await fetch(url)).blob();
+    const dataUrl = await new Promise<string>((done, fail) => {
+      const reader = new FileReader();
+      reader.onload = () => done(String(reader.result));
+      reader.onerror = () => fail(reader.error);
+      reader.readAsDataURL(blob);
+    });
+    return [url, dataUrl];
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Every style sheet on this page, as text: the pipeline's Tailwind styles the pages are drawn
+ * with. The book's own fonts that text uses are sent inside it as data URLs, since the backend's
+ * Chrome can't load them from the pipeline's address (`lib/photo-book-pdf-fonts.ts`).
+ */
+async function pageStyles(text: string): Promise<string> {
+  await document.fonts.ready;
+  const rules = pageRules().map(({ rule, base }) => ({ rule, face: fontFaceSource(rule, base) }));
+  const faces = rules.flatMap(({ face }) => (face ? [face] : []));
+  const read = await Promise.all(fontsUsedBy(faces, text).map(fontDataUrl));
+  const fonts = new Map(read.filter((font) => font !== null));
+  return rules
+    .map(({ rule, face }) => {
+      const dataUrl = face && fonts.get(face.url);
+      return dataUrl ? withFontSrc(rule.cssText, dataUrl) : rule.cssText;
     })
     .join("\n");
 }
@@ -69,10 +123,12 @@ function pagesHtml(root: HTMLElement): string {
  * The pages drawn in the element with ID rootId (the PDF's pages unless given) as a whole page for
  * the backend's Chrome to open, or null when they aren't drawn.
  */
-export function drawnPages(rootId = PRINT_ROOT_ID): string | null {
+export async function drawnPages(rootId = PRINT_ROOT_ID): Promise<string | null> {
   const root = document.getElementById(rootId);
   if (!root) return null;
-  return pdfDocument({ styles: pageStyles(), pages: pagesHtml(root), base: document.baseURI });
+  const pages = pagesHtml(root);
+  const styles = await pageStyles(root.textContent ?? "");
+  return pdfDocument({ styles, pages, base: document.baseURI });
 }
 
 /**
@@ -87,7 +143,7 @@ function useSavePdf({ book, used, spreads = false }: PdfProps) {
     pdf.reset();
     setDrawing(true);
     await settle();
-    const html = drawnPages();
+    const html = await drawnPages();
     setDrawing(false);
     if (!html) return;
     const { name, sheets } = pdfFile(book.id, printedPages(used).length, spreads);
