@@ -11,8 +11,12 @@ import {
 /** An inset of the front's as a share of its width, in `cqw`. */
 const cqw = (share: number) => `${share * 100}cqw`;
 
-/** The printed books' type: Helvetica, with Noto Sans Arabic for Arabic letters. */
-const COVER_FONT = "font-[Book_Arabic,Helvetica_Neue,Helvetica,Arial,sans-serif]";
+/**
+ * The printed books' type: Helvetica, with Noto Sans Arabic for Arabic letters and Noto Sans JP and
+ * KR, bundled, for Japanese, Chinese and Korean ones.
+ */
+const COVER_FONT =
+  "font-[Book_Arabic,Helvetica_Neue,Helvetica,Noto_Sans_JP,Noto_Sans_KR,Arial,sans-serif]";
 
 /** Trims a line's box to its capitals' top and its baseline, so it's placed by its letters, as a layout program does. */
 const TRIM: CSSProperties = { textBox: "trim-both cap alphabetic" };

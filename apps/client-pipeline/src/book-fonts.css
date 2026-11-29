@@ -1,4 +1,16 @@
 /*
+ * Noto Sans JP and Noto Sans KR for the photo book's Japanese, Chinese and Korean letters, bundled
+ * here rather than taken from the computer. The backend's Docker image has only Noto Sans CJK, whose
+ * letters are drawn with PostScript (CFF) outlines, which Chrome can only put in a PDF as Type 3
+ * fonts, and Blurb refuses those as "Non-embedded font found". These are TrueType, which Chrome
+ * embeds whole. Each comes in parts by letter range, so only the parts a page's text uses load.
+ */
+@import "@fontsource/noto-sans-jp/400.css";
+@import "@fontsource/noto-sans-jp/700.css";
+@import "@fontsource/noto-sans-kr/400.css";
+@import "@fontsource/noto-sans-kr/700.css";
+
+/*
  * Noto Sans Arabic for the photo book's Arabic, so its captions print in one font at a size that
  * sits with the Helvetica around them, on the pages here and in the PDF: without it, each computer
  * picks its own Arabic font, and a Mac's prints larger than the Latin lines. The copy installed in
