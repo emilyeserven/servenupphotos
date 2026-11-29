@@ -4,8 +4,11 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -44,13 +47,14 @@ func TestBookPdfSendsThePdfAndReportsProgress(t *testing.T) {
 	progress := newPdfProgress()
 	var mux *http.ServeMux
 	var during bookPdfProgress
-	mux = bookPdfMux(progress, func(_ context.Context, html string, pages int, report func(bookpdf.Progress)) ([]byte, error) {
+	mux = bookPdfMux(progress, func(_ context.Context, html string, pages int, w io.Writer, report func(bookpdf.Progress)) error {
 		if html != "<p>pages</p>" || pages != 72 {
 			t.Errorf("got %q and %d pages", html, pages)
 		}
 		report(bookpdf.Progress{Step: bookpdf.StepPhotos, Done: 3, Total: 90})
 		during = readBookPdfProgress(t, mux)
-		return []byte("%PDF-1.4 book"), nil
+		_, err := io.WriteString(w, "%PDF-1.4 book")
+		return err
 	})
 	rec := postBookPdf(t, mux, `{"html":"<p>pages</p>","pages":72}`)
 	if rec.Code != http.StatusOK || rec.Body.String() != "%PDF-1.4 book" {
@@ -84,12 +88,40 @@ func TestBookPdfErrors(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			mux := bookPdfMux(newPdfProgress(), func(context.Context, string, int, func(bookpdf.Progress)) ([]byte, error) {
-				return nil, tt.err
+			mux := bookPdfMux(newPdfProgress(), func(context.Context, string, int, io.Writer, func(bookpdf.Progress)) error {
+				return tt.err
 			})
 			if rec := postBookPdf(t, mux, tt.body); rec.Code != tt.status {
 				t.Errorf("got %d %s, want %d", rec.Code, rec.Body.String(), tt.status)
 			}
 		})
+	}
+}
+
+func TestBookPdfSetsBlurbsPageSizeAndRemovesTheFile(t *testing.T) {
+	var saved string
+	mux := bookPdfMux(newPdfProgress(), func(_ context.Context, _ string, _ int, w io.Writer, _ func(bookpdf.Progress)) error {
+		if f, ok := w.(interface{ Name() string }); ok {
+			saved = f.Name()
+		}
+		_, err := io.WriteString(w, "%PDF-1.4 <</Type /Page /MediaBox [0 0 836.9 792.0001]>> end")
+		return err
+	})
+	rec := postBookPdf(t, mux, `{"html":"x","pages":1,"width":11.625,"height":11}`)
+	if want := "%PDF-1.4 <</Type /Page /MediaBox [0 0 837 792       ]>> end"; rec.Code != http.StatusOK || rec.Body.String() != want {
+		t.Fatalf("got %d %q, want %q", rec.Code, rec.Body.String(), want)
+	}
+	if got := rec.Header().Get("Content-Length"); got != strconv.Itoa(rec.Body.Len()) {
+		t.Errorf("Content-Length %q for %d bytes", got, rec.Body.Len())
+	}
+	// Without a size, the fake writes to the temporary file itself.
+	mux = bookPdfMux(newPdfProgress(), func(_ context.Context, _ string, _ int, w io.Writer, _ func(bookpdf.Progress)) error {
+		saved = w.(interface{ Name() string }).Name()
+		_, err := io.WriteString(w, "%PDF")
+		return err
+	})
+	postBookPdf(t, mux, `{"html":"x","pages":1}`)
+	if _, err := os.Stat(saved); !errors.Is(err, os.ErrNotExist) {
+		t.Errorf("the temporary PDF %s is still there (%v)", saved, err)
 	}
 }

@@ -1,3 +1,5 @@
+import { Readable } from "node:stream";
+import type { ReadableStream as WebReadableStream } from "node:stream/web";
 import type { FastifyBaseLogger, FastifyReply } from "fastify";
 import { env } from "../env.js";
 
@@ -71,12 +73,30 @@ function errorCode(error: unknown): string {
   return cause?.code ?? String(error);
 }
 
-/** Sends the backend's response on: its status, the named headers, and its body as JSON or bytes. */
+/**
+ * The size above which a body is streamed on as it arrives instead of read whole first: a photo
+ * book's PDF holds every photo's original JPEG and can be gigabytes, more than the BFF should hold.
+ */
+const STREAM_ABOVE_BYTES = 64 * 1024 * 1024;
+
+/**
+ * Sends the backend's response on: its status, the named headers, and its body as JSON or bytes.
+ * A body over STREAM_ABOVE_BYTES streams through, so a backend that drops it part way leaves the
+ * download cut short rather than answering with JSON; a smaller one is read whole first.
+ */
 async function sendResponse(reply: FastifyReply, res: Response, relayHeaders: readonly string[]) {
   copyHeaders(reply, res, relayHeaders);
   const contentType = res.headers.get("content-type") ?? "";
   if (contentType.startsWith("application/json")) {
     return reply.code(res.status).send(await res.json());
+  }
+  const length = Number(res.headers.get("content-length") ?? 0);
+  if (res.body && length > STREAM_ABOVE_BYTES) {
+    return reply
+      .code(res.status)
+      .type(contentType)
+      .header("content-length", length)
+      .send(Readable.fromWeb(res.body as WebReadableStream));
   }
   return reply
     .code(res.status)

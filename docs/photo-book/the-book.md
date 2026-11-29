@@ -72,6 +72,10 @@ The backend uses the Chrome or Chromium installed where it runs: Google Chrome o
 
 > **Frontend analogy:** it's Playwright's `page.goto` and `page.pdf` run by the backend, on HTML the app rendered: like snapshotting a component's `outerHTML` plus `document.styleSheets` and printing that, with `@page { size: 12.5in 10.625in; margin: 0 }` and `break-after: page` on each page. A React context tells each photo it's for the PDF, so its `<img>`'s `srcset` is only the original JPEG; the copy sent sets each one to load eagerly.
 
+Since the PDF holds every photo's original JPEG, a book of about 160 photos makes a PDF of about 3 GB, so nothing holds it whole in memory: the backend writes Chrome's PDF to a temporary file a megabyte at a time as Chrome hands it over (setting each page's exact size for Blurb on the way, `bookpdf.PageSizeWriter`), sends the file, and deletes it, and the BFF streams any answer over 64 MB through instead of reading it first. Holding it in memory got the backend stopped by the system for running out of it, with nothing in its log. Chrome itself still needs about 80 MB of memory per original photo while it prints.
+
+> **Frontend analogy:** it's `response.body.pipeTo(fileStream)` instead of `await response.arrayBuffer()`: the bytes pass through a small buffer rather than all sitting in one.
+
 ## Save as image
 
 **PDF for Blurb**, beside them, makes the book's pages and its cover as the two PDFs Blurb takes, at Blurb's sizes from **Info** ([PDF for Blurb](cover.md#pdf-for-blurb)). **Preview** (**PDF** or **Print (Blurb)**), under the page budget, picks which version the pages show ([Print or PDF preview](cover.md#print-or-pdf-preview)), and **Show bleed and safe boundary** under it draws where Blurb trims each page and its safe boundary over the pages ([Bleed and safe boundary guides](cover.md#bleed-and-safe-boundary-guides)).

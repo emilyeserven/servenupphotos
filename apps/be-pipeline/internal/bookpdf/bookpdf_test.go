@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"io"
 	"os"
 	"regexp"
 	"testing"
@@ -31,10 +32,11 @@ func TestMakePrintsThePagesWhenChromeIsThere(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
 	var steps []string
-	pdf, err := Make(ctx, samplePages, 2, func(p Progress) { steps = append(steps, p.Step) })
-	if err != nil {
+	var out bytes.Buffer
+	if err := Make(ctx, samplePages, 2, &out, func(p Progress) { steps = append(steps, p.Step) }); err != nil {
 		t.Fatal(err)
 	}
+	pdf := out.Bytes()
 	if !bytes.HasPrefix(pdf, []byte("%PDF-")) {
 		t.Fatalf("got %q, want a PDF", pdf[:min(len(pdf), 16)])
 	}
@@ -50,7 +52,7 @@ func TestMakeSaysWhenThereIsNoChrome(t *testing.T) {
 	t.Setenv("CHROME_PATH", "/no/such/chrome")
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
-	_, err := Make(ctx, samplePages, 2, func(Progress) {})
+	err := Make(ctx, samplePages, 2, io.Discard, func(Progress) {})
 	if !errors.Is(err, ErrNoChrome) {
 		t.Fatalf("got %v, want ErrNoChrome", err)
 	}

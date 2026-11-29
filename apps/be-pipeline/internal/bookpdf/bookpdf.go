@@ -69,19 +69,17 @@ const readChunk = 1 << 20
 var ErrNoChrome = errors.New("couldn't start Chrome")
 
 // Make prints html, a whole page whose @page rule sets the paper size, to a
-// PDF of pages pages, telling report how far it has got. Chrome is found
+// PDF of pages pages written to w a part at a time as Chrome hands it over,
+// never held whole (with every photo's original JPEG, it can be several
+// gigabytes), telling report how far it has got. Chrome is found
 // where it's usually installed, or at CHROME_PATH; CHROME_NO_SANDBOX turns
 // off Chrome's sandbox, which a container running it as an unprivileged user
 // needs.
-func Make(ctx context.Context, html string, pages int, report func(Progress)) ([]byte, error) {
-	var pdf []byte
-	err := openPages(ctx, html, nil, report, func(cctx context.Context) error {
+func Make(ctx context.Context, html string, pages int, w io.Writer, report func(Progress)) error {
+	return openPages(ctx, html, nil, report, func(cctx context.Context) error {
 		report(Progress{Step: StepPrinting, Total: pages})
-		var err error
-		pdf, err = chromedp.Run(cctx, printPDF)
-		return err
+		return printPDF(cctx, w)
 	})
-	return pdf, err
 }
 
 // openPages starts Chrome, runs setup on its tab when there is one, such as
@@ -195,26 +193,28 @@ func waitForPhotos(ctx context.Context, countJS string, report func(Progress)) e
 }
 
 // printPDF prints the page to a PDF at the paper size its @page rule sets,
-// with backgrounds, reading it back from Chrome a chunk at a time.
-func printPDF(ctx context.Context, _ *chromedp.Target) ([]byte, error) {
+// with backgrounds, reading it back from Chrome a chunk at a time and writing
+// each to w.
+func printPDF(ctx context.Context, w io.Writer) error {
 	res, err := chromedp.Call(ctx, page.PrintToPDF, page.PrintToPDFParams{
 		PrintBackground:   ptr(true),
 		PreferCSSPageSize: ptr(true),
 		TransferMode:      page.PrintToPDFTransferModeReturnAsStream,
 	})
 	if err != nil {
-		return nil, fmt.Errorf("printing: %w", err)
+		return fmt.Errorf("printing: %w", err)
 	}
 	defer func() { _, _ = chromedp.Call(ctx, cdpio.Close, cdpio.CloseParams{Handle: res.Stream}) }()
-	var pdf []byte
 	for {
 		chunk, err := chromedp.Call(ctx, cdpio.Read, cdpio.ReadParams{Handle: res.Stream, Size: readChunk})
 		if err != nil {
-			return nil, fmt.Errorf("reading the PDF: %w", err)
+			return fmt.Errorf("reading the PDF: %w", err)
 		}
-		pdf = append(pdf, chunk.Data...)
+		if _, err := w.Write(chunk.Data); err != nil {
+			return fmt.Errorf("saving the PDF: %w", err)
+		}
 		if chunk.EOF {
-			return pdf, nil
+			return nil
 		}
 	}
 }
