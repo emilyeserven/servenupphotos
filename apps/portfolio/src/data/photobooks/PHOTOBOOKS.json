@@ -1,7 +1,7 @@
 [
   {
     "id": "2026",
-    "name": "2026",
+    "name": "Serven Up Photos, Vol. 5",
     "template": "",
     "album": "2026-photo-book-candidates",
     "pages": [
@@ -1380,8 +1380,7 @@
           "columns": 3,
           "textSize": 85,
           "entrySizes": {
-            "place:jonggak-avenue-of-youth": 85,
-            "place:national-museum-of-korea": 85,
+            "place:busan-x-the-sky": 95,
             "place:okuhagi-observatory": 95
           },
           "hidden": [
@@ -1408,7 +1407,6 @@
             "place:grand-place",
             "place:step-pyramid-of-djoser",
             "city:Markaz al Badrashayn",
-            "place:citadel-of-salah-al-din-al-ayyubi",
             "place:marsam-hotel",
             "place:museum-of-egyptian-antiquities",
             "place:horikawa-sightseeing-boat-karakoro-square-dock",
@@ -1417,7 +1415,9 @@
             "city:Markaz al Uqşur",
             "place:uta",
             "place:kiyo",
-            "city:Abu District"
+            "city:Abu District",
+            "place:al-rifa-i-mosque",
+            "place:citadel-of-salah-al-din-al-ayyubi"
           ]
         },
         "slots": []
@@ -1599,6 +1599,7 @@
       "volume": "Vol. 5",
       "background": "#000000",
       "color": "#ffffff"
-    }
+    },
+    "portfolio": true
   }
 ]
