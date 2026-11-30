@@ -1,4 +1,5 @@
-import { type ImgHTMLAttributes, type ReactNode, useState } from "react";
+import { type ImgHTMLAttributes, type ReactNode } from "react";
+import { BlurPlaceholder, FadeInImage } from "@/components/blur-up-image";
 import { ColorBar } from "@/components/color-bar";
 import { NaturalGrid, NaturalRows } from "@/components/natural-grid";
 import { PhotoComment } from "@/components/photo-comment";
@@ -171,17 +172,6 @@ function sourcesOf(image: PhotoImage, sizes: TileSizes): ImgHTMLAttributes<HTMLI
   return [{ src: image.thumbnail, width: THUMBNAIL_SIZE, height: THUMBNAIL_SIZE }, middle];
 }
 
-/** The index of the first of a list of images that hasn't failed to load, moved on by `next`. */
-function useFallback() {
-  const [index, setIndex] = useState(0);
-  return { index, next: () => setIndex((i) => i + 1) };
-}
-
-/** Whether img has already loaded, as a cached image can before React listens for it. */
-function isLoaded(img: HTMLImageElement | null): boolean {
-  return Boolean(img?.complete && img.naturalWidth > 0);
-}
-
 function PhotoTile({
   photo,
   sizes,
@@ -248,53 +238,14 @@ function TileCaption({ photo }: { photo: ImagePhoto }) {
   );
 }
 
-/** The blurred placeholder, under the tile's image, trying the next one when one won't load. */
+/** The blurred placeholder, under the tile's image. */
 function TilePlaceholder({ image, mode }: { image: PhotoImage; mode: TileMode }) {
-  const fallback = useFallback();
-  const src = placeholdersOf(image, mode)[fallback.index];
-  if (!src) return null;
-  return (
-    <img
-      key={src}
-      src={src}
-      alt=""
-      aria-hidden
-      loading="lazy"
-      onError={fallback.next}
-      className="absolute inset-0 size-full scale-110 object-cover blur-md"
-    />
-  );
+  return <BlurPlaceholder sources={placeholdersOf(image, mode)} />;
 }
 
-/**
- * The tile's image, fading in over the placeholder once it loads. When none of its sources load,
- * nothing covers the placeholder, so the tile stays blurred rather than showing a broken image.
- */
+/** The tile's image, fading in over the placeholder once it loads. */
 function TileImage({ image, sizes, alt }: { image: PhotoImage; sizes: TileSizes; alt: string }) {
-  const fallback = useFallback();
-  const [loaded, setLoaded] = useState(false);
-  const source = sourcesOf(image, sizes)[fallback.index];
-  if (!source) return null;
-  return (
-    <img
-      key={source.src}
-      {...source}
-      ref={(img) => {
-        if (isLoaded(img)) setLoaded(true);
-      }}
-      alt={alt}
-      loading="lazy"
-      onLoad={() => setLoaded(true)}
-      onError={() => {
-        setLoaded(false);
-        fallback.next();
-      }}
-      className={cn(
-        "relative size-full object-cover transition-opacity duration-500",
-        loaded ? "opacity-100" : "opacity-0",
-      )}
-    />
-  );
+  return <FadeInImage sources={sourcesOf(image, sizes)} alt={alt} />;
 }
 
 /**

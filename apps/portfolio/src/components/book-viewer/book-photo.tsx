@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { BlurPlaceholder, FadeInImage } from "@/components/blur-up-image";
 import { type SlotShape, shapeStyle } from "@portfolio/components/photo-book/page-parts";
 import { PHOTO_BOX_ATTRIBUTE } from "@portfolio/components/photo-book/photo-edges";
 import { slotSources } from "@portfolio/lib/photo-book-image";
@@ -15,22 +15,25 @@ interface BookPhotoProps {
   className?: string;
 }
 
-/** The photo's image, sharp at the place's size: the resized version from R2 that covers it. */
+/**
+ * The photo's image, sharp at the place's size: the resized version from R2 that covers it, fading
+ * in over the photo's blurred preview once it loads, as the Grid's tiles do.
+ */
 function PlacedImage({ photo, alt }: { photo: Record<string, unknown>; alt: string }) {
   const [box, size] = useSize();
-  const [failed, setFailed] = useState(false);
   const image = parseImage(photo as unknown as Parameters<typeof parseImage>[0]);
-  if (!image || failed) return null;
   return (
-    <div ref={box} className="size-full">
-      <img
-        src={image.src}
-        {...slotSources(photo, size)}
-        alt={alt}
-        loading="lazy"
-        onError={() => setFailed(true)}
-        className="size-full object-cover"
-      />
+    <div ref={box} className="relative size-full overflow-hidden">
+      {image && (
+        <>
+          <BlurPlaceholder
+            sources={[image.preview, image.small].filter((url): url is string => Boolean(url))}
+          />
+          {size.width > 0 && (
+            <FadeInImage sources={[{ src: image.src, ...slotSources(photo, size) }]} alt={alt} />
+          )}
+        </>
+      )}
     </div>
   );
 }
