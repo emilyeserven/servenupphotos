@@ -104,6 +104,10 @@ type PhotoBook struct {
 	// Blurb is the sizes of the PDFs **PDF for Blurb** makes, set on its
 	// Info tab; nil for a Large Landscape book of 78 pages.
 	Blurb *PhotoBookBlurb `json:"blurb,omitempty"`
+	// DriveLink is the Google Drive link the finished book downloads from,
+	// such as its PDFs shared from a Drive folder, set on its Info tab; ""
+	// while there's none.
+	DriveLink string `json:"driveLink,omitempty"`
 }
 
 // PhotoBookBudget is a book's page budget, counted in printed pages (a
@@ -232,6 +236,9 @@ func validPhotoBook(b PhotoBook) (PhotoBook, *PublishError) {
 		return out, perr
 	}
 	if out.CameraNames, perr = validCameraNames(b.CameraNames); perr != nil {
+		return out, perr
+	}
+	if out.DriveLink, perr = validDriveLink(b.DriveLink); perr != nil {
 		return out, perr
 	}
 	if perr = validPhotoBookPrint(b, &out); perr != nil {
