@@ -3,11 +3,7 @@ import { BackCoverPage, FrontCoverPage } from "@portfolio/components/photo-book/
 import { PageSheet } from "@portfolio/components/photo-book/page-sheet";
 import type { ViewerView } from "@portfolio/lib/book-viewer-views";
 import { type BookPage, pageAspect } from "@portfolio/lib/photo-book";
-<<<<<<< HEAD
 import { PORTFOLIO_TITLE_TOP, coverOf } from "@portfolio/lib/photo-book-cover";
-=======
-import { coverOf } from "@portfolio/lib/photo-book-cover";
->>>>>>> 483d4dd2d226239b5d452c916bc7618d4767b7fe
 import { pageWidthInches } from "@portfolio/lib/photo-book-dpi";
 import { isInsideCover, isPlaceholder } from "@portfolio/lib/photo-book-order";
 import type { PublishedLook } from "@portfolio/lib/published-book-look";
@@ -65,15 +61,11 @@ export function ViewSheets({ look, view }: { look: PublishedLook; view: ViewerVi
         className="shadow-lg"
         style={fitted(pageAspect(book))}
       >
-<<<<<<< HEAD
         <FrontCoverPage
           cover={coverOf(book)}
           widthInches={pageWidthInches(book)}
           titleTop={PORTFOLIO_TITLE_TOP}
         />
-=======
-        <FrontCoverPage cover={coverOf(book)} widthInches={pageWidthInches(book)} />
->>>>>>> 483d4dd2d226239b5d452c916bc7618d4767b7fe
       </div>
     );
   }

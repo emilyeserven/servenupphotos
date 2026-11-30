@@ -6,11 +6,7 @@ import { count } from "@/lib/words";
 import { EmptyNote } from "@portfolio/components/empty-note";
 import { FrontCoverPage } from "@portfolio/components/photo-book/book-cover";
 import { type PhotoBook, pageAspect } from "@portfolio/lib/photo-book";
-<<<<<<< HEAD
 import { PORTFOLIO_TITLE_TOP, coverOf } from "@portfolio/lib/photo-book-cover";
-=======
-import { coverOf } from "@portfolio/lib/photo-book-cover";
->>>>>>> 483d4dd2d226239b5d452c916bc7618d4767b7fe
 import { pageWidthInches } from "@portfolio/lib/photo-book-dpi";
 import { printedPages, unitsInBook } from "@portfolio/lib/photo-book-order";
 
@@ -54,15 +50,11 @@ function BookCard({ book }: { book: PhotoBook }) {
         style={{ aspectRatio: pageAspect(book) }}
         className="w-full shadow-md ring-1 ring-border transition-shadow group-hover:shadow-xl"
       >
-<<<<<<< HEAD
         <FrontCoverPage
           cover={coverOf(book)}
           widthInches={pageWidthInches(book)}
           titleTop={PORTFOLIO_TITLE_TOP}
         />
-=======
-        <FrontCoverPage cover={coverOf(book)} widthInches={pageWidthInches(book)} />
->>>>>>> 483d4dd2d226239b5d452c916bc7618d4767b7fe
       </div>
       <span className="font-medium group-hover:underline">{book.name}</span>
       <span className="text-sm text-muted-foreground">
