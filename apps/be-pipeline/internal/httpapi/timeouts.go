@@ -29,7 +29,6 @@ var relayTimeouts = map[string]time.Duration{
 	"/photos/published":             publishTimeout + findPhotosTimeout,
 	"/photos/combined":              commitCombinedTimeout,
 	"/photos/original":              originalTimeout,
-	"/photos/drive/":                driveFileTimeout,
 	"/photos/bucket/exif":           getPhotoTimeout + overridesTimeout + photoReadAllowance,
 	"/photos/bucket/versions":       uploadTimeout,
 	"/photos/bucket/faces/detect":   detectFacesTimeout,

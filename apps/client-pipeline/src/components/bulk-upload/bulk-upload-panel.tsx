@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router";
 import { missingSettings } from "@/api/connections";
 import { type SettingsResponse, settingsQuery } from "@/api/settings";
 import { BulkPhotoRow } from "@/components/bulk-upload/bulk-photo-row";
-import { DriveImport } from "@/components/bulk-upload/drive-import";
 import { DropZone } from "@/components/bulk-upload/drop-zone";
 import { QueryResult } from "@/components/query-result";
 import { Button } from "@/components/ui/button";
@@ -57,7 +56,6 @@ function BulkUpload({ settings, onAdded }: BulkUploadProps) {
         }}
         disabled={missing.length > 0}
       />
-      <DriveImport disabled={missing.length > 0} />
       <BulkQueue />
     </div>
   );
