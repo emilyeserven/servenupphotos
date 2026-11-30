@@ -13,13 +13,19 @@ function book(ids: string[]): PhotoBook {
   return { id: "b", name: "B", pages: ids.map(page), order: ids } as unknown as PhotoBook;
 }
 
-test("a book opens on its front cover, then its pages two at a time, and ends on its whole cover", () => {
+test("a book opens on its front cover, then its pages two at a time, and ends on its back cover", () => {
   const views = viewerViews(book(["a", "b", "c"]));
-  assert.deepEqual(views.map(viewLabel), ["Front cover", "Page 1", "Pages 2–3", "Page 4", "Cover"]);
+  assert.deepEqual(views.map(viewLabel), [
+    "Front cover",
+    "Page 1",
+    "Pages 2–3",
+    "Page 4",
+    "Back cover",
+  ]);
 });
 
 test("a book without pages is only its covers", () => {
-  assert.deepEqual(viewerViews(book([])).map(viewLabel), ["Front cover", "Cover"]);
+  assert.deepEqual(viewerViews(book([])).map(viewLabel), ["Front cover", "Back cover"]);
 });
 
 test("the address's view is kept only when the book has it", () => {

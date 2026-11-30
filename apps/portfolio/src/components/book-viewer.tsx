@@ -8,7 +8,7 @@ import type { PublishedLook } from "@portfolio/lib/published-book-look";
 
 interface BookViewerProps {
   look: PublishedLook;
-  /** The book's views, from its front cover to its whole cover. */
+  /** The book's views, from its front cover to its back cover. */
   views: ViewerView[];
   /** The view shown, 0 for the front cover. */
   at: number;
@@ -17,7 +17,7 @@ interface BookViewerProps {
 
 /**
  * A photo book leafed through as it's printed: the front cover, then two facing pages at a time,
- * then the whole cover, back, spine and front, with ‹ and › (or the arrow keys) to turn the pages
+ * then the back cover, with ‹ and › (or the arrow keys) to turn the pages
  * and where it is under them.
  */
 export function BookViewer({ look, views, at, onAt }: BookViewerProps) {

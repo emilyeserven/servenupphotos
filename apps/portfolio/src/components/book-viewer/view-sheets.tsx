@@ -1,9 +1,9 @@
 import { PrintedPage } from "@/components/book-viewer/printed-page";
-import { CoverSheet, FrontCoverPage } from "@portfolio/components/photo-book/book-cover";
+import { BackCoverPage, FrontCoverPage } from "@portfolio/components/photo-book/book-cover";
 import { PageSheet } from "@portfolio/components/photo-book/page-sheet";
 import type { ViewerView } from "@portfolio/lib/book-viewer-views";
 import { type BookPage, pageAspect } from "@portfolio/lib/photo-book";
-import { blurbOf, coverOf } from "@portfolio/lib/photo-book-cover";
+import { coverOf } from "@portfolio/lib/photo-book-cover";
 import { pageWidthInches } from "@portfolio/lib/photo-book-dpi";
 import { isInsideCover, isPlaceholder } from "@portfolio/lib/photo-book-order";
 import type { PublishedLook } from "@portfolio/lib/published-book-look";
@@ -40,7 +40,7 @@ function SpreadSide({ page, look, left }: { page: BookPage; look: PublishedLook;
 
 /**
  * One view of a book, as large as fits on the screen: its front cover, two facing pages, or its
- * whole cover. It's drawn as printed, without the Photo Book page's controls.
+ * back cover. It's drawn as printed, without the Photo Book page's controls.
  */
 export function ViewSheets({ look, view }: { look: PublishedLook; view: ViewerView }) {
   const { book } = look;
@@ -65,15 +65,9 @@ export function ViewSheets({ look, view }: { look: PublishedLook; view: ViewerVi
       </div>
     );
   }
-  const sizes = blurbOf(book);
   return (
-    <div
-      role="img"
-      aria-label="Cover"
-      className="shadow-lg"
-      style={fitted(sizes.coverWidth / sizes.coverHeight)}
-    >
-      <CoverSheet cover={coverOf(book)} sizes={sizes} />
+    <div role="img" aria-label="Back cover" className="shadow-lg" style={fitted(pageAspect(book))}>
+      <BackCoverPage cover={coverOf(book)} widthInches={pageWidthInches(book)} />
     </div>
   );
 }

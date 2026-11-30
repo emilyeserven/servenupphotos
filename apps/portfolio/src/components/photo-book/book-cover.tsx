@@ -119,6 +119,29 @@ export function FrontCoverPage({
 }
 
 /**
+ * The back cover alone, filling its page, the front cover page mirrored: the spine band down its
+ * right edge, where the spine is, and the plain background beside it, with no words, as on the
+ * whole cover. widthInches is the page's printed width, which sets the band's share, or null for
+ * a size in pixels.
+ */
+export function BackCoverPage({
+  cover,
+  widthInches,
+}: {
+  cover: FullCover;
+  widthInches: number | null;
+}) {
+  return (
+    <div className="relative size-full overflow-hidden" style={{ background: cover.background }}>
+      <div
+        className="absolute inset-y-0 right-0"
+        style={{ width: `${frontBandShare(widthInches)}%`, background: cover.color }}
+      />
+    </div>
+  );
+}
+
+/**
  * The front's words, sized and placed in shares of the width of the trimmed front right of the
  * spine band, as on Vol. 3's
  * cover: the title's capitals 1% below the top, 8% in, its lines 17.5% tall with 1.2 between

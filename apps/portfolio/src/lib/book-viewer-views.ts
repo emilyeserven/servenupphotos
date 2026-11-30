@@ -3,16 +3,16 @@ import { bookViews, isInsideCover, unitsInBook } from "@portfolio/lib/photo-book
 
 /**
  * What the Book viewer shows at once: the front cover, two facing pages (`first` is the left one's
- * page number, 0 for the inside front cover), or the whole cover, back, spine and front.
+ * page number, 0 for the inside front cover), or the back cover.
  */
 export type ViewerView =
   | { kind: "front" }
   | { kind: "spread"; pages: BookPage[]; first: number }
-  | { kind: "cover" };
+  | { kind: "back" };
 
 /**
  * A photo book's views in the Book viewer: its front cover, then its pages two at a time as the book
- * opens, page 1 facing the inside front cover, then its whole cover.
+ * opens, page 1 facing the inside front cover, then its back cover.
  */
 export function viewerViews(book: PhotoBook): ViewerView[] {
   const spreads = bookViews(unitsInBook(book)).map((view, i): ViewerView => ({
@@ -20,13 +20,13 @@ export function viewerViews(book: PhotoBook): ViewerView[] {
     pages: view.pages,
     first: 2 * i,
   }));
-  return [{ kind: "front" }, ...spreads, { kind: "cover" }];
+  return [{ kind: "front" }, ...spreads, { kind: "back" }];
 }
 
-/** What a view is called under it: "Front cover", "Page 1", "Pages 8–9" or "Cover". */
+/** What a view is called under it: "Front cover", "Page 1", "Pages 8–9" or "Back cover". */
 export function viewLabel(view: ViewerView): string {
   if (view.kind === "front") return "Front cover";
-  if (view.kind === "cover") return "Cover";
+  if (view.kind === "back") return "Back cover";
   const numbers = view.pages.flatMap((page, i) => (isInsideCover(page) ? [] : [view.first + i]));
   return numbers.length === 1 ? `Page ${numbers[0]}` : `Pages ${numbers[0]}–${numbers[1]}`;
 }
