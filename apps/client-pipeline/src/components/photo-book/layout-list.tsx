@@ -3,11 +3,15 @@ import type { ReactNode } from "react";
 import { LayoutGlyph } from "@/components/photo-book/layout-glyph";
 import { SectionTitle } from "@/components/section-title";
 import { Button } from "@/components/ui/button";
-import type { BuiltInLayout, PageLayout, PhotoBook } from "@/lib/photo-book";
-import { type LayoutChoice, everyLayoutChoice, pagesUsing } from "@/lib/photo-book-layouts";
 import { layoutRowNote } from "@/lib/photo-book-standard";
 import { cn } from "@/lib/utils";
 import { EmptyNote } from "@portfolio/components/empty-note";
+import type { BuiltInLayout, PageLayout, PhotoBook } from "@portfolio/lib/photo-book";
+import {
+  type LayoutChoice,
+  everyLayoutChoice,
+  pagesUsing,
+} from "@portfolio/lib/photo-book-layouts";
 
 interface LayoutListProps {
   book: PhotoBook;

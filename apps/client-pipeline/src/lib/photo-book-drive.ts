@@ -1,4 +1,4 @@
-import type { PhotoBook } from "@/lib/photo-book";
+import type { PhotoBook } from "@portfolio/lib/photo-book";
 
 /** The addresses a Google Drive link can be on, as the backend allows them. */
 const DRIVE_HOSTS = new Set([

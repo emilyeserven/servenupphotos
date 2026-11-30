@@ -6,21 +6,31 @@ import {
   Stepper,
 } from "@/components/photo-book/generated-page-options";
 import { type PageLook, pageActions } from "@/components/photo-book/page-actions";
-import { pageName } from "@/components/photo-book/page-types";
 import { SectionTitle } from "@/components/section-title";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { type BookPage, type PhotoBook, TEXT_PAGE_PHOTOS, renamePage } from "@/lib/photo-book";
+import { editablePageIndex } from "@/lib/photo-book-page-editor";
+import { pageName } from "@portfolio/components/photo-book/page-parts";
+import {
+  type BookPage,
+  type PhotoBook,
+  TEXT_PAGE_PHOTOS,
+  renamePage,
+} from "@portfolio/lib/photo-book";
 import {
   type GeneratedPage,
   changeGenerated,
   generatedKind,
   isGeneratedPage,
   setGeneratedTitle,
-} from "@/lib/photo-book-generated";
-import { editablePageIndex } from "@/lib/photo-book-page-editor";
-import { TEXT_PAGE_COLUMNS, type TextPlace, textColumns, textPlace } from "@/lib/photo-book-text";
+} from "@portfolio/lib/photo-book-generated";
+import {
+  TEXT_PAGE_COLUMNS,
+  type TextPlace,
+  textColumns,
+  textPlace,
+} from "@portfolio/lib/photo-book-text";
 
 /** The book being edited, what changes it, and how its pages are drawn. */
 interface EditorProps {

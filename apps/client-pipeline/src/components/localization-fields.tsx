@@ -1,14 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import {
-  optimisticEntry,
-  type Localization,
-  type LocalizationType,
-  saveLocalizationMutation,
-} from "@/api/places";
+import { optimisticEntry, saveLocalizationMutation } from "@/api/places";
 import { FieldLabel } from "@/components/field-label";
 import { FIELDS, type Fields, savedFields } from "@/components/localization-row";
 import { Input } from "@/components/ui/input";
+import { type Localization, type LocalizationType } from "@portfolio/lib/place-entries";
 
 /** How to fill in each localization field, shown beside its title. */
 export const LOCALIZATION_HELP: Record<keyof Fields, string> = {

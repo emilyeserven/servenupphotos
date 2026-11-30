@@ -8,11 +8,11 @@ import { NewBookForm } from "@/components/photo-book/book-bar";
 import { QueryResult } from "@/components/query-result";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { PhotoBook } from "@/lib/photo-book";
 import type { BookAlbum } from "@/lib/photo-book-album";
-import { bookPages, photosInBook } from "@/lib/photo-book-order";
 import { useCombinedData } from "@/stores/combined-data";
 import { EmptyNote } from "@portfolio/components/empty-note";
+import type { PhotoBook } from "@portfolio/lib/photo-book";
+import { bookPages, photosInBook } from "@portfolio/lib/photo-book-order";
 import { count } from "@portfolio/lib/words";
 
 /**

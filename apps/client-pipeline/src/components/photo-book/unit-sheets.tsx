@@ -1,9 +1,9 @@
 import { BookPage } from "@/components/photo-book/book-page";
 import { NO_ACTIONS, type PageLook, pageActions } from "@/components/photo-book/page-actions";
 import type { PageActions } from "@/components/photo-book/page-types";
-import type { BookPage as Page, PageSide, PhotoBook } from "@/lib/photo-book";
-import { isInsideCover, isPlaceholder } from "@/lib/photo-book-order";
 import { cn } from "@/lib/utils";
+import type { BookPage as Page, PageSide, PhotoBook } from "@portfolio/lib/photo-book";
+import { isInsideCover, isPlaceholder } from "@portfolio/lib/photo-book-order";
 
 /** No photo is marked as on another page in a preview. */
 const NOT_REPEATED = new Map<string, number[]>();

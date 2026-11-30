@@ -1,14 +1,14 @@
 import { useState } from "react";
-import type { CaptionTemplate } from "@/api/captions";
 import type { CombinedData } from "@/api/photos";
-import { CaptionRuns } from "@/components/caption-runs";
 import { ErrorNote } from "@/components/error-note";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { fillTemplate, templateValues } from "@/lib/caption-place-form";
-import { captionLists, captionValues, unknownPlaceholders } from "@/lib/caption-template";
 import { type CombinedPhoto, photoText } from "@/lib/group-photos";
 import { FILE, TITLE } from "@/lib/photo-fields";
 import { shownPhotos } from "@/lib/place-seeds";
+import { CaptionRuns } from "@portfolio/components/caption-runs";
+import type { CaptionTemplate } from "@portfolio/lib/caption-place-form";
+import { fillTemplate, templateValues } from "@portfolio/lib/caption-place-form";
+import { captionLists, captionValues, unknownPlaceholders } from "@portfolio/lib/caption-template";
 
 /** A photo's name in the preview's list: its title, or else its file. */
 export function photoLabel(photo: CombinedPhoto, index: number): string {

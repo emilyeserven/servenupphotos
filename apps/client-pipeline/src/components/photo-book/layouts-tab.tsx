@@ -20,6 +20,9 @@ import {
 import { UnitSheets } from "@/components/photo-book/unit-sheets";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { frameFits, photoAspect, pickForFrames } from "@/lib/photo-book-preview";
+import { type StandardLayouts, addStandard } from "@/lib/photo-book-standard";
+import { askFirst } from "@/stores/confirm";
 import {
   type BookPage,
   type BuiltInLayout,
@@ -27,7 +30,7 @@ import {
   type PageLayout,
   type PageSide,
   type PhotoBook,
-} from "@/lib/photo-book";
+} from "@portfolio/lib/photo-book";
 import {
   addLayout,
   changeLayout,
@@ -39,10 +42,7 @@ import {
   setHidden,
   setLeftPages,
   sideLook,
-} from "@/lib/photo-book-layouts";
-import { frameFits, photoAspect, pickForFrames } from "@/lib/photo-book-preview";
-import { type StandardLayouts, addStandard } from "@/lib/photo-book-standard";
-import { askFirst } from "@/stores/confirm";
+} from "@portfolio/lib/photo-book-layouts";
 import { count } from "@portfolio/lib/words";
 
 interface LayoutsTabProps {

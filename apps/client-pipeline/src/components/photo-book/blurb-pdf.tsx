@@ -2,15 +2,15 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { bookPdfMutation, bookPdfProgressQuery } from "@/api/photo-books";
-import { CoverSheet } from "@/components/photo-book/book-cover";
 import { PdfButton, PrintBook, drawnPages, settle } from "@/components/photo-book/book-pdf";
 import type { PageLook } from "@/components/photo-book/page-actions";
 import { printLook } from "@/components/photo-book/print-look";
 import { downloadBlob } from "@/lib/download-blob";
-import type { PhotoBook } from "@/lib/photo-book";
-import { type BlurbPdf, blurbOf, blurbPdfs, coverOf } from "@/lib/photo-book-cover";
-import { type BookUnit, printedPages } from "@/lib/photo-book-order";
 import { PRINT_ROOT_ID, pdfProgressText, sheetCss } from "@/lib/photo-book-pdf";
+import { CoverSheet } from "@portfolio/components/photo-book/book-cover";
+import type { PhotoBook } from "@portfolio/lib/photo-book";
+import { type BlurbPdf, blurbOf, blurbPdfs, coverOf } from "@portfolio/lib/photo-book-cover";
+import { type BookUnit, printedPages } from "@portfolio/lib/photo-book-order";
 
 /** Which PDF is being drawn out of sight: the pages or the cover. */
 type Drawing = BlurbPdf["draw"] | null;

@@ -1,15 +1,9 @@
 import { PageBody } from "@/components/photo-book/page-body";
-import { type BookPageProps, pageName } from "@/components/photo-book/page-types";
+import { type BookPageProps } from "@/components/photo-book/page-types";
 import { PageGuidesOverlay } from "@/components/photo-book/print-guides";
-import { PAGE_SHEET_ATTRIBUTE } from "@/components/photo-book/use-slot-dpi";
 import { cn } from "@/lib/utils";
-
-/**
- * The look of a printed page: black, Helvetica (Noto Sans Arabic for Arabic letters, Noto Sans JP
- * and KR for Japanese, Chinese and Korean ones), white text, in the book's shape.
- */
-const PAGE_CLASS =
-  "bg-black p-[2.5%] font-[Book_Arabic,Helvetica_Neue,Helvetica,Noto_Sans_JP,Noto_Sans_KR,Arial,sans-serif] text-white";
+import { pageName } from "@portfolio/components/photo-book/page-parts";
+import { PageSheet } from "@portfolio/components/photo-book/page-sheet";
 
 /**
  * One page of the book: its controls above it, and the page itself in its layout, styled like the
@@ -30,21 +24,5 @@ export function BookPage(props: BookPageProps & { className?: string }) {
         {guides && <PageGuidesOverlay guides={guides} side={side} />}
       </PageSheet>
     </section>
-  );
-}
-
-/** The black sheet of paper a page is drawn on, in the book's shape. */
-function PageSheet({ aspect, children }: { aspect: number; children: React.ReactNode }) {
-  return (
-    <div
-      {...{ [PAGE_SHEET_ATTRIBUTE]: "" }}
-      style={{ containerType: "inline-size", aspectRatio: aspect }}
-      className={cn(
-        "relative w-full overflow-hidden rounded-sm border border-neutral-800 shadow-sm in-data-[print]:rounded-none in-data-[print]:border-0 in-data-[print]:shadow-none",
-        PAGE_CLASS,
-      )}
-    >
-      <div className="flex size-full flex-col">{children}</div>
-    </div>
   );
 }

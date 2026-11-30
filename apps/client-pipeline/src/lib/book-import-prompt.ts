@@ -1,8 +1,8 @@
 import type { ContactSheet, ContactSheetPhoto } from "@/api/contact-sheets";
 import { lookAtPhotos, tileNote } from "@/lib/contact-sheets";
-import { LAYOUTS } from "@/lib/photo-book";
 import { takenDay } from "@/lib/style-prompt";
 import { promptImageUrl } from "@/lib/tag-prompt";
+import { LAYOUTS } from "@portfolio/lib/photo-book";
 import { textOf } from "@portfolio/lib/values";
 
 /** A website photo the Import Book prompt lists: its file's path and its JSON. */

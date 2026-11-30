@@ -1,5 +1,5 @@
-import type { Place } from "@/api/places";
-import { notParentsOf } from "@/lib/place-hierarchy";
+import type { Place } from "@portfolio/lib/place-entries";
+import { notParentsOf } from "@portfolio/lib/place-hierarchy";
 
 /** What bulk editing sets on every selected place; an empty field leaves each place's own. */
 export interface BulkChange {

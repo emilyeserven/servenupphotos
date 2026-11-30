@@ -8,6 +8,7 @@ import { defineConfig, type Plugin } from "vite";
 import { mapPreviewPages } from "./map-preview/pages.ts";
 import { photoPreviewPages } from "./photo-previews.ts";
 import { privatePhotoNotes, shownOriginals } from "./private-notes.ts";
+import { publishedBooksPlugin } from "./published-books-plugin.ts";
 
 const root = path.resolve(import.meta.dirname, "../..");
 /** How long after one refresh the next page load waits before refreshing again. */
@@ -54,6 +55,11 @@ export default defineConfig({
     privatePhotoNotes(),
     // Whether the site menu lists Raw vs Edited; see docs/unedited-originals.md.
     shownOriginals(path.join(import.meta.dirname, "src/data/photos")),
+    // The photo books on the portfolio's Books page; see docs/portfolio-books.md.
+    publishedBooksPlugin(
+      path.join(import.meta.dirname, "src/data/photobooks/PHOTOBOOKS.json"),
+      root,
+    ),
     // Pages at /photos/<id>/ whose link previews show the photo; see docs/photo-viewer.md.
     photoPreviewPages(path.join(import.meta.dirname, "src/data/photos/ALLPHOTOS.json")),
     // Pages at /maps/<kind>/<place>/ whose link previews show a map of the place, when

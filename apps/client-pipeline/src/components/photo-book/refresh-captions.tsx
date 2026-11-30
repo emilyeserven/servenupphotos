@@ -3,9 +3,9 @@ import { RotateCcwIcon } from "lucide-react";
 import { combinedStatusQuery } from "@/api/photos";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import type { PhotoBook } from "@/lib/photo-book";
 import { refreshCaptions, typedCaptionCount } from "@/lib/photo-book-captions";
 import { askFirst } from "@/stores/confirm";
+import type { PhotoBook } from "@portfolio/lib/photo-book";
 import { count } from "@portfolio/lib/words";
 
 /**

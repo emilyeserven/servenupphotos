@@ -2,6 +2,7 @@ import { mutationOptions, queryOptions } from "@tanstack/react-query";
 import type { InFlightPullRequest, PublishResult } from "@/api/photos";
 import { del, post, put, requestJson } from "@/api/request";
 import { type PendingSave, changesByFolder, photoChanges } from "@/api/scan-changes";
+import { groupId } from "@portfolio/lib/entry-ids";
 
 /**
  * A way of organizing photos: albums, tags and photographic genres. Each one is one JSON file, and
@@ -143,22 +144,6 @@ export function withNewGroup(
   group: Group,
 ): OrganizeResponse | undefined {
   return data && { ...data, [kind]: [...data[kind], group] };
-}
-
-/**
- * name as an album, tag or genre ID, matching the backend's rule of lowercase letters and numbers with
- * single dashes between words: accents dropped, and runs of anything else turned into one dash.
- * Empty when the name has no letter or number from a to z or 0 to 9.
- */
-export function groupId(name: string): string {
-  return name
-    .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 100)
-    .replace(/-+$/, "");
 }
 
 /**

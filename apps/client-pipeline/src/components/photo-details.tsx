@@ -1,7 +1,6 @@
 import { type ComponentProps, type ReactNode } from "react";
 import Markdown, { type ExtraProps } from "react-markdown";
 import remarkBreaks from "remark-breaks";
-import { type PhotoPlace, savedPlaces } from "@/api/places";
 import { DetailsPhotoPreview } from "@/components/details-photo-preview";
 import { CardTitleWithHint, Hint, LabeledHint } from "@/components/field-hint";
 import { PhotoAltTextField } from "@/components/photo-alt-text-field";
@@ -13,6 +12,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { useUntitledDrafts } from "@/lib/drafts";
 import { EmptyNote } from "@portfolio/components/empty-note";
+import { type PhotoPlace, savedPlaces } from "@portfolio/lib/place-entries";
 import { stringOf } from "@portfolio/lib/values";
 
 /** Spacing and list, link, code and quote styles for rendered Markdown, which Tailwind's reset strips. */

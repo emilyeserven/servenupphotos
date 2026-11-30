@@ -1,8 +1,8 @@
-import type { Place } from "@/api/places";
-import { savedPlaces } from "@/api/places";
 import { isCasual } from "@/lib/drafts";
 import type { CombinedPhoto } from "@/lib/group-photos";
 import { writtenPosition } from "@/lib/place-gps";
+import type { Place } from "@portfolio/lib/place-entries";
+import { savedPlaces } from "@portfolio/lib/place-entries";
 import { textOf } from "@portfolio/lib/values";
 
 /** A photo a trip line can go through: one with an ID, a date and an exact spot. */

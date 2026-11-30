@@ -1,13 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import {
-  optimisticEntry,
-  entryId,
-  type Localization,
-  localizationId,
-  type Place,
-  savePlaceMutation,
-} from "@/api/places";
+import { optimisticEntry, savePlaceMutation } from "@/api/places";
 import { ErrorNote } from "@/components/error-note";
 import { FieldLabel } from "@/components/field-label";
 import { FloatingSaveButton } from "@/components/floating-save-button";
@@ -38,7 +31,9 @@ import { Spinner } from "@/components/ui/spinner";
 import { SavedInApp } from "@/components/waiting-for-commit";
 import { parentOptions } from "@/lib/place-bulk";
 import { decimalGps, gpsText, parseGps } from "@/lib/place-gps";
-import { notParentsOf } from "@/lib/place-hierarchy";
+import { entryId } from "@portfolio/lib/entry-ids";
+import { type Localization, localizationId, type Place } from "@portfolio/lib/place-entries";
+import { notParentsOf } from "@portfolio/lib/place-hierarchy";
 
 interface PlaceEditorProps {
   folder: string;

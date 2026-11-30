@@ -9,8 +9,8 @@ import {
   fromPlace,
 } from "@/components/photo-book/page-slot";
 import { PhotoDrawerPanel } from "@/components/photo-drawer-panel";
-import { type PhotoBook, removePhoto } from "@/lib/photo-book";
-import { photosInBook } from "@/lib/photo-book-order";
+import { type PhotoBook, removePhoto } from "@portfolio/lib/photo-book";
+import { photosInBook } from "@portfolio/lib/photo-book-order";
 
 interface BookPhotoDrawerProps {
   book: PhotoBook;

@@ -3,8 +3,8 @@ import { useState } from "react";
 import { ErrorNote } from "@/components/error-note";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import type { PhotoBook } from "@/lib/photo-book";
 import { driveLinkProblem, withDriveLink } from "@/lib/photo-book-drive";
+import type { PhotoBook } from "@portfolio/lib/photo-book";
 
 /**
  * **Google Drive link** on a book's Info tab: where the finished book downloads from, such as its

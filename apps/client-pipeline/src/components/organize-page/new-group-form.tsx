@@ -6,7 +6,6 @@ import {
   type GroupKind,
   type OrganizeResponse,
   createGroupMutation,
-  groupId,
   groupName,
 } from "@/api/organize";
 import type { PublishResult } from "@/api/photos";
@@ -17,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { validateGroupName } from "@/lib/group-name";
+import { groupId } from "@portfolio/lib/entry-ids";
 
 /** The form that saves a new album, tag or genre: its name, description, parent and, for an album, whether it's hidden. */
 export function NewGroupForm({

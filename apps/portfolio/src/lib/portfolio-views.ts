@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
   BookImage,
+  BookOpen,
   CalendarClock,
   ChartColumn,
   Dices,
@@ -12,6 +13,7 @@ import {
   SquareSplitHorizontal,
   Tags,
 } from "lucide-react";
+import { publishedBookCount } from "virtual:published-book-count";
 import { shownOriginals } from "virtual:shown-originals";
 
 export interface PortfolioView {
@@ -19,6 +21,7 @@ export interface PortfolioView {
     | "/timeline"
     | "/map"
     | "/albums"
+    | "/books"
     | "/tags"
     | "/stats"
     | "/graph"
@@ -33,7 +36,7 @@ export interface PortfolioView {
   /** False for a view that's linked but not ready to visit yet. */
   enabled: boolean;
   /**
-   * True for a lesser view (Albums, Tags, Numbers, Graph, Lucky, My Likes, Raw vs Edited): the site menu lists it in small text under the
+   * True for a lesser view (Albums, Books, Tags, Numbers, Graph, Lucky, My Likes, Raw vs Edited): the site menu lists it in small text under the
    * big icon tiles, and the homepage leaves it out.
    */
   minor?: boolean;
@@ -74,6 +77,14 @@ const portfolioViews: PortfolioView[] = [
     label: "Albums",
     description: "The photos in each album, a strip for each.",
     icon: BookImage,
+    enabled: true,
+    minor: true,
+  },
+  {
+    to: "/books",
+    label: "Books",
+    description: "The photo books, leafed through cover to cover, two pages at a time.",
+    icon: BookOpen,
     enabled: true,
     minor: true,
   },
@@ -132,8 +143,9 @@ const portfolioViews: PortfolioView[] = [
 /** The main views, shown as big icon tiles in the site menu and on the homepage. */
 export const mainViews = portfolioViews.filter((view) => !view.minor);
 
-/** Whether a view has anything to show: Raw vs Edited only once a photo's original is shown. */
+/** Whether a view has anything to show: Raw vs Edited only once a photo's original is shown, and Books once a book is on the portfolio. */
 function hasContent(view: PortfolioView): boolean {
+  if (view.to === "/books") return publishedBookCount > 0;
   return view.to !== "/raw-vs-edited" || shownOriginals > 0;
 }
 

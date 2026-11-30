@@ -1,8 +1,8 @@
 import { CircleAlertIcon, CircleCheckIcon, ExternalLinkIcon, LocateIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import type { PhotoPlace, Place } from "@/api/places";
 import { googleMapsUrl, type LatLng, parseExifGps } from "@/lib/google-maps";
 import { gpsSource, gpsText, writtenPosition } from "@/lib/place-gps";
+import type { PhotoPlace, Place } from "@portfolio/lib/place-entries";
 
 interface PhotoGpsStatusProps {
   /** The GPS position in the photo's EXIF, or null when it has none. */

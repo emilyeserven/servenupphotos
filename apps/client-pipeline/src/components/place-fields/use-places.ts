@@ -1,18 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  cacheSavedEntry,
-  entryId,
-  type Localization,
-  localizationId,
-  type Place,
-  placesQuery,
-  readEntries,
-  savePlaceMutation,
-} from "@/api/places";
+import { cacheSavedEntry, placesQuery, readEntries, savePlaceMutation } from "@/api/places";
 import { type ComboboxOption } from "@/components/ui/combobox";
 import { inferredOptions, inferredPlaces } from "@/lib/inferred-places";
 import { shownPhotos } from "@/lib/place-seeds";
 import { useCombinedData } from "@/stores/combined-data";
+import { entryId } from "@portfolio/lib/entry-ids";
+import { type Localization, localizationId, type Place } from "@portfolio/lib/place-entries";
 
 /** The places as a map from ID to name, for showing them. */
 function placeNames(places: Place[]): Map<string, string> {

@@ -1,5 +1,5 @@
 import { settingEntries, settingMutations } from "@/api/data-files";
-import { entryId } from "@/api/places";
+import { entryId } from "@portfolio/lib/entry-ids";
 import type { GraphPresetFile } from "@portfolio/lib/graph-presets";
 
 function isPresetFile(value: unknown): value is GraphPresetFile {

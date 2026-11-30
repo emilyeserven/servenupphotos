@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FilterSelect } from "@/components/photo-book/filter-select";
 import { type LayoutOption, unitsInLayout } from "@/lib/photo-book-layout-filter";
-import { type BookUnit, unitsTagged } from "@/lib/photo-book-order";
+import { type BookUnit, unitsTagged } from "@portfolio/lib/photo-book-order";
 
 /** What the drawer's filters are set to, and setting them. */
 interface DrawerFilterState {

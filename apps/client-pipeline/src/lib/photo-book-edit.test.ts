@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { type PhotoBook, placePhoto } from "@/lib/photo-book";
 import { firstEmptySlotOn, insertNewPage, insertPoints } from "@/lib/photo-book-edit";
+import { type PhotoBook, placePhoto } from "@portfolio/lib/photo-book";
 import {
   addPage,
   addToBook,
@@ -9,7 +9,7 @@ import {
   bookViews,
   setLinkNext,
   unitsInBook,
-} from "@/lib/photo-book-order";
+} from "@portfolio/lib/photo-book-order";
 
 /** A book with four photo pages, page-1 to page-4, all in the book in that order. */
 function fourPages(): PhotoBook {

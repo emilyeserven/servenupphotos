@@ -1,5 +1,4 @@
 import { useMemo } from "react";
-import type { CaptionTemplate } from "@/api/captions";
 import type { CombinedData } from "@/api/photos";
 import type { SocialPhoto } from "@/api/publish";
 import { bookAlbums } from "@/components/photo-book/album-photos";
@@ -10,10 +9,12 @@ import { CameraNamesField } from "@/components/photo-book/camera-names-field";
 import { CaptionTitlesField } from "@/components/photo-book/caption-titles-field";
 import { DriveLinkField } from "@/components/photo-book/drive-link-field";
 import { LensPrefixesField } from "@/components/photo-book/lens-prefixes-field";
+import { PortfolioField } from "@/components/photo-book/portfolio-field";
 import { RefreshCaptions } from "@/components/photo-book/refresh-captions";
 import { SizeFields } from "@/components/photo-book/size-fields";
 import { TitlesField } from "@/components/photo-book/titles-field";
-import type { PhotoBook } from "@/lib/photo-book";
+import type { CaptionTemplate } from "@portfolio/lib/caption-place-form";
+import type { PhotoBook } from "@portfolio/lib/photo-book";
 
 interface InfoTabProps {
   book: PhotoBook;
@@ -53,6 +54,7 @@ export function InfoTab(props: InfoTabProps) {
       <BudgetFields book={book} onChange={update} />
       <BlurbSizesField book={book} onChange={update} />
       <TitlesField book={book} onChange={update} />
+      <PortfolioField book={book} onChange={update} />
       <div>
         <DeleteBookButton book={book} onDeleted={onRemoved} />
       </div>

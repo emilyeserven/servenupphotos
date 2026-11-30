@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { CustomLayout, PhotoBook } from "@/lib/photo-book";
 import { frameFits, photoAspect, pickForFrames } from "@/lib/photo-book-preview";
+import type { CustomLayout, PhotoBook } from "@portfolio/lib/photo-book";
 
 const tall: CustomLayout = {
   id: "custom-1",

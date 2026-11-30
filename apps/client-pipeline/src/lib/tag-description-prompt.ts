@@ -1,6 +1,7 @@
-import { type Group, groupId } from "@/api/organize";
+import { type Group } from "@/api/organize";
 import type { CombinedPhoto } from "@/lib/group-photos";
 import { matchName, readPastedList } from "@/lib/pasted-json";
+import { groupId } from "@portfolio/lib/entry-ids";
 import { count } from "@portfolio/lib/words";
 
 /** How many tags with descriptions the prompt shows as examples of the style to write in. */

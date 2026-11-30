@@ -1,6 +1,5 @@
 import type { BulkTagPhoto } from "@/api/bulk-tags";
 import type { ContactSheet } from "@/api/contact-sheets";
-import type { Place } from "@/api/places";
 import { photoBasics, sheetsBlock } from "@/lib/bulk-tag-prompt";
 import {
   type PastedLocation,
@@ -11,6 +10,7 @@ import {
   readLocation,
 } from "@/lib/location-prompt";
 import { readPastedList } from "@/lib/pasted-json";
+import type { Place } from "@portfolio/lib/place-entries";
 import { textOf } from "@portfolio/lib/values";
 
 /**

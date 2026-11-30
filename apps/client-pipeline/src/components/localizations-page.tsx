@@ -1,6 +1,5 @@
 import { useIsMutating } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import type { LocalizationType } from "@/api/places";
 import { ErrorNote } from "@/components/error-note";
 import { FloatingAction } from "@/components/floating-actions";
 import {
@@ -18,6 +17,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { LocalizationRow } from "@/lib/place-seeds";
 import { EmptyNote } from "@portfolio/components/empty-note";
+import type { LocalizationType } from "@portfolio/lib/place-entries";
 
 /**
  * The Localizations page: how each country, state, city and place is written and said where it is,

@@ -1,13 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { getRouteApi } from "@tanstack/react-router";
 import { useRef, useState } from "react";
-import {
-  type Localization,
-  localizationId,
-  type PlacesResponse,
-  placesQuery,
-  readEntries,
-} from "@/api/places";
+import { type PlacesResponse, placesQuery, readEntries } from "@/api/places";
 import { GitHubGate } from "@/components/organize-page";
 import { Page } from "@/components/page";
 import { PlaceEditor } from "@/components/place-editor";
@@ -21,6 +15,7 @@ import { placePhotoCounts, shownPhotos, unmappedPlacePhotos } from "@/lib/place-
 import { placeKeyForEdit } from "@/lib/quick-edit";
 import { type RegionKind, type RegionNode, regionNodes } from "@/lib/region-tree";
 import { useCombinedData } from "@/stores/combined-data";
+import { type Localization, localizationId } from "@portfolio/lib/place-entries";
 
 /** The Places page: every country, city and place as one list, and a panel beside it to edit one. */
 export function PlacesPage() {

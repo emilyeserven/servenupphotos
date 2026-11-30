@@ -1,4 +1,3 @@
-import type { Place } from "@/api/places";
 import { type LocationNames, winningName } from "@/lib/location-names";
 import { placeChain } from "@/lib/place-chain";
 import {
@@ -9,6 +8,7 @@ import {
   regionKey,
   stateOfPlace,
 } from "@/lib/place-cities";
+import type { Place } from "@portfolio/lib/place-entries";
 
 /** What a row of the Places list is: a country, a city in it, or a place in a city or another place. */
 export type RegionKind = "country" | "state" | "city" | "place";

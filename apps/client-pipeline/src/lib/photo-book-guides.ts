@@ -1,6 +1,6 @@
-import { DEFAULT_SIZE, type PhotoBook } from "@/lib/photo-book";
-import { blurbOf } from "@/lib/photo-book-cover";
-import { pageWidthInches } from "@/lib/photo-book-dpi";
+import { DEFAULT_SIZE, type PhotoBook } from "@portfolio/lib/photo-book";
+import { blurbOf } from "@portfolio/lib/photo-book-cover";
+import { pageWidthInches } from "@portfolio/lib/photo-book-dpi";
 
 /** Blurb's safe boundary inside the trimmed top, bottom and outside edges, in inches. */
 const SAFE_INSET = 0.25;

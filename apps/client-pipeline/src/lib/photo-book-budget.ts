@@ -1,5 +1,5 @@
-import type { PageBudget, PhotoBook } from "@/lib/photo-book";
-import { printedPages, unitsInBook } from "@/lib/photo-book-order";
+import type { PageBudget, PhotoBook } from "@portfolio/lib/photo-book";
+import { printedPages, unitsInBook } from "@portfolio/lib/photo-book-order";
 
 /** The most pages a book can have, which a page budget can't go past (the backend's limit too). */
 export const MAX_BUDGET_PAGES = 500;

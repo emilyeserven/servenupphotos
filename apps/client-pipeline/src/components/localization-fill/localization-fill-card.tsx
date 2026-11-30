@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import type { Place } from "@/api/places";
 import { CopyPromptButton } from "@/components/bulk-tagging/pick-controls";
 import { bulkTagCount, PickCount } from "@/components/bulk-tagging/pick-count";
 import { ErrorNote } from "@/components/error-note";
@@ -13,6 +12,7 @@ import { usePastedAnswer } from "@/hooks/use-pasted-answer";
 import { readLocalizationAnswer } from "@/lib/localization-answer";
 import { localizationPrompt, rowsToFill } from "@/lib/localization-prompt";
 import type { LocalizationRow } from "@/lib/place-seeds";
+import type { Place } from "@portfolio/lib/place-entries";
 import { count } from "@portfolio/lib/words";
 
 /** How many names a prompt asks about until another number is chosen. */

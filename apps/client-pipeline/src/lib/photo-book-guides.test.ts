@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { DEFAULT_BLURB } from "@/lib/photo-book-cover";
 import { type PageGuides, pageGuides } from "@/lib/photo-book-guides";
+import { DEFAULT_BLURB } from "@portfolio/lib/photo-book-cover";
 
 /** Rounds each guide to a hundredth of a percent, to compare. */
 function rounded(guides: PageGuides) {

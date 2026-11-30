@@ -1,4 +1,4 @@
-import type { BuiltInLayout, CustomLayout, PhotoBook } from "@/lib/photo-book";
+import type { BuiltInLayout, CustomLayout, PhotoBook } from "@portfolio/lib/photo-book";
 import { count } from "@portfolio/lib/words";
 
 /**

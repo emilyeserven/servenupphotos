@@ -5,7 +5,7 @@ import {
   type PhotoBook,
   SIZE_UNITS,
   pageAspect,
-} from "@/lib/photo-book";
+} from "@portfolio/lib/photo-book";
 
 const SELECT =
   "border-input dark:bg-input/30 h-9 min-w-0 rounded-md border bg-transparent px-2 text-sm shadow-xs";

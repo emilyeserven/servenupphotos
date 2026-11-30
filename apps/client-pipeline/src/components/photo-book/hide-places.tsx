@@ -2,10 +2,10 @@ import { EyeOffIcon } from "lucide-react";
 import type { PageLook } from "@/components/photo-book/page-actions";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { type BookSlot, type PhotoBook, setHiddenParts } from "@/lib/photo-book";
-import { type LocationPart, isLinePart, toggledHidden } from "@/lib/photo-book-hidden";
 import { photoName } from "@/lib/social-schedule";
 import { cn } from "@/lib/utils";
+import { type BookSlot, type PhotoBook, setHiddenParts } from "@portfolio/lib/photo-book";
+import { type LocationPart, isLinePart, toggledHidden } from "@portfolio/lib/photo-book-hidden";
 import { count } from "@portfolio/lib/words";
 
 /** One photo on a page or spread with the parts of its location its caption can leave out. */

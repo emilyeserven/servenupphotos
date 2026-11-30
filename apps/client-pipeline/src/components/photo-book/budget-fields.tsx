@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { ErrorNote } from "@/components/error-note";
 import { Input } from "@/components/ui/input";
-import type { PageBudget, PhotoBook } from "@/lib/photo-book";
 import { MAX_BUDGET_PAGES, budgetText, readBudget } from "@/lib/photo-book-budget";
+import type { PageBudget, PhotoBook } from "@portfolio/lib/photo-book";
 
 /**
  * The book's **Page budget** on its Info tab: the Target and Max page counts, each saved as it's

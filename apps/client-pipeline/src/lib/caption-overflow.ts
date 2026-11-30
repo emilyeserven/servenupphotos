@@ -1,5 +1,5 @@
-import type { BookPage, BookSlot, PhotoBook } from "@/lib/photo-book";
-import { bookSlots } from "@/lib/photo-book-order";
+import type { BookPage, BookSlot, PhotoBook } from "@portfolio/lib/photo-book";
+import { bookSlots } from "@portfolio/lib/photo-book-order";
 
 /** The sizes of a caption's box that tell whether its text fits. */
 export interface CaptionBox {

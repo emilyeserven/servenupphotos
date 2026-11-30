@@ -27,6 +27,8 @@ On a book's page, **All photo books** goes back to the list. Under it, six tabs,
 
 **Page titles**, **Show page titles**, on to start, can be turned off to leave every photo page's title out, whatever its layout says; the titles typed are kept for turning them back on. A text page's title is its heading, so it still shows.
 
+**Portfolio**, **Show on portfolio**, off to start, puts the book on the portfolio's [Books page](../portfolio-books.md) once it's committed, drawn from the book's data as **Save as PDF** draws it. Changes to the book show there with the next Commit.
+
 **Page budget** sets a **Target** and a **Max** page count, each saved as it's typed; an empty box isn't set, and a target over the max isn't saved. They count printed pages: a spread is two, and other pages and the blank placeholder pages the Book tab adds count too. On **The book**, above the preview, a bar shows the pages in the book against them: the count, how many pages to go to (or past) each, the target marked on a bar that runs to the max, green once the target is reached and red with a warning past the max. A book with no budget shows none of it.
 
 ## Google Drive link

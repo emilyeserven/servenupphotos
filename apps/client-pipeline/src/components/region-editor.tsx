@@ -1,7 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { type FormEvent, useState } from "react";
-import type { Localization, LocalizationType } from "@/api/places";
-import { localizationId } from "@/api/places";
 import { ErrorNote } from "@/components/error-note";
 import { FloatingSaveButton } from "@/components/floating-save-button";
 import {
@@ -20,6 +18,8 @@ import { SavedInApp } from "@/components/waiting-for-commit";
 import { type RegionType, unrenamedCounts } from "@/lib/location-names";
 import type { CityRow, CountryRow } from "@/lib/place-cities";
 import type { RegionNode } from "@/lib/region-tree";
+import type { Localization, LocalizationType } from "@portfolio/lib/place-entries";
+import { localizationId } from "@portfolio/lib/place-entries";
 import { count } from "@portfolio/lib/words";
 
 /** What's known about a city or country: where it is, and how many cities, places and photos have it. */

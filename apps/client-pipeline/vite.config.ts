@@ -27,6 +27,8 @@ export default defineConfig({
       "react-day-picker",
       "@vis.gl/react-maplibre",
       "maplibre-gl",
+      "react-markdown",
+      "remark-breaks",
     ],
   },
   server: {

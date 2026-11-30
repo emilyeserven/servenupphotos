@@ -1,6 +1,7 @@
 import type { AlbumSuggestions } from "@/api/album-suggestions";
-import { type Group, groupId } from "@/api/organize";
+import { type Group } from "@/api/organize";
 import type { ViewerLikes } from "@/api/viewer-likes";
+import { groupId } from "@portfolio/lib/entry-ids";
 import { clamp } from "@portfolio/lib/values";
 
 /** A photo liked in enough of the chosen Like lists, and who liked it. */

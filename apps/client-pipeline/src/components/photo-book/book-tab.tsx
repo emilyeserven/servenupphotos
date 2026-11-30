@@ -16,10 +16,15 @@ import { PrintGuidesToggle, PrintPreviewToggle } from "@/components/photo-book/p
 import { UnitsDrawer } from "@/components/photo-book/units-drawer";
 import { usePickerLayouts } from "@/components/photo-book/use-picker-layouts";
 import { UsedPanel } from "@/components/photo-book/used-panel";
-import { type PageLayout, type PhotoBook, placePhoto } from "@/lib/photo-book";
 import { firstEmptySlotOn, insertNewPage, insertPoints } from "@/lib/photo-book-edit";
-import { addGeneratedPage, changeGenerated, setGeneratedTitle } from "@/lib/photo-book-generated";
 import { unitLayouts } from "@/lib/photo-book-layout-filter";
+import { sidePanelShows } from "@/lib/photo-book-page-editor";
+import { type PageLayout, type PhotoBook, placePhoto } from "@portfolio/lib/photo-book";
+import {
+  addGeneratedPage,
+  changeGenerated,
+  setGeneratedTitle,
+} from "@portfolio/lib/photo-book-generated";
 import {
   type BookUnit,
   addOtherPage,
@@ -35,8 +40,7 @@ import {
   takeOutOfBook,
   unitsInBook,
   viewOf,
-} from "@/lib/photo-book-order";
-import { sidePanelShows } from "@/lib/photo-book-page-editor";
+} from "@portfolio/lib/photo-book-order";
 
 /**
  * What the preview shows and where it is: the book as it opens, two facing pages at a time; the

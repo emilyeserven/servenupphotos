@@ -16,7 +16,7 @@ const PRIVATE_KEYS = ["notes", "r2ExifEdits"];
  * A photo with its pipeline-only fields taken off, and its unedited original too unless it's shown
  * on the portfolio, when only its size and resized versions are kept.
  */
-function withoutPrivate(photo: object): object {
+export function withoutPrivate(photo: object): object {
   const kept = Object.entries(photo).filter(
     ([key]) => !PRIVATE_KEYS.includes(key) && key !== "original",
   );

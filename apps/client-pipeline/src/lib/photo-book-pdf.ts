@@ -1,5 +1,10 @@
 import type { BookPdfProgress } from "@/api/photo-books";
-import { type BookSize, DEFAULT_SIZE, type PageSide, type PhotoBook } from "@/lib/photo-book";
+import {
+  type BookSize,
+  DEFAULT_SIZE,
+  type PageSide,
+  type PhotoBook,
+} from "@portfolio/lib/photo-book";
 import { count } from "@portfolio/lib/words";
 
 /** The ID of the element **Save as PDF** draws the book's pages in. */

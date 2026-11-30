@@ -1,5 +1,4 @@
 import { useState } from "react";
-import type { Place, PhotoPlace } from "@/api/places";
 import type { LocationPrompt } from "@/components/edit-in-flight/location-prompt";
 import { PhotoGpsStatus } from "@/components/photo-gps-status";
 import { PlaceCityAdders } from "@/components/place-city-adder";
@@ -9,8 +8,14 @@ import { usePlaces } from "@/components/place-fields/use-places";
 import { PlaceGpsAdders } from "@/components/place-gps-adder";
 import { PlaceScopeNote, usePlaceScope } from "@/components/place-scope";
 import { Input } from "@/components/ui/input";
-import { placeCity, specificFirst, swappedPlaces, withParent } from "@/lib/place-hierarchy";
-import { rowJoin, withBetweenJoin } from "@/lib/place-joins";
+import type { Place, PhotoPlace } from "@portfolio/lib/place-entries";
+import {
+  placeCity,
+  specificFirst,
+  swappedPlaces,
+  withParent,
+} from "@portfolio/lib/place-hierarchy";
+import { rowJoin, withBetweenJoin } from "@portfolio/lib/place-joins";
 
 /**
  * What PlaceFields edits: the photo's places, the place name kept with them, and its custom city

@@ -1,5 +1,4 @@
 import { TriangleAlertIcon } from "lucide-react";
-import type { PhotoBook } from "@/lib/photo-book";
 import {
   type BudgetMeterParts,
   type BudgetStatus,
@@ -7,6 +6,7 @@ import {
   budgetStatus,
 } from "@/lib/photo-book-budget";
 import { cn } from "@/lib/utils";
+import type { PhotoBook } from "@portfolio/lib/photo-book";
 import { count } from "@portfolio/lib/words";
 
 /** The bar's fill for each state: under the target, at or past it, past the max. */

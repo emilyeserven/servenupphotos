@@ -1,19 +1,20 @@
 import { Link } from "@tanstack/react-router";
 import { CalendarCheckIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { useMemo, useState } from "react";
-import { captionTemplates, defaultCaptionTemplate } from "@/api/captions";
+import { captionTemplates } from "@/api/captions";
 import { PlannedCaption } from "@/components/instagram-planned/planned-caption";
 import { PlannedPhotoView } from "@/components/instagram-planned/planned-photo";
 import { useMarkScheduled } from "@/components/instagram-planned/use-mark-scheduled";
 import { usePostedPhotoFiles } from "@/components/social-post-date-picker";
 import { Button } from "@/components/ui/button";
-import { fillTemplate } from "@/lib/caption-place-form";
-import { plainCaption } from "@/lib/caption-styles";
-import { captionLists, captionValues } from "@/lib/caption-template";
 import { type PlannedPhoto, plannedPhotos } from "@/lib/instagram-planned";
 import { parseHashtags } from "@/lib/social-posts";
 import { useCombinedData } from "@/stores/combined-data";
 import { EmptyNote } from "@portfolio/components/empty-note";
+import { defaultCaptionTemplate } from "@portfolio/lib/caption-place-form";
+import { fillTemplate } from "@portfolio/lib/caption-place-form";
+import { plainCaption } from "@portfolio/lib/caption-styles";
+import { captionLists, captionValues } from "@portfolio/lib/caption-template";
 import { isoDate } from "@portfolio/lib/dates";
 
 /** The planned post's own caption, trimmed, or "" when it has none. */

@@ -1,5 +1,6 @@
 import { META_FIELDS, type MetaGroup } from "@/api/metainfo";
-import { type Group, type OrganizeResponse, groupId, groupLabel } from "@/api/organize";
+import { type Group, type OrganizeResponse, groupLabel } from "@/api/organize";
+import { groupId } from "@portfolio/lib/entry-ids";
 
 /**
  * The photo's versions to link in the tag prompt, smallest that still works first. Small (500px on

@@ -1,18 +1,19 @@
 import { ImageIcon, XIcon } from "lucide-react";
-import { type CSSProperties, useState } from "react";
+import { useState } from "react";
 import type { SocialPhoto } from "@/api/publish";
-import { PHOTO_BOX_ATTRIBUTE } from "@/components/photo-book/photo-edges";
 import { usePrintedSize, usePrinting } from "@/components/photo-book/printing";
 import { useSlotDpi } from "@/components/photo-book/use-slot-dpi";
 import { Button } from "@/components/ui/button";
 import { useDropTarget } from "@/hooks/use-drop-target";
 import { offlineSmallImage } from "@/lib/offline-thumbnails";
-import type { BookSlot, SlotPlace } from "@/lib/photo-book";
-import { PRINT_DPI } from "@/lib/photo-book-dpi";
-import { type BoxSize, slotSources } from "@/lib/photo-book-image";
 import { currentData, photoName } from "@/lib/social-schedule";
 import { cn } from "@/lib/utils";
 import { useChangedPhotoFiles } from "@/stores/combined-data";
+import { type SlotShape, shapeStyle } from "@portfolio/components/photo-book/page-parts";
+import { PHOTO_BOX_ATTRIBUTE } from "@portfolio/components/photo-book/photo-edges";
+import type { BookSlot, SlotPlace } from "@portfolio/lib/photo-book";
+import { PRINT_DPI } from "@portfolio/lib/photo-book-dpi";
+import { type BoxSize, slotSources } from "@portfolio/lib/photo-book-image";
 import { useSize } from "@portfolio/lib/use-size";
 
 /** A photo dragged from the drawer or a page, as its file's path. */
@@ -35,26 +36,6 @@ export function fromPlace(text: string): SlotPlace | undefined {
   return Number.isInteger(page) && Number.isInteger(slot)
     ? { page: page as number, slot: slot as number }
     : undefined;
-}
-
-/**
- * The shape a photo's place keeps on the page, whatever room the page gives it (a named one, or a
- * number for its width over its height), or `fill` for all the room, the photo cropped to fill it.
- */
-export type SlotShape = "landscape" | "portrait" | "square" | "fill" | number;
-
-/** Each kept shape's width over its height: 3:2, as the camera takes them, 2:3 turned, and 1:1. */
-const SHAPE_RATIO: Record<Exclude<SlotShape, "fill">, number> = {
-  landscape: 3 / 2,
-  portrait: 2 / 3,
-  square: 1,
-};
-
-/** The size of a place with shape in the room it's given, which is a size container. */
-function shapeStyle(shape: SlotShape): CSSProperties {
-  if (shape === "fill") return { width: "100%", height: "100%" };
-  const ratio = typeof shape === "number" ? shape : SHAPE_RATIO[shape];
-  return { width: `min(100cqw, ${ratio * 100}cqh)`, aspectRatio: ratio };
 }
 
 interface PhotoSlotProps {

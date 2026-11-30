@@ -1,7 +1,7 @@
-import type { Place } from "@/api/places";
 import type { ComboboxOption } from "@/components/ui/combobox";
 import { type LocationNames, type RegionType, winningName } from "@/lib/location-names";
-import { ancestors, notParentsOf } from "@/lib/place-hierarchy";
+import type { Place } from "@portfolio/lib/place-entries";
+import { ancestors, notParentsOf } from "@portfolio/lib/place-hierarchy";
 
 /**
  * Which places the Photo page's place menus list: those in the photo's city, or, when it has no

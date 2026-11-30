@@ -1,5 +1,5 @@
-import type { Localization, Place } from "@/api/places";
 import type { CombinedPhoto } from "@/lib/group-photos";
+import type { Localization, Place } from "@portfolio/lib/place-entries";
 
 /** A country or city, which can have other names. */
 export type RegionType = "country" | "state" | "city";

@@ -1,8 +1,8 @@
 import { CircleAlertIcon, LocateFixedIcon, LocateIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import type { Place } from "@/api/places";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { gpsSource, gpsText } from "@/lib/place-gps";
+import type { Place } from "@portfolio/lib/place-entries";
 import { count } from "@portfolio/lib/words";
 
 interface PlaceGpsCellProps {

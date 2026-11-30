@@ -1,8 +1,8 @@
 import type { BulkTagPhoto } from "@/api/bulk-tags";
 import type { ContactSheet } from "@/api/contact-sheets";
 import { type Group, albumTree } from "@/api/organize";
-import type { Place } from "@/api/places";
 import { photoWithTags as photoSection, sheetsBlock } from "@/lib/bulk-tag-prompt";
+import type { Place } from "@portfolio/lib/place-entries";
 
 /**
  * The genres the prompt offers, one "- Name: description" line each, a subgenre's indented under

@@ -1,8 +1,8 @@
 import type { CombinedPhoto } from "@/lib/group-photos";
-import { photoPixels } from "@/lib/photo-book-dpi";
 import { checkPrint, type PrintCheck, type PrintRating, RATING_TEXT } from "@/lib/print-quality";
 import { cn } from "@/lib/utils";
 import { printChoice } from "@/stores/printing";
+import { photoPixels } from "@portfolio/lib/photo-book-dpi";
 
 /** The colors of each rating's badge: green for excellent through red for poor. */
 const RATING_CLASS: Record<PrintRating, string> = {

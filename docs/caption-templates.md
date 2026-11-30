@@ -55,7 +55,7 @@ Each of `place`, `mainPlace`, `city`, `state` and `country` also has `…Local` 
 
 ## Smaller and italic text
 
-`<small>…</small>` around part of a template draws it at 80% of the size around it, and `<i>…</i>` draws it in italics; one inside the other is both, such as `<small><i>{places}</i></small>`. **Smaller** and **Italic** under the template's text box put them around what's selected. They're for the [Photo Book](photo-book.md)'s captions, on its pages and in its PDF, and for a caption typed over there; the Preview draws them too. Generate and the Instagram walkthrough leave them out, since a social media post's caption is plain text. A line that's smaller all through gets a line height to match, so its lines sit as close as larger text's. `<gap />`, a self-closing tag anywhere in a line, gives it a quarter line of room above it; **Space above** puts it at the start of the cursor's line. `<gap/>` and the older `<gap>` work too. It's a tag rather than a `{gap}` placeholder, since a placeholder no field is called would be empty and drop its line. A line whose placeholders are all empty is still left out with its marks (`apps/client-pipeline/src/lib/caption-styles.ts`).
+`<small>…</small>` around part of a template draws it at 80% of the size around it, and `<i>…</i>` draws it in italics; one inside the other is both, such as `<small><i>{places}</i></small>`. **Smaller** and **Italic** under the template's text box put them around what's selected. They're for the [Photo Book](photo-book.md)'s captions, on its pages and in its PDF, and for a caption typed over there; the Preview draws them too. Generate and the Instagram walkthrough leave them out, since a social media post's caption is plain text. A line that's smaller all through gets a line height to match, so its lines sit as close as larger text's. `<gap />`, a self-closing tag anywhere in a line, gives it a quarter line of room above it; **Space above** puts it at the start of the cursor's line. `<gap/>` and the older `<gap>` work too. It's a tag rather than a `{gap}` placeholder, since a placeholder no field is called would be empty and drop its line. A line whose placeholders are all empty is still left out with its marks (`apps/portfolio/src/lib/caption-styles.ts`).
 
 ## Keeping words together
 
@@ -64,13 +64,13 @@ A caption in the Photo Book wraps wherever its line runs out of room, which can 
 - **Keep together**, next to **Space above**, puts `<nobr>…</nobr>` around what's selected, such as `<nobr>ISO {iso}</nobr>`, so that part of the template, whatever it fills in with, never breaks.
 - **Never break**, in the **Names** card, lists values that never break wherever they show up in a caption, such as `San Francisco`, whichever placeholder or place name form wrote them.
 
-Each part kept together has its spaces swapped for non-breaking spaces and a word joiner put after each hyphen, the characters that tell a browser not to break a line there; the marks are left out. Korean, Chinese and Japanese need no space for a line to break, so a browser can split `대한민국` between any two of its letters: each of those letters gets a word joiner between it and the letters next to it, which keeps `대한민국` whole on the page and in the PDF. Generate and the Instagram walkthrough write them as plain spaces and hyphens again (`apps/client-pipeline/src/lib/caption-keep-together.ts`).
+Each part kept together has its spaces swapped for non-breaking spaces and a word joiner put after each hyphen, the characters that tell a browser not to break a line there; the marks are left out. Korean, Chinese and Japanese need no space for a line to break, so a browser can split `대한민국` between any two of its letters: each of those letters gets a word joiner between it and the letters next to it, which keeps `대한민국` whole on the page and in the PDF. Generate and the Instagram walkthrough write them as plain spaces and hyphens again (`apps/portfolio/src/lib/caption-keep-together.ts`).
 
 > **Frontend analogy:** it's `white-space: nowrap` on a few words, done with the `&nbsp;` and `&NoBreak;` characters so it survives in plain text and the PDF.
 
 ## US state abbreviations
 
-**Abbreviate US states**, in the **Names** card, writes each US state (and Washington, D.C.) in its standard two-letter abbreviation, such as `CA` for `California`, in every state placeholder (`{state}`, `{stateLocal}`, `{stateRomanized}`, `{stateLocalized}` and `{customState}`) and in the place name builder's forms, the Placeholders table's examples and the Preview included. A state that isn't a US state written out in full is left as it is (`apps/client-pipeline/src/lib/us-states.ts`).
+**Abbreviate US states**, in the **Names** card, writes each US state (and Washington, D.C.) in its standard two-letter abbreviation, such as `CA` for `California`, in every state placeholder (`{state}`, `{stateLocal}`, `{stateRomanized}`, `{stateLocalized}` and `{customState}`) and in the place name builder's forms, the Placeholders table's examples and the Preview included. A state that isn't a US state written out in full is left as it is (`apps/portfolio/src/lib/us-states.ts`).
 
 ## Place name builder
 
@@ -112,4 +112,4 @@ Each template is one file, `captions/<id>.json`, and **Commit** combines them in
 - **`noBreak`** is the values that never break, such as `["San Francisco"]`, up to 100, each up to 200 characters, saved trimmed without empty or repeated ones; left out while there are none.
 - **`stateAbbreviations`** is `true` when **Abbreviate US states** is on; left out while it's off.
 
-Filling templates in happens in the browser (`apps/client-pipeline/src/lib/caption-template.ts`, and `caption-place-form.ts` for the place name builder), so the backend only checks and saves the files.
+Filling templates in happens in the browser (`apps/portfolio/src/lib/caption-template.ts`, and `caption-place-form.ts` for the place name builder), so the backend only checks and saves the files.

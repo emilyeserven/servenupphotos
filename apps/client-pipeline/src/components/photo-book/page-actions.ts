@@ -2,6 +2,7 @@ import type { SocialPhoto } from "@/api/publish";
 import type { useCaptionFor, usePartsFor } from "@/components/photo-book/book-captions";
 import type { PageActions } from "@/components/photo-book/page-types";
 import type { usePlacesIndexFor } from "@/components/photo-book/use-places-index";
+import type { PageGuides } from "@/lib/photo-book-guides";
 import {
   type CustomLayout,
   type PageSide,
@@ -10,9 +11,13 @@ import {
   removePhoto,
   setCaption,
   setTitle,
-} from "@/lib/photo-book";
-import type { PageGuides } from "@/lib/photo-book-guides";
-import { setPageText, setPhotoPlaces, setTextColumns, setTextPlace } from "@/lib/photo-book-text";
+} from "@portfolio/lib/photo-book";
+import {
+  setPageText,
+  setPhotoPlaces,
+  setTextColumns,
+  setTextPlace,
+} from "@portfolio/lib/photo-book-text";
 
 /** What the page itself does to book, through update: its title, photos and captions, and a text page's text. */
 export function pageActions(

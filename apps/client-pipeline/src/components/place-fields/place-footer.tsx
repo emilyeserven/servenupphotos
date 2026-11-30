@@ -1,9 +1,9 @@
 import { ArrowUpDownIcon, FolderTreeIcon, PlusIcon } from "lucide-react";
-import type { PhotoPlace } from "@/api/places";
 import type { Places } from "@/components/place-fields/use-places";
 import { Button } from "@/components/ui/button";
-import { unrelatedPair } from "@/lib/place-hierarchy";
-import { needsSecondPlace, placePhrase } from "@/lib/place-joins";
+import type { PhotoPlace } from "@portfolio/lib/place-entries";
+import { unrelatedPair } from "@portfolio/lib/place-hierarchy";
+import { needsSecondPlace, placePhrase } from "@portfolio/lib/place-joins";
 
 /**
  * When two places are chosen and neither is in the other, offers to put the first in the second,

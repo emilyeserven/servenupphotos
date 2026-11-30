@@ -1,6 +1,6 @@
-import type { Place } from "@/api/places";
 import type { TripPoint, TripVisit, VisitKind } from "@/api/trip-lines";
 import { changedItem, withItem, type GapDraft } from "@/lib/trip-gaps";
+import type { Place } from "@portfolio/lib/place-entries";
 
 /** The sorts of place a visit can be, as the menu lists them. */
 export const VISIT_KINDS: { kind: VisitKind; label: string }[] = [

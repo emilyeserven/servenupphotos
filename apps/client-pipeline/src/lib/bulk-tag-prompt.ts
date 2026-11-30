@@ -1,10 +1,10 @@
 import type { BulkTagPhoto } from "@/api/bulk-tags";
 import type { ContactSheet, ContactSheetPhoto } from "@/api/contact-sheets";
-import type { Place } from "@/api/places";
 import { savedDetails, savedExifPlace } from "@/components/photo-details";
 import { lookAtPhotos, tileNote } from "@/lib/contact-sheets";
 import { knownLines } from "@/lib/location-prompt";
 import { TAG_RULES, type TagPromptLists, promptImageUrl, tagListsSection } from "@/lib/tag-prompt";
+import type { Place } from "@portfolio/lib/place-entries";
 
 /** The URL of the photo's full image, for when it has no Small or Medium version. */
 function fullImage(data: Record<string, unknown>): string {
