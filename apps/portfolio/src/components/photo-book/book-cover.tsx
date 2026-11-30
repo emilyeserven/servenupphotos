@@ -94,9 +94,12 @@ export function CoverSheet({ cover, sizes, guides = false }: CoverSheetProps) {
 export function FrontCoverPage({
   cover,
   widthInches,
+  titleTop = FRONT_INSETS.title,
 }: {
   cover: FullCover;
   widthInches: number | null;
+  /** How far the title's capitals are below the top, a share of the front's width; Vol. 3's 1% unless given. */
+  titleTop?: number;
 }) {
   const band = frontBandShare(widthInches);
   return (
@@ -112,7 +115,7 @@ export function FrontCoverPage({
         className="absolute inset-y-0 right-0"
         style={{ left: `${band}%`, containerType: "inline-size" }}
       >
-        <FrontWords cover={cover} />
+        <FrontWords cover={cover} titleTop={titleTop} />
       </div>
     </div>
   );
@@ -148,7 +151,13 @@ export function BackCoverPage({
  * them; the author and volume 5.65% tall, their baseline 4.2% above the bottom, the volume 3.5%
  * from the right.
  */
-function FrontWords({ cover }: { cover: FullCover }) {
+function FrontWords({
+  cover,
+  titleTop = FRONT_INSETS.title,
+}: {
+  cover: FullCover;
+  titleTop?: number;
+}) {
   return (
     <>
       <div
@@ -157,7 +166,7 @@ function FrontWords({ cover }: { cover: FullCover }) {
           ...TRIM,
           left: cqw(FRONT_INSETS.left),
           right: cqw(FRONT_INSETS.right),
-          top: cqw(FRONT_INSETS.title),
+          top: cqw(titleTop),
           fontSize: "17.5cqw",
           lineHeight: 1.2,
         }}

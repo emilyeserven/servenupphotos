@@ -125,6 +125,13 @@ const SAFE_INSET = 0.25;
  */
 export const FRONT_INSETS = { title: 0.01, left: 0.08, right: 0.035, bottom: 0.042 };
 
+/**
+ * How far below the top the portfolio's front cover puts the title's capitals, a share of the
+ * front's width: lower than the printed cover's 1%, so on a screen the title doesn't sit on the
+ * edge. The PDFs keep FRONT_INSETS.title.
+ */
+export const PORTFOLIO_TITLE_TOP = 0.06;
+
 /** What each of the front's insets is called in a warning. */
 const INSET_NAMES: Record<keyof typeof FRONT_INSETS, string> = {
   title: "The title's top",
