@@ -190,6 +190,8 @@ export interface PhotoBook {
   blurb?: BlurbSizes;
   /** True when the portfolio's Books page shows the book, set by **Show on portfolio** on its Info tab; absent while it doesn't. */
   portfolio?: boolean;
+  /** The Google Drive link the finished book downloads from, from its Info tab; absent while there's none. */
+  driveLink?: string;
 }
 
 /**

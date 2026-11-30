@@ -7,6 +7,7 @@ import { BookSettings, DeleteBookButton } from "@/components/photo-book/book-bar
 import { BudgetFields } from "@/components/photo-book/budget-fields";
 import { CameraNamesField } from "@/components/photo-book/camera-names-field";
 import { CaptionTitlesField } from "@/components/photo-book/caption-titles-field";
+import { DriveLinkField } from "@/components/photo-book/drive-link-field";
 import { LensPrefixesField } from "@/components/photo-book/lens-prefixes-field";
 import { PortfolioField } from "@/components/photo-book/portfolio-field";
 import { RefreshCaptions } from "@/components/photo-book/refresh-captions";
@@ -28,7 +29,7 @@ interface InfoTabProps {
 }
 
 /**
- * A book's Info tab: its name, the album its photos come from, its caption template and Refresh all
+ * A book's Info tab: its name, the album its photos come from, its caption template, its Google Drive link, Refresh all
  * captions, whether its captions have titles, its camera and lens names, its page size, its page budget, Blurb's sizes, whether its pages show
  * titles, and Remove book.
  */
@@ -44,6 +45,7 @@ export function InfoTab(props: InfoTabProps) {
         template={template}
         onChange={update}
       />
+      <DriveLinkField book={book} onChange={update} />
       <RefreshCaptions book={book} onChange={update} />
       <CaptionTitlesField book={book} onChange={update} />
       <CameraNamesField book={book} photos={photos} onChange={update} />

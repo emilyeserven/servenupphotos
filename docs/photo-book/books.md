@@ -1,10 +1,10 @@
 # Photo books and their Info tab
 
-**Photo Books** lists every book as a card, with the album its photos come from, how many pages are in the book (and how many more could be used), and how many photos are on them; each card opens the book's own page, as the Trips do. **New book** names and makes another (its ID is made from the name, as caption templates' are) and opens it. An old `/photo-book` link opens the list, or the book its `?book=<id>` names.
+**Photo Books** lists every book as a card, with the album its photos come from, how many pages are in the book (and how many more could be used), and how many photos are on them; each card opens the book's own page, as the Trips do. A book with a [Google Drive link](#google-drive-link) has **Download from Google Drive** under its card, which opens the link in a new tab. **New book** names and makes another (its ID is made from the name, as caption templates' are) and opens it. An old `/photo-book` link opens the list, or the book its `?book=<id>` names.
 
 On a book's page, **All photo books** goes back to the list. Under it, six tabs, each a page of its own with a line under the tabs saying what it's for:
 
-- **Info** (`/photo-books/<id>/info`): the book's name, album, caption template, page size, page budget and Blurb's sizes.
+- **Info** (`/photo-books/<id>/info`): the book's name, album, caption template, Google Drive link, page size, page budget and Blurb's sizes.
 - **Layouts** (`/photo-books/<id>/layouts`): trying out page layouts at the book's page size.
 - **Photo Pages** (`/photo-books/<id>/pages`, where the book opens): making photo pages that could be used, and linking them into spreads.
 - **Book** (`/photo-books/<id>/book`): putting the pages that will be used in order, adding other pages, and paging through the book.
@@ -30,3 +30,7 @@ On a book's page, **All photo books** goes back to the list. Under it, six tabs,
 **Portfolio**, **Show on portfolio**, off to start, puts the book on the portfolio's [Books page](../portfolio-books.md) once it's committed, drawn from the book's data as **Save as PDF** draws it. Changes to the book show there with the next Commit.
 
 **Page budget** sets a **Target** and a **Max** page count, each saved as it's typed; an empty box isn't set, and a target over the max isn't saved. They count printed pages: a spread is two, and other pages and the blank placeholder pages the Book tab adds count too. On **The book**, above the preview, a bar shows the pages in the book against them: the count, how many pages to go to (or past) each, the target marked on a bar that runs to the max, green once the target is reached and red with a warning past the max. A book with no budget shows none of it.
+
+## Google Drive link
+
+**Google Drive link** keeps where the finished book downloads from, such as its PDFs in a Drive folder shared with "Anyone with the link". Paste the link from Drive's **Share** dialog; it's saved when the box loses focus or Enter is pressed, and only once it's an `https` link on `drive.google.com`, `docs.google.com` or `drive.usercontent.google.com` (`lib/photo-book-drive.ts`, checked again by `validDriveLink` in `internal/github/photobooks_drive.go`), so a half-typed link never fails the save. Anything else says so under the box. **Open** beside it opens the saved link, and the Photo Books list links to it under the book's card. Emptying the box takes it off. The pipeline only keeps the link: it doesn't read the files in Drive or check they're shared.

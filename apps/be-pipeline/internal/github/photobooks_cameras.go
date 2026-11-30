@@ -41,3 +41,15 @@ func validCameraNames(names []PhotoBookCameraName) ([]PhotoBookCameraName, *Publ
 	}
 	return out, nil
 }
+
+// validPhotoBookCaptionNames checks b's lens prefixes and camera names, the
+// names its captions write differently, and sets them on out, or says why
+// they can't be saved.
+func validPhotoBookCaptionNames(b PhotoBook, out *PhotoBook) *PublishError {
+	var perr *PublishError
+	if out.LensPrefixes, perr = validLensPrefixes(b.LensPrefixes); perr != nil {
+		return perr
+	}
+	out.CameraNames, perr = validCameraNames(b.CameraNames)
+	return perr
+}

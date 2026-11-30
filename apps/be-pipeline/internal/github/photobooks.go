@@ -107,6 +107,10 @@ type PhotoBook struct {
 	// Portfolio is true when the portfolio's Books page shows the book, drawn
 	// from this file, set by **Show on portfolio** on its Info tab.
 	Portfolio bool `json:"portfolio,omitempty"`
+	// DriveLink is the Google Drive link the finished book downloads from,
+	// such as its PDFs shared from a Drive folder, set on its Info tab; ""
+	// while there's none.
+	DriveLink string `json:"driveLink,omitempty"`
 }
 
 // PhotoBookBudget is a book's page budget, counted in printed pages (a
@@ -231,10 +235,10 @@ func validPhotoBook(b PhotoBook) (PhotoBook, *PublishError) {
 	if out.HiddenLayouts, perr = validHiddenLayouts(b.HiddenLayouts); perr != nil {
 		return out, perr
 	}
-	if out.LensPrefixes, perr = validLensPrefixes(b.LensPrefixes); perr != nil {
+	if perr = validPhotoBookCaptionNames(b, &out); perr != nil {
 		return out, perr
 	}
-	if out.CameraNames, perr = validCameraNames(b.CameraNames); perr != nil {
+	if out.DriveLink, perr = validDriveLink(b.DriveLink); perr != nil {
 		return out, perr
 	}
 	if perr = validPhotoBookPrint(b, &out); perr != nil {
