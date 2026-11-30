@@ -1,10 +1,10 @@
 import { RotateCcwIcon } from "lucide-react";
 import { useRef, useState } from "react";
-import { CaptionRuns } from "@/components/caption-runs";
 import { useCaptionOverflow } from "@/components/photo-book/use-caption-overflow";
-import type { BookSlot } from "@/lib/photo-book";
-import { firstLine, titleAndRest } from "@/lib/photo-book-caption-titles";
 import { cn } from "@/lib/utils";
+import { CaptionRest, CaptionTitle } from "@portfolio/components/photo-book/caption-lines";
+import type { BookSlot } from "@portfolio/lib/photo-book";
+import { firstLine, titleAndRest } from "@portfolio/lib/photo-book-caption-titles";
 
 interface SlotCaptionProps {
   slot: BookSlot;
@@ -104,31 +104,6 @@ function CaptionText({ ref, text, over, onEdit }: CaptionTextProps) {
       <CaptionTitle title={title} rest={rest} />
       <CaptionRest rest={rest} titled={title !== ""} />
     </button>
-  );
-}
-
-/** The caption's first line, the photo's title, in bold; "Caption" while it's empty; none when it has no title. */
-function CaptionTitle({ title, rest }: { title: string; rest: string }) {
-  if (!title && rest) return null;
-  return (
-    <span className="block text-[3cqw] leading-tight font-bold">
-      {title ? <CaptionRuns text={title} /> : "Caption"}
-    </span>
-  );
-}
-
-/** The caption's lines under its title, or all of them when it has none, small; none when there are none. */
-function CaptionRest({ rest, titled }: { rest: string; titled: boolean }) {
-  if (!rest) return null;
-  return (
-    <span
-      className={cn(
-        "block text-[1.9cqw] leading-snug whitespace-pre-line",
-        titled && "mt-[0.3cqw]",
-      )}
-    >
-      <CaptionRuns text={rest} />
-    </span>
   );
 }
 

@@ -1,6 +1,6 @@
 import { ChevronRightIcon } from "lucide-react";
 import { useState } from "react";
-import { type Localization, type Place, type PlacesResponse } from "@/api/places";
+import { type PlacesResponse } from "@/api/places";
 import { ErrorNote } from "@/components/error-note";
 import { InferredPlaceList } from "@/components/inferred-place-list";
 import { NewRegionButton } from "@/components/new-region-button";
@@ -30,6 +30,7 @@ import {
 } from "@/lib/region-tree";
 import { cn } from "@/lib/utils";
 import { EmptyNote } from "@portfolio/components/empty-note";
+import { type Localization, type Place } from "@portfolio/lib/place-entries";
 
 /** Everything the Places list shows, worked out from the place files and the photos. */
 export interface RegionListData {

@@ -1,6 +1,6 @@
-import type { PageLayout, PhotoBook } from "@/lib/photo-book";
-import { everyLayoutChoice } from "@/lib/photo-book-layouts";
-import type { BookUnit } from "@/lib/photo-book-order";
+import type { PageLayout, PhotoBook } from "@portfolio/lib/photo-book";
+import { everyLayoutChoice } from "@portfolio/lib/photo-book-layouts";
+import type { BookUnit } from "@portfolio/lib/photo-book-order";
 
 /** A layout to filter pages by: its ID and what it's called. */
 export interface LayoutOption {

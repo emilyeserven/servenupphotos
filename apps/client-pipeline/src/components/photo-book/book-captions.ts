@@ -1,24 +1,28 @@
 import { useMemo } from "react";
 import { allOverrides } from "@/api/cameras";
-import { type CaptionTemplate, captionTemplates, defaultCaptionTemplate } from "@/api/captions";
+import { captionTemplates } from "@/api/captions";
 import { customLenses } from "@/api/lenses";
 import type { SocialPhoto } from "@/api/publish";
 import { overrideChanges } from "@/lib/camera-overrides";
-import { fillTemplate } from "@/lib/caption-place-form";
-import { captionLists, captionValues } from "@/lib/caption-template";
-import type { BookSlot, PhotoBook } from "@/lib/photo-book";
-import { withBookCameraName } from "@/lib/photo-book-cameras";
-import { bookCaption, templateHasTitle } from "@/lib/photo-book-caption-titles";
+import { PHOTO_BOOK_PLATFORM } from "@/lib/social-posts";
+import { currentData } from "@/lib/social-schedule";
+import { useChangedPhotoFiles, useCombinedData } from "@/stores/combined-data";
+import { defaultCaptionTemplate } from "@portfolio/lib/caption-place-form";
+import { type CaptionTemplate } from "@portfolio/lib/caption-place-form";
+import { captionLists } from "@portfolio/lib/caption-template";
+import type { BookSlot, PhotoBook } from "@portfolio/lib/photo-book";
 import {
   type LocationPart,
   captionLineParts,
   locationParts,
-  withHiddenParts,
-} from "@/lib/photo-book-hidden";
-import { withStrippedLens } from "@/lib/photo-book-lenses";
-import { PHOTO_BOOK_PLATFORM } from "@/lib/social-posts";
-import { currentData } from "@/lib/social-schedule";
-import { useChangedPhotoFiles, useCombinedData } from "@/stores/combined-data";
+} from "@portfolio/lib/photo-book-hidden";
+import {
+  type BookNames,
+  type TemplateCaption,
+  bookTemplate,
+  slotCaption,
+  templateCaption,
+} from "@portfolio/lib/photo-book-slot-caption";
 
 /**
  * The caption templates, and the one the book's captions are filled in with: the book's own, or
@@ -27,9 +31,9 @@ import { useChangedPhotoFiles, useCombinedData } from "@/stores/combined-data";
 export function useBookTemplate(book: PhotoBook | undefined) {
   const { data } = useCombinedData();
   const templates = captionTemplates(data);
-  const template =
-    templates.find((t) => t.id === book?.template) ??
-    defaultCaptionTemplate(templates, PHOTO_BOOK_PLATFORM.id);
+  const template = bookTemplate(templates, book, (all) =>
+    defaultCaptionTemplate(all, PHOTO_BOOK_PLATFORM.id),
+  );
   return { templates, template };
 }
 
@@ -51,20 +55,6 @@ export function usePhotoFields() {
   };
 }
 
-/** How a book's captions name cameras and lenses and whether they have titles, set on its Info tab. */
-type BookNames = Pick<PhotoBook, "cameraNames" | "lensPrefixes" | "noCaptionTitles">;
-
-/** A photo's fields with its camera called what the book calls it and its lens without its prefix. */
-function bookFields(fields: Record<string, unknown>, names: BookNames): Record<string, unknown> {
-  return withStrippedLens(withBookCameraName(fields, names.cameraNames), names.lensPrefixes);
-}
-
-/** A photo place's template caption, and whether it starts with the photo's title. */
-interface TemplateCaption {
-  text: string;
-  titled: boolean;
-}
-
 /**
  * The template filled in for each photo place from the photo's fields (see usePhotoFields), with its
  * camera and lens as the book names them (see bookFields) and without the parts of its location
@@ -81,10 +71,8 @@ function useTemplateCaption(
   const fieldsOf = usePhotoFields();
   return (slot: BookSlot): TemplateCaption => {
     const photo = photos.get(slot.photo);
-    if (!photo || !template) return { text: "", titled: false };
-    const fields = withHiddenParts(bookFields(fieldsOf(photo), names), slot.hidden);
-    const values = captionValues(fields, lists);
-    return { text: fillTemplate(template, values), titled: templateHasTitle(template, values) };
+    if (!photo) return { text: "", titled: false };
+    return templateCaption(fieldsOf(photo), slot, template, lists, names);
   };
 }
 
@@ -99,15 +87,7 @@ export function useCaptionFor(
   names: BookNames,
 ) {
   const filled = useTemplateCaption(photos, template, names);
-  return (slot: BookSlot): string => {
-    if (slot.caption !== null) return slot.caption;
-    const { text, titled } = filled(slot);
-    return bookCaption(text, {
-      titled,
-      hidden: slot.hidden,
-      noCaptionTitles: names.noCaptionTitles,
-    });
-  };
+  return (slot: BookSlot): string => slotCaption(slot, () => filled(slot), names.noCaptionTitles);
 }
 
 /**

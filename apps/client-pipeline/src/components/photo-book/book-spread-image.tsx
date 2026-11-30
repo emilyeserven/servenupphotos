@@ -10,14 +10,14 @@ import { pdfLook } from "@/components/photo-book/print-look";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { downloadBlob } from "@/lib/download-blob";
-import type { PhotoBook } from "@/lib/photo-book";
-import type { BookView } from "@/lib/photo-book-order";
 import { printSize } from "@/lib/photo-book-pdf";
 import {
   SPREAD_IMAGE_LONGEST,
   SPREAD_ROOT_ID,
   spreadImageName,
 } from "@/lib/photo-book-spread-image";
+import type { PhotoBook } from "@portfolio/lib/photo-book";
+import type { BookView } from "@portfolio/lib/photo-book-order";
 
 interface SpreadImageProps {
   book: PhotoBook;

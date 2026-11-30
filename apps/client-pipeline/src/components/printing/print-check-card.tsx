@@ -3,7 +3,6 @@ import { PrintRatingBadge, usePrintCheck } from "@/components/printing/print-rat
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { type CombinedPhoto, photoImage } from "@/lib/group-photos";
 import { offlineImageUrl } from "@/lib/offline-thumbnails";
-import { PRINT_DPI } from "@/lib/photo-book-dpi";
 import {
   type Dimensions,
   GOOD_PPI,
@@ -17,6 +16,7 @@ import {
 import { printPhotoName } from "@/lib/print-queue";
 import { cn } from "@/lib/utils";
 import { EmptyNote } from "@portfolio/components/empty-note";
+import { PRINT_DPI } from "@portfolio/lib/photo-book-dpi";
 
 /**
  * How clear the photo will be printed at the chosen size: its pixels per inch with a rating, a

@@ -2,17 +2,17 @@ import { Link } from "@tanstack/react-router";
 import { ImageIcon, PencilIcon } from "lucide-react";
 import type { SocialPhoto } from "@/api/publish";
 import type { PageLook } from "@/components/photo-book/page-actions";
-import { pageName } from "@/components/photo-book/page-types";
 import { SectionTitle } from "@/components/section-title";
-import { plainCaption } from "@/lib/caption-styles";
-import { type BookSlot, type PhotoBook, isOtherPage } from "@/lib/photo-book";
-import { firstLine } from "@/lib/photo-book-caption-titles";
-import { generatedKind, isGeneratedPage } from "@/lib/photo-book-generated";
-import { layoutName } from "@/lib/photo-book-layouts";
 import { type ListedPage, listedPages, photoCount } from "@/lib/photo-book-list";
-import { unitsInBook } from "@/lib/photo-book-order";
 import { photoName } from "@/lib/social-schedule";
 import { EmptyNote } from "@portfolio/components/empty-note";
+import { pageName } from "@portfolio/components/photo-book/page-parts";
+import { plainCaption } from "@portfolio/lib/caption-styles";
+import { type BookSlot, type PhotoBook, isOtherPage } from "@portfolio/lib/photo-book";
+import { firstLine } from "@portfolio/lib/photo-book-caption-titles";
+import { generatedKind, isGeneratedPage } from "@portfolio/lib/photo-book-generated";
+import { layoutName } from "@portfolio/lib/photo-book-layouts";
+import { unitsInBook } from "@portfolio/lib/photo-book-order";
 import { count } from "@portfolio/lib/words";
 
 /**

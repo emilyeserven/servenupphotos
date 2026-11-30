@@ -1,6 +1,5 @@
 import { PlusIcon } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
-import type { CaptionTemplate } from "@/api/captions";
 import type { CombinedData } from "@/api/photos";
 import { type FormExample, PlaceFormRow } from "@/components/caption-templates/place-form-row";
 import { PlaceReplacements } from "@/components/caption-templates/place-replacements";
@@ -8,6 +7,8 @@ import { shuffled } from "@/components/caption-templates/placeholder-list";
 import { photoLabel, previewPhotos } from "@/components/caption-templates/preview";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { EmptyNote } from "@portfolio/components/empty-note";
+import type { CaptionTemplate } from "@portfolio/lib/caption-place-form";
 import {
   NEW_FORM,
   type PlaceForm,
@@ -15,15 +16,14 @@ import {
   pickPlaceForm,
   replacePlaces,
   withPlaceholder,
-} from "@/lib/caption-place-form";
+} from "@portfolio/lib/caption-place-form";
 import {
   type CaptionValues,
   PLACE_FORM_PLACEHOLDERS,
   PLACEHOLDERS,
   captionLists,
   captionValues,
-} from "@/lib/caption-template";
-import { EmptyNote } from "@portfolio/components/empty-note";
+} from "@portfolio/lib/caption-template";
 import { count } from "@portfolio/lib/words";
 
 /** The first names of the placeholders about places, which the builder lists. */

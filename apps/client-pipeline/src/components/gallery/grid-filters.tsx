@@ -5,8 +5,6 @@ import type { InFlightFileRead } from "@/api/photos";
 import { type ViewerLikes, viewerLikes } from "@/api/viewer-likes";
 import { Card, CardContent } from "@/components/ui/card";
 import type { CombinedPhoto } from "@/lib/group-photos";
-import type { PhotoBook } from "@/lib/photo-book";
-import { photosInBook } from "@/lib/photo-book-order";
 import { readEntries } from "@/lib/smart-album-photos";
 import { editedData } from "@/lib/undecided";
 import { useCombinedData } from "@/stores/combined-data";
@@ -28,6 +26,8 @@ import {
 } from "@portfolio/lib/color-search";
 import type { BookRef } from "@portfolio/lib/in-book";
 import type { Liker } from "@portfolio/lib/liked-by";
+import type { PhotoBook } from "@portfolio/lib/photo-book";
+import { photosInBook } from "@portfolio/lib/photo-book-order";
 import {
   FILTER_KEYS,
   type PhotoFilters,

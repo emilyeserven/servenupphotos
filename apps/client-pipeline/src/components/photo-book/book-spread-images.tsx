@@ -10,10 +10,15 @@ import type { PageLook } from "@/components/photo-book/page-actions";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { downloadBlob } from "@/lib/download-blob";
-import type { PhotoBook } from "@/lib/photo-book";
-import { type BookUnit, type BookView, bookViews, printedPages } from "@/lib/photo-book-order";
 import { pdfProgressText } from "@/lib/photo-book-pdf";
 import { SPREAD_ROOT_ID, spreadImageName } from "@/lib/photo-book-spread-image";
+import type { PhotoBook } from "@portfolio/lib/photo-book";
+import {
+  type BookUnit,
+  type BookView,
+  bookViews,
+  printedPages,
+} from "@portfolio/lib/photo-book-order";
 
 interface SpreadImagesProps {
   book: PhotoBook;

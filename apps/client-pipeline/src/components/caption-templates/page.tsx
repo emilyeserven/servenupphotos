@@ -1,6 +1,6 @@
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { type CaptionTemplate, captionTemplates } from "@/api/captions";
+import { captionTemplates } from "@/api/captions";
 import type { CombinedData } from "@/api/photos";
 import { TemplateEditor } from "@/components/caption-templates/editor";
 import { GitHubGate } from "@/components/organize-page";
@@ -12,6 +12,7 @@ import { platformLabel } from "@/lib/social-posts";
 import { cn } from "@/lib/utils";
 import { useCombinedData } from "@/stores/combined-data";
 import { EmptyNote } from "@portfolio/components/empty-note";
+import { type CaptionTemplate } from "@portfolio/lib/caption-place-form";
 
 /** The Caption Templates page: the captions the Photo page's Generate writes for a social media post. */
 export function CaptionTemplatesPage() {

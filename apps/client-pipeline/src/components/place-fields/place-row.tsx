@@ -1,6 +1,5 @@
 import { XIcon } from "lucide-react";
 import { useState } from "react";
-import { BETWEEN, type Place, type PhotoPlace, RELATIONS } from "@/api/places";
 import { ErrorNote } from "@/components/error-note";
 import type { Places } from "@/components/place-fields/use-places";
 import { PlacesJoinWord } from "@/components/place-join-fields";
@@ -9,8 +8,9 @@ import type { PlaceMenu } from "@/components/place-scope";
 import { Button } from "@/components/ui/button";
 import { SingleCombobox } from "@/components/ui/single-combobox";
 import { inferredName } from "@/lib/inferred-places";
-import { isLocalized, isUnitedStates } from "@/lib/place-hierarchy";
 import { cn } from "@/lib/utils";
+import { BETWEEN, type Place, type PhotoPlace, RELATIONS } from "@portfolio/lib/place-entries";
+import { isLocalized, isUnitedStates } from "@portfolio/lib/place-hierarchy";
 
 interface PlaceRowProps {
   index: number;

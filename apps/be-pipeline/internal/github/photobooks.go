@@ -104,6 +104,9 @@ type PhotoBook struct {
 	// Blurb is the sizes of the PDFs **PDF for Blurb** makes, set on its
 	// Info tab; nil for a Large Landscape book of 78 pages.
 	Blurb *PhotoBookBlurb `json:"blurb,omitempty"`
+	// Portfolio is true when the portfolio's Books page shows the book, drawn
+	// from this file, set by **Show on portfolio** on its Info tab.
+	Portfolio bool `json:"portfolio,omitempty"`
 }
 
 // PhotoBookBudget is a book's page budget, counted in printed pages (a
@@ -207,7 +210,7 @@ func (c *Client) DeletePhotoBook(ctx context.Context, gh settings.GitHub, id str
 // and album trimmed, each page with as many slots as its layout holds, and
 // its order listing only its pages, each once.
 func validPhotoBook(b PhotoBook) (PhotoBook, *PublishError) {
-	out := PhotoBook{ID: strings.TrimSpace(b.ID), Name: strings.TrimSpace(b.Name), Template: strings.TrimSpace(b.Template), Album: strings.TrimSpace(b.Album), NoTitles: b.NoTitles, NoCaptionTitles: b.NoCaptionTitles}
+	out := PhotoBook{ID: strings.TrimSpace(b.ID), Name: strings.TrimSpace(b.Name), Template: strings.TrimSpace(b.Template), Album: strings.TrimSpace(b.Album), NoTitles: b.NoTitles, NoCaptionTitles: b.NoCaptionTitles, Portfolio: b.Portfolio}
 	if perr := validEntryID(PhotoBooks.Name, out.ID); perr != nil {
 		return out, perr
 	}

@@ -1,4 +1,4 @@
-import { relationLocalizationId, savedPlaces } from "@/api/places";
+import { relationLocalizationId, savedPlaces } from "@portfolio/lib/place-entries";
 import { textOf } from "@portfolio/lib/values";
 
 /** A photo's country and places, as relation words are counted from them. */

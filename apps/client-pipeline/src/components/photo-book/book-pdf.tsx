@@ -4,7 +4,6 @@ import { useState } from "react";
 import { createPortal } from "react-dom";
 import { bookPdfMutation, bookPdfProgressQuery } from "@/api/photo-books";
 import { ErrorNote } from "@/components/error-note";
-import { FrontCoverPage } from "@/components/photo-book/book-cover";
 import { BookPage } from "@/components/photo-book/book-page";
 import { NO_ACTIONS, type PageLook } from "@/components/photo-book/page-actions";
 import { pdfLook } from "@/components/photo-book/print-look";
@@ -12,10 +11,6 @@ import { PrintingContext } from "@/components/photo-book/printing";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { downloadBlob } from "@/lib/download-blob";
-import type { BookPage as Page, PageSide, PhotoBook } from "@/lib/photo-book";
-import { coverOf } from "@/lib/photo-book-cover";
-import { pageWidthInches } from "@/lib/photo-book-dpi";
-import { type BookUnit, isPlaceholder, printedPages } from "@/lib/photo-book-order";
 import {
   PRINT_ROOT_ID,
   absoluteSrcSet,
@@ -33,6 +28,11 @@ import {
   fontsUsedBy,
   withFontSrc,
 } from "@/lib/photo-book-pdf-fonts";
+import { FrontCoverPage } from "@portfolio/components/photo-book/book-cover";
+import type { BookPage as Page, PageSide, PhotoBook } from "@portfolio/lib/photo-book";
+import { coverOf } from "@portfolio/lib/photo-book-cover";
+import { pageWidthInches } from "@portfolio/lib/photo-book-dpi";
+import { type BookUnit, isPlaceholder, printedPages } from "@portfolio/lib/photo-book-order";
 
 /** No photo is marked as on another page in the PDF or a spread's image. */
 const NOT_REPEATED = new Map<string, number[]>();

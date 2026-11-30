@@ -3,7 +3,6 @@ import { unitName } from "@/components/photo-book/page-types";
 import { SectionTitle } from "@/components/section-title";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { type PhotoBook, isOtherPage } from "@/lib/photo-book";
 import {
   alternatesLabel,
   alternatesOf,
@@ -14,7 +13,8 @@ import {
   pickAlternate,
   showAlternates,
 } from "@/lib/photo-book-alternates";
-import { type BookUnit, bookUnits } from "@/lib/photo-book-order";
+import { type PhotoBook, isOtherPage } from "@portfolio/lib/photo-book";
+import { type BookUnit, bookUnits } from "@portfolio/lib/photo-book-order";
 
 interface AlternatesControlProps {
   unit: BookUnit;

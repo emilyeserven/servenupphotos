@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
 import {
-  type CaptionTemplate,
   captionTemplateId,
   deleteCaptionTemplateMutation,
   saveCaptionTemplateMutation,
@@ -15,9 +14,10 @@ import { EntryEditorButtons } from "@/components/entry-buttons";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { formConditions } from "@/lib/caption-place-form";
-import { STARTER_TEMPLATE } from "@/lib/caption-template";
 import { PHOTO_BOOK_PLATFORM, socialPlatforms } from "@/lib/social-posts";
+import { type CaptionTemplate } from "@portfolio/lib/caption-place-form";
+import { formConditions } from "@portfolio/lib/caption-place-form";
+import { STARTER_TEMPLATE } from "@portfolio/lib/caption-template";
 
 const NEW: CaptionTemplate = { id: "", name: "", platform: "", template: STARTER_TEMPLATE };
 

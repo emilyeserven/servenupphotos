@@ -1,8 +1,8 @@
 import type { BulkTagPhoto } from "@/api/bulk-tags";
 import type { MetaGroup } from "@/api/metainfo";
 import { type Group, albumTree, groupLabel } from "@/api/organize";
-import type { Place } from "@/api/places";
 import { photoBasics, savedTags } from "@/lib/bulk-tag-prompt";
+import type { Place } from "@portfolio/lib/place-entries";
 
 /** What the album prompt tells the LLM about: the albums to reuse, and the names that are taken. */
 export interface AlbumPromptLists {

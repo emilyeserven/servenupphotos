@@ -1,7 +1,7 @@
 import { ArrowDownToLineIcon, ItalicIcon, LinkIcon, TypeIcon } from "lucide-react";
 import type { RefObject } from "react";
 import { Button } from "@/components/ui/button";
-import { type TextMark, withGap, withMark } from "@/lib/caption-styles";
+import { type TextMark, withGap, withMark } from "@portfolio/lib/caption-styles";
 
 interface StyleButtonsProps {
   /** The template's text box, whose selection the buttons mark. */

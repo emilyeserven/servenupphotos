@@ -1,7 +1,5 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { CustomLayout, PhotoBook } from "@/lib/photo-book";
-import { layoutChoices } from "@/lib/photo-book-layouts";
 import {
   EMPTY_STANDARD,
   addStandard,
@@ -12,6 +10,8 @@ import {
   saveAsStandard,
   setHiddenEverywhere,
 } from "@/lib/photo-book-standard";
+import type { CustomLayout, PhotoBook } from "@portfolio/lib/photo-book";
+import { layoutChoices } from "@portfolio/lib/photo-book-layouts";
 
 /** A layout of the book's own. */
 const bigPair: CustomLayout = {

@@ -1,6 +1,5 @@
 import { Languages } from "lucide-react";
 import { useId, useState } from "react";
-import type { Localization } from "@/api/places";
 import type { TripVisit } from "@/api/trip-lines";
 import { FieldLabel } from "@/components/field-label";
 import { LOCALIZATION_HELP } from "@/components/localization-fields";
@@ -10,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { currentLists } from "@/lib/group-photos";
 import { hasStopNames } from "@/lib/trip-visits";
 import { useCombinedData } from "@/stores/combined-data";
+import type { Localization } from "@portfolio/lib/place-entries";
 
 /** The saved localization of the place with the ID, from the combined lists; none for no place. */
 function usePlaceLocalization(place: string | undefined): Localization | undefined {

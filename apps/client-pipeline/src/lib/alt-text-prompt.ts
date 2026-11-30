@@ -1,7 +1,7 @@
 import type { BulkTagPhoto } from "@/api/bulk-tags";
-import type { Place } from "@/api/places";
 import { ALT_TEXT_TARGET } from "@/lib/alt-text";
 import { photoWithTags as photoSection } from "@/lib/bulk-tag-prompt";
+import type { Place } from "@portfolio/lib/place-entries";
 
 /**
  * The prompt to paste into a chat with an LLM, asking for alt text for several photos at once, and

@@ -5,7 +5,7 @@ import {
   pickBulkPlacePhotosMutation,
 } from "@/api/bulk-places";
 import type { BulkTagPhoto } from "@/api/bulk-tags";
-import { type Place, placesQuery, readEntries } from "@/api/places";
+import { placesQuery, readEntries } from "@/api/places";
 import { BulkPlaceReview } from "@/components/bulk-places/bulk-place-review";
 import { NoPlaceFoundNote } from "@/components/bulk-places/no-place-found";
 import { CopyPromptButton, PickBar, usePhotoPick } from "@/components/bulk-tagging/pick-controls";
@@ -19,6 +19,7 @@ import { usePastedAnswer } from "@/hooks/use-pasted-answer";
 import { bulkPlacePrompt, parseBulkPlaceAnswer } from "@/lib/bulk-place-prompt";
 import { noPlacePaths, reviewBulkPlaces, unpickedNames } from "@/lib/bulk-places";
 import { useNoPlaceFoundStore } from "@/stores/no-place-found";
+import { type Place } from "@portfolio/lib/place-entries";
 
 /**
  * Bulk Places: picks up to the chosen number of related photos without places, copies one prompt

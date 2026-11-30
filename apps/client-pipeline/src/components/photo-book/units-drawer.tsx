@@ -14,12 +14,12 @@ import { UnitSheets } from "@/components/photo-book/unit-sheets";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useDropTarget } from "@/hooks/use-drop-target";
-import { isOtherPage } from "@/lib/photo-book";
-import type { GeneratedKind } from "@/lib/photo-book-generated";
 import type { LayoutOption } from "@/lib/photo-book-layout-filter";
-import type { BookUnit } from "@/lib/photo-book-order";
 import { cn } from "@/lib/utils";
 import { EmptyNote } from "@portfolio/components/empty-note";
+import { isOtherPage } from "@portfolio/lib/photo-book";
+import type { GeneratedKind } from "@portfolio/lib/photo-book-generated";
+import type { BookUnit } from "@portfolio/lib/photo-book-order";
 import { count } from "@portfolio/lib/words";
 
 interface UnitsDrawerProps {

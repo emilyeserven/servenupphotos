@@ -1,12 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { type ReactNode, useState } from "react";
-import {
-  type Place,
-  cacheSavedEntry,
-  placesQuery,
-  readEntries,
-  savePlaceMutation,
-} from "@/api/places";
+import { cacheSavedEntry, placesQuery, readEntries, savePlaceMutation } from "@/api/places";
 import { PromptCopyButton } from "@/components/edit-in-flight/prompt-copy-button";
 import { ErrorNote } from "@/components/error-note";
 import { PasteAnswer } from "@/components/paste-answer";
@@ -25,6 +19,7 @@ import {
   parseLocationAnswer,
   withLocation,
 } from "@/lib/location-prompt";
+import { type Place } from "@portfolio/lib/place-entries";
 
 interface LocationPromptProps {
   /** The public URL of the photo's version the prompt links to. */

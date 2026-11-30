@@ -1,0 +1,68 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowLeft } from "lucide-react";
+import { useCallback, useMemo } from "react";
+import { publishedBooks } from "virtual:published-books";
+import { BookViewer } from "@/components/book-viewer";
+import { SiteHomeLink } from "@/components/site-home-link";
+import { viewAt, viewerViews } from "@portfolio/lib/book-viewer-views";
+import { type PublishedBookFile } from "@portfolio/lib/published-book-files";
+import { publishedLook } from "@portfolio/lib/published-book-look";
+
+/** The Book viewer's address: which view it shows, 0 (the front cover) when left out. */
+interface BookSearch {
+  view?: number;
+}
+
+export const Route = createFileRoute("/books/$id")({
+  validateSearch: (search: Record<string, unknown>): BookSearch =>
+    search.view === undefined ? {} : { view: Number(search.view) },
+  component: BookPage,
+});
+
+/** One photo book's page: its name, then the book leafed through in the Book viewer. */
+function BookPage() {
+  const { id } = Route.useParams();
+  const { view } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const file = publishedBooks.find((b) => b.book.id === id);
+  const onAt = useCallback(
+    (at: number) => void navigate({ search: at === 0 ? {} : { view: at }, replace: true }),
+    [navigate],
+  );
+  return (
+    <div className="flex w-full flex-col gap-6 px-4 py-10 sm:px-6">
+      <header className="mx-auto w-full max-w-5xl">
+        <SiteHomeLink className="mb-2 block w-fit" />
+        <Link
+          to="/books"
+          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+        >
+          <ArrowLeft className="size-4" aria-hidden />
+          Books
+        </Link>
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight">
+          {file?.book.name ?? "No book"}
+        </h1>
+      </header>
+      {file ? (
+        <OpenBook file={file} view={view} onAt={onAt} />
+      ) : (
+        <p className="mx-auto w-full max-w-5xl text-muted-foreground">
+          There's no book with the ID {id} on the portfolio.
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** The book in the Book viewer, open at the address's view. */
+function OpenBook(props: {
+  file: PublishedBookFile;
+  view: number | undefined;
+  onAt: (at: number) => void;
+}) {
+  const { file, view, onAt } = props;
+  const look = useMemo(() => publishedLook(file), [file]);
+  const views = useMemo(() => viewerViews(look.book), [look]);
+  return <BookViewer look={look} views={views} at={viewAt(view, views.length)} onAt={onAt} />;
+}

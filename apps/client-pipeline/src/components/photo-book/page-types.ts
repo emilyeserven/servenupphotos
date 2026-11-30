@@ -1,11 +1,16 @@
 import type { ReactNode } from "react";
 import type { SocialPhoto } from "@/api/publish";
-import type { SlotShape } from "@/components/photo-book/page-slot";
-import type { CustomLayout, BookPage as Page, PageSide, SlotPlace } from "@/lib/photo-book";
-import type { GeneratedPage } from "@/lib/photo-book-generated";
 import type { PageGuides } from "@/lib/photo-book-guides";
-import type { IndexEntry } from "@/lib/photo-book-places-index";
-import type { TextPlace } from "@/lib/photo-book-text";
+import { pageName } from "@portfolio/components/photo-book/page-parts";
+import type {
+  CustomLayout,
+  BookPage as Page,
+  PageSide,
+  SlotPlace,
+} from "@portfolio/lib/photo-book";
+import type { GeneratedPage } from "@portfolio/lib/photo-book-generated";
+import type { IndexEntry } from "@portfolio/lib/photo-book-places-index";
+import type { TextPlace } from "@portfolio/lib/photo-book-text";
 
 /** What the page itself can do to its book: its title, photos and captions, and a text page's text. */
 export interface PageActions {
@@ -58,20 +63,7 @@ export interface BookPageProps {
   printOffsets?: boolean;
 }
 
-/** What a page is called: the name it was given, or "Untitled page". */
-export function pageName(page: Page): string {
-  return page.name?.trim() || "Untitled page";
-}
-
 /** What a page or spread is called: its page's name, or its two pages' names joined. */
 export function unitName(unit: { pages: Page[] }): string {
   return unit.pages.map(pageName).join(" + ");
-}
-
-/** Draws the page's photo places and captions, by their place on the page, and its title. */
-export interface PageParts {
-  /** The page's title, typed on the page; nothing for a page without one. */
-  title: ReactNode;
-  slot: (i: number, shape: SlotShape, className?: string) => ReactNode;
-  caption: (i: number, className?: string) => ReactNode;
 }

@@ -6,8 +6,6 @@ import { SaveState } from "@/components/save-state";
 import { SectionTitle } from "@/components/section-title";
 import { Button } from "@/components/ui/button";
 import { useDelayedDraft } from "@/hooks/use-delayed-draft";
-import type { BuiltInLayout, CustomLayout, PhotoBook } from "@/lib/photo-book";
-import { describeLook } from "@/lib/photo-book-layouts";
 import {
   type StandardLayouts,
   copyOf,
@@ -18,6 +16,8 @@ import {
 } from "@/lib/photo-book-standard";
 import { askFirst } from "@/stores/confirm";
 import { EmptyNote } from "@portfolio/components/empty-note";
+import type { BuiltInLayout, CustomLayout, PhotoBook } from "@portfolio/lib/photo-book";
+import { describeLook } from "@portfolio/lib/photo-book-layouts";
 
 /** What the Layouts tab selects a standard layout by, so it isn't mixed up with the book's own. */
 const STANDARD_PREFIX = "standard:";

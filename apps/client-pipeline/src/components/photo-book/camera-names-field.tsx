@@ -1,9 +1,9 @@
 import type { SocialPhoto } from "@/api/publish";
 import { BookNameRow } from "@/components/photo-book/book-name-row";
 import { useBookNames } from "@/components/photo-book/book-names";
-import type { PhotoBook } from "@/lib/photo-book";
-import { cameraNameNote, withCameraName } from "@/lib/photo-book-cameras";
 import { EmptyNote } from "@portfolio/components/empty-note";
+import type { PhotoBook } from "@portfolio/lib/photo-book";
+import { cameraNameNote, withCameraName } from "@portfolio/lib/photo-book-cameras";
 
 /**
  * **Camera names** on a book's Info tab: each camera of the photos on its pages, with what the

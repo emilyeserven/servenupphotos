@@ -1,12 +1,12 @@
 import { useMemo } from "react";
 import type { SocialPhoto } from "@/api/publish";
 import { usePhotoFields } from "@/components/photo-book/book-captions";
-import { captionLists } from "@/lib/caption-template";
-import type { PhotoBook } from "@/lib/photo-book";
-import type { GeneratedPage } from "@/lib/photo-book-generated";
-import { bookSlots } from "@/lib/photo-book-order";
-import { type IndexEntry, placesIndex } from "@/lib/photo-book-places-index";
 import { useCombinedData } from "@/stores/combined-data";
+import { captionLists } from "@portfolio/lib/caption-template";
+import type { PhotoBook } from "@portfolio/lib/photo-book";
+import type { GeneratedPage } from "@portfolio/lib/photo-book-generated";
+import { bookSlots } from "@portfolio/lib/photo-book-order";
+import { type IndexEntry, placesIndex } from "@portfolio/lib/photo-book-places-index";
 
 /**
  * The Places Index a generated page shows, from the photos on the pages in the book, in its order,

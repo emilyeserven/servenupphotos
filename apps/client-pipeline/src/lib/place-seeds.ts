@@ -1,14 +1,14 @@
 import type { CombinedData } from "@/api/photos";
+import { type CombinedPhoto, currentPhotos } from "@/lib/group-photos";
+import { photoGpsSource } from "@/lib/photo-map";
+import { relationUses } from "@/lib/relation-uses";
 import {
   type Localization,
   type LocalizationType,
   localizationId,
   type Place,
   savedPlaces,
-} from "@/api/places";
-import { type CombinedPhoto, currentPhotos } from "@/lib/group-photos";
-import { photoGpsSource } from "@/lib/photo-map";
-import { relationUses } from "@/lib/relation-uses";
+} from "@portfolio/lib/place-entries";
 import { textOf } from "@portfolio/lib/values";
 
 /** One country, city, place or relation word to localize, with how many photos list it. */

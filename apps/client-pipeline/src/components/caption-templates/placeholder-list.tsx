@@ -1,6 +1,5 @@
 import { ShuffleIcon } from "lucide-react";
 import { useState } from "react";
-import type { CaptionTemplate } from "@/api/captions";
 import type { CombinedData } from "@/api/photos";
 import { photoLabel, previewPhotos } from "@/components/caption-templates/preview";
 import { Button } from "@/components/ui/button";
@@ -13,13 +12,14 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { templateValues } from "@/lib/caption-place-form";
+import type { CaptionTemplate } from "@portfolio/lib/caption-place-form";
+import { templateValues } from "@portfolio/lib/caption-place-form";
 import {
   type CaptionValues,
   PLACEHOLDERS,
   captionLists,
   captionValues,
-} from "@/lib/caption-template";
+} from "@portfolio/lib/caption-template";
 
 /** Another index than current, picked at random out of count; current when there's no other. */
 export function shuffled(current: number, count: number): number {

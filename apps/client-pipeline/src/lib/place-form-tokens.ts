@@ -1,4 +1,4 @@
-import { type CaptionValues, placeholderValue } from "@/lib/caption-template";
+import { type CaptionValues, placeholderValue } from "@portfolio/lib/caption-template";
 
 /** A piece of a place name form as the builder draws it: typed text, or a placeholder's value. */
 export type FormToken =

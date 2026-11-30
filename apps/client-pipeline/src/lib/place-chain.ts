@@ -1,4 +1,4 @@
-import type { Place } from "@/api/places";
+import type { Place } from "@portfolio/lib/place-entries";
 
 /**
  * The place, then each place above it, nearest first, stopping before one comes around again

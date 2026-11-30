@@ -2,13 +2,14 @@ import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { LocateFixedIcon, LocateIcon, LocateOffIcon, MapPinIcon, XIcon } from "lucide-react";
 import type { PublishedFile } from "@/api/photos";
-import { type Place, placesQuery, readEntries, savedPlaces } from "@/api/places";
+import { placesQuery, readEntries } from "@/api/places";
 import { FilterToggle, type ToggleChoices } from "@/components/photo-filter-bar";
 import type { CombinedPhoto } from "@/lib/group-photos";
 import { type PhotoGpsSource, photoGpsSource } from "@/lib/photo-map";
 import { editedData } from "@/lib/undecided";
 import { cn } from "@/lib/utils";
 import { type LocalEdit, useLocalEditsStore } from "@/stores/local-edits";
+import { type Place, savedPlaces } from "@portfolio/lib/place-entries";
 
 /**
  * Where the photos with the Gallery's place get their spot on the map: their own GPS position, a

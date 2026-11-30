@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { PhotoBook } from "@/lib/photo-book";
 import {
   alternateLetters,
   alternatesLabel,
@@ -13,7 +12,14 @@ import {
   pickAlternate,
   showAlternates,
 } from "@/lib/photo-book-alternates";
-import { addPage, addToBook, bookOrder, bookUnits, setLinkNext } from "@/lib/photo-book-order";
+import type { PhotoBook } from "@portfolio/lib/photo-book";
+import {
+  addPage,
+  addToBook,
+  bookOrder,
+  bookUnits,
+  setLinkNext,
+} from "@portfolio/lib/photo-book-order";
 
 /** A book with four full pages, page-1 and page-2 in it. */
 const book = (): PhotoBook => {

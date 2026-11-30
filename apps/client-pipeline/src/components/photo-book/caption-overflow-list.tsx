@@ -1,10 +1,10 @@
 import { TriangleAlertIcon } from "lucide-react";
 import type { PageLook } from "@/components/photo-book/page-actions";
-import { pageName } from "@/components/photo-book/page-types";
 import { overflowingCaptions } from "@/lib/caption-overflow";
-import type { PhotoBook } from "@/lib/photo-book";
 import { photoName } from "@/lib/social-schedule";
 import { useCaptionOverflowStore } from "@/stores/caption-overflow";
+import { pageName } from "@portfolio/components/photo-book/page-parts";
+import type { PhotoBook } from "@portfolio/lib/photo-book";
 import { count } from "@portfolio/lib/words";
 
 interface CaptionOverflowListProps {

@@ -1,6 +1,7 @@
-import { entryId, type Place } from "@/api/places";
 import type { ComboboxOption } from "@/components/ui/combobox";
 import type { CombinedPhoto } from "@/lib/group-photos";
+import { entryId } from "@portfolio/lib/entry-ids";
+import { type Place } from "@portfolio/lib/place-entries";
 
 /**
  * A place name written on two or more photos (their old free-text place name) that isn't a saved

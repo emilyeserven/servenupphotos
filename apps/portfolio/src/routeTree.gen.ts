@@ -25,6 +25,8 @@ import { Route as TagsRouteImport } from './routes/tags'
 import { Route as TimelineRouteImport } from './routes/timeline'
 import { Route as AlbumsIndexRouteImport } from './routes/albums.index'
 import { Route as AlbumsIdRouteImport } from './routes/albums.$id'
+import { Route as BooksIndexRouteImport } from './routes/books.index'
+import { Route as BooksIdRouteImport } from './routes/books.$id'
 import { Route as MapsAllRouteImport } from './routes/maps.all'
 import { Route as PhotosIdRouteImport } from './routes/photos.$id'
 import { Route as AlbumsTripsIdRouteImport } from './routes/albums.trips.$id'
@@ -110,6 +112,16 @@ const AlbumsIdRoute = AlbumsIdRouteImport.update({
   path: '/albums/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BooksIndexRoute = BooksIndexRouteImport.update({
+  id: '/books/',
+  path: '/books/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BooksIdRoute = BooksIdRouteImport.update({
+  id: '/books/$id',
+  path: '/books/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MapsAllRoute = MapsAllRouteImport.update({
   id: '/maps/all',
   path: '/maps/all',
@@ -147,9 +159,11 @@ export interface FileRoutesByFullPath {
   '/tags': typeof TagsRoute
   '/timeline': typeof TimelineRoute
   '/albums/$id': typeof AlbumsIdRoute
+  '/books/$id': typeof BooksIdRoute
   '/maps/all': typeof MapsAllRoute
   '/photos/$id': typeof PhotosIdRoute
   '/albums/': typeof AlbumsIndexRoute
+  '/books/': typeof BooksIndexRoute
   '/albums/trips/$id': typeof AlbumsTripsIdRoute
   '/maps/$kind/$slug': typeof MapsKindSlugRoute
 }
@@ -169,9 +183,11 @@ export interface FileRoutesByTo {
   '/tags': typeof TagsRoute
   '/timeline': typeof TimelineRoute
   '/albums/$id': typeof AlbumsIdRoute
+  '/books/$id': typeof BooksIdRoute
   '/maps/all': typeof MapsAllRoute
   '/photos/$id': typeof PhotosIdRoute
   '/albums': typeof AlbumsIndexRoute
+  '/books': typeof BooksIndexRoute
   '/albums/trips/$id': typeof AlbumsTripsIdRoute
   '/maps/$kind/$slug': typeof MapsKindSlugRoute
 }
@@ -192,9 +208,11 @@ export interface FileRoutesById {
   '/tags': typeof TagsRoute
   '/timeline': typeof TimelineRoute
   '/albums/$id': typeof AlbumsIdRoute
+  '/books/$id': typeof BooksIdRoute
   '/maps/all': typeof MapsAllRoute
   '/photos/$id': typeof PhotosIdRoute
   '/albums/': typeof AlbumsIndexRoute
+  '/books/': typeof BooksIndexRoute
   '/albums/trips/$id': typeof AlbumsTripsIdRoute
   '/maps/$kind/$slug': typeof MapsKindSlugRoute
 }
@@ -216,9 +234,11 @@ export interface FileRouteTypes {
     | '/tags'
     | '/timeline'
     | '/albums/$id'
+    | '/books/$id'
     | '/maps/all'
     | '/photos/$id'
     | '/albums/'
+    | '/books/'
     | '/albums/trips/$id'
     | '/maps/$kind/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -238,9 +258,11 @@ export interface FileRouteTypes {
     | '/tags'
     | '/timeline'
     | '/albums/$id'
+    | '/books/$id'
     | '/maps/all'
     | '/photos/$id'
     | '/albums'
+    | '/books'
     | '/albums/trips/$id'
     | '/maps/$kind/$slug'
   id:
@@ -260,9 +282,11 @@ export interface FileRouteTypes {
     | '/tags'
     | '/timeline'
     | '/albums/$id'
+    | '/books/$id'
     | '/maps/all'
     | '/photos/$id'
     | '/albums/'
+    | '/books/'
     | '/albums/trips/$id'
     | '/maps/$kind/$slug'
   fileRoutesById: FileRoutesById
@@ -283,9 +307,11 @@ export interface RootRouteChildren {
   TagsRoute: typeof TagsRoute
   TimelineRoute: typeof TimelineRoute
   AlbumsIdRoute: typeof AlbumsIdRoute
+  BooksIdRoute: typeof BooksIdRoute
   MapsAllRoute: typeof MapsAllRoute
   PhotosIdRoute: typeof PhotosIdRoute
   AlbumsIndexRoute: typeof AlbumsIndexRoute
+  BooksIndexRoute: typeof BooksIndexRoute
   AlbumsTripsIdRoute: typeof AlbumsTripsIdRoute
   MapsKindSlugRoute: typeof MapsKindSlugRoute
 }
@@ -404,6 +430,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AlbumsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/books/': {
+      id: '/books/'
+      path: '/books'
+      fullPath: '/books/'
+      preLoaderRoute: typeof BooksIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/books/$id': {
+      id: '/books/$id'
+      path: '/books/$id'
+      fullPath: '/books/$id'
+      preLoaderRoute: typeof BooksIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/maps/all': {
       id: '/maps/all'
       path: '/maps/all'
@@ -451,9 +491,11 @@ const rootRouteChildren: RootRouteChildren = {
   TagsRoute: TagsRoute,
   TimelineRoute: TimelineRoute,
   AlbumsIdRoute: AlbumsIdRoute,
+  BooksIdRoute: BooksIdRoute,
   MapsAllRoute: MapsAllRoute,
   PhotosIdRoute: PhotosIdRoute,
   AlbumsIndexRoute: AlbumsIndexRoute,
+  BooksIndexRoute: BooksIndexRoute,
   AlbumsTripsIdRoute: AlbumsTripsIdRoute,
   MapsKindSlugRoute: MapsKindSlugRoute,
 }

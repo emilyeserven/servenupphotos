@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { BoxSize } from "@/lib/photo-book-image";
+import type { BoxSize } from "@portfolio/lib/photo-book-image";
 
 /** True inside the pages drawn for **Save as PDF**, which ask for sharper photos. */
 export const PrintingContext = createContext(false);

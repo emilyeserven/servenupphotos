@@ -1,8 +1,8 @@
 import type { AlbumSuggestions } from "@/api/album-suggestions";
 import type { Group } from "@/api/organize";
 import { type BookImport, importedBook, importedPhotos } from "@/lib/book-import";
-import type { PhotoBook } from "@/lib/photo-book";
 import { albumFor } from "@/lib/shared-likes";
+import type { PhotoBook } from "@portfolio/lib/photo-book";
 
 /** What the review chose: the name for the album and book, and whether the album starts hidden. */
 export interface ImportChoices {

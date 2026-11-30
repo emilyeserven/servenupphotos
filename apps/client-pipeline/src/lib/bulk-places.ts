@@ -1,12 +1,13 @@
 import type { BulkPlaces, BulkPlacesPhoto } from "@/api/bulk-places";
 import type { BulkTagPhoto } from "@/api/bulk-tags";
-import { type PhotoPlace, type Place, entryId } from "@/api/places";
 import type { PastedPhotoPlace } from "@/lib/bulk-place-prompt";
 import { type MapSearch, googleMapsUrl, placeSearch } from "@/lib/google-maps";
 import { findPlace, newPlace } from "@/lib/location-prompt";
 import { matchName } from "@/lib/pasted-json";
 import { gpsText, writtenPosition } from "@/lib/place-gps";
-import { placeCity, withParent } from "@/lib/place-hierarchy";
+import { entryId } from "@portfolio/lib/entry-ids";
+import { type PhotoPlace, type Place } from "@portfolio/lib/place-entries";
+import { placeCity, withParent } from "@portfolio/lib/place-hierarchy";
 
 /** What the pasted answer gives one picked photo. */
 export interface BulkPlacePlan {

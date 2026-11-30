@@ -1,6 +1,5 @@
 import { CopyPlus, ExternalLink, MapPinPlus, Trash2 } from "lucide-react";
 import { useState } from "react";
-import type { Place } from "@/api/places";
 import type { TripPoint, TripVisit, VisitKind } from "@/api/trip-lines";
 import { CasualPhotos, useClearCasual } from "@/components/trip-lines/casual-photos";
 import { StationStopAdder } from "@/components/trip-lines/station-stop-adder";
@@ -24,6 +23,7 @@ import {
   withVisit,
 } from "@/lib/trip-visits";
 import { useCombinedData } from "@/stores/combined-data";
+import type { Place } from "@portfolio/lib/place-entries";
 
 interface VisitsProps {
   day: TripDay;
