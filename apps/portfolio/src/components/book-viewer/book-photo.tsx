@@ -48,7 +48,7 @@ export function BookPhoto({ photo, alt, shape, className }: BookPhotoProps) {
       <div
         {...{ [PHOTO_BOX_ATTRIBUTE]: "" }}
         style={shapeStyle(shape)}
-        className={cn("overflow-hidden rounded-sm", photo && "bg-neutral-800")}
+        className={cn("overflow-hidden", photo && "bg-neutral-800")}
       >
         {photo && <PlacedImage photo={photo} alt={alt} />}
       </div>
