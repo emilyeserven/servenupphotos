@@ -17,6 +17,14 @@ When a step fails, the row says why and **Retry** picks up from that step: a pho
 
 > **Frontend analogy:** it's a download manager's queue. Every file is a row with its own progress and its own retry button, but only one downloads at a time, and a failed one doesn't hold up the rest.
 
+## From Google Drive
+
+Under the drop zone, **From Google Drive** takes the link of a Drive folder or a single photo, copied from Drive's **Share** dialog with General access set to **Anyone with the link**. **Download** reads the link (`GET /api/photos/drive?link=…`), then downloads each JPEG through the pipeline (`GET /api/photos/drive/{id}`), one at a time, and adds it to the queue as soon as it's down, where it goes through the same four steps as a dropped photo. Only the JPEGs directly in the folder are read: other files and folders inside it are left out and named under the box. A line under the box says how far it has got ("Downloading 2 of 12 photos from Google Drive…"), and a photo Drive wouldn't send is listed with why. The downloads are kept in `stores/drive-import.ts`, not on the page, so they carry on when the modal closes.
+
+The backend (`internal/gdrive`) needs no Google account or API key. It lists a folder from Drive's embedded folder view (`drive.google.com/embeddedfolderview?id=…`, the plain page Drive serves to show a shared folder inside another site) and downloads each file from `drive.usercontent.google.com/download`. A folder or file that isn't shared comes back as Drive's sign-in page, and the pipeline answers "Google Drive didn't share it" with how to share it. The embedded view isn't a documented Google API, so if Drive changes it, listing a folder stops working while single-photo links keep going. The BFF waits up to 3 minutes for each photo ([BFF timeouts](bff-timeouts.md)).
+
+> **Frontend analogy:** the browser can't `fetch()` from Drive itself, since Drive doesn't send CORS headers, so the Go backend is a small proxy: like a dev server's `/api` proxy, it fetches the file server-side and hands the bytes back from the pipeline's own origin, where the page turns them into a `File` just like one dropped from the desktop.
+
 ## The upload queue
 
 Bulk Upload's queue is the app's one upload queue. The Photo page's **Upload & save** button (next to Upload to R2 and Save, until the photo is uploaded there) hands the analyzed photo to it with its title and other details, its square, albums and tags, and the queue uploads it and saves its JSON while you go on to other pages. Changes made on the Photo page after that aren't saved with it; change it afterward with Edit. While the queue has anything in it, the Dashboard shows it, with the same rows and buttons.

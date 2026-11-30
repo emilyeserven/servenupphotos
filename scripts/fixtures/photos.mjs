@@ -220,6 +220,24 @@ export function photosFixtures() {
       },
     },
     "GET /api/photos/combined/status": { state: "synced", headSha: PULL_REQUEST.headSha },
+    "GET /api/photos/drive": {
+      files: [
+        { id: "1dscf4800", name: "DSCF4800.jpg" },
+        { id: "1dscf4901", name: "DSCF4901.jpg" },
+        { id: "1dscf5012", name: "DSCF5012.jpg" },
+      ],
+      skipped: ["notes.txt", "Raw (folder)"],
+    },
+    // A photo from Google Drive. `pnpm shot` can only answer JSON, which the queue reads as the
+    // photo's bytes; its analysis comes from the POST /api/exif fixture as for a dropped photo.
+    "GET /api/photos/drive/1dscf4800": {},
+    "GET /api/photos/drive/1dscf4901": {},
+    "GET /api/photos/drive/1dscf5012": {
+      status: 403,
+      body: {
+        message: "Google Drive is limiting downloads of this file for now. Try again later.",
+      },
+    },
     "POST /api/upload": uploadAnswer("photos/0a1b2c3d4e5f-dscf3104.jpg"),
     "POST /api/photos/all-photos/check": {
       sources: [
