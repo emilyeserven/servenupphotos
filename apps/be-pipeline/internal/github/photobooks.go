@@ -232,10 +232,7 @@ func validPhotoBook(b PhotoBook) (PhotoBook, *PublishError) {
 	if out.HiddenLayouts, perr = validHiddenLayouts(b.HiddenLayouts); perr != nil {
 		return out, perr
 	}
-	if out.LensPrefixes, perr = validLensPrefixes(b.LensPrefixes); perr != nil {
-		return out, perr
-	}
-	if out.CameraNames, perr = validCameraNames(b.CameraNames); perr != nil {
+	if perr = validPhotoBookCaptionNames(b, &out); perr != nil {
 		return out, perr
 	}
 	if out.DriveLink, perr = validDriveLink(b.DriveLink); perr != nil {
