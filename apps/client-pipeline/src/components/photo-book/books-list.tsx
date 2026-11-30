@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ImportIcon, PlusIcon } from "lucide-react";
+import { DownloadIcon, ImportIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { photoBooks } from "@/api/photo-books";
 import type { CombinedData } from "@/api/photos";
@@ -15,7 +15,10 @@ import { useCombinedData } from "@/stores/combined-data";
 import { EmptyNote } from "@portfolio/components/empty-note";
 import { count } from "@portfolio/lib/words";
 
-/** The Photo Books page's content: every photo book, each linking to its own page, and New book. */
+/**
+ * The Photo Books page's content: every photo book, each linking to its own page and, when it has
+ * one, to where it downloads from on Google Drive, and New book.
+ */
 export function PhotoBooksList() {
   const combined = useCombinedData();
   return (
@@ -57,8 +60,19 @@ function Books({ data }: { data: CombinedData }) {
       {books.length === 0 && <EmptyNote>No photo books yet.</EmptyNote>}
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {books.map((book) => (
-          <li key={book.id}>
+          <li key={book.id} className="flex flex-col gap-1">
             <BookCard book={book} albums={albums} />
+            {book.driveLink && (
+              <a
+                href={book.driveLink}
+                target="_blank"
+                rel="noreferrer"
+                className="text-muted-foreground hover:text-foreground flex items-center gap-1 self-start px-1 text-xs underline underline-offset-4"
+              >
+                <DownloadIcon className="size-3" aria-hidden />
+                Download from Google Drive
+              </a>
+            )}
           </li>
         ))}
       </ul>
@@ -87,7 +101,7 @@ function BookCard({ book, albums }: { book: PhotoBook; albums: BookAlbum[] }) {
     <Link
       to="/photo-books/$id"
       params={{ id: book.id }}
-      className="hover:ring-ring block h-full rounded-xl hover:ring-2"
+      className="hover:ring-ring block flex-1 rounded-xl hover:ring-2"
     >
       <Card className="h-full">
         <CardHeader>

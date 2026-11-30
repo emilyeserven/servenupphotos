@@ -188,6 +188,8 @@ export interface PhotoBook {
   cover?: BookCover;
   /** The sizes **PDF for Blurb** makes its PDFs at, from its Info tab; absent for Blurb's 78-page Large Landscape book. */
   blurb?: BlurbSizes;
+  /** The Google Drive link the finished book downloads from, from its Info tab; absent while there's none. */
+  driveLink?: string;
 }
 
 /**
