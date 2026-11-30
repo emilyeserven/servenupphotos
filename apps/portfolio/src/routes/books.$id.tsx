@@ -19,7 +19,10 @@ export const Route = createFileRoute("/books/$id")({
   component: BookPage,
 });
 
-/** One photo book's page: its name, then the book leafed through in the Book viewer. */
+/**
+ * One photo book's page: its name, then the book leafed through in the Book viewer, on an
+ * off-white backdrop in light mode and an off-black one in dark mode, as a table under a book.
+ */
 function BookPage() {
   const { id } = Route.useParams();
   const { view } = Route.useSearch();
@@ -30,7 +33,7 @@ function BookPage() {
     [navigate],
   );
   return (
-    <div className="flex w-full flex-col gap-6 px-4 py-10 sm:px-6">
+    <div className="flex min-h-svh w-full flex-col gap-6 bg-[#f4f1ea] px-4 py-10 sm:px-6 dark:bg-[#1b1a18]">
       <header className="mx-auto w-full max-w-5xl">
         <SiteHomeLink className="mb-2 block w-fit" />
         <Link
