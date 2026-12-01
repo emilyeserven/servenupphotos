@@ -4,7 +4,8 @@ import { useCallback, useMemo } from "react";
 import { publishedBooks } from "virtual:published-books";
 import { BookViewer } from "@/components/book-viewer";
 import { SiteHomeLink } from "@/components/site-home-link";
-import { viewAt, viewerViews } from "@portfolio/lib/book-viewer-views";
+import { useMediaQuery } from "@/lib/use-media-query";
+import { singlePageViews, viewAt, viewerViews } from "@portfolio/lib/book-viewer-views";
 import { type PublishedBookFile } from "@portfolio/lib/published-book-files";
 import { publishedLook } from "@portfolio/lib/published-book-look";
 
@@ -58,7 +59,10 @@ function BookPage() {
   );
 }
 
-/** The book in the Book viewer, open at the address's view. */
+/** A screen as narrow as a phone's, below Tailwind's `sm`, where the book is shown one page at a time. */
+const PHONE = "(max-width: 639px)";
+
+/** The book in the Book viewer, open at the address's view: two pages at a time, or one on a phone. */
 function OpenBook(props: {
   file: PublishedBookFile;
   view: number | undefined;
@@ -66,6 +70,18 @@ function OpenBook(props: {
 }) {
   const { file, view, onAt } = props;
   const look = useMemo(() => publishedLook(file), [file]);
-  const views = useMemo(() => viewerViews(look.book), [look]);
-  return <BookViewer look={look} views={views} at={viewAt(view, views.length)} onAt={onAt} />;
+  const single = useMediaQuery(PHONE);
+  const views = useMemo(
+    () => (single ? singlePageViews(look.book) : viewerViews(look.book)),
+    [look, single],
+  );
+  return (
+    <BookViewer
+      look={look}
+      views={views}
+      single={single}
+      at={viewAt(view, views.length)}
+      onAt={onAt}
+    />
+  );
 }

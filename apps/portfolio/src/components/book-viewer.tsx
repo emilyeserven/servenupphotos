@@ -11,6 +11,8 @@ interface BookViewerProps {
   look: PublishedLook;
   /** The book's views, from its front cover to its back cover. */
   views: ViewerView[];
+  /** True on a phone, where views are one page at a time (see singlePageViews). */
+  single: boolean;
   /** The view shown, 0 for the front cover. */
   at: number;
   onAt: (at: number) => void;
@@ -73,11 +75,11 @@ function BookScrubber(props: {
 }
 
 /**
- * A photo book leafed through as it's printed: the front cover, then two facing pages at a time,
- * then the back cover, with each page's number under it, and under them a bar to drag through the
+ * A photo book leafed through as it's printed: the front cover, then two facing pages at a time
+ * (one at a time on a phone), then the back cover, with each page's number under it, and under them a bar to drag through the
  * book with ‹ and › (or the arrow keys) either side of it to turn the pages.
  */
-export function BookViewer({ look, views, at, onAt }: BookViewerProps) {
+export function BookViewer({ look, views, single, at, onAt }: BookViewerProps) {
   const view = views[at] ?? views[0]!;
   const step = useCallback(
     (by: number) => {
@@ -89,8 +91,8 @@ export function BookViewer({ look, views, at, onAt }: BookViewerProps) {
   useArrowKeys(step);
   return (
     <div data-print="" data-preview="" className="flex flex-col items-center">
-      <BookColumn look={look}>
-        <ViewSheets look={look} view={view} />
+      <BookColumn look={look} single={single}>
+        <ViewSheets look={look} view={view} single={single} />
         <PageNumbers view={view} />
         <BookScrubber at={at} count={views.length} label={viewLabel(view)} onAt={onAt} />
       </BookColumn>

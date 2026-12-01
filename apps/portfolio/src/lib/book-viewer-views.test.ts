@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { viewAt, viewerViews, viewLabel, viewSides } from "@portfolio/lib/book-viewer-views";
+import {
+  singlePageViews,
+  viewAt,
+  viewerViews,
+  viewLabel,
+  viewSides,
+} from "@portfolio/lib/book-viewer-views";
 import type { BookPage, PhotoBook } from "@portfolio/lib/photo-book";
 
 /** A page with one empty photo place. */
@@ -9,8 +15,8 @@ function page(id: string): BookPage {
 }
 
 /** A book with these pages, in this order. */
-function book(ids: string[]): PhotoBook {
-  return { id: "b", name: "B", pages: ids.map(page), order: ids } as unknown as PhotoBook;
+function book(ids: string[], pages = ids.map(page)): PhotoBook {
+  return { id: "b", name: "B", pages, order: ids } as unknown as PhotoBook;
 }
 
 test("a book opens on its front cover, then its pages two at a time, and ends on its back cover", () => {
@@ -45,4 +51,23 @@ test("under each side of a view is its page's number, or which cover it is", () 
     { left: "4", right: null },
     { left: "Back cover", right: null },
   ]);
+});
+
+test("on a phone, a book is one page at a time, each page's number under its side", () => {
+  const views = singlePageViews(book(["a", "b", "c"]));
+  assert.deepEqual(views.map(viewLabel), [
+    "Front cover",
+    "Page 1",
+    "Page 2",
+    "Page 3",
+    "Back cover",
+  ]);
+  assert.deepEqual(viewSides(views[1]!), { left: null, right: "1" });
+  assert.deepEqual(viewSides(views[2]!), { left: "2", right: null });
+});
+
+test("on a phone, the blank page before a spread is left out, and the pages keep their numbers", () => {
+  const spread = [{ ...page("a"), linkNext: true }, page("b")];
+  const views = singlePageViews(book(["a"], spread));
+  assert.deepEqual(views.map(viewLabel), ["Front cover", "Page 2", "Page 3", "Back cover"]);
 });
