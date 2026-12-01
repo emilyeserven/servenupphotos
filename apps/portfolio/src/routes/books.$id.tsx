@@ -4,19 +4,25 @@ import { useCallback, useMemo } from "react";
 import { publishedBooks } from "virtual:published-books";
 import { BookViewer } from "@/components/book-viewer";
 import { SiteHomeLink } from "@/components/site-home-link";
+import { parseShownPhoto, type ShownPhotoSearch } from "@/lib/shown-photo";
 import { useMediaQuery } from "@/lib/use-media-query";
 import { singlePageViews, viewAt, viewerViews } from "@portfolio/lib/book-viewer-views";
 import { type PublishedBookFile } from "@portfolio/lib/published-book-files";
 import { publishedLook } from "@portfolio/lib/published-book-look";
 
-/** The Book viewer's address: which view it shows, 0 (the front cover) when left out. */
-interface BookSearch {
+/**
+ * The Book viewer's address: which view it shows, 0 (the front cover) when left out, and the photo
+ * open larger in the photo viewer, by its ID, while one is.
+ */
+interface BookSearch extends ShownPhotoSearch {
   view?: number;
 }
 
 export const Route = createFileRoute("/books/$id")({
-  validateSearch: (search: Record<string, unknown>): BookSearch =>
-    search.view === undefined ? {} : { view: Number(search.view) },
+  validateSearch: (search: Record<string, unknown>): BookSearch => ({
+    ...(search.view === undefined ? {} : { view: Number(search.view) }),
+    ...parseShownPhoto(search),
+  }),
   component: BookPage,
 });
 
@@ -26,11 +32,18 @@ export const Route = createFileRoute("/books/$id")({
  */
 function BookPage() {
   const { id } = Route.useParams();
-  const { view } = Route.useSearch();
+  const { view, photo } = Route.useSearch();
   const navigate = Route.useNavigate();
   const file = publishedBooks.find((b) => b.book.id === id);
-  const onAt = useCallback(
-    (at: number) => void navigate({ search: at === 0 ? {} : { view: at }, replace: true }),
+  const onGo = useCallback(
+    (at: number, open?: number) =>
+      void navigate({
+        search: {
+          ...(at === 0 ? {} : { view: at }),
+          ...(open === undefined ? {} : { photo: open }),
+        },
+        replace: true,
+      }),
     [navigate],
   );
   return (
@@ -49,7 +62,7 @@ function BookPage() {
         </h1>
       </header>
       {file ? (
-        <OpenBook file={file} view={view} onAt={onAt} />
+        <OpenBook file={file} view={view} photo={photo} onGo={onGo} />
       ) : (
         <p className="mx-auto w-full max-w-5xl text-muted-foreground">
           There's no book with the ID {id} on the portfolio.
@@ -62,13 +75,17 @@ function BookPage() {
 /** A screen as narrow as a phone's, below Tailwind's `sm`, where the book is shown one page at a time. */
 const PHONE = "(max-width: 639px)";
 
-/** The book in the Book viewer, open at the address's view: two pages at a time, or one on a phone. */
+/**
+ * The book in the Book viewer, open at the address's view, with the address's photo open larger
+ * over it: two pages at a time, or one on a phone.
+ */
 function OpenBook(props: {
   file: PublishedBookFile;
   view: number | undefined;
-  onAt: (at: number) => void;
+  photo: number | undefined;
+  onGo: (at: number, photo?: number) => void;
 }) {
-  const { file, view, onAt } = props;
+  const { file, view, photo, onGo } = props;
   const look = useMemo(() => publishedLook(file), [file]);
   const single = useMediaQuery(PHONE);
   const views = useMemo(
@@ -81,7 +98,8 @@ function OpenBook(props: {
       views={views}
       single={single}
       at={viewAt(view, views.length)}
-      onAt={onAt}
+      photo={photo}
+      onGo={onGo}
     />
   );
 }
