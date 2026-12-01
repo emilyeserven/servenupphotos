@@ -35,3 +35,17 @@ export function viewLabel(view: ViewerView): string {
 export function viewAt(view: number | undefined, count: number): number {
   return Number.isInteger(view) && view! >= 0 && view! < count ? view! : 0;
 }
+
+/**
+ * What's written under each side of a view: a page's number, "Front cover" under the front cover,
+ * which sits where a right page does, and "Back cover" under the back cover, where a left page
+ * does; null under an inside cover or an empty side.
+ */
+export function viewSides(view: ViewerView): { left: string | null; right: string | null } {
+  if (view.kind === "front") return { left: null, right: "Front cover" };
+  if (view.kind === "back") return { left: "Back cover", right: null };
+  const [left, right] = view.pages.map((page, i) =>
+    page && !isInsideCover(page) ? String(view.first + i) : null,
+  );
+  return { left: left ?? null, right: right ?? null };
+}

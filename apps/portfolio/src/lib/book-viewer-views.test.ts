@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { viewAt, viewerViews, viewLabel } from "@portfolio/lib/book-viewer-views";
+import { viewAt, viewerViews, viewLabel, viewSides } from "@portfolio/lib/book-viewer-views";
 import type { BookPage, PhotoBook } from "@portfolio/lib/photo-book";
 
 /** A page with one empty photo place. */
@@ -34,4 +34,15 @@ test("the address's view is kept only when the book has it", () => {
   assert.equal(viewAt(5, 5), 0);
   assert.equal(viewAt(1.5, 5), 0);
   assert.equal(viewAt(-1, 5), 0);
+});
+
+test("under each side of a view is its page's number, or which cover it is", () => {
+  const sides = viewerViews(book(["a", "b", "c"])).map(viewSides);
+  assert.deepEqual(sides, [
+    { left: null, right: "Front cover" },
+    { left: null, right: "1" },
+    { left: "2", right: "3" },
+    { left: "4", right: null },
+    { left: "Back cover", right: null },
+  ]);
 });
