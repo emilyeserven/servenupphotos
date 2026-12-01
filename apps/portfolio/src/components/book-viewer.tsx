@@ -1,9 +1,10 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback } from "react";
-import { ViewSheets } from "@/components/book-viewer/view-sheets";
+import { BookColumn, ViewSheets } from "@/components/book-viewer/view-sheets";
 import { Button } from "@/components/ui/button";
+import { Slider } from "@/components/ui/slider";
 import { useArrowKeys } from "@/lib/use-arrow-keys";
-import { type ViewerView, viewLabel } from "@portfolio/lib/book-viewer-views";
+import { type ViewerView, viewLabel, viewSides } from "@portfolio/lib/book-viewer-views";
 import type { PublishedLook } from "@portfolio/lib/published-book-look";
 
 interface BookViewerProps {
@@ -15,10 +16,66 @@ interface BookViewerProps {
   onAt: (at: number) => void;
 }
 
+/** The page numbers under the pages: a left page's at its left edge, a right page's at its right. */
+function PageNumbers({ view }: { view: ViewerView }) {
+  const { left, right } = viewSides(view);
+  return (
+    <div className="flex justify-between text-sm text-muted-foreground tabular-nums" aria-hidden>
+      <span>{left}</span>
+      <span>{right}</span>
+    </div>
+  );
+}
+
+/** ‹ and › either side of a bar that shows how far through the book the view is, dragged to turn to any view. */
+function BookScrubber(props: {
+  at: number;
+  count: number;
+  label: string;
+  onAt: (at: number) => void;
+}) {
+  const { at, count, label, onAt } = props;
+  return (
+    <div className="flex items-center gap-3">
+      <Button
+        variant="ghost"
+        size="icon"
+        aria-label="Previous pages"
+        disabled={at === 0}
+        onClick={() => onAt(at - 1)}
+      >
+        <ChevronLeft />
+      </Button>
+      <Slider
+        aria-label="Turn to"
+        min={0}
+        max={Math.max(count - 1, 0)}
+        step={1}
+        value={[at]}
+        onValueChange={([to]) => {
+          if (to !== undefined && to !== at) onAt(to);
+        }}
+      />
+      <Button
+        variant="ghost"
+        size="icon"
+        aria-label="Next pages"
+        disabled={at === count - 1}
+        onClick={() => onAt(at + 1)}
+      >
+        <ChevronRight />
+      </Button>
+      <span className="sr-only" aria-live="polite">
+        {label}
+      </span>
+    </div>
+  );
+}
+
 /**
  * A photo book leafed through as it's printed: the front cover, then two facing pages at a time,
- * then the back cover, with ‹ and › (or the arrow keys) to turn the pages
- * and where it is under them.
+ * then the back cover, with each page's number under it, and under them a bar to drag through the
+ * book with ‹ and › (or the arrow keys) either side of it to turn the pages.
  */
 export function BookViewer({ look, views, at, onAt }: BookViewerProps) {
   const view = views[at] ?? views[0]!;
@@ -31,31 +88,12 @@ export function BookViewer({ look, views, at, onAt }: BookViewerProps) {
   );
   useArrowKeys(step);
   return (
-    <div data-print="" data-preview="" className="flex flex-col items-center gap-4">
-      <ViewSheets look={look} view={view} />
-      <div className="flex items-center gap-3">
-        <Button
-          variant="outline"
-          size="icon"
-          aria-label="Previous pages"
-          disabled={at === 0}
-          onClick={() => step(-1)}
-        >
-          <ChevronLeft />
-        </Button>
-        <p className="min-w-48 text-center text-sm text-muted-foreground" aria-live="polite">
-          {viewLabel(view)} · {at + 1} of {views.length}
-        </p>
-        <Button
-          variant="outline"
-          size="icon"
-          aria-label="Next pages"
-          disabled={at === views.length - 1}
-          onClick={() => step(1)}
-        >
-          <ChevronRight />
-        </Button>
-      </div>
+    <div data-print="" data-preview="" className="flex flex-col items-center">
+      <BookColumn look={look}>
+        <ViewSheets look={look} view={view} />
+        <PageNumbers view={view} />
+        <BookScrubber at={at} count={views.length} label={viewLabel(view)} onAt={onAt} />
+      </BookColumn>
     </div>
   );
 }
