@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback } from "react";
+import { BookLightbox } from "@/components/book-viewer/book-lightbox";
 import { BookColumn, ViewSheets } from "@/components/book-viewer/view-sheets";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
@@ -15,7 +16,10 @@ interface BookViewerProps {
   single: boolean;
   /** The view shown, 0 for the front cover. */
   at: number;
-  onAt: (at: number) => void;
+  /** The ID of the photo open larger in the photo viewer, from the address; undefined while none is. */
+  photo: number | undefined;
+  /** Turns to the view at, opening the photo with the ID photo over it, or with none open when left out. */
+  onGo: (at: number, photo?: number) => void;
 }
 
 /** The page numbers under the pages: a left page's at its left edge, a right page's at its right. */
@@ -77,22 +81,27 @@ function BookScrubber(props: {
 /**
  * A photo book leafed through as it's printed: the front cover, then two facing pages at a time
  * (one at a time on a phone), then the back cover, with each page's number under it, and under them a bar to drag through the
- * book with ‹ and › (or the arrow keys) either side of it to turn the pages.
+ * book with ‹ and › (or the arrow keys) either side of it to turn the pages. Clicking a photo
+ * on the pages opens it larger in the photo viewer (BookLightbox).
  */
-export function BookViewer({ look, views, single, at, onAt }: BookViewerProps) {
+export function BookViewer({ look, views, single, at, photo, onGo }: BookViewerProps) {
   const view = views[at] ?? views[0]!;
+  const onAt = useCallback((to: number) => onGo(to), [onGo]);
   const step = useCallback(
     (by: number) => {
       const to = at + by;
-      if (to >= 0 && to < views.length) onAt(to);
+      // While a photo is open, the arrow keys step through the photos instead.
+      if (photo === undefined && to >= 0 && to < views.length) onAt(to);
     },
-    [at, views.length, onAt],
+    [at, views.length, onAt, photo],
   );
   useArrowKeys(step);
   return (
     <div data-print="" data-preview="" className="flex flex-col items-center">
       <BookColumn look={look} single={single}>
-        <ViewSheets look={look} view={view} single={single} />
+        <BookLightbox look={look} views={views} open={photo} at={at} onGo={onGo}>
+          <ViewSheets look={look} view={view} single={single} />
+        </BookLightbox>
         <PageNumbers view={view} />
         <BookScrubber at={at} count={views.length} label={viewLabel(view)} onAt={onAt} />
       </BookColumn>
