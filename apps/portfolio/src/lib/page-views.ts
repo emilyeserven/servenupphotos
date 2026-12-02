@@ -32,10 +32,10 @@ let settling: ReturnType<typeof setTimeout> | undefined;
 /** The location whose query event is waiting to be sent. */
 let unsentQuery: ParsedLocation | undefined;
 
-/**
- * Umami's tracker once its script has loaded. Until then, and when an ad blocker stops the script,
- * `window.umami` is the script tag itself, as the browser names elements with an id on `window`.
- */
+/** The id of Umami's script tag in index.html. It isn't `umami`, which would block the tracker. */
+export const UMAMI_SCRIPT_ID = "umami-script";
+
+/** Umami's tracker once its script has loaded; empty until then and when an ad blocker stops it. */
 function loadedUmami(): Umami | undefined {
   return typeof window.umami?.track === "function" ? window.umami : undefined;
 }
@@ -100,7 +100,7 @@ function sendQuery(location: ParsedLocation) {
  * (or right away when the visitor moves to another page).
  */
 export function trackPageViews(router: AnyRouter) {
-  document.getElementById("umami")?.addEventListener("load", sendWaiting);
+  document.getElementById(UMAMI_SCRIPT_ID)?.addEventListener("load", sendWaiting);
   router.subscribe("onResolved", ({ toLocation }) => {
     if (toLocation.pathname === lastPath) return sendQuery(toLocation);
     lastPath = toLocation.pathname;

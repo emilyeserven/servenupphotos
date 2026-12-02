@@ -10,6 +10,8 @@ The published portfolio counts visits with [Umami Cloud](https://umami.is/), a c
 - **Photo pages** (`/photos/<id>/`, see [photo-viewer.md](photo-viewer.md)) and map pages (`/maps/…/`) are copies of the built `index.html` with their own preview tags, so they carry the script too. A visit that arrives from a shared link is counted under that page's path, then under the app's URL after it opens the photo or view.
 - **Only the real site.** `data-domains="servenupphotos.net"` tells the script to stay quiet on any other host, so `pnpm dev`, `vite preview` and `pnpm shot` don't add visits. The pipeline doesn't load the script.
 
+- **The script tag's id is `umami-script`, never `umami`.** Browsers expose any element with an id as a global of the same name, so `id="umami"` makes `window.umami` the script tag. Umami's script only sets up its tracker when `window.umami` is empty, so with that id it never did, and from 2 November to 2 December 2026 nothing was counted. `page-views.test.ts` fails if an element is named `umami` again.
+
 > **Frontend analogy:** `trackPageViews` is a global `useEffect` on the router's location: it compares `location.pathname` with the last one it saw, and sends a beacon only when that changes. The query event is a debounced effect on `location.search`.
 
 To keep your own visits out of the numbers, run `localStorage.setItem("umami.disabled", 1)` in the browser console on servenupphotos.net. Umami skips that browser from then on.

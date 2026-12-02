@@ -21,9 +21,11 @@
       })();
     </script>
     <!-- Umami visit counts; data-domains skips local dev and preview runs, and src/lib/page-views.ts
-         sends one view per page instead of one per URL change. See docs/portfolio-analytics.md. -->
+         sends one view per page instead of one per URL change. See docs/portfolio-analytics.md.
+         The id must not be "umami": the browser would name the tag window.umami, and Umami's script
+         only sets up its tracker when window.umami is empty, so nothing would be counted. -->
     <script
-      id="umami"
+      id="umami-script"
       defer
       src="https://cloud.umami.is/script.js"
       data-website-id="c3d25b1e-ea94-4b7e-9fff-7402ca22eec7"
