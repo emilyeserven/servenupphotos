@@ -5,9 +5,11 @@ import { captionTemplates } from "@/api/captions";
 import { PlannedCaption } from "@/components/instagram-planned/planned-caption";
 import { PlannedPhotoView } from "@/components/instagram-planned/planned-photo";
 import { useMarkScheduled } from "@/components/instagram-planned/use-mark-scheduled";
+import { QueueForm } from "@/components/instagram-queue/queue-form";
 import { usePostedPhotoFiles } from "@/components/social-post-date-picker";
 import { Button } from "@/components/ui/button";
 import { type PlannedPhoto, plannedPhotos } from "@/lib/instagram-planned";
+import { withHashtags } from "@/lib/instagram-queue";
 import { parseHashtags } from "@/lib/social-posts";
 import { useCombinedData } from "@/stores/combined-data";
 import { EmptyNote } from "@portfolio/components/empty-note";
@@ -73,7 +75,10 @@ interface PlannedStepProps {
   onMark: (planned: PlannedPhoto, caption: string) => void;
 }
 
-/** One planned photo: the photo, its caption, and Mark as Scheduled. */
+/**
+ * One planned photo: the photo, its caption, Mark as Scheduled, and the form that queues it to
+ * post on Instagram on its own (which marks it Scheduled too).
+ */
 function PlannedStep({ planned, onMark }: PlannedStepProps) {
   const [today] = useState(() => isoDate(new Date()));
   const { caption, template, written } = usePlannedCaption(planned);
@@ -85,6 +90,11 @@ function PlannedStep({ planned, onMark }: PlannedStepProps) {
         <CalendarCheckIcon />
         Mark as Scheduled and go to the next
       </Button>
+      <QueueForm
+        planned={planned}
+        caption={withHashtags(caption, plannedHashtags(planned))}
+        onQueued={() => onMark(planned, caption)}
+      />
     </>
   );
 }

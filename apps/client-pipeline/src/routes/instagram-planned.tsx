@@ -16,7 +16,7 @@ function InstagramPlannedPage() {
   return (
     <Page
       title="Planned Posts"
-      description="Go through the photos planned for Instagram in order: download each original, copy its caption, and mark it Scheduled once it's on Instagram."
+      description="Go through the photos planned for Instagram in order: queue each one to post on its own, or download its original, copy its caption, and mark it Scheduled once it's on Instagram."
     >
       <QueryResult query={settings} pendingLabel="Reading settings…">
         {(data) =>

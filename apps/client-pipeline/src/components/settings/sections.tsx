@@ -6,6 +6,7 @@ import {
   testSettings,
 } from "@/api/settings";
 import { type SwitchConfig } from "@/components/settings-switch";
+import { InstagramTokenHelp } from "@/components/settings/instagram-token-help";
 import { GitHubTokenHelp, R2TokenHelp } from "@/components/settings/token-help";
 
 /** One text setting on a Settings card. */
@@ -30,7 +31,7 @@ export interface SectionConfig {
   test?: (body: SettingsBody) => Promise<ConnectionTestResult>;
 }
 
-/** The Settings page's cards, in order: Cloudflare R2, then GitHub. */
+/** The Settings page's cards, in order: Cloudflare R2, GitHub, then Instagram. */
 export const SECTIONS: SectionConfig[] = [
   {
     section: "r2",
@@ -75,5 +76,16 @@ export const SECTIONS: SectionConfig[] = [
     ],
     secretHelp: (fields) => <GitHubTokenHelp repo={fields.repo ?? ""} />,
     test: (body) => testSettings("github", body),
+  },
+  {
+    section: "instagram",
+    title: "Instagram",
+    description:
+      "Access token the Instagram queue posts with. The backend refreshes it every week, so it doesn't run out after 60 days.",
+    fields: [],
+    secret: { name: "token", label: "Access token" },
+    switches: [],
+    secretHelp: () => <InstagramTokenHelp />,
+    test: (body) => testSettings("instagram", body),
   },
 ];

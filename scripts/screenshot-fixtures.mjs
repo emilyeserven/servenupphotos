@@ -16,6 +16,7 @@ import { captionsFixtures } from "./fixtures/captions.mjs";
 import { dataFixtures } from "./fixtures/data.mjs";
 import { graphsFixtures } from "./fixtures/graphs.mjs";
 import { inflightFixtures } from "./fixtures/inflight.mjs";
+import { instagramFixtures } from "./fixtures/instagram.mjs";
 import { likesFixtures } from "./fixtures/likes.mjs";
 import { metainfoFixtures } from "./fixtures/metainfo.mjs";
 import { organizeFixtures } from "./fixtures/organize.mjs";
@@ -49,6 +50,7 @@ export function defaultFixtures() {
     dataFixtures(),
     graphsFixtures(),
     inflightFixtures(),
+    instagramFixtures(),
     likesFixtures(),
     metainfoFixtures(),
     organizeFixtures(),

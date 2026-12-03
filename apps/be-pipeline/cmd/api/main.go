@@ -56,6 +56,10 @@ func main() {
 	// the Undecided queue and drafts can be looked through offline.
 	go pipeline.WarmOffline(ctx)
 
+	// Post the Instagram queue's posts when their time comes, and any that
+	// came while the backend was off.
+	go pipeline.RunInstagram(ctx)
+
 	<-ctx.Done()
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()

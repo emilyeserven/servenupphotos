@@ -1,5 +1,5 @@
 // Package settings persists the pipeline's integration settings (Cloudflare R2,
-// GitHub) to a JSON file. Secret fields are write-only: they can be set,
+// GitHub, Instagram) to a JSON file. Secret fields are write-only: they can be set,
 // replaced, or cleared, but the store only ever hands back whether one is set
 // and its last four characters.
 package settings
@@ -12,6 +12,7 @@ import (
 	"os"
 	"path/filepath"
 	"sync"
+	"time"
 )
 
 // R2 holds Cloudflare R2 bucket settings. SecretAccessKey is a secret.
@@ -35,10 +36,20 @@ type GitHub struct {
 	IncludeUntitled bool `json:"includeUntitled"`
 }
 
+// Instagram holds the access token the pipeline posts to Instagram with,
+// from the Meta App Dashboard. Token is a secret.
+type Instagram struct {
+	Token string `json:"token"`
+	// TokenSavedAt is when Token was saved or last refreshed, RFC 3339. A
+	// token lasts 60 days from then, so the queue refreshes it well before.
+	TokenSavedAt string `json:"tokenSavedAt,omitempty"`
+}
+
 // Settings is everything the store persists.
 type Settings struct {
-	R2     R2     `json:"r2"`
-	GitHub GitHub `json:"github"`
+	R2        R2        `json:"r2"`
+	GitHub    GitHub    `json:"github"`
+	Instagram Instagram `json:"instagram"`
 }
 
 // SecretStatus is the only view of a secret that ever leaves the store.
@@ -65,10 +76,16 @@ type PublicGitHub struct {
 	IncludeUntitled bool         `json:"includeUntitled"`
 }
 
+// PublicInstagram is Instagram with its token replaced by a SecretStatus.
+type PublicInstagram struct {
+	Token SecretStatus `json:"token"`
+}
+
 // Public is the client-safe view of Settings.
 type Public struct {
-	R2     PublicR2     `json:"r2"`
-	GitHub PublicGitHub `json:"github"`
+	R2        PublicR2        `json:"r2"`
+	GitHub    PublicGitHub    `json:"github"`
+	Instagram PublicInstagram `json:"instagram"`
 }
 
 // R2Update replaces the R2 settings. A nil SecretAccessKey keeps the stored
@@ -90,6 +107,12 @@ type GitHubUpdate struct {
 	Folder          string  `json:"folder"`
 	Token           *string `json:"token"`
 	IncludeUntitled *bool   `json:"includeUntitled"`
+}
+
+// InstagramUpdate replaces the Instagram token, following the same keep /
+// clear / replace rules as R2Update.SecretAccessKey.
+type InstagramUpdate struct {
+	Token *string `json:"token"`
 }
 
 // Store reads and writes Settings at a file path.
@@ -176,6 +199,52 @@ func (s *Store) GitHub() (GitHub, error) {
 	return cur.GitHub, err
 }
 
+// UpdateInstagram replaces the Instagram token and returns the new
+// client-safe view. A new token counts as just saved.
+func (s *Store) UpdateInstagram(u InstagramUpdate) (Public, error) {
+	return s.update(func(cur *Settings) {
+		cur.Instagram = u.apply(cur.Instagram, time.Now())
+	})
+}
+
+// ResolveInstagram returns the Instagram settings an update would produce,
+// using the stored token when the update keeps it, without saving anything.
+func (s *Store) ResolveInstagram(u InstagramUpdate) (Instagram, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	cur, err := s.load()
+	if err != nil {
+		return Instagram{}, err
+	}
+	return u.apply(cur.Instagram, time.Now()), nil
+}
+
+// Instagram returns the stored Instagram settings, token included, for
+// posting.
+func (s *Store) Instagram() (Instagram, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	cur, err := s.load()
+	return cur.Instagram, err
+}
+
+// RefreshInstagramToken swaps the stored Instagram token for a refreshed
+// one, unless it was replaced while the refresh ran (old is no longer the
+// stored token), so a token typed in Settings is never overwritten.
+func (s *Store) RefreshInstagramToken(old, refreshed string, at time.Time) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	cur, err := s.load()
+	if err != nil {
+		return err
+	}
+	if cur.Instagram.Token != old {
+		return nil
+	}
+	cur.Instagram = Instagram{Token: refreshed, TokenSavedAt: at.UTC().Format(time.RFC3339)}
+	return s.save(cur)
+}
+
 func (s *Store) update(apply func(*Settings)) (Public, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -252,6 +321,7 @@ func (cur Settings) public() Public {
 
 			IncludeUntitled: cur.GitHub.IncludeUntitled,
 		},
+		Instagram: PublicInstagram{Token: status(cur.Instagram.Token)},
 	}
 }
 
@@ -293,6 +363,17 @@ func (u GitHubUpdate) apply(cur GitHub) GitHub {
 
 		IncludeUntitled: applyBool(cur.IncludeUntitled, u.IncludeUntitled),
 	}
+}
+
+func (u InstagramUpdate) apply(cur Instagram, now time.Time) Instagram {
+	token := applySecret(cur.Token, u.Token)
+	if token == cur.Token {
+		return cur
+	}
+	if token == "" {
+		return Instagram{}
+	}
+	return Instagram{Token: token, TokenSavedAt: now.UTC().Format(time.RFC3339)}
 }
 
 func applyBool(stored bool, next *bool) bool {
