@@ -1,8 +1,8 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
-import type { InFlightPullRequest, PublishResult } from "@/queries/photos";
-import { del, post, put, requestJson } from "@/queries/request";
-import { type PendingSave, changesByFolder, photoChanges } from "@/queries/scan-changes";
-import { groupId } from "@shared/utils/entry-ids";
+import type { InFlightPullRequest, PublishResult } from "#queries/photos";
+import { del, post, put, requestJson } from "#queries/request";
+import { type PendingSave, changesByFolder, photoChanges } from "#queries/scan-changes";
+import { groupId } from "@servenup/shared/utils/entry-ids";
 
 /**
  * A way of organizing photos: albums, tags and photographic genres. Each one is one JSON file, and

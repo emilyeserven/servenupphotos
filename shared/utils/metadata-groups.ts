@@ -1,5 +1,5 @@
-import committedGroups from "@data/metainfo/METAINFO.json";
-import { localFile } from "@shared/utils/localize";
+import { localFile } from "#utils/localize";
+import committedGroups from "@servenup/photo-data/metainfo/METAINFO.json";
 
 /** The photo fields a metadata group can be of, as the photo files name them. */
 export type MetaField = "camera" | "lens" | "focalLength" | "aperture" | "exposure" | "iso";
@@ -30,7 +30,7 @@ export interface MetaGroup {
 /** Every metadata group, from METAINFO.json. */
 const metaGroups: MetaGroup[] =
   localFile(
-    import.meta.glob<MetaGroup[]>("@data/metainfo/METAINFO.local.json", {
+    import.meta.glob<MetaGroup[]>("@servenup/photo-data/metainfo/METAINFO.local.json", {
       eager: true,
       import: "default",
     }),

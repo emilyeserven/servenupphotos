@@ -1,14 +1,14 @@
 import { PlusIcon } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
-import { type FormExample, PlaceFormRow } from "@/components/caption-templates/place-form-row";
-import { PlaceReplacements } from "@/components/caption-templates/place-replacements";
-import { shuffled } from "@/components/caption-templates/placeholder-list";
-import { photoLabel, previewPhotos } from "@/components/caption-templates/preview";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { CombinedData } from "@/queries/photos";
-import { EmptyNote } from "@shared/components/empty-note";
-import type { CaptionTemplate } from "@shared/utils/caption-place-form";
+import { type FormExample, PlaceFormRow } from "#components/caption-templates/place-form-row";
+import { PlaceReplacements } from "#components/caption-templates/place-replacements";
+import { shuffled } from "#components/caption-templates/placeholder-list";
+import { photoLabel, previewPhotos } from "#components/caption-templates/preview";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import type { CombinedData } from "#queries/photos";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import type { CaptionTemplate } from "@servenup/shared/utils/caption-place-form";
 import {
   NEW_FORM,
   type PlaceForm,
@@ -16,15 +16,15 @@ import {
   pickPlaceForm,
   replacePlaces,
   withPlaceholder,
-} from "@shared/utils/caption-place-form";
+} from "@servenup/shared/utils/caption-place-form";
 import {
   type CaptionValues,
   PLACE_FORM_PLACEHOLDERS,
   PLACEHOLDERS,
   captionLists,
   captionValues,
-} from "@shared/utils/caption-template";
-import { count } from "@shared/utils/words";
+} from "@servenup/shared/utils/caption-template";
+import { count } from "@servenup/shared/utils/words";
 
 /** The first names of the placeholders about places, which the builder lists. */
 const PLACE_GROUPS = ["places", "place", "mainPlace", "city", "state", "country"];

@@ -1,5 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
-import { requestJson } from "@/queries/request";
+import { requestJson } from "#queries/request";
 
 interface HealthResponse {
   status: "ok" | "degraded";

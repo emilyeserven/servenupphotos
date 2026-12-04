@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRightIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { type InFlightRead, photosInFlightQuery } from "@/queries/photos";
-import { useLocalEditsStore } from "@/stores/local-edits";
-import { undecidedPaths } from "@/utils/undecided";
-import { editableUntitled, nextUntitledPath } from "@/utils/untitled-photos";
+import { Button } from "#components/ui/button";
+import { type InFlightRead, photosInFlightQuery } from "#queries/photos";
+import { useLocalEditsStore } from "#stores/local-edits";
+import { undecidedPaths } from "#utils/undecided";
+import { editableUntitled, nextUntitledPath } from "#utils/untitled-photos";
 
 /** The in-flight photo open on the Photo page, when one is. */
 function useOpenPhotoPath(): string | undefined {

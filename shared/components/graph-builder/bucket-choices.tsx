@@ -1,8 +1,8 @@
-import { ChoiceRow } from "@shared/components/choice-row";
-import { evenText, evenWidths } from "@shared/utils/even-buckets";
-import { type AxisBuckets, bucketChoices } from "@shared/utils/graph-buckets";
-import { statById } from "@shared/utils/graph-data";
-import type { Photo } from "@shared/utils/photos";
+import { ChoiceRow } from "#components/choice-row";
+import { evenText, evenWidths } from "#utils/even-buckets";
+import { type AxisBuckets, bucketChoices } from "#utils/graph-buckets";
+import { statById } from "#utils/graph-data";
+import type { Photo } from "#utils/photos";
 
 /** A bucket size as text. */
 function sizeText(size: number): string {

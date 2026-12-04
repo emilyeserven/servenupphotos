@@ -1,5 +1,9 @@
-import { type BookPage, isOtherPage } from "@shared/utils/photo-book";
-import { type BookUnit, isPlaceholder, printedPages } from "@shared/utils/photo-book-order";
+import { type BookPage, isOtherPage } from "@servenup/shared/utils/photo-book";
+import {
+  type BookUnit,
+  isPlaceholder,
+  printedPages,
+} from "@servenup/shared/utils/photo-book-order";
 
 /** One page of the book as the List tab shows it: its number in the printed book and the page. */
 export interface ListedPage {

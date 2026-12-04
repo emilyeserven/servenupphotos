@@ -3,10 +3,10 @@ import { setWorkerUrl } from "maplibre-gl";
 import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect } from "react";
-import { PipelineCoordinatesMenu } from "@/components/map-coordinates";
-import { Button } from "@/components/ui/button";
-import { gpsText, writtenPosition } from "@/utils/place-gps";
-import { MAP_STYLES, useIsDark } from "@shared/utils/map-theme";
+import { PipelineCoordinatesMenu } from "#components/map-coordinates";
+import { Button } from "#components/ui/button";
+import { gpsText, writtenPosition } from "#utils/place-gps";
+import { MAP_STYLES, useIsDark } from "@servenup/shared/utils/map-theme";
 
 setWorkerUrl(maplibreWorkerUrl);
 

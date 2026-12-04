@@ -1,5 +1,5 @@
-import type { GeoBounds } from "@shared/utils/fit-view";
-import { withLanes } from "@shared/utils/trip-lanes";
+import type { GeoBounds } from "#utils/fit-view";
+import { withLanes } from "#utils/trip-lanes";
 
 /**
  * A feature a sketch draws, as TRIPLINES.geo.json has them or the pipeline's Trips tab builds them

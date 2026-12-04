@@ -6,7 +6,7 @@ import {
   albumAncestry,
   findCollision,
   savedGroups,
-} from "@/queries/organize";
+} from "#queries/organize";
 
 /** An album with this ID and name, under parent when given. */
 function album(id: string, name: string, parent?: string): Group {

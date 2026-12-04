@@ -1,14 +1,14 @@
 import { type UseQueryResult } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { PanelRightCloseIcon, PanelRightOpenIcon } from "lucide-react";
-import { CommitButton } from "@/components/all-photos-rebuild";
-import { ErrorNote } from "@/components/error-note";
-import { FileChecks } from "@/components/in-flight-checks";
-import { PullRequestSummarySkeleton } from "@/components/in-flight-loading";
-import { NoPullRequest } from "@/components/in-flight-pending";
-import { QueryResult } from "@/components/query-result";
-import { SkippedEdits } from "@/components/skipped-edits";
-import { Button } from "@/components/ui/button";
+import { CommitButton } from "#components/all-photos-rebuild";
+import { ErrorNote } from "#components/error-note";
+import { FileChecks } from "#components/in-flight-checks";
+import { PullRequestSummarySkeleton } from "#components/in-flight-loading";
+import { NoPullRequest } from "#components/in-flight-pending";
+import { QueryResult } from "#components/query-result";
+import { SkippedEdits } from "#components/skipped-edits";
+import { Button } from "#components/ui/button";
 import {
   Card,
   CardAction,
@@ -16,10 +16,10 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
-import { type InFlightResponse } from "@/queries/photos";
-import { useCombinedSync } from "@/stores/combined-data";
+} from "#components/ui/card";
+import { Spinner } from "#components/ui/spinner";
+import { type InFlightResponse } from "#queries/photos";
+import { useCombinedSync } from "#stores/combined-data";
 
 /** The "Add photo data" pull request's card: where it is, its summary, and the ALLPHOTOS.json and Refresh buttons. */
 export function PullRequestCard({

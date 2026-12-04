@@ -1,54 +1,48 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Grid3x3, Table } from "lucide-react";
-import { ColorOrderControls } from "@/components/color-order-controls";
-import { DistanceBandTiles } from "@/components/distance-band-tiles";
-import { DistanceFromControl } from "@/components/distance-from-control";
-import { GridSortControl } from "@/components/grid-sort-control";
-import { GridViewOptions } from "@/components/grid-view-options";
-import { PhotoLightbox } from "@/components/photo-lightbox";
-import { PhotoTable } from "@/components/photo-table";
-import { GridTiles, type ImagePhoto, type TileMode } from "@/components/photo-tiles";
-import { SiteHomeLink } from "@/components/site-home-link";
-import { ViewPlaceholder } from "@/components/view-placeholder";
-import { TILE_SHAPES, type ViewChoice, ViewSwitcher } from "@/components/view-switcher";
-import { DEFAULT_NEAR, nearPoint, parseNear, photoDistanceText } from "@/utils/distance-sort";
-import {
-  type GridSize,
-  naturalSize,
-  parseGridSize,
-  squareSize,
-  tableSize,
-} from "@/utils/grid-size";
+import { ColorOrderControls } from "#components/color-order-controls";
+import { DistanceBandTiles } from "#components/distance-band-tiles";
+import { DistanceFromControl } from "#components/distance-from-control";
+import { GridSortControl } from "#components/grid-sort-control";
+import { GridViewOptions } from "#components/grid-view-options";
+import { PhotoLightbox } from "#components/photo-lightbox";
+import { PhotoTable } from "#components/photo-table";
+import { GridTiles, type ImagePhoto, type TileMode } from "#components/photo-tiles";
+import { SiteHomeLink } from "#components/site-home-link";
+import { ViewPlaceholder } from "#components/view-placeholder";
+import { TILE_SHAPES, type ViewChoice, ViewSwitcher } from "#components/view-switcher";
+import { DEFAULT_NEAR, nearPoint, parseNear, photoDistanceText } from "#utils/distance-sort";
+import { type GridSize, naturalSize, parseGridSize, squareSize, tableSize } from "#utils/grid-size";
 import {
   defaultOrder,
   type GridColorSpec,
   type GridSort,
   parseDateOrder,
   sortGrid,
-} from "@/utils/grid-sort";
-import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/utils/shown-photo";
-import { parseTableSearch, type TableSearch } from "@/utils/table-search";
-import { useRememberViewOptions } from "@/utils/view-options";
-import { CameraFilterBar } from "@shared/components/camera-filters";
-import { NoMatchingPhotos } from "@shared/components/photo-filters";
-import { photos as allPhotos } from "@shared/utils/all-photos";
+} from "#utils/grid-sort";
+import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "#utils/shown-photo";
+import { parseTableSearch, type TableSearch } from "#utils/table-search";
+import { useRememberViewOptions } from "#utils/view-options";
+import { CameraFilterBar } from "@servenup/shared/components/camera-filters";
+import { NoMatchingPhotos } from "@servenup/shared/components/photo-filters";
+import { photos as allPhotos } from "@servenup/shared/utils/all-photos";
 import {
   type CameraFilters,
   filterWithCamera,
   parseCameraFilters,
-} from "@shared/utils/camera-filters";
+} from "@servenup/shared/utils/camera-filters";
 import {
   type ColorFilters,
   type ColorOrderSearch,
   filterByColors,
   parseColorFilters,
   parseColorOrder,
-} from "@shared/utils/color-search";
-import type { ColorSort } from "@shared/utils/color-sort";
-import type { Point } from "@shared/utils/distance";
-import { parseFilters, type PhotoFilters } from "@shared/utils/photo-filters";
-import type { Photo } from "@shared/utils/photos";
-import { parseTextSearch, searchPhotos } from "@shared/utils/text-search";
+} from "@servenup/shared/utils/color-search";
+import type { ColorSort } from "@servenup/shared/utils/color-sort";
+import type { Point } from "@servenup/shared/utils/distance";
+import { parseFilters, type PhotoFilters } from "@servenup/shared/utils/photo-filters";
+import type { Photo } from "@servenup/shared/utils/photos";
+import { parseTextSearch, searchPhotos } from "@servenup/shared/utils/text-search";
 
 /** How the Grid shows its photos: as tiles of either shape, or as a table. */
 type ViewMode = TileMode | "table";

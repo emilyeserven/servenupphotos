@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { MapDownload } from "@/queries/transit";
-import { downloadDetail, downloadShare, downloadTitle, stageState } from "@/utils/map-download";
+import type { MapDownload } from "#queries/transit";
+import { downloadDetail, downloadShare, downloadTitle, stageState } from "#utils/map-download";
 
 const MB = 1024 * 1024;
 const korea = "OpenStreetMap's bus map of South Korea";

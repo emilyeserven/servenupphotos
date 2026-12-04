@@ -1,11 +1,11 @@
-import { type BookPage, type PhotoBook } from "@shared/utils/photo-book";
+import { type BookPage, type PhotoBook } from "@servenup/shared/utils/photo-book";
 import {
   bookViews,
   isInsideCover,
   isPlaceholder,
   printedPages,
   unitsInBook,
-} from "@shared/utils/photo-book-order";
+} from "@servenup/shared/utils/photo-book-order";
 
 /**
  * What the Book viewer shows at once: the front cover, two facing pages (`first` is the left one's

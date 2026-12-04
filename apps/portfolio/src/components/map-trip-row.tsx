@@ -1,9 +1,9 @@
 import { format, parseISO } from "date-fns";
 import { ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { dayKey, type MapTrip } from "@/utils/map-trips";
-import { cn } from "@shared/utils/utils";
-import { count } from "@shared/utils/words";
+import { dayKey, type MapTrip } from "#utils/map-trips";
+import { cn } from "@servenup/shared/utils/utils";
+import { count } from "@servenup/shared/utils/words";
 
 /**
  * One Trip in the map's Trip tab: its checkbox, name and dates, and an arrow that opens a

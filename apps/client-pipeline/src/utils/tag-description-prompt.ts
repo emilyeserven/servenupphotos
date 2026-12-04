@@ -1,8 +1,8 @@
-import { type Group } from "@/queries/organize";
-import type { CombinedPhoto } from "@/utils/group-photos";
-import { matchName, readPastedList } from "@/utils/pasted-json";
-import { groupId } from "@shared/utils/entry-ids";
-import { count } from "@shared/utils/words";
+import { type Group } from "#queries/organize";
+import type { CombinedPhoto } from "#utils/group-photos";
+import { matchName, readPastedList } from "#utils/pasted-json";
+import { groupId } from "@servenup/shared/utils/entry-ids";
+import { count } from "@servenup/shared/utils/words";
 
 /** How many tags with descriptions the prompt shows as examples of the style to write in. */
 const STYLE_EXAMPLES = 8;

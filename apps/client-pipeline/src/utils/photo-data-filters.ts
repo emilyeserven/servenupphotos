@@ -1,4 +1,4 @@
-import { titleOf } from "@/utils/drafts";
+import { titleOf } from "#utils/drafts";
 
 /** Whether a filter keeps the photos that have the thing, or the ones without it. */
 export type FilterChoice = "with" | "without";

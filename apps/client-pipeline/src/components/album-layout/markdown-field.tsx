@@ -2,10 +2,10 @@ import { EyeIcon, PencilIcon } from "lucide-react";
 import { type ReactNode, useId, useState } from "react";
 import Markdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
-import { MARKDOWN_CLASSES } from "@/components/photo-details";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { EmptyNote } from "@shared/components/empty-note";
+import { MARKDOWN_CLASSES } from "#components/photo-details";
+import { Button } from "#components/ui/button";
+import { Textarea } from "#components/ui/textarea";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 /** Keeps each line break written, as the portfolio shows it. */
 const MARKDOWN_PLUGINS = [remarkBreaks];

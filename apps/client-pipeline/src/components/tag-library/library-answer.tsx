@@ -1,12 +1,12 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { PasteAnswer } from "@/components/paste-answer";
-import { TagLibraryReview } from "@/components/tag-library/tag-library-review";
-import { usePastedAnswer } from "@/hooks/use-pasted-answer";
-import { metaGroups } from "@/queries/metainfo";
-import { organizeQuery } from "@/queries/organize";
-import { previewTagLibraryMutation } from "@/queries/tag-library";
-import { useCombinedData } from "@/stores/combined-data";
-import { filteredNames } from "@/utils/tag-prompt";
+import { PasteAnswer } from "#components/paste-answer";
+import { TagLibraryReview } from "#components/tag-library/tag-library-review";
+import { usePastedAnswer } from "#hooks/use-pasted-answer";
+import { metaGroups } from "#queries/metainfo";
+import { organizeQuery } from "#queries/organize";
+import { previewTagLibraryMutation } from "#queries/tag-library";
+import { useCombinedData } from "#stores/combined-data";
+import { filteredNames } from "#utils/tag-prompt";
 
 /**
  * The names the site already filters by, for the Tag library's prompts, once the albums and tags

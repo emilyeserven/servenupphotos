@@ -1,8 +1,8 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
-import type { FieldChange } from "@/queries/cameras";
-import type { ColorSummary } from "@/queries/exif";
-import { post, requestJson } from "@/queries/request";
-import { type PendingSave, changesByFolder, photoChanges } from "@/queries/scan-changes";
+import type { FieldChange } from "#queries/cameras";
+import type { ColorSummary } from "#queries/exif";
+import { post, requestJson } from "#queries/request";
+import { type PendingSave, changesByFolder, photoChanges } from "#queries/scan-changes";
 
 /** Base URLs to move the photos' image URLs between; both empty to only list the origins. */
 export interface BaseUrlChange {

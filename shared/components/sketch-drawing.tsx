@@ -1,5 +1,5 @@
-import { tripColors, tripLineStroke, tripLineStyle, useIsDark } from "@shared/utils/map-theme";
-import { type RouteSketch, SKETCH_SIZE, type SketchSize } from "@shared/utils/route-sketch";
+import { tripColors, tripLineStroke, tripLineStyle, useIsDark } from "#utils/map-theme";
+import { type RouteSketch, SKETCH_SIZE, type SketchSize } from "#utils/route-sketch";
 
 interface SketchDrawingProps {
   sketch: RouteSketch;

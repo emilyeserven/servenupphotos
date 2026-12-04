@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { type PhotoBook, placePhoto, setLayout } from "@shared/utils/photo-book";
+import { type PhotoBook, placePhoto, setLayout } from "#utils/photo-book";
 import {
   BUILT_IN_LOOKS,
   addLayout,
@@ -18,8 +18,8 @@ import {
   sideLook,
   textBeside,
   textFirst,
-} from "@shared/utils/photo-book-layouts";
-import { addPage } from "@shared/utils/photo-book-order";
+} from "#utils/photo-book-layouts";
+import { addPage } from "#utils/photo-book-order";
 
 /** A book with one pair page. */
 const book = (): PhotoBook => addPage({ id: "b", name: "B", template: "", pages: [] }, "pair-left");

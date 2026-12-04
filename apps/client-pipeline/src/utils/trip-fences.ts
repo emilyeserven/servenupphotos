@@ -1,7 +1,7 @@
-import type { Area } from "@/queries/areas";
-import type { TripFence, TripPoint } from "@/queries/trip-lines";
-import type { LoosePhoto } from "@/utils/trip-days";
-import { changedItem, withItem, type GapDraft } from "@/utils/trip-gaps";
+import type { Area } from "#queries/areas";
+import type { TripFence, TripPoint } from "#queries/trip-lines";
+import type { LoosePhoto } from "#utils/trip-days";
+import { changedItem, withItem, type GapDraft } from "#utils/trip-gaps";
 
 /** The area as a fence holding photos (by ID), named after it. */
 export function areaFence({ name, osm, shape }: Area, photos: number[]): TripFence {

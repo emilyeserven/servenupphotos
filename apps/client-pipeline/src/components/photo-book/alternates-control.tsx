@@ -1,8 +1,8 @@
 import { CheckIcon, Layers2Icon } from "lucide-react";
-import { unitName } from "@/components/photo-book/page-types";
-import { SectionTitle } from "@/components/section-title";
-import { Button } from "@/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { unitName } from "#components/photo-book/page-types";
+import { SectionTitle } from "#components/section-title";
+import { Button } from "#components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "#components/ui/popover";
 import {
   alternatesLabel,
   alternatesOf,
@@ -12,9 +12,9 @@ import {
   markAlternate,
   pickAlternate,
   showAlternates,
-} from "@/utils/photo-book-alternates";
-import { type PhotoBook, isOtherPage } from "@shared/utils/photo-book";
-import { type BookUnit, bookUnits } from "@shared/utils/photo-book-order";
+} from "#utils/photo-book-alternates";
+import { type PhotoBook, isOtherPage } from "@servenup/shared/utils/photo-book";
+import { type BookUnit, bookUnits } from "@servenup/shared/utils/photo-book-order";
 
 interface AlternatesControlProps {
   unit: BookUnit;

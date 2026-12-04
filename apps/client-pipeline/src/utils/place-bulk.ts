@@ -1,5 +1,5 @@
-import type { Place } from "@shared/utils/place-entries";
-import { notParentsOf } from "@shared/utils/place-hierarchy";
+import type { Place } from "@servenup/shared/utils/place-entries";
+import { notParentsOf } from "@servenup/shared/utils/place-hierarchy";
 
 /** What bulk editing sets on every selected place; an empty field leaves each place's own. */
 export interface BulkChange {

@@ -1,8 +1,8 @@
 import { mutationOptions, type QueryClient, queryOptions } from "@tanstack/react-query";
-import type { InFlightPullRequest } from "@/queries/photos";
-import { put, requestJson } from "@/queries/request";
-import type { FileChange } from "@/utils/optimistic";
-import type { Localization, Place } from "@shared/utils/place-entries";
+import type { InFlightPullRequest } from "#queries/photos";
+import { put, requestJson } from "#queries/request";
+import type { FileChange } from "#utils/optimistic";
+import type { Localization, Place } from "@servenup/shared/utils/place-entries";
 
 /** One place or localization file, as read; `data` is missing when it couldn't be. */
 interface EntryFile<T> {

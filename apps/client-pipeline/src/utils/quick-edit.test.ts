@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { placeKeyForEdit, quickEditTarget } from "@/utils/quick-edit";
-import type { RegionNode } from "@/utils/region-tree";
+import { placeKeyForEdit, quickEditTarget } from "#utils/quick-edit";
+import type { RegionNode } from "#utils/region-tree";
 
 /** The pipeline address Quick Edit opens for a link, or its error. */
 function hrefOf(text: string): string {

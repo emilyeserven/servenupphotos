@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { BulkTagPhotoPlan } from "@/queries/bulk-tags";
-import type { GenreSuggestionsPreview } from "@/queries/genre-suggestions";
+import type { BulkTagPhotoPlan } from "#queries/bulk-tags";
+import type { GenreSuggestionsPreview } from "#queries/genre-suggestions";
 import {
   NO_GENRE_CHOICES,
   chosenGenre,
   genresToSave,
   withChosenGenre,
   withChosenParent,
-} from "@/utils/genre-suggestions";
+} from "#utils/genre-suggestions";
 
 const plan = (path: string, add: string[]): BulkTagPhotoPlan => ({
   path,

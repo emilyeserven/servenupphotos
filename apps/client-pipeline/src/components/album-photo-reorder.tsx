@@ -1,16 +1,16 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { GripVerticalIcon, ImageOffIcon } from "lucide-react";
 import { useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { photoName, squareUrl } from "@/components/group-photo-grid";
-import { MoveArrows } from "@/components/move-arrows";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import { type DragOrder, useDragOrder } from "@/hooks/use-drag-order";
-import { type Group, organizeQuery, setAlbumPhotoOrderMutation } from "@/queries/organize";
-import { albumPhotoOrder, moved, photoId, savedPhotoOrder } from "@/utils/album-photo-order";
-import type { CombinedPhoto } from "@/utils/group-photos";
-import { cn } from "@/utils/utils";
+import { ErrorNote } from "#components/error-note";
+import { photoName, squareUrl } from "#components/group-photo-grid";
+import { MoveArrows } from "#components/move-arrows";
+import { Button } from "#components/ui/button";
+import { Spinner } from "#components/ui/spinner";
+import { type DragOrder, useDragOrder } from "#hooks/use-drag-order";
+import { type Group, organizeQuery, setAlbumPhotoOrderMutation } from "#queries/organize";
+import { albumPhotoOrder, moved, photoId, savedPhotoOrder } from "#utils/album-photo-order";
+import type { CombinedPhoto } from "#utils/group-photos";
+import { cn } from "#utils/utils";
 
 interface AlbumPhotoReorderProps {
   album: Group;

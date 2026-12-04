@@ -1,12 +1,17 @@
 import type { ReactNode } from "react";
-import { AxisSelect as AxisPicker } from "@/components/graph-builder/axis-select";
-import { KeyRow } from "@/components/graph-builder/graph-key";
-import { SplitPicker } from "@/components/graph-builder/split-picker";
-import type { ConfigChange } from "@shared/components/graph-builder/graph-controls";
-import { StatOptions } from "@shared/components/graph-builder/graph-field";
-import { PartsButtons } from "@shared/components/graph-builder/parts-buttons";
-import { type GraphConfig, hasYStat, type Measure, SPLIT_TYPES } from "@shared/utils/graph-data";
-import { measureChange, measureChoices, shownMeasure } from "@shared/utils/graph-measure";
+import { AxisSelect as AxisPicker } from "#components/graph-builder/axis-select";
+import { KeyRow } from "#components/graph-builder/graph-key";
+import { SplitPicker } from "#components/graph-builder/split-picker";
+import type { ConfigChange } from "@servenup/shared/components/graph-builder/graph-controls";
+import { StatOptions } from "@servenup/shared/components/graph-builder/graph-field";
+import { PartsButtons } from "@servenup/shared/components/graph-builder/parts-buttons";
+import {
+  type GraphConfig,
+  hasYStat,
+  type Measure,
+  SPLIT_TYPES,
+} from "@servenup/shared/utils/graph-data";
+import { measureChange, measureChoices, shownMeasure } from "@servenup/shared/utils/graph-measure";
 
 /**
  * The y axis's name: the second stat on a scatterplot or heatmap, none on a photo dot graph, or what

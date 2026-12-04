@@ -1,11 +1,11 @@
 import { Combine, Split } from "lucide-react";
-import { RouteSourcePicker } from "@/components/trip-lines/route-source-picker";
-import { AddChange, ChangeStop } from "@/components/trips/leg-change";
-import { LineFinder } from "@/components/trips/line-finder";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import type { Spot } from "@/queries/transit";
-import type { TripLeg, TripLegRide } from "@/queries/trips";
+import { RouteSourcePicker } from "#components/trip-lines/route-source-picker";
+import { AddChange, ChangeStop } from "#components/trips/leg-change";
+import { LineFinder } from "#components/trips/line-finder";
+import { Button } from "#components/ui/button";
+import { Input } from "#components/ui/input";
+import type { Spot } from "#queries/transit";
+import type { TripLeg, TripLegRide } from "#queries/trips";
 import {
   allPicked,
   midway,
@@ -18,7 +18,7 @@ import {
   withCombined,
   withRides,
   withSeparateRides,
-} from "@/utils/leg-rides";
+} from "#utils/leg-rides";
 
 interface LegRidesProps {
   leg: TripLeg;

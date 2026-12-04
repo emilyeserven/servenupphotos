@@ -1,12 +1,12 @@
 import { LngLatBounds } from "maplibre-gl";
 import { useMemo } from "react";
-import { byCountrySource } from "@/utils/map-country-groups";
-import { type PlacedSet, splitSets } from "@/utils/map-sets";
-import { filterByVisuals, type VisualSearch } from "@/utils/visual-filters";
-import { photos } from "@shared/utils/all-photos";
-import { filterPhotos, type PhotoFilters } from "@shared/utils/photo-filters";
-import { photoSets } from "@shared/utils/photo-sets";
-import type { Photo } from "@shared/utils/photos";
+import { byCountrySource } from "#utils/map-country-groups";
+import { type PlacedSet, splitSets } from "#utils/map-sets";
+import { filterByVisuals, type VisualSearch } from "#utils/visual-filters";
+import { photos } from "@servenup/shared/utils/all-photos";
+import { filterPhotos, type PhotoFilters } from "@servenup/shared/utils/photo-filters";
+import { photoSets } from "@servenup/shared/utils/photo-sets";
+import type { Photo } from "@servenup/shared/utils/photos";
 
 /** A photo with a GPS position, which is all the map can show. */
 export type PlacedPhoto = Photo & { latitude: number; longitude: number };

@@ -1,8 +1,8 @@
-import { AddRowButton, RemoveRowButton } from "@/components/caption-templates/row-buttons";
-import { SectionTitle } from "@/components/section-title";
-import { Input } from "@/components/ui/input";
-import type { PlaceReplacement } from "@shared/utils/caption-place-form";
-import { count } from "@shared/utils/words";
+import { AddRowButton, RemoveRowButton } from "#components/caption-templates/row-buttons";
+import { SectionTitle } from "#components/section-title";
+import { Input } from "#components/ui/input";
+import type { PlaceReplacement } from "@servenup/shared/utils/caption-place-form";
+import { count } from "@servenup/shared/utils/words";
 
 interface PlaceReplacementsProps {
   replacements: PlaceReplacement[];

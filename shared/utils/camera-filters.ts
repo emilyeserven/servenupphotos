@@ -1,13 +1,8 @@
-import {
-  groupAndInside,
-  groupValues,
-  metaGroupById,
-  type MetaGroup,
-} from "@shared/utils/metadata-groups";
-import { matchesOrientation, ORIENTATION_KEY } from "@shared/utils/orientation";
-import { filterPhotos, parseFilters } from "@shared/utils/photo-filters";
-import type { CameraSettings } from "@shared/utils/photo-settings";
-import type { Photo } from "@shared/utils/photos";
+import { groupAndInside, groupValues, metaGroupById, type MetaGroup } from "#utils/metadata-groups";
+import { matchesOrientation, ORIENTATION_KEY } from "#utils/orientation";
+import { filterPhotos, parseFilters } from "#utils/photo-filters";
+import type { CameraSettings } from "#utils/photo-settings";
+import type { Photo } from "#utils/photos";
 
 /** The camera settings the Table's and Grid's range sliders narrow by, named as they are in the URL. */
 export const RANGE_KEYS = ["iso", "exposure", "focalLength", "aperture"] as const;

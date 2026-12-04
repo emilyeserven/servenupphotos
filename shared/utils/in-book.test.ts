@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { bookOptions, inBook } from "@shared/utils/in-book";
+import { bookOptions, inBook } from "#utils/in-book";
 
 const KOREA = { id: "korea", name: "Korea" };
 const YEAR = { id: "2026", name: "2026" };

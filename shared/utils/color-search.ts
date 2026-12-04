@@ -1,8 +1,8 @@
-import { parseThreshold } from "@shared/components/color-match-control";
-import { parseVividness } from "@shared/components/vividness-control";
-import { type ColorMatch, matchesColor } from "@shared/utils/color-match";
-import type { ColorOrder, ColorSort, VividMeasure } from "@shared/utils/color-sort";
-import { COLORS, type ColorName, type ColorShare, isColorName } from "@shared/utils/photo-colors";
+import { parseThreshold } from "#components/color-match-control";
+import { parseVividness } from "#components/vividness-control";
+import { type ColorMatch, matchesColor } from "#utils/color-match";
+import type { ColorOrder, ColorSort, VividMeasure } from "#utils/color-sort";
+import { COLORS, type ColorName, type ColorShare, isColorName } from "#utils/photo-colors";
 
 /**
  * The color filters the Color page and the Grid's **Colors** filter keep in the URL, each left out

@@ -1,6 +1,6 @@
-import { META_FIELDS, type MetaGroup } from "@/queries/metainfo";
-import { type Group, type OrganizeResponse, groupLabel } from "@/queries/organize";
-import { groupId } from "@shared/utils/entry-ids";
+import { META_FIELDS, type MetaGroup } from "#queries/metainfo";
+import { type Group, type OrganizeResponse, groupLabel } from "#queries/organize";
+import { groupId } from "@servenup/shared/utils/entry-ids";
 
 /**
  * The photo's versions to link in the tag prompt, smallest that still works first. Small (500px on

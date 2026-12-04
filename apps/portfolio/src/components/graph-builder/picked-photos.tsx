@@ -7,13 +7,13 @@ import {
   X,
 } from "lucide-react";
 import { useMemo, useState } from "react";
-import { PickAxes } from "@/components/graph-builder/pick-axes";
+import { PickAxes } from "#components/graph-builder/pick-axes";
 import {
   GridCount,
   PickedGroupSection,
   PickedThumbnails,
-} from "@/components/graph-builder/picked-group";
-import { PhotoLightbox } from "@/components/photo-lightbox";
+} from "#components/graph-builder/picked-group";
+import { PhotoLightbox } from "#components/photo-lightbox";
 import {
   type Direction,
   type GraphPick,
@@ -21,14 +21,18 @@ import {
   type PickedGroup,
   pickedPhotos,
   type PickOrder,
-} from "@/utils/graph-pick";
-import { gridSearch } from "@/utils/graph-pick-grid";
-import { useShownPhoto } from "@/utils/shown-photo";
-import { EmptyNote } from "@shared/components/empty-note";
-import { Button } from "@shared/components/ui/button";
-import type { GraphConfig } from "@shared/utils/graph-data";
-import type { Photo } from "@shared/utils/photos";
-import { CONTROL_FRAME, controlButtonClass, SELECT_CLASS } from "@shared/utils/segmented-control";
+} from "#utils/graph-pick";
+import { gridSearch } from "#utils/graph-pick-grid";
+import { useShownPhoto } from "#utils/shown-photo";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { Button } from "@servenup/shared/components/ui/button";
+import type { GraphConfig } from "@servenup/shared/utils/graph-data";
+import type { Photo } from "@servenup/shared/utils/photos";
+import {
+  CONTROL_FRAME,
+  controlButtonClass,
+  SELECT_CLASS,
+} from "@servenup/shared/utils/segmented-control";
 
 /**
  * The photos of the value picked on the graph, under it: in groups that open and close when the

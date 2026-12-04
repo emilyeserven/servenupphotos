@@ -1,16 +1,21 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import { PdfButton, PrintBook, drawnPages, settle } from "@/components/photo-book/book-pdf";
-import type { PageLook } from "@/components/photo-book/page-actions";
-import { printLook } from "@/components/photo-book/print-look";
-import { bookPdfMutation, bookPdfProgressQuery } from "@/queries/photo-books";
-import { downloadBlob } from "@/utils/download-blob";
-import { PRINT_ROOT_ID, pdfProgressText, sheetCss } from "@/utils/photo-book-pdf";
-import { CoverSheet } from "@shared/components/photo-book/book-cover";
-import type { PhotoBook } from "@shared/utils/photo-book";
-import { type BlurbPdf, blurbOf, blurbPdfs, coverOf } from "@shared/utils/photo-book-cover";
-import { type BookUnit, printedPages } from "@shared/utils/photo-book-order";
+import { PdfButton, PrintBook, drawnPages, settle } from "#components/photo-book/book-pdf";
+import type { PageLook } from "#components/photo-book/page-actions";
+import { printLook } from "#components/photo-book/print-look";
+import { bookPdfMutation, bookPdfProgressQuery } from "#queries/photo-books";
+import { downloadBlob } from "#utils/download-blob";
+import { PRINT_ROOT_ID, pdfProgressText, sheetCss } from "#utils/photo-book-pdf";
+import { CoverSheet } from "@servenup/shared/components/photo-book/book-cover";
+import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import {
+  type BlurbPdf,
+  blurbOf,
+  blurbPdfs,
+  coverOf,
+} from "@servenup/shared/utils/photo-book-cover";
+import { type BookUnit, printedPages } from "@servenup/shared/utils/photo-book-order";
 
 /** Which PDF is being drawn out of sight: the pages or the cover. */
 type Drawing = BlurbPdf["draw"] | null;

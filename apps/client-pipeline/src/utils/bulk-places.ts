@@ -1,13 +1,13 @@
-import type { BulkPlaces, BulkPlacesPhoto } from "@/queries/bulk-places";
-import type { BulkTagPhoto } from "@/queries/bulk-tags";
-import type { PastedPhotoPlace } from "@/utils/bulk-place-prompt";
-import { type MapSearch, googleMapsUrl, placeSearch } from "@/utils/google-maps";
-import { findPlace, newPlace } from "@/utils/location-prompt";
-import { matchName } from "@/utils/pasted-json";
-import { gpsText, writtenPosition } from "@/utils/place-gps";
-import { entryId } from "@shared/utils/entry-ids";
-import { type PhotoPlace, type Place } from "@shared/utils/place-entries";
-import { placeCity, withParent } from "@shared/utils/place-hierarchy";
+import type { BulkPlaces, BulkPlacesPhoto } from "#queries/bulk-places";
+import type { BulkTagPhoto } from "#queries/bulk-tags";
+import type { PastedPhotoPlace } from "#utils/bulk-place-prompt";
+import { type MapSearch, googleMapsUrl, placeSearch } from "#utils/google-maps";
+import { findPlace, newPlace } from "#utils/location-prompt";
+import { matchName } from "#utils/pasted-json";
+import { gpsText, writtenPosition } from "#utils/place-gps";
+import { entryId } from "@servenup/shared/utils/entry-ids";
+import { type PhotoPlace, type Place } from "@servenup/shared/utils/place-entries";
+import { placeCity, withParent } from "@servenup/shared/utils/place-hierarchy";
 
 /** What the pasted answer gives one picked photo. */
 export interface BulkPlacePlan {

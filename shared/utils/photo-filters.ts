@@ -1,7 +1,7 @@
-import { albumAndSubAlbums, genreAndSubGenres, tagAndSubTags } from "@shared/utils/groups";
-import { inBook } from "@shared/utils/in-book";
-import { likedBy } from "@shared/utils/liked-by";
-import type { Photo } from "@shared/utils/photos";
+import { albumAndSubAlbums, genreAndSubGenres, tagAndSubTags } from "#utils/groups";
+import { inBook } from "#utils/in-book";
+import { likedBy } from "#utils/liked-by";
+import type { Photo } from "#utils/photos";
 import {
   matchesWhen,
   parseWhen,
@@ -9,7 +9,7 @@ import {
   type WhenFilters,
   type WhenKey,
   whenCount,
-} from "@shared/utils/when-filters";
+} from "#utils/when-filters";
 
 /** The location filter's keys: countries, cities (by their English names) and places (by their IDs). */
 export const LOCATION_KEYS = ["country", "state", "city", "place"] as const;

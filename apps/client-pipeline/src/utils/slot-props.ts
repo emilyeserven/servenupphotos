@@ -1,4 +1,4 @@
-import type { PlannedPhoto } from "@/utils/instagram-planned";
+import type { PlannedPhoto } from "#utils/instagram-planned";
 
 /**
  * What the host hands the components in each slot that passes them anything, by slot ID. A slot

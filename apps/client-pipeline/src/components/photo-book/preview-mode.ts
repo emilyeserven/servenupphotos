@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSidebarStore } from "@/stores/sidebar";
+import { useSidebarStore } from "#stores/sidebar";
 
 /**
  * Preview Mode, on or off. Turning it on collapses the app's sidebar; turning it off, or leaving

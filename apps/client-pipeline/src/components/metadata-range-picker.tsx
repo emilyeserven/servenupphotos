@@ -1,17 +1,17 @@
 import { useState } from "react";
-import { FieldLabel } from "@/components/field-label";
-import { Input } from "@/components/ui/input";
-import type { MetaFieldInfo, MetaRange } from "@/queries/metainfo";
-import { STANDARD_STOPS } from "@/utils/meta-stops";
+import { FieldLabel } from "#components/field-label";
+import { Input } from "#components/ui/input";
+import type { MetaFieldInfo, MetaRange } from "#queries/metainfo";
+import { STANDARD_STOPS } from "#utils/meta-stops";
 import {
   type MetaValueCount,
   metaNumber,
   showRange,
   showValue,
   valuesIn,
-} from "@/utils/meta-values";
-import { EmptyNote } from "@shared/components/empty-note";
-import { count } from "@shared/utils/words";
+} from "#utils/meta-values";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { count } from "@servenup/shared/utils/words";
 
 interface MetaRangePickerProps {
   info: MetaFieldInfo;

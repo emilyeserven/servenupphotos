@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { TripTransitLine, TripVisit } from "@/queries/trip-lines";
-import type { TripLegRide } from "@/queries/trips";
+import type { TripTransitLine, TripVisit } from "#queries/trip-lines";
+import type { TripLegRide } from "#queries/trips";
 import {
   changedItem,
   draftOf,
@@ -13,7 +13,7 @@ import {
   withGap,
   withItem,
   withStops,
-} from "@/utils/trip-gaps";
+} from "#utils/trip-gaps";
 
 const twoWalks: GapDraft = { gaps: ["walk", "walk"] };
 

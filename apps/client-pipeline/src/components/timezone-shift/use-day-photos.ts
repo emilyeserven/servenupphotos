@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { photosInFlightQuery, publishedPhotosQuery } from "@/queries/photos";
-import { type TripLine, tripLines } from "@/queries/trip-lines";
-import { useCombinedData } from "@/stores/combined-data";
-import { useLocalEditsStore } from "@/stores/local-edits";
-import { comparePhotos } from "@/utils/compare-groups";
-import { type DayPhoto, datedPhotos } from "@/utils/timezone-shift-plan";
+import { photosInFlightQuery, publishedPhotosQuery } from "#queries/photos";
+import { type TripLine, tripLines } from "#queries/trip-lines";
+import { useCombinedData } from "#stores/combined-data";
+import { useLocalEditsStore } from "#stores/local-edits";
+import { comparePhotos } from "#utils/compare-groups";
+import { type DayPhoto, datedPhotos } from "#utils/timezone-shift-plan";
 
 /** No trip lines, while the combined lists are read. */
 const NO_LINES = new Map<string, TripLine>();

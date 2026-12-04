@@ -1,5 +1,5 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { rereadPending } from "@/components/discard-changes";
+import { rereadPending } from "#components/discard-changes";
 import {
   type InFlightWork,
   type RestoreResult,
@@ -7,9 +7,9 @@ import {
   exportFileName,
   importPending,
   workCount,
-} from "@/queries/backup";
-import { useInFlightBackupStore } from "@/stores/in-flight-backup";
-import { useLocalEditsStore } from "@/stores/local-edits";
+} from "#queries/backup";
+import { useInFlightBackupStore } from "#stores/in-flight-backup";
+import { useLocalEditsStore } from "#stores/local-edits";
 
 /** All the in-flight work now: the backend's changes waiting for Commit and the browser-only edits. */
 export async function currentWork(): Promise<InFlightWork> {

@@ -1,7 +1,7 @@
-import { AlbumText, type PhotoText, RowPhotos } from "@/components/album-rows";
-import { TripStops } from "@/components/trip-stops";
-import type { ImagePhoto } from "@/utils/spotlight-zones";
-import { dayTitle, type StoryDay } from "@/utils/trip-pages";
+import { AlbumText, type PhotoText, RowPhotos } from "#components/album-rows";
+import { TripStops } from "#components/trip-stops";
+import type { ImagePhoto } from "#utils/spotlight-zones";
+import { dayTitle, type StoryDay } from "#utils/trip-pages";
 
 /** The text's column, lined up with the page's title. */
 const NARROW = "mx-auto w-full max-w-5xl px-4 sm:px-6";

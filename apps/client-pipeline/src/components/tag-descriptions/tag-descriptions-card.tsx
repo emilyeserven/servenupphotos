@@ -1,22 +1,22 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { bulkTagCount, PickCount } from "@/components/bulk-tagging/pick-count";
-import { ErrorNote } from "@/components/error-note";
-import { ReadingNote } from "@/components/query-result";
-import { TagDescriptionBatch } from "@/components/tag-descriptions/tag-description-batch";
+import { bulkTagCount, PickCount } from "#components/bulk-tagging/pick-count";
+import { ErrorNote } from "#components/error-note";
+import { ReadingNote } from "#components/query-result";
+import { TagDescriptionBatch } from "#components/tag-descriptions/tag-description-batch";
 import {
   type SaveDescriptions,
   useSaveDescriptions,
-} from "@/components/tag-descriptions/tag-description-review";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { CommitSuccess } from "@/components/update-data-shared";
-import { type Group, organizeQuery } from "@/queries/organize";
-import type { CombinedData } from "@/queries/photos";
-import { useCombinedData } from "@/stores/combined-data";
-import { currentPhotos } from "@/utils/group-photos";
-import { tagsToDescribe } from "@/utils/tag-description-prompt";
-import { count } from "@shared/utils/words";
+} from "#components/tag-descriptions/tag-description-review";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { CommitSuccess } from "#components/update-data-shared";
+import { type Group, organizeQuery } from "#queries/organize";
+import type { CombinedData } from "#queries/photos";
+import { useCombinedData } from "#stores/combined-data";
+import { currentPhotos } from "#utils/group-photos";
+import { tagsToDescribe } from "#utils/tag-description-prompt";
+import { count } from "@servenup/shared/utils/words";
 
 /** How many tags a batch has until another number is chosen. */
 const defaultBatchSize = 25;

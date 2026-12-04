@@ -1,19 +1,19 @@
 import { useState } from "react";
-import { SaveReviewed, useReviewedSave } from "@/components/bulk-tagging/review-parts";
-import { UnknownPhotos } from "@/components/paste-answer";
+import { SaveReviewed, useReviewedSave } from "#components/bulk-tagging/review-parts";
+import { UnknownPhotos } from "#components/paste-answer";
 import {
   type AlbumPick,
   type AlbumSuggestion,
   type AlbumSuggestionsPreview,
   applyAlbumSuggestionsMutation,
-} from "@/queries/album-suggestions";
-import { type AlbumChoices, albumSuggestionsToSave } from "@/utils/album-suggestions";
-import { withOthers } from "@/utils/answered-photos";
-import { NO_CHOICES, photoTagKey, toggled } from "@/utils/bulk-tags";
-import { tileImageUrl } from "@/utils/offline-thumbnails";
-import { promptImageUrl } from "@/utils/tag-prompt";
-import { EmptyNote } from "@shared/components/empty-note";
-import { count } from "@shared/utils/words";
+} from "#queries/album-suggestions";
+import { type AlbumChoices, albumSuggestionsToSave } from "#utils/album-suggestions";
+import { withOthers } from "#utils/answered-photos";
+import { NO_CHOICES, photoTagKey, toggled } from "#utils/bulk-tags";
+import { tileImageUrl } from "#utils/offline-thumbnails";
+import { promptImageUrl } from "#utils/tag-prompt";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { count } from "@servenup/shared/utils/words";
 
 interface AlbumSuggestionReviewProps {
   preview: AlbumSuggestionsPreview;

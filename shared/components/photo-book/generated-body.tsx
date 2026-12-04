@@ -1,17 +1,17 @@
 import { useRef } from "react";
-import { useFitScale } from "@shared/components/photo-book/use-fit-scale";
-import { usePagesNeeded } from "@shared/components/photo-book/use-pages-needed";
-import type { BookPage } from "@shared/utils/photo-book";
-import { entrySize, entryTextStyle } from "@shared/utils/photo-book-entry-sizes";
+import { useFitScale } from "#components/photo-book/use-fit-scale";
+import { usePagesNeeded } from "#components/photo-book/use-pages-needed";
+import type { BookPage } from "#utils/photo-book";
+import { entrySize, entryTextStyle } from "#utils/photo-book-entry-sizes";
 import {
   type GeneratedPage,
   generatedColumns,
   generatedTextSize,
-} from "@shared/utils/photo-book-generated";
-import { generatedPageCount, generatedPart } from "@shared/utils/photo-book-generated-pages";
-import type { IndexEntry } from "@shared/utils/photo-book-places-index";
-import { cn } from "@shared/utils/utils";
-import { count as countOf } from "@shared/utils/words";
+} from "#utils/photo-book-generated";
+import { generatedPageCount, generatedPart } from "#utils/photo-book-generated-pages";
+import type { IndexEntry } from "#utils/photo-book-places-index";
+import { cn } from "#utils/utils";
+import { count as countOf } from "#utils/words";
 
 /** How each depth of the index is written, outermost first; deeper ones look like the last. */
 const DEPTH_CLASSES = [

@@ -1,11 +1,11 @@
 import { GripVerticalIcon, MapPinOffIcon, XIcon } from "lucide-react";
-import { PhotoImage } from "@/components/instagram-picker/photo-image";
-import { MoveArrows } from "@/components/move-arrows";
-import { TileDropList } from "@/components/tile-drop-list";
-import { Button } from "@/components/ui/button";
-import type { SocialPhoto } from "@/queries/publish";
-import { canBeMapped } from "@/utils/photo-sets";
-import { photoName } from "@/utils/social-schedule";
+import { PhotoImage } from "#components/instagram-picker/photo-image";
+import { MoveArrows } from "#components/move-arrows";
+import { TileDropList } from "#components/tile-drop-list";
+import { Button } from "#components/ui/button";
+import type { SocialPhoto } from "#queries/publish";
+import { canBeMapped } from "#utils/photo-sets";
+import { photoName } from "#utils/social-schedule";
 
 /** A photo dragged from the drawer onto a set, as its file's path. */
 export const SET_PHOTO_DRAG_TYPE = "application/x-set-photo";

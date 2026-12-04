@@ -1,4 +1,4 @@
-import { parseImage, type PhotoImages } from "@shared/utils/photo-image";
+import { parseImage, type PhotoImages } from "#utils/photo-image";
 
 /** A photo place's size on the screen, in CSS pixels. */
 export interface BoxSize {

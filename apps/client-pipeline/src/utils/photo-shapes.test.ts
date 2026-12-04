@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { combinedPhotoShape, photosOfShape, shapeCounts } from "@/utils/photo-shapes";
+import { combinedPhotoShape, photosOfShape, shapeCounts } from "#utils/photo-shapes";
 
 const wide = { file: "wide.jpg", width: 6000, height: 4000 };
 const tall = { file: "tall.jpg", width: 4000, height: 6000 };

@@ -1,6 +1,6 @@
-import { photos as allPhotos } from "@shared/utils/all-photos";
-import { type SortOrder, statById } from "@shared/utils/graph-data";
-import type { StatRow } from "@shared/utils/stat-groups";
+import { photos as allPhotos } from "#utils/all-photos";
+import { type SortOrder, statById } from "#utils/graph-data";
+import type { StatRow } from "#utils/stat-groups";
 
 /** Whether a row's name is a plain whole number, such as a year. */
 function isWhole(row: StatRow | undefined): boolean {

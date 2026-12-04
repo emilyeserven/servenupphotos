@@ -1,6 +1,6 @@
-import { CaptionRuns } from "@shared/components/caption-runs";
-import { titleAndRest } from "@shared/utils/photo-book-caption-titles";
-import { cn } from "@shared/utils/utils";
+import { CaptionRuns } from "#components/caption-runs";
+import { titleAndRest } from "#utils/photo-book-caption-titles";
+import { cn } from "#utils/utils";
 
 /** The caption's first line, the photo's title, in bold; "Caption" while it's empty; none when it has no title. */
 export function CaptionTitle({ title, rest }: { title: string; rest: string }) {

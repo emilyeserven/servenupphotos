@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { publishedLook } from "@/utils/published-book-look";
+import { publishedLook } from "#utils/published-book-look";
 
 /** A book on the portfolio with one page of two places, and the photo file the first one places. */
 function file() {

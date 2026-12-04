@@ -1,8 +1,8 @@
 import type { ReactElement } from "react";
-import { ChoiceRow } from "@shared/components/choice-row";
-import { useScriptDisplay } from "@shared/components/script-display-provider";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@shared/components/ui/tooltip";
-import type { FilterOption } from "@shared/utils/filter-options";
+import { ChoiceRow } from "#components/choice-row";
+import { useScriptDisplay } from "#components/script-display-provider";
+import { Tooltip, TooltipContent, TooltipTrigger } from "#components/ui/tooltip";
+import type { FilterOption } from "#utils/filter-options";
 
 /** What a hidden choice's hover says hides it, such as "Hidden by Aperture or Lens". */
 function blockedText(blockedBy: string[]): string {

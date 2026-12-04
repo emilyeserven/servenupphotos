@@ -6,9 +6,9 @@ import {
   type PageSide,
   type PhotoBook,
   setLayout,
-} from "@shared/utils/photo-book";
-import { mirrorMargins } from "@shared/utils/photo-book-margins";
-import { count } from "@shared/utils/words";
+} from "#utils/photo-book";
+import { mirrorMargins } from "#utils/photo-book-margins";
+import { count } from "#utils/words";
 
 /** Everything about a layout made on the Layouts tab but its ID and name. */
 export type LayoutLook = Omit<CustomLayout, "id" | "name" | "leftPages" | "left" | "standard">;

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BulkPlacesCard } from "@/components/bulk-places/bulk-places-card";
-import { CardPage } from "@/components/update-data/card-page";
+import { BulkPlacesCard } from "#components/bulk-places/bulk-places-card";
+import { CardPage } from "#components/update-data/card-page";
 
 export const Route = createFileRoute("/bulk-places")({
   component: BulkPlacesPage,

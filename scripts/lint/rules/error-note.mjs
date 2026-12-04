@@ -42,9 +42,9 @@ export default {
     docs: { description: "Show failures with ErrorNote instead of a hand-written red paragraph." },
     messages: {
       className:
-        "Show this failure with <ErrorNote error={…} /> from @/components/error-note instead of text-destructive.",
+        "Show this failure with <ErrorNote error={…} /> from #components/error-note instead of text-destructive.",
       message:
-        "Show this failure with <ErrorNote error={…} /> from @/components/error-note instead of writing .error.message into JSX.",
+        "Show this failure with <ErrorNote error={…} /> from #components/error-note instead of writing .error.message into JSX.",
     },
   },
   create(context) {

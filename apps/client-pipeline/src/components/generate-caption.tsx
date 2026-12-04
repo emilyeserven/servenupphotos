@@ -1,15 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { WandSparklesIcon } from "lucide-react";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { captionTemplates } from "@/queries/captions";
-import { useCombinedData } from "@/stores/combined-data";
-import { askFirst } from "@/stores/confirm";
-import { parseHashtags, type SocialPostDraft } from "@/utils/social-posts";
-import { defaultCaptionTemplate } from "@shared/utils/caption-place-form";
-import { fillTemplate } from "@shared/utils/caption-place-form";
-import { plainCaption } from "@shared/utils/caption-styles";
-import { captionLists, captionValues } from "@shared/utils/caption-template";
+import { Button } from "#components/ui/button";
+import { captionTemplates } from "#queries/captions";
+import { useCombinedData } from "#stores/combined-data";
+import { askFirst } from "#stores/confirm";
+import { parseHashtags, type SocialPostDraft } from "#utils/social-posts";
+import { defaultCaptionTemplate } from "@servenup/shared/utils/caption-place-form";
+import { fillTemplate } from "@servenup/shared/utils/caption-place-form";
+import { plainCaption } from "@servenup/shared/utils/caption-styles";
+import { captionLists, captionValues } from "@servenup/shared/utils/caption-template";
 
 interface GenerateCaptionProps {
   post: SocialPostDraft;

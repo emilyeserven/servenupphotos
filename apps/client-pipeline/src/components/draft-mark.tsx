@@ -1,8 +1,8 @@
 import { FilePenLineIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { SeeInGallery } from "@/components/gallery/see-in-gallery";
-import { isDraft, isSetAside, useUntitledDrafts } from "@/utils/drafts";
-import { cn } from "@/utils/utils";
+import { SeeInGallery } from "#components/gallery/see-in-gallery";
+import { isDraft, isSetAside, useUntitledDrafts } from "#utils/drafts";
+import { cn } from "#utils/utils";
 
 /** What a draft is, for the mark's tooltip. */
 const DRAFT_HELP =

@@ -8,11 +8,9 @@ export default defineConfig({
   plugins: [tanstackRouter({ target: "react", autoCodeSplitting: true }), react(), tailwindcss()],
   resolve: {
     alias: {
-      "@": path.resolve(import.meta.dirname, "./src"),
-      // Code both apps use, such as the Grid filters the Gallery shows too (docs/gallery.md), and the
-      // committed photo data it reads, which every package may import.
-      "@shared": path.resolve(import.meta.dirname, "../../shared"),
-      "@data": path.resolve(import.meta.dirname, "../portfolio/src/data"),
+      // The committed photo data, a package of its own (@servenup/photo-data). An alias too, because
+      // Vite's import.meta.glob takes only paths and aliases, not package names.
+      "@servenup/photo-data": path.resolve(import.meta.dirname, "../portfolio/src/data"),
     },
     // shared/'s files take these from this app, so there's one React and one router.
     dedupe: [

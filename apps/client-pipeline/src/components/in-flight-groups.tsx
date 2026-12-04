@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { CollapsiblePanel } from "@/components/collapsible-panel";
-import { fileName } from "@/components/in-flight-checks";
-import { AllPhotosMark, FileJson } from "@/components/in-flight-file-json";
-import { FileLink, FileStatus } from "@/components/in-flight-pending";
-import { SectionTitle } from "@/components/section-title";
-import type { InFlightGroupFile, InFlightGroups, InFlightResponse } from "@/queries/photos";
-import { GROUP_KINDS, KIND_INFO } from "@/utils/data-kinds";
-import { lineChanges } from "@/utils/json-changes";
-import { cn } from "@/utils/utils";
-import { count } from "@shared/utils/words";
+import { CollapsiblePanel } from "#components/collapsible-panel";
+import { fileName } from "#components/in-flight-checks";
+import { AllPhotosMark, FileJson } from "#components/in-flight-file-json";
+import { FileLink, FileStatus } from "#components/in-flight-pending";
+import { SectionTitle } from "#components/section-title";
+import type { InFlightGroupFile, InFlightGroups, InFlightResponse } from "#queries/photos";
+import { GROUP_KINDS, KIND_INFO } from "#utils/data-kinds";
+import { lineChanges } from "#utils/json-changes";
+import { cn } from "#utils/utils";
+import { count } from "@servenup/shared/utils/words";
 
 interface GroupFilesProps {
   title: string;

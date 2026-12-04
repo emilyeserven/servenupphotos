@@ -1,5 +1,5 @@
-import type { LocalEdit } from "@/stores/local-edits";
-import { isSetAside } from "@/utils/drafts";
+import type { LocalEdit } from "#stores/local-edits";
+import { isSetAside } from "#utils/drafts";
 
 /** A photo file as the Undecided queue reads it. */
 interface PhotoFile {

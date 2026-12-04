@@ -1,6 +1,6 @@
-import { readPicks } from "@/utils/print-picks";
-import { readPrintChoice } from "@/utils/print-quality";
-import { storedValue } from "@shared/utils/stored-value";
+import { readPicks } from "#utils/print-picks";
+import { readPrintChoice } from "#utils/print-quality";
+import { storedValue } from "@servenup/shared/utils/stored-value";
 
 /** The print size and fit chosen on the Printing pages, kept in this browser. */
 export const printChoice = storedValue("pipeline-print-choice", readPrintChoice);

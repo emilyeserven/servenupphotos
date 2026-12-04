@@ -1,12 +1,12 @@
 import { Eye } from "lucide-react";
-import { type CommonSize, sizeChoices } from "@/utils/grid-size";
+import { type CommonSize, sizeChoices } from "#utils/grid-size";
 import {
   LOCATION_DETAIL_LABELS,
   LOCATION_DETAILS,
   type LocationDetail,
-} from "@/utils/location-detail";
-import { Button } from "@shared/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@shared/components/ui/popover";
+} from "#utils/location-detail";
+import { Button } from "@servenup/shared/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@servenup/shared/components/ui/popover";
 
 /** The Place names choices with their labels, in order. */
 const PLACE_CHOICES = LOCATION_DETAILS.map((detail) => [

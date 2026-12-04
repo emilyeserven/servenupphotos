@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { TrophyIcon } from "lucide-react";
-import type { CompareRead } from "@/components/compare/compare-group-list";
-import { ReadingNote } from "@/components/query-result";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { type CompareGroup, winnersOf } from "@/utils/compare-groups";
-import { EmptyNote } from "@shared/components/empty-note";
-import { count } from "@shared/utils/words";
+import type { CompareRead } from "#components/compare/compare-group-list";
+import { ReadingNote } from "#components/query-result";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { type CompareGroup, winnersOf } from "#utils/compare-groups";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { count } from "@servenup/shared/utils/words";
 
 /** The compare groups still open, each linked to its head-to-head view. */
 export function CompareCard({ compare }: { compare: CompareRead }) {

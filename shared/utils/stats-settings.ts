@@ -1,14 +1,14 @@
-import { photos as allPhotos } from "@shared/utils/all-photos";
+import { photos as allPhotos } from "#utils/all-photos";
 import {
   groupRange,
   parseRange,
   type RangeKey,
   rangeValues,
   settingNumber,
-} from "@shared/utils/camera-filters";
-import { groupTree, type MetaGroup } from "@shared/utils/metadata-groups";
-import type { Photo } from "@shared/utils/photos";
-import { type Bucket, bucketGroup, type StatGroup } from "@shared/utils/stat-groups";
+} from "#utils/camera-filters";
+import { groupTree, type MetaGroup } from "#utils/metadata-groups";
+import type { Photo } from "#utils/photos";
+import { type Bucket, bucketGroup, type StatGroup } from "#utils/stat-groups";
 
 /** A shutter speed in seconds as a photographer writes it, such as "1/250" or "2". */
 function shutterText(seconds: number): string {

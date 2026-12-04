@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { invalidatePhotoReads } from "@/components/update-data-shared";
-import { applyAlbumSuggestionsMutation } from "@/queries/album-suggestions";
-import { organizeQuery, setAlbumPhotoOrderMutation } from "@/queries/organize";
-import { savePhotoBookMutation } from "@/queries/photo-books";
-import type { ImportSaves } from "@/utils/book-import-save";
+import { invalidatePhotoReads } from "#components/update-data-shared";
+import { applyAlbumSuggestionsMutation } from "#queries/album-suggestions";
+import { organizeQuery, setAlbumPhotoOrderMutation } from "#queries/organize";
+import { savePhotoBookMutation } from "#queries/photo-books";
+import type { ImportSaves } from "#utils/book-import-save";
 
 /**
  * Saves an import, one step after another, each a change waiting for Commit: the album's photos

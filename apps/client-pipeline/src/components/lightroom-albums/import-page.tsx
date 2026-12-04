@@ -1,6 +1,6 @@
-import { ImportCard } from "@/components/lightroom-albums/import-card";
-import { PromptCard } from "@/components/lightroom-albums/prompt-card";
-import { Page } from "@/components/page";
+import { ImportCard } from "#components/lightroom-albums/import-card";
+import { PromptCard } from "#components/lightroom-albums/prompt-card";
+import { Page } from "#components/page";
 
 /**
  * Lightroom Albums › Import: copies the prompt that reads Lightroom's album panel from screenshots or a screen

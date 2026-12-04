@@ -1,12 +1,12 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { useAllPhotosRebuild } from "@/components/all-photos-rebuild";
+import { useAllPhotosRebuild } from "#components/all-photos-rebuild";
 import {
   type LensEdit,
   type LensSettings,
   lensEditFields,
-} from "@/components/edit-in-flight/lens-edit";
+} from "#components/edit-in-flight/lens-edit";
 import {
   type Editable,
   type PhotoJson,
@@ -24,27 +24,27 @@ import {
   saveRequest,
   squareUrls,
   withSquares,
-} from "@/components/edit-in-flight/photo-json";
-import { useDropLocalLowerTier, useLocalFields } from "@/components/lower-tier";
-import { savedDetails } from "@/components/photo-details";
-import { savedPicks } from "@/components/related-photos/picks";
-import { useLeaveUndecided } from "@/components/undecided-photos";
-import { allOverrides } from "@/queries/cameras";
-import { customLenses } from "@/queries/lenses";
-import { savedGroups } from "@/queries/organize";
+} from "#components/edit-in-flight/photo-json";
+import { useDropLocalLowerTier, useLocalFields } from "#components/lower-tier";
+import { savedDetails } from "#components/photo-details";
+import { savedPicks } from "#components/related-photos/picks";
+import { useLeaveUndecided } from "#components/undecided-photos";
+import { allOverrides } from "#queries/cameras";
+import { customLenses } from "#queries/lenses";
+import { savedGroups } from "#queries/organize";
 import {
   type UpdateResult,
   photosInFlightQuery,
   publishedPhotosQuery,
   updateInFlightMutation,
-} from "@/queries/photos";
-import { regenerateVersionsMutation, thumbnailCropQuery } from "@/queries/versions";
-import { useCombinedData } from "@/stores/combined-data";
-import { type Crop } from "@/utils/crop";
-import { savedLensChoice } from "@/utils/custom-lens";
-import { isLowerTier, withLocalLowerTier } from "@/utils/lower-tier";
-import { savedReEditDraft } from "@/utils/re-edit";
-import { savedSocialPosts } from "@/utils/social-posts";
+} from "#queries/photos";
+import { regenerateVersionsMutation, thumbnailCropQuery } from "#queries/versions";
+import { useCombinedData } from "#stores/combined-data";
+import { type Crop } from "#utils/crop";
+import { savedLensChoice } from "#utils/custom-lens";
+import { isLowerTier, withLocalLowerTier } from "#utils/lower-tier";
+import { savedReEditDraft } from "#utils/re-edit";
+import { savedSocialPosts } from "#utils/social-posts";
 
 /** A saved photo's lens edit before anything is changed. */
 function startingLensEdit(data: PhotoJson): LensEdit {

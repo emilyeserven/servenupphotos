@@ -1,13 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeftIcon, CheckIcon } from "lucide-react";
-import { fileName } from "@/components/edit-in-flight/photo-json";
-import { ImageOutcome, VersionsNotice } from "@/components/remove-in-flight-file";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { WaitingForCommit } from "@/components/waiting-for-commit";
-import type { DeletePhotoResult } from "@/queries/photos";
-import { EmptyNote } from "@shared/components/empty-note";
-import { count } from "@shared/utils/words";
+import { fileName } from "#components/edit-in-flight/photo-json";
+import { ImageOutcome, VersionsNotice } from "#components/remove-in-flight-file";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "#components/ui/card";
+import { WaitingForCommit } from "#components/waiting-for-commit";
+import type { DeletePhotoResult } from "#queries/photos";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { count } from "@servenup/shared/utils/words";
 
 /** What deleting a photo did, shown on the Photo page in place of its editor. */
 export function PhotoDeleted({ result }: { result: DeletePhotoResult }) {

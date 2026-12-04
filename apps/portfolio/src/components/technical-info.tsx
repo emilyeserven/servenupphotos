@@ -1,5 +1,5 @@
-import { settingsText } from "@shared/utils/photo-settings";
-import type { Photo } from "@shared/utils/photos";
+import { settingsText } from "@servenup/shared/utils/photo-settings";
+import type { Photo } from "@servenup/shared/utils/photos";
 
 /** A photo's aperture, exposure, ISO, focal length, lens and camera, on one line. */
 export function TechnicalInfo({ photo }: { photo: Photo }) {

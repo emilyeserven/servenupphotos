@@ -5,7 +5,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "#components/ui/dialog";
 
 /** The parts of the face editor, laid out by whichever view shows them. */
 export interface EditorParts {

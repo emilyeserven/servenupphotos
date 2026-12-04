@@ -1,19 +1,19 @@
 import { Link } from "@tanstack/react-router";
 import { ImageIcon, PencilIcon } from "lucide-react";
-import type { PageLook } from "@/components/photo-book/page-actions";
-import { SectionTitle } from "@/components/section-title";
-import type { SocialPhoto } from "@/queries/publish";
-import { type ListedPage, listedPages, photoCount } from "@/utils/photo-book-list";
-import { photoName } from "@/utils/social-schedule";
-import { EmptyNote } from "@shared/components/empty-note";
-import { pageName } from "@shared/components/photo-book/page-parts";
-import { plainCaption } from "@shared/utils/caption-styles";
-import { type BookSlot, type PhotoBook, isOtherPage } from "@shared/utils/photo-book";
-import { firstLine } from "@shared/utils/photo-book-caption-titles";
-import { generatedKind, isGeneratedPage } from "@shared/utils/photo-book-generated";
-import { layoutName } from "@shared/utils/photo-book-layouts";
-import { unitsInBook } from "@shared/utils/photo-book-order";
-import { count } from "@shared/utils/words";
+import type { PageLook } from "#components/photo-book/page-actions";
+import { SectionTitle } from "#components/section-title";
+import type { SocialPhoto } from "#queries/publish";
+import { type ListedPage, listedPages, photoCount } from "#utils/photo-book-list";
+import { photoName } from "#utils/social-schedule";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { pageName } from "@servenup/shared/components/photo-book/page-parts";
+import { plainCaption } from "@servenup/shared/utils/caption-styles";
+import { type BookSlot, type PhotoBook, isOtherPage } from "@servenup/shared/utils/photo-book";
+import { firstLine } from "@servenup/shared/utils/photo-book-caption-titles";
+import { generatedKind, isGeneratedPage } from "@servenup/shared/utils/photo-book-generated";
+import { layoutName } from "@servenup/shared/utils/photo-book-layouts";
+import { unitsInBook } from "@servenup/shared/utils/photo-book-order";
+import { count } from "@servenup/shared/utils/words";
 
 /**
  * A book's List tab: every page in the book, in the order it's printed, numbered, with each of its

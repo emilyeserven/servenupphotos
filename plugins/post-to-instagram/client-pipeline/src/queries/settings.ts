@@ -1,6 +1,10 @@
 import { queryOptions } from "@tanstack/react-query";
-import { post, put, requestJson } from "@/queries/request";
-import type { ConnectionTestResult, SecretStatus, SettingsBody } from "@/queries/settings";
+import { post, put, requestJson } from "@servenup/client-pipeline/src/queries/request";
+import type {
+  ConnectionTestResult,
+  SecretStatus,
+  SettingsBody,
+} from "@servenup/client-pipeline/src/queries/settings";
 
 /** The plugin's settings as the backend shows them: whether an Instagram token is saved. */
 interface PostToInstagramSettings {

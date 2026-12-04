@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { savedSocialPosts } from "@/utils/social-posts";
+import { savedSocialPosts } from "#utils/social-posts";
 
 /** The statuses of the posts saved in socialPosts, worked out on 2026-11-27. */
 function statuses(socialPosts: unknown): string[] {

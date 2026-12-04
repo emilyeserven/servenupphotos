@@ -1,8 +1,8 @@
 import { TrophyIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useCompareEdits } from "@/hooks/use-compare-groups";
-import { type ComparePhoto, isWinner } from "@/utils/compare-groups";
-import { withShortcut } from "@/utils/compare-keys";
+import { Button } from "#components/ui/button";
+import { useCompareEdits } from "#hooks/use-compare-groups";
+import { type ComparePhoto, isWinner } from "#utils/compare-groups";
+import { withShortcut } from "#utils/compare-keys";
 
 const PICKED = { variant: "default", title: "Unpick it", label: "Winner" } as const;
 const UNPICKED = {

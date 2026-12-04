@@ -1,4 +1,4 @@
-import { parseLocationDetail, type LocationDetail } from "@/utils/location-detail";
+import { parseLocationDetail, type LocationDetail } from "#utils/location-detail";
 
 /** The columns the Grid's Table view can be sorted by, as they're named in the URL. */
 const SORTABLE = [

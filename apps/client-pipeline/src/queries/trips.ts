@@ -1,12 +1,12 @@
 import { mutationOptions } from "@tanstack/react-query";
-import { overrideId } from "@/queries/cameras";
-import { settingMutations } from "@/queries/data-files";
-import type { CombinedData } from "@/queries/photos";
-import { post } from "@/queries/request";
-import type { PendingSave } from "@/queries/scan-changes";
-import type { TripPoint, TripTransitLine } from "@/queries/trip-lines";
-import type { CombinedPhoto } from "@/utils/group-photos";
-import { textOf } from "@shared/utils/values";
+import { overrideId } from "#queries/cameras";
+import { settingMutations } from "#queries/data-files";
+import type { CombinedData } from "#queries/photos";
+import { post } from "#queries/request";
+import type { PendingSave } from "#queries/scan-changes";
+import type { TripPoint, TripTransitLine } from "#queries/trip-lines";
+import type { CombinedPhoto } from "#utils/group-photos";
+import { textOf } from "@servenup/shared/utils/values";
 
 /** How a Trip's leg between days was travelled. */
 export type LegMode = "ferry" | "flight" | "train" | "bus" | "car";

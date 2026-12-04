@@ -1,6 +1,6 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { create } from "zustand";
-import { BULK_STEPS, type BulkPhoto, type RetryChange, failure, isJpeg } from "@/utils/bulk-upload";
+import { BULK_STEPS, type BulkPhoto, type RetryChange, failure, isJpeg } from "#utils/bulk-upload";
 
 /**
  * The photos chosen on Bulk Upload. They're worked through one at a time, in the order chosen, so

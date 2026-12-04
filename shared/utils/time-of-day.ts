@@ -1,4 +1,4 @@
-import type { Photo } from "@shared/utils/photos";
+import type { Photo } from "#utils/photos";
 
 /**
  * Minutes since midnight when the photo was taken, by the clock where it was taken, since its

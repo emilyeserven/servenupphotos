@@ -4,17 +4,13 @@ import { type ReactNode, useMemo } from "react";
 import {
   type AttentionRow,
   NeedsAttentionTable,
-} from "@/components/dashboard/needs-attention-table";
-import { PhotoFiles } from "@/components/photo-files";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { useScheduledInstagramDays } from "@/hooks/use-social-queue";
-import { type SocialCalendar, attentionQuery } from "@/queries/publish";
-import {
-  useChangedPhotoFiles,
-  useCombinedData,
-  useCombinedDataStore,
-} from "@/stores/combined-data";
-import { useNoPlaceFoundStore } from "@/stores/no-place-found";
+} from "#components/dashboard/needs-attention-table";
+import { PhotoFiles } from "#components/photo-files";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { useScheduledInstagramDays } from "#hooks/use-social-queue";
+import { type SocialCalendar, attentionQuery } from "#queries/publish";
+import { useChangedPhotoFiles, useCombinedData, useCombinedDataStore } from "#stores/combined-data";
+import { useNoPlaceFoundStore } from "#stores/no-place-found";
 import {
   INSTAGRAM_DAYS_WANTED,
   TRIP_LINES_URGENCY,
@@ -24,9 +20,9 @@ import {
   instagramShortBy,
   instagramUrgency,
   photoProblems,
-} from "@/utils/needs-attention";
-import { type StaleTripLine, staleTripLines } from "@/utils/stale-trip-lines";
-import { count } from "@shared/utils/words";
+} from "#utils/needs-attention";
+import { type StaleTripLine, staleTripLines } from "#utils/stale-trip-lines";
+import { count } from "@servenup/shared/utils/words";
 
 /** What each photo problem says, and the page that fixes it. */
 const PROBLEMS: Record<PhotoProblem, { label: string; fix: (first: string) => ReactNode }> = {

@@ -1,14 +1,14 @@
 import type { ReactNode } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { type SectionConfig } from "@/components/settings/sections";
+import { ErrorNote } from "#components/error-note";
+import { type SectionConfig } from "#components/settings/sections";
 import {
   type SecretDraft,
   type SettingsForm,
   validateSecret,
-} from "@/components/settings/use-settings-form";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { type SecretStatus } from "@/queries/settings";
+} from "#components/settings/use-settings-form";
+import { Button } from "#components/ui/button";
+import { Input } from "#components/ui/input";
+import { type SecretStatus } from "#queries/settings";
 
 interface SettingsSecretProps {
   form: SettingsForm;

@@ -1,8 +1,8 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { useState } from "react";
-import { ClearFilterButton } from "@shared/components/clear-filter-button";
-import { parseTextSearch, TEXT_SEARCH_KEY } from "@shared/utils/text-search";
+import { ClearFilterButton } from "#components/clear-filter-button";
+import { parseTextSearch, TEXT_SEARCH_KEY } from "#utils/text-search";
 
 /**
  * The Grid's and Timeline's search box, which narrows the photos to ones with the text in their

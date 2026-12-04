@@ -1,16 +1,16 @@
 import type { UseMutationOptions } from "@tanstack/react-query";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { OriginalExif } from "@/components/camera-overrides/original-exif";
-import { RuleCard } from "@/components/camera-overrides/rule-card";
-import { EntryEditorButtons } from "@/components/entry-buttons";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { type OverrideRule, type Overrides } from "@/queries/cameras";
-import { customLenses } from "@/queries/lenses";
-import { useCombinedData } from "@/stores/combined-data";
-import { overrideChanges, type OverrideSubject } from "@/utils/camera-overrides";
-import type { CombinedPhoto } from "@/utils/group-photos";
+import { OriginalExif } from "#components/camera-overrides/original-exif";
+import { RuleCard } from "#components/camera-overrides/rule-card";
+import { EntryEditorButtons } from "#components/entry-buttons";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { type OverrideRule, type Overrides } from "#queries/cameras";
+import { customLenses } from "#queries/lenses";
+import { useCombinedData } from "#stores/combined-data";
+import { overrideChanges, type OverrideSubject } from "#utils/camera-overrides";
+import type { CombinedPhoto } from "#utils/group-photos";
 
 /** A camera or lens override file: its ID and its rules, with the camera or lens it's for. */
 interface RulesEntry {

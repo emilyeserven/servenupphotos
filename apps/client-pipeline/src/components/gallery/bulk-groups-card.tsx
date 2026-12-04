@@ -1,23 +1,23 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { CheckIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { AllPhotosRebuild, useAllPhotosRebuild } from "@/components/all-photos-rebuild";
-import { ErrorNote } from "@/components/error-note";
-import { fileData, selectProblem } from "@/components/gallery/published-file";
-import { PhotoGroupFields, Warning } from "@/components/photo-groups-card";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
-import { WaitingForCommit } from "@/components/waiting-for-commit";
+import { AllPhotosRebuild, useAllPhotosRebuild } from "#components/all-photos-rebuild";
+import { ErrorNote } from "#components/error-note";
+import { fileData, selectProblem } from "#components/gallery/published-file";
+import { PhotoGroupFields, Warning } from "#components/photo-groups-card";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Spinner } from "#components/ui/spinner";
+import { WaitingForCommit } from "#components/waiting-for-commit";
 import {
   GROUP_KIND_LIST,
   NO_GROUPS,
   type PhotoGroups,
   addPhotoGroupsMutation,
   savedGroups,
-} from "@/queries/organize";
-import { type PublishedFile, publishedPhotosQuery } from "@/queries/photos";
-import { count } from "@shared/utils/words";
+} from "#queries/organize";
+import { type PublishedFile, publishedPhotosQuery } from "#queries/photos";
+import { count } from "@servenup/shared/utils/words";
 
 interface BulkGroupsCardProps {
   files: PublishedFile[];

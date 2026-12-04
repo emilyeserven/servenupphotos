@@ -1,9 +1,13 @@
 import { ChartColumnIcon, FolderIcon, PlusIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { cn } from "@/utils/utils";
-import { EmptyNote } from "@shared/components/empty-note";
-import { type GraphPresetFile, type PresetItem, presetRow } from "@shared/utils/graph-presets";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { cn } from "#utils/utils";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import {
+  type GraphPresetFile,
+  type PresetItem,
+  presetRow,
+} from "@servenup/shared/utils/graph-presets";
 
 /** What a new preset is chosen as, before it's saved. */
 export const NEW_PRESET = ":new-preset";

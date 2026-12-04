@@ -1,15 +1,15 @@
 import { useMutation } from "@tanstack/react-query";
 import { useBlocker } from "@tanstack/react-router";
-import type { EditorView } from "@/components/trip-lines/editor-actions";
+import type { EditorView } from "#components/trip-lines/editor-actions";
 import {
   deleteTripLineMutation,
   saveTripLineMutation,
   type TripLine,
   type TripSegment,
-} from "@/queries/trip-lines";
-import { askFirst } from "@/stores/confirm";
-import type { GapDraft } from "@/utils/trip-gaps";
-import { hasStops, keptStops, type KeptStops, lineStops } from "@/utils/trip-stops-kept";
+} from "#queries/trip-lines";
+import { askFirst } from "#stores/confirm";
+import type { GapDraft } from "#utils/trip-gaps";
+import { hasStops, keptStops, type KeptStops, lineStops } from "#utils/trip-stops-kept";
 
 /** A line with its route removed and its trip stops kept: by hand, with nothing drawn. */
 function stopsOnly(): Pick<TripLine, "auto" | "planned" | "segments"> {

@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { BulkQueue } from "@/components/bulk-upload/bulk-upload-panel";
-import { useBulkUploadStore } from "@/stores/bulk-upload";
-import type { BulkPhoto, BulkStep } from "@/utils/bulk-upload";
+import { BulkQueue } from "#components/bulk-upload/bulk-upload-panel";
+import { useBulkUploadStore } from "#stores/bulk-upload";
+import type { BulkPhoto, BulkStep } from "#utils/bulk-upload";
 
 /** Where a photo has stopped, one way or another, so it no longer counts as uploading. */
 const FINISHED: BulkStep[] = ["added", "skipped", "failed"];

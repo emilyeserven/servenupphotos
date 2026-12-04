@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, Outlet, useParams } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { Page } from "@/components/page";
-import { QueryResult } from "@/components/query-result";
-import { SectionNav, type SectionsRoute } from "@/components/update-data/section-nav";
-import type { UpdateDataSection } from "@/components/update-data/sections";
-import { settingsQuery, type SettingsResponse } from "@/queries/settings";
+import { Page } from "#components/page";
+import { QueryResult } from "#components/query-result";
+import { SectionNav, type SectionsRoute } from "#components/update-data/section-nav";
+import type { UpdateDataSection } from "#components/update-data/sections";
+import { settingsQuery, type SettingsResponse } from "#queries/settings";
 
 interface SectionsLayoutProps {
   /** The page's title, such as Update Data. */

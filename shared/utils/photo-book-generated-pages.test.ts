@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { PhotoBook } from "@shared/utils/photo-book";
-import { addGeneratedPage, changeGenerated } from "@shared/utils/photo-book-generated";
-import { generatedPageCount, generatedPart } from "@shared/utils/photo-book-generated-pages";
-import { bookUnits, pageNumbers } from "@shared/utils/photo-book-order";
+import type { PhotoBook } from "#utils/photo-book";
+import { addGeneratedPage, changeGenerated } from "#utils/photo-book-generated";
+import { generatedPageCount, generatedPart } from "#utils/photo-book-generated-pages";
+import { bookUnits, pageNumbers } from "#utils/photo-book-order";
 
 const book: PhotoBook = {
   id: "korea",

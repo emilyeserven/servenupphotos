@@ -1,26 +1,26 @@
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
-import { Busy, RemoveEntryButton, SaveNote } from "@/components/entry-buttons";
-import { SectionTitle } from "@/components/section-title";
-import { DayLegs } from "@/components/trips/day-legs";
-import { dayRange } from "@/components/trips/day-range";
-import { TripFields } from "@/components/trips/trip-fields";
-import { TripLabels } from "@/components/trips/trip-labels";
-import { TripMap } from "@/components/trips/trip-map";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { TripLine } from "@/queries/trip-lines";
+import { Busy, RemoveEntryButton, SaveNote } from "#components/entry-buttons";
+import { SectionTitle } from "#components/section-title";
+import { DayLegs } from "#components/trips/day-legs";
+import { dayRange } from "#components/trips/day-range";
+import { TripFields } from "#components/trips/trip-fields";
+import { TripLabels } from "#components/trips/trip-labels";
+import { TripMap } from "#components/trips/trip-map";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import type { TripLine } from "#queries/trip-lines";
 import {
   deleteTripMutation,
   overlappingTrip,
   saveTripMutation,
   type Trip,
   tripId,
-} from "@/queries/trips";
-import type { TripDay } from "@/utils/trip-days";
-import { labelsProblem } from "@/utils/trip-labels";
-import { datesBetween, legsInOrder } from "@/utils/trip-legs";
-import { count } from "@shared/utils/words";
+} from "#queries/trips";
+import type { TripDay } from "#utils/trip-days";
+import { labelsProblem } from "#utils/trip-labels";
+import { datesBetween, legsInOrder } from "#utils/trip-legs";
+import { count } from "@servenup/shared/utils/words";
 
 interface TripEditorProps {
   /** The Trip as saved, or a new one with no ID yet. */

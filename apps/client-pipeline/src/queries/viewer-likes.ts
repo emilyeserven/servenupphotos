@@ -1,5 +1,5 @@
-import { byName, settingEntries, settingMutations, uniqueEntryId } from "@/queries/data-files";
-import { parsePastedJson } from "@/utils/pasted-json";
+import { byName, settingEntries, settingMutations, uniqueEntryId } from "#queries/data-files";
+import { parsePastedJson } from "#utils/pasted-json";
 
 /**
  * A viewer likes file: one person and the photos they liked on the portfolio's My Likes page and

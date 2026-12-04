@@ -2,21 +2,13 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { SendIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { SectionTitle } from "@/components/section-title";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Spinner } from "@/components/ui/spinner";
-import { Textarea } from "@/components/ui/textarea";
-import type { PlannedPhoto } from "@/utils/instagram-planned";
-import { dateTimeText, shortDate } from "@shared/utils/dates";
 import {
   type InstagramCrop,
   type QueuedInstagramPost,
   instagramQueueQuery,
   queueInstagramPost,
-} from "../queries/queue";
-import { postToInstagramSettingsQuery } from "../queries/settings";
+} from "#queries/queue";
+import { postToInstagramSettingsQuery } from "#queries/settings";
 import {
   type QueueBlocker,
   type QueueSource,
@@ -25,7 +17,15 @@ import {
   queueBlocker,
   queueId,
   queueSource,
-} from "../utils/queue";
+} from "#utils/queue";
+import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
+import { SectionTitle } from "@servenup/client-pipeline/src/components/section-title";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import { Input } from "@servenup/client-pipeline/src/components/ui/input";
+import { Spinner } from "@servenup/client-pipeline/src/components/ui/spinner";
+import { Textarea } from "@servenup/client-pipeline/src/components/ui/textarea";
+import type { PlannedPhoto } from "@servenup/client-pipeline/src/utils/instagram-planned";
+import { dateTimeText, shortDate } from "@servenup/shared/utils/dates";
 import { CropPicker } from "./crop-picker";
 
 /** What to do before a photo can be queued, by what stops it. */

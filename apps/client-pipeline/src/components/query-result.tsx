@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ErrorNote } from "@/components/error-note";
+import { ErrorNote } from "#components/error-note";
 
 /**
  * A read that QueryResult can show: a TanStack Query result, or a hook shaped like one, such as

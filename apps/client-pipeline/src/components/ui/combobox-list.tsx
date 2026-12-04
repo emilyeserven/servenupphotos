@@ -1,8 +1,8 @@
 import { CheckIcon } from "lucide-react";
 import { Popover } from "radix-ui";
 import type { ReactNode } from "react";
-import type { ComboboxOption } from "@/components/ui/combobox";
-import { cn } from "@/utils/utils";
+import type { ComboboxOption } from "#components/ui/combobox";
+import { cn } from "#utils/utils";
 
 interface ComboboxListProps {
   /** The field the list opens under and is as wide as. */

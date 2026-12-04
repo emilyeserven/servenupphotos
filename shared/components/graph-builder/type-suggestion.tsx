@@ -1,15 +1,9 @@
 import { X } from "lucide-react";
 import { useMemo, useState } from "react";
-import { Button } from "@shared/components/ui/button";
-import {
-  axisRows,
-  type GraphConfig,
-  type GraphType,
-  hasYStat,
-  statById,
-} from "@shared/utils/graph-data";
-import { suggestedType, type TypeFit, typeFits } from "@shared/utils/graph-suggest";
-import type { Photo } from "@shared/utils/photos";
+import { Button } from "#components/ui/button";
+import { axisRows, type GraphConfig, type GraphType, hasYStat, statById } from "#utils/graph-data";
+import { suggestedType, type TypeFit, typeFits } from "#utils/graph-suggest";
+import type { Photo } from "#utils/photos";
 
 /**
  * Each graph type's fit for what's on the graph's axes (see `typeFits`): the x axis's stat and how

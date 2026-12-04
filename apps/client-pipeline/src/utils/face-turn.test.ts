@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { FaceBox } from "@/utils/face-boxes";
-import { areaBounds, inArea, turnToward, turnedGrid, turnedResize } from "@/utils/face-turn";
+import type { FaceBox } from "#utils/face-boxes";
+import { areaBounds, inArea, turnToward, turnedGrid, turnedResize } from "#utils/face-turn";
 
 const photo = { width: 1000, height: 600 };
 

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { GitHubGate } from "@/components/organize-page";
-import { Page } from "@/components/page";
-import { PhotoBooksList } from "@/components/photo-book/books-list";
+import { GitHubGate } from "#components/organize-page";
+import { Page } from "#components/page";
+import { PhotoBooksList } from "#components/photo-book/books-list";
 
 export const Route = createFileRoute("/photo-books/")({
   component: PhotoBooksRoute,

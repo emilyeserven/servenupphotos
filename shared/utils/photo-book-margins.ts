@@ -1,4 +1,4 @@
-import type { LayoutLook } from "@shared/utils/photo-book-layouts";
+import type { LayoutLook } from "#utils/photo-book-layouts";
 
 /** The margin settings of a layout made on the Layouts tab. */
 type MarginLook = Pick<LayoutLook, "margin" | "printOffsetLeft" | "printOffsetRight">;

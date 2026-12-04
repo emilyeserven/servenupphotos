@@ -1,5 +1,5 @@
-import { Input } from "@/components/ui/input";
-import { printChoice } from "@/stores/printing";
+import { Input } from "#components/ui/input";
+import { printChoice } from "#stores/printing";
 import {
   PRESET_SIZES,
   type PrintChoice,
@@ -7,8 +7,12 @@ import {
   type PrintSize,
   type PrintUnit,
   presetOf,
-} from "@/utils/print-quality";
-import { CONTROL_FRAME, controlButtonClass, SELECT_CLASS } from "@shared/utils/segmented-control";
+} from "#utils/print-quality";
+import {
+  CONTROL_FRAME,
+  controlButtonClass,
+  SELECT_CLASS,
+} from "@servenup/shared/utils/segmented-control";
 
 const CUSTOM = "custom";
 

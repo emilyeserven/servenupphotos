@@ -1,5 +1,5 @@
-import { distanceKm, type Point } from "@shared/utils/distance";
-import type { Photo } from "@shared/utils/photos";
+import { distanceKm, type Point } from "@servenup/shared/utils/distance";
+import type { Photo } from "@servenup/shared/utils/photos";
 
 /** One of the Grid's Distance groups: its heading and its photos, in the sort's order. */
 export interface DistanceBand<T extends Photo> {

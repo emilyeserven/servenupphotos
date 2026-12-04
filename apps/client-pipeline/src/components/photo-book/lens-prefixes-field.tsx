@@ -1,9 +1,9 @@
-import { BookNameRow } from "@/components/photo-book/book-name-row";
-import { useBookNames } from "@/components/photo-book/book-names";
-import type { SocialPhoto } from "@/queries/publish";
-import { EmptyNote } from "@shared/components/empty-note";
-import type { PhotoBook } from "@shared/utils/photo-book";
-import { prefixNote, withLensPrefix } from "@shared/utils/photo-book-lenses";
+import { BookNameRow } from "#components/photo-book/book-name-row";
+import { useBookNames } from "#components/photo-book/book-names";
+import type { SocialPhoto } from "#queries/publish";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import { prefixNote, withLensPrefix } from "@servenup/shared/utils/photo-book-lenses";
 
 /**
  * **Lens names** on a book's Info tab: each lens of the photos on its pages, with what the book's

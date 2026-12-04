@@ -1,6 +1,6 @@
-import type { TripSegment } from "@/queries/trip-lines";
-import type { TripPhoto } from "@/utils/trip-days";
-import type { GapDraft } from "@/utils/trip-gaps";
+import type { TripSegment } from "#queries/trip-lines";
+import type { TripPhoto } from "#utils/trip-days";
+import type { GapDraft } from "#utils/trip-gaps";
 
 /**
  * A group of a day's photos taken one after the other, such as a morning in one park, which is its

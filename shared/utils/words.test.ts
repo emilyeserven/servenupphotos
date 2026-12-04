@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { count } from "@shared/utils/words";
+import { count } from "#utils/words";
 
 test("count says one in the singular and every other number in the plural", () => {
   assert.equal(count(1, "photo"), "1 photo");

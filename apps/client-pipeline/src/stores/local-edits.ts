@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import type { FieldEdit } from "@/queries/photos";
+import type { FieldEdit } from "#queries/photos";
 
 /**
  * Changes to a photo file kept in the browser until they're committed, such as an Instagram date.

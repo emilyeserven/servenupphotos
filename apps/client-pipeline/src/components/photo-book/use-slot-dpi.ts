@@ -1,10 +1,10 @@
 import { type RefObject, useEffect, useState } from "react";
-import type { SocialPhoto } from "@/queries/publish";
-import { useChangedPhotoFiles } from "@/stores/combined-data";
-import { placeKey, usePrintResolutionStore } from "@/stores/print-resolution";
-import { currentData } from "@/utils/social-schedule";
-import { PAGE_SHEET_ATTRIBUTE } from "@shared/components/photo-book/page-sheet";
-import { photoPixels, printDpi } from "@shared/utils/photo-book-dpi";
+import type { SocialPhoto } from "#queries/publish";
+import { useChangedPhotoFiles } from "#stores/combined-data";
+import { placeKey, usePrintResolutionStore } from "#stores/print-resolution";
+import { currentData } from "#utils/social-schedule";
+import { PAGE_SHEET_ATTRIBUTE } from "@servenup/shared/components/photo-book/page-sheet";
+import { photoPixels, printDpi } from "@servenup/shared/utils/photo-book-dpi";
 
 /** The width of the page sheet that holds element, kept up to date as it resizes. */
 function useSheetWidth(element: RefObject<HTMLElement | null>): number {

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { PhotoBook } from "@shared/utils/photo-book";
-import { isOnPortfolio, setOnPortfolio } from "@shared/utils/photo-book-portfolio";
+import type { PhotoBook } from "#utils/photo-book";
+import { isOnPortfolio, setOnPortfolio } from "#utils/photo-book-portfolio";
 
 const book: PhotoBook = { id: "korea", name: "Korea", template: "", album: "", pages: [] };
 

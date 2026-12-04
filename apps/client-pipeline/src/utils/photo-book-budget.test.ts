@@ -1,8 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { budgetMeterParts, budgetStatus, budgetText, readBudget } from "@/utils/photo-book-budget";
-import type { PhotoBook } from "@shared/utils/photo-book";
-import { addOtherPage, addPage, addToBook, setLinkNext } from "@shared/utils/photo-book-order";
+import { budgetMeterParts, budgetStatus, budgetText, readBudget } from "#utils/photo-book-budget";
+import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import {
+  addOtherPage,
+  addPage,
+  addToBook,
+  setLinkNext,
+} from "@servenup/shared/utils/photo-book-order";
 
 /**
  * A book with a spread and a page in it, a page out of it, and an other page in it: 6 printed

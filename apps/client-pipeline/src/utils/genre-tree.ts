@@ -1,4 +1,4 @@
-import { type GenreTreeEntry, type Group, albumDescendants, albumTree } from "@/queries/organize";
+import { type GenreTreeEntry, type Group, albumDescendants, albumTree } from "#queries/organize";
 
 /** One genre as Reorganize Genres lists it: the entry and how many levels down it sits. */
 export interface GenreTreeRow {

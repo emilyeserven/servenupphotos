@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { moveStoredKey } from "@shared/utils/stored-value";
+import { moveStoredKey } from "#utils/stored-value";
 
 /** Where the browser remembers whether the Gear & settings graphics pane is shown. */
 const STORAGE_KEY = "servenup-gear-settings-graphics";

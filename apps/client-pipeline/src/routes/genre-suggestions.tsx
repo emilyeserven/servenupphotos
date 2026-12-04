@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { GenreSuggestionsCard } from "@/components/genre-suggestions/genre-suggestions-card";
-import { CardPage } from "@/components/update-data/card-page";
+import { GenreSuggestionsCard } from "#components/genre-suggestions/genre-suggestions-card";
+import { CardPage } from "#components/update-data/card-page";
 
 export const Route = createFileRoute("/genre-suggestions")({
   component: GenreSuggestionsPage,

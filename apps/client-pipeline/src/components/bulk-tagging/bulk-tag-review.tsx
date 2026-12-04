@@ -4,17 +4,17 @@ import {
   SaveReviewed,
   pickedTitle,
   useReviewedSave,
-} from "@/components/bulk-tagging/review-parts";
-import { UnknownPhotos } from "@/components/paste-answer";
+} from "#components/bulk-tagging/review-parts";
+import { UnknownPhotos } from "#components/paste-answer";
 import {
   type BulkTagNew,
   type BulkTagPick,
   type BulkTagsPreview,
   applyBulkTagsMutation,
-} from "@/queries/bulk-tags";
-import { withOthers } from "@/utils/answered-photos";
-import { type BulkTagChoices, NO_CHOICES, bulkTagsToSave, toggled } from "@/utils/bulk-tags";
-import { count } from "@shared/utils/words";
+} from "#queries/bulk-tags";
+import { withOthers } from "#utils/answered-photos";
+import { type BulkTagChoices, NO_CHOICES, bulkTagsToSave, toggled } from "#utils/bulk-tags";
+import { count } from "@servenup/shared/utils/words";
 
 interface BulkTagReviewProps {
   preview: BulkTagsPreview;

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { SocialPhoto } from "@/queries/publish";
-import type { DayPost } from "@/utils/social-post-days";
-import { scheduledDaysFrom, withPostDays } from "@/utils/social-queue";
+import type { SocialPhoto } from "#queries/publish";
+import type { DayPost } from "#utils/social-post-days";
+import { scheduledDaysFrom, withPostDays } from "#utils/social-queue";
 
 /** An Instagram post on a day with the given status. */
 function post(status: DayPost["status"]): DayPost {

@@ -1,8 +1,8 @@
 import path from "node:path";
-import { DEFAULT_NOMINATIM_URL, DEFAULT_WIKIDATA_URL, serverUrl } from "./utils/area-finder.js";
-import { overpassUrls } from "./utils/overpass.js";
-import { DEFAULT_PHOTON_URL } from "./utils/photon.js";
-import { DEFAULT_TRANSITLAND_URL } from "./utils/transitland.js";
+import { DEFAULT_NOMINATIM_URL, DEFAULT_WIKIDATA_URL, serverUrl } from "#utils/area-finder.js";
+import { overpassUrls } from "#utils/overpass.js";
+import { DEFAULT_PHOTON_URL } from "#utils/photon.js";
+import { DEFAULT_TRANSITLAND_URL } from "#utils/transitland.js";
 
 export const env = {
   host: process.env.HOST ?? "0.0.0.0",
@@ -11,7 +11,8 @@ export const env = {
   apiUrl: process.env.API_URL ?? "http://localhost:8081",
   /** Built client-pipeline assets. Served only when the directory exists (i.e. production). */
   clientDist:
-    process.env.CLIENT_DIST ?? path.resolve(import.meta.dirname, "../../client-pipeline/dist"),
+    process.env.CLIENT_DIST ??
+    path.resolve(import.meta.dirname, "@servenup/client-pipeline/../dist"),
   /** CARTO_KEY from the repo's .env, which CARTO's basemap tiles need; "" when it isn't set. */
   cartoKey: (process.env.CARTO_KEY ?? "").trim(),
   /** The Nominatim server the area search asks: NOMINATIM_URL, or else OpenStreetMap's. */

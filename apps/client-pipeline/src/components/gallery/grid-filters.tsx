@@ -1,40 +1,40 @@
 import { useSearch } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { Card, CardContent } from "@/components/ui/card";
-import { photoBooks } from "@/queries/photo-books";
-import type { InFlightFileRead } from "@/queries/photos";
-import { type ViewerLikes, viewerLikes } from "@/queries/viewer-likes";
-import { useCombinedData } from "@/stores/combined-data";
-import { type LocalEdit, useLocalEditsStore } from "@/stores/local-edits";
-import type { CombinedPhoto } from "@/utils/group-photos";
-import { readEntries } from "@/utils/smart-album-photos";
-import { editedData } from "@/utils/undecided";
-import { CameraFilterBar } from "@shared/components/camera-filters";
-import { ScriptDisplayProvider } from "@shared/components/script-display-provider";
+import { Card, CardContent } from "#components/ui/card";
+import { photoBooks } from "#queries/photo-books";
+import type { InFlightFileRead } from "#queries/photos";
+import { type ViewerLikes, viewerLikes } from "#queries/viewer-likes";
+import { useCombinedData } from "#stores/combined-data";
+import { type LocalEdit, useLocalEditsStore } from "#stores/local-edits";
+import type { CombinedPhoto } from "#utils/group-photos";
+import { readEntries } from "#utils/smart-album-photos";
+import { editedData } from "#utils/undecided";
+import { CameraFilterBar } from "@servenup/shared/components/camera-filters";
+import { ScriptDisplayProvider } from "@servenup/shared/components/script-display-provider";
 import {
   CAMERA_FILTER_KEYS,
   type CameraFilters,
   filterWithCamera,
   parseCameraFilters,
-} from "@shared/utils/camera-filters";
+} from "@servenup/shared/utils/camera-filters";
 import {
   COLOR_FILTER_KEYS,
   type ColorFilters,
   colorFilterCount,
   filterByColors,
   parseColorFilters,
-} from "@shared/utils/color-search";
-import type { BookRef } from "@shared/utils/in-book";
-import type { Liker } from "@shared/utils/liked-by";
-import type { PhotoBook } from "@shared/utils/photo-book";
-import { photosInBook } from "@shared/utils/photo-book-order";
+} from "@servenup/shared/utils/color-search";
+import type { BookRef } from "@servenup/shared/utils/in-book";
+import type { Liker } from "@servenup/shared/utils/liked-by";
+import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import { photosInBook } from "@servenup/shared/utils/photo-book-order";
 import {
   FILTER_KEYS,
   type PhotoFilters,
   filterCount,
   parseFilters,
-} from "@shared/utils/photo-filters";
-import type { Photo } from "@shared/utils/photos";
+} from "@servenup/shared/utils/photo-filters";
+import type { Photo } from "@servenup/shared/utils/photos";
 
 /**
  * The portfolio Grid's filters as the Gallery keeps them in the URL: places, album, tag and genre,

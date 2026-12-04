@@ -1,5 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { photoReturnHref } from "@/utils/photo-share";
+import { photoReturnHref } from "#utils/photo-share";
 
 /**
  * A photo's own page, the link the photo viewer's Copy link button copies. The build writes one

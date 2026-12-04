@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AlbumSuggestionsCard } from "@/components/album-suggestions/album-suggestions-card";
-import { CardPage } from "@/components/update-data/card-page";
+import { AlbumSuggestionsCard } from "#components/album-suggestions/album-suggestions-card";
+import { CardPage } from "#components/update-data/card-page";
 
 export const Route = createFileRoute("/album-suggestions")({
   component: AlbumSuggestionsPage,

@@ -2,10 +2,10 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ImageOffIcon, RefreshCwIcon, TriangleAlertIcon, ZapIcon } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
-import { ImageLightbox } from "@/components/image-lightbox";
-import { Page } from "@/components/page";
-import { QueryResult } from "@/components/query-result";
-import { Button } from "@/components/ui/button";
+import { ImageLightbox } from "#components/image-lightbox";
+import { Page } from "#components/page";
+import { QueryResult } from "#components/query-result";
+import { Button } from "#components/ui/button";
 import {
   Card,
   CardAction,
@@ -13,19 +13,19 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
-import { type BucketImage, bucketImagesQuery } from "@/queries/photos";
-import { r2IsSetUp, settingsQuery } from "@/queries/settings";
+} from "#components/ui/card";
+import { Spinner } from "#components/ui/spinner";
+import { type BucketImage, bucketImagesQuery } from "#queries/photos";
+import { r2IsSetUp, settingsQuery } from "#queries/settings";
 import {
   PUBLISHED,
   type PublishedName,
   isSquare,
   regenerateVersionsMutation,
-} from "@/queries/versions";
-import { cn } from "@/utils/utils";
-import { EmptyNote } from "@shared/components/empty-note";
-import { count } from "@shared/utils/words";
+} from "#queries/versions";
+import { cn } from "#utils/utils";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { count } from "@servenup/shared/utils/words";
 
 export const Route = createFileRoute("/sizes")({
   component: SizesPage,

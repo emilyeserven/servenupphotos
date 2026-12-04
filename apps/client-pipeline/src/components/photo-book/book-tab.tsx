@@ -1,30 +1,30 @@
 import { type ReactNode, useState } from "react";
-import { BlurbPdfButton } from "@/components/photo-book/blurb-pdf";
-import { SavePdfButton } from "@/components/photo-book/book-pdf";
-import { BookPhotoDrawer } from "@/components/photo-book/book-photo-drawer";
-import { BookPreview } from "@/components/photo-book/book-preview";
-import { SaveSpreadImagesButton } from "@/components/photo-book/book-spread-images";
-import { BudgetMeter } from "@/components/photo-book/budget-meter";
-import { CaptionOverflowList } from "@/components/photo-book/caption-overflow-list";
-import { LowResolutionList } from "@/components/photo-book/low-resolution-list";
-import type { PageLook } from "@/components/photo-book/page-actions";
-import { PageEditorPanel } from "@/components/photo-book/page-editor-panel";
-import { usePreviewKeys, usePreviewMode } from "@/components/photo-book/preview-mode";
-import { PrintGuidesToggle, PrintPreviewToggle } from "@/components/photo-book/print-guides";
-import { UnitsDrawer } from "@/components/photo-book/units-drawer";
-import { usePickerLayouts } from "@/components/photo-book/use-picker-layouts";
-import { UsedPanel } from "@/components/photo-book/used-panel";
-import type { CombinedData } from "@/queries/photos";
-import type { SocialPhoto } from "@/queries/publish";
-import { firstEmptySlotOn, insertNewPage, insertPoints } from "@/utils/photo-book-edit";
-import { unitLayouts } from "@/utils/photo-book-layout-filter";
-import { sidePanelShows } from "@/utils/photo-book-page-editor";
-import { type PageLayout, type PhotoBook, placePhoto } from "@shared/utils/photo-book";
+import { BlurbPdfButton } from "#components/photo-book/blurb-pdf";
+import { SavePdfButton } from "#components/photo-book/book-pdf";
+import { BookPhotoDrawer } from "#components/photo-book/book-photo-drawer";
+import { BookPreview } from "#components/photo-book/book-preview";
+import { SaveSpreadImagesButton } from "#components/photo-book/book-spread-images";
+import { BudgetMeter } from "#components/photo-book/budget-meter";
+import { CaptionOverflowList } from "#components/photo-book/caption-overflow-list";
+import { LowResolutionList } from "#components/photo-book/low-resolution-list";
+import type { PageLook } from "#components/photo-book/page-actions";
+import { PageEditorPanel } from "#components/photo-book/page-editor-panel";
+import { usePreviewKeys, usePreviewMode } from "#components/photo-book/preview-mode";
+import { PrintGuidesToggle, PrintPreviewToggle } from "#components/photo-book/print-guides";
+import { UnitsDrawer } from "#components/photo-book/units-drawer";
+import { usePickerLayouts } from "#components/photo-book/use-picker-layouts";
+import { UsedPanel } from "#components/photo-book/used-panel";
+import type { CombinedData } from "#queries/photos";
+import type { SocialPhoto } from "#queries/publish";
+import { firstEmptySlotOn, insertNewPage, insertPoints } from "#utils/photo-book-edit";
+import { unitLayouts } from "#utils/photo-book-layout-filter";
+import { sidePanelShows } from "#utils/photo-book-page-editor";
+import { type PageLayout, type PhotoBook, placePhoto } from "@servenup/shared/utils/photo-book";
 import {
   addGeneratedPage,
   changeGenerated,
   setGeneratedTitle,
-} from "@shared/utils/photo-book-generated";
+} from "@servenup/shared/utils/photo-book-generated";
 import {
   type BookUnit,
   addOtherPage,
@@ -40,7 +40,7 @@ import {
   takeOutOfBook,
   unitsInBook,
   viewOf,
-} from "@shared/utils/photo-book-order";
+} from "@servenup/shared/utils/photo-book-order";
 
 /**
  * What the preview shows and where it is: the book as it opens, two facing pages at a time; the

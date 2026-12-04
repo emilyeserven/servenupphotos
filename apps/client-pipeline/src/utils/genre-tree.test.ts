@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { GenreTreeEntry, Group } from "@/queries/organize";
+import type { GenreTreeEntry, Group } from "#queries/organize";
 import {
   canMoveGenre,
   genreDraft,
@@ -11,7 +11,7 @@ import {
   moveGenreUnder,
   outdentGenre,
   renameGenre,
-} from "@/utils/genre-tree";
+} from "#utils/genre-tree";
 
 const entry = (id: string, parent = ""): GenreTreeEntry => ({ id, name: id, parent });
 

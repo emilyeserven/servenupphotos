@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect } from "react";
-import { tabTitle, useTabTitleStore } from "@/stores/tab-title";
-import { cn } from "@/utils/utils";
+import { tabTitle, useTabTitleStore } from "#stores/tab-title";
+import { cn } from "#utils/utils";
 
 interface PageProps {
   title: string;

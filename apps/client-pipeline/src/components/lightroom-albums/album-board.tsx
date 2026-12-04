@@ -1,15 +1,15 @@
 import { type DragEvent, useState } from "react";
-import { AlbumTitle, StageSelect } from "@/components/lightroom-albums/album-parts";
-import { RemoveAlbumButton } from "@/components/lightroom-albums/remove-album";
-import { SectionTitle } from "@/components/section-title";
-import { useLightroomAlbumsStore } from "@/stores/lightroom-albums";
+import { AlbumTitle, StageSelect } from "#components/lightroom-albums/album-parts";
+import { RemoveAlbumButton } from "#components/lightroom-albums/remove-album";
+import { SectionTitle } from "#components/section-title";
+import { useLightroomAlbumsStore } from "#stores/lightroom-albums";
 import {
   LIGHTROOM_STAGES,
   type LightroomAlbum,
   type LightroomStage,
   albumFolder,
-} from "@/utils/lightroom-albums";
-import { cn } from "@/utils/utils";
+} from "#utils/lightroom-albums";
+import { cn } from "#utils/utils";
 
 /** The drag's data type, carrying the dragged album's path. */
 const ALBUM_PATH = "application/x-lightroom-album-path";

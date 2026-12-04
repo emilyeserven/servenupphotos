@@ -1,8 +1,8 @@
-import type { CombinedPhoto } from "@/utils/group-photos";
-import { type LocationNames, NO_LOCATION_NAMES, winningName } from "@/utils/location-names";
-import { placeChain } from "@/utils/place-chain";
-import { shownField } from "@/utils/place-seeds";
-import type { Localization, Place } from "@shared/utils/place-entries";
+import type { CombinedPhoto } from "#utils/group-photos";
+import { type LocationNames, NO_LOCATION_NAMES, winningName } from "#utils/location-names";
+import { placeChain } from "#utils/place-chain";
+import { shownField } from "#utils/place-seeds";
+import type { Localization, Place } from "@servenup/shared/utils/place-entries";
 
 /** A city that photos show or places are in, with its country and how many photos and places have it. */
 export interface CityRow {

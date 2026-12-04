@@ -1,7 +1,7 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
-import { post, requestBlob, requestJson } from "@/queries/request";
-import type { Crop } from "@/utils/crop";
-import { type FaceBox, roundedBox } from "@/utils/face-boxes";
+import { post, requestBlob, requestJson } from "#queries/request";
+import type { Crop } from "#utils/crop";
+import { type FaceBox, roundedBox } from "#utils/face-boxes";
 
 /** The resized WEBP versions every upload puts in R2 next to the original JPEG. */
 export const VERSIONS = [

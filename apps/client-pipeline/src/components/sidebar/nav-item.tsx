@@ -1,8 +1,8 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { ChevronRightIcon } from "lucide-react";
 import { Fragment, useState } from "react";
-import { NavFlyout, SubmenuHeading } from "@/components/sidebar/nav-flyout";
-import { isUnder, isWithin, pagePath, type NavPage } from "@/components/sidebar/nav-groups";
+import { NavFlyout, SubmenuHeading } from "#components/sidebar/nav-flyout";
+import { isUnder, isWithin, pagePath, type NavPage } from "#components/sidebar/nav-groups";
 import {
   SidebarMenuAction,
   SidebarMenuButton,
@@ -11,8 +11,8 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   useSidebar,
-} from "@/components/ui/sidebar";
-import { cn } from "@/utils/utils";
+} from "#components/ui/sidebar";
+import { cn } from "#utils/utils";
 
 interface NavItemProps {
   page: NavPage;

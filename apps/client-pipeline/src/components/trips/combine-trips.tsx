@@ -1,12 +1,12 @@
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { Busy, SaveNote } from "@/components/entry-buttons";
-import { dayRange } from "@/components/trips/day-range";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { combinedTrip, combineTripsMutation, overlappingTrip, type Trip } from "@/queries/trips";
-import { labelsProblem } from "@/utils/trip-labels";
+import { Busy, SaveNote } from "#components/entry-buttons";
+import { dayRange } from "#components/trips/day-range";
+import { Button } from "#components/ui/button";
+import { Input } from "#components/ui/input";
+import { combinedTrip, combineTripsMutation, overlappingTrip, type Trip } from "#queries/trips";
+import { labelsProblem } from "#utils/trip-labels";
 
 interface CombineBarProps {
   /** The Trips picked to combine, in any order. */

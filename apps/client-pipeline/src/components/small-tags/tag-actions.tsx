@@ -1,10 +1,10 @@
 import { useId, useState } from "react";
-import type { ActionProps } from "@/components/small-tags/small-tag-card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { SaveButton } from "@/components/update-data-shared";
-import { type SmallTag, removalNote, removeChange, renameChange, tagId } from "@/utils/small-tags";
-import { count } from "@shared/utils/words";
+import type { ActionProps } from "#components/small-tags/small-tag-card";
+import { Input } from "#components/ui/input";
+import { Textarea } from "#components/ui/textarea";
+import { SaveButton } from "#components/update-data-shared";
+import { type SmallTag, removalNote, removeChange, renameChange, tagId } from "#utils/small-tags";
+import { count } from "@servenup/shared/utils/words";
 
 /**
  * Removes the tag from every photo and deletes its file, adding a photographer-only note to each

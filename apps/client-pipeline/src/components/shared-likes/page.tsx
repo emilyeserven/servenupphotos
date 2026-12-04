@@ -1,19 +1,19 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, getRouteApi } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { GitHubGate } from "@/components/organize-page";
-import { Page } from "@/components/page";
-import { QueryResult, ReadingNote } from "@/components/query-result";
-import { type SavedPhoto, useSavedPhotos } from "@/components/saved-photo-picker";
-import { ListsCard } from "@/components/shared-likes/lists-card";
-import { SharedPhotos } from "@/components/shared-likes/shared-photos";
-import { Card, CardContent } from "@/components/ui/card";
-import { type OrganizeResponse, organizeQuery } from "@/queries/organize";
-import type { CombinedData } from "@/queries/photos";
-import { viewerLikes } from "@/queries/viewer-likes";
-import { useCombinedData } from "@/stores/combined-data";
-import { sharedLikes } from "@/utils/shared-likes";
-import { EmptyNote } from "@shared/components/empty-note";
+import { GitHubGate } from "#components/organize-page";
+import { Page } from "#components/page";
+import { QueryResult, ReadingNote } from "#components/query-result";
+import { type SavedPhoto, useSavedPhotos } from "#components/saved-photo-picker";
+import { ListsCard } from "#components/shared-likes/lists-card";
+import { SharedPhotos } from "#components/shared-likes/shared-photos";
+import { Card, CardContent } from "#components/ui/card";
+import { type OrganizeResponse, organizeQuery } from "#queries/organize";
+import type { CombinedData } from "#queries/photos";
+import { viewerLikes } from "#queries/viewer-likes";
+import { useCombinedData } from "#stores/combined-data";
+import { sharedLikes } from "#utils/shared-likes";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 /**
  * Shared Likes: the photos that are in every chosen Like list from User Likes (or in at least the

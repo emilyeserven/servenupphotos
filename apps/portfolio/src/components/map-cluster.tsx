@@ -1,9 +1,9 @@
 import { X } from "lucide-react";
 import type { MouseEvent } from "react";
-import { PhotoThumbnail } from "@/components/photo-thumbnail";
-import type { PlacedPhoto } from "@/utils/map-photos";
-import { Button } from "@shared/components/ui/button";
-import { cn } from "@shared/utils/utils";
+import { PhotoThumbnail } from "#components/photo-thumbnail";
+import type { PlacedPhoto } from "#utils/map-photos";
+import { Button } from "@servenup/shared/components/ui/button";
+import { cn } from "@servenup/shared/utils/utils";
 
 /** A cluster or Photo Set that was clicked, with the photos it covers. */
 export interface OpenCluster {

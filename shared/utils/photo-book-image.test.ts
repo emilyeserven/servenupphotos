@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { slotSources } from "@shared/utils/photo-book-image";
+import { slotSources } from "#utils/photo-book-image";
 
 /** A 3000 × 2000 photo with its Small, Medium and X-Large versions. */
 const photo = {

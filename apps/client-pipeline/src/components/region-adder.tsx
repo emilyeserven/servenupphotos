@@ -1,18 +1,18 @@
 import { type FormEvent, useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { FieldLabel } from "@/components/field-label";
-import { FloatingSaveButton } from "@/components/floating-save-button";
-import { LocalizationFields, useLocalizationDraft } from "@/components/localization-fields";
-import { RegionIcon } from "@/components/region-icon";
-import type { RegionListData } from "@/components/region-list";
-import { NO_WHERE, type RegionWhere, RegionWhereFields } from "@/components/region-where-fields";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Spinner } from "@/components/ui/spinner";
-import { winningName } from "@/utils/location-names";
-import { regionNodeKey } from "@/utils/region-tree";
-import { type Localization, localizationId } from "@shared/utils/place-entries";
+import { ErrorNote } from "#components/error-note";
+import { FieldLabel } from "#components/field-label";
+import { FloatingSaveButton } from "#components/floating-save-button";
+import { LocalizationFields, useLocalizationDraft } from "#components/localization-fields";
+import { RegionIcon } from "#components/region-icon";
+import type { RegionListData } from "#components/region-list";
+import { NO_WHERE, type RegionWhere, RegionWhereFields } from "#components/region-where-fields";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Input } from "#components/ui/input";
+import { Spinner } from "#components/ui/spinner";
+import { winningName } from "#utils/location-names";
+import { regionNodeKey } from "#utils/region-tree";
+import { type Localization, localizationId } from "@servenup/shared/utils/place-entries";
 
 /** A country, state or city that can be added on the Places page. */
 export type AddedRegionKind = "country" | "state" | "city";

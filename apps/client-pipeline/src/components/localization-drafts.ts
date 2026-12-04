@@ -1,14 +1,14 @@
 import { type QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { type Fields, isChanged, savedFields } from "@/components/localization-row";
+import { type Fields, isChanged, savedFields } from "#components/localization-row";
 import {
   cacheSavedEntry,
   placesQuery,
   readEntries,
   saveLocalizationMutation,
-} from "@/queries/places";
-import { useCombinedData } from "@/stores/combined-data";
-import { type LocalizationRow, localizationRows, shownPhotos } from "@/utils/place-seeds";
+} from "#queries/places";
+import { useCombinedData } from "#stores/combined-data";
+import { type LocalizationRow, localizationRows, shownPhotos } from "#utils/place-seeds";
 
 /** Every country, state, city and place to localize, read from the combined lists and the place files. */
 export function useLocalizationRows() {

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { walkLine } from "@/utils/station-walks";
+import { walkLine } from "#utils/station-walks";
 
 const x = { latitude: 1, longitude: 10 };
 const y = { latitude: 2, longitude: 20 };

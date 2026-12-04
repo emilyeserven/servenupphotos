@@ -1,4 +1,4 @@
-import type { LookupSource, RouteSource } from "@/queries/transit";
+import type { LookupSource, RouteSource } from "#queries/transit";
 
 /** The sources that only have railways: Japan's rail map and the OpenStreetMap ones. */
 const RAIL_MAPS: ReadonlySet<RouteSource> = new Set(["mlit", "osmrail"]);

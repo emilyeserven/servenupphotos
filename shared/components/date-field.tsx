@@ -1,9 +1,9 @@
 import { CalendarDays, X } from "lucide-react";
 import { useState } from "react";
 import type { Matcher } from "react-day-picker";
-import { MonthCalendar } from "@shared/components/month-calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@shared/components/ui/popover";
-import { shortDate } from "@shared/utils/dates";
+import { MonthCalendar } from "#components/month-calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "#components/ui/popover";
+import { shortDate } from "#utils/dates";
 
 /**
  * One end of a date range, such as From: a field showing its day, or "Any day" when it's open,

@@ -1,8 +1,8 @@
 import { TagIcon, XIcon } from "lucide-react";
 import { useId, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Button } from "#components/ui/button";
+import { Input } from "#components/ui/input";
+import { Popover, PopoverContent, PopoverTrigger } from "#components/ui/popover";
 
 interface TagButtonProps {
   /** What the page or spread is called, for the button's label. */

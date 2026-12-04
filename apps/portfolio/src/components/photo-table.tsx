@@ -17,32 +17,36 @@ import {
 } from "@tanstack/react-table";
 import { ArrowDown, ArrowUp, ArrowUpDown, Columns3 } from "lucide-react";
 import { type ReactNode, useRef } from "react";
-import { PhotoLightbox } from "@/components/photo-lightbox";
-import { PhotoLocation } from "@/components/photo-location";
-import { PhotoThumbnailButton } from "@/components/photo-thumbnail";
-import { StickyTableHeader } from "@/components/sticky-table-header";
-import { TableViewMenu } from "@/components/table-view-menu";
-import { type CommonSize, sizeParam, TABLE_THUMBNAILS } from "@/utils/grid-size";
+import { PhotoLightbox } from "#components/photo-lightbox";
+import { PhotoLocation } from "#components/photo-location";
+import { PhotoThumbnailButton } from "#components/photo-thumbnail";
+import { StickyTableHeader } from "#components/sticky-table-header";
+import { TableViewMenu } from "#components/table-view-menu";
+import { type CommonSize, sizeParam, TABLE_THUMBNAILS } from "#utils/grid-size";
 import {
   DEFAULT_LOCATION_DETAIL,
   LOCATION_DETAILS,
   type LocationDetail,
   locationText,
   parseLocationDetail,
-} from "@/utils/location-detail";
+} from "#utils/location-detail";
 import {
   HIDEABLE,
   type HideableColumn,
   type SortColumn,
   type TableSearch,
-} from "@/utils/table-search";
-import { Button } from "@shared/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@shared/components/ui/popover";
-import { exposureSeconds } from "@shared/utils/camera-filters";
-import { shortDate } from "@shared/utils/dates";
-import { type CameraSettings, type SettingKey, settingText } from "@shared/utils/photo-settings";
-import type { Photo, PhotoImage } from "@shared/utils/photos";
-import { cn } from "@shared/utils/utils";
+} from "#utils/table-search";
+import { Button } from "@servenup/shared/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@servenup/shared/components/ui/popover";
+import { exposureSeconds } from "@servenup/shared/utils/camera-filters";
+import { shortDate } from "@servenup/shared/utils/dates";
+import {
+  type CameraSettings,
+  type SettingKey,
+  settingText,
+} from "@servenup/shared/utils/photo-settings";
+import type { Photo, PhotoImage } from "@servenup/shared/utils/photos";
+import { cn } from "@servenup/shared/utils/utils";
 
 /** A photo with resized versions in R2, which is all the lightbox can show. */
 type ImagePhoto = Photo & { image: PhotoImage };

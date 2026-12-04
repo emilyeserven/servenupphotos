@@ -1,9 +1,9 @@
 import { CheckIcon, LinkIcon } from "lucide-react";
 import type { LngLatBounds } from "maplibre-gl";
 import { useState } from "react";
-import { mapPageFor } from "@/utils/map-pages";
-import type { PlacedPhoto } from "@/utils/map-photos";
-import { Button } from "@shared/components/ui/button";
+import { mapPageFor } from "#utils/map-pages";
+import type { PlacedPhoto } from "#utils/map-photos";
+import { Button } from "@servenup/shared/components/ui/button";
 
 /** The address of the map page to share for the photos in view (see `mapPageFor`). */
 function mapPageUrl(drawn: PlacedPhoto[], view: LngLatBounds | null): string {

@@ -1,5 +1,5 @@
-import { Field } from "@/components/graph-presets/editor-parts";
-import { Input } from "@/components/ui/input";
+import { Field } from "#components/graph-presets/editor-parts";
+import { Input } from "#components/ui/input";
 
 /** How long a preset's description can be, as the backend allows. */
 const MAX_LENGTH = 200;

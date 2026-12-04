@@ -1,7 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { TripDayCrumbs } from "@/components/sidebar/route-crumbs";
-import { TripDayPage } from "@/components/trip-lines/day-page";
-import { isDayPart, parseTripDaySearch } from "@/utils/trip-lines-search";
+import { TripDayCrumbs } from "#components/sidebar/route-crumbs";
+import { TripDayPage } from "#components/trip-lines/day-page";
+import { isDayPart, parseTripDaySearch } from "#utils/trip-lines-search";
 
 /**
  * Where a page the day doesn't have goes: the old Places page to Trip Stops, and the rest, such as

@@ -1,4 +1,4 @@
-import type { StatRow } from "@shared/utils/stat-groups";
+import type { StatRow } from "#utils/stat-groups";
 
 /**
  * How much of each axis a graph shows, picked in the Adjust Graph box's Range group and set by

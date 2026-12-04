@@ -1,8 +1,8 @@
-import type { BulkTagPhoto } from "@/queries/bulk-tags";
-import type { ContactSheet } from "@/queries/contact-sheets";
-import { type Group, albumTree } from "@/queries/organize";
-import { photoWithTags as photoSection, sheetsBlock } from "@/utils/bulk-tag-prompt";
-import type { Place } from "@shared/utils/place-entries";
+import type { BulkTagPhoto } from "#queries/bulk-tags";
+import type { ContactSheet } from "#queries/contact-sheets";
+import { type Group, albumTree } from "#queries/organize";
+import { photoWithTags as photoSection, sheetsBlock } from "#utils/bulk-tag-prompt";
+import type { Place } from "@servenup/shared/utils/place-entries";
 
 /**
  * The genres the prompt offers, one "- Name: description" line each, a subgenre's indented under

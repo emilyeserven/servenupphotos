@@ -10,7 +10,7 @@ import {
   moveBioPhoto,
   removeBioPhoto,
   setPortraitAlt,
-} from "@/utils/bio";
+} from "#utils/bio";
 
 const portrait = {
   image: "https://cdn/me.webp",

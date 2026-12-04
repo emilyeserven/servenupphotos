@@ -1,11 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ErrorNote } from "@/components/error-note";
-import { GroupPhotoGrid, useGroupPhotos } from "@/components/group-photo-grid";
-import { GroupCombobox } from "@/components/photo-groups-card";
-import { QueryResult } from "@/components/query-result";
-import { SpotlightOrientationPicker } from "@/components/spotlight-orientation";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ZoneFocus } from "@/components/zone-focus";
+import { ErrorNote } from "#components/error-note";
+import { GroupPhotoGrid, useGroupPhotos } from "#components/group-photo-grid";
+import { GroupCombobox } from "#components/photo-groups-card";
+import { QueryResult } from "#components/query-result";
+import { SpotlightOrientationPicker } from "#components/spotlight-orientation";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { ZoneFocus } from "#components/zone-focus";
 import {
   type Group,
   type OrganizeResponse,
@@ -13,14 +13,14 @@ import {
   albumDescendants,
   organizeQuery,
   setSpotlightAlbumMutation,
-} from "@/queries/organize";
-import { albumPhotoOrder } from "@/utils/album-photo-order";
+} from "#queries/organize";
+import { albumPhotoOrder } from "#utils/album-photo-order";
 import {
   type SpotlightZone,
   spotlightZones,
   zoneAlbum,
   zoneOrientation,
-} from "@/utils/site-spotlight";
+} from "#utils/site-spotlight";
 
 /** Picks the album each spotlight zone of the portfolio shows, such as the homepage's. */
 export function SiteSpotlight() {

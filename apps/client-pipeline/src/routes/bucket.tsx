@@ -2,19 +2,19 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { BookCheckIcon, GitPullRequestIcon, ImageOffIcon } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
-import { ContactSheetsCard } from "@/components/bucket-contact-sheets";
-import { DeleteImageButton } from "@/components/bucket-delete";
+import { ContactSheetsCard } from "#components/bucket-contact-sheets";
+import { DeleteImageButton } from "#components/bucket-delete";
 import {
   type BucketFilters,
   BucketFilterBar,
   matchesBucketFilters,
   parseBucketFilters,
   photoState,
-} from "@/components/bucket-filters";
-import { GenerateJsonButton } from "@/components/generate-json";
-import { Page } from "@/components/page";
-import { QueryResult } from "@/components/query-result";
-import { Button } from "@/components/ui/button";
+} from "#components/bucket-filters";
+import { GenerateJsonButton } from "#components/generate-json";
+import { Page } from "#components/page";
+import { QueryResult } from "#components/query-result";
+import { Button } from "#components/ui/button";
 import {
   Card,
   CardAction,
@@ -22,17 +22,17 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
-import { type PhotoMarks, usePhotoMarks } from "@/hooks/use-photo-marks";
-import { type BucketImage, bucketImagesQuery } from "@/queries/photos";
-import { r2IsSetUp, settingsQuery } from "@/queries/settings";
-import { type PUBLISHED, isSquare, keyStem, parseVersionKey } from "@/queries/versions";
-import { isContactSheetKey } from "@/utils/contact-sheets";
-import { cn } from "@/utils/utils";
-import { EmptyNote } from "@shared/components/empty-note";
-import { dateTimeText } from "@shared/utils/dates";
-import { count } from "@shared/utils/words";
+} from "#components/ui/card";
+import { Spinner } from "#components/ui/spinner";
+import { type PhotoMarks, usePhotoMarks } from "#hooks/use-photo-marks";
+import { type BucketImage, bucketImagesQuery } from "#queries/photos";
+import { r2IsSetUp, settingsQuery } from "#queries/settings";
+import { type PUBLISHED, isSquare, keyStem, parseVersionKey } from "#queries/versions";
+import { isContactSheetKey } from "#utils/contact-sheets";
+import { cn } from "#utils/utils";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { dateTimeText } from "@servenup/shared/utils/dates";
+import { count } from "@servenup/shared/utils/words";
 
 export const Route = createFileRoute("/bucket")({
   component: BucketPage,

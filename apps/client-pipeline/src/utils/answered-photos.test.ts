@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { BulkTagPhoto } from "@/queries/bulk-tags";
-import { withOthers } from "@/utils/answered-photos";
+import type { BulkTagPhoto } from "#queries/bulk-tags";
+import { withOthers } from "#utils/answered-photos";
 
 const photo = (name: string): BulkTagPhoto => ({
   path: `photos/${name}.json`,

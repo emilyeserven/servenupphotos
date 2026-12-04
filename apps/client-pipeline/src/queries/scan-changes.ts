@@ -1,4 +1,4 @@
-import { type CombinedKind, KIND_INFO } from "@/utils/data-kinds";
+import { type CombinedKind, KIND_INFO } from "#utils/data-kinds";
 
 /**
  * Where a save went: into the changes waiting for Commit, which adds them to the open photo data

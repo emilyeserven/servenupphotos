@@ -1,5 +1,5 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "#components/ui/button";
 
 /**
  * Previous and Next buttons at the sides of an `ImageLightbox`'s image, for a mouse or a touch

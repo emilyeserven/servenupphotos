@@ -1,4 +1,4 @@
-import { RulesEditor } from "@/components/camera-overrides/editor";
+import { RulesEditor } from "#components/camera-overrides/editor";
 import {
   type CameraOverride,
   deleteLensOverrideMutation,
@@ -7,8 +7,8 @@ import {
   overrideId,
   saveLensOverrideMutation,
   saveOverrideMutation,
-} from "@/queries/cameras";
-import type { CombinedPhoto } from "@/utils/group-photos";
+} from "#queries/cameras";
+import type { CombinedPhoto } from "#utils/group-photos";
 
 interface OverrideEditorProps<T> {
   /** The camera or lens as its photos' EXIF names it. */

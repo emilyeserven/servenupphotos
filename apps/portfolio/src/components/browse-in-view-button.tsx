@@ -1,5 +1,5 @@
 import { GalleryHorizontal } from "lucide-react";
-import type { PlacedPhoto } from "@/utils/map-photos";
+import type { PlacedPhoto } from "#utils/map-photos";
 
 /**
  * A **Browse** button that opens the photo viewer on the newest of the photos the map has in view,

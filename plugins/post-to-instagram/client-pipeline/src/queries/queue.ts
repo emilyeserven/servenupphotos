@@ -1,5 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
-import { del, post, put, requestJson } from "@/queries/request";
+import { del, post, put, requestJson } from "@servenup/client-pipeline/src/queries/request";
 
 /**
  * The shape a queued photo is cut to: `fit` keeps the photo's own when Instagram takes it and

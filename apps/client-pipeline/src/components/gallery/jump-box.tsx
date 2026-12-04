@@ -1,10 +1,10 @@
 import { ChevronDownIcon, LocateFixedIcon } from "lucide-react";
 import { useState } from "react";
-import type { GalleryFile } from "@/components/gallery/gallery-files";
-import { KIND_MARKS } from "@/components/gallery/kind-mark";
-import { tileImageUrl } from "@/utils/offline-thumbnails";
-import { cn } from "@/utils/utils";
-import { count } from "@shared/utils/words";
+import type { GalleryFile } from "#components/gallery/gallery-files";
+import { KIND_MARKS } from "#components/gallery/kind-mark";
+import { tileImageUrl } from "#utils/offline-thumbnails";
+import { cn } from "#utils/utils";
+import { count } from "@servenup/shared/utils/words";
 
 /**
  * A box floating at the bottom right listing every draft and Undecided photo, in the page's sort,

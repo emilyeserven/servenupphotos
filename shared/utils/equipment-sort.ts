@@ -1,6 +1,6 @@
-import type { EquipmentKey } from "@shared/utils/camera-filters";
-import type { FilterOption } from "@shared/utils/filter-options";
-import type { Photo } from "@shared/utils/photos";
+import type { EquipmentKey } from "#utils/camera-filters";
+import type { FilterOption } from "#utils/filter-options";
+import type { Photo } from "#utils/photos";
 
 /**
  * How the Cameras or Lenses list orders the cameras or lenses under each heading or group: as the tab lists them (by

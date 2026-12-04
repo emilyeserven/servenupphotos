@@ -1,7 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { TripLinesCrumbs } from "@/components/sidebar/route-crumbs";
-import { TripLinesPage } from "@/components/trip-lines/page";
-import { parseTripLinesSearch } from "@/utils/trip-lines-search";
+import { TripLinesCrumbs } from "#components/sidebar/route-crumbs";
+import { TripLinesPage } from "#components/trip-lines/page";
+import { parseTripLinesSearch } from "#utils/trip-lines-search";
 
 export const Route = createFileRoute("/trip-lines/")({
   validateSearch: parseTripLinesSearch,

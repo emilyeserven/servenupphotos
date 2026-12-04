@@ -1,13 +1,7 @@
-import { GearPicture } from "@shared/components/gear-graphics";
-import {
-  type CameraKind,
-  cameraKind,
-  cameraUse,
-  lensSpecs,
-  lensUse,
-} from "@shared/utils/gear-kinds";
-import { type GearKind, gearFile } from "@shared/utils/gear-pictures";
-import type { Photo } from "@shared/utils/photos";
+import { GearPicture } from "#components/gear-graphics";
+import { type CameraKind, cameraKind, cameraUse, lensSpecs, lensUse } from "#utils/gear-kinds";
+import { type GearKind, gearFile } from "#utils/gear-pictures";
+import type { Photo } from "#utils/photos";
 
 /** A range as "low–high", or the one value when the ends are the same. */
 function rangeText([low, high]: [number, number], write: (value: number) => string): string {

@@ -1,10 +1,10 @@
 import { type ReactNode, useMemo, useState } from "react";
-import { DateField } from "@shared/components/date-field";
-import { PickerPart } from "@shared/components/section-picker";
-import { ChoiceGrid, HourRows, MonthColumns, ToggleButton } from "@shared/components/when-buttons";
-import { isoDate, parseIsoDate } from "@shared/utils/dates";
-import { filterPhotos, type PhotoFilters, withoutFilters } from "@shared/utils/photo-filters";
-import type { Photo } from "@shared/utils/photos";
+import { DateField } from "#components/date-field";
+import { PickerPart } from "#components/section-picker";
+import { ChoiceGrid, HourRows, MonthColumns, ToggleButton } from "#components/when-buttons";
+import { isoDate, parseIsoDate } from "#utils/dates";
+import { filterPhotos, type PhotoFilters, withoutFilters } from "#utils/photo-filters";
+import type { Photo } from "#utils/photos";
 import {
   CURRENT_LABELS,
   currentChoice,
@@ -13,7 +13,7 @@ import {
   SEASONS,
   WEEKDAYS,
   WHEN_KEYS,
-} from "@shared/utils/when-filters";
+} from "#utils/when-filters";
 
 /** The first and last day one of the photos was taken, which the calendar keeps to. */
 function dayRange(photos: Photo[]): { first: Date; last: Date } {

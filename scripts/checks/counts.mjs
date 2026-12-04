@@ -39,7 +39,7 @@ for (const file of files) {
 
 if (found.length > 0) {
   for (const line of found) console.error(line);
-  console.error(`Write these with count(n, "photo") from @shared/utils/words (${WORDS}).`);
+  console.error(`Write these with count(n, "photo") from @servenup/shared/utils/words (${WORDS}).`);
   process.exit(1);
 }
 console.log(`No counts written by hand (${files.length} files).`);

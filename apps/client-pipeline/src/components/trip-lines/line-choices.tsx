@@ -1,7 +1,7 @@
 import { useState } from "react";
-import type { TransitLine } from "@/queries/transit";
-import type { TripTransitLine } from "@/queries/trip-lines";
-import { cn } from "@/utils/utils";
+import type { TransitLine } from "#queries/transit";
+import type { TripTransitLine } from "#queries/trip-lines";
+import { cn } from "#utils/utils";
 
 /** The kinds of line the list filters by, each with the OpenStreetMap route kinds it covers. */
 const KINDS: { label: string; routes: string[] }[] = [

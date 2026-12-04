@@ -1,7 +1,7 @@
 import { Readable } from "node:stream";
 import type { ReadableStream as WebReadableStream } from "node:stream/web";
 import type { FastifyBaseLogger, FastifyReply } from "fastify";
-import { env } from "../env.js";
+import { env } from "#env";
 
 /**
  * Forwards a request to the Go backend and relays its response, JSON or otherwise (such as a

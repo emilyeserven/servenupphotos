@@ -3,8 +3,8 @@ import {
   type GraphDatum,
   type GraphSeries,
   type Measure,
-} from "@shared/utils/graph-data";
-import { cn } from "@shared/utils/utils";
+} from "@servenup/shared/utils/graph-data";
+import { cn } from "@servenup/shared/utils/utils";
 
 /** A colored square naming a series, beside its label; with `round`, a dot, like a photo dot graph's. */
 export function Swatch({ color, round = false }: { color: string; round?: boolean }) {

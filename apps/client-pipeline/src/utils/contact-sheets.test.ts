@@ -1,11 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import {
-  contactSheetSets,
-  isContactSheetKey,
-  lookAtPhotos,
-  tileNote,
-} from "@/utils/contact-sheets";
+import { contactSheetSets, isContactSheetKey, lookAtPhotos, tileNote } from "#utils/contact-sheets";
 
 const sheets = [
   { url: "https://cdn.example/contact-sheets/x/sheet-01.jpg", first: 1, last: 30 },

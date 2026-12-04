@@ -2,22 +2,22 @@ import { useMutation } from "@tanstack/react-query";
 import { ImageDownIcon } from "lucide-react";
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import { ErrorNote } from "@/components/error-note";
-import { PrintPage, drawnPages, settle } from "@/components/photo-book/book-pdf";
-import type { PageLook } from "@/components/photo-book/page-actions";
-import { pdfLook } from "@/components/photo-book/print-look";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import { spreadImageMutation } from "@/queries/photo-books";
-import { downloadBlob } from "@/utils/download-blob";
-import { printSize } from "@/utils/photo-book-pdf";
+import { ErrorNote } from "#components/error-note";
+import { PrintPage, drawnPages, settle } from "#components/photo-book/book-pdf";
+import type { PageLook } from "#components/photo-book/page-actions";
+import { pdfLook } from "#components/photo-book/print-look";
+import { Button } from "#components/ui/button";
+import { Spinner } from "#components/ui/spinner";
+import { spreadImageMutation } from "#queries/photo-books";
+import { downloadBlob } from "#utils/download-blob";
+import { printSize } from "#utils/photo-book-pdf";
 import {
   SPREAD_IMAGE_LONGEST,
   SPREAD_ROOT_ID,
   spreadImageName,
-} from "@/utils/photo-book-spread-image";
-import type { PhotoBook } from "@shared/utils/photo-book";
-import type { BookView } from "@shared/utils/photo-book-order";
+} from "#utils/photo-book-spread-image";
+import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import type { BookView } from "@servenup/shared/utils/photo-book-order";
 
 interface SpreadImageProps {
   book: PhotoBook;

@@ -10,9 +10,9 @@ import {
   parseNear,
   parsePoint,
   pointText,
-} from "@/utils/distance-sort";
-import { distanceKm } from "@shared/utils/distance";
-import type { Photo } from "@shared/utils/photos";
+} from "#utils/distance-sort";
+import { distanceKm } from "@servenup/shared/utils/distance";
+import type { Photo } from "@servenup/shared/utils/photos";
 
 /** A photo with only an ID and a spot, or none. */
 function photo(id: number, latitude: number | null, longitude: number | null): Photo {

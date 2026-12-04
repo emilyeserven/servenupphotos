@@ -1,5 +1,5 @@
 import { LockIcon } from "lucide-react";
-import { Textarea } from "@/components/ui/textarea";
+import { Textarea } from "#components/ui/textarea";
 
 interface PhotoNotesFieldProps {
   value: string;

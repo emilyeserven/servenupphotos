@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { legendItems, RIDE_COLOR } from "@/utils/map-legend";
-import type { TripMapFeature } from "@/utils/trip-lines-map";
+import { legendItems, RIDE_COLOR } from "#utils/map-legend";
+import type { TripMapFeature } from "#utils/trip-lines-map";
 
 /** A train hop's line on the map, with whatever line it names. */
 function train(properties: Partial<TripMapFeature["properties"]>): TripMapFeature {

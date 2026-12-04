@@ -1,16 +1,16 @@
 import { useState } from "react";
-import { ChoiceRow } from "@shared/components/choice-row";
-import { GraphPicker } from "@shared/components/graph-builder/graph-picker";
-import { GraphTypeInfo } from "@shared/components/graph-builder/graph-type-info";
-import { GRAPH_TYPES, graphTypeOf } from "@shared/components/graph-builder/graph-types";
-import { hasParts, PARTS } from "@shared/components/graph-builder/parts-buttons";
-import { StatChoices } from "@shared/components/graph-builder/stat-choices";
-import { useTypeFits } from "@shared/components/graph-builder/type-suggestion";
-import { PickerPart } from "@shared/components/section-picker";
-import { photos as allPhotos } from "@shared/utils/all-photos";
-import { type GraphConfig, type GraphType, SPLIT_TYPES, statById } from "@shared/utils/graph-data";
-import { suggestedType, type TypeFit } from "@shared/utils/graph-suggest";
-import type { Photo } from "@shared/utils/photos";
+import { ChoiceRow } from "#components/choice-row";
+import { GraphPicker } from "#components/graph-builder/graph-picker";
+import { GraphTypeInfo } from "#components/graph-builder/graph-type-info";
+import { GRAPH_TYPES, graphTypeOf } from "#components/graph-builder/graph-types";
+import { hasParts, PARTS } from "#components/graph-builder/parts-buttons";
+import { StatChoices } from "#components/graph-builder/stat-choices";
+import { useTypeFits } from "#components/graph-builder/type-suggestion";
+import { PickerPart } from "#components/section-picker";
+import { photos as allPhotos } from "#utils/all-photos";
+import { type GraphConfig, type GraphType, SPLIT_TYPES, statById } from "#utils/graph-data";
+import { suggestedType, type TypeFit } from "#utils/graph-suggest";
+import type { Photo } from "#utils/photos";
 
 /** A change to some of the graph's settings. */
 type ConfigChange = (change: Partial<GraphConfig>) => void;

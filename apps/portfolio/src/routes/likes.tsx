@@ -1,20 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HeartIcon } from "lucide-react";
 import { useMemo, useState } from "react";
-import { LikedList, type LikedListService } from "@/components/liked-list";
-import { LikedPhotos } from "@/components/liked-photos";
-import { PhotoLightbox } from "@/components/photo-lightbox";
-import type { ImagePhoto } from "@/components/photo-tiles";
-import { SiteHomeLink } from "@/components/site-home-link";
-import { useLikedIds } from "@/utils/likes";
+import { LikedList, type LikedListService } from "#components/liked-list";
+import { LikedPhotos } from "#components/liked-photos";
+import { PhotoLightbox } from "#components/photo-lightbox";
+import type { ImagePhoto } from "#components/photo-tiles";
+import { SiteHomeLink } from "#components/site-home-link";
+import { useLikedIds } from "#utils/likes";
 import {
   parseShownPhoto,
   showablePhoto,
   type ShownPhotoSearch,
   useShownPhoto,
-} from "@/utils/shown-photo";
-import { EmptyNote } from "@shared/components/empty-note";
-import { count } from "@shared/utils/words";
+} from "#utils/shown-photo";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { count } from "@servenup/shared/utils/words";
 
 interface LikesSearch extends ShownPhotoSearch {
   /** Set to `text` when the text to send is just the ids, for Messenger or a text message. Left out for Discord. */

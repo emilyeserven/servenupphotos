@@ -1,15 +1,15 @@
 import { EyeIcon, PanelRightCloseIcon, PanelRightOpenIcon, PencilIcon, XIcon } from "lucide-react";
-import { MoveArrows } from "@/components/move-arrows";
-import type { PageLook } from "@/components/photo-book/page-actions";
-import { unitName } from "@/components/photo-book/page-types";
-import { BOOK_UNIT_DRAG_TYPE, dragUnit } from "@/components/photo-book/unit-drag";
-import { UnitSheets } from "@/components/photo-book/unit-sheets";
-import { SectionTitle } from "@/components/section-title";
-import { Button } from "@/components/ui/button";
-import { useDropTarget } from "@/hooks/use-drop-target";
-import { isEditablePage } from "@/utils/photo-book-page-editor";
-import { cn } from "@/utils/utils";
-import type { BookUnit } from "@shared/utils/photo-book-order";
+import { MoveArrows } from "#components/move-arrows";
+import type { PageLook } from "#components/photo-book/page-actions";
+import { unitName } from "#components/photo-book/page-types";
+import { BOOK_UNIT_DRAG_TYPE, dragUnit } from "#components/photo-book/unit-drag";
+import { UnitSheets } from "#components/photo-book/unit-sheets";
+import { SectionTitle } from "#components/section-title";
+import { Button } from "#components/ui/button";
+import { useDropTarget } from "#hooks/use-drop-target";
+import { isEditablePage } from "#utils/photo-book-page-editor";
+import { cn } from "#utils/utils";
+import type { BookUnit } from "@servenup/shared/utils/photo-book-order";
 
 interface UsedPanelProps {
   /** The pages and spreads in the book, in its order. */

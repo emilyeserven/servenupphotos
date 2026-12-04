@@ -1,20 +1,20 @@
 import { CheckIcon, RotateCcwIcon } from "lucide-react";
-import { AllPhotosRebuild } from "@/components/all-photos-rebuild";
+import { AllPhotosRebuild } from "#components/all-photos-rebuild";
 import {
   type SquareUrls,
   fileName,
   isPublished,
   titleChanged,
-} from "@/components/edit-in-flight/photo-json";
-import { type Edit, type Save } from "@/components/edit-in-flight/use-edit";
-import { ErrorNote } from "@/components/error-note";
-import { FloatingAction } from "@/components/floating-actions";
-import { SquareThumbnailImage } from "@/components/square-thumbnail-image";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import { WaitingForCommit } from "@/components/waiting-for-commit";
-import { type InFlightFileRead, type UpdateResult } from "@/queries/photos";
-import { sameCrop } from "@/utils/crop";
+} from "#components/edit-in-flight/photo-json";
+import { type Edit, type Save } from "#components/edit-in-flight/use-edit";
+import { ErrorNote } from "#components/error-note";
+import { FloatingAction } from "#components/floating-actions";
+import { SquareThumbnailImage } from "#components/square-thumbnail-image";
+import { Button } from "#components/ui/button";
+import { Spinner } from "#components/ui/spinner";
+import { WaitingForCommit } from "#components/waiting-for-commit";
+import { type InFlightFileRead, type UpdateResult } from "#queries/photos";
+import { sameCrop } from "#utils/crop";
 
 /**
  * Save changes and, once the square has moved, a way back to the saved crop, floated next to the

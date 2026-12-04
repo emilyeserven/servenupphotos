@@ -1,20 +1,20 @@
 import { useNavigate } from "@tanstack/react-router";
 import { Palette } from "lucide-react";
 import { useState } from "react";
-import type { OwnFilters } from "@shared/components/photo-filters";
-import { FilterPickerButton, PickerClear, SectionPicker } from "@shared/components/section-picker";
+import type { OwnFilters } from "#components/photo-filters";
+import { FilterPickerButton, PickerClear, SectionPicker } from "#components/section-picker";
 import {
   type VisualFilters,
   type VisualSection,
   VISUAL_INFO,
   VisualsPickerPart,
   type VisualsPickerProps,
-} from "@shared/components/visuals-picker-parts";
-import { COLOR_FILTER_KEYS, colorFilterCount, DEFAULT_PERCENT } from "@shared/utils/color-search";
-import { ORIENTATION_KEY } from "@shared/utils/orientation";
-import { type ColorName, colorLabel, colorSwatch, isShade } from "@shared/utils/photo-colors";
-import type { Photo } from "@shared/utils/photos";
-import { cn } from "@shared/utils/utils";
+} from "#components/visuals-picker-parts";
+import { COLOR_FILTER_KEYS, colorFilterCount, DEFAULT_PERCENT } from "#utils/color-search";
+import { ORIENTATION_KEY } from "#utils/orientation";
+import { type ColorName, colorLabel, colorSwatch, isShade } from "#utils/photo-colors";
+import type { Photo } from "#utils/photos";
+import { cn } from "#utils/utils";
 
 /** The URL keys the Visuals picker sets: the color filters and the orientation. */
 const VISUAL_FILTER_KEYS = [...COLOR_FILTER_KEYS, ORIENTATION_KEY] as const;

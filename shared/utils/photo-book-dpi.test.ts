@@ -1,13 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { placePhoto } from "@shared/utils/photo-book";
-import {
-  lowResolution,
-  pageWidthInches,
-  photoPixels,
-  printDpi,
-} from "@shared/utils/photo-book-dpi";
-import { addPage, addToBook } from "@shared/utils/photo-book-order";
+import { placePhoto } from "#utils/photo-book";
+import { lowResolution, pageWidthInches, photoPixels, printDpi } from "#utils/photo-book-dpi";
+import { addPage, addToBook } from "#utils/photo-book-order";
 
 test("a page's printed width is in inches, and a page in pixels has none", () => {
   assert.equal(pageWidthInches({}), 12.5);

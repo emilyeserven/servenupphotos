@@ -1,6 +1,6 @@
-import type { CameraName } from "@shared/utils/photo-book-cameras";
-import type { GeneratedPage } from "@shared/utils/photo-book-generated";
-import type { LensPrefix } from "@shared/utils/photo-book-lenses";
+import type { CameraName } from "#utils/photo-book-cameras";
+import type { GeneratedPage } from "#utils/photo-book-generated";
+import type { LensPrefix } from "#utils/photo-book-lenses";
 /** A built-in page layout: one photo over the page, two down one side, or two portrait photos beside an info column. */
 export type BuiltInLayout =
   | "full"

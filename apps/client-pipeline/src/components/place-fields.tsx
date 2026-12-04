@@ -1,16 +1,21 @@
 import { useState } from "react";
-import type { LocationPrompt } from "@/components/edit-in-flight/location-prompt";
-import { PhotoGpsStatus } from "@/components/photo-gps-status";
-import { PlaceCityAdders } from "@/components/place-city-adder";
-import { ParentOffer, PlaceFooter } from "@/components/place-fields/place-footer";
-import { PlaceRow } from "@/components/place-fields/place-row";
-import { usePlaces } from "@/components/place-fields/use-places";
-import { PlaceGpsAdders } from "@/components/place-gps-adder";
-import { PlaceScopeNote, usePlaceScope } from "@/components/place-scope";
-import { Input } from "@/components/ui/input";
-import type { Place, PhotoPlace } from "@shared/utils/place-entries";
-import { placeCity, specificFirst, swappedPlaces, withParent } from "@shared/utils/place-hierarchy";
-import { rowJoin, withBetweenJoin } from "@shared/utils/place-joins";
+import type { LocationPrompt } from "#components/edit-in-flight/location-prompt";
+import { PhotoGpsStatus } from "#components/photo-gps-status";
+import { PlaceCityAdders } from "#components/place-city-adder";
+import { ParentOffer, PlaceFooter } from "#components/place-fields/place-footer";
+import { PlaceRow } from "#components/place-fields/place-row";
+import { usePlaces } from "#components/place-fields/use-places";
+import { PlaceGpsAdders } from "#components/place-gps-adder";
+import { PlaceScopeNote, usePlaceScope } from "#components/place-scope";
+import { Input } from "#components/ui/input";
+import type { Place, PhotoPlace } from "@servenup/shared/utils/place-entries";
+import {
+  placeCity,
+  specificFirst,
+  swappedPlaces,
+  withParent,
+} from "@servenup/shared/utils/place-hierarchy";
+import { rowJoin, withBetweenJoin } from "@servenup/shared/utils/place-joins";
 
 /**
  * What PlaceFields edits: the photo's places, the place name kept with them, and its custom city

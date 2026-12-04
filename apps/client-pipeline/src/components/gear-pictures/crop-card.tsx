@@ -1,17 +1,17 @@
 import { type PointerEvent, useRef, useState } from "react";
-import { CropActions, SaveCrops } from "@/components/gear-pictures/crop-actions";
-import { CropLimitFields, CropLimitLines } from "@/components/gear-pictures/crop-limits";
+import { CropActions, SaveCrops } from "#components/gear-pictures/crop-actions";
+import { CropLimitFields, CropLimitLines } from "#components/gear-pictures/crop-limits";
 import {
   type BulkCrop,
   type CropEntry,
   useBulkCrop,
-} from "@/components/gear-pictures/use-bulk-crop";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { cropStyle, moveCrop, wholeCrop } from "@/utils/gear-crop";
-import { cn } from "@/utils/utils";
-import { EmptyNote } from "@shared/components/empty-note";
-import type { GearFile, GearKind } from "@shared/utils/gear-pictures";
-import { count } from "@shared/utils/words";
+} from "#components/gear-pictures/use-bulk-crop";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { cropStyle, moveCrop, wholeCrop } from "#utils/gear-crop";
+import { cn } from "#utils/utils";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import type { GearFile, GearKind } from "@servenup/shared/utils/gear-pictures";
+import { count } from "@servenup/shared/utils/words";
 
 /** A checkerboard, so a transparent background shows as one. */
 const CHECKER = {

@@ -1,7 +1,7 @@
 import { SparklesIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { GENERATED_KINDS, type GeneratedKind } from "@shared/utils/photo-book-generated";
+import { Button } from "#components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "#components/ui/popover";
+import { GENERATED_KINDS, type GeneratedKind } from "@servenup/shared/utils/photo-book-generated";
 
 /**
  * **Generate page**, in the Book tab's drawer: the kinds of page made from the book's own data,

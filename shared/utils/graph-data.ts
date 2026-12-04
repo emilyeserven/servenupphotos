@@ -1,18 +1,18 @@
-import { filterWithCamera } from "@shared/utils/camera-filters";
-import { type AxisBuckets, axisBucketRows, bucketNames } from "@shared/utils/graph-buckets";
-import { PHOTO_STATS } from "@shared/utils/graph-photo-stats";
+import { filterWithCamera } from "#utils/camera-filters";
+import { type AxisBuckets, axisBucketRows, bucketNames } from "#utils/graph-buckets";
+import { PHOTO_STATS } from "#utils/graph-photo-stats";
 import {
   type GraphRanges,
   rangedRows,
   rowsBetween,
   type YDomain,
   yDomain,
-} from "@shared/utils/graph-ranges";
-import { SETTING_STATS } from "@shared/utils/graph-settings";
-import { uniqueStats } from "@shared/utils/graph-stat-ids";
-import type { Photo } from "@shared/utils/photos";
-import type { GroupDef, StatGroup, StatRow } from "@shared/utils/stat-groups";
-import { STAT_SECTIONS } from "@shared/utils/stats";
+} from "#utils/graph-ranges";
+import { SETTING_STATS } from "#utils/graph-settings";
+import { uniqueStats } from "#utils/graph-stat-ids";
+import type { Photo } from "#utils/photos";
+import type { GroupDef, StatGroup, StatRow } from "#utils/stat-groups";
+import { STAT_SECTIONS } from "#utils/stats";
 
 /** A stat a graph can be drawn by: one of the Numbers page's groups, such as Cameras or
  * Season, a camera setting, such as Aperture, or one only the Graph page has, such as Genre. */

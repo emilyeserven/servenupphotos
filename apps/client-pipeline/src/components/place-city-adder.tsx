@@ -1,13 +1,13 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Building2Icon } from "lucide-react";
 import { useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { PlaceCityField } from "@/components/place-city-field";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import { optimisticEntry, savePlaceMutation } from "@/queries/places";
-import { cityOfPlace } from "@/utils/place-cities";
-import { type PhotoPlace, type Place } from "@shared/utils/place-entries";
+import { ErrorNote } from "#components/error-note";
+import { PlaceCityField } from "#components/place-city-field";
+import { Button } from "#components/ui/button";
+import { Spinner } from "#components/ui/spinner";
+import { optimisticEntry, savePlaceMutation } from "#queries/places";
+import { cityOfPlace } from "#utils/place-cities";
+import { type PhotoPlace, type Place } from "@servenup/shared/utils/place-entries";
 
 /** The city and country the photo shows, offered as a place's. */
 interface PhotoRegion {

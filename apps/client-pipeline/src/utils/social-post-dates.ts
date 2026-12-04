@@ -1,5 +1,5 @@
-import { PUBLISH_DATE } from "@/utils/photo-fields";
-import { type PostedPhotoFile, postsByDay } from "@/utils/social-post-days";
+import { PUBLISH_DATE } from "#utils/photo-fields";
+import { type PostedPhotoFile, postsByDay } from "#utils/social-post-days";
 
 /** Each day other photos post on, as YYYY-MM-DD, with those photos' names. */
 export type UsedPostDays = Map<string, string[]>;

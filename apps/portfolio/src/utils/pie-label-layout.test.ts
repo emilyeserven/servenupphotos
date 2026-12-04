@@ -6,7 +6,7 @@ import {
   type PieLabelPlace,
   sliceMidAngles,
   spreadLabels,
-} from "@/utils/pie-label-layout";
+} from "#utils/pie-label-layout";
 
 /** A pie 600 by 300 pixels, centered, as the Graph page draws one with names around it. */
 const GEOMETRY = { cx: 300, cy: 150, radius: 105, height: 300 };

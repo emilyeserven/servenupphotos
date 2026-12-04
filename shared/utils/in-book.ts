@@ -1,4 +1,4 @@
-import type { FilterOption } from "@shared/utils/filter-options";
+import type { FilterOption } from "#utils/filter-options";
 
 /** A photo book a photo was placed in, as the pipeline's Photo Book page keeps them. */
 export interface BookRef {

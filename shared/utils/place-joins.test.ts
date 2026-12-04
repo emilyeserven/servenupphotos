@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { Place } from "@shared/utils/place-entries";
+import type { Place } from "#utils/place-entries";
 import {
   JOIN_WORDS,
   needsSecondPlace,
   placePhrase,
   rowJoin,
   withBetweenJoin,
-} from "@shared/utils/place-joins";
+} from "#utils/place-joins";
 
 const place = (id: string, name: string, parent = ""): Place =>
   ({ id, name, parent, description: "", city: "", country: "" }) as Place;

@@ -1,5 +1,5 @@
-import type { PlacedPhoto } from "@/utils/map-photos";
-import type { TripLinesMap, TripMapFeature } from "@/utils/trip-lines-map";
+import type { PlacedPhoto } from "#utils/map-photos";
+import type { TripLinesMap, TripMapFeature } from "#utils/trip-lines-map";
 
 /** What the map's key lists, as only what the map is drawing now. */
 export interface LegendItems {

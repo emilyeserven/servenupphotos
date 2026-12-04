@@ -1,6 +1,6 @@
-import { FloatingAction } from "@/components/floating-actions";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
+import { FloatingAction } from "#components/floating-actions";
+import { Button } from "#components/ui/button";
+import { Spinner } from "#components/ui/spinner";
 
 interface FloatingSaveButtonProps {
   /** The ID of the form it submits. */

@@ -1,9 +1,9 @@
-import type { SocialPhoto } from "@/queries/publish";
-import { writtenPosition } from "@/utils/place-gps";
-import { customOr, takenDay } from "@/utils/social-focus";
-import { savedSocialPosts } from "@/utils/social-posts";
-import { type Unsaved, dateOf } from "@/utils/social-schedule";
-import { isObject } from "@shared/utils/values";
+import type { SocialPhoto } from "#queries/publish";
+import { writtenPosition } from "#utils/place-gps";
+import { customOr, takenDay } from "#utils/social-focus";
+import { savedSocialPosts } from "#utils/social-posts";
+import { type Unsaved, dateOf } from "#utils/social-schedule";
+import { isObject } from "@servenup/shared/utils/values";
 
 /** How many photos before a day the suggestions compare against. */
 const REFERENCE_COUNT = 3;

@@ -1,7 +1,7 @@
 import { CheckIcon, ListChecksIcon, SearchIcon } from "lucide-react";
-import type { GalleryFile } from "@/components/gallery/gallery-files";
-import { OfflineNotice } from "@/components/offline-notice";
-import { Button } from "@/components/ui/button";
+import type { GalleryFile } from "#components/gallery/gallery-files";
+import { OfflineNotice } from "#components/offline-notice";
+import { Button } from "#components/ui/button";
 import {
   Card,
   CardAction,
@@ -9,11 +9,11 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Spinner } from "@/components/ui/spinner";
-import type { InFlightImages, InFlightPullRequest, PublishedResponse } from "@/queries/photos";
-import { count } from "@shared/utils/words";
+} from "#components/ui/card";
+import { Input } from "#components/ui/input";
+import { Spinner } from "#components/ui/spinner";
+import type { InFlightImages, InFlightPullRequest, PublishedResponse } from "#queries/photos";
+import { count } from "@servenup/shared/utils/words";
 
 /** The base branch's read, with the images found in R2 for it and the pull request together. */
 export interface GalleryRead {

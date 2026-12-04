@@ -1,9 +1,9 @@
 import { ChevronDown, Palette } from "lucide-react";
 import { createContext, type ReactNode, useContext, useState } from "react";
 import { createPortal } from "react-dom";
-import { Swatch } from "@/components/graph-builder/graph-parts";
-import type { GraphSeries } from "@shared/utils/graph-data";
-import { cn } from "@shared/utils/utils";
+import { Swatch } from "#components/graph-builder/graph-parts";
+import type { GraphSeries } from "@servenup/shared/utils/graph-data";
+import { cn } from "@servenup/shared/utils/utils";
 
 /** A series or slice in the graph's key, with a round swatch when `round`, as a photo dot graph's dots are. */
 export type KeyItem = Pick<GraphSeries, "label" | "color"> & { round?: boolean };

@@ -1,9 +1,9 @@
 import { ArrowDownToLineIcon, ImageIcon } from "lucide-react";
-import { SideToggle } from "@/components/timezone-shift/side-toggle";
-import { Button } from "@/components/ui/button";
-import { readableDate } from "@/utils/photo-date";
-import type { ShiftSide } from "@/utils/timezone-shift";
-import type { DayPhoto } from "@/utils/timezone-shift-plan";
+import { SideToggle } from "#components/timezone-shift/side-toggle";
+import { Button } from "#components/ui/button";
+import { readableDate } from "#utils/photo-date";
+import type { ShiftSide } from "#utils/timezone-shift";
+import type { DayPhoto } from "#utils/timezone-shift-plan";
 
 interface DayPhotoListProps {
   photos: DayPhoto[];

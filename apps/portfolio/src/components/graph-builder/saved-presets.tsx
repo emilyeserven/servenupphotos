@@ -1,9 +1,9 @@
 import { type FormEvent, useState } from "react";
-import { PresetSettings } from "@/components/graph-builder/preset-settings";
-import type { SavedGraphs } from "@/utils/saved-graphs";
-import { Button } from "@shared/components/ui/button";
-import type { GraphConfig } from "@shared/utils/graph-data";
-import { SELECT_CLASS } from "@shared/utils/segmented-control";
+import { PresetSettings } from "#components/graph-builder/preset-settings";
+import type { SavedGraphs } from "#utils/saved-graphs";
+import { Button } from "@servenup/shared/components/ui/button";
+import type { GraphConfig } from "@servenup/shared/utils/graph-data";
+import { SELECT_CLASS } from "@servenup/shared/utils/segmented-control";
 
 /**
  * The Save as preset tab's insides: the graph's settings to check, a name, and the **Save preset**

@@ -1,15 +1,15 @@
 import { useMutation } from "@tanstack/react-query";
 import { RatioIcon } from "lucide-react";
 import { useMemo } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { FlagList } from "@/components/quality-check/flag-list";
-import { SectionTitle } from "@/components/section-title";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import { imageSizesMutation } from "@/queries/image-sizes";
-import { type AspectCheck, checkAspectRatios } from "@/utils/aspect-ratio";
-import type { AutogroupPhoto } from "@/utils/compare-autogroup";
-import { count } from "@shared/utils/words";
+import { ErrorNote } from "#components/error-note";
+import { FlagList } from "#components/quality-check/flag-list";
+import { SectionTitle } from "#components/section-title";
+import { Button } from "#components/ui/button";
+import { Spinner } from "#components/ui/spinner";
+import { imageSizesMutation } from "#queries/image-sizes";
+import { type AspectCheck, checkAspectRatios } from "#utils/aspect-ratio";
+import type { AutogroupPhoto } from "#utils/compare-autogroup";
+import { count } from "@servenup/shared/utils/words";
 
 /**
  * The aspect ratio check: measures every chosen photo's Small version on the backend and lists

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { originalHref } from "@/utils/original-download";
+import { originalHref } from "#utils/original-download";
 
 describe("originalHref", () => {
   it("downloads the R2 key, named after the photo's file", () => {

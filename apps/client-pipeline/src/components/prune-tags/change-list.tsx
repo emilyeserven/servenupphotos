@@ -1,11 +1,11 @@
 import { type UseMutationOptions, useMutation, useQueryClient } from "@tanstack/react-query";
 import { type ReactNode, useState } from "react";
-import { SectionTitle } from "@/components/section-title";
-import { SaveButton, invalidatePhotoReads } from "@/components/update-data-shared";
-import { organizeQuery } from "@/queries/organize";
-import type { PruneTagsPreview } from "@/queries/prune-tags";
-import { toggled } from "@/utils/bulk-tags";
-import { count } from "@shared/utils/words";
+import { SectionTitle } from "#components/section-title";
+import { SaveButton, invalidatePhotoReads } from "#components/update-data-shared";
+import { organizeQuery } from "#queries/organize";
+import type { PruneTagsPreview } from "#queries/prune-tags";
+import { toggled } from "#utils/bulk-tags";
+import { count } from "@servenup/shared/utils/words";
 
 /** The key of one suggested change, such as "merge 0", for the set of unticked ones. */
 export function changeKey(kind: string, index: number): string {

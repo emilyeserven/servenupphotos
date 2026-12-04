@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { SocialPhoto } from "@/queries/publish";
-import { albumAndInside, type BookAlbum, filesInOrder } from "@/utils/photo-book-album";
+import type { SocialPhoto } from "#queries/publish";
+import { albumAndInside, type BookAlbum, filesInOrder } from "#utils/photo-book-album";
 
 /** A photo file with the ID id. */
 const file = (id: number): SocialPhoto =>

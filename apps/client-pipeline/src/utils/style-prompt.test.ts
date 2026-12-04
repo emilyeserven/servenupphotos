@@ -9,7 +9,7 @@ import {
   styleSheetPhotos,
   stylePrompt,
   takenDay,
-} from "@/utils/style-prompt";
+} from "#utils/style-prompt";
 
 const canal = {
   path: "photos/canal.json",

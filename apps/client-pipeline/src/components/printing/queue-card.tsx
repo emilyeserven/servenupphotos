@@ -1,14 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { QueueItem } from "@/components/printing/queue-item";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { printPicks } from "@/stores/printing";
-import type { CombinedPhoto } from "@/utils/group-photos";
-import type { BookAlbum } from "@/utils/photo-book-album";
-import { photoKey } from "@/utils/print-queue";
-import { EmptyNote } from "@shared/components/empty-note";
-import { CONTROL_FRAME, controlButtonClass } from "@shared/utils/segmented-control";
-import { count } from "@shared/utils/words";
+import { QueueItem } from "#components/printing/queue-item";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { printPicks } from "#stores/printing";
+import type { CombinedPhoto } from "#utils/group-photos";
+import type { BookAlbum } from "#utils/photo-book-album";
+import { photoKey } from "#utils/print-queue";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { CONTROL_FRAME, controlButtonClass } from "@servenup/shared/utils/segmented-control";
+import { count } from "@servenup/shared/utils/words";
 
 /** Which of the queue's photos are shown: all of them, or only the hearted ones. */
 type Shown = "all" | "hearted";

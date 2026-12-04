@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import { useState } from "react";
-import { PhotoThumbnailButton } from "@/components/photo-thumbnail";
-import type { PickedGroup } from "@/utils/graph-pick";
-import type { Photo } from "@shared/utils/photos";
-import { cn } from "@shared/utils/utils";
+import { PhotoThumbnailButton } from "#components/photo-thumbnail";
+import type { PickedGroup } from "#utils/graph-pick";
+import type { Photo } from "@servenup/shared/utils/photos";
+import { cn } from "@servenup/shared/utils/utils";
 
 /** How many of a group's photos show before its Show all button. */
 const FIRST_SHOWN = 48;

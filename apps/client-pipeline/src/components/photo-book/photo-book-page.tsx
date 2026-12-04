@@ -1,15 +1,15 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
-import { GitHubGate } from "@/components/organize-page";
-import { Page } from "@/components/page";
-import { type BookPart, BookEditor } from "@/components/photo-book/book-editor";
-import { DecidedPhotoFiles } from "@/components/photo-files";
-import { QueryResult } from "@/components/query-result";
-import { Button } from "@/components/ui/button";
-import { photoBooks } from "@/queries/photo-books";
-import type { CombinedData } from "@/queries/photos";
-import type { SocialPhoto } from "@/queries/publish";
-import { useCombinedData } from "@/stores/combined-data";
+import { GitHubGate } from "#components/organize-page";
+import { Page } from "#components/page";
+import { type BookPart, BookEditor } from "#components/photo-book/book-editor";
+import { DecidedPhotoFiles } from "#components/photo-files";
+import { QueryResult } from "#components/query-result";
+import { Button } from "#components/ui/button";
+import { photoBooks } from "#queries/photo-books";
+import type { CombinedData } from "#queries/photos";
+import type { SocialPhoto } from "#queries/publish";
+import { useCombinedData } from "#stores/combined-data";
 
 /**
  * One photo book's page, from the Photo Books page: its album and caption template, then its Pages

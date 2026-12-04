@@ -1,8 +1,8 @@
 import { ImagesIcon } from "lucide-react";
 import { useState } from "react";
-import { BulkUploadDialog } from "@/components/bulk-upload/bulk-upload-dialog";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { BulkUploadDialog } from "#components/bulk-upload/bulk-upload-dialog";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 
 /** Opens the Bulk Upload modal from the Dashboard. */
 export function BulkUploadCard() {

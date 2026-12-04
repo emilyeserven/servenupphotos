@@ -1,7 +1,7 @@
-import { notStoredPath } from "@/utils/not-stored";
-import type { DayPost } from "@/utils/social-post-days";
-import type { SocialPostStatus } from "@/utils/social-posts";
-import { isoDate, parseIsoDate } from "@shared/utils/dates";
+import { notStoredPath } from "#utils/not-stored";
+import type { DayPost } from "#utils/social-post-days";
+import type { SocialPostStatus } from "#utils/social-posts";
+import { isoDate, parseIsoDate } from "@servenup/shared/utils/dates";
 
 /** A photo on the Instagram calendar, as the Social Feed preview needs it. */
 export interface FeedPhoto {

@@ -1,4 +1,4 @@
-import type { FilterOption } from "@shared/utils/filter-options";
+import type { FilterOption } from "#utils/filter-options";
 
 /** Someone who sent the photographer their Like list, as the pipeline's User Likes page keeps them. */
 export interface Liker {

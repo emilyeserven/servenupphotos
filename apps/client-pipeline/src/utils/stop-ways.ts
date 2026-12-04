@@ -1,4 +1,4 @@
-import type { TripPoint, TripSegment, TripVia, TripVisit } from "@/queries/trip-lines";
+import type { TripPoint, TripSegment, TripVia, TripVisit } from "#queries/trip-lines";
 
 /**
  * A trip stop can say how it was reached from the point before it on the route (its `mode`), such

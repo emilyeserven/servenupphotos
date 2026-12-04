@@ -1,17 +1,17 @@
 import { ImageUpIcon } from "lucide-react";
-import { type MissingImage, photoFile } from "@/components/edit-in-flight/photo-json";
+import { type MissingImage, photoFile } from "#components/edit-in-flight/photo-json";
 import {
   busy,
   ImageField,
   NewImageCrop,
   ReadStatus,
   ReplaceError,
-} from "@/components/edit-in-flight/replace-image-card";
-import { type ReplaceImage, useReplaceImage } from "@/components/edit-in-flight/use-replace-image";
-import { JsonCodeBlock } from "@/components/json-code-block";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
+} from "#components/edit-in-flight/replace-image-card";
+import { type ReplaceImage, useReplaceImage } from "#components/edit-in-flight/use-replace-image";
+import { JsonCodeBlock } from "#components/json-code-block";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Spinner } from "#components/ui/spinner";
 
 /**
  * The Photo page for a saved photo whose image R2 doesn't have, such as one saved before its upload

@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
-import type { ColorName } from "@shared/utils/photo-colors";
-import { cn } from "@shared/utils/utils";
+import type { ColorName } from "#utils/photo-colors";
+import { cn } from "#utils/utils";
 
 /** What a swatch sets in the URL: a color, or none to clear it. */
 interface SwatchSearch {

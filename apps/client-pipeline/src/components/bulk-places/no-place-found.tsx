@@ -1,7 +1,7 @@
 import { SearchXIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useNoPlaceFoundStore } from "@/stores/no-place-found";
-import { count } from "@shared/utils/words";
+import { Button } from "#components/ui/button";
+import { useNoPlaceFoundStore } from "#stores/no-place-found";
+import { count } from "@servenup/shared/utils/words";
 
 /**
  * Says how many photos without places Bulk Places left out because an LLM found no place for them,

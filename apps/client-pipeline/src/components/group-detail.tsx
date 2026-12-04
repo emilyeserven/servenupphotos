@@ -2,22 +2,22 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeftIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { AboutCard } from "@/components/group-detail/about-card";
-import { ParentCard } from "@/components/group-detail/parent-card";
-import { GroupPhotosCard } from "@/components/group-detail/photos-card";
-import type { GroupDetailProps } from "@/components/group-detail/types";
-import { GitHubGate } from "@/components/organize-page";
-import { Page } from "@/components/page";
-import { QueryResult } from "@/components/query-result";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { AboutCard } from "#components/group-detail/about-card";
+import { ParentCard } from "#components/group-detail/parent-card";
+import { GroupPhotosCard } from "#components/group-detail/photos-card";
+import type { GroupDetailProps } from "#components/group-detail/types";
+import { GitHubGate } from "#components/organize-page";
+import { Page } from "#components/page";
+import { QueryResult } from "#components/query-result";
+import { Button } from "#components/ui/button";
+import { Card, CardContent } from "#components/ui/card";
 import {
   GROUP_KINDS,
   type Group,
   type GroupKind,
   groupLabel,
   organizeQuery,
-} from "@/queries/organize";
+} from "#queries/organize";
 
 interface GroupDetailPageProps {
   kind: GroupKind;

@@ -1,5 +1,5 @@
-import type { TripSegment } from "@/queries/trip-lines";
-import type { GapDraft, HopLine } from "@/utils/trip-gaps";
+import type { TripSegment } from "#queries/trip-lines";
+import type { GapDraft, HopLine } from "#utils/trip-gaps";
 
 /**
  * A hop cut at trip stops, such as a train ride changed at a station on the way, is several

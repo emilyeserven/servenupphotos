@@ -1,14 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { FROSTED } from "@/components/backdrop-caption";
-import { PhotoBackdrop } from "@/components/photo-backdrop";
-import { homepagePhotos } from "@/utils/homepage-photos";
-import { rememberSpotlightPhoto, spotlightStart } from "@/utils/last-spotlight-photo";
-import { mainViews } from "@/utils/portfolio-views";
-import { HOMEPAGE_ZONE, UPRIGHT_PHONE_QUERY } from "@/utils/spotlight-zones";
-import { useMediaQuery } from "@/utils/use-media-query";
-import { rememberedViewOptions } from "@/utils/view-options";
-import { cn } from "@shared/utils/utils";
+import { FROSTED } from "#components/backdrop-caption";
+import { PhotoBackdrop } from "#components/photo-backdrop";
+import { homepagePhotos } from "#utils/homepage-photos";
+import { rememberSpotlightPhoto, spotlightStart } from "#utils/last-spotlight-photo";
+import { mainViews } from "#utils/portfolio-views";
+import { HOMEPAGE_ZONE, UPRIGHT_PHONE_QUERY } from "#utils/spotlight-zones";
+import { useMediaQuery } from "#utils/use-media-query";
+import { rememberedViewOptions } from "#utils/view-options";
+import { cn } from "@servenup/shared/utils/utils";
 
 export const Route = createFileRoute("/")({
   component: Homepage,

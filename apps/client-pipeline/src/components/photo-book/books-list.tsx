@@ -1,19 +1,19 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { DownloadIcon, ImportIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { bookAlbums } from "@/components/photo-book/album-photos";
-import { NewBookForm } from "@/components/photo-book/book-bar";
-import { QueryResult } from "@/components/query-result";
-import { Button } from "@/components/ui/button";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { photoBooks } from "@/queries/photo-books";
-import type { CombinedData } from "@/queries/photos";
-import { useCombinedData } from "@/stores/combined-data";
-import type { BookAlbum } from "@/utils/photo-book-album";
-import { EmptyNote } from "@shared/components/empty-note";
-import type { PhotoBook } from "@shared/utils/photo-book";
-import { bookPages, photosInBook } from "@shared/utils/photo-book-order";
-import { count } from "@shared/utils/words";
+import { bookAlbums } from "#components/photo-book/album-photos";
+import { NewBookForm } from "#components/photo-book/book-bar";
+import { QueryResult } from "#components/query-result";
+import { Button } from "#components/ui/button";
+import { Card, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { photoBooks } from "#queries/photo-books";
+import type { CombinedData } from "#queries/photos";
+import { useCombinedData } from "#stores/combined-data";
+import type { BookAlbum } from "#utils/photo-book-album";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import { bookPages, photosInBook } from "@servenup/shared/utils/photo-book-order";
+import { count } from "@servenup/shared/utils/words";
 
 /**
  * The Photo Books page's content: every photo book, each linking to its own page and, when it has

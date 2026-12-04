@@ -1,7 +1,7 @@
 import { WifiOffIcon } from "lucide-react";
 import { useEffect } from "react";
-import type { InFlightImages } from "@/queries/photos";
-import { useInFlightBackupStore } from "@/stores/in-flight-backup";
+import type { InFlightImages } from "#queries/photos";
+import { useInFlightBackupStore } from "#stores/in-flight-backup";
 
 /**
  * Says the page is showing the offline copy, when R2 couldn't be reached: the images found the last

@@ -1,7 +1,7 @@
-import { photos as allPhotos } from "@shared/utils/all-photos";
-import type { RangeKey } from "@shared/utils/camera-filters";
-import { groupTree, groupValues, type MetaGroup } from "@shared/utils/metadata-groups";
-import type { Photo } from "@shared/utils/photos";
+import { photos as allPhotos } from "#utils/all-photos";
+import type { RangeKey } from "#utils/camera-filters";
+import { groupTree, groupValues, type MetaGroup } from "#utils/metadata-groups";
+import type { Photo } from "#utils/photos";
 import {
   type Bucket,
   bucketGroup,
@@ -9,8 +9,8 @@ import {
   type GroupVariant,
   type StatGroup,
   valueGroup,
-} from "@shared/utils/stat-groups";
-import { settingGroup } from "@shared/utils/stats-settings";
+} from "#utils/stat-groups";
+import { settingGroup } from "#utils/stats-settings";
 
 /** What the photos have for "no camera" in place of one. */
 const UNKNOWN_CAMERA = "Unknown camera";

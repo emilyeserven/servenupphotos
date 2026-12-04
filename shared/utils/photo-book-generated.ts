@@ -1,7 +1,7 @@
-import { type BookPage, type PhotoBook, newPage } from "@shared/utils/photo-book";
-import { tidyEntrySizes } from "@shared/utils/photo-book-entry-sizes";
-import { generatedPageCount } from "@shared/utils/photo-book-generated-pages";
-import { addToBook, bookOrder } from "@shared/utils/photo-book-order";
+import { type BookPage, type PhotoBook, newPage } from "#utils/photo-book";
+import { tidyEntrySizes } from "#utils/photo-book-entry-sizes";
+import { generatedPageCount } from "#utils/photo-book-generated-pages";
+import { addToBook, bookOrder } from "#utils/photo-book-order";
 
 /** What a generated page is made from: for now, the places the book's photos show. */
 export type GeneratedKind = "places-index";

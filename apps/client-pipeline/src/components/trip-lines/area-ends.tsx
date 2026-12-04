@@ -1,7 +1,7 @@
 import { DoorOpen, LogOut, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import type { GapDraft } from "@/utils/trip-gaps";
-import { type AreaPick, areaEndOf, wanderedAreas, withAreaEnd } from "@/utils/trip-wander";
+import { Button } from "#components/ui/button";
+import type { GapDraft } from "#utils/trip-gaps";
+import { type AreaPick, areaEndOf, wanderedAreas, withAreaEnd } from "#utils/trip-wander";
 
 interface AreaEndsProps {
   ids: number[];

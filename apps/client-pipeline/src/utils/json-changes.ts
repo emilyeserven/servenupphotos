@@ -1,4 +1,4 @@
-import { diffLines } from "@/utils/line-diff";
+import { diffLines } from "#utils/line-diff";
 
 /** How many lines a file's JSON adds and removes. */
 export interface LineChanges {

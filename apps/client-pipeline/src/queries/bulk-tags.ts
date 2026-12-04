@@ -1,6 +1,6 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
-import { post } from "@/queries/request";
-import { type PendingSave, changesByFolder } from "@/queries/scan-changes";
+import { post } from "#queries/request";
+import { type PendingSave, changesByFolder } from "#queries/scan-changes";
 
 /** One photo Bulk Tagging picked to tag with the others. */
 export interface BulkTagPhoto {

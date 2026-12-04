@@ -1,4 +1,4 @@
-import type { Place } from "@shared/utils/place-entries";
+import type { Place } from "@servenup/shared/utils/place-entries";
 
 /**
  * The place, then each place above it, nearest first, stopping before one comes around again

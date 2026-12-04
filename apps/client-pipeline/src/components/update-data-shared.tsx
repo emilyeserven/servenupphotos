@@ -1,13 +1,13 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { ExternalLinkIcon } from "lucide-react";
 import { type ReactNode, useId } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import { WaitingForCommit } from "@/components/waiting-for-commit";
-import type { ScannedPhotos } from "@/queries/data";
-import type { PendingSave } from "@/queries/scan-changes";
-import { count } from "@shared/utils/words";
+import { ErrorNote } from "#components/error-note";
+import { Button } from "#components/ui/button";
+import { Spinner } from "#components/ui/spinner";
+import { WaitingForCommit } from "#components/waiting-for-commit";
+import type { ScannedPhotos } from "#queries/data";
+import type { PendingSave } from "#queries/scan-changes";
+import { count } from "@servenup/shared/utils/words";
 
 /** Photo files that couldn't be read; while there are any, nothing can be changed. */
 export function Unreadable({

@@ -1,8 +1,8 @@
 import { mutationOptions } from "@tanstack/react-query";
-import type { CloudflareResponse } from "@/queries/errors";
-import type { BucketImage } from "@/queries/photos";
-import type { PublishedName } from "@/queries/versions";
-import type { Crop } from "@/utils/crop";
+import type { CloudflareResponse } from "#queries/errors";
+import type { BucketImage } from "#queries/photos";
+import type { PublishedName } from "#queries/versions";
+import type { Crop } from "#utils/crop";
 
 /** Where an object ended up in R2. */
 interface UploadedObject {

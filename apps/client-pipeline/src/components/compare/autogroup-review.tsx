@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { MergeRow, RemovalRow, SuggestionRow } from "@/components/compare/autogroup-changes";
-import { UnknownPhotos } from "@/components/paste-answer";
-import { Button } from "@/components/ui/button";
-import { useCompareEdits } from "@/hooks/use-compare-groups";
-import { type AutogroupAnswer, changeCount } from "@/utils/compare-autogroup-answer";
-import { count } from "@shared/utils/words";
+import { MergeRow, RemovalRow, SuggestionRow } from "#components/compare/autogroup-changes";
+import { UnknownPhotos } from "#components/paste-answer";
+import { Button } from "#components/ui/button";
+import { useCompareEdits } from "#hooks/use-compare-groups";
+import { type AutogroupAnswer, changeCount } from "#utils/compare-autogroup-answer";
+import { count } from "@servenup/shared/utils/words";
 
 /** The key a change is left out by: its kind and name, or its place for a combination. */
 const keys = {

@@ -1,11 +1,11 @@
 import { useMutation } from "@tanstack/react-query";
 import { SearchCheckIcon } from "lucide-react";
-import { ErrorNote } from "@/components/error-note";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
-import { WaitingForCommit } from "@/components/waiting-for-commit";
-import { findSimilarPhotosMutation } from "@/queries/related-photos";
+import { ErrorNote } from "#components/error-note";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Spinner } from "#components/ui/spinner";
+import { WaitingForCommit } from "#components/waiting-for-commit";
+import { findSimilarPhotosMutation } from "#queries/related-photos";
 
 /**
  * Find Related Photos: has the backend compare every photo with every other and save each one's

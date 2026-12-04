@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { fillTemplate } from "@shared/utils/caption-place-form";
-import { captionValues } from "@shared/utils/caption-template";
+import { fillTemplate } from "#utils/caption-place-form";
+import { captionValues } from "#utils/caption-template";
 import {
   captionLineParts,
   locationParts,
   toggledHidden,
   withHiddenParts,
   withoutHiddenLines,
-} from "@shared/utils/photo-book-hidden";
+} from "#utils/photo-book-hidden";
 
 const lists = {
   places: [

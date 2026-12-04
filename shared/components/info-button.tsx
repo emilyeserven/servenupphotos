@@ -1,6 +1,6 @@
 import { Info } from "lucide-react";
-import { Button } from "@shared/components/ui/button";
-import { cn } from "@shared/utils/utils";
+import { Button } from "#components/ui/button";
+import { cn } from "#utils/utils";
 
 /**
  * The (i) button that shows or hides more about a part of a picker, like the Graph page's presets:

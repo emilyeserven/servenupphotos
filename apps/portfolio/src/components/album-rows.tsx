@@ -1,10 +1,10 @@
 import type { CSSProperties } from "react";
 import Markdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
-import { FittedPhoto } from "@/components/fitted-photo";
-import type { ShownRow } from "@/utils/album-layout";
-import type { ImagePhoto } from "@/utils/spotlight-zones";
-import { cn } from "@shared/utils/utils";
+import { FittedPhoto } from "#components/fitted-photo";
+import type { ShownRow } from "#utils/album-layout";
+import type { ImagePhoto } from "#utils/spotlight-zones";
+import { cn } from "@servenup/shared/utils/utils";
 
 /** Markdown's headings, lists, links, code and quotes, which Tailwind's reset strips, sized for reading. */
 const PROSE =

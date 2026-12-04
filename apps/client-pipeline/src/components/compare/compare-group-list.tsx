@@ -1,22 +1,22 @@
 import { Link } from "@tanstack/react-router";
 import { ImageIcon, ScaleIcon, TrophyIcon } from "lucide-react";
-import { FindNearDuplicates } from "@/components/compare/find-near-duplicates";
-import { UnselectedPhotos } from "@/components/compare/unselected-photos";
-import { ErrorNote } from "@/components/error-note";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
-import type { useCompareGroups } from "@/hooks/use-compare-groups";
+import { FindNearDuplicates } from "#components/compare/find-near-duplicates";
+import { UnselectedPhotos } from "#components/compare/unselected-photos";
+import { ErrorNote } from "#components/error-note";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Skeleton } from "#components/ui/skeleton";
+import type { useCompareGroups } from "#hooks/use-compare-groups";
 import {
   type CompareGroup,
   type ComparePhoto,
   isWinner,
   photoNames,
   winnersOf,
-} from "@/utils/compare-groups";
-import { squareImages } from "@/utils/offline-thumbnails";
-import { unselectedPhotos } from "@/utils/unselected";
-import { cn } from "@/utils/utils";
-import { count } from "@shared/utils/words";
+} from "#utils/compare-groups";
+import { squareImages } from "#utils/offline-thumbnails";
+import { unselectedPhotos } from "#utils/unselected";
+import { cn } from "#utils/utils";
+import { count } from "@servenup/shared/utils/words";
 
 /** The photos and compare groups, as `useCompareGroups` reads them. */
 export type CompareRead = ReturnType<typeof useCompareGroups>;

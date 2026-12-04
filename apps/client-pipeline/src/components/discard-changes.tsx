@@ -1,11 +1,11 @@
 import { type QueryClient, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { combinedStatusQuery, discardPending } from "@/queries/photos";
-import { useCombinedDataStore } from "@/stores/combined-data";
-import { askFirst } from "@/stores/confirm";
-import { useInFlightBackupStore } from "@/stores/in-flight-backup";
-import { useLocalEditsStore } from "@/stores/local-edits";
-import { count } from "@shared/utils/words";
+import { combinedStatusQuery, discardPending } from "#queries/photos";
+import { useCombinedDataStore } from "#stores/combined-data";
+import { askFirst } from "#stores/confirm";
+import { useInFlightBackupStore } from "#stores/in-flight-backup";
+import { useLocalEditsStore } from "#stores/local-edits";
+import { count } from "@servenup/shared/utils/words";
 
 /** The question Discard asks first. */
 function question(localEdits: number, savedFiles: number): string {

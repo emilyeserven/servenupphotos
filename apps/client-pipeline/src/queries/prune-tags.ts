@@ -1,7 +1,7 @@
 import { mutationOptions } from "@tanstack/react-query";
-import { bulkTagChanges } from "@/queries/bulk-tags";
-import { post } from "@/queries/request";
-import type { PendingSave } from "@/queries/scan-changes";
+import { bulkTagChanges } from "#queries/bulk-tags";
+import { post } from "#queries/request";
+import type { PendingSave } from "#queries/scan-changes";
 
 /** A merge the answer suggests: every photo with `tag` gets `into` instead. */
 export interface PruneTagMerge {

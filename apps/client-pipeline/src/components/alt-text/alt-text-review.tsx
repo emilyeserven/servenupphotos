@@ -1,18 +1,18 @@
 import { useState } from "react";
-import { PickedThumbnail } from "@/components/bulk-tagging/picked-photos";
-import { SaveReviewed, pickedTitle, useReviewedSave } from "@/components/bulk-tagging/review-parts";
-import { UnknownPhotos } from "@/components/paste-answer";
-import { AltTextLength } from "@/components/photo-alt-text-field";
-import { Textarea } from "@/components/ui/textarea";
+import { PickedThumbnail } from "#components/bulk-tagging/picked-photos";
+import { SaveReviewed, pickedTitle, useReviewedSave } from "#components/bulk-tagging/review-parts";
+import { UnknownPhotos } from "#components/paste-answer";
+import { AltTextLength } from "#components/photo-alt-text-field";
+import { Textarea } from "#components/ui/textarea";
 import {
   type AltTextPick,
   type AltTextPreview,
   type AltTextSuggestion,
   applyAltTextMutation,
-} from "@/queries/alt-text";
-import { ALT_TEXT_MAX, type AltTextDraft, altTextsToSave, startingDrafts } from "@/utils/alt-text";
-import { withOthers } from "@/utils/answered-photos";
-import { count } from "@shared/utils/words";
+} from "#queries/alt-text";
+import { ALT_TEXT_MAX, type AltTextDraft, altTextsToSave, startingDrafts } from "#utils/alt-text";
+import { withOthers } from "#utils/answered-photos";
+import { count } from "@servenup/shared/utils/words";
 
 interface AltTextReviewProps {
   preview: AltTextPreview;

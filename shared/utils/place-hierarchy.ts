@@ -1,5 +1,5 @@
-import type { Localization, PhotoPlace, Place } from "@shared/utils/place-entries";
-import { localizationId } from "@shared/utils/place-entries";
+import type { Localization, PhotoPlace, Place } from "#utils/place-entries";
+import { localizationId } from "#utils/place-entries";
 
 /** The place with the ID, if there is one. */
 function byId(places: Place[], id: string | undefined): Place | undefined {

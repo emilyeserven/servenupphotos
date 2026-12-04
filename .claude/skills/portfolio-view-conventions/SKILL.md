@@ -33,9 +33,9 @@ Build a filter picker on `SectionPicker` (`shared/components/section-picker.tsx`
 
 ## Imports shared with the pipeline's Gallery
 
-The Gallery imports the Grid's filters (`CameraFilterBar`, `VisualsPicker`, … in `apps/client-pipeline/src/components/gallery/grid-filters.tsx`) from `shared/` through the `@shared/*` alias (see "The portfolio Grid's filters" in `docs/gallery.md`):
+The Gallery imports the Grid's filters (`CameraFilterBar`, `VisualsPicker`, … in `apps/client-pipeline/src/components/gallery/grid-filters.tsx`) from `shared/` as the `@servenup/shared` package (see "The portfolio Grid's filters" in `docs/gallery.md`):
 
-- [ ] A file in `shared/` uses `@shared/` for its own imports, not `@/`, since `@/` means a different folder in each app. `view-options-button.tsx` and `section-picker.tsx` are such files.
+- [ ] A file in `shared/` uses its own `#components/…` and `#utils/…` for its own imports, since an app's `#…` means that app's folders (`.claude/rules/package-imports.md`). `view-options-button.tsx` and `section-picker.tsx` are such files.
 - [ ] A package such a file imports has to be in `apps/client-pipeline/package.json` **and** in `resolve.dedupe` of its `vite.config.ts`, or the pipeline's build fails with "failed to resolve import".
 
 ## Finish

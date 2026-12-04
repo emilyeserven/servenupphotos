@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import { OptionCheckbox, OptionGroup, ViewOptionsButton } from "@/components/view-options-button";
+import { OptionCheckbox, OptionGroup, ViewOptionsButton } from "#components/view-options-button";
 
 /** How the graph is drawn, picked in its display options: only the pie has any yet. */
 export interface GraphDisplay {

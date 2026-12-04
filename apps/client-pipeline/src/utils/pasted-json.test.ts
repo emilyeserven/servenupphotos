@@ -9,7 +9,7 @@ import {
   readPastedList,
   readPastedObject,
   settleAnswer,
-} from "@/utils/pasted-json";
+} from "#utils/pasted-json";
 
 test("reads straight JSON as it is", () => {
   assert.deepEqual(parsePastedJson('{"city": "Cheongju", "exact": false}'), {

@@ -1,18 +1,18 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { RotateCcwIcon, XIcon } from "lucide-react";
 import { type ComponentProps, useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { IconToolButton } from "@/components/icon-tool-button";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { ErrorNote } from "#components/error-note";
+import { IconToolButton } from "#components/icon-tool-button";
+import { Button } from "#components/ui/button";
+import { Input } from "#components/ui/input";
+import { Popover, PopoverContent, PopoverTrigger } from "#components/ui/popover";
 import {
   type InFlightFileRead,
   photosInFlightQuery,
   publishedPhotosQuery,
   updateInFlightMutation,
-} from "@/queries/photos";
-import { type ReEditDraft, savedReEdit, withReEdit } from "@/utils/re-edit";
+} from "#queries/photos";
+import { type ReEditDraft, savedReEdit, withReEdit } from "#utils/re-edit";
 
 /** Whether the photo can be marked: its JSON was read and it isn't being removed. */
 function canReEdit(file: InFlightFileRead): boolean {

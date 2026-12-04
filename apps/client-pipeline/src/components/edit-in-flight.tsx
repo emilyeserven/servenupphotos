@@ -1,12 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeftIcon } from "lucide-react";
-import { CameraOverridesCard } from "@/components/edit-in-flight/camera-overrides-card";
-import { DeletePhotoCard } from "@/components/edit-in-flight/delete-photo-card";
-import { overridesApplied } from "@/components/edit-in-flight/lens-edit";
-import { LensSection } from "@/components/edit-in-flight/lens-section";
-import { useLocationPrompt } from "@/components/edit-in-flight/location-prompt";
-import { MissingImageEditor } from "@/components/edit-in-flight/missing-image-card";
+import { CameraOverridesCard } from "#components/edit-in-flight/camera-overrides-card";
+import { DeletePhotoCard } from "#components/edit-in-flight/delete-photo-card";
+import { overridesApplied } from "#components/edit-in-flight/lens-edit";
+import { LensSection } from "#components/edit-in-flight/lens-section";
+import { useLocationPrompt } from "#components/edit-in-flight/location-prompt";
+import { MissingImageEditor } from "#components/edit-in-flight/missing-image-card";
 import {
   type Editable,
   type EditTarget,
@@ -17,39 +17,39 @@ import {
   isMissingImage,
   isPublished,
   photoFile,
-} from "@/components/edit-in-flight/photo-json";
-import { PhotoSections } from "@/components/edit-in-flight/photo-sections";
-import { ReplaceImageCard } from "@/components/edit-in-flight/replace-image-card";
-import { SaveActions, SaveStatus } from "@/components/edit-in-flight/save-actions";
-import { TagPromptButton } from "@/components/edit-in-flight/tag-prompt-button";
-import { UneditedOriginalCards } from "@/components/edit-in-flight/unedited-original-card";
-import { type Edit, useEdit, useLensSettings, useSave } from "@/components/edit-in-flight/use-edit";
-import { FacePixelationCard } from "@/components/face-pixelation/face-pixelation-card";
-import { JsonCodeBlock } from "@/components/json-code-block";
-import { LowerTierCard } from "@/components/lower-tier";
-import { fileStem, PhotoDetailsCard, savedExifPlace } from "@/components/photo-details";
-import { PhotoGroupsCard } from "@/components/photo-groups-card";
-import { PhotoLocationCard } from "@/components/photo-location-card";
-import { QueryResult, ReadingNote } from "@/components/query-result";
-import { ReEditCard } from "@/components/re-edit-card";
-import { PickedSimilarCard } from "@/components/related-photos/picked-similar-card";
-import { SocialPostsCard } from "@/components/social-posts-card";
-import { ThumbnailCrop } from "@/components/thumbnail-crop";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+} from "#components/edit-in-flight/photo-json";
+import { PhotoSections } from "#components/edit-in-flight/photo-sections";
+import { ReplaceImageCard } from "#components/edit-in-flight/replace-image-card";
+import { SaveActions, SaveStatus } from "#components/edit-in-flight/save-actions";
+import { TagPromptButton } from "#components/edit-in-flight/tag-prompt-button";
+import { UneditedOriginalCards } from "#components/edit-in-flight/unedited-original-card";
+import { type Edit, useEdit, useLensSettings, useSave } from "#components/edit-in-flight/use-edit";
+import { FacePixelationCard } from "#components/face-pixelation/face-pixelation-card";
+import { JsonCodeBlock } from "#components/json-code-block";
+import { LowerTierCard } from "#components/lower-tier";
+import { fileStem, PhotoDetailsCard, savedExifPlace } from "#components/photo-details";
+import { PhotoGroupsCard } from "#components/photo-groups-card";
+import { PhotoLocationCard } from "#components/photo-location-card";
+import { QueryResult, ReadingNote } from "#components/query-result";
+import { ReEditCard } from "#components/re-edit-card";
+import { PickedSimilarCard } from "#components/related-photos/picked-similar-card";
+import { SocialPostsCard } from "#components/social-posts-card";
+import { ThumbnailCrop } from "#components/thumbnail-crop";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import {
   type InFlightFileRead,
   type InFlightRead,
   photosInFlightQuery,
   publishedPhotosQuery,
-} from "@/queries/photos";
-import { savedThumbnailCrop, thumbnailCropQuery } from "@/queries/versions";
-import { useTabSubject } from "@/stores/tab-title";
-import { type Crop } from "@/utils/crop";
-import { hasLensChoice, lensChanged, savedLensChoice, withLensChoice } from "@/utils/custom-lens";
-import { pixelatedVersionUrl } from "@/utils/face-json";
-import { detailsSmallImage } from "@/utils/offline-thumbnails";
-import { promptImageUrl } from "@/utils/tag-prompt";
+} from "#queries/photos";
+import { savedThumbnailCrop, thumbnailCropQuery } from "#queries/versions";
+import { useTabSubject } from "#stores/tab-title";
+import { type Crop } from "#utils/crop";
+import { hasLensChoice, lensChanged, savedLensChoice, withLensChoice } from "#utils/custom-lens";
+import { pixelatedVersionUrl } from "#utils/face-json";
+import { detailsSmallImage } from "#utils/offline-thumbnails";
+import { promptImageUrl } from "#utils/tag-prompt";
 
 /**
  * The Photo page for a photo in the photo data pull request, or already in the portfolio: its

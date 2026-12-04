@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { anchorPlaces } from "@/utils/grid-anchors";
-import { notStoredByDay, notStoredPath, withNotStoredDays } from "@/utils/not-stored";
+import { anchorPlaces } from "#utils/grid-anchors";
+import { notStoredByDay, notStoredPath, withNotStoredDays } from "#utils/not-stored";
 
 const post = (day: string) => ({ id: day, day, note: "" });
 

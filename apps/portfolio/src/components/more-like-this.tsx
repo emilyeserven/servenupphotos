@@ -1,12 +1,12 @@
 import { GalleryVerticalEndIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { PhotoThumbnail } from "@/components/photo-thumbnail";
-import { showablePhoto } from "@/utils/shown-photo";
-import { Button } from "@shared/components/ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@shared/components/ui/tooltip";
-import { type Photo, type PhotoImage } from "@shared/utils/photos";
-import { storedValue } from "@shared/utils/stored-value";
-import { cn } from "@shared/utils/utils";
+import { PhotoThumbnail } from "#components/photo-thumbnail";
+import { showablePhoto } from "#utils/shown-photo";
+import { Button } from "@servenup/shared/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@servenup/shared/components/ui/tooltip";
+import { type Photo, type PhotoImage } from "@servenup/shared/utils/photos";
+import { storedValue } from "@servenup/shared/utils/stored-value";
+import { cn } from "@servenup/shared/utils/utils";
 
 /** A photo with resized versions in R2, which is all the lightbox can show. */
 type ImagePhoto = Photo & { image: PhotoImage };

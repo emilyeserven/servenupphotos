@@ -4,7 +4,7 @@ import {
   type GraphData,
   type Measure,
   type ScatterData,
-} from "@shared/utils/graph-data";
+} from "@servenup/shared/utils/graph-data";
 
 /** A plain table with a header row, scrolling sideways when it's wider than the card. */
 function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {

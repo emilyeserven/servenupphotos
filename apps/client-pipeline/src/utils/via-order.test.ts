@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { TripSegment } from "@/queries/trip-lines";
-import type { GapDraft } from "@/utils/trip-gaps";
-import { canMove, movedInRoute, photoAfter, viasInRouteOrder } from "@/utils/via-order";
+import type { TripSegment } from "#queries/trip-lines";
+import type { GapDraft } from "#utils/trip-gaps";
+import { canMove, movedInRoute, photoAfter, viasInRouteOrder } from "#utils/via-order";
 
 const p = (n: number) => ({ latitude: n, longitude: n });
 const line = { id: 1, name: "Bus 30" };

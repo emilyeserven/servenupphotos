@@ -1,6 +1,6 @@
-import type { GroupKind } from "@/queries/organize";
-import type { CombinedData, CombinedFiles } from "@/queries/photos";
-import { withSmartAlbumEntries } from "@/utils/smart-album-photos";
+import type { GroupKind } from "#queries/organize";
+import type { CombinedData, CombinedFiles } from "#queries/photos";
+import { withSmartAlbumEntries } from "#utils/smart-album-photos";
 
 /** An ALLPHOTOS.json entry, as far as the album and tag pages read it. */
 export type CombinedPhoto = Record<string, unknown> & {

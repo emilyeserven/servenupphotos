@@ -1,36 +1,32 @@
 import { XIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import {
-  Choices,
-  GeneratedPageForm,
-  Stepper,
-} from "@/components/photo-book/generated-page-options";
-import { type PageLook, pageActions } from "@/components/photo-book/page-actions";
-import { SectionTitle } from "@/components/section-title";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { editablePageIndex } from "@/utils/photo-book-page-editor";
-import { pageName } from "@shared/components/photo-book/page-parts";
+import { Choices, GeneratedPageForm, Stepper } from "#components/photo-book/generated-page-options";
+import { type PageLook, pageActions } from "#components/photo-book/page-actions";
+import { SectionTitle } from "#components/section-title";
+import { Button } from "#components/ui/button";
+import { Input } from "#components/ui/input";
+import { Textarea } from "#components/ui/textarea";
+import { editablePageIndex } from "#utils/photo-book-page-editor";
+import { pageName } from "@servenup/shared/components/photo-book/page-parts";
 import {
   type BookPage,
   type PhotoBook,
   TEXT_PAGE_PHOTOS,
   renamePage,
-} from "@shared/utils/photo-book";
+} from "@servenup/shared/utils/photo-book";
 import {
   type GeneratedPage,
   changeGenerated,
   generatedKind,
   isGeneratedPage,
   setGeneratedTitle,
-} from "@shared/utils/photo-book-generated";
+} from "@servenup/shared/utils/photo-book-generated";
 import {
   TEXT_PAGE_COLUMNS,
   type TextPlace,
   textColumns,
   textPlace,
-} from "@shared/utils/photo-book-text";
+} from "@servenup/shared/utils/photo-book-text";
 
 /** The book being edited, what changes it, and how its pages are drawn. */
 interface EditorProps {

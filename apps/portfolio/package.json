@@ -2,6 +2,45 @@
   "name": "@servenup/portfolio",
   "private": true,
   "type": "module",
+  "imports": {
+    "#components/*": {
+      "types": [
+        "./src/components/*.ts",
+        "./src/components/*.tsx",
+        "./src/components/*/index.ts",
+        "./src/components/*"
+      ],
+      "default": "./src/components/*"
+    },
+    "#routes/*": {
+      "types": [
+        "./src/routes/*.ts",
+        "./src/routes/*.tsx",
+        "./src/routes/*/index.ts",
+        "./src/routes/*"
+      ],
+      "default": "./src/routes/*"
+    },
+    "#utils/*": {
+      "types": [
+        "./src/utils/*.ts",
+        "./src/utils/*.tsx",
+        "./src/utils/*/index.ts",
+        "./src/utils/*"
+      ],
+      "default": "./src/utils/*"
+    },
+    "#map-preview/*": {
+      "types": [
+        "./map-preview/*.ts",
+        "./map-preview/*.tsx",
+        "./map-preview/*/index.ts",
+        "./map-preview/*"
+      ],
+      "default": "./map-preview/*"
+    },
+    "#photo-previews": "./photo-previews.ts"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build --logLevel warn && cp dist/index.html dist/404.html",
@@ -12,6 +51,7 @@
   },
   "dependencies": {
     "@fontsource-variable/manrope": "catalog:",
+    "@servenup/photo-data": "workspace:*",
     "@servenup/shared": "workspace:*",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",

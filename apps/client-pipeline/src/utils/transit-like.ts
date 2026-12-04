@@ -1,6 +1,6 @@
-import type { TransitLike, TripMode, TripSegment } from "@/queries/trip-lines";
-import { legKeys } from "@/utils/hop-legs";
-import type { GapDraft } from "@/utils/trip-gaps";
+import type { TransitLike, TripMode, TripSegment } from "#queries/trip-lines";
+import { legKeys } from "#utils/hop-legs";
+import type { GapDraft } from "#utils/trip-gaps";
 
 /**
  * A `transit` hop (one whose kind isn't known) can borrow the way another mode is routed and drawn,

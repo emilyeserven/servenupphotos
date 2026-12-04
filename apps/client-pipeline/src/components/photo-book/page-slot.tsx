@@ -1,20 +1,20 @@
 import { ImageIcon, XIcon } from "lucide-react";
 import { useState } from "react";
-import { usePrintedSize, usePrinting } from "@/components/photo-book/printing";
-import { useSlotDpi } from "@/components/photo-book/use-slot-dpi";
-import { Button } from "@/components/ui/button";
-import { useDropTarget } from "@/hooks/use-drop-target";
-import type { SocialPhoto } from "@/queries/publish";
-import { useChangedPhotoFiles } from "@/stores/combined-data";
-import { offlineSmallImage } from "@/utils/offline-thumbnails";
-import { currentData, photoName } from "@/utils/social-schedule";
-import { cn } from "@/utils/utils";
-import { type SlotShape, shapeStyle } from "@shared/components/photo-book/page-parts";
-import { PHOTO_BOX_ATTRIBUTE } from "@shared/components/photo-book/photo-edges";
-import type { BookSlot, SlotPlace } from "@shared/utils/photo-book";
-import { PRINT_DPI } from "@shared/utils/photo-book-dpi";
-import { type BoxSize, slotSources } from "@shared/utils/photo-book-image";
-import { useSize } from "@shared/utils/use-size";
+import { usePrintedSize, usePrinting } from "#components/photo-book/printing";
+import { useSlotDpi } from "#components/photo-book/use-slot-dpi";
+import { Button } from "#components/ui/button";
+import { useDropTarget } from "#hooks/use-drop-target";
+import type { SocialPhoto } from "#queries/publish";
+import { useChangedPhotoFiles } from "#stores/combined-data";
+import { offlineSmallImage } from "#utils/offline-thumbnails";
+import { currentData, photoName } from "#utils/social-schedule";
+import { cn } from "#utils/utils";
+import { type SlotShape, shapeStyle } from "@servenup/shared/components/photo-book/page-parts";
+import { PHOTO_BOX_ATTRIBUTE } from "@servenup/shared/components/photo-book/photo-edges";
+import type { BookSlot, SlotPlace } from "@servenup/shared/utils/photo-book";
+import { PRINT_DPI } from "@servenup/shared/utils/photo-book-dpi";
+import { type BoxSize, slotSources } from "@servenup/shared/utils/photo-book-image";
+import { useSize } from "@servenup/shared/utils/use-size";
 
 /** A photo dragged from the drawer or a page, as its file's path. */
 export const BOOK_PHOTO_DRAG_TYPE = "application/x-photo-book-photo";

@@ -1,4 +1,4 @@
-import type { BookPage } from "@shared/utils/photo-book";
+import type { BookPage } from "#utils/photo-book";
 
 /** The most pages one generated page can run on across. */
 export const MAX_GENERATED_PAGES = 20;

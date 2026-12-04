@@ -8,26 +8,23 @@ import {
   ShieldOffIcon,
 } from "lucide-react";
 import { type ReactNode, useRef, useState } from "react";
-import type { Editable } from "@/components/edit-in-flight/photo-json";
-import type { Edit, Save } from "@/components/edit-in-flight/use-edit";
-import { ErrorNote } from "@/components/error-note";
-import { FaceList } from "@/components/face-pixelation/face-list";
-import { FacePreview, type PreviewHandle } from "@/components/face-pixelation/face-preview";
-import {
-  type EditorParts,
-  FullScreenEditor,
-} from "@/components/face-pixelation/full-screen-editor";
-import { PixelateActions } from "@/components/face-pixelation/pixelate-actions";
-import { type FaceEditorState, useFaceEditor } from "@/components/face-pixelation/use-face-editor";
-import { type PixelateSave, usePixelateSave } from "@/components/face-pixelation/use-pixelate-save";
-import { QueryResult } from "@/components/query-result";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
-import { detectFacesMutation, savedFacesQuery } from "@/queries/faces";
-import type { FaceBox } from "@/utils/face-boxes";
-import { facesFromJson } from "@/utils/face-json";
-import { count } from "@shared/utils/words";
+import type { Editable } from "#components/edit-in-flight/photo-json";
+import type { Edit, Save } from "#components/edit-in-flight/use-edit";
+import { ErrorNote } from "#components/error-note";
+import { FaceList } from "#components/face-pixelation/face-list";
+import { FacePreview, type PreviewHandle } from "#components/face-pixelation/face-preview";
+import { type EditorParts, FullScreenEditor } from "#components/face-pixelation/full-screen-editor";
+import { PixelateActions } from "#components/face-pixelation/pixelate-actions";
+import { type FaceEditorState, useFaceEditor } from "#components/face-pixelation/use-face-editor";
+import { type PixelateSave, usePixelateSave } from "#components/face-pixelation/use-pixelate-save";
+import { QueryResult } from "#components/query-result";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Spinner } from "#components/ui/spinner";
+import { detectFacesMutation, savedFacesQuery } from "#queries/faces";
+import type { FaceBox } from "#utils/face-boxes";
+import { facesFromJson } from "#utils/face-json";
+import { count } from "@servenup/shared/utils/words";
 
 interface FacePixelationCardProps {
   editable: Editable;

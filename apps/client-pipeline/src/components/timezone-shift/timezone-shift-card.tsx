@@ -1,24 +1,24 @@
 import { useMemo, useState } from "react";
-import { ReadingNote } from "@/components/query-result";
-import { ClockPicker } from "@/components/timezone-shift/clock-picker";
-import { DayPhotoList } from "@/components/timezone-shift/day-photo-list";
-import { DayRangeFields } from "@/components/timezone-shift/day-range-fields";
-import { ShiftPreview } from "@/components/timezone-shift/shift-preview";
-import { useDatedPhotos } from "@/components/timezone-shift/use-day-photos";
-import { ZonePickers, zoneOptions } from "@/components/timezone-shift/zone-pickers";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { type FieldChange, useLocalEditsStore } from "@/stores/local-edits";
-import { type ClockSetting, DEFAULT_CLOCK } from "@/utils/clock-setting";
-import { CUSTOM_DATE } from "@/utils/photo-fields";
-import { type ShiftSide, type ShiftZones, browserZone } from "@/utils/timezone-shift";
+import { ReadingNote } from "#components/query-result";
+import { ClockPicker } from "#components/timezone-shift/clock-picker";
+import { DayPhotoList } from "#components/timezone-shift/day-photo-list";
+import { DayRangeFields } from "#components/timezone-shift/day-range-fields";
+import { ShiftPreview } from "#components/timezone-shift/shift-preview";
+import { useDatedPhotos } from "#components/timezone-shift/use-day-photos";
+import { ZonePickers, zoneOptions } from "#components/timezone-shift/zone-pickers";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { type FieldChange, useLocalEditsStore } from "#stores/local-edits";
+import { type ClockSetting, DEFAULT_CLOCK } from "#utils/clock-setting";
+import { CUSTOM_DATE } from "#utils/photo-fields";
+import { type ShiftSide, type ShiftZones, browserZone } from "#utils/timezone-shift";
 import {
   type PlannedShift,
   photosInRange,
   planShifts,
   tripLineEffects,
-} from "@/utils/timezone-shift-plan";
-import { count } from "@shared/utils/words";
+} from "#utils/timezone-shift-plan";
+import { count } from "@servenup/shared/utils/words";
 
 /**
  * Update Data's Times across timezones: fixes a session of photos whose camera clock was wrong

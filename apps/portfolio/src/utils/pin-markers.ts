@@ -1,7 +1,7 @@
-import { DEFAULT_COLOR_DISPLAY } from "@/utils/color-display";
-import { type KeepInside, spreadPins, type WheelPoint } from "@/utils/color-wheel";
-import type { ViewportSize } from "@/utils/use-wheel-zoom";
-import { clusterPlaces, type WheelMarker } from "@/utils/wheel-clusters";
+import { DEFAULT_COLOR_DISPLAY } from "#utils/color-display";
+import { type KeepInside, spreadPins, type WheelPoint } from "#utils/color-wheel";
+import type { ViewportSize } from "#utils/use-wheel-zoom";
+import { clusterPlaces, type WheelMarker } from "#utils/wheel-clusters";
 
 /** The gap, in pixels, kept between pins when they're spread apart. */
 export const PIN_GAP_PX = 3;

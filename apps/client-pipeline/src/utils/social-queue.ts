@@ -1,6 +1,6 @@
-import type { SocialPhoto } from "@/queries/publish";
-import type { DayPost } from "@/utils/social-post-days";
-import { isoDate, parseIsoDate } from "@shared/utils/dates";
+import type { SocialPhoto } from "#queries/publish";
+import type { DayPost } from "#utils/social-post-days";
+import { isoDate, parseIsoDate } from "@servenup/shared/utils/dates";
 
 /** How the Instagram queue looks from today: the next photos and how long it lasts. */
 export interface SocialQueue {

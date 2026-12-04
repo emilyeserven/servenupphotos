@@ -1,24 +1,24 @@
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
-import { Busy, EntryEditorButtons, SaveNote } from "@/components/entry-buttons";
+import { Busy, EntryEditorButtons, SaveNote } from "#components/entry-buttons";
 import {
   type GearPictureEditor,
   type GearPictureState,
   useGearPicture,
-} from "@/components/gear-pictures/use-gear-picture";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+} from "#components/gear-pictures/use-gear-picture";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Input } from "#components/ui/input";
+import { Textarea } from "#components/ui/textarea";
 import {
   deleteGearMutation,
   gearId,
   type GearRow,
   saveGearMutation,
   uploadGearImageMutation,
-} from "@/queries/gear";
-import { GearPicture } from "@shared/components/gear-graphics";
-import type { GearFile } from "@shared/utils/gear-pictures";
+} from "#queries/gear";
+import { GearPicture } from "@servenup/shared/components/gear-graphics";
+import type { GearFile } from "@servenup/shared/utils/gear-pictures";
 
 /**
  * The file the row's camera or lens saves: its saved file with the picture and description

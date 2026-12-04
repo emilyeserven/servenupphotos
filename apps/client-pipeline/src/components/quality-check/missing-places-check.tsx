@@ -1,13 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { MapPinIcon } from "lucide-react";
 import { useMemo, useState } from "react";
-import { PhotoRow } from "@/components/quality-check/photo-parts";
-import { SectionTitle } from "@/components/section-title";
-import { Button } from "@/components/ui/button";
-import { useNoPlaceFoundStore } from "@/stores/no-place-found";
-import type { AutogroupPhoto } from "@/utils/compare-autogroup";
-import { type MissingPlace, type MissingPlaceReason, missingPlaces } from "@/utils/missing-places";
-import { count } from "@shared/utils/words";
+import { PhotoRow } from "#components/quality-check/photo-parts";
+import { SectionTitle } from "#components/section-title";
+import { Button } from "#components/ui/button";
+import { useNoPlaceFoundStore } from "#stores/no-place-found";
+import type { AutogroupPhoto } from "#utils/compare-autogroup";
+import { type MissingPlace, type MissingPlaceReason, missingPlaces } from "#utils/missing-places";
+import { count } from "@servenup/shared/utils/words";
 
 /** How many photos the list shows until **Show all** is pressed. */
 const SHOWN_AT_FIRST = 30;

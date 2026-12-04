@@ -1,6 +1,6 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { photos } from "@shared/utils/all-photos";
-import type { Photo, PhotoImage } from "@shared/utils/photos";
+import { photos } from "@servenup/shared/utils/all-photos";
+import type { Photo, PhotoImage } from "@servenup/shared/utils/photos";
 
 /** A photo with resized versions in R2, which is all the lightbox can show. */
 type ImagePhoto = Photo & { image: PhotoImage };

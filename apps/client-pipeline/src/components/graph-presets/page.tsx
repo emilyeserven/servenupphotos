@@ -1,19 +1,19 @@
 import { useState } from "react";
-import { GroupEditor } from "@/components/graph-presets/group-editor";
-import { PresetEditor } from "@/components/graph-presets/preset-editor";
+import { GroupEditor } from "#components/graph-presets/group-editor";
+import { PresetEditor } from "#components/graph-presets/preset-editor";
 import {
   type Chosen,
   NEW_GROUP,
   NEW_PRESET,
   PresetList,
-} from "@/components/graph-presets/preset-list";
-import { GitHubGate } from "@/components/organize-page";
-import { Page } from "@/components/page";
-import { QueryResult } from "@/components/query-result";
-import { graphPresetFiles } from "@/queries/graph-presets";
-import type { CombinedData } from "@/queries/photos";
-import { useCombinedData } from "@/stores/combined-data";
-import type { GraphPresetFile } from "@shared/utils/graph-presets";
+} from "#components/graph-presets/preset-list";
+import { GitHubGate } from "#components/organize-page";
+import { Page } from "#components/page";
+import { QueryResult } from "#components/query-result";
+import { graphPresetFiles } from "#queries/graph-presets";
+import type { CombinedData } from "#queries/photos";
+import { useCombinedData } from "#stores/combined-data";
+import type { GraphPresetFile } from "@servenup/shared/utils/graph-presets";
 
 /** The Graph Presets page: the ready-made graphs and preset groups on the portfolio's Graph page. */
 export function GraphPresetsPage() {

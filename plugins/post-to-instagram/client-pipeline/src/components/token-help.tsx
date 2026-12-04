@@ -1,4 +1,4 @@
-import { ExternalLink } from "@/components/settings/token-help";
+import { ExternalLink } from "@servenup/client-pipeline/src/components/settings/token-help";
 
 /**
  * Where an Instagram token comes from, for a business or creator account the token's owner runs,

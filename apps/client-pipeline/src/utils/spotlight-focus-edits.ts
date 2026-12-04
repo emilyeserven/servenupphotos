@@ -1,8 +1,8 @@
-import type { SocialPhoto } from "@/queries/publish";
-import type { FieldChange, LocalEdit } from "@/stores/local-edits";
-import { SPOTLIGHT_ZONE_FOCUS } from "@/utils/photo-fields";
-import type { SpotlightFocus, ZoneFocus } from "@shared/utils/photos";
-import { isObject } from "@shared/utils/values";
+import type { SocialPhoto } from "#queries/publish";
+import type { FieldChange, LocalEdit } from "#stores/local-edits";
+import { SPOTLIGHT_ZONE_FOCUS } from "#utils/photo-fields";
+import type { SpotlightFocus, ZoneFocus } from "@servenup/shared/utils/photos";
+import { isObject } from "@servenup/shared/utils/values";
 
 /** A point of a photo, as percentages of its width and height from its top left corner. */
 export type Focus = SpotlightFocus;

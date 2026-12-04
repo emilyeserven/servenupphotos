@@ -1,9 +1,9 @@
 import type { LucideIcon } from "lucide-react";
 import { useState } from "react";
-import { ChoiceRow } from "@shared/components/choice-row";
-import { Button } from "@shared/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@shared/components/ui/popover";
-import { cn } from "@shared/utils/utils";
+import { ChoiceRow } from "#components/choice-row";
+import { Button } from "#components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "#components/ui/popover";
+import { cn } from "#utils/utils";
 
 /** The name of the choice with the ID. */
 function nameOf<T extends string>(options: [T, string][], value: T): string {

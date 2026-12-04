@@ -1,7 +1,7 @@
 import { Link, type StaticDataRouteOption, useLocation, useMatches } from "@tanstack/react-router";
 import { Fragment } from "react";
-import { navTrail, pagePath, type NavPage, type NavTrail } from "@/components/sidebar/nav-groups";
-import { type Crumb, fixedCrumbs } from "@/components/sidebar/route-crumbs";
+import { navTrail, pagePath, type NavPage, type NavTrail } from "#components/sidebar/nav-groups";
+import { type Crumb, fixedCrumbs } from "#components/sidebar/route-crumbs";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -9,7 +9,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+} from "#components/ui/breadcrumb";
 
 const NO_CRUMBS = fixedCrumbs();
 

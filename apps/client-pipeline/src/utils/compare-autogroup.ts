@@ -1,10 +1,10 @@
-import type { ContactSheet, ContactSheetPhoto } from "@/queries/contact-sheets";
-import { type ComparePhoto, compareGroupOf, compareGroups, isWinner } from "@/utils/compare-groups";
-import { lookAtPhotos, tileNote } from "@/utils/contact-sheets";
-import { isDraft, isUnselected, titleOf } from "@/utils/drafts";
-import { nameFinder } from "@/utils/pasted-json";
-import { CREATE_DATE, CUSTOM_DATE } from "@/utils/photo-fields";
-import { promptImageUrl } from "@/utils/tag-prompt";
+import type { ContactSheet, ContactSheetPhoto } from "#queries/contact-sheets";
+import { type ComparePhoto, compareGroupOf, compareGroups, isWinner } from "#utils/compare-groups";
+import { lookAtPhotos, tileNote } from "#utils/contact-sheets";
+import { isDraft, isUnselected, titleOf } from "#utils/drafts";
+import { nameFinder } from "#utils/pasted-json";
+import { CREATE_DATE, CUSTOM_DATE } from "#utils/photo-fields";
+import { promptImageUrl } from "#utils/tag-prompt";
 
 /** Which photos Autogroup asks about: every photo, or only the drafts. */
 export type AutogroupScope = "all" | "drafts";

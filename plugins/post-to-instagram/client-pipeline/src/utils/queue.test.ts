@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { PostedPhotoFile } from "@/utils/social-post-days";
-import type { QueuedInstagramPost } from "../queries/queue";
+import type { QueuedInstagramPost } from "#queries/queue";
+import type { PostedPhotoFile } from "@servenup/client-pipeline/src/utils/social-post-days";
 import {
   canPublish,
   cropPreview,

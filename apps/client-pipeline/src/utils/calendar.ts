@@ -1,4 +1,4 @@
-import { isoDate } from "@shared/utils/dates";
+import { isoDate } from "@servenup/shared/utils/dates";
 
 function addDays(date: Date, days: number): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);

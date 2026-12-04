@@ -1,7 +1,7 @@
 import { ChevronsDownIcon, ChevronsUpIcon } from "lucide-react";
-import { BulkMarkCard } from "@/components/gallery/bulk-mark-card";
-import { LOWER_TIER_HELP, useSetLowerTier } from "@/components/lower-tier";
-import type { PublishedFile } from "@/queries/photos";
+import { BulkMarkCard } from "#components/gallery/bulk-mark-card";
+import { LOWER_TIER_HELP, useSetLowerTier } from "#components/lower-tier";
+import type { PublishedFile } from "#queries/photos";
 
 interface BulkLowerTierProps {
   files: PublishedFile[];

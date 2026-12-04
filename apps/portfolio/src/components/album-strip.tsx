@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { coverPhotos } from "@/utils/album-layout";
-import { albumSpots, type ImagePhoto } from "@/utils/spotlight-zones";
-import type { Group } from "@shared/utils/groups";
-import { count } from "@shared/utils/words";
+import { coverPhotos } from "#utils/album-layout";
+import { albumSpots, type ImagePhoto } from "#utils/spotlight-zones";
+import type { Group } from "@servenup/shared/utils/groups";
+import { count } from "@servenup/shared/utils/words";
 
 /**
  * One album's covers, or else its first 5 photos, as a strip, in order, each at its own shape and scrolling

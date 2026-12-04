@@ -1,7 +1,7 @@
-import type { TripSegment, TripTransitLine } from "@/queries/trip-lines";
-import { LINE_MODES } from "@/utils/stop-ways";
-import type { Ride } from "@/utils/transit-ride";
-import { type Gap, type GapDraft, segmentKey } from "@/utils/trip-gaps";
+import type { TripSegment, TripTransitLine } from "#queries/trip-lines";
+import { LINE_MODES } from "#utils/stop-ways";
+import type { Ride } from "#utils/transit-ride";
+import { type Gap, type GapDraft, segmentKey } from "#utils/trip-gaps";
 
 /**
  * Whether the segment is a hop, or one leg of a hop cut at a trip stop, that can name the line it

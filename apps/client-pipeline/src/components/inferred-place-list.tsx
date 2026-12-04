@@ -1,13 +1,13 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ErrorNote } from "@/components/error-note";
-import { SectionTitle } from "@/components/section-title";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import { cacheSavedEntry, savePlaceMutation } from "@/queries/places";
-import { useCombinedData } from "@/stores/combined-data";
-import { type InferredPlace, inferredPlaces } from "@/utils/inferred-places";
-import { shownPhotos } from "@/utils/place-seeds";
-import { type Place } from "@shared/utils/place-entries";
+import { ErrorNote } from "#components/error-note";
+import { SectionTitle } from "#components/section-title";
+import { Button } from "#components/ui/button";
+import { Spinner } from "#components/ui/spinner";
+import { cacheSavedEntry, savePlaceMutation } from "#queries/places";
+import { useCombinedData } from "#stores/combined-data";
+import { type InferredPlace, inferredPlaces } from "#utils/inferred-places";
+import { shownPhotos } from "#utils/place-seeds";
+import { type Place } from "@servenup/shared/utils/place-entries";
 
 /**
  * The place names written on two or more photos that aren't saved places yet, each with a button to

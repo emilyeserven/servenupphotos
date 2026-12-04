@@ -5,9 +5,9 @@ import {
   type ComboboxOption,
   filterOptions,
   withCreate,
-} from "@/components/ui/combobox";
-import { ComboboxList } from "@/components/ui/combobox-list";
-import { cn } from "@/utils/utils";
+} from "#components/ui/combobox";
+import { ComboboxList } from "#components/ui/combobox-list";
+import { cn } from "#utils/utils";
 
 interface SingleComboboxProps {
   id?: string;

@@ -1,11 +1,6 @@
 import type { LayerProps } from "@vis.gl/react-maplibre";
-import {
-  areaEdgePaint,
-  areaFillPaint,
-  tripLinePaint,
-  tripLineStyle,
-} from "@shared/utils/map-theme";
-import { LANE_OFFSET } from "@shared/utils/trip-lanes";
+import { areaEdgePaint, areaFillPaint, tripLinePaint, tripLineStyle } from "#utils/map-theme";
+import { LANE_OFFSET } from "#utils/trip-lanes";
 
 /** Only the segments' lines, not the trip stops or the areas. */
 const IS_LINE = ["!", ["has", "feature"]];

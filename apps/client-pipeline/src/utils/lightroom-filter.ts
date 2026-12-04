@@ -1,4 +1,4 @@
-import type { LightroomAlbum, LightroomItem } from "@/utils/lightroom-albums";
+import type { LightroomAlbum, LightroomItem } from "#utils/lightroom-albums";
 
 /**
  * Whether the album has the searched text in its name, its folder path or its notes, ignoring case.

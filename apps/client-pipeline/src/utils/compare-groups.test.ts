@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { type ComparePhoto, compareMediumUrl } from "@/utils/compare-groups";
+import { type ComparePhoto, compareMediumUrl } from "#utils/compare-groups";
 
 /** A photo in a compare group with this JSON and R2 image. */
 function photo(data: Record<string, unknown>, imageUrl?: string): ComparePhoto {

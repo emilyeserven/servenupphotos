@@ -1,4 +1,4 @@
-import type { GraphStat } from "@shared/utils/graph-data";
+import type { GraphStat } from "#utils/graph-data";
 
 /**
  * The Graph's stats with each ID once: a Numbers page group whose ID is also a camera setting's,

@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import { Input } from "@/components/ui/input";
-import type { CropLimits } from "@/utils/gear-crop";
-import { moveStoredKey, storedValue } from "@shared/utils/stored-value";
+import { Input } from "#components/ui/input";
+import type { CropLimits } from "#utils/gear-crop";
+import { moveStoredKey, storedValue } from "@servenup/shared/utils/stored-value";
 
 /** A side of the crop frame. */
 type Side = "top" | "bottom" | "left" | "right";

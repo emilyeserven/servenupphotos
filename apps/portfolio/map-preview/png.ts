@@ -7,7 +7,7 @@
  * > `toBlob()` part written out by hand.
  */
 
-import { crc32 } from "../../../shared/utils/crc32.ts";
+import { crc32 } from "@servenup/shared/utils/crc32.ts";
 
 /** An image as straight RGBA bytes, four per pixel, row by row from the top left. */
 export interface Rgba {

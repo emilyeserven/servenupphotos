@@ -1,5 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
-import { post, put, requestJson } from "@/queries/request";
+import { post, put, requestJson } from "#queries/request";
 
 /** All the client ever learns about a stored secret. */
 export interface SecretStatus {

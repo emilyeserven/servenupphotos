@@ -1,7 +1,7 @@
-import committedPresets from "@data/graphs/GRAPHS.json";
-import { currentType, type GraphConfig, hasYStat } from "@shared/utils/graph-data";
-import { type GraphRanges, NO_RANGES } from "@shared/utils/graph-ranges";
-import { localFile } from "@shared/utils/localize";
+import { currentType, type GraphConfig, hasYStat } from "#utils/graph-data";
+import { type GraphRanges, NO_RANGES } from "#utils/graph-ranges";
+import { localFile } from "#utils/localize";
+import committedPresets from "@servenup/photo-data/graphs/GRAPHS.json";
 
 /** What a graph preset sets the graph to: all of its settings. The filters, kept in the URL, stay as they are. */
 export type PresetGraph = GraphConfig;
@@ -50,7 +50,7 @@ export type PresetItem =
 /** Every graph preset and preset group, from GRAPHS.json. */
 const presetFiles: GraphPresetFile[] =
   localFile(
-    import.meta.glob<GraphPresetFile[]>("@data/graphs/GRAPHS.local.json", {
+    import.meta.glob<GraphPresetFile[]>("@servenup/photo-data/graphs/GRAPHS.local.json", {
       eager: true,
       import: "default",
     }),

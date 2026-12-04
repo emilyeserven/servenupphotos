@@ -1,6 +1,6 @@
-import { type Group, albumTree } from "@/queries/organize";
-import { type TagPromptLists, filteredNames } from "@/utils/tag-prompt";
-import { count } from "@shared/utils/words";
+import { type Group, albumTree } from "#queries/organize";
+import { type TagPromptLists, filteredNames } from "#utils/tag-prompt";
+import { count } from "@servenup/shared/utils/words";
 
 /** One tag's line in the prompt: indented under its parent, with its photo count and description. */
 function tagLine(tag: Group, depth: number, counts: ReadonlyMap<string, number>): string {

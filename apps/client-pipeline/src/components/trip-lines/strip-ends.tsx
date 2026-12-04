@@ -1,14 +1,14 @@
 import { Flag, MapPin } from "lucide-react";
-import { type EndKey, SpotLabel, type SpotPick } from "@/components/trip-lines/end-spots";
-import { END_GAPS, GapPicker } from "@/components/trip-lines/gap-picker";
-import { VisitChips } from "@/components/trip-lines/visit-chips";
-import { VisitInsert } from "@/components/trip-lines/visit-insert";
-import { Button } from "@/components/ui/button";
-import type { TripPoint, TripVisit } from "@/queries/trip-lines";
-import { END_GAP, type Gap } from "@/utils/trip-gaps";
-import { endName } from "@/utils/trip-line-view";
-import { VISIT_KINDS } from "@/utils/trip-visits";
-import { cn } from "@/utils/utils";
+import { type EndKey, SpotLabel, type SpotPick } from "#components/trip-lines/end-spots";
+import { END_GAPS, GapPicker } from "#components/trip-lines/gap-picker";
+import { VisitChips } from "#components/trip-lines/visit-chips";
+import { VisitInsert } from "#components/trip-lines/visit-insert";
+import { Button } from "#components/ui/button";
+import type { TripPoint, TripVisit } from "#queries/trip-lines";
+import { END_GAP, type Gap } from "#utils/trip-gaps";
+import { endName } from "#utils/trip-line-view";
+import { VISIT_KINDS } from "#utils/trip-visits";
+import { cn } from "#utils/utils";
 
 /** The day's start and end spots with no photo, such as the hotel, and setting them from the strip. */
 export interface StripEnds {

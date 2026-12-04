@@ -1,4 +1,4 @@
-import { type ErrorBody, apiErrorOf } from "@/queries/errors";
+import { type ErrorBody, apiErrorOf } from "#queries/errors";
 
 /**
  * Sends a request to the pipeline's API and reads its JSON answer. A failed request becomes an

@@ -1,14 +1,14 @@
 import { CropIcon, RotateCcwIcon } from "lucide-react";
 import { type PointerEvent, useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
+import { Button } from "#components/ui/button";
+import { Spinner } from "#components/ui/spinner";
 import {
   type OriginalCrop,
   type Size,
   middleCrop,
   movedCrop,
   resizedCrop,
-} from "@/utils/unedited-original";
+} from "#utils/unedited-original";
 
 interface OriginalCropPickerProps {
   /** A version of the original to draw on. */

@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { DownloadIcon, ImageIcon } from "lucide-react";
-import { FallbackImage } from "@/components/fallback-image";
-import { Button } from "@/components/ui/button";
-import type { PlannedPhoto } from "@/utils/instagram-planned";
-import { offlineSmallUrl } from "@/utils/offline-thumbnails";
-import { originalHref } from "@/utils/original-download";
-import { cn } from "@/utils/utils";
-import { parseIsoDate } from "@shared/utils/dates";
+import { FallbackImage } from "#components/fallback-image";
+import { Button } from "#components/ui/button";
+import type { PlannedPhoto } from "#utils/instagram-planned";
+import { offlineSmallUrl } from "#utils/offline-thumbnails";
+import { originalHref } from "#utils/original-download";
+import { cn } from "#utils/utils";
+import { parseIsoDate } from "@servenup/shared/utils/dates";
 
 const dayFormat = new Intl.DateTimeFormat(undefined, {
   weekday: "long",

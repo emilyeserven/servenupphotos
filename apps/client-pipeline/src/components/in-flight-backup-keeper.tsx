@@ -1,9 +1,9 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { useCombinedDataStore } from "@/stores/combined-data";
-import { useInFlightBackupStore } from "@/stores/in-flight-backup";
-import { useLocalEditsStore } from "@/stores/local-edits";
-import { keepWork } from "@/utils/in-flight-work";
+import { useCombinedDataStore } from "#stores/combined-data";
+import { useInFlightBackupStore } from "#stores/in-flight-backup";
+import { useLocalEditsStore } from "#stores/local-edits";
+import { keepWork } from "#utils/in-flight-work";
 
 /** Notes when the browser goes offline, so the in-flight work starts being kept in it. */
 function useOfflineEvents() {

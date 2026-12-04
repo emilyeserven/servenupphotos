@@ -1,6 +1,6 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
-import { post, requestJson } from "@/queries/request";
-import type { FaceBox } from "@/utils/face-boxes";
+import { post, requestJson } from "#queries/request";
+import type { FaceBox } from "#utils/face-boxes";
 
 /** The faces pixelated on, or found on, the photo at key in R2. */
 interface FacesResponse {

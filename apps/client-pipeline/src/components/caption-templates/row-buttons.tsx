@@ -1,5 +1,5 @@
 import { PlusIcon, XIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "#components/ui/button";
 
 interface RowButtonProps {
   /** What it does, such as "Remove this exception" or "Add an exception". */

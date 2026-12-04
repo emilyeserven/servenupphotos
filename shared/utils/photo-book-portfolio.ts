@@ -1,4 +1,4 @@
-import type { PhotoBook } from "@shared/utils/photo-book";
+import type { PhotoBook } from "#utils/photo-book";
 
 /** Whether the portfolio's Books page shows the book, set by **Show on portfolio** on its Info tab. */
 export function isOnPortfolio(book: Pick<PhotoBook, "portfolio">): boolean {

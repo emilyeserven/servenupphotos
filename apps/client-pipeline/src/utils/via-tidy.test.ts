@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { TripPhoto } from "@/utils/trip-days";
-import type { GapDraft } from "@/utils/trip-gaps";
-import { sharedBy, viaInWalkingOrder, viaOutOfOrder, withViaBy } from "@/utils/via-tidy";
+import type { TripPhoto } from "#utils/trip-days";
+import type { GapDraft } from "#utils/trip-gaps";
+import { sharedBy, viaInWalkingOrder, viaOutOfOrder, withViaBy } from "#utils/via-tidy";
 
 const photos = [
   { id: 1, latitude: 35, longitude: 135 },

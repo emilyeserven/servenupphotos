@@ -9,9 +9,9 @@ import {
   rangeValues,
   settingNumber,
   withoutCameraFilters,
-} from "@shared/utils/camera-filters";
-import type { MetaGroup } from "@shared/utils/metadata-groups";
-import type { Photo } from "@shared/utils/photos";
+} from "#utils/camera-filters";
+import type { MetaGroup } from "#utils/metadata-groups";
+import type { Photo } from "#utils/photos";
 
 /** A photo with the camera settings and equipment the camera filters read. */
 function photo(

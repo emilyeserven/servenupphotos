@@ -1,15 +1,15 @@
-import type { GraphStat } from "@shared/utils/graph-data";
-import { genreAndSubGenres, genres, tagAndSubTags, tags } from "@shared/utils/groups";
-import { matchesOrientation, ORIENTATION_KEY, ORIENTATIONS } from "@shared/utils/orientation";
+import type { GraphStat } from "#utils/graph-data";
+import { genreAndSubGenres, genres, tagAndSubTags, tags } from "#utils/groups";
+import { matchesOrientation, ORIENTATION_KEY, ORIENTATIONS } from "#utils/orientation";
 import {
   colorLabel,
   HUE_BUCKETS,
   isBlackAndWhite,
   isShade,
   type ColorName,
-} from "@shared/utils/photo-colors";
-import type { Photo } from "@shared/utils/photos";
-import { type Bucket, bucketGroup, type StatGroup, type StatRow } from "@shared/utils/stat-groups";
+} from "#utils/photo-colors";
+import type { Photo } from "#utils/photos";
+import { type Bucket, bucketGroup, type StatGroup, type StatRow } from "#utils/stat-groups";
 
 /** The group with its rows biggest first, then by name, as the Numbers page lists a group's values. */
 function biggestFirst(group: StatGroup): StatGroup {

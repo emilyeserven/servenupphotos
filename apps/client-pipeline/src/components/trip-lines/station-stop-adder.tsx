@@ -1,10 +1,10 @@
 import { TrainFront } from "lucide-react";
 import { useState } from "react";
-import { StationSearch } from "@/components/trips/station-search";
-import { Button } from "@/components/ui/button";
-import type { TripPoint, TripVisit } from "@/queries/trip-lines";
-import { stationVisit } from "@/utils/trip-visits";
-import { SELECT_CLASS } from "@shared/utils/segmented-control";
+import { StationSearch } from "#components/trips/station-search";
+import { Button } from "#components/ui/button";
+import type { TripPoint, TripVisit } from "#queries/trip-lines";
+import { stationVisit } from "#utils/trip-visits";
+import { SELECT_CLASS } from "@servenup/shared/utils/segmented-control";
 
 /** The kinds of station that can be looked for, as the menu lists them. */
 const STATION_MODES = [

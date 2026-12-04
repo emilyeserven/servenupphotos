@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { BulkQueue } from "@/components/bulk-upload/bulk-upload-panel";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { useBulkUploadStore } from "@/stores/bulk-upload";
+import { BulkQueue } from "#components/bulk-upload/bulk-upload-panel";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { useBulkUploadStore } from "#stores/bulk-upload";
 
 /** The upload queue on the Dashboard, while there's anything in it. */
 export function UploadQueueCard() {

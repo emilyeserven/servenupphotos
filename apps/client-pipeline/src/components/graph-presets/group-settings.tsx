@@ -1,15 +1,15 @@
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
-import { Busy, SaveNote } from "@/components/entry-buttons";
-import { changeLines } from "@/components/graph-presets/group-change-lines";
-import { fullGraph, presetChange, savedGraph } from "@/components/graph-presets/preset-graph";
-import { SectionTitle } from "@/components/section-title";
-import { Button } from "@/components/ui/button";
-import { savePresetMutation } from "@/queries/graph-presets";
-import { canonicalJson } from "@/utils/combined";
-import { GraphControls } from "@shared/components/graph-builder/graph-controls";
-import type { GraphPresetFile, PresetGraph } from "@shared/utils/graph-presets";
-import { count } from "@shared/utils/words";
+import { Busy, SaveNote } from "#components/entry-buttons";
+import { changeLines } from "#components/graph-presets/group-change-lines";
+import { fullGraph, presetChange, savedGraph } from "#components/graph-presets/preset-graph";
+import { SectionTitle } from "#components/section-title";
+import { Button } from "#components/ui/button";
+import { savePresetMutation } from "#queries/graph-presets";
+import { canonicalJson } from "#utils/combined";
+import { GraphControls } from "@servenup/shared/components/graph-builder/graph-controls";
+import type { GraphPresetFile, PresetGraph } from "@servenup/shared/utils/graph-presets";
+import { count } from "@servenup/shared/utils/words";
 
 /** The preset with the change made over its graph, keeping its other settings. */
 function changedPreset(preset: GraphPresetFile, change: Partial<PresetGraph>): GraphPresetFile {

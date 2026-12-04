@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { previewBox } from "@/utils/preview-tiles";
+import { previewBox } from "#utils/preview-tiles";
 
 const points: [number, number][] = [
   [132.75, 35.36],

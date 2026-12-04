@@ -1,28 +1,15 @@
 import { Crop } from "lucide-react";
 import type { ReactNode } from "react";
-import { ChoiceRow } from "@shared/components/choice-row";
-import { xName } from "@shared/components/graph-builder/axes-picker";
-import {
-  BucketChoices,
-  bucketText,
-  withValue,
-} from "@shared/components/graph-builder/bucket-choices";
-import {
-  GraphPicker,
-  type GraphPickerSection,
-} from "@shared/components/graph-builder/graph-picker";
-import { XEnds, YEnds } from "@shared/components/graph-builder/graph-ranges";
-import { photos as allPhotos } from "@shared/utils/all-photos";
-import {
-  axisValues,
-  type GraphConfig,
-  hasYStat,
-  xBuckets,
-  yBuckets,
-} from "@shared/utils/graph-data";
-import { photoCounts } from "@shared/utils/graph-ranges";
-import type { Photo } from "@shared/utils/photos";
-import type { StatRow } from "@shared/utils/stat-groups";
+import { ChoiceRow } from "#components/choice-row";
+import { xName } from "#components/graph-builder/axes-picker";
+import { BucketChoices, bucketText, withValue } from "#components/graph-builder/bucket-choices";
+import { GraphPicker, type GraphPickerSection } from "#components/graph-builder/graph-picker";
+import { XEnds, YEnds } from "#components/graph-builder/graph-ranges";
+import { photos as allPhotos } from "#utils/all-photos";
+import { axisValues, type GraphConfig, hasYStat, xBuckets, yBuckets } from "#utils/graph-data";
+import { photoCounts } from "#utils/graph-ranges";
+import type { Photo } from "#utils/photos";
+import type { StatRow } from "#utils/stat-groups";
 
 /** A change to some of the graph's settings. */
 type ConfigChange = (change: Partial<GraphConfig>) => void;

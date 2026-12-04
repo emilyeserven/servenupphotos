@@ -1,5 +1,5 @@
-import { type PhotoShape, shapeOf } from "@/utils/aspect-ratio";
-import type { CombinedPhoto } from "@/utils/group-photos";
+import { type PhotoShape, shapeOf } from "#utils/aspect-ratio";
+import type { CombinedPhoto } from "#utils/group-photos";
 
 /** The shapes the album's Photos card can show alone, in the order its quick filter lists them. */
 export const PHOTO_SHAPES: readonly PhotoShape[] = ["landscape", "portrait", "square"];

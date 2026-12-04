@@ -1,11 +1,11 @@
-import type { ContactSheet } from "@/queries/contact-sheets";
-import { type AutogroupPhoto, photoFinder } from "@/utils/compare-autogroup";
-import { lookAtPhotos, tileNote } from "@/utils/contact-sheets";
-import { titleOf } from "@/utils/drafts";
-import { readPastedList } from "@/utils/pasted-json";
-import { FACES } from "@/utils/photo-fields";
-import type { QualityFlag } from "@/utils/quality-flags";
-import { textOf } from "@shared/utils/values";
+import type { ContactSheet } from "#queries/contact-sheets";
+import { type AutogroupPhoto, photoFinder } from "#utils/compare-autogroup";
+import { lookAtPhotos, tileNote } from "#utils/contact-sheets";
+import { titleOf } from "#utils/drafts";
+import { readPastedList } from "#utils/pasted-json";
+import { FACES } from "#utils/photo-fields";
+import type { QualityFlag } from "#utils/quality-flags";
+import { textOf } from "@servenup/shared/utils/values";
 
 /** Whether the photo has areas pixelated already, so its Small version shows blocks there. */
 function isPixelated(data: Record<string, unknown>): boolean {

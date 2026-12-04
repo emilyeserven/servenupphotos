@@ -1,7 +1,7 @@
 import { useForm } from "@tanstack/react-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { type SectionConfig } from "@/components/settings/sections";
-import { connectionQueryKey } from "@/queries/connections";
+import { type SectionConfig } from "#components/settings/sections";
+import { connectionQueryKey } from "#queries/connections";
 import {
   type SecretStatus,
   type SecretUpdate,
@@ -9,8 +9,8 @@ import {
   type SettingsSection,
   saveSettings,
   settingsQuery,
-} from "@/queries/settings";
-import { useCombinedDataStore } from "@/stores/combined-data";
+} from "#queries/settings";
+import { useCombinedDataStore } from "#stores/combined-data";
 
 /** keep: leave the stored secret alone; replace: send a new one; clear: remove it. */
 export type SecretDraft =

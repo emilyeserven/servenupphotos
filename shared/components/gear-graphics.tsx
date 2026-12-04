@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { type CameraKind, cameraKind, type LensSpecs, lensSpecs } from "@shared/utils/gear-kinds";
-import { type GearFile, type GearKind, gearFile } from "@shared/utils/gear-pictures";
+import { type CameraKind, cameraKind, type LensSpecs, lensSpecs } from "#utils/gear-kinds";
+import { type GearFile, type GearKind, gearFile } from "#utils/gear-pictures";
 
 /** A small line drawing at the size of a list row's icon, or `scale` times that. */
 function Icon({ children, scale = 1 }: { children: ReactNode; scale?: number }) {

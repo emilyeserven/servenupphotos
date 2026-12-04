@@ -1,7 +1,7 @@
-import type { TripLine } from "@/queries/trip-lines";
-import { type ClockSetting, resolveClock } from "@/utils/clock-setting";
-import { type ComparePhoto, comparePhotoName } from "@/utils/compare-groups";
-import { CUSTOM_DATE } from "@/utils/photo-fields";
+import type { TripLine } from "#queries/trip-lines";
+import { type ClockSetting, resolveClock } from "#utils/clock-setting";
+import { type ComparePhoto, comparePhotoName } from "#utils/compare-groups";
+import { CUSTOM_DATE } from "#utils/photo-fields";
 import {
   type Clock,
   type ShiftSide,
@@ -10,8 +10,8 @@ import {
   minutesBetween,
   photoZone,
   shiftedTime,
-} from "@/utils/timezone-shift";
-import { textOf } from "@shared/utils/values";
+} from "#utils/timezone-shift";
+import { textOf } from "@servenup/shared/utils/values";
 
 /** A photo that could have been taken on the day being fixed. */
 export interface DayPhoto {

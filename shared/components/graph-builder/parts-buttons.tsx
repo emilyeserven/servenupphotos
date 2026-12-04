@@ -1,9 +1,9 @@
 import { ChartColumn, ChartColumnStacked, type LucideIcon } from "lucide-react";
-import type { ConfigChange } from "@shared/components/graph-builder/graph-controls";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@shared/components/ui/tooltip";
-import type { GraphConfig } from "@shared/utils/graph-data";
-import { CONTROL_FRAME, controlButtonClass } from "@shared/utils/segmented-control";
-import { cn } from "@shared/utils/utils";
+import type { ConfigChange } from "#components/graph-builder/graph-controls";
+import { Tooltip, TooltipContent, TooltipTrigger } from "#components/ui/tooltip";
+import type { GraphConfig } from "#utils/graph-data";
+import { CONTROL_FRAME, controlButtonClass } from "#utils/segmented-control";
+import { cn } from "#utils/utils";
 
 /** What a split bar's parts can be, with their names and icons. */
 export const PARTS: [boolean, string, LucideIcon][] = [

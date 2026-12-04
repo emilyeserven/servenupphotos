@@ -1,12 +1,12 @@
 import { ChevronRight, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { EmptyNote } from "@shared/components/empty-note";
-import { HiddenNote } from "@shared/components/hidden-note";
-import { useScriptDisplay } from "@shared/components/script-display-provider";
-import { TruncatedText } from "@shared/components/truncated-text";
-import { Button } from "@shared/components/ui/button";
-import { PopoverContent } from "@shared/components/ui/popover";
-import type { LocationOption } from "@shared/utils/filter-options";
+import { EmptyNote } from "#components/empty-note";
+import { HiddenNote } from "#components/hidden-note";
+import { useScriptDisplay } from "#components/script-display-provider";
+import { TruncatedText } from "#components/truncated-text";
+import { Button } from "#components/ui/button";
+import { PopoverContent } from "#components/ui/popover";
+import type { LocationOption } from "#utils/filter-options";
 import {
   columnName,
   everyOption,
@@ -15,8 +15,8 @@ import {
   startColumns,
   valueOf,
   withPhotos,
-} from "@shared/utils/place-tree";
-import { cn } from "@shared/utils/utils";
+} from "#utils/place-tree";
+import { cn } from "#utils/utils";
 
 /** What the Places flyout lists, and what choosing in it does. */
 interface PanelProps {

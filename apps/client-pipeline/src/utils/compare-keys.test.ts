@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { compareKeyAction, steppedPath } from "@/utils/compare-keys";
+import { compareKeyAction, steppedPath } from "#utils/compare-keys";
 
 function key(
   name: string,

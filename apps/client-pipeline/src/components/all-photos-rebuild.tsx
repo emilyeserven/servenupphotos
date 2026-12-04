@@ -1,12 +1,12 @@
 import { type UseQueryResult, useQuery, useQueryClient } from "@tanstack/react-query";
 import { GitCommitHorizontalIcon } from "lucide-react";
 import { useEffect, useRef } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import { type CombinedStatus, combinedStatusQuery } from "@/queries/photos";
-import { useCombinedSync } from "@/stores/combined-data";
-import { cn } from "@/utils/utils";
+import { ErrorNote } from "#components/error-note";
+import { Button } from "#components/ui/button";
+import { Spinner } from "#components/ui/spinner";
+import { type CombinedStatus, combinedStatusQuery } from "#queries/photos";
+import { useCombinedSync } from "#stores/combined-data";
+import { cn } from "#utils/utils";
 
 type StatusQuery = UseQueryResult<CombinedStatus>;
 

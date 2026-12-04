@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@shared/components/ui/tooltip";
-import type { StatRow } from "@shared/utils/stat-groups";
-import { cn } from "@shared/utils/utils";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@servenup/shared/components/ui/tooltip";
+import type { StatRow } from "@servenup/shared/utils/stat-groups";
+import { cn } from "@servenup/shared/utils/utils";
 
 const ROW =
   "group block w-full min-w-0 rounded-md px-2 py-1.5 text-left outline-none transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50";

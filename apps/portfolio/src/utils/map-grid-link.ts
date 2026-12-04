@@ -1,5 +1,5 @@
 import type { LngLatBounds } from "maplibre-gl";
-import { type PlacedPhoto, placedPhotos } from "@/utils/map-photos";
+import { type PlacedPhoto, placedPhotos } from "#utils/map-photos";
 import {
   filterPhotos,
   LOCATION_KEYS,
@@ -8,7 +8,7 @@ import {
   matchesFilters,
   type PhotoFilters,
   withoutFilters,
-} from "@shared/utils/photo-filters";
+} from "@servenup/shared/utils/photo-filters";
 
 /** A location as the Places filter's values name it, such as "city:Seoul". */
 type LocationValue = `${LocationKey}:${string}`;

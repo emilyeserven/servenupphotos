@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { NewFolderDialog } from "@/components/lightroom-albums/new-folder-dialog";
-import { useLightroomAlbumsStore } from "@/stores/lightroom-albums";
-import { albumFolder, type LightroomAlbum, type LightroomItem } from "@/utils/lightroom-albums";
-import { folderPaths, pathTaken } from "@/utils/lightroom-tree";
-import { cn } from "@/utils/utils";
+import { ErrorNote } from "#components/error-note";
+import { NewFolderDialog } from "#components/lightroom-albums/new-folder-dialog";
+import { useLightroomAlbumsStore } from "#stores/lightroom-albums";
+import { albumFolder, type LightroomAlbum, type LightroomItem } from "#utils/lightroom-albums";
+import { folderPaths, pathTaken } from "#utils/lightroom-tree";
+import { cn } from "#utils/utils";
 
 /** The select's value for "New folder…", which asks for a path. */
 const NEW_FOLDER = "\u0000new";

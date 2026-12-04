@@ -1,5 +1,5 @@
-import type { RegionNode } from "@/utils/region-tree";
-import { placeSlug } from "@shared/utils/place-slug";
+import type { RegionNode } from "#utils/region-tree";
+import { placeSlug } from "@servenup/shared/utils/place-slug";
 
 /** Where Quick Edit goes for a portfolio link: the pipeline page that edits what it shows. */
 export interface QuickEditTarget {

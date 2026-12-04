@@ -1,7 +1,7 @@
 import { HeartIcon, HeartOffIcon } from "lucide-react";
-import { like, unlike, useIsLiked } from "@/utils/likes";
-import { Button } from "@shared/components/ui/button";
-import { cn } from "@shared/utils/utils";
+import { like, unlike, useIsLiked } from "#utils/likes";
+import { Button } from "@servenup/shared/components/ui/button";
+import { cn } from "@servenup/shared/utils/utils";
 
 /**
  * The heart button in the photo viewer: filled red when this browser liked the photo. Pressing it

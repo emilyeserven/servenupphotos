@@ -1,4 +1,4 @@
-import type { StationWalk, TripPoint, TripSegment } from "@/queries/trip-lines";
+import type { StationWalk, TripPoint, TripSegment } from "#queries/trip-lines";
 
 /** A path, each point [longitude, latitude]. */
 type Path = [number, number][];

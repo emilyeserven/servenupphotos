@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { LocalEdit } from "@/stores/local-edits";
-import { isLowerTier, lowerTierPaths, withLocalLowerTier, withLowerTier } from "@/utils/lower-tier";
+import type { LocalEdit } from "#stores/local-edits";
+import { isLowerTier, lowerTierPaths, withLocalLowerTier, withLowerTier } from "#utils/lower-tier";
 
 test("counts a photo as Lower Tier only when its lowerTier is true", () => {
   assert.equal(isLowerTier({ lowerTier: true }), true);

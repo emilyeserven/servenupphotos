@@ -1,8 +1,8 @@
-import { AxesPicker } from "@shared/components/graph-builder/axes-picker";
-import { GraphTypePicker } from "@shared/components/graph-builder/graph-type-picker";
-import { RangePicker } from "@shared/components/graph-builder/range-picker";
-import type { GraphConfig } from "@shared/utils/graph-data";
-import type { Photo } from "@shared/utils/photos";
+import { AxesPicker } from "#components/graph-builder/axes-picker";
+import { GraphTypePicker } from "#components/graph-builder/graph-type-picker";
+import { RangePicker } from "#components/graph-builder/range-picker";
+import type { GraphConfig } from "#utils/graph-data";
+import type { Photo } from "#utils/photos";
 
 /** A change to some of the graph's settings. */
 export type ConfigChange = (change: Partial<GraphConfig>) => void;

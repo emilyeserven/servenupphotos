@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ImagesIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import type { RegionNode } from "@/utils/region-tree";
-import type { Place } from "@shared/utils/place-entries";
+import { Button } from "#components/ui/button";
+import type { RegionNode } from "#utils/region-tree";
+import type { Place } from "@servenup/shared/utils/place-entries";
 
 /**
  * A Places row's photo count: for a place with photos, a link that opens the Gallery showing only

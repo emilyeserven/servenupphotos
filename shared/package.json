@@ -2,10 +2,31 @@
   "name": "@servenup/shared",
   "private": true,
   "type": "module",
+  "imports": {
+    "#components/*": {
+      "types": [
+        "./components/*.ts",
+        "./components/*.tsx",
+        "./components/*/index.ts",
+        "./components/*"
+      ],
+      "default": "./components/*"
+    },
+    "#utils/*": {
+      "types": [
+        "./utils/*.ts",
+        "./utils/*.tsx",
+        "./utils/*/index.ts",
+        "./utils/*"
+      ],
+      "default": "./utils/*"
+    }
+  },
   "scripts": {
     "test": "node --import ../scripts/test-aliases-register.mjs --test --test-reporter=dot utils/*.test.ts"
   },
   "dependencies": {
+    "@servenup/photo-data": "workspace:*",
     "@tanstack/react-router": "catalog:",
     "@vis.gl/react-maplibre": "catalog:",
     "class-variance-authority": "catalog:",

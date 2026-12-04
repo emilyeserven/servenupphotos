@@ -1,4 +1,4 @@
-import { Input } from "@/components/ui/input";
+import { Input } from "#components/ui/input";
 
 /** The most photos Bulk Tagging can pick, and tag, at a time. */
 const maxBulkTagCount = 50;
