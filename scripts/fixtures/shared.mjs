@@ -499,9 +499,9 @@ export const headPhotos = [...basePhotos, added.photo];
 const decidedPhotos = headPhotos.filter(({ data }) => !data.undecided);
 
 /** A Photo Set on the Photo Sets page, with the first three photos the map can place. */
-added.sets = [
+added.photosets = [
   {
-    path: `${FOLDER}/sets/sample-set.json`,
+    path: `${FOLDER}/photo-sets/sample-set.json`,
     data: {
       id: "sample-set",
       name: "Sample set",

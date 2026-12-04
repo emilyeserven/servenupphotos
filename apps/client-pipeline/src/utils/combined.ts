@@ -105,7 +105,12 @@ export function withCombined(read: InFlightRead, view: CombinedView): InFlightRe
   // With no pull request, there's nothing at its head to compare with.
   const head = read.pullRequest ? view.data?.head : null;
   const file = (kind: CombinedKind) =>
-    combinedFile(head, kind, `${root}/${kind}/${KIND_INFO[kind].file}`, view);
+    combinedFile(
+      head,
+      kind,
+      `${root}/${KIND_INFO[kind].folder ?? kind}/${KIND_INFO[kind].file}`,
+      view,
+    );
 
   const allPhotos = file("photos");
   const photoEntries = entrySet(allPhotos);

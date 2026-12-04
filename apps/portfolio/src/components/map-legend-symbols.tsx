@@ -6,9 +6,9 @@ import { cn } from "@servenup/shared/utils/utils";
 
 /**
  * A marker's sample in the map's key, on a gray tile like the map under it so a pin's white edge
- * shows in light mode too.
+ * shows in light mode too. Plugins draw their key rows' samples on it as well.
  */
-function MarkerTile({ children }: { children: ReactNode }) {
+export function MarkerTile({ children }: { children: ReactNode }) {
   return (
     <span className="flex h-6 w-8 items-center justify-center rounded-sm bg-neutral-300 dark:bg-neutral-700">
       {children}
@@ -16,29 +16,16 @@ function MarkerTile({ children }: { children: ReactNode }) {
   );
 }
 
-const PIN =
+/** A pin's sample in the key: a small square with a shadow, given its edge and fill by the sample. */
+export const SYMBOL_PIN =
   "flex size-4 items-center justify-center rounded-[3px] shadow-sm shadow-black/30 ring-2";
 
 /** A photo's pin: its square thumbnail with a white edge. */
 export function PhotoSymbol() {
   return (
     <MarkerTile>
-      <span className={cn(PIN, "bg-muted ring-white")}>
+      <span className={cn(SYMBOL_PIN, "bg-muted ring-white")}>
         <Image className="size-2.5 text-muted-foreground" aria-hidden />
-      </span>
-    </MarkerTile>
-  );
-}
-
-/** A Photo Set's marker: a photo's pin with a second square stacked behind it. */
-export function SetSymbol() {
-  return (
-    <MarkerTile>
-      <span className="relative size-4">
-        <span className={cn(PIN, "absolute top-[-3px] left-[3px] bg-neutral-400 ring-white")} />
-        <span className={cn(PIN, "absolute inset-0 bg-muted ring-white")}>
-          <Image className="size-2.5 text-muted-foreground" aria-hidden />
-        </span>
       </span>
     </MarkerTile>
   );

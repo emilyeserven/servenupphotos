@@ -42,8 +42,6 @@ type CombinedFiles struct {
 	PhotoBooks InFlightAllPhotos `json:"photobooks"`
 	// BookLayouts is BOOKLAYOUTS.json, the photo books' standard layouts.
 	BookLayouts InFlightAllPhotos `json:"booklayouts"`
-	// Sets is SETS.json, the Photo Sets the map keeps as one marker each.
-	Sets InFlightAllPhotos `json:"sets"`
 	// PluginSwitches is PLUGINS.json, each plugin's switch from Settings,
 	// which the portfolio's build reads.
 	PluginSwitches InFlightAllPhotos `json:"plugins"`

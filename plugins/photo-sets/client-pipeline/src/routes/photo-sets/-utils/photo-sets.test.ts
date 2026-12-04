@@ -4,10 +4,9 @@ import {
   addToSet,
   canBeMapped,
   moveSetPhoto,
-  photoIdOf,
   removeSetPhoto,
   setsByPhoto,
-} from "#utils/photo-sets";
+} from "#routes/photo-sets/-utils/photo-sets";
 
 const set = { id: "market", name: "Market", photos: [1, 2, 3] };
 
@@ -40,9 +39,7 @@ test("finds each photo's set, the first when it's in two", () => {
   assert.equal(owners.get(5), undefined);
 });
 
-test("reads a photo's ID and whether the map can place it", () => {
-  assert.equal(photoIdOf({ data: { id: 7 } }), 7);
-  assert.equal(photoIdOf({ data: {} }), undefined);
+test("reads whether the map can place a photo", () => {
   assert.equal(canBeMapped({ data: { gpsPosition: null, places: ["seoul"] } }), true);
   assert.equal(canBeMapped({ data: { customGpsPosition: "37.5, 127" } }), true);
   assert.equal(canBeMapped({ data: { gpsPosition: null, places: [] } }), false);

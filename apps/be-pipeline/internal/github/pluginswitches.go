@@ -19,5 +19,5 @@ type PluginSwitch struct {
 // <folder>/plugins/<id>.json in the pending changes, so the next Commit
 // takes it to the portfolio, which leaves out the plugins that are off.
 func (c *Client) SavePluginSwitch(ctx context.Context, gh settings.GitHub, id string, enabled bool) (EntryResult, error) {
-	return c.SaveEntry(ctx, gh, PluginSwitches, id, PluginSwitch{ID: id, Enabled: enabled})
+	return c.SaveEntry(ctx, gh, PluginSwitches, id, PluginSwitch{ID: id, Enabled: enabled}, nil)
 }

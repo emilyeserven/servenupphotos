@@ -33,7 +33,6 @@ import { Route as LocalizationsRouteImport } from './routes/localizations'
 import { Route as LocationNamesRouteImport } from './routes/location-names'
 import { Route as MetadataGroupsRouteImport } from './routes/metadata-groups'
 import { Route as PhotoBookRouteImport } from './routes/photo-book'
-import { Route as PhotoSetsRouteImport } from './routes/photo-sets'
 import { Route as PlacesRouteImport } from './routes/places'
 import { Route as QuickEditRouteImport } from './routes/quick-edit'
 import { Route as ReEditRouteImport } from './routes/re-edit'
@@ -58,6 +57,7 @@ import { Route as LightroomAlbumsIndexRouteImport } from './../../../plugins/lig
 import { Route as LikesIndexRouteImport } from './../../../plugins/likes/client-pipeline/src/routes/likes/index'
 import { Route as PhotoBooksDotindexRouteImport } from './routes/photo-books.index'
 import { Route as PhotoBooksDotimportRouteImport } from './routes/photo-books.import'
+import { Route as PhotoSetsIndexRouteImport } from './../../../plugins/photo-sets/client-pipeline/src/routes/photo-sets/index'
 import { Route as PrintingIndexRouteImport } from './../../../plugins/printing/client-pipeline/src/routes/printing/index'
 import { Route as PromptsDotindexRouteImport } from './routes/prompts.index'
 import { Route as PromptsDotdescribeStyleRouteImport } from './routes/prompts.describe-style'
@@ -204,11 +204,6 @@ const PhotoBookRoute = PhotoBookRouteImport.update({
   path: '/photo-book',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PhotoSetsRoute = PhotoSetsRouteImport.update({
-  id: '/photo-sets',
-  path: '/photo-sets',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PlacesRoute = PlacesRouteImport.update({
   id: '/places',
   path: '/places',
@@ -327,6 +322,11 @@ const PhotoBooksDotindexRoute = PhotoBooksDotindexRouteImport.update({
 const PhotoBooksDotimportRoute = PhotoBooksDotimportRouteImport.update({
   id: '/photo-books/import',
   path: '/photo-books/import',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PhotoSetsIndexRoute = PhotoSetsIndexRouteImport.update({
+  id: '/photo-sets/',
+  path: '/photo-sets/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrintingIndexRoute = PrintingIndexRouteImport.update({
@@ -481,7 +481,6 @@ export interface FileRoutesByFullPath {
   '/location-names': typeof LocationNamesRoute
   '/metadata-groups': typeof MetadataGroupsRoute
   '/photo-book': typeof PhotoBookRoute
-  '/photo-sets': typeof PhotoSetsRoute
   '/places': typeof PlacesRoute
   '/quick-edit': typeof QuickEditRoute
   '/re-edit': typeof ReEditRoute
@@ -513,6 +512,7 @@ export interface FileRoutesByFullPath {
   '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
   '/likes/': typeof LikesIndexRoute
   '/photo-books/': typeof PhotoBooksDotindexRoute
+  '/photo-sets/': typeof PhotoSetsIndexRoute
   '/printing/': typeof PrintingIndexRoute
   '/prompts/': typeof PromptsDotindexRoute
   '/settings/': typeof SettingsDotindexRoute
@@ -557,7 +557,6 @@ export interface FileRoutesByTo {
   '/location-names': typeof LocationNamesRoute
   '/metadata-groups': typeof MetadataGroupsRoute
   '/photo-book': typeof PhotoBookRoute
-  '/photo-sets': typeof PhotoSetsRoute
   '/places': typeof PlacesRoute
   '/quick-edit': typeof QuickEditRoute
   '/re-edit': typeof ReEditRoute
@@ -586,6 +585,7 @@ export interface FileRoutesByTo {
   '/lightroom-albums': typeof LightroomAlbumsIndexRoute
   '/likes': typeof LikesIndexRoute
   '/photo-books': typeof PhotoBooksDotindexRoute
+  '/photo-sets': typeof PhotoSetsIndexRoute
   '/printing': typeof PrintingIndexRoute
   '/prompts': typeof PromptsDotindexRoute
   '/settings': typeof SettingsDotindexRoute
@@ -631,7 +631,6 @@ export interface FileRoutesById {
   '/location-names': typeof LocationNamesRoute
   '/metadata-groups': typeof MetadataGroupsRoute
   '/photo-book': typeof PhotoBookRoute
-  '/photo-sets': typeof PhotoSetsRoute
   '/places': typeof PlacesRoute
   '/quick-edit': typeof QuickEditRoute
   '/re-edit': typeof ReEditRoute
@@ -663,6 +662,7 @@ export interface FileRoutesById {
   '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
   '/likes/': typeof LikesIndexRoute
   '/photo-books/': typeof PhotoBooksDotindexRoute
+  '/photo-sets/': typeof PhotoSetsIndexRoute
   '/printing/': typeof PrintingIndexRoute
   '/prompts/': typeof PromptsDotindexRoute
   '/settings/': typeof SettingsDotindexRoute
@@ -709,7 +709,6 @@ export interface FileRouteTypes {
     | '/location-names'
     | '/metadata-groups'
     | '/photo-book'
-    | '/photo-sets'
     | '/places'
     | '/quick-edit'
     | '/re-edit'
@@ -741,6 +740,7 @@ export interface FileRouteTypes {
     | '/lightroom-albums/'
     | '/likes/'
     | '/photo-books/'
+    | '/photo-sets/'
     | '/printing/'
     | '/prompts/'
     | '/settings/'
@@ -785,7 +785,6 @@ export interface FileRouteTypes {
     | '/location-names'
     | '/metadata-groups'
     | '/photo-book'
-    | '/photo-sets'
     | '/places'
     | '/quick-edit'
     | '/re-edit'
@@ -814,6 +813,7 @@ export interface FileRouteTypes {
     | '/lightroom-albums'
     | '/likes'
     | '/photo-books'
+    | '/photo-sets'
     | '/printing'
     | '/prompts'
     | '/settings'
@@ -858,7 +858,6 @@ export interface FileRouteTypes {
     | '/location-names'
     | '/metadata-groups'
     | '/photo-book'
-    | '/photo-sets'
     | '/places'
     | '/quick-edit'
     | '/re-edit'
@@ -890,6 +889,7 @@ export interface FileRouteTypes {
     | '/lightroom-albums/'
     | '/likes/'
     | '/photo-books/'
+    | '/photo-sets/'
     | '/printing/'
     | '/prompts/'
     | '/settings/'
@@ -935,7 +935,6 @@ export interface RootRouteChildren {
   LocationNamesRoute: typeof LocationNamesRoute
   MetadataGroupsRoute: typeof MetadataGroupsRoute
   PhotoBookRoute: typeof PhotoBookRoute
-  PhotoSetsRoute: typeof PhotoSetsRoute
   PlacesRoute: typeof PlacesRoute
   QuickEditRoute: typeof QuickEditRoute
   ReEditRoute: typeof ReEditRoute
@@ -965,6 +964,7 @@ export interface RootRouteChildren {
   LightroomAlbumsIndexRoute: typeof LightroomAlbumsIndexRoute
   LikesIndexRoute: typeof LikesIndexRoute
   PhotoBooksDotindexRoute: typeof PhotoBooksDotindexRoute
+  PhotoSetsIndexRoute: typeof PhotoSetsIndexRoute
   PrintingIndexRoute: typeof PrintingIndexRoute
   PromptsDotindexRoute: typeof PromptsDotindexRoute
   TagDataDotindexRoute: typeof TagDataDotindexRoute
@@ -1150,13 +1150,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PhotoBookRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/photo-sets': {
-      id: '/photo-sets'
-      path: '/photo-sets'
-      fullPath: '/photo-sets'
-      preLoaderRoute: typeof PhotoSetsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/places': {
       id: '/places'
       path: '/places'
@@ -1323,6 +1316,13 @@ declare module '@tanstack/react-router' {
       path: '/photo-books/import'
       fullPath: '/photo-books/import'
       preLoaderRoute: typeof PhotoBooksDotimportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/photo-sets/': {
+      id: '/photo-sets/'
+      path: '/photo-sets'
+      fullPath: '/photo-sets/'
+      preLoaderRoute: typeof PhotoSetsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/printing/': {
@@ -1572,7 +1572,6 @@ const rootRouteChildren: RootRouteChildren = {
   LocationNamesRoute: LocationNamesRoute,
   MetadataGroupsRoute: MetadataGroupsRoute,
   PhotoBookRoute: PhotoBookRoute,
-  PhotoSetsRoute: PhotoSetsRoute,
   PlacesRoute: PlacesRoute,
   QuickEditRoute: QuickEditRoute,
   ReEditRoute: ReEditRoute,
@@ -1602,6 +1601,7 @@ const rootRouteChildren: RootRouteChildren = {
   LightroomAlbumsIndexRoute: LightroomAlbumsIndexRoute,
   LikesIndexRoute: LikesIndexRoute,
   PhotoBooksDotindexRoute: PhotoBooksDotindexRoute,
+  PhotoSetsIndexRoute: PhotoSetsIndexRoute,
   PrintingIndexRoute: PrintingIndexRoute,
   PromptsDotindexRoute: PromptsDotindexRoute,
   TagDataDotindexRoute: TagDataDotindexRoute,
