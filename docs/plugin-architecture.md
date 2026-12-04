@@ -27,4 +27,4 @@ Client-side code sits beside the routes that use it: a component, util or consta
 
 ## Import rules
 
-A host imports only `shared/`; `shared/` imports only itself; a plugin imports hosts, `shared/` and its own plugin. The generated plugin lists are the only host files that name a plugin.
+A host imports only `shared/`; `shared/` imports only itself; a plugin imports hosts, `shared/` and its own plugin. The generated plugin lists are the only host files that name a plugin. Fallow checks this for TypeScript as part of `pnpm check`: `.fallowrc.json` puts `shared/`, each host and each plugin in its own boundary zone, and the generated `plugins.gen.ts` files in a zone of their own that may import plugins. Until the portfolio code the pipeline uses moves to `shared/`, the pipeline may still import the portfolio.
