@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ScaleIcon } from "lucide-react";
 import type { NearDuplicates } from "@/api/near-duplicates";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /**
  * Says a saved photo looks nearly the same as others, so it was put in a compare group with them,

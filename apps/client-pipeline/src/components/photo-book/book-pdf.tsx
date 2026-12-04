@@ -28,11 +28,11 @@ import {
   fontsUsedBy,
   withFontSrc,
 } from "@/lib/photo-book-pdf-fonts";
-import { FrontCoverPage } from "@portfolio/components/photo-book/book-cover";
-import type { BookPage as Page, PageSide, PhotoBook } from "@portfolio/lib/photo-book";
-import { coverOf } from "@portfolio/lib/photo-book-cover";
-import { pageWidthInches } from "@portfolio/lib/photo-book-dpi";
-import { type BookUnit, isPlaceholder, printedPages } from "@portfolio/lib/photo-book-order";
+import { FrontCoverPage } from "@shared/components/photo-book/book-cover";
+import type { BookPage as Page, PageSide, PhotoBook } from "@shared/utils/photo-book";
+import { coverOf } from "@shared/utils/photo-book-cover";
+import { pageWidthInches } from "@shared/utils/photo-book-dpi";
+import { type BookUnit, isPlaceholder, printedPages } from "@shared/utils/photo-book-order";
 
 /** No photo is marked as on another page in the PDF or a spread's image. */
 const NOT_REPEATED = new Map<string, number[]>();

@@ -1,4 +1,4 @@
-import { type ColorShare, colorLabel, colorSwatch, percent } from "@/lib/photo-colors";
+import { type ColorShare, colorLabel, colorSwatch, percent } from "@shared/utils/photo-colors";
 
 /** How many of the biggest colors are named under the bar. */
 const NAMED = 3;

@@ -11,8 +11,8 @@ import { organizeQuery } from "@/api/organize";
 import type { PendingSave } from "@/api/scan-changes";
 import { CommitSuccess, SaveButton, invalidatePhotoReads } from "@/components/update-data-shared";
 import { photoTagKey } from "@/lib/bulk-tags";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote } from "@shared/components/empty-note";
+import { count } from "@shared/utils/words";
 
 /**
  * A save of a reviewed answer that refreshes the photo reads and `refresh` once it's done: the

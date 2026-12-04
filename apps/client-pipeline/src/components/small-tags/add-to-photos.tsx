@@ -5,7 +5,7 @@ import type { ActionProps } from "@/components/small-tags/small-tag-card";
 import { Input } from "@/components/ui/input";
 import { SaveButton } from "@/components/update-data-shared";
 import { type SmallTag, emptyLibrary } from "@/lib/small-tags";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** How many photos the picker shows at once. */
 const SHOWN = 30;

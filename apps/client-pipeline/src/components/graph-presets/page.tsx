@@ -13,7 +13,7 @@ import { GitHubGate } from "@/components/organize-page";
 import { Page } from "@/components/page";
 import { QueryResult } from "@/components/query-result";
 import { useCombinedData } from "@/stores/combined-data";
-import type { GraphPresetFile } from "@portfolio/lib/graph-presets";
+import type { GraphPresetFile } from "@shared/utils/graph-presets";
 
 /** The Graph Presets page: the ready-made graphs and preset groups on the portfolio's Graph page. */
 export function GraphPresetsPage() {

@@ -21,7 +21,7 @@ import { Input } from "@/components/ui/input";
 import { longDayFormat } from "@/lib/calendar";
 import { notStoredByDay } from "@/lib/not-stored";
 import { useCombinedData } from "@/stores/combined-data";
-import { parseIsoDate } from "@portfolio/lib/dates";
+import { parseIsoDate } from "@shared/utils/dates";
 
 /** Each day's Not Stored post, by day, with the changes not committed yet. */
 export function useNotStored(): Map<string, NotStoredPost> {

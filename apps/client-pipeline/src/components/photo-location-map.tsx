@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { PipelineCoordinatesMenu } from "@/components/map-coordinates";
 import { Button } from "@/components/ui/button";
 import { gpsText, writtenPosition } from "@/lib/place-gps";
-import { MAP_STYLES, useIsDark } from "@portfolio/lib/map-theme";
+import { MAP_STYLES, useIsDark } from "@shared/utils/map-theme";
 
 setWorkerUrl(maplibreWorkerUrl);
 

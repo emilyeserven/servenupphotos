@@ -21,7 +21,7 @@ import { useTagPaste } from "@/components/pasted-tags";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Combobox, type ComboboxOption } from "@/components/ui/combobox";
 import { validateGroupName } from "@/lib/group-name";
-import { groupId } from "@portfolio/lib/entry-ids";
+import { groupId } from "@shared/utils/entry-ids";
 
 /** Where an album sits, such as “In Asia › Korea”, or undefined for a top-level one. */
 function albumPlace(albums: Group[], album: Group, lead = "In"): string | undefined {

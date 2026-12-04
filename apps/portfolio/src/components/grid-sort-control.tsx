@@ -2,10 +2,10 @@ import { useNavigate } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp, ArrowUpDown, Check, ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { ORDER_TITLES } from "@/components/color-order-controls";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import type { ColorOrder } from "@/lib/color-sort";
 import { defaultOrder, type GridSort } from "@/lib/grid-sort";
-import { cn } from "@/lib/utils";
+import { Popover, PopoverContent, PopoverTrigger } from "@shared/components/ui/popover";
+import type { ColorOrder } from "@shared/utils/color-sort";
+import { cn } from "@shared/utils/utils";
 
 /** What the **Sort** menu sorts by; newest and oldest first are both "taken", either way round. */
 type Criterion = "taken" | "added" | "time" | "distance" | "color" | "vivid";

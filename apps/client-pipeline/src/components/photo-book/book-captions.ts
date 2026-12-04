@@ -7,22 +7,22 @@ import { overrideChanges } from "@/lib/camera-overrides";
 import { PHOTO_BOOK_PLATFORM } from "@/lib/social-posts";
 import { currentData } from "@/lib/social-schedule";
 import { useChangedPhotoFiles, useCombinedData } from "@/stores/combined-data";
-import { defaultCaptionTemplate } from "@portfolio/lib/caption-place-form";
-import { type CaptionTemplate } from "@portfolio/lib/caption-place-form";
-import { captionLists } from "@portfolio/lib/caption-template";
-import type { BookSlot, PhotoBook } from "@portfolio/lib/photo-book";
+import { defaultCaptionTemplate } from "@shared/utils/caption-place-form";
+import { type CaptionTemplate } from "@shared/utils/caption-place-form";
+import { captionLists } from "@shared/utils/caption-template";
+import type { BookSlot, PhotoBook } from "@shared/utils/photo-book";
 import {
   type LocationPart,
   captionLineParts,
   locationParts,
-} from "@portfolio/lib/photo-book-hidden";
+} from "@shared/utils/photo-book-hidden";
 import {
   type BookNames,
   type TemplateCaption,
   bookTemplate,
   slotCaption,
   templateCaption,
-} from "@portfolio/lib/photo-book-slot-caption";
+} from "@shared/utils/photo-book-slot-caption";
 
 /**
  * The caption templates, and the one the book's captions are filled in with: the book's own, or

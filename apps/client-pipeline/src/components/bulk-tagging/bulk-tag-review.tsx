@@ -14,7 +14,7 @@ import {
 import { UnknownPhotos } from "@/components/paste-answer";
 import { withOthers } from "@/lib/answered-photos";
 import { type BulkTagChoices, NO_CHOICES, bulkTagsToSave, toggled } from "@/lib/bulk-tags";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface BulkTagReviewProps {
   preview: BulkTagsPreview;

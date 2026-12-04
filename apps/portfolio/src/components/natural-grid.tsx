@@ -7,9 +7,9 @@ import {
   type Shaped,
 } from "@/lib/natural-rows";
 import { orderedRows } from "@/lib/ordered-rows";
-import type { PhotoImage } from "@/lib/photos";
-import { useSize } from "@/lib/use-size";
-import { cn } from "@/lib/utils";
+import type { PhotoImage } from "@shared/utils/photos";
+import { useSize } from "@shared/utils/use-size";
+import { cn } from "@shared/utils/utils";
 
 /** How wide the grid is taken to be before it's measured. */
 const UNMEASURED_WIDTH = 1200;

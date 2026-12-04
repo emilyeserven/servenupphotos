@@ -7,7 +7,7 @@ import { titleOf } from "@/lib/drafts";
 import { NOTES, RE_EDIT } from "@/lib/photo-fields";
 import { type QualityFlag, alreadyFlagged, flaggedNotes, flaggedReEdit } from "@/lib/quality-flags";
 import { useLocalEditsStore } from "@/stores/local-edits";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** A photo that failed a Quality Check, with what failed and the re-edit flag it gets. */
 export interface FlagItem {

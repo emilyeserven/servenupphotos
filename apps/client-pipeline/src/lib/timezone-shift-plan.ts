@@ -11,7 +11,7 @@ import {
   photoZone,
   shiftedTime,
 } from "@/lib/timezone-shift";
-import { textOf } from "@portfolio/lib/values";
+import { textOf } from "@shared/utils/values";
 
 /** A photo that could have been taken on the day being fixed. */
 export interface DayPhoto {

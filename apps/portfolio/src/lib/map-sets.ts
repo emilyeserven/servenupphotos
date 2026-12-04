@@ -1,4 +1,4 @@
-import type { PhotoSet } from "@portfolio/lib/photo-sets";
+import type { PhotoSet } from "@shared/utils/photo-sets";
 
 /** What the map needs of a photo to put it in a set: its ID and where it is. */
 interface SetMember {

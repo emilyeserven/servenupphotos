@@ -11,8 +11,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { shownPhotos } from "@/lib/place-seeds";
 import { lineDays } from "@/lib/stale-trip-lines";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote } from "@shared/components/empty-note";
+import { count } from "@shared/utils/words";
 
 /** The ID in a Trip page's URL for a new Trip, not saved yet. */
 export const NEW_TRIP_ID = "new";

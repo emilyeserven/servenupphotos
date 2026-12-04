@@ -8,7 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import type { ComparePhoto } from "@/lib/compare-groups";
 import { isCasual, isSetAside, isUnselected, titleOf, useUntitledDrafts } from "@/lib/drafts";
 import { photoId } from "@/lib/unselected";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** How the card picks its 3 drafts. */
 type DraftPick = "random" | "newest" | "oldest";

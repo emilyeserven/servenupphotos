@@ -3,7 +3,7 @@ import type { BulkTagPhoto } from "@/api/bulk-tags";
 import { locationChanges } from "@/api/data";
 import { post } from "@/api/request";
 import type { PendingSave } from "@/api/scan-changes";
-import type { PhotoPlace, Place } from "@portfolio/lib/place-entries";
+import type { PhotoPlace, Place } from "@shared/utils/place-entries";
 
 /** Up to the chosen number of related photos without places: one, then the ones most like it. */
 export interface BulkPlacePick {

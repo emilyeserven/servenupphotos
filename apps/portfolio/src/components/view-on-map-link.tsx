@@ -1,8 +1,8 @@
 import { Link, useMatchRoute } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import type { ReactNode } from "react";
-import { parseFilters } from "@/lib/photo-filters";
-import type { Photo } from "@/lib/photos";
+import { parseFilters } from "@shared/utils/photo-filters";
+import type { Photo } from "@shared/utils/photos";
 
 /** How close the map zooms to a photo at its own GPS position: a few streets around it. */
 const EXACT_ZOOM = 17;

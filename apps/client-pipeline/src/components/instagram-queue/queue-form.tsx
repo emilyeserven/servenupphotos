@@ -26,7 +26,7 @@ import {
   queueId,
   queueSource,
 } from "@/lib/instagram-queue";
-import { dateTimeText, shortDate } from "@portfolio/lib/dates";
+import { dateTimeText, shortDate } from "@shared/utils/dates";
 
 /** What to do before a photo can be queued, by what stops it. */
 const BLOCKERS: Record<QueueBlocker, ReactNode> = {

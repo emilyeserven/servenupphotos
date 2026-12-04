@@ -11,13 +11,13 @@ import {
   removePhoto,
   setCaption,
   setTitle,
-} from "@portfolio/lib/photo-book";
+} from "@shared/utils/photo-book";
 import {
   setPageText,
   setPhotoPlaces,
   setTextColumns,
   setTextPlace,
-} from "@portfolio/lib/photo-book-text";
+} from "@shared/utils/photo-book-text";
 
 /** What the page itself does to book, through update: its title, photos and captions, and a text page's text. */
 export function pageActions(

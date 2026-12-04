@@ -1,6 +1,6 @@
-import type { GraphConfig, GraphType, Measure, SortOrder } from "@portfolio/lib/graph-data";
-import { builtInPresets } from "@portfolio/lib/graph-presets";
-import { NO_RANGES } from "@portfolio/lib/graph-ranges";
+import type { GraphConfig, GraphType, Measure, SortOrder } from "@shared/utils/graph-data";
+import { builtInPresets } from "@shared/utils/graph-presets";
+import { NO_RANGES } from "@shared/utils/graph-ranges";
 
 /** The graph shown at first: photos per year, oldest first, each bar split by season. */
 const GRAPH_START: GraphConfig = {

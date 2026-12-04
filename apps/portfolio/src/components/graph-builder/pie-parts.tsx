@@ -1,8 +1,8 @@
 import { type MouseEvent, type ReactNode, useState } from "react";
 import { useGraphDisplay } from "@/components/graph-builder/graph-display";
-import { formatValue, type Measure } from "@/lib/graph-data";
 import { pieLabelPlaces } from "@/lib/pie-label-layout";
-import { useSize } from "@/lib/use-size";
+import { formatValue, type Measure } from "@shared/utils/graph-data";
+import { useSize } from "@shared/utils/use-size";
 
 /** How wide the pie's box needs to be, in pixels, for its slices to have room for their names. */
 const LABELS_WIDTH = 560;

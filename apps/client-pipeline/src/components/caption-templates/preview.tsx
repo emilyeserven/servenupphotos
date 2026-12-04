@@ -5,10 +5,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { type CombinedPhoto, photoText } from "@/lib/group-photos";
 import { FILE, TITLE } from "@/lib/photo-fields";
 import { shownPhotos } from "@/lib/place-seeds";
-import { CaptionRuns } from "@portfolio/components/caption-runs";
-import type { CaptionTemplate } from "@portfolio/lib/caption-place-form";
-import { fillTemplate, templateValues } from "@portfolio/lib/caption-place-form";
-import { captionLists, captionValues, unknownPlaceholders } from "@portfolio/lib/caption-template";
+import { CaptionRuns } from "@shared/components/caption-runs";
+import type { CaptionTemplate } from "@shared/utils/caption-place-form";
+import { fillTemplate, templateValues } from "@shared/utils/caption-place-form";
+import { captionLists, captionValues, unknownPlaceholders } from "@shared/utils/caption-template";
 
 /** A photo's name in the preview's list: its title, or else its file. */
 export function photoLabel(photo: CombinedPhoto, index: number): string {

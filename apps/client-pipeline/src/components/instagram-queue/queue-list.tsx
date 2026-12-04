@@ -15,8 +15,8 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { canPublish, shownTime } from "@/lib/instagram-queue";
 import { cn } from "@/lib/utils";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { dateTimeText } from "@portfolio/lib/dates";
+import { EmptyNote } from "@shared/components/empty-note";
+import { dateTimeText } from "@shared/utils/dates";
 
 /** Each status as the queue shows it, with its badge's colors. */
 const STATUS: Record<InstagramPostStatus, { label: string; className: string }> = {

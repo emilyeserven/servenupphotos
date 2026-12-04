@@ -1,6 +1,6 @@
 import { ChevronRightIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /**
  * The photos in flight under a heading that collapses them, open at first, so the drafts and

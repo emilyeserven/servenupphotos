@@ -2,8 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { ClockIcon } from "lucide-react";
 import type { InFlightResponse } from "@/api/photos";
 import { CommitButton } from "@/components/all-photos-rebuild";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote } from "@shared/components/empty-note";
+import { count } from "@shared/utils/words";
 
 /** A file on Photos in Flight: its name, linked to its page on GitHub once it's committed there. */
 export function FileLink({ fileUrl, name }: { fileUrl: string; name: string }) {

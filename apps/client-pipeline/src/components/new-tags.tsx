@@ -6,7 +6,7 @@ import { ErrorNote } from "@/components/error-note";
 import { Button } from "@/components/ui/button";
 import { toggled } from "@/lib/bulk-tags";
 import { type TagDefinition, type TagToMake, tagsToMake } from "@/lib/tag-prompt";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface NewTagsProps {
   /** The new tags' IDs, in lowercase kebab-case. */

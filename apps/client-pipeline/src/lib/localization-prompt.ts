@@ -1,6 +1,6 @@
 import { FIELDS, savedFields } from "@/components/localization-row";
 import type { LocalizationRow } from "@/lib/place-seeds";
-import { localizationId, type Place } from "@portfolio/lib/place-entries";
+import { localizationId, type Place } from "@shared/utils/place-entries";
 
 /** Whether a row still needs its romanization or local script: the two every name has. */
 function needsLocalization(row: LocalizationRow): boolean {

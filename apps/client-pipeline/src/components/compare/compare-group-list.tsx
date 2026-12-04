@@ -16,7 +16,7 @@ import {
 import { squareImages } from "@/lib/offline-thumbnails";
 import { unselectedPhotos } from "@/lib/unselected";
 import { cn } from "@/lib/utils";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** The photos and compare groups, as `useCompareGroups` reads them. */
 export type CompareRead = ReturnType<typeof useCompareGroups>;

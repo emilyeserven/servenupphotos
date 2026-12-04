@@ -5,9 +5,9 @@ import { type MapSearch, googleMapsUrl, placeSearch } from "@/lib/google-maps";
 import { findPlace, newPlace } from "@/lib/location-prompt";
 import { matchName } from "@/lib/pasted-json";
 import { gpsText, writtenPosition } from "@/lib/place-gps";
-import { entryId } from "@portfolio/lib/entry-ids";
-import { type PhotoPlace, type Place } from "@portfolio/lib/place-entries";
-import { placeCity, withParent } from "@portfolio/lib/place-hierarchy";
+import { entryId } from "@shared/utils/entry-ids";
+import { type PhotoPlace, type Place } from "@shared/utils/place-entries";
+import { placeCity, withParent } from "@shared/utils/place-hierarchy";
 
 /** What the pasted answer gives one picked photo. */
 export interface BulkPlacePlan {

@@ -9,7 +9,7 @@ import { ErrorNote } from "@/components/error-note";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface TagNamesCardProps {
   /** Every album and tag; undefined until it's read. */

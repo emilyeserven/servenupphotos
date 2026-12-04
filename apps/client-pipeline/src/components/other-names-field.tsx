@@ -2,7 +2,7 @@ import { FieldLabel } from "@/components/field-label";
 import type { RegionListData } from "@/components/region-list";
 import { Combobox, type ComboboxOption } from "@/components/ui/combobox";
 import type { RegionNode } from "@/lib/region-tree";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** How to fill in Other names, shown beside its title. */
 const HELP =

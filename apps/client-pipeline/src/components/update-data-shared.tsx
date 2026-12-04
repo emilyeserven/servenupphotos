@@ -7,7 +7,7 @@ import { ErrorNote } from "@/components/error-note";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { WaitingForCommit } from "@/components/waiting-for-commit";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** Photo files that couldn't be read; while there are any, nothing can be changed. */
 export function Unreadable({

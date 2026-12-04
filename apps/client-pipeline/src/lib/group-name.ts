@@ -1,5 +1,5 @@
 import { type Group, type OrganizeResponse, GROUP_KINDS, findCollision } from "@/api/organize";
-import { groupId } from "@portfolio/lib/entry-ids";
+import { groupId } from "@shared/utils/entry-ids";
 
 /** Per field, what to say when the album or tag `group`, of kind `what`, already has the value. */
 const COLLISIONS = {

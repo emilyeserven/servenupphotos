@@ -1,5 +1,5 @@
-import type { ViewerView } from "@portfolio/lib/book-viewer-views";
-import type { BookPage } from "@portfolio/lib/photo-book";
+import type { ViewerView } from "@/lib/book-viewer-views";
+import type { BookPage } from "@shared/utils/photo-book";
 
 /** A photo on a book's pages, by its ID, and the first view of the Book viewer it's on. */
 export interface BookViewerPhoto {

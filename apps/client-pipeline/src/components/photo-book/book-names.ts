@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import type { SocialPhoto } from "@/api/publish";
 import { usePhotoFields } from "@/components/photo-book/book-captions";
-import type { PhotoBook } from "@portfolio/lib/photo-book";
-import { nameCounts } from "@portfolio/lib/photo-book-lenses";
+import type { PhotoBook } from "@shared/utils/photo-book";
+import { nameCounts } from "@shared/utils/photo-book-lenses";
 
 /**
  * The lens or camera of each photo on the book's pages, as its caption names it before the book

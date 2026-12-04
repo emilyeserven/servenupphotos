@@ -1,6 +1,6 @@
 import { settingEntries, settingMutations } from "@/api/data-files";
-import { entryId } from "@portfolio/lib/entry-ids";
-import type { GraphPresetFile } from "@portfolio/lib/graph-presets";
+import { entryId } from "@shared/utils/entry-ids";
+import type { GraphPresetFile } from "@shared/utils/graph-presets";
 
 function isPresetFile(value: unknown): value is GraphPresetFile {
   const file = value as Partial<GraphPresetFile> | null;

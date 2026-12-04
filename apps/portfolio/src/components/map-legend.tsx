@@ -20,13 +20,13 @@ import type { MapDisplay } from "@/lib/map-display";
 import { type LegendItems, legendItems } from "@/lib/map-legend";
 import type { PlacedPhoto } from "@/lib/map-photos";
 import { splitSets } from "@/lib/map-sets";
-import { useIsDark } from "@/lib/map-theme";
-import { photoSets } from "@/lib/photo-sets";
 import { type ShownArea, usePlaceArea } from "@/lib/place-areas";
 import { modifierKey } from "@/lib/platform";
 import { useShownTripLines } from "@/lib/trip-lines-map";
-import { cn } from "@/lib/utils";
-import { EmptyNote } from "@portfolio/components/empty-note";
+import { EmptyNote } from "@shared/components/empty-note";
+import { useIsDark } from "@shared/utils/map-theme";
+import { photoSets } from "@shared/utils/photo-sets";
+import { cn } from "@shared/utils/utils";
 
 /** One row of the key: whether it's listed, its sample, what it means, and more help behind a (?). */
 type LegendRow = [shown: boolean, symbol: ReactNode, label: string, help?: ReactNode];

@@ -30,7 +30,7 @@ import {
   type PageLayout,
   type PageSide,
   type PhotoBook,
-} from "@portfolio/lib/photo-book";
+} from "@shared/utils/photo-book";
 import {
   addLayout,
   changeLayout,
@@ -42,8 +42,8 @@ import {
   setHidden,
   setLeftPages,
   sideLook,
-} from "@portfolio/lib/photo-book-layouts";
-import { count } from "@portfolio/lib/words";
+} from "@shared/utils/photo-book-layouts";
+import { count } from "@shared/utils/words";
 
 interface LayoutsTabProps {
   book: PhotoBook;

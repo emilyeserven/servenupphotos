@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { distanceKm } from "@portfolio/lib/distance";
 import {
   byDistance,
   DEFAULT_NEAR,
@@ -11,8 +10,9 @@ import {
   parseNear,
   parsePoint,
   pointText,
-} from "@portfolio/lib/distance-sort";
-import type { Photo } from "@portfolio/lib/photos";
+} from "@/lib/distance-sort";
+import { distanceKm } from "@shared/utils/distance";
+import type { Photo } from "@shared/utils/photos";
 
 /** A photo with only an ID and a spot, or none. */
 function photo(id: number, latitude: number | null, longitude: number | null): Photo {

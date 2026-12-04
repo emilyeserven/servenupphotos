@@ -4,7 +4,7 @@ import remarkBreaks from "remark-breaks";
 import { FittedPhoto } from "@/components/fitted-photo";
 import type { ShownRow } from "@/lib/album-layout";
 import type { ImagePhoto } from "@/lib/spotlight-zones";
-import { cn } from "@/lib/utils";
+import { cn } from "@shared/utils/utils";
 
 /** Markdown's headings, lists, links, code and quotes, which Tailwind's reset strips, sized for reading. */
 const PROSE =

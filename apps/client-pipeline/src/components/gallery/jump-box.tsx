@@ -4,7 +4,7 @@ import type { GalleryFile } from "@/components/gallery/gallery-files";
 import { KIND_MARKS } from "@/components/gallery/kind-mark";
 import { tileImageUrl } from "@/lib/offline-thumbnails";
 import { cn } from "@/lib/utils";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /**
  * A box floating at the bottom right listing every draft and Undecided photo, in the page's sort,

@@ -2,7 +2,7 @@ import screenshotsPrompt from "@/lib/lightroom-albums-prompt.md?raw";
 import recordingPrompt from "@/lib/lightroom-albums-recording-prompt.md?raw";
 import { insertAlbum, keepMove } from "@/lib/lightroom-tree";
 import { readPastedObject } from "@/lib/pasted-json";
-import { stringOf } from "@portfolio/lib/values";
+import { stringOf } from "@shared/utils/values";
 
 /** How the album panel is captured for the LLM: overlapping screenshots, or a screen recording scrolling through it. */
 export type LightroomCapture = "screenshots" | "recording";

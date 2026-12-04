@@ -8,7 +8,7 @@ import { UnitSheets } from "@/components/photo-book/unit-sheets";
 import { Button } from "@/components/ui/button";
 import { useDropTarget } from "@/hooks/use-drop-target";
 import { cn } from "@/lib/utils";
-import type { BookUnit } from "@portfolio/lib/photo-book-order";
+import type { BookUnit } from "@shared/utils/photo-book-order";
 
 /** A photo page or spread dragged in the Photo Pages grid, as its unit's ID. */
 const PHOTO_UNIT_DRAG_TYPE = "application/x-photo-book-photo-unit";

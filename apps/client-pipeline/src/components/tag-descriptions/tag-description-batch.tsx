@@ -8,7 +8,7 @@ import {
 import { usePastedAnswer } from "@/hooks/use-pasted-answer";
 import type { CombinedPhoto } from "@/lib/group-photos";
 import { readTagDescriptions, tagDescriptionPrompt } from "@/lib/tag-description-prompt";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface TagDescriptionBatchProps {
   /** The tags to describe this time. */

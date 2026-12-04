@@ -11,7 +11,7 @@ import type { CombinedPhoto } from "@/lib/group-photos";
 import { shownPhotos } from "@/lib/place-seeds";
 import { cn } from "@/lib/utils";
 import { useCombinedData } from "@/stores/combined-data";
-import { EmptyNote } from "@portfolio/components/empty-note";
+import { EmptyNote } from "@shared/components/empty-note";
 
 /**
  * The Lenses tab's custom lenses: lenses the EXIF doesn't name well, such as manual ones, to pick on

@@ -1,14 +1,14 @@
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
-import { ChoiceRow } from "@/components/choice-row";
-import type { ConfigChange } from "@/components/graph-builder/graph-controls";
-import { GRAPH_TYPES, graphTypeOf } from "@/components/graph-builder/graph-types";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import type { GraphType } from "@/lib/graph-data";
-import { suggestedType, type TypeFit } from "@/lib/graph-suggest";
-import { CONTROL_FRAME, controlButtonClass } from "@/lib/segmented-control";
-import { cn } from "@/lib/utils";
+import { ChoiceRow } from "@shared/components/choice-row";
+import type { ConfigChange } from "@shared/components/graph-builder/graph-controls";
+import { GRAPH_TYPES, graphTypeOf } from "@shared/components/graph-builder/graph-types";
+import { Popover, PopoverContent, PopoverTrigger } from "@shared/components/ui/popover";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@shared/components/ui/tooltip";
+import type { GraphType } from "@shared/utils/graph-data";
+import { suggestedType, type TypeFit } from "@shared/utils/graph-suggest";
+import { CONTROL_FRAME, controlButtonClass } from "@shared/utils/segmented-control";
+import { cn } from "@shared/utils/utils";
 
 /** What the type buttons need: the graph's type, how to change it, and each type's fit for the axes. */
 interface TypeButtonsProps {

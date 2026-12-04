@@ -9,32 +9,32 @@ import { readEntries } from "@/lib/smart-album-photos";
 import { editedData } from "@/lib/undecided";
 import { useCombinedData } from "@/stores/combined-data";
 import { type LocalEdit, useLocalEditsStore } from "@/stores/local-edits";
-import { CameraFilterBar } from "@portfolio/components/camera-filters";
-import { ScriptDisplayProvider } from "@portfolio/components/script-display-provider";
+import { CameraFilterBar } from "@shared/components/camera-filters";
+import { ScriptDisplayProvider } from "@shared/components/script-display-provider";
 import {
   CAMERA_FILTER_KEYS,
   type CameraFilters,
   filterWithCamera,
   parseCameraFilters,
-} from "@portfolio/lib/camera-filters";
+} from "@shared/utils/camera-filters";
 import {
   COLOR_FILTER_KEYS,
   type ColorFilters,
   colorFilterCount,
   filterByColors,
   parseColorFilters,
-} from "@portfolio/lib/color-search";
-import type { BookRef } from "@portfolio/lib/in-book";
-import type { Liker } from "@portfolio/lib/liked-by";
-import type { PhotoBook } from "@portfolio/lib/photo-book";
-import { photosInBook } from "@portfolio/lib/photo-book-order";
+} from "@shared/utils/color-search";
+import type { BookRef } from "@shared/utils/in-book";
+import type { Liker } from "@shared/utils/liked-by";
+import type { PhotoBook } from "@shared/utils/photo-book";
+import { photosInBook } from "@shared/utils/photo-book-order";
 import {
   FILTER_KEYS,
   type PhotoFilters,
   filterCount,
   parseFilters,
-} from "@portfolio/lib/photo-filters";
-import type { Photo } from "@portfolio/lib/photos";
+} from "@shared/utils/photo-filters";
+import type { Photo } from "@shared/utils/photos";
 
 /**
  * The portfolio Grid's filters as the Gallery keeps them in the URL: places, album, tag and genre,

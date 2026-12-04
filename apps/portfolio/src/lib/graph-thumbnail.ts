@@ -1,4 +1,4 @@
-import type { GraphData, ScatterData } from "@/lib/graph-data";
+import type { GraphData, ScatterData } from "@shared/utils/graph-data";
 
 // Only types come from graph-data, so this file loads in `node --test` without the stats and the
 // photo data: the Presets picker works the graph's data out and hands it in.

@@ -4,9 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { photoName } from "@/lib/social-schedule";
 import { cn } from "@/lib/utils";
-import { type BookSlot, type PhotoBook, setHiddenParts } from "@portfolio/lib/photo-book";
-import { type LocationPart, isLinePart, toggledHidden } from "@portfolio/lib/photo-book-hidden";
-import { count } from "@portfolio/lib/words";
+import { type BookSlot, type PhotoBook, setHiddenParts } from "@shared/utils/photo-book";
+import { type LocationPart, isLinePart, toggledHidden } from "@shared/utils/photo-book-hidden";
+import { count } from "@shared/utils/words";
 
 /** One photo on a page or spread with the parts of its location its caption can leave out. */
 interface HideablePhoto {

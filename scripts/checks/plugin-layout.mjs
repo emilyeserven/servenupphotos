@@ -30,7 +30,9 @@ const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 async function folders(dir) {
   if (!existsSync(dir)) return [];
   const entries = await readdir(dir, { withFileTypes: true });
-  return entries.filter((e) => e.isDirectory() && !e.name.startsWith(".")).map((e) => e.name);
+  return entries
+    .filter((e) => e.isDirectory() && !e.name.startsWith(".") && e.name !== "node_modules")
+    .map((e) => e.name);
 }
 
 /** Problems with src/ folders outside the allowed list, given the folder's path from the root. */

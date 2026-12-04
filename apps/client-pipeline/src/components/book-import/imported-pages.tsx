@@ -3,7 +3,7 @@ import { PickedThumbnail } from "@/components/bulk-tagging/picked-photos";
 import { LayoutGlyph } from "@/components/photo-book/layout-glyph";
 import { SectionTitle } from "@/components/section-title";
 import type { ImportedPage, ImportedSlot } from "@/lib/book-import";
-import { LAYOUTS } from "@portfolio/lib/photo-book";
+import { LAYOUTS } from "@shared/utils/photo-book";
 
 interface ImportedPagesProps {
   pages: ImportedPage[];

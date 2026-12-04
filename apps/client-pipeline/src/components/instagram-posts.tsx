@@ -7,7 +7,7 @@ import type { DayPost } from "@/lib/social-post-days";
 import { type DatedPost, type PostTab, postsByTab } from "@/lib/social-post-tabs";
 import { statusLabels } from "@/lib/social-posts";
 import { cn } from "@/lib/utils";
-import { parseIsoDate } from "@portfolio/lib/dates";
+import { parseIsoDate } from "@shared/utils/dates";
 
 const dayFormat = new Intl.DateTimeFormat(undefined, {
   weekday: "short",

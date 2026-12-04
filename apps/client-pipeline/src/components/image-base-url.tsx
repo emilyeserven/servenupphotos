@@ -19,7 +19,7 @@ import {
   SaveButton,
   Unreadable,
 } from "@/components/update-data-shared";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** Trims a base URL and its trailing slashes, as the backend does. */
 function cleanBaseUrl(value: string): string {

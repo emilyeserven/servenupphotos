@@ -17,8 +17,8 @@ import {
 } from "@/lib/bulk-places";
 import { tileImageUrl } from "@/lib/offline-thumbnails";
 import { promptImageUrl } from "@/lib/tag-prompt";
-import { type Place } from "@portfolio/lib/place-entries";
-import { count } from "@portfolio/lib/words";
+import { type Place } from "@shared/utils/place-entries";
+import { count } from "@shared/utils/words";
 
 /** The paths of the photos that start ticked: those with a place the LLM isn't unsure of. */
 function firstTicked(review: BulkPlacesReview): Set<string> {

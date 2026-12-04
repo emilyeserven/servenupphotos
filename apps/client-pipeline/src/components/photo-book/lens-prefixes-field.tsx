@@ -1,9 +1,9 @@
 import type { SocialPhoto } from "@/api/publish";
 import { BookNameRow } from "@/components/photo-book/book-name-row";
 import { useBookNames } from "@/components/photo-book/book-names";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import type { PhotoBook } from "@portfolio/lib/photo-book";
-import { prefixNote, withLensPrefix } from "@portfolio/lib/photo-book-lenses";
+import { EmptyNote } from "@shared/components/empty-note";
+import type { PhotoBook } from "@shared/utils/photo-book";
+import { prefixNote, withLensPrefix } from "@shared/utils/photo-book-lenses";
 
 /**
  * **Lens names** on a book's Info tab: each lens of the photos on its pages, with what the book's

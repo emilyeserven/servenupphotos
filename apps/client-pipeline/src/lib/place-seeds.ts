@@ -8,8 +8,8 @@ import {
   localizationId,
   type Place,
   savedPlaces,
-} from "@portfolio/lib/place-entries";
-import { textOf } from "@portfolio/lib/values";
+} from "@shared/utils/place-entries";
+import { textOf } from "@shared/utils/values";
 
 /** One country, city, place or relation word to localize, with how many photos list it. */
 export interface LocalizationRow {

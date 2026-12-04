@@ -6,10 +6,10 @@ import { Button } from "@/components/ui/button";
 import { parseHashtags, type SocialPostDraft } from "@/lib/social-posts";
 import { useCombinedData } from "@/stores/combined-data";
 import { askFirst } from "@/stores/confirm";
-import { defaultCaptionTemplate } from "@portfolio/lib/caption-place-form";
-import { fillTemplate } from "@portfolio/lib/caption-place-form";
-import { plainCaption } from "@portfolio/lib/caption-styles";
-import { captionLists, captionValues } from "@portfolio/lib/caption-template";
+import { defaultCaptionTemplate } from "@shared/utils/caption-place-form";
+import { fillTemplate } from "@shared/utils/caption-place-form";
+import { plainCaption } from "@shared/utils/caption-styles";
+import { captionLists, captionValues } from "@shared/utils/caption-template";
 
 interface GenerateCaptionProps {
   post: SocialPostDraft;

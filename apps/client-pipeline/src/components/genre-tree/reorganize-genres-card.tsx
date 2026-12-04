@@ -18,7 +18,7 @@ import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components
 import { SavedInApp } from "@/components/waiting-for-commit";
 import { usePhotoCounts } from "@/hooks/use-photo-counts";
 import { genreDraft, genreTreeChanged, genreTreeProblem, genreTreeRows } from "@/lib/genre-tree";
-import { EmptyNote } from "@portfolio/components/empty-note";
+import { EmptyNote } from "@shared/components/empty-note";
 
 /**
  * Reorganize Genres: every genre as a tree to rename, reorder and nest as subgenres, saved at once

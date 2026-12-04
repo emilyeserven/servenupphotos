@@ -3,10 +3,10 @@ import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { PageError } from "@/components/page-error";
-import { ScriptDisplayProvider } from "@/components/script-display-provider";
 import { ThemeProvider } from "@/components/theme-provider";
-import { pageFade } from "@/lib/page-fade";
 import { trackPageViews } from "@/lib/page-views";
+import { ScriptDisplayProvider } from "@shared/components/script-display-provider";
+import { pageFade } from "@shared/utils/page-fade";
 import { routeTree } from "./routeTree.gen";
 import "./styles.css";
 

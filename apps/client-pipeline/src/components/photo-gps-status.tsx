@@ -2,7 +2,7 @@ import { CircleAlertIcon, CircleCheckIcon, ExternalLinkIcon, LocateIcon } from "
 import type { ReactNode } from "react";
 import { googleMapsUrl, type LatLng, parseExifGps } from "@/lib/google-maps";
 import { gpsSource, gpsText, writtenPosition } from "@/lib/place-gps";
-import type { PhotoPlace, Place } from "@portfolio/lib/place-entries";
+import type { PhotoPlace, Place } from "@shared/utils/place-entries";
 
 interface PhotoGpsStatusProps {
   /** The GPS position in the photo's EXIF, or null when it has none. */

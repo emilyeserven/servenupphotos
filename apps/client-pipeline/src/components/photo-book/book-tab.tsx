@@ -19,12 +19,12 @@ import { UsedPanel } from "@/components/photo-book/used-panel";
 import { firstEmptySlotOn, insertNewPage, insertPoints } from "@/lib/photo-book-edit";
 import { unitLayouts } from "@/lib/photo-book-layout-filter";
 import { sidePanelShows } from "@/lib/photo-book-page-editor";
-import { type PageLayout, type PhotoBook, placePhoto } from "@portfolio/lib/photo-book";
+import { type PageLayout, type PhotoBook, placePhoto } from "@shared/utils/photo-book";
 import {
   addGeneratedPage,
   changeGenerated,
   setGeneratedTitle,
-} from "@portfolio/lib/photo-book-generated";
+} from "@shared/utils/photo-book-generated";
 import {
   type BookUnit,
   addOtherPage,
@@ -40,7 +40,7 @@ import {
   takeOutOfBook,
   unitsInBook,
   viewOf,
-} from "@portfolio/lib/photo-book-order";
+} from "@shared/utils/photo-book-order";
 
 /**
  * What the preview shows and where it is: the book as it opens, two facing pages at a time; the

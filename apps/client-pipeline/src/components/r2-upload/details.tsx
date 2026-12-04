@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { uploadNameProblem } from "@/lib/file-name";
-import { dateTimeText } from "@portfolio/lib/dates";
+import { dateTimeText } from "@shared/utils/dates";
 
 interface R2DetailsProps {
   r2: R2Upload;

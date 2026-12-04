@@ -4,7 +4,7 @@ import { CollapsiblePanel } from "@/components/collapsible-panel";
 import { Button } from "@/components/ui/button";
 import { DraftTile } from "@/components/undecided-photos";
 import { useCompareEdits } from "@/hooks/use-compare-groups";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** Whether R2 was searched (or its offline copy read), so a draft missing from `byPath` has no image there. */
 function imagesKnown(images: InFlightImages): boolean {

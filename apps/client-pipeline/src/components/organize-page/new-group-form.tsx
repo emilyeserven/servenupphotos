@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { validateGroupName } from "@/lib/group-name";
-import { groupId } from "@portfolio/lib/entry-ids";
+import { groupId } from "@shared/utils/entry-ids";
 
 /** The form that saves a new album, tag or genre: its name, description, parent and, for an album, whether it's hidden. */
 export function NewGroupForm({

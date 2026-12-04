@@ -1,8 +1,8 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { createRootRouteWithContext, Outlet } from "@tanstack/react-router";
-import { BackToTopButton } from "@/components/back-to-top-button";
 import { PageHeaderSpotlight } from "@/components/header-spotlight";
 import { SiteMenu } from "@/components/site-menu";
+import { BackToTopButton } from "@shared/components/back-to-top-button";
 
 interface RouterContext {
   queryClient: QueryClient;

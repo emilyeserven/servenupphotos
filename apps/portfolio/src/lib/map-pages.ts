@@ -1,8 +1,8 @@
-import { photos } from "@/lib/all-photos";
-import { placeById } from "@/lib/localize";
 import { fitView, type MapView } from "@/lib/map-preview-view";
-import type { Photo } from "@/lib/photos";
-import { placeSlug } from "@/lib/place-slug";
+import { photos } from "@shared/utils/all-photos";
+import { placeById } from "@shared/utils/localize";
+import type { Photo } from "@shared/utils/photos";
+import { placeSlug } from "@shared/utils/place-slug";
 
 /**
  * The map's shareable pages (see docs/map-link-previews.md): one for every country, state, city and

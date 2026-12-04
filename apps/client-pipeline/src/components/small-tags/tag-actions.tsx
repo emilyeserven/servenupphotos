@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { SaveButton } from "@/components/update-data-shared";
 import { type SmallTag, removalNote, removeChange, renameChange, tagId } from "@/lib/small-tags";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /**
  * Removes the tag from every photo and deletes its file, adding a photographer-only note to each

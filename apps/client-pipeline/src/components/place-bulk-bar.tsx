@@ -8,8 +8,8 @@ import { Button } from "@/components/ui/button";
 import { SingleCombobox } from "@/components/ui/single-combobox";
 import { Spinner } from "@/components/ui/spinner";
 import { type BulkChange, bulkChanged, bulkNotParents, parentOptions } from "@/lib/place-bulk";
-import { type Place } from "@portfolio/lib/place-entries";
-import { count } from "@portfolio/lib/words";
+import { type Place } from "@shared/utils/place-entries";
+import { count } from "@shared/utils/words";
 
 interface PlaceBulkBarProps {
   /** The places checked in the list. */

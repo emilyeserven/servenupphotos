@@ -16,7 +16,7 @@ import { UndecidedQueue } from "@/components/undecided-photos";
 import { useRevealed } from "@/hooks/use-revealed";
 import { undecidedPaths } from "@/lib/undecided";
 import { useLocalEditsStore } from "@/stores/local-edits";
-import { EmptyNote, NO_PHOTOS_MATCH } from "@portfolio/components/empty-note";
+import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
 
 /**
  * The photo files that pass the filters, in the chosen sort (by default the ones without a title

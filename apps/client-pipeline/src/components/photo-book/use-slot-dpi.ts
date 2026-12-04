@@ -3,8 +3,8 @@ import type { SocialPhoto } from "@/api/publish";
 import { currentData } from "@/lib/social-schedule";
 import { useChangedPhotoFiles } from "@/stores/combined-data";
 import { placeKey, usePrintResolutionStore } from "@/stores/print-resolution";
-import { PAGE_SHEET_ATTRIBUTE } from "@portfolio/components/photo-book/page-sheet";
-import { photoPixels, printDpi } from "@portfolio/lib/photo-book-dpi";
+import { PAGE_SHEET_ATTRIBUTE } from "@shared/components/photo-book/page-sheet";
+import { photoPixels, printDpi } from "@shared/utils/photo-book-dpi";
 
 /** The width of the page sheet that holds element, kept up to date as it resizes. */
 function useSheetWidth(element: RefObject<HTMLElement | null>): number {

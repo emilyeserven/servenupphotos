@@ -2,7 +2,7 @@ import { ChevronDownIcon } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
 import Markdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
-import { cn } from "@/lib/utils";
+import { cn } from "@shared/utils/utils";
 
 /** Markdown's lists, links, code and quotes, which Tailwind's reset strips, kept compact for a caption. */
 const PROSE =

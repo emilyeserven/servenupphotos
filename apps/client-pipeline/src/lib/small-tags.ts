@@ -6,7 +6,7 @@ import type {
   TagLibraryTag,
 } from "@/api/tag-library";
 import { fewPhotosLine, tagLibraryPrompt } from "@/lib/tag-library-prompt";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** A tag with fewer photos than a tag should have, with what the Small Tags page shows of it. */
 export interface SmallTag extends TagLibraryTag {

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { splitSets } from "@portfolio/lib/map-sets";
+import { splitSets } from "@/lib/map-sets";
 
 /** A photo on the map, at a spot. */
 function photo(id: number, latitude: number, longitude: number, approximatePosition = false) {

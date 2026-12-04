@@ -1,5 +1,5 @@
 import { sendEvent } from "@/lib/page-views";
-import { storedValue } from "@/lib/stored-value";
+import { storedValue } from "@shared/utils/stored-value";
 
 /** The ids of the photos this browser liked, most recently liked first. */
 const likedIds = storedValue<readonly number[]>("servenup-liked-photos", (stored) =>

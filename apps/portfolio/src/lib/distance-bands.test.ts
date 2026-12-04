@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { distanceBands } from "@portfolio/lib/distance-bands";
-import { byDistance, DEFAULT_NEAR } from "@portfolio/lib/distance-sort";
-import type { Photo } from "@portfolio/lib/photos";
+import { distanceBands } from "@/lib/distance-bands";
+import { byDistance, DEFAULT_NEAR } from "@/lib/distance-sort";
+import type { Photo } from "@shared/utils/photos";
 
 /** A photo with only an ID and a spot, or none. */
 function photo(id: number, latitude: number | null, longitude: number | null): Photo {

@@ -1,7 +1,7 @@
 import { CheckIcon, LinkIcon } from "lucide-react";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { photoShareUrl } from "@/lib/photo-share";
+import { Button } from "@shared/components/ui/button";
 
 /**
  * The photo viewer's Copy link button: copies the link to the photo's own page, which shows the

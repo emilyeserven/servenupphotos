@@ -1,10 +1,10 @@
 import { TripRow } from "@/components/map-trip-row";
-import { PickerPart } from "@/components/section-picker";
-import { Button } from "@/components/ui/button";
 import type { MapDisplay } from "@/lib/map-display";
 import type { PlacedPhoto } from "@/lib/map-photos";
 import { type MapTrip, mapTrips } from "@/lib/map-trips";
 import { useTripLinesOnDays } from "@/lib/trip-lines-map";
+import { PickerPart } from "@shared/components/section-picker";
+import { Button } from "@shared/components/ui/button";
 
 /**
  * The Trip tab of the map's Places menu: a checkbox for each Trip with trip lines on the days of

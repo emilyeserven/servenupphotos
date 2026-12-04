@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { otherGroupNames } from "@/lib/meta-groups";
 import { type MetaValueCount, showValue, typedValue, valueKey } from "@/lib/meta-values";
-import { EmptyNote } from "@portfolio/components/empty-note";
+import { EmptyNote } from "@shared/components/empty-note";
 
 interface MetaValuePickerProps {
   info: MetaFieldInfo;

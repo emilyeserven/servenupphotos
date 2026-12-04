@@ -1,4 +1,4 @@
-import { PRINT_DPI } from "@portfolio/lib/photo-book-dpi";
+import { PRINT_DPI } from "@shared/utils/photo-book-dpi";
 
 /** The unit a print size is given in: inches or centimeters. */
 export type PrintUnit = "in" | "cm";

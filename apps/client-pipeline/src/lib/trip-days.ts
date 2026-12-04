@@ -1,9 +1,9 @@
 import { isCasual } from "@/lib/drafts";
 import type { CombinedPhoto } from "@/lib/group-photos";
 import { writtenPosition } from "@/lib/place-gps";
-import type { Place } from "@portfolio/lib/place-entries";
-import { savedPlaces } from "@portfolio/lib/place-entries";
-import { textOf } from "@portfolio/lib/values";
+import type { Place } from "@shared/utils/place-entries";
+import { savedPlaces } from "@shared/utils/place-entries";
+import { textOf } from "@shared/utils/values";
 
 /** A photo a trip line can go through: one with an ID, a date and an exact spot. */
 export interface TripPhoto {

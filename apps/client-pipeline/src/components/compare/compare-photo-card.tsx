@@ -18,7 +18,7 @@ import { offlineSmallUrl } from "@/lib/offline-thumbnails";
 import { readableDate } from "@/lib/photo-date";
 import { CREATE_DATE, CUSTOM_DATE } from "@/lib/photo-fields";
 import { cn } from "@/lib/utils";
-import { SETTING_FORMATS } from "@portfolio/lib/photo-settings";
+import { SETTING_FORMATS } from "@shared/utils/photo-settings";
 
 /**
  * One photo of a compare group: large, with what it was taken with, Pick as winner and Lower Tier.

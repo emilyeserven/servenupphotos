@@ -9,7 +9,7 @@ import { SaveState } from "@/components/save-state";
 import { Input } from "@/components/ui/input";
 import { useDelayedDraft } from "@/hooks/use-delayed-draft";
 import { addToSet, moveSetPhoto, photoIdOf, removeSetPhoto, setsByPhoto } from "@/lib/photo-sets";
-import type { PhotoSet } from "@portfolio/lib/photo-sets";
+import type { PhotoSet } from "@shared/utils/photo-sets";
 
 /** What the photo drawer says beside the set. */
 const SET_DRAWER_WORDS = {

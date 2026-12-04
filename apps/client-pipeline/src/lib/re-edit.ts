@@ -1,4 +1,4 @@
-import { isObject, stringOf } from "@portfolio/lib/values";
+import { isObject, stringOf } from "@shared/utils/values";
 
 /** A photo's mark for editing it again, as the photo JSON's `reEdit` saves it. */
 export interface ReEdit {

@@ -1,6 +1,6 @@
 import type { SocialPhoto } from "@/api/publish";
 import { CREATE_DATE } from "@/lib/photo-fields";
-import { textOf } from "@portfolio/lib/values";
+import { textOf } from "@shared/utils/values";
 
 /**
  * The Instagram calendar's Focus: the filters its photo picker starts with, so picking a photo for a

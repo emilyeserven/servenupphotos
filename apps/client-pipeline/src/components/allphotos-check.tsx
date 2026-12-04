@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Spinner } from "@/components/ui/spinner";
 import { allPhotosCheck } from "@/lib/combined";
 import { useCombinedData } from "@/stores/combined-data";
-import { isObject } from "@portfolio/lib/values";
+import { isObject } from "@shared/utils/values";
 
 interface AllPhotosGateProps {
   /** The analyzed photo, or null when its EXIF couldn't be read and it can't be checked. */

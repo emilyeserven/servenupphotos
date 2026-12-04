@@ -5,7 +5,7 @@ import { type SavedPhoto, SavedPhotoSquare } from "@/components/saved-photo-pick
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { moved } from "@/lib/album-photo-order";
-import { EmptyNote } from "@portfolio/components/empty-note";
+import { EmptyNote } from "@shared/components/empty-note";
 
 interface PickedRowProps {
   picks: Pick[];

@@ -12,8 +12,8 @@ import { withOthers } from "@/lib/answered-photos";
 import { NO_CHOICES, photoTagKey, toggled } from "@/lib/bulk-tags";
 import { tileImageUrl } from "@/lib/offline-thumbnails";
 import { promptImageUrl } from "@/lib/tag-prompt";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote } from "@shared/components/empty-note";
+import { count } from "@shared/utils/words";
 
 interface AlbumSuggestionReviewProps {
   preview: AlbumSuggestionsPreview;

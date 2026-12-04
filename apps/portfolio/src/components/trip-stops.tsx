@@ -1,8 +1,8 @@
 import { ChevronRight, ExternalLink, MapPin } from "lucide-react";
-import { useScriptDisplay } from "@/components/script-display-provider";
-import { localizeStop, type ScriptDisplay } from "@/lib/localize";
 import type { CasualPhoto, TripStop } from "@/lib/trip-pages";
-import { count } from "@/lib/words";
+import { useScriptDisplay } from "@shared/components/script-display-provider";
+import { localizeStop, type ScriptDisplay } from "@shared/utils/localize";
+import { count } from "@shared/utils/words";
 
 /** The text's column, lined up with the page's title. */
 const NARROW = "mx-auto w-full max-w-5xl px-4 sm:px-6";

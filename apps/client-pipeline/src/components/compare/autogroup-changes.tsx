@@ -8,7 +8,7 @@ import {
   movingPhotos,
 } from "@/lib/compare-autogroup-answer";
 import { comparePhotoName } from "@/lib/compare-groups";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** Whether a change is kept, whether it can still be changed, and what changes it. */
 interface Choice {

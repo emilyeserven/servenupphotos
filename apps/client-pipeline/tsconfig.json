@@ -7,7 +7,8 @@
     "types": ["vite/client", "node"],
     "paths": {
       "@/*": ["./src/*"],
-      "@portfolio/*": ["../portfolio/src/*"]
+      "@shared/*": ["../../shared/*"],
+      "@data/*": ["../portfolio/src/data/*"]
     }
   },
   "include": ["src", "vite.config.ts"]

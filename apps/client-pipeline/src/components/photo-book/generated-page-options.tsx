@@ -4,9 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import type { BookPage } from "@portfolio/lib/photo-book";
-import { ENTRY_SIZES, entrySize, withEntrySize } from "@portfolio/lib/photo-book-entry-sizes";
+import { EmptyNote } from "@shared/components/empty-note";
+import type { BookPage } from "@shared/utils/photo-book";
+import { ENTRY_SIZES, entrySize, withEntrySize } from "@shared/utils/photo-book-entry-sizes";
 import {
   GENERATED_COLUMNS,
   TEXT_SIZES,
@@ -15,11 +15,11 @@ import {
   type NameStyle,
   generatedTextSize,
   isGeneratedPage,
-} from "@portfolio/lib/photo-book-generated";
-import { MAX_GENERATED_PAGES } from "@portfolio/lib/photo-book-generated-pages";
-import { toggledHidden } from "@portfolio/lib/photo-book-hidden";
-import { type IndexEntry, entryCount } from "@portfolio/lib/photo-book-places-index";
-import { count } from "@portfolio/lib/words";
+} from "@shared/utils/photo-book-generated";
+import { MAX_GENERATED_PAGES } from "@shared/utils/photo-book-generated-pages";
+import { toggledHidden } from "@shared/utils/photo-book-hidden";
+import { type IndexEntry, entryCount } from "@shared/utils/photo-book-places-index";
+import { count } from "@shared/utils/words";
 
 /** What a generated page's options change: its options, and its heading. */
 export interface GeneratedPageChanges {

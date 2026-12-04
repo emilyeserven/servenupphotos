@@ -10,8 +10,8 @@ import {
   readLocation,
 } from "@/lib/location-prompt";
 import { readPastedList } from "@/lib/pasted-json";
-import type { Place } from "@portfolio/lib/place-entries";
-import { textOf } from "@portfolio/lib/values";
+import type { Place } from "@shared/utils/place-entries";
+import { textOf } from "@shared/utils/values";
 
 /**
  * One photo's part of the prompt: its name, its tile on the contact sheets when there are any, its

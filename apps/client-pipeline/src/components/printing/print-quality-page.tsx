@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { type CombinedPhoto, currentPhotos } from "@/lib/group-photos";
 import { photoKey, printPhotoName } from "@/lib/print-queue";
 import { useCombinedData } from "@/stores/combined-data";
-import { EmptyNote, NO_PHOTOS_MATCH } from "@portfolio/components/empty-note";
+import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
 
 /**
  * The Print Quality page's content: the print size, the chosen photo's check, and every photo to

@@ -8,15 +8,15 @@ import { FloatingHeader } from "@/components/floating-header";
 import { PhotoLightbox } from "@/components/photo-lightbox";
 import { ShadeSpectrum } from "@/components/shade-spectrum";
 import { ViewPlaceholder } from "@/components/view-placeholder";
-import { photos as allPhotos } from "@/lib/all-photos";
 import { colorDisplay, type ColorDisplaySearch, parseColorDisplay } from "@/lib/color-display";
-import { type ColorFilters, parseColorFilters, vividEnough } from "@/lib/color-search";
-import type { VividMeasure } from "@/lib/color-sort";
 import { lightnessExtent } from "@/lib/lightness-range";
-import { isBlackAndWhite } from "@/lib/photo-colors";
-import type { Photo, PhotoImage } from "@/lib/photos";
 import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/lib/shown-photo";
 import { useRememberViewOptions } from "@/lib/view-options";
+import { photos as allPhotos } from "@shared/utils/all-photos";
+import { type ColorFilters, parseColorFilters, vividEnough } from "@shared/utils/color-search";
+import type { VividMeasure } from "@shared/utils/color-sort";
+import { isBlackAndWhite } from "@shared/utils/photo-colors";
+import type { Photo, PhotoImage } from "@shared/utils/photos";
 
 interface ColorSearch extends ColorFilters, ColorDisplaySearch {
   /**

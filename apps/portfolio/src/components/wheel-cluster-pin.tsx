@@ -1,7 +1,7 @@
 import { PhotoThumbnail } from "@/components/photo-thumbnail";
 import type { WheelPoint } from "@/lib/color-wheel";
-import type { PhotoImage } from "@/lib/photos";
-import { cn } from "@/lib/utils";
+import type { PhotoImage } from "@shared/utils/photos";
+import { cn } from "@shared/utils/utils";
 
 /**
  * A cluster's pin on the color wheel, like the Map page's: how many photos it covers, over the

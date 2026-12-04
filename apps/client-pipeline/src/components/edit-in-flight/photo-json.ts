@@ -35,7 +35,7 @@ import { isLowerTier, withLowerTier } from "@/lib/lower-tier";
 import { UNDECIDED } from "@/lib/photo-fields";
 import { type ReEditDraft, reEditChanged, withReEdit } from "@/lib/re-edit";
 import { type SocialPostDraft, socialPostsChanged, withSocialPosts } from "@/lib/social-posts";
-import { isObject } from "@portfolio/lib/values";
+import { isObject } from "@shared/utils/values";
 
 /**
  * A photo JSON file in the pull request, or one already in the portfolio that the pull request

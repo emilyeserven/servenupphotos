@@ -2,8 +2,8 @@ import { PageBody } from "@/components/photo-book/page-body";
 import { type BookPageProps } from "@/components/photo-book/page-types";
 import { PageGuidesOverlay } from "@/components/photo-book/print-guides";
 import { cn } from "@/lib/utils";
-import { pageName } from "@portfolio/components/photo-book/page-parts";
-import { PageSheet } from "@portfolio/components/photo-book/page-sheet";
+import { pageName } from "@shared/components/photo-book/page-parts";
+import { PageSheet } from "@shared/components/photo-book/page-sheet";
 
 /**
  * One page of the book: its controls above it, and the page itself in its layout, styled like the

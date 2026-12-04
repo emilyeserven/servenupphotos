@@ -5,7 +5,7 @@ import { deletePhotoSetMutation, photoSetId, savePhotoSetMutation } from "@/api/
 import { NewEntryForm } from "@/components/new-entry-form";
 import { Button } from "@/components/ui/button";
 import { askFirst } from "@/stores/confirm";
-import type { PhotoSet } from "@portfolio/lib/photo-sets";
+import type { PhotoSet } from "@shared/utils/photo-sets";
 
 interface SetChooserProps {
   sets: PhotoSet[];

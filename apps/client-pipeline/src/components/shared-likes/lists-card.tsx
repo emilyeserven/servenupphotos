@@ -2,7 +2,7 @@ import { Link, getRouteApi } from "@tanstack/react-router";
 import type { ViewerLikes } from "@/api/viewer-likes";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { clampAtLeast } from "@/lib/shared-likes";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 const route = getRouteApi("/shared-likes");
 

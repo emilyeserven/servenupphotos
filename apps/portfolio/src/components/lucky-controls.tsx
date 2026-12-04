@@ -1,8 +1,8 @@
 import { useNavigate } from "@tanstack/react-router";
 import { Shuffle } from "lucide-react";
 import { DEFAULT_LUCKY_ROWS, type LuckyChoice, LUCKY_ROWS, type LuckyRows } from "@/lib/lucky";
-import { SELECT_CLASS } from "@/lib/segmented-control";
-import { count } from "@/lib/words";
+import { SELECT_CLASS } from "@shared/utils/segmented-control";
+import { count } from "@shared/utils/words";
 
 /** How many rows a dropdown value names, the default for anything else. */
 function rowsOf(value: string): LuckyRows {

@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** The base branch's read, with the images found in R2 for it and the pull request together. */
 export interface GalleryRead {

@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowDownAZ, ArrowDownWideNarrow, ListTree, Network, Rows3 } from "lucide-react";
-import { CONTROL_FRAME, controlButtonClass } from "@/lib/segmented-control";
 import type { TagSort } from "@/lib/tag-list";
+import { CONTROL_FRAME, controlButtonClass } from "@shared/utils/segmented-control";
 
 /** The Tags page's settings, kept in the URL; each is left out at its default. */
 export interface TagsSearch {

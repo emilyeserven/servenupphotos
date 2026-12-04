@@ -30,9 +30,9 @@ import { Spinner } from "@/components/ui/spinner";
 import { type PhotoMarks, usePhotoMarks } from "@/hooks/use-photo-marks";
 import { isContactSheetKey } from "@/lib/contact-sheets";
 import { cn } from "@/lib/utils";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { dateTimeText } from "@portfolio/lib/dates";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote } from "@shared/components/empty-note";
+import { dateTimeText } from "@shared/utils/dates";
+import { count } from "@shared/utils/words";
 
 export const Route = createFileRoute("/bucket")({
   component: BucketPage,

@@ -13,8 +13,8 @@ import {
   pickAlternate,
   showAlternates,
 } from "@/lib/photo-book-alternates";
-import { type PhotoBook, isOtherPage } from "@portfolio/lib/photo-book";
-import { type BookUnit, bookUnits } from "@portfolio/lib/photo-book-order";
+import { type PhotoBook, isOtherPage } from "@shared/utils/photo-book";
+import { type BookUnit, bookUnits } from "@shared/utils/photo-book-order";
 
 interface AlternatesControlProps {
   unit: BookUnit;

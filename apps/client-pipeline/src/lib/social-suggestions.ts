@@ -3,7 +3,7 @@ import { writtenPosition } from "@/lib/place-gps";
 import { customOr, takenDay } from "@/lib/social-focus";
 import { savedSocialPosts } from "@/lib/social-posts";
 import { type Unsaved, dateOf } from "@/lib/social-schedule";
-import { isObject } from "@portfolio/lib/values";
+import { isObject } from "@shared/utils/values";
 
 /** How many photos before a day the suggestions compare against. */
 const REFERENCE_COUNT = 3;

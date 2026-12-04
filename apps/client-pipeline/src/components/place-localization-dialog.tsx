@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
-import { localizationId, type Place } from "@portfolio/lib/place-entries";
+import { localizationId, type Place } from "@shared/utils/place-entries";
 
 /**
  * A button that opens a dialog to write how the place is written and said where it is, saved as

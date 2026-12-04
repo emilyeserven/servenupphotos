@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MonitorIcon, MoonIcon, Settings, SunIcon } from "lucide-react";
 import { useState } from "react";
-import { useScriptDisplay } from "@/components/script-display-provider";
 import { SettingChoices, type SettingOption } from "@/components/setting-choices";
 import { SettingsSection } from "@/components/settings-section";
 import { SiteHomeLink } from "@/components/site-home-link";
 import { type Theme, useTheme } from "@/components/theme-provider";
 import { OptionCheckbox } from "@/components/view-options-button";
-import type { ScriptDisplay } from "@/lib/localize";
-import { readShowLowerTier, saveShowLowerTier } from "@/lib/lower-tier";
+import { useScriptDisplay } from "@shared/components/script-display-provider";
+import type { ScriptDisplay } from "@shared/utils/localize";
+import { readShowLowerTier, saveShowLowerTier } from "@shared/utils/lower-tier";
 
 export const Route = createFileRoute("/settings")({
   component: SettingsPage,

@@ -18,8 +18,8 @@ import {
   type ComparisonMode,
   ComparisonModePicker,
   EditComparison,
-} from "@portfolio/components/edit-comparison";
-import { parseImage } from "@portfolio/lib/photo-image";
+} from "@shared/components/edit-comparison";
+import { parseImage } from "@shared/utils/photo-image";
 
 interface OriginalComparisonCardProps {
   original: UneditedOriginal;

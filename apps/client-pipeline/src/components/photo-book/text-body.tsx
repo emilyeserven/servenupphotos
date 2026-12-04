@@ -3,19 +3,19 @@ import { useState } from "react";
 import Markdown from "react-markdown";
 import type { PageActions } from "@/components/photo-book/page-types";
 import { cn } from "@/lib/utils";
-import type { PageParts } from "@portfolio/components/photo-book/page-parts";
+import type { PageParts } from "@shared/components/photo-book/page-parts";
 import {
   MARKDOWN_PLUGINS,
   TEXT_CLASSES,
   TextLayout,
-} from "@portfolio/components/photo-book/text-layout";
-import { type BookPage, TEXT_PAGE_PHOTOS } from "@portfolio/lib/photo-book";
+} from "@shared/components/photo-book/text-layout";
+import { type BookPage, TEXT_PAGE_PHOTOS } from "@shared/utils/photo-book";
 import {
   TEXT_PAGE_COLUMNS,
   type TextPlace,
   textColumns,
   textPlace,
-} from "@portfolio/lib/photo-book-text";
+} from "@shared/utils/photo-book-text";
 
 /**
  * A text page's text: its Markdown drawn in its columns, the text reflowing from one column to the

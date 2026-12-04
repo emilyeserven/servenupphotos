@@ -1,6 +1,6 @@
 import { Maximize2, Minus, Plus } from "lucide-react";
 import { MAX_ZOOM, WHOLE_WHEEL, type WheelView, ZOOM_STEP, zoomAt } from "@/lib/use-wheel-zoom";
-import { cn } from "@/lib/utils";
+import { cn } from "@shared/utils/utils";
 
 const BUTTON_CLASS =
   "flex size-8 items-center justify-center text-foreground outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40 disabled:hover:bg-transparent [&_svg]:size-4";

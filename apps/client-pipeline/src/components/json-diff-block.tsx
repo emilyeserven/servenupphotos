@@ -13,7 +13,7 @@ import {
 import { useHighlightedCode } from "@/hooks/use-highlighted-code";
 import { type DiffRow, diffLines, foldUnchanged } from "@/lib/line-diff";
 import { cn } from "@/lib/utils";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 type View = "changes" | "file";
 

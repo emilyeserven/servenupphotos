@@ -19,7 +19,7 @@ import {
   parseLocationAnswer,
   withLocation,
 } from "@/lib/location-prompt";
-import { type Place } from "@portfolio/lib/place-entries";
+import { type Place } from "@shared/utils/place-entries";
 
 interface LocationPromptProps {
   /** The public URL of the photo's version the prompt links to. */

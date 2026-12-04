@@ -2,7 +2,7 @@ import type { ContactSheet, ContactSheetPhoto } from "@/api/contact-sheets";
 import type { GridFilters } from "@/components/gallery/grid-filters";
 import { lookAtPhotos, tileNote } from "@/lib/contact-sheets";
 import { promptImageUrl } from "@/lib/tag-prompt";
-import { textOf } from "@portfolio/lib/values";
+import { textOf } from "@shared/utils/values";
 
 /** How many photos the style prompt links until another number is chosen. */
 export const defaultStyleCount = 30;

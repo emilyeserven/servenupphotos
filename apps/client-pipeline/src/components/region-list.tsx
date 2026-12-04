@@ -29,8 +29,8 @@ import {
   regionTreeRows,
 } from "@/lib/region-tree";
 import { cn } from "@/lib/utils";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { type Localization, type Place } from "@portfolio/lib/place-entries";
+import { EmptyNote } from "@shared/components/empty-note";
+import { type Localization, type Place } from "@shared/utils/place-entries";
 
 /** Everything the Places list shows, worked out from the place files and the photos. */
 export interface RegionListData {

@@ -1,6 +1,6 @@
 import { BookCheckField } from "@/components/photo-book/book-check-field";
-import type { PhotoBook } from "@portfolio/lib/photo-book";
-import { isOnPortfolio, setOnPortfolio } from "@portfolio/lib/photo-book-portfolio";
+import type { PhotoBook } from "@shared/utils/photo-book";
+import { isOnPortfolio, setOnPortfolio } from "@shared/utils/photo-book-portfolio";
 
 /**
  * **Portfolio** on a book's Info tab: **Show on portfolio**, which puts the book on the portfolio's

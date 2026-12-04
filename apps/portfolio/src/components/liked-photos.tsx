@@ -3,8 +3,8 @@ import { HeartIcon } from "lucide-react";
 import { useState } from "react";
 import { PhotoThumbnailButton } from "@/components/photo-thumbnail";
 import type { ImagePhoto } from "@/components/photo-tiles";
-import { Button } from "@/components/ui/button";
 import { setLikeComment, unlike, useLikeComments } from "@/lib/likes";
+import { Button } from "@shared/components/ui/button";
 
 /** My Likes' photos, one row each, with the visitor's own comment on it. */
 export function LikedPhotos({

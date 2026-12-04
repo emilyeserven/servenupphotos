@@ -1,16 +1,16 @@
-import captionTemplateFile from "@portfolio/data/captions/CAPTIONS.json";
-import localizations from "@portfolio/data/localizations/LOCALIZATIONS.json";
-import places from "@portfolio/data/places/PLACES.json";
-import { type CaptionTemplate, defaultCaptionTemplate } from "@portfolio/lib/caption-place-form";
-import { type CaptionLists, captionLists } from "@portfolio/lib/caption-template";
-import { albums, genres, tags } from "@portfolio/lib/groups";
-import type { BookSlot, PageSide, PhotoBook } from "@portfolio/lib/photo-book";
-import type { GeneratedPage } from "@portfolio/lib/photo-book-generated";
-import { bookSlots, pageSides } from "@portfolio/lib/photo-book-order";
-import { type IndexEntry, placesIndex } from "@portfolio/lib/photo-book-places-index";
-import { bookTemplate, slotCaption, templateCaption } from "@portfolio/lib/photo-book-slot-caption";
-import type { PublishedBookFile } from "@portfolio/lib/published-book-files";
-import { isObject } from "@portfolio/lib/values";
+import captionTemplateFile from "@/data/captions/CAPTIONS.json";
+import localizations from "@/data/localizations/LOCALIZATIONS.json";
+import places from "@/data/places/PLACES.json";
+import type { PublishedBookFile } from "@/lib/published-book-files";
+import { type CaptionTemplate, defaultCaptionTemplate } from "@shared/utils/caption-place-form";
+import { type CaptionLists, captionLists } from "@shared/utils/caption-template";
+import { albums, genres, tags } from "@shared/utils/groups";
+import type { BookSlot, PageSide, PhotoBook } from "@shared/utils/photo-book";
+import type { GeneratedPage } from "@shared/utils/photo-book-generated";
+import { bookSlots, pageSides } from "@shared/utils/photo-book-order";
+import { type IndexEntry, placesIndex } from "@shared/utils/photo-book-places-index";
+import { bookTemplate, slotCaption, templateCaption } from "@shared/utils/photo-book-slot-caption";
+import { isObject } from "@shared/utils/values";
 
 /** The platform of the caption templates made for photo books, the Photo Book. */
 const PHOTO_BOOK_PLATFORM = "photobook";

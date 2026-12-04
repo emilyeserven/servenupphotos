@@ -14,8 +14,6 @@ import {
   PickedThumbnails,
 } from "@/components/graph-builder/picked-group";
 import { PhotoLightbox } from "@/components/photo-lightbox";
-import { Button } from "@/components/ui/button";
-import type { GraphConfig } from "@/lib/graph-data";
 import {
   type Direction,
   type GraphPick,
@@ -25,10 +23,12 @@ import {
   type PickOrder,
 } from "@/lib/graph-pick";
 import { gridSearch } from "@/lib/graph-pick-grid";
-import type { Photo } from "@/lib/photos";
-import { CONTROL_FRAME, controlButtonClass, SELECT_CLASS } from "@/lib/segmented-control";
 import { useShownPhoto } from "@/lib/shown-photo";
-import { EmptyNote } from "@portfolio/components/empty-note";
+import { EmptyNote } from "@shared/components/empty-note";
+import { Button } from "@shared/components/ui/button";
+import type { GraphConfig } from "@shared/utils/graph-data";
+import type { Photo } from "@shared/utils/photos";
+import { CONTROL_FRAME, controlButtonClass, SELECT_CLASS } from "@shared/utils/segmented-control";
 
 /**
  * The photos of the value picked on the graph, under it: in groups that open and close when the

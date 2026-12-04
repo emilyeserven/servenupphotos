@@ -22,7 +22,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Spinner } from "@/components/ui/spinner";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface ConfirmWriteProps {
   photo: R2ExifPhoto;

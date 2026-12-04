@@ -12,10 +12,10 @@ import type { Trip } from "@/api/trips";
 import { PipelineCoordinatesMenu } from "@/components/map-coordinates";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { type TripMapDays, tripMapData, tripMapPoints } from "@/lib/trip-map";
-import { weekdayDate } from "@portfolio/lib/dates";
-import { MAP_STYLES, useIsDark } from "@portfolio/lib/map-theme";
-import { withLanes } from "@portfolio/lib/trip-lanes";
-import { tripLineLayers } from "@portfolio/lib/trip-line-layers";
+import { weekdayDate } from "@shared/utils/dates";
+import { MAP_STYLES, useIsDark } from "@shared/utils/map-theme";
+import { withLanes } from "@shared/utils/trip-lanes";
+import { tripLineLayers } from "@shared/utils/trip-line-layers";
 
 setWorkerUrl(maplibreWorkerUrl);
 

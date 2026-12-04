@@ -5,7 +5,7 @@ import { UnknownPhotos } from "@/components/paste-answer";
 import { Button } from "@/components/ui/button";
 import { useCompareEdits } from "@/hooks/use-compare-groups";
 import { type AutogroupAnswer, changeCount } from "@/lib/compare-autogroup-answer";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** The key a change is left out by: its kind and name, or its place for a combination. */
 const keys = {

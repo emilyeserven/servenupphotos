@@ -7,7 +7,7 @@ import { SimilarTile } from "@/components/related-photos/similar-tile";
 import type { SavedPhoto } from "@/components/saved-photo-picker";
 import { SectionTitle } from "@/components/section-title";
 import { Button } from "@/components/ui/button";
-import { EmptyNote } from "@portfolio/components/empty-note";
+import { EmptyNote } from "@shared/components/empty-note";
 
 interface PickedSimilarFieldsProps {
   /** The ID of the photo the picks are for, which can't be picked itself. */

@@ -9,9 +9,9 @@ A viewer whose system asks for reduced motion (`prefers-reduced-motion: reduce`)
 
 ## How it works
 
-Both routers set `defaultViewTransition: pageFade` (`apps/portfolio/src/lib/page-fade.ts`), so TanStack Router runs each page switch inside the browser's [View Transitions API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) with the type `page`, and skips it for anything else. `apps/portfolio/src/page-fade.css`, imported by both apps' `styles.css`, turns every view transition's animation off by default and fades `root` (the portfolio's whole screen) and `page` (the pipeline's page area) for the `page` type. The portfolio's menu has its own `view-transition-name`, so it isn't part of the fading screen; the pipeline sets `view-transition-name: none` on `:root` and names its page area `page`.
+Both routers set `defaultViewTransition: pageFade` (`shared/utils/page-fade.ts`), so TanStack Router runs each page switch inside the browser's [View Transitions API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) with the type `page`, and skips it for anything else. `shared/utils/page-fade.css`, imported by both apps' `styles.css`, turns every view transition's animation off by default and fades `root` (the portfolio's whole screen) and `page` (the pipeline's page area) for the `page` type. The portfolio's menu has its own `view-transition-name`, so it isn't part of the fading screen; the pipeline sets `view-transition-name: none` on `:root` and names its page area `page`.
 
-The pipeline imports the same `page-fade.ts` and `page-fade.css` from the portfolio, so the timing is the same in both.
+The pipeline imports the same `page-fade.ts` and `page-fade.css` from `shared/`, so the timing is the same in both.
 
 [Page errors](portfolio-page-errors.md) still wait before showing: an error that clears itself during the switch simply fades in as the new page.
 

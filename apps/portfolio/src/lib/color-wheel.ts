@@ -1,4 +1,4 @@
-import { type ColorShare, HUE_BUCKETS, isShade } from "@/lib/photo-colors";
+import { type ColorShare, HUE_BUCKETS, isShade } from "@shared/utils/photo-colors";
 
 /** Where a pin sits on the color wheel, as fractions (0–1) of its width from the left and height from the top. */
 export interface WheelPoint {

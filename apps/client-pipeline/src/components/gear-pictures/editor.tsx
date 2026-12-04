@@ -17,8 +17,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { GearPicture } from "@portfolio/components/gear-graphics";
-import type { GearFile } from "@portfolio/lib/gear-pictures";
+import { GearPicture } from "@shared/components/gear-graphics";
+import type { GearFile } from "@shared/utils/gear-pictures";
 
 /**
  * The file the row's camera or lens saves: its saved file with the picture and description

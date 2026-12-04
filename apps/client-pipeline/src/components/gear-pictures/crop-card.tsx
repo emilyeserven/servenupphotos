@@ -9,9 +9,9 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { cropStyle, moveCrop, wholeCrop } from "@/lib/gear-crop";
 import { cn } from "@/lib/utils";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import type { GearFile, GearKind } from "@portfolio/lib/gear-pictures";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote } from "@shared/components/empty-note";
+import type { GearFile, GearKind } from "@shared/utils/gear-pictures";
+import { count } from "@shared/utils/words";
 
 /** A checkerboard, so a transparent background shows as one. */
 const CHECKER = {

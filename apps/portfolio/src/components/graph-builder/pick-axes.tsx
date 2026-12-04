@@ -1,7 +1,7 @@
-import { formatValue, type GraphConfig, statById } from "@/lib/graph-data";
-import { shownMeasure } from "@/lib/graph-measure";
 import type { GraphPick, PickedPhotos } from "@/lib/graph-pick";
-import { count } from "@/lib/words";
+import { formatValue, type GraphConfig, statById } from "@shared/utils/graph-data";
+import { shownMeasure } from "@shared/utils/graph-measure";
+import { count } from "@shared/utils/words";
 
 /** One labeled line: the axis's name, its stat, and the picked value. */
 interface AxisLine {

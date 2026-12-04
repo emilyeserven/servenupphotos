@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@fontsource-variable/manrope": "catalog:",
+    "@servenup/shared": "workspace:*",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-table": "catalog:",

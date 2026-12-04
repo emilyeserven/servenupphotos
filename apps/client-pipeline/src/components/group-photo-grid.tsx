@@ -15,7 +15,7 @@ import {
 import { squareImages, tileImageUrl } from "@/lib/offline-thumbnails";
 import { FILE, TITLE } from "@/lib/photo-fields";
 import { useCombinedData } from "@/stores/combined-data";
-import { EmptyNote } from "@portfolio/components/empty-note";
+import { EmptyNote } from "@shared/components/empty-note";
 
 /** ALLPHOTOS.json from the combined data store, and its photos listing any of ids under kind. */
 export function useGroupPhotos(kind: GroupKind, ids: ReadonlySet<string>) {

@@ -29,7 +29,7 @@ A photo is one JSON file, `photos/<PHOTONAME>.json`, combined by Commit into `AL
 
 ## 4. The portfolio
 
-- Add it to `PhotoData` in `apps/portfolio/src/lib/photos.ts` as optional (`field?: T | null`) with a comment that older entries don't have it, and to `Photo` as the views need it; `fromPhotoData` in the same file fills it in. Every view reads `Photo` (`routes/grid.tsx`, `timeline.tsx`, `map.tsx`, `color.tsx`, …), and the pipeline's Gallery reads photos through `photosFromData` too.
+- Add it to `PhotoData` in `shared/utils/photos.ts` as optional (`field?: T | null`) with a comment that older entries don't have it, and to `Photo` as the views need it; `fromPhotoData` in the same file fills it in. Every view reads `Photo` (`routes/grid.tsx`, `timeline.tsx`, `map.tsx`, `color.tsx`, …), and the pipeline's Gallery reads photos through `photosFromData` too.
 - `scripts/fixtures/shared.mjs` builds its photos from the committed `apps/portfolio/src/data`, so it keeps up on its own; only a fixture written by hand there needs the field.
 
 ## 5. Docs

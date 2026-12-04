@@ -1,5 +1,10 @@
-import { formatValue, type GraphDatum, type GraphSeries, type Measure } from "@/lib/graph-data";
-import { cn } from "@/lib/utils";
+import {
+  formatValue,
+  type GraphDatum,
+  type GraphSeries,
+  type Measure,
+} from "@shared/utils/graph-data";
+import { cn } from "@shared/utils/utils";
 
 /** A colored square naming a series, beside its label; with `round`, a dot, like a photo dot graph's. */
 export function Swatch({ color, round = false }: { color: string; round?: boolean }) {

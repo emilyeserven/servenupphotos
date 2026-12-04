@@ -1,5 +1,5 @@
 import { Input } from "@/components/ui/input";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface BookNameRowProps {
   /** The lens or camera, as the photos' data names it. */

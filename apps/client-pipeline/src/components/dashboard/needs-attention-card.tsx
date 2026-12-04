@@ -26,7 +26,7 @@ import {
   useCombinedDataStore,
 } from "@/stores/combined-data";
 import { useNoPlaceFoundStore } from "@/stores/no-place-found";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** What each photo problem says, and the page that fixes it. */
 const PROBLEMS: Record<PhotoProblem, { label: string; fix: (first: string) => ReactNode }> = {

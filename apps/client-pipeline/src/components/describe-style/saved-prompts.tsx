@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { parsePublishedOnly } from "@/lib/style-prompt";
 import { type SavedStylePrompt, useStylePromptsStore } from "@/stores/style-prompts";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface SavedPromptsProps {
   /** How many photos to link, as typed, to save. */

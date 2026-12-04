@@ -1,4 +1,4 @@
-import { bucketNames } from "@/lib/graph-buckets";
+import { bucketNames } from "@shared/utils/graph-buckets";
 import {
   axisStatRows,
   xBuckets,
@@ -8,9 +8,9 @@ import {
   seriesColor,
   SPLIT_TYPES,
   statById,
-} from "@/lib/graph-data";
-import type { Photo } from "@/lib/photos";
-import type { StatRow } from "@/lib/stat-groups";
+} from "@shared/utils/graph-data";
+import type { Photo } from "@shared/utils/photos";
+import type { StatRow } from "@shared/utils/stat-groups";
 
 /**
  * A value picked on the Graph page by clicking it: a bar, a line's point, a slice or a scatterplot

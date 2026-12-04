@@ -1,8 +1,8 @@
 import { type ErrorComponentProps, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SiteHomeLink } from "@/components/site-home-link";
-import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@shared/components/ui/button";
 
 /**
  * How long a page error waits before it shows, in milliseconds. An error thrown while one page

@@ -8,7 +8,7 @@ import { RemoveTag, RenameTag } from "@/components/small-tags/tag-actions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import type { SmallTag } from "@/lib/small-tags";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** What can be done to a small tag, one at a time. */
 const ACTIONS = [

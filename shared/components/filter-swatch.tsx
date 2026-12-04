@@ -1,0 +1,85 @@
+import { Link } from "@tanstack/react-router";
+import { X } from "lucide-react";
+import type { ColorName } from "@shared/utils/photo-colors";
+import { cn } from "@shared/utils/utils";
+
+/** What a swatch sets in the URL: a color, or none to clear it. */
+interface SwatchSearch {
+  color?: ColorName;
+}
+
+const SWATCH_CLASS =
+  "flex size-9 items-center justify-center rounded-full border-2 p-0.5 outline-none transition focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+
+/**
+ * A round swatch of fill that sets pick in the URL, or clears it with clear when it's already
+ * picked (active), outlined then. One with no photos can't be picked, and is crossed out, unless
+ * it's already picked (from a link), so it can be cleared.
+ */
+export function FilterSwatch({
+  fill,
+  ringed,
+  label,
+  count,
+  active,
+  pick,
+  clear,
+}: {
+  fill: string;
+  /** Whether the dot gets a thin ring, so white and the light grays show. */
+  ringed: boolean;
+  label: string;
+  /** How many photos picking it would show. */
+  count: number;
+  active: boolean;
+  pick: SwatchSearch;
+  clear: SwatchSearch;
+}) {
+  const title = `${label}: ${count} photos`;
+  const dot = <SwatchDot fill={fill} ringed={ringed} />;
+  if (count === 0 && !active) return <UnavailableSwatch title={title}>{dot}</UnavailableSwatch>;
+  return (
+    <Link
+      resetScroll={false}
+      to="."
+      search={(prev) => ({ ...prev, ...(active ? clear : pick), photo: undefined })}
+      replace
+      aria-pressed={active}
+      aria-label={title}
+      title={title}
+      className={cn(SWATCH_CLASS, active ? "border-foreground" : "border-transparent")}
+    >
+      {dot}
+    </Link>
+  );
+}
+
+/** A swatch that can't be picked, as no photo would show: crossed out with an X. */
+function UnavailableSwatch({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <span
+      role="img"
+      aria-label={`${title}, can't be picked`}
+      title={title}
+      className={cn(SWATCH_CLASS, "relative cursor-not-allowed border-transparent")}
+    >
+      {children}
+      <X
+        aria-hidden
+        strokeWidth={3}
+        className="absolute size-5 text-white drop-shadow-[0_0_1.5px_black]"
+      />
+    </span>
+  );
+}
+
+/** The colored dot inside a swatch. */
+function SwatchDot({ fill, ringed }: { fill: string; ringed: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={cn("size-full rounded-full", ringed && "ring-1 ring-border")}
+      style={{ backgroundColor: fill }}
+    />
+  );
+}

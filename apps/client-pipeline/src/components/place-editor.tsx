@@ -31,9 +31,9 @@ import { Spinner } from "@/components/ui/spinner";
 import { SavedInApp } from "@/components/waiting-for-commit";
 import { parentOptions } from "@/lib/place-bulk";
 import { decimalGps, gpsText, parseGps } from "@/lib/place-gps";
-import { entryId } from "@portfolio/lib/entry-ids";
-import { type Localization, localizationId, type Place } from "@portfolio/lib/place-entries";
-import { notParentsOf } from "@portfolio/lib/place-hierarchy";
+import { entryId } from "@shared/utils/entry-ids";
+import { type Localization, localizationId, type Place } from "@shared/utils/place-entries";
+import { notParentsOf } from "@shared/utils/place-hierarchy";
 
 interface PlaceEditorProps {
   folder: string;

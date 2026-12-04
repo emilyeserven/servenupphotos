@@ -15,7 +15,7 @@ import { useDropTarget } from "@/hooks/use-drop-target";
 import { longDayFormat } from "@/lib/calendar";
 import { PHOTO_DRAG_TYPE, type Unsaved } from "@/lib/social-schedule";
 import { cn } from "@/lib/utils";
-import { parseIsoDate } from "@portfolio/lib/dates";
+import { parseIsoDate } from "@shared/utils/dates";
 
 const STORAGE_KEY = "pipeline-instagram-photo-drawer";
 

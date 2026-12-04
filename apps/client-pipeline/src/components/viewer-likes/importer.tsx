@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface ViewerImporterProps {
   /** The saved person; undefined for a new one. */

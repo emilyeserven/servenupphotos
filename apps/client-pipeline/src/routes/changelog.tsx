@@ -7,7 +7,7 @@ import { type ChangelogDay, changelogDays } from "@/components/changelog/days";
 import { Page } from "@/components/page";
 import { QueryResult } from "@/components/query-result";
 import { Button } from "@/components/ui/button";
-import { EmptyNote } from "@portfolio/components/empty-note";
+import { EmptyNote } from "@shared/components/empty-note";
 
 export const Route = createFileRoute("/changelog")({
   component: ChangelogView,

@@ -6,7 +6,6 @@ import type { ColorDisplay } from "@/lib/color-display";
 import type { KeepInside, WheelPoint } from "@/lib/color-wheel";
 import { clusterSpan, pinMarkers } from "@/lib/pin-markers";
 import { pinFactor } from "@/lib/pin-scale";
-import { useSize } from "@/lib/use-size";
 import {
   centerOn,
   MAX_ZOOM,
@@ -15,8 +14,9 @@ import {
   type WheelView,
   zoomAt,
 } from "@/lib/use-wheel-zoom";
-import { cn } from "@/lib/utils";
 import type { WheelMarker } from "@/lib/wheel-clusters";
+import { useSize } from "@shared/utils/use-size";
+import { cn } from "@shared/utils/utils";
 
 /** The board's top fading in from transparent, as a mask. */
 const TOP_FADE = "linear-gradient(to bottom, transparent, black 3rem)";

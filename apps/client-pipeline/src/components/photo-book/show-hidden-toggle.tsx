@@ -1,4 +1,4 @@
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /**
  * **Show hidden alternates**, beside the Photo Pages views, which also shows the alternates that

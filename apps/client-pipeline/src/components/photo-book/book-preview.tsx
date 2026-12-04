@@ -15,10 +15,10 @@ import { UnitSheets, sheetsAspect } from "@/components/photo-book/unit-sheets";
 import { Button } from "@/components/ui/button";
 import { viewPageRange } from "@/lib/photo-book-spread-image";
 import { cn } from "@/lib/utils";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { pageName } from "@portfolio/components/photo-book/page-parts";
-import type { PhotoBook } from "@portfolio/lib/photo-book";
-import { type BookView, isInsideCover } from "@portfolio/lib/photo-book-order";
+import { EmptyNote } from "@shared/components/empty-note";
+import { pageName } from "@shared/components/photo-book/page-parts";
+import type { PhotoBook } from "@shared/utils/photo-book";
+import { type BookView, isInsideCover } from "@shared/utils/photo-book-order";
 
 interface BookPreviewProps {
   views: BookView[];

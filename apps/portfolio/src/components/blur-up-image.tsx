@@ -1,5 +1,5 @@
 import { type ImgHTMLAttributes, useState } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@shared/utils/utils";
 
 /** The index of the first of a list of images that hasn't failed to load, moved on by `next`. */
 function useFallback() {

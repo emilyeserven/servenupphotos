@@ -16,7 +16,7 @@ import { CommitSuccess } from "@/components/update-data-shared";
 import { currentPhotos } from "@/lib/group-photos";
 import { tagsToDescribe } from "@/lib/tag-description-prompt";
 import { useCombinedData } from "@/stores/combined-data";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** How many tags a batch has until another number is chosen. */
 const defaultBatchSize = 25;

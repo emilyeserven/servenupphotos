@@ -7,8 +7,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { useCompareGroups } from "@/hooks/use-compare-groups";
 import { type AutogroupPhoto, autogroupPhotos } from "@/lib/compare-autogroup";
 import { type MarkedPhoto, markedPhotos } from "@/lib/re-edit";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote } from "@shared/components/empty-note";
+import { count } from "@shared/utils/words";
 
 /**
  * The Re-edit page's list: every photo marked for re-editing, from the Gallery and Photos in

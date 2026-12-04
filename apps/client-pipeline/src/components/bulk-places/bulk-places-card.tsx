@@ -19,7 +19,7 @@ import { usePastedAnswer } from "@/hooks/use-pasted-answer";
 import { bulkPlacePrompt, parseBulkPlaceAnswer } from "@/lib/bulk-place-prompt";
 import { noPlacePaths, reviewBulkPlaces, unpickedNames } from "@/lib/bulk-places";
 import { useNoPlaceFoundStore } from "@/stores/no-place-found";
-import { type Place } from "@portfolio/lib/place-entries";
+import { type Place } from "@shared/utils/place-entries";
 
 /**
  * Bulk Places: picks up to the chosen number of related photos without places, copies one prompt

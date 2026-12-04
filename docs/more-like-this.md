@@ -13,7 +13,7 @@ The portfolio doesn't work out which photos are alike: it reads two lists of pho
 1. `pickedSimilar`, the photos picked by hand on the pipeline's **Related Photos** page, in the order picked, each with its note from `pickedSimilarNotes` (by the picked photo's ID), if it has one.
 2. `similarPhotos`, the photos **Find related photos** found, best first, leaving out any already picked. These have no notes.
 
-It's `MoreLikeThis` in `apps/portfolio/src/components/more-like-this.tsx`, and `related` on the portfolio's `Photo`, made by `relatedPhotos` in `apps/portfolio/src/lib/related-photos.ts`.
+It's `MoreLikeThis` in `apps/portfolio/src/components/more-like-this.tsx`, and `related` on the portfolio's `Photo`, made by `relatedPhotos` in `shared/utils/related-photos.ts`.
 
 > **Frontend analogy:** this is precomputing at build time instead of at render time. Comparing every photo with every other is like a `useMemo` over hundreds of items on each open; saving the result in the data is like generating a static lookup table once, so the page only does `ids.map(byId)`.
 

@@ -6,4 +6,4 @@ paths:
 
 # Storage keys
 
-Storage keys are kebab-case with the app's prefix: `pipeline-…` in the pipeline, `servenup-…` in the portfolio. A new stored value uses `storedValue` (`@portfolio/lib/stored-value`). Renaming a key calls `moveStoredKey(old, new)` beside it so the browser keeps what it saved.
+Storage keys are kebab-case with the app's prefix: `pipeline-…` in the pipeline, `servenup-…` in the portfolio. A new stored value uses `storedValue` (`@shared/utils/stored-value`). Renaming a key calls `moveStoredKey(old, new)` beside it so the browser keeps what it saved.

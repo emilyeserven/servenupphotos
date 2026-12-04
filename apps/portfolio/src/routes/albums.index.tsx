@@ -5,13 +5,13 @@ import { PhotoLightbox } from "@/components/photo-lightbox";
 import { SiteHomeLink } from "@/components/site-home-link";
 import { TripStrip } from "@/components/trip-strip";
 import { coverPhotos } from "@/lib/album-layout";
-import { photos as allPhotos } from "@/lib/all-photos";
-import { albums, albumShown, albumTree } from "@/lib/groups";
 import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/lib/shown-photo";
 import { albumPhotos, newestWithImages } from "@/lib/spotlight-zones";
 import type { ImagePhoto } from "@/lib/spotlight-zones";
 import { shownPhotos, storyDays, type TripPage, tripPages } from "@/lib/trip-pages";
-import { EmptyNote } from "@portfolio/components/empty-note";
+import { EmptyNote } from "@shared/components/empty-note";
+import { photos as allPhotos } from "@shared/utils/all-photos";
+import { albums, albumShown, albumTree } from "@shared/utils/groups";
 
 export const Route = createFileRoute("/albums/")({
   validateSearch: (search: Record<string, unknown>): ShownPhotoSearch => parseShownPhoto(search),

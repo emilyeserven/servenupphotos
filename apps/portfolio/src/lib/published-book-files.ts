@@ -1,6 +1,6 @@
 // Imported by published-books-plugin.ts in the Vite config as well as by the app, so this file
 // imports by relative path.
-import { isObject } from "./values.ts";
+import { isObject } from "../../../../shared/utils/values.ts";
 
 /**
  * A photo book on the portfolio, as the Books page draws it: its file, as the pipeline saves it,

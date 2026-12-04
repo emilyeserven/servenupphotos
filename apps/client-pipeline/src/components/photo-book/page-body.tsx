@@ -2,9 +2,9 @@ import { PhotoSlot } from "@/components/photo-book/page-slot";
 import { type BookPageProps } from "@/components/photo-book/page-types";
 import { SlotCaption } from "@/components/photo-book/slot-caption";
 import { TextBody } from "@/components/photo-book/text-body";
-import { PageLayout } from "@portfolio/components/photo-book/page-layout";
-import { pageName } from "@portfolio/components/photo-book/page-parts";
-import { type PageParts } from "@portfolio/components/photo-book/page-parts";
+import { PageLayout } from "@shared/components/photo-book/page-layout";
+import { pageName } from "@shared/components/photo-book/page-parts";
+import { type PageParts } from "@shared/components/photo-book/page-parts";
 
 type BodyProps = Pick<
   BookPageProps,

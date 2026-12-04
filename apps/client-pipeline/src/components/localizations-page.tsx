@@ -16,8 +16,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Spinner } from "@/components/ui/spinner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { LocalizationRow } from "@/lib/place-seeds";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import type { LocalizationType } from "@portfolio/lib/place-entries";
+import { EmptyNote } from "@shared/components/empty-note";
+import type { LocalizationType } from "@shared/utils/place-entries";
 
 /**
  * The Localizations page: how each country, state, city and place is written and said where it is,

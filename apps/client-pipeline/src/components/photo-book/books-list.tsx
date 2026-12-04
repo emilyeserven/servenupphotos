@@ -10,10 +10,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import type { BookAlbum } from "@/lib/photo-book-album";
 import { useCombinedData } from "@/stores/combined-data";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import type { PhotoBook } from "@portfolio/lib/photo-book";
-import { bookPages, photosInBook } from "@portfolio/lib/photo-book-order";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote } from "@shared/components/empty-note";
+import type { PhotoBook } from "@shared/utils/photo-book";
+import { bookPages, photosInBook } from "@shared/utils/photo-book-order";
+import { count } from "@shared/utils/words";
 
 /**
  * The Photo Books page's content: every photo book, each linking to its own page and, when it has

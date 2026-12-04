@@ -1,6 +1,6 @@
 import { ArrowDownWideNarrowIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface BookOrderControlsProps {
   /** How many photo pages and spreads are in the book. */

@@ -2,9 +2,9 @@ import { RotateCcwIcon } from "lucide-react";
 import { useRef, useState } from "react";
 import { useCaptionOverflow } from "@/components/photo-book/use-caption-overflow";
 import { cn } from "@/lib/utils";
-import { CaptionRest, CaptionTitle } from "@portfolio/components/photo-book/caption-lines";
-import type { BookSlot } from "@portfolio/lib/photo-book";
-import { firstLine, titleAndRest } from "@portfolio/lib/photo-book-caption-titles";
+import { CaptionRest, CaptionTitle } from "@shared/components/photo-book/caption-lines";
+import type { BookSlot } from "@shared/utils/photo-book";
+import { firstLine, titleAndRest } from "@shared/utils/photo-book-caption-titles";
 
 interface SlotCaptionProps {
   slot: BookSlot;

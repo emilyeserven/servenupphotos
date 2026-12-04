@@ -1,9 +1,9 @@
 import { Layer, Source } from "@vis.gl/react-maplibre";
 import { TripFlowLayer } from "@/components/trip-flow-layer";
 import type { PlacedPhoto } from "@/lib/map-photos";
-import { useIsDark } from "@/lib/map-theme";
-import { tripLineLayers } from "@/lib/trip-line-layers";
 import { type TripLinesMap, useShownTripLines } from "@/lib/trip-lines-map";
+import { useIsDark } from "@shared/utils/map-theme";
+import { tripLineLayers } from "@shared/utils/trip-line-layers";
 
 /**
  * The trip lines of the days the map's photos were taken, from TRIPLINES.geo.json: walks in blue,

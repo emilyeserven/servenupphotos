@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { WaitingForCommit } from "@/components/waiting-for-commit";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface BulkGroupsCardProps {
   files: PublishedFile[];

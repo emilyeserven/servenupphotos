@@ -6,8 +6,8 @@ import { LegRoute } from "@/components/trips/leg-route";
 import { Button } from "@/components/ui/button";
 import type { TripDay } from "@/lib/trip-days";
 import { dayPhotos, endPhoto, endPosition, endSpot, withLegEnd } from "@/lib/trip-legs";
-import { distanceKm } from "@portfolio/lib/distance";
-import { SELECT_CLASS } from "@portfolio/lib/segmented-control";
+import { distanceKm } from "@shared/utils/distance";
+import { SELECT_CLASS } from "@shared/utils/segmented-control";
 
 /** The ways a leg can be travelled, as the menu lists them. */
 const LEG_MODES: { mode: LegMode; label: string }[] = [

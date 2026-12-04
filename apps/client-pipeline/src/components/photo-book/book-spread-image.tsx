@@ -16,8 +16,8 @@ import {
   SPREAD_ROOT_ID,
   spreadImageName,
 } from "@/lib/photo-book-spread-image";
-import type { PhotoBook } from "@portfolio/lib/photo-book";
-import type { BookView } from "@portfolio/lib/photo-book-order";
+import type { PhotoBook } from "@shared/utils/photo-book";
+import type { BookView } from "@shared/utils/photo-book-order";
 
 interface SpreadImageProps {
   book: PhotoBook;

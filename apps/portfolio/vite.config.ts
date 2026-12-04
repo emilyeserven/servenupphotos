@@ -69,9 +69,26 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "./src"),
-      // The files the pipeline's Gallery shares (its filters) import each other by this name, which
-      // means the same folder in both apps; see docs/gallery.md.
-      "@portfolio": path.resolve(import.meta.dirname, "./src"),
+      // Code both apps use (.claude/skills/plugin-architecture/SKILL.md), and the committed photo
+      // data it reads, which every package may import.
+      "@shared": path.resolve(import.meta.dirname, "../../shared"),
+      "@data": path.resolve(import.meta.dirname, "./src/data"),
     },
+    // shared/'s files take these from this app, so there's one React and one router.
+    dedupe: [
+      "react",
+      "react-dom",
+      "@tanstack/react-router",
+      "radix-ui",
+      "lucide-react",
+      "clsx",
+      "tailwind-merge",
+      "class-variance-authority",
+      "react-day-picker",
+      "@vis.gl/react-maplibre",
+      "maplibre-gl",
+      "react-markdown",
+      "remark-breaks",
+    ],
   },
 });

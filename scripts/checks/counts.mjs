@@ -1,4 +1,4 @@
-// Checks that "1 photo, 2 photos" is written with count() from apps/portfolio/src/lib/words.ts
+// Checks that "1 photo, 2 photos" is written with count() from shared/utils/words.ts
 // (`.claude/rules/counting-words.md`) and not by hand. It flags a number written next to its noun with an
 // inline `=== 1 ?`, such as `${n} ${n === 1 ? "photo" : "photos"}`, `n === 1 ? "1 photo" : …` or
 // `photo${n === 1 ? "" : "s"}`. Agreeing a verb ("is" or "are") or wording one and many differently
@@ -8,7 +8,7 @@ import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "../..");
 const FOLDERS = ["apps/client-pipeline/src", "apps/portfolio/src", "apps/portfolio/map-preview"];
-const WORDS = "apps/portfolio/src/lib/words.ts";
+const WORDS = "shared/utils/words.ts";
 
 /** The shapes of a count written by hand. */
 const BY_HAND = [
@@ -39,7 +39,7 @@ for (const file of files) {
 
 if (found.length > 0) {
   for (const line of found) console.error(line);
-  console.error(`Write these with count(n, "photo") from @portfolio/lib/words (${WORDS}).`);
+  console.error(`Write these with count(n, "photo") from @shared/utils/words (${WORDS}).`);
   process.exit(1);
 }
 console.log(`No counts written by hand (${files.length} files).`);

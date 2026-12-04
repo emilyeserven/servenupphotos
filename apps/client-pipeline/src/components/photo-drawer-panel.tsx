@@ -13,8 +13,8 @@ import { useDropTarget } from "@/hooks/use-drop-target";
 import { takenDay } from "@/lib/social-focus";
 import { photoName } from "@/lib/social-schedule";
 import { cn } from "@/lib/utils";
-import { EmptyNote, NO_PHOTOS_MATCH } from "@portfolio/components/empty-note";
-import type { Photo } from "@portfolio/lib/photos";
+import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
+import type { Photo } from "@shared/utils/photos";
 
 /** The words a page's photo drawer uses for what it adds photos to. */
 interface DrawerWords {

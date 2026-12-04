@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { format } from "date-fns";
 import { CalendarClock, ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
-import { CameraFilterBar } from "@/components/camera-filters";
 import { PhotoComment } from "@/components/photo-comment";
 import { PhotoLightbox } from "@/components/photo-lightbox";
 import { PhotoLocation } from "@/components/photo-location";
@@ -13,14 +12,7 @@ import { TimelineDisplayOptions } from "@/components/timeline-display-options";
 import { MonthMaps, TripLinesButton, useMonthTripLines } from "@/components/timeline-month-map";
 import { RouteSketches, TimelineRouteSketch } from "@/components/timeline-route-sketch";
 import { TimelineScrubber } from "@/components/timeline-scrubber";
-import { photos as allPhotos } from "@/lib/all-photos";
-import { type CameraFilters, filterWithCamera, parseCameraFilters } from "@/lib/camera-filters";
-import { type ColorFilters, filterByColors, parseColorFilters } from "@/lib/color-search";
-import { isoDate } from "@/lib/dates";
-import { hasFilters, parseFilters, type PhotoFilters } from "@/lib/photo-filters";
-import type { Photo, PhotoImage } from "@/lib/photos";
 import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/lib/shown-photo";
-import { parseTextSearch, searchPhotos } from "@/lib/text-search";
 import {
   parseTimelineDisplay,
   resolveTimelineDisplay,
@@ -29,11 +21,23 @@ import {
   type TimelineDisplay,
   type TimelineDisplaySearch,
 } from "@/lib/timeline-display";
-import { labelOn } from "@/lib/timeline-labels";
 import { withOldTimelineLinks } from "@/lib/timeline-old-links";
-import { cn } from "@/lib/utils";
 import { useRememberViewOptions } from "@/lib/view-options";
-import { EmptyNote } from "@portfolio/components/empty-note";
+import { CameraFilterBar } from "@shared/components/camera-filters";
+import { EmptyNote } from "@shared/components/empty-note";
+import { photos as allPhotos } from "@shared/utils/all-photos";
+import {
+  type CameraFilters,
+  filterWithCamera,
+  parseCameraFilters,
+} from "@shared/utils/camera-filters";
+import { type ColorFilters, filterByColors, parseColorFilters } from "@shared/utils/color-search";
+import { isoDate } from "@shared/utils/dates";
+import { hasFilters, parseFilters, type PhotoFilters } from "@shared/utils/photo-filters";
+import type { Photo, PhotoImage } from "@shared/utils/photos";
+import { parseTextSearch, searchPhotos } from "@shared/utils/text-search";
+import { labelOn } from "@shared/utils/timeline-labels";
+import { cn } from "@shared/utils/utils";
 
 /** A photo with resized versions in R2, which is all the lightbox can show. */
 type ImagePhoto = Photo & { image: PhotoImage };

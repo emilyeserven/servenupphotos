@@ -8,7 +8,7 @@ import { type MapMarker, photosInCluster } from "@/lib/map-markers";
 import type { MapSet, PlacedPhoto } from "@/lib/map-photos";
 import { modifierKey } from "@/lib/platform";
 import { useTurn } from "@/lib/use-turn";
-import { cn } from "@/lib/utils";
+import { cn } from "@shared/utils/utils";
 
 /** A marker for a group of photos, as the map reads it from its source. */
 export type ClusterMarkerData = Extract<MapMarker, { kind: "cluster" }>;

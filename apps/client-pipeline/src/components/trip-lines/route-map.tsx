@@ -18,8 +18,8 @@ import { VISIT_ICONS } from "@/components/trip-lines/visit-icons";
 import type { TripPhoto } from "@/lib/trip-days";
 import { fenceCorners } from "@/lib/trip-fences";
 import { cn } from "@/lib/utils";
-import { MAP_STYLES, tripLinePaint, tripLineStyle, useIsDark } from "@portfolio/lib/map-theme";
-import { LANE_OFFSET, withLanes } from "@portfolio/lib/trip-lanes";
+import { MAP_STYLES, tripLinePaint, tripLineStyle, useIsDark } from "@shared/utils/map-theme";
+import { LANE_OFFSET, withLanes } from "@shared/utils/trip-lanes";
 
 setWorkerUrl(maplibreWorkerUrl);
 

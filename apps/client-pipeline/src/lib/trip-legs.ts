@@ -1,7 +1,7 @@
 import { eachDayOfInterval, parseISO } from "date-fns";
 import type { TripLeg, TripLegEnd } from "@/api/trips";
 import type { TripDay, TripPhoto } from "@/lib/trip-days";
-import { isoDate } from "@portfolio/lib/dates";
+import { isoDate } from "@shared/utils/dates";
 
 /** Every day from start to end, both included, such as "2026-09-20"; none when they're backwards. */
 export function datesBetween(start: string, end: string): string[] {

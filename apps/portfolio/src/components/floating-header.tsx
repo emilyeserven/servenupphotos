@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { SiteHomeLink } from "@/components/site-home-link";
-import { count } from "@/lib/words";
+import { count } from "@shared/utils/words";
 
 /**
  * The site's name linking home, then a full-page view's title and how many photos it shows, with its controls beside it on wider

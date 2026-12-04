@@ -11,7 +11,7 @@ import { ViewerImporter } from "@/components/viewer-likes/importer";
 import { MostLiked, photoTitles } from "@/components/viewer-likes/most-liked";
 import { cn } from "@/lib/utils";
 import { useCombinedData } from "@/stores/combined-data";
-import { EmptyNote } from "@portfolio/components/empty-note";
+import { EmptyNote } from "@shared/components/empty-note";
 
 /** The User Likes page: the lists of liked photos people sent from the portfolio's My Likes page. */
 export function ViewerLikesPage() {

@@ -2,10 +2,10 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { type Plugin, runnerImport } from "vite";
+import { count } from "../../../shared/utils/words.ts";
 import { previewPage, SITE_NAME, SITE_URL } from "../photo-previews.ts";
 import type { MapPage } from "../src/lib/map-pages.ts";
 import { frameOf, IMAGE } from "../src/lib/map-preview-view.ts";
-import { count } from "../src/lib/words.ts";
 import { markersOf, type Pin } from "./pins.ts";
 import { renderPreview, type TileSource, tileUrl } from "./render.ts";
 
@@ -117,7 +117,13 @@ async function loadPages() {
       configFile: false,
       root: ROOT,
       logLevel: "error",
-      resolve: { alias: { "@portfolio": src, "@": src } },
+      resolve: {
+        alias: {
+          "@": src,
+          "@shared": path.join(ROOT, "../../shared"),
+          "@data": path.join(src, "data"),
+        },
+      },
     },
   );
   return [...module.mapPages.values()];

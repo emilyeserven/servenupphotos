@@ -9,12 +9,12 @@ import { offlineSmallImage } from "@/lib/offline-thumbnails";
 import { currentData, photoName } from "@/lib/social-schedule";
 import { cn } from "@/lib/utils";
 import { useChangedPhotoFiles } from "@/stores/combined-data";
-import { type SlotShape, shapeStyle } from "@portfolio/components/photo-book/page-parts";
-import { PHOTO_BOX_ATTRIBUTE } from "@portfolio/components/photo-book/photo-edges";
-import type { BookSlot, SlotPlace } from "@portfolio/lib/photo-book";
-import { PRINT_DPI } from "@portfolio/lib/photo-book-dpi";
-import { type BoxSize, slotSources } from "@portfolio/lib/photo-book-image";
-import { useSize } from "@portfolio/lib/use-size";
+import { type SlotShape, shapeStyle } from "@shared/components/photo-book/page-parts";
+import { PHOTO_BOX_ATTRIBUTE } from "@shared/components/photo-book/photo-edges";
+import type { BookSlot, SlotPlace } from "@shared/utils/photo-book";
+import { PRINT_DPI } from "@shared/utils/photo-book-dpi";
+import { type BoxSize, slotSources } from "@shared/utils/photo-book-image";
+import { useSize } from "@shared/utils/use-size";
 
 /** A photo dragged from the drawer or a page, as its file's path. */
 export const BOOK_PHOTO_DRAG_TYPE = "application/x-photo-book-photo";

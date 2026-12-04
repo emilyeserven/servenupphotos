@@ -6,7 +6,7 @@ import { type SocialQueue, scheduledDaysFrom, socialQueue, withPostDays } from "
 import { photosByDay, unsavedFromEdits, withoutUndecided } from "@/lib/social-schedule";
 import { useChangedPhotoFiles, useCombinedData } from "@/stores/combined-data";
 import { useLocalEditsStore } from "@/stores/local-edits";
-import { isoDate } from "@portfolio/lib/dates";
+import { isoDate } from "@shared/utils/dates";
 
 /**
  * The Instagram queue from today as the Instagram page has it: without Undecided photos, with the

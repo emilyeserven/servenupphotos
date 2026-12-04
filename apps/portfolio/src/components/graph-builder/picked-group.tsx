@@ -3,8 +3,8 @@ import { ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { PhotoThumbnailButton } from "@/components/photo-thumbnail";
 import type { PickedGroup } from "@/lib/graph-pick";
-import type { Photo } from "@/lib/photos";
-import { cn } from "@/lib/utils";
+import type { Photo } from "@shared/utils/photos";
+import { cn } from "@shared/utils/utils";
 
 /** How many of a group's photos show before its Show all button. */
 const FIRST_SHOWN = 48;

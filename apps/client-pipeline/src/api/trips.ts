@@ -6,7 +6,7 @@ import { post } from "@/api/request";
 import type { PendingSave } from "@/api/scan-changes";
 import type { TripPoint, TripTransitLine } from "@/api/trip-lines";
 import type { CombinedPhoto } from "@/lib/group-photos";
-import { textOf } from "@portfolio/lib/values";
+import { textOf } from "@shared/utils/values";
 
 /** How a Trip's leg between days was travelled. */
 export type LegMode = "ferry" | "flight" | "train" | "bus" | "car";

@@ -9,7 +9,7 @@ import {
   useTagSave,
 } from "@/components/prune-tags/change-list";
 import { CommitSuccess } from "@/components/update-data-shared";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** How many changes save makes, notes too. */
 function changeCount(save: PruneTags & { notes: unknown[] }): number {

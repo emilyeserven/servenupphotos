@@ -1,6 +1,6 @@
 import { savePhotoBookMutation } from "@/api/photo-books";
 import { useDelayedDraft } from "@/hooks/use-delayed-draft";
-import type { PhotoBook } from "@portfolio/lib/photo-book";
+import type { PhotoBook } from "@shared/utils/photo-book";
 
 /**
  * The book being edited and a function that changes it, each change saved as a change waiting for

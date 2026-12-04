@@ -16,11 +16,11 @@ import { Input } from "@/components/ui/input";
 import { useDropTarget } from "@/hooks/use-drop-target";
 import type { LayoutOption } from "@/lib/photo-book-layout-filter";
 import { cn } from "@/lib/utils";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { isOtherPage } from "@portfolio/lib/photo-book";
-import type { GeneratedKind } from "@portfolio/lib/photo-book-generated";
-import type { BookUnit } from "@portfolio/lib/photo-book-order";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote } from "@shared/components/empty-note";
+import { isOtherPage } from "@shared/utils/photo-book";
+import type { GeneratedKind } from "@shared/utils/photo-book-generated";
+import type { BookUnit } from "@shared/utils/photo-book-order";
+import { count } from "@shared/utils/words";
 
 interface UnitsDrawerProps {
   /** Every page and spread made for the book. */

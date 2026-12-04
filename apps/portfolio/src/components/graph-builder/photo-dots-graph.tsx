@@ -1,10 +1,10 @@
 import { type KeyItem, WithKey } from "@/components/graph-builder/graph-key";
 import { pickedOpacity, useGraphPick } from "@/components/graph-builder/graph-pick-context";
 import { ColumnNames } from "@/components/graph-builder/heatmap-graph";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { seriesColor } from "@/lib/graph-data";
 import type { DotColumn, PhotoDot, PhotoDotsData } from "@/lib/graph-photo-dots";
-import { count } from "@/lib/words";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@shared/components/ui/tooltip";
+import { seriesColor } from "@shared/utils/graph-data";
+import { count } from "@shared/utils/words";
 
 /** How many rows of dots the tallest stack gets, at most, so the graph keeps a height that fits a screen. */
 const MOST_ROWS = 30;

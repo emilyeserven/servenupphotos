@@ -8,7 +8,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { type UsedPostDays } from "@/lib/social-post-dates";
 import { type PostedPhotoFile, postedPhotoFiles } from "@/lib/social-post-days";
 import { useChangedPhotoFiles } from "@/stores/combined-data";
-import { isoDate, parseIsoDate, weekdayDate } from "@portfolio/lib/dates";
+import { isoDate, parseIsoDate, weekdayDate } from "@shared/utils/dates";
 
 /**
  * Every photo file as the app has it now, gallery and in flight alike, with the changes waiting for

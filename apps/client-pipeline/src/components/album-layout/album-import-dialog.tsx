@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { type AlbumImport, type AlbumLayout, readAlbumImport } from "@/lib/album-layout-editor";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface AlbumImportDialogProps {
   album: Group;

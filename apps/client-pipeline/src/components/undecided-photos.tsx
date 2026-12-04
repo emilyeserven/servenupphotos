@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { squareImages } from "@/lib/offline-thumbnails";
 import { UNDECIDED } from "@/lib/photo-fields";
 import { useLocalEditsStore } from "@/stores/local-edits";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** A photo file the Undecided mark is set on. */
 interface MarkedFile {

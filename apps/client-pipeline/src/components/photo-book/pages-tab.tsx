@@ -19,8 +19,8 @@ import { TagButton, TagChips } from "@/components/photo-book/unit-tags";
 import { usePickerLayouts } from "@/components/photo-book/use-picker-layouts";
 import { isHidden, markAlternates } from "@/lib/photo-book-alternates";
 import { cn } from "@/lib/utils";
-import { ScrollButton } from "@portfolio/components/back-to-top-button";
-import { EmptyNote } from "@portfolio/components/empty-note";
+import { ScrollButton } from "@shared/components/back-to-top-button";
+import { EmptyNote } from "@shared/components/empty-note";
 import {
   type PhotoBook,
   firstEmptySlot,
@@ -32,7 +32,7 @@ import {
   type PageLayout,
   renamePage,
   setLayout,
-} from "@portfolio/lib/photo-book";
+} from "@shared/utils/photo-book";
 import {
   type BookUnit,
   addPage,
@@ -50,7 +50,7 @@ import {
   removePage,
   repeatedPhotos,
   setLinkNext,
-} from "@portfolio/lib/photo-book-order";
+} from "@shared/utils/photo-book-order";
 
 /** What the photo drawer says it is for, beside the pages. */
 const DRAWER_HELP =

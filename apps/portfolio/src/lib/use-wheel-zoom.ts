@@ -1,7 +1,7 @@
 import { type RefObject, useCallback, useEffect, useRef, useState } from "react";
 import type { WheelPoint } from "@/lib/color-wheel";
 import { useViewAnimation } from "@/lib/use-view-animation";
-import { clamp } from "@/lib/values";
+import { clamp } from "@shared/utils/values";
 
 /**
  * What part of the color wheel is in view: how far it's zoomed in (1 shows the whole wheel), and

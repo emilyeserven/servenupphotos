@@ -1,14 +1,14 @@
 import type { CSSProperties, ReactNode } from "react";
 import { PrintedPage } from "@/components/book-viewer/printed-page";
-import { BackCoverPage, FrontCoverPage } from "@portfolio/components/photo-book/book-cover";
-import { PageSheet } from "@portfolio/components/photo-book/page-sheet";
-import type { ViewerView } from "@portfolio/lib/book-viewer-views";
-import { type BookPage, pageAspect } from "@portfolio/lib/photo-book";
-import { PORTFOLIO_TITLE_TOP, coverOf } from "@portfolio/lib/photo-book-cover";
-import { pageWidthInches } from "@portfolio/lib/photo-book-dpi";
-import { isInsideCover, isPlaceholder } from "@portfolio/lib/photo-book-order";
-import type { PublishedLook } from "@portfolio/lib/published-book-look";
-import { cn } from "@portfolio/lib/utils";
+import type { ViewerView } from "@/lib/book-viewer-views";
+import type { PublishedLook } from "@/lib/published-book-look";
+import { BackCoverPage, FrontCoverPage } from "@shared/components/photo-book/book-cover";
+import { PageSheet } from "@shared/components/photo-book/page-sheet";
+import { type BookPage, pageAspect } from "@shared/utils/photo-book";
+import { PORTFOLIO_TITLE_TOP, coverOf } from "@shared/utils/photo-book-cover";
+import { pageWidthInches } from "@shared/utils/photo-book-dpi";
+import { isInsideCover, isPlaceholder } from "@shared/utils/photo-book-order";
+import { cn } from "@shared/utils/utils";
 
 /** The tallest a view is drawn: the screen's height, less room for the page's title, the page numbers and the controls. */
 const MAX_HEIGHT = "(100svh - 17rem)";

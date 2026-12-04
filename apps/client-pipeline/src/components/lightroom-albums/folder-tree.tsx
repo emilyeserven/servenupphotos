@@ -15,8 +15,8 @@ import {
 import { folderPaths } from "@/lib/lightroom-tree";
 import { cn } from "@/lib/utils";
 import { useLightroomAlbumsStore } from "@/stores/lightroom-albums";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote } from "@shared/components/empty-note";
+import { count } from "@shared/utils/words";
 
 /** The path that opens and closes the No Parent group, which no real folder can have. */
 const NO_PARENT = "\u0000no-parent";

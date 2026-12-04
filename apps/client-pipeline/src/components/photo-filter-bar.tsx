@@ -17,7 +17,7 @@ import {
 import { editedData } from "@/lib/undecided";
 import { cn } from "@/lib/utils";
 import { useLocalEditsStore } from "@/stores/local-edits";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** A photo file as the filters read it. */
 interface FilteredFile {

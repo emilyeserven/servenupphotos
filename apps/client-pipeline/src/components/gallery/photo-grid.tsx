@@ -27,7 +27,7 @@ import { ReEditMark } from "@/components/re-edit-card";
 import { LikesMark, useLikeCounts } from "@/components/viewer-likes/likes-mark";
 import { useRevealed } from "@/hooks/use-revealed";
 import { cn } from "@/lib/utils";
-import { EmptyNote, NO_PHOTOS_MATCH } from "@portfolio/components/empty-note";
+import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
 
 interface PhotoGridProps {
   /** The base branch the photos were read from, for when there are none. */

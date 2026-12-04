@@ -1,5 +1,10 @@
 import type { ReactNode } from "react";
-import { formatValue, type GraphData, type Measure, type ScatterData } from "@/lib/graph-data";
+import {
+  formatValue,
+  type GraphData,
+  type Measure,
+  type ScatterData,
+} from "@shared/utils/graph-data";
 
 /** A plain table with a header row, scrolling sideways when it's wider than the card. */
 function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
