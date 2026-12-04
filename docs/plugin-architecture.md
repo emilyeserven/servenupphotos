@@ -1,0 +1,30 @@
+# Plugin architecture
+
+The repo is moving to a plugin monorepo: host apps in `apps/`, code every host may use in `shared/`, and features as plugins in `plugins/<plugin-name>/`, each adding to one or more hosts. The `plugin-architecture` skill (`.claude/skills/plugin-architecture/SKILL.md`) holds the folder layout and import rules; this doc says how plugins are loaded.
+
+## Status
+
+Only the conventions exist so far. No `shared/` or `plugins/` folder has been created and no code has moved; the migration lands in a series of pull requests.
+
+## How plugins load
+
+- **be-pipeline (Go):** every Go plugin is compiled into the binary. Its `init()` calls `plugin.Register(...)`, a generated `cmd/api/plugins_gen.go` blank-imports each plugin so that `init()` runs, and the router mounts every registered plugin's routes. This is how Go's own `database/sql` drivers register ([pkg.go.dev](https://pkg.go.dev/database/sql#Register)). Go's runtime `plugin` package is not used: it doesn't run on Windows and needs the exact same build for host and plugin ([pkg.go.dev](https://pkg.go.dev/plugin)).
+- **bff-pipeline (Fastify):** each plugin exports a Fastify plugin, and the host registers them all at startup ([Fastify plugins](https://fastify.dev/docs/latest/Reference/Plugins/)).
+- **client-pipeline:** each plugin exports a small manifest (its id, name and nav entries) and its routes. A switch in the pipeline turns a plugin on or off; only then is its TypeScript loaded. The Go side needs no change, since its routes are always there and check at runtime whether the plugin is on.
+- **portfolio:** a static build, made in Docker. The image reads the plugin config (switched on and off in the pipeline), copies only the `portfolio` and `shared` parts of the plugins that are on, generates the plugin list from what it copied, and builds. The GitHub Pages deploy publishes that build, so a plugin that's off never reaches the site's bundle.
+
+> **Frontend analogy:** the Go side works like a route manifest where every module is imported eagerly instead of with `React.lazy`, and each module pushes itself into a shared registry when its file runs. The generated plugin list is like `routeTree.gen.ts`: a script writes the one file that names every plugin, so no hand-written host code does.
+
+## UI slots
+
+Plugins add to a host's UI only through slots: places in the host's pages marked `<Slot id="gallery.toolbar" />`, each with a unique ID. A script scans the host for those IDs and writes `src/constants/slots.gen.ts`, a `SlotId` type and list that plugins import, so a plugin naming a slot that doesn't exist fails the typecheck. A plugin's manifest lists the components it adds to each slot, and `<Slot>` lazy-loads those of every switched-on plugin, each in its own error boundary.
+
+> **Frontend analogy:** a slot is a named `children` prop the host leaves open, like a layout's `<Outlet />`, except any number of plugins can fill it and the host never imports them.
+
+## Where client-side code goes
+
+Client-side code sits beside the routes that use it: a component, util or constant used by one route (and the routes below it) goes in a `-components/`, `-utils/` or `-constants/` folder in that route's folder, raised to the highest parent route that covers every user. Code used across branches of the route tree goes in the plugin's `shared` part (or, in a host, the host's own `src/` folders), and code used by more than one plugin goes in the root `shared/`.
+
+## Import rules
+
+A host imports only `shared/`; `shared/` imports only itself; a plugin imports hosts, `shared/` and its own plugin. The generated plugin lists are the only host files that name a plugin. Fallow checks this for TypeScript as part of `pnpm check`: `.fallowrc.json` puts `shared/`, each host and each plugin in its own boundary zone, and the generated `plugins.gen.ts` files in a zone of their own that may import plugins. Until the portfolio code the pipeline uses moves to `shared/`, the pipeline may still import the portfolio.

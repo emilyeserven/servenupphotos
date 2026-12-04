@@ -18,5 +18,48 @@
   },
   "health": {
     "ignore": ["apps/*/src/components/ui/**"]
+  },
+  "boundaries": {
+    "zones": [
+      {
+        "name": "plugin-lists",
+        "patterns": ["apps/*/src/**/plugins.gen.ts", "apps/*/src/**/plugins.gen.tsx"]
+      },
+      {
+        "name": "shared",
+        "patterns": ["shared/**"]
+      },
+      {
+        "name": "hosts",
+        "autoDiscover": ["apps"]
+      },
+      {
+        "name": "plugins",
+        "autoDiscover": ["plugins"],
+        "patterns": ["plugins/**"]
+      }
+    ],
+    "rules": [
+      {
+        "from": "plugin-lists",
+        "allow": ["plugins", "hosts", "shared"]
+      },
+      {
+        "from": "shared",
+        "allow": []
+      },
+      {
+        "from": "hosts",
+        "allow": ["shared", "plugin-lists"]
+      },
+      {
+        "from": "hosts/client-pipeline",
+        "allow": ["shared", "plugin-lists", "hosts/portfolio"]
+      },
+      {
+        "from": "plugins",
+        "allow": ["hosts", "shared"]
+      }
+    ]
   }
 }
