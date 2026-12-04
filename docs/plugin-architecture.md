@@ -4,7 +4,9 @@ The repo is moving to a plugin monorepo: host apps in `apps/`, code every host m
 
 ## Status
 
-Only the conventions exist so far. No `shared/` or `plugins/` folder has been created and no code has moved; the migration lands in a series of pull requests.
+The empty frame exists: `shared/` is the `@servenup/shared` workspace package, `plugins/*/*` are workspace packages (each plugin's `be-pipeline` part excepted, which `go.work` at the repo root lists instead), and `pnpm check plugin-layout` (`scripts/checks/plugin-layout.mjs`) checks that `shared/` and every plugin follow the layout. No code has moved into them yet.
+
+> **Frontend analogy:** `go.work` is Go's `pnpm-workspace.yaml`: it lists the Go modules in the repo so they build together from their local folders ([go.dev](https://go.dev/ref/mod#workspaces)).
 
 ## How plugins load
 

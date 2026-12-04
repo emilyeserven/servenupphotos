@@ -1,0 +1,5 @@
+// The Go modules built together: the be-pipeline host and, as they're added, each plugin's
+// be-pipeline part (.claude/skills/plugin-architecture/SKILL.md).
+go 1.26.0
+
+use ./apps/be-pipeline
