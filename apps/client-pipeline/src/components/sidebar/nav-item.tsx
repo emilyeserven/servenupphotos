@@ -2,7 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { ChevronRightIcon } from "lucide-react";
 import { Fragment, useState } from "react";
 import { NavFlyout, SubmenuHeading } from "#components/sidebar/nav-flyout";
-import { isUnder, isWithin, pagePath, type NavPage } from "#components/sidebar/nav-groups";
+import { isWithin, opens, pagePath, type NavPage } from "#components/sidebar/nav-groups";
 import {
   SidebarMenuAction,
   SidebarMenuButton,
@@ -26,11 +26,7 @@ export function NavItem({ page, onNavigate }: NavItemProps) {
   if (!page.children) {
     return (
       <SidebarMenuItem>
-        <SidebarMenuButton
-          asChild
-          isActive={isUnder(pathname, pagePath(page))}
-          tooltip={page.title}
-        >
+        <SidebarMenuButton asChild isActive={opens(pathname, page)} tooltip={page.title}>
           <PageLink page={page} onNavigate={onNavigate} />
         </SidebarMenuButton>
       </SidebarMenuItem>
@@ -95,7 +91,7 @@ function InlineSubmenuItem({
 
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton asChild isActive={isUnder(pathname, pagePath(page))}>
+      <SidebarMenuButton asChild isActive={opens(pathname, page)}>
         <PageLink page={page} onNavigate={onNavigate} />
       </SidebarMenuButton>
       <SubmenuToggle title={page.title} open={open} onToggle={() => setToggled(!open)} />
@@ -141,7 +137,7 @@ function Submenu({ subpages, pathname, onNavigate }: SubmenuProps) {
             </li>
           )}
           <SidebarMenuSubItem>
-            <SidebarMenuSubButton asChild isActive={isUnder(pathname, pagePath(child))}>
+            <SidebarMenuSubButton asChild isActive={opens(pathname, child)}>
               <PageLink page={child} onNavigate={onNavigate} />
             </SidebarMenuSubButton>
           </SidebarMenuSubItem>

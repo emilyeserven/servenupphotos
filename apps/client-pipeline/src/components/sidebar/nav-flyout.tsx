@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { Fragment, type ReactNode, useRef, useState } from "react";
-import { isUnder, pagePath, type NavPage } from "#components/sidebar/nav-groups";
+import { opens, pagePath, type NavPage } from "#components/sidebar/nav-groups";
 import { Popover, PopoverContent } from "#components/ui/popover";
 import { cn } from "#utils/utils";
 
@@ -55,12 +55,12 @@ export function NavFlyout({ page, pathname, trigger }: NavFlyoutProps) {
  * open, so /update-data/colors marks Colors and not Update Data too.
  */
 function activeIn(pathname: string, link: NavPage, parent: NavPage) {
-  if (link !== parent) return isUnder(pathname, pagePath(link));
-  return isUnder(pathname, pagePath(parent)) && !inChildren(pathname, parent);
+  if (link !== parent) return opens(pathname, link);
+  return opens(pathname, parent) && !inChildren(pathname, parent);
 }
 
 function inChildren(pathname: string, page: NavPage) {
-  return (page.children ?? []).some((c) => isUnder(pathname, pagePath(c)));
+  return (page.children ?? []).some((c) => opens(pathname, c));
 }
 
 function FlyoutLink({

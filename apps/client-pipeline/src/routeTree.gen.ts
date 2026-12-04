@@ -36,8 +36,6 @@ import { Route as MetadataGroupsRouteImport } from './routes/metadata-groups'
 import { Route as PhotoBookRouteImport } from './routes/photo-book'
 import { Route as PhotoSetsRouteImport } from './routes/photo-sets'
 import { Route as PlacesRouteImport } from './routes/places'
-import { Route as PrintQueueRouteImport } from './routes/print-queue'
-import { Route as PrintingRouteImport } from './routes/printing'
 import { Route as QuickEditRouteImport } from './routes/quick-edit'
 import { Route as ReEditRouteImport } from './routes/re-edit'
 import { Route as RelatedPhotosRouteImport } from './routes/related-photos'
@@ -51,32 +49,34 @@ import { Route as TimelineLabelsRouteImport } from './routes/timeline-labels'
 import { Route as TripsRouteImport } from './routes/trips'
 import { Route as UpdateDataRouteImport } from './routes/update-data'
 import { Route as ViewerLikesRouteImport } from './routes/viewer-likes'
-import { Route as AlbumsIndexRouteImport } from './routes/albums.index'
-import { Route as AlbumsIdRouteImport } from './routes/albums.$id'
-import { Route as CompareAutogroupRouteImport } from './routes/compare_.autogroup'
-import { Route as GenresIndexRouteImport } from './routes/genres.index'
-import { Route as GenresIdRouteImport } from './routes/genres.$id'
-import { Route as LightroomAlbumsIndexRouteImport } from './routes/lightroom-albums.index'
-import { Route as LightroomAlbumsImportRouteImport } from './routes/lightroom-albums.import'
-import { Route as PhotoBooksIndexRouteImport } from './routes/photo-books.index'
-import { Route as PhotoBooksImportRouteImport } from './routes/photo-books.import'
-import { Route as SettingsStatusRouteImport } from './routes/settings_.status'
-import { Route as TagDataIndexRouteImport } from './routes/tag-data.index'
-import { Route as TagDataSectionRouteImport } from './routes/tag-data.$section'
-import { Route as TagToolsSectionRouteImport } from './routes/tag-tools.$section'
-import { Route as TagsIndexRouteImport } from './routes/tags.index'
-import { Route as TagsIdRouteImport } from './routes/tags.$id'
-import { Route as TripLinesIndexRouteImport } from './routes/trip-lines.index'
-import { Route as UpdateDataIndexRouteImport } from './routes/update-data.index'
-import { Route as UpdateDataSectionRouteImport } from './routes/update-data.$section'
-import { Route as AlbumsIdIndexRouteImport } from './routes/albums.$id.index'
-import { Route as AlbumsIdInfoRouteImport } from './routes/albums.$id.info'
-import { Route as AlbumsIdLayoutRouteImport } from './routes/albums.$id.layout'
-import { Route as PhotoBooksIdIndexRouteImport } from './routes/photo-books.$id.index'
-import { Route as PhotoBooksIdPartRouteImport } from './routes/photo-books.$id.$part'
-import { Route as TripLinesDayIndexRouteImport } from './routes/trip-lines.$day.index'
-import { Route as TripLinesDayPartRouteImport } from './routes/trip-lines.$day.$part'
-import { Route as TripLinesTripsIdRouteImport } from './routes/trip-lines_.trips.$id'
+import { Route as AlbumsDotindexRouteImport } from './routes/albums.index'
+import { Route as AlbumsDotidRouteImport } from './routes/albums.$id'
+import { Route as Compare_DotautogroupRouteImport } from './routes/compare_.autogroup'
+import { Route as GenresDotindexRouteImport } from './routes/genres.index'
+import { Route as GenresDotidRouteImport } from './routes/genres.$id'
+import { Route as LightroomAlbumsDotindexRouteImport } from './routes/lightroom-albums.index'
+import { Route as LightroomAlbumsDotimportRouteImport } from './routes/lightroom-albums.import'
+import { Route as PhotoBooksDotindexRouteImport } from './routes/photo-books.index'
+import { Route as PhotoBooksDotimportRouteImport } from './routes/photo-books.import'
+import { Route as PrintingIndexRouteImport } from './../../../plugins/printing/client-pipeline/src/routes/printing/index'
+import { Route as Settings_DotstatusRouteImport } from './routes/settings_.status'
+import { Route as TagDataDotindexRouteImport } from './routes/tag-data.index'
+import { Route as TagDataDotsectionRouteImport } from './routes/tag-data.$section'
+import { Route as TagToolsDotsectionRouteImport } from './routes/tag-tools.$section'
+import { Route as TagsDotindexRouteImport } from './routes/tags.index'
+import { Route as TagsDotidRouteImport } from './routes/tags.$id'
+import { Route as TripLinesDotindexRouteImport } from './routes/trip-lines.index'
+import { Route as UpdateDataDotindexRouteImport } from './routes/update-data.index'
+import { Route as UpdateDataDotsectionRouteImport } from './routes/update-data.$section'
+import { Route as AlbumsDotidDotindexRouteImport } from './routes/albums.$id.index'
+import { Route as AlbumsDotidDotinfoRouteImport } from './routes/albums.$id.info'
+import { Route as AlbumsDotidDotlayoutRouteImport } from './routes/albums.$id.layout'
+import { Route as PhotoBooksDotidDotindexRouteImport } from './routes/photo-books.$id.index'
+import { Route as PhotoBooksDotidDotpartRouteImport } from './routes/photo-books.$id.$part'
+import { Route as PrintingQueueIndexRouteImport } from './../../../plugins/printing/client-pipeline/src/routes/printing/queue/index'
+import { Route as TripLinesDotdayDotindexRouteImport } from './routes/trip-lines.$day.index'
+import { Route as TripLinesDotdayDotpartRouteImport } from './routes/trip-lines.$day.$part'
+import { Route as TripLines_DottripsDotidRouteImport } from './routes/trip-lines_.trips.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -213,16 +213,6 @@ const PlacesRoute = PlacesRouteImport.update({
   path: '/places',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PrintQueueRoute = PrintQueueRouteImport.update({
-  id: '/print-queue',
-  path: '/print-queue',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrintingRoute = PrintingRouteImport.update({
-  id: '/printing',
-  path: '/printing',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const QuickEditRoute = QuickEditRouteImport.update({
   id: '/quick-edit',
   path: '/quick-edit',
@@ -288,132 +278,143 @@ const ViewerLikesRoute = ViewerLikesRouteImport.update({
   path: '/viewer-likes',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AlbumsIndexRoute = AlbumsIndexRouteImport.update({
+const AlbumsDotindexRoute = AlbumsDotindexRouteImport.update({
   id: '/albums/',
   path: '/albums/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AlbumsIdRoute = AlbumsIdRouteImport.update({
+const AlbumsDotidRoute = AlbumsDotidRouteImport.update({
   id: '/albums/$id',
   path: '/albums/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CompareAutogroupRoute = CompareAutogroupRouteImport.update({
+const Compare_DotautogroupRoute = Compare_DotautogroupRouteImport.update({
   id: '/compare_/autogroup',
   path: '/compare/autogroup',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GenresIndexRoute = GenresIndexRouteImport.update({
+const GenresDotindexRoute = GenresDotindexRouteImport.update({
   id: '/genres/',
   path: '/genres/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GenresIdRoute = GenresIdRouteImport.update({
+const GenresDotidRoute = GenresDotidRouteImport.update({
   id: '/genres/$id',
   path: '/genres/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LightroomAlbumsIndexRoute = LightroomAlbumsIndexRouteImport.update({
+const LightroomAlbumsDotindexRoute = LightroomAlbumsDotindexRouteImport.update({
   id: '/lightroom-albums/',
   path: '/lightroom-albums/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LightroomAlbumsImportRoute = LightroomAlbumsImportRouteImport.update({
-  id: '/lightroom-albums/import',
-  path: '/lightroom-albums/import',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PhotoBooksIndexRoute = PhotoBooksIndexRouteImport.update({
+const LightroomAlbumsDotimportRoute =
+  LightroomAlbumsDotimportRouteImport.update({
+    id: '/lightroom-albums/import',
+    path: '/lightroom-albums/import',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PhotoBooksDotindexRoute = PhotoBooksDotindexRouteImport.update({
   id: '/photo-books/',
   path: '/photo-books/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PhotoBooksImportRoute = PhotoBooksImportRouteImport.update({
+const PhotoBooksDotimportRoute = PhotoBooksDotimportRouteImport.update({
   id: '/photo-books/import',
   path: '/photo-books/import',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SettingsStatusRoute = SettingsStatusRouteImport.update({
+const PrintingIndexRoute = PrintingIndexRouteImport.update({
+  id: '/printing/',
+  path: '/printing/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Settings_DotstatusRoute = Settings_DotstatusRouteImport.update({
   id: '/settings_/status',
   path: '/settings/status',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TagDataIndexRoute = TagDataIndexRouteImport.update({
+const TagDataDotindexRoute = TagDataDotindexRouteImport.update({
   id: '/tag-data/',
   path: '/tag-data/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TagDataSectionRoute = TagDataSectionRouteImport.update({
+const TagDataDotsectionRoute = TagDataDotsectionRouteImport.update({
   id: '/tag-data/$section',
   path: '/tag-data/$section',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TagToolsSectionRoute = TagToolsSectionRouteImport.update({
+const TagToolsDotsectionRoute = TagToolsDotsectionRouteImport.update({
   id: '/tag-tools/$section',
   path: '/tag-tools/$section',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TagsIndexRoute = TagsIndexRouteImport.update({
+const TagsDotindexRoute = TagsDotindexRouteImport.update({
   id: '/tags/',
   path: '/tags/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TagsIdRoute = TagsIdRouteImport.update({
+const TagsDotidRoute = TagsDotidRouteImport.update({
   id: '/tags/$id',
   path: '/tags/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TripLinesIndexRoute = TripLinesIndexRouteImport.update({
+const TripLinesDotindexRoute = TripLinesDotindexRouteImport.update({
   id: '/trip-lines/',
   path: '/trip-lines/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UpdateDataIndexRoute = UpdateDataIndexRouteImport.update({
+const UpdateDataDotindexRoute = UpdateDataDotindexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => UpdateDataRoute,
 } as any)
-const UpdateDataSectionRoute = UpdateDataSectionRouteImport.update({
+const UpdateDataDotsectionRoute = UpdateDataDotsectionRouteImport.update({
   id: '/$section',
   path: '/$section',
   getParentRoute: () => UpdateDataRoute,
 } as any)
-const AlbumsIdIndexRoute = AlbumsIdIndexRouteImport.update({
+const AlbumsDotidDotindexRoute = AlbumsDotidDotindexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AlbumsIdRoute,
+  getParentRoute: () => AlbumsDotidRoute,
 } as any)
-const AlbumsIdInfoRoute = AlbumsIdInfoRouteImport.update({
+const AlbumsDotidDotinfoRoute = AlbumsDotidDotinfoRouteImport.update({
   id: '/info',
   path: '/info',
-  getParentRoute: () => AlbumsIdRoute,
+  getParentRoute: () => AlbumsDotidRoute,
 } as any)
-const AlbumsIdLayoutRoute = AlbumsIdLayoutRouteImport.update({
+const AlbumsDotidDotlayoutRoute = AlbumsDotidDotlayoutRouteImport.update({
   id: '/layout',
   path: '/layout',
-  getParentRoute: () => AlbumsIdRoute,
+  getParentRoute: () => AlbumsDotidRoute,
 } as any)
-const PhotoBooksIdIndexRoute = PhotoBooksIdIndexRouteImport.update({
+const PhotoBooksDotidDotindexRoute = PhotoBooksDotidDotindexRouteImport.update({
   id: '/photo-books/$id/',
   path: '/photo-books/$id/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PhotoBooksIdPartRoute = PhotoBooksIdPartRouteImport.update({
+const PhotoBooksDotidDotpartRoute = PhotoBooksDotidDotpartRouteImport.update({
   id: '/photo-books/$id/$part',
   path: '/photo-books/$id/$part',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TripLinesDayIndexRoute = TripLinesDayIndexRouteImport.update({
+const PrintingQueueIndexRoute = PrintingQueueIndexRouteImport.update({
+  id: '/printing/queue/',
+  path: '/printing/queue/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TripLinesDotdayDotindexRoute = TripLinesDotdayDotindexRouteImport.update({
   id: '/trip-lines/$day/',
   path: '/trip-lines/$day/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TripLinesDayPartRoute = TripLinesDayPartRouteImport.update({
+const TripLinesDotdayDotpartRoute = TripLinesDotdayDotpartRouteImport.update({
   id: '/trip-lines/$day/$part',
   path: '/trip-lines/$day/$part',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TripLinesTripsIdRoute = TripLinesTripsIdRouteImport.update({
+const TripLines_DottripsDotidRoute = TripLines_DottripsDotidRouteImport.update({
   id: '/trip-lines_/trips/$id',
   path: '/trip-lines/trips/$id',
   getParentRoute: () => rootRouteImport,
@@ -447,8 +448,6 @@ export interface FileRoutesByFullPath {
   '/photo-book': typeof PhotoBookRoute
   '/photo-sets': typeof PhotoSetsRoute
   '/places': typeof PlacesRoute
-  '/print-queue': typeof PrintQueueRoute
-  '/printing': typeof PrintingRoute
   '/quick-edit': typeof QuickEditRoute
   '/re-edit': typeof ReEditRoute
   '/related-photos': typeof RelatedPhotosRoute
@@ -462,32 +461,34 @@ export interface FileRoutesByFullPath {
   '/trips': typeof TripsRoute
   '/update-data': typeof UpdateDataRouteWithChildren
   '/viewer-likes': typeof ViewerLikesRoute
-  '/albums/$id': typeof AlbumsIdRouteWithChildren
-  '/compare/autogroup': typeof CompareAutogroupRoute
-  '/genres/$id': typeof GenresIdRoute
-  '/lightroom-albums/import': typeof LightroomAlbumsImportRoute
-  '/photo-books/import': typeof PhotoBooksImportRoute
-  '/settings/status': typeof SettingsStatusRoute
-  '/tag-data/$section': typeof TagDataSectionRoute
-  '/tag-tools/$section': typeof TagToolsSectionRoute
-  '/tags/$id': typeof TagsIdRoute
-  '/update-data/$section': typeof UpdateDataSectionRoute
-  '/albums/': typeof AlbumsIndexRoute
-  '/genres/': typeof GenresIndexRoute
-  '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
-  '/photo-books/': typeof PhotoBooksIndexRoute
-  '/tag-data/': typeof TagDataIndexRoute
-  '/tags/': typeof TagsIndexRoute
-  '/trip-lines/': typeof TripLinesIndexRoute
-  '/update-data/': typeof UpdateDataIndexRoute
-  '/albums/$id/info': typeof AlbumsIdInfoRoute
-  '/albums/$id/layout': typeof AlbumsIdLayoutRoute
-  '/photo-books/$id/$part': typeof PhotoBooksIdPartRoute
-  '/trip-lines/$day/$part': typeof TripLinesDayPartRoute
-  '/trip-lines/trips/$id': typeof TripLinesTripsIdRoute
-  '/albums/$id/': typeof AlbumsIdIndexRoute
-  '/photo-books/$id/': typeof PhotoBooksIdIndexRoute
-  '/trip-lines/$day/': typeof TripLinesDayIndexRoute
+  '/albums/$id': typeof AlbumsDotidRouteWithChildren
+  '/compare/autogroup': typeof Compare_DotautogroupRoute
+  '/genres/$id': typeof GenresDotidRoute
+  '/lightroom-albums/import': typeof LightroomAlbumsDotimportRoute
+  '/photo-books/import': typeof PhotoBooksDotimportRoute
+  '/settings/status': typeof Settings_DotstatusRoute
+  '/tag-data/$section': typeof TagDataDotsectionRoute
+  '/tag-tools/$section': typeof TagToolsDotsectionRoute
+  '/tags/$id': typeof TagsDotidRoute
+  '/update-data/$section': typeof UpdateDataDotsectionRoute
+  '/albums/': typeof AlbumsDotindexRoute
+  '/genres/': typeof GenresDotindexRoute
+  '/lightroom-albums/': typeof LightroomAlbumsDotindexRoute
+  '/photo-books/': typeof PhotoBooksDotindexRoute
+  '/printing/': typeof PrintingIndexRoute
+  '/tag-data/': typeof TagDataDotindexRoute
+  '/tags/': typeof TagsDotindexRoute
+  '/trip-lines/': typeof TripLinesDotindexRoute
+  '/update-data/': typeof UpdateDataDotindexRoute
+  '/albums/$id/info': typeof AlbumsDotidDotinfoRoute
+  '/albums/$id/layout': typeof AlbumsDotidDotlayoutRoute
+  '/photo-books/$id/$part': typeof PhotoBooksDotidDotpartRoute
+  '/trip-lines/$day/$part': typeof TripLinesDotdayDotpartRoute
+  '/trip-lines/trips/$id': typeof TripLines_DottripsDotidRoute
+  '/albums/$id/': typeof AlbumsDotidDotindexRoute
+  '/photo-books/$id/': typeof PhotoBooksDotidDotindexRoute
+  '/printing/queue/': typeof PrintingQueueIndexRoute
+  '/trip-lines/$day/': typeof TripLinesDotdayDotindexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -517,8 +518,6 @@ export interface FileRoutesByTo {
   '/photo-book': typeof PhotoBookRoute
   '/photo-sets': typeof PhotoSetsRoute
   '/places': typeof PlacesRoute
-  '/print-queue': typeof PrintQueueRoute
-  '/printing': typeof PrintingRoute
   '/quick-edit': typeof QuickEditRoute
   '/re-edit': typeof ReEditRoute
   '/related-photos': typeof RelatedPhotosRoute
@@ -531,31 +530,33 @@ export interface FileRoutesByTo {
   '/timeline-labels': typeof TimelineLabelsRoute
   '/trips': typeof TripsRoute
   '/viewer-likes': typeof ViewerLikesRoute
-  '/compare/autogroup': typeof CompareAutogroupRoute
-  '/genres/$id': typeof GenresIdRoute
-  '/lightroom-albums/import': typeof LightroomAlbumsImportRoute
-  '/photo-books/import': typeof PhotoBooksImportRoute
-  '/settings/status': typeof SettingsStatusRoute
-  '/tag-data/$section': typeof TagDataSectionRoute
-  '/tag-tools/$section': typeof TagToolsSectionRoute
-  '/tags/$id': typeof TagsIdRoute
-  '/update-data/$section': typeof UpdateDataSectionRoute
-  '/albums': typeof AlbumsIndexRoute
-  '/genres': typeof GenresIndexRoute
-  '/lightroom-albums': typeof LightroomAlbumsIndexRoute
-  '/photo-books': typeof PhotoBooksIndexRoute
-  '/tag-data': typeof TagDataIndexRoute
-  '/tags': typeof TagsIndexRoute
-  '/trip-lines': typeof TripLinesIndexRoute
-  '/update-data': typeof UpdateDataIndexRoute
-  '/albums/$id/info': typeof AlbumsIdInfoRoute
-  '/albums/$id/layout': typeof AlbumsIdLayoutRoute
-  '/photo-books/$id/$part': typeof PhotoBooksIdPartRoute
-  '/trip-lines/$day/$part': typeof TripLinesDayPartRoute
-  '/trip-lines/trips/$id': typeof TripLinesTripsIdRoute
-  '/albums/$id': typeof AlbumsIdIndexRoute
-  '/photo-books/$id': typeof PhotoBooksIdIndexRoute
-  '/trip-lines/$day': typeof TripLinesDayIndexRoute
+  '/compare/autogroup': typeof Compare_DotautogroupRoute
+  '/genres/$id': typeof GenresDotidRoute
+  '/lightroom-albums/import': typeof LightroomAlbumsDotimportRoute
+  '/photo-books/import': typeof PhotoBooksDotimportRoute
+  '/settings/status': typeof Settings_DotstatusRoute
+  '/tag-data/$section': typeof TagDataDotsectionRoute
+  '/tag-tools/$section': typeof TagToolsDotsectionRoute
+  '/tags/$id': typeof TagsDotidRoute
+  '/update-data/$section': typeof UpdateDataDotsectionRoute
+  '/albums': typeof AlbumsDotindexRoute
+  '/genres': typeof GenresDotindexRoute
+  '/lightroom-albums': typeof LightroomAlbumsDotindexRoute
+  '/photo-books': typeof PhotoBooksDotindexRoute
+  '/printing': typeof PrintingIndexRoute
+  '/tag-data': typeof TagDataDotindexRoute
+  '/tags': typeof TagsDotindexRoute
+  '/trip-lines': typeof TripLinesDotindexRoute
+  '/update-data': typeof UpdateDataDotindexRoute
+  '/albums/$id/info': typeof AlbumsDotidDotinfoRoute
+  '/albums/$id/layout': typeof AlbumsDotidDotlayoutRoute
+  '/photo-books/$id/$part': typeof PhotoBooksDotidDotpartRoute
+  '/trip-lines/$day/$part': typeof TripLinesDotdayDotpartRoute
+  '/trip-lines/trips/$id': typeof TripLines_DottripsDotidRoute
+  '/albums/$id': typeof AlbumsDotidDotindexRoute
+  '/photo-books/$id': typeof PhotoBooksDotidDotindexRoute
+  '/printing/queue': typeof PrintingQueueIndexRoute
+  '/trip-lines/$day': typeof TripLinesDotdayDotindexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -586,8 +587,6 @@ export interface FileRoutesById {
   '/photo-book': typeof PhotoBookRoute
   '/photo-sets': typeof PhotoSetsRoute
   '/places': typeof PlacesRoute
-  '/print-queue': typeof PrintQueueRoute
-  '/printing': typeof PrintingRoute
   '/quick-edit': typeof QuickEditRoute
   '/re-edit': typeof ReEditRoute
   '/related-photos': typeof RelatedPhotosRoute
@@ -601,32 +600,34 @@ export interface FileRoutesById {
   '/trips': typeof TripsRoute
   '/update-data': typeof UpdateDataRouteWithChildren
   '/viewer-likes': typeof ViewerLikesRoute
-  '/albums/$id': typeof AlbumsIdRouteWithChildren
-  '/compare_/autogroup': typeof CompareAutogroupRoute
-  '/genres/$id': typeof GenresIdRoute
-  '/lightroom-albums/import': typeof LightroomAlbumsImportRoute
-  '/photo-books/import': typeof PhotoBooksImportRoute
-  '/settings_/status': typeof SettingsStatusRoute
-  '/tag-data/$section': typeof TagDataSectionRoute
-  '/tag-tools/$section': typeof TagToolsSectionRoute
-  '/tags/$id': typeof TagsIdRoute
-  '/update-data/$section': typeof UpdateDataSectionRoute
-  '/albums/': typeof AlbumsIndexRoute
-  '/genres/': typeof GenresIndexRoute
-  '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
-  '/photo-books/': typeof PhotoBooksIndexRoute
-  '/tag-data/': typeof TagDataIndexRoute
-  '/tags/': typeof TagsIndexRoute
-  '/trip-lines/': typeof TripLinesIndexRoute
-  '/update-data/': typeof UpdateDataIndexRoute
-  '/albums/$id/info': typeof AlbumsIdInfoRoute
-  '/albums/$id/layout': typeof AlbumsIdLayoutRoute
-  '/photo-books/$id/$part': typeof PhotoBooksIdPartRoute
-  '/trip-lines/$day/$part': typeof TripLinesDayPartRoute
-  '/trip-lines_/trips/$id': typeof TripLinesTripsIdRoute
-  '/albums/$id/': typeof AlbumsIdIndexRoute
-  '/photo-books/$id/': typeof PhotoBooksIdIndexRoute
-  '/trip-lines/$day/': typeof TripLinesDayIndexRoute
+  '/albums/$id': typeof AlbumsDotidRouteWithChildren
+  '/compare_/autogroup': typeof Compare_DotautogroupRoute
+  '/genres/$id': typeof GenresDotidRoute
+  '/lightroom-albums/import': typeof LightroomAlbumsDotimportRoute
+  '/photo-books/import': typeof PhotoBooksDotimportRoute
+  '/settings_/status': typeof Settings_DotstatusRoute
+  '/tag-data/$section': typeof TagDataDotsectionRoute
+  '/tag-tools/$section': typeof TagToolsDotsectionRoute
+  '/tags/$id': typeof TagsDotidRoute
+  '/update-data/$section': typeof UpdateDataDotsectionRoute
+  '/albums/': typeof AlbumsDotindexRoute
+  '/genres/': typeof GenresDotindexRoute
+  '/lightroom-albums/': typeof LightroomAlbumsDotindexRoute
+  '/photo-books/': typeof PhotoBooksDotindexRoute
+  '/printing/': typeof PrintingIndexRoute
+  '/tag-data/': typeof TagDataDotindexRoute
+  '/tags/': typeof TagsDotindexRoute
+  '/trip-lines/': typeof TripLinesDotindexRoute
+  '/update-data/': typeof UpdateDataDotindexRoute
+  '/albums/$id/info': typeof AlbumsDotidDotinfoRoute
+  '/albums/$id/layout': typeof AlbumsDotidDotlayoutRoute
+  '/photo-books/$id/$part': typeof PhotoBooksDotidDotpartRoute
+  '/trip-lines/$day/$part': typeof TripLinesDotdayDotpartRoute
+  '/trip-lines_/trips/$id': typeof TripLines_DottripsDotidRoute
+  '/albums/$id/': typeof AlbumsDotidDotindexRoute
+  '/photo-books/$id/': typeof PhotoBooksDotidDotindexRoute
+  '/printing/queue/': typeof PrintingQueueIndexRoute
+  '/trip-lines/$day/': typeof TripLinesDotdayDotindexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -658,8 +659,6 @@ export interface FileRouteTypes {
     | '/photo-book'
     | '/photo-sets'
     | '/places'
-    | '/print-queue'
-    | '/printing'
     | '/quick-edit'
     | '/re-edit'
     | '/related-photos'
@@ -687,6 +686,7 @@ export interface FileRouteTypes {
     | '/genres/'
     | '/lightroom-albums/'
     | '/photo-books/'
+    | '/printing/'
     | '/tag-data/'
     | '/tags/'
     | '/trip-lines/'
@@ -698,6 +698,7 @@ export interface FileRouteTypes {
     | '/trip-lines/trips/$id'
     | '/albums/$id/'
     | '/photo-books/$id/'
+    | '/printing/queue/'
     | '/trip-lines/$day/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -728,8 +729,6 @@ export interface FileRouteTypes {
     | '/photo-book'
     | '/photo-sets'
     | '/places'
-    | '/print-queue'
-    | '/printing'
     | '/quick-edit'
     | '/re-edit'
     | '/related-photos'
@@ -755,6 +754,7 @@ export interface FileRouteTypes {
     | '/genres'
     | '/lightroom-albums'
     | '/photo-books'
+    | '/printing'
     | '/tag-data'
     | '/tags'
     | '/trip-lines'
@@ -766,6 +766,7 @@ export interface FileRouteTypes {
     | '/trip-lines/trips/$id'
     | '/albums/$id'
     | '/photo-books/$id'
+    | '/printing/queue'
     | '/trip-lines/$day'
   id:
     | '__root__'
@@ -796,8 +797,6 @@ export interface FileRouteTypes {
     | '/photo-book'
     | '/photo-sets'
     | '/places'
-    | '/print-queue'
-    | '/printing'
     | '/quick-edit'
     | '/re-edit'
     | '/related-photos'
@@ -825,6 +824,7 @@ export interface FileRouteTypes {
     | '/genres/'
     | '/lightroom-albums/'
     | '/photo-books/'
+    | '/printing/'
     | '/tag-data/'
     | '/tags/'
     | '/trip-lines/'
@@ -836,6 +836,7 @@ export interface FileRouteTypes {
     | '/trip-lines_/trips/$id'
     | '/albums/$id/'
     | '/photo-books/$id/'
+    | '/printing/queue/'
     | '/trip-lines/$day/'
   fileRoutesById: FileRoutesById
 }
@@ -867,8 +868,6 @@ export interface RootRouteChildren {
   PhotoBookRoute: typeof PhotoBookRoute
   PhotoSetsRoute: typeof PhotoSetsRoute
   PlacesRoute: typeof PlacesRoute
-  PrintQueueRoute: typeof PrintQueueRoute
-  PrintingRoute: typeof PrintingRoute
   QuickEditRoute: typeof QuickEditRoute
   ReEditRoute: typeof ReEditRoute
   RelatedPhotosRoute: typeof RelatedPhotosRoute
@@ -882,27 +881,29 @@ export interface RootRouteChildren {
   TripsRoute: typeof TripsRoute
   UpdateDataRoute: typeof UpdateDataRouteWithChildren
   ViewerLikesRoute: typeof ViewerLikesRoute
-  AlbumsIdRoute: typeof AlbumsIdRouteWithChildren
-  CompareAutogroupRoute: typeof CompareAutogroupRoute
-  GenresIdRoute: typeof GenresIdRoute
-  LightroomAlbumsImportRoute: typeof LightroomAlbumsImportRoute
-  PhotoBooksImportRoute: typeof PhotoBooksImportRoute
-  SettingsStatusRoute: typeof SettingsStatusRoute
-  TagDataSectionRoute: typeof TagDataSectionRoute
-  TagToolsSectionRoute: typeof TagToolsSectionRoute
-  TagsIdRoute: typeof TagsIdRoute
-  AlbumsIndexRoute: typeof AlbumsIndexRoute
-  GenresIndexRoute: typeof GenresIndexRoute
-  LightroomAlbumsIndexRoute: typeof LightroomAlbumsIndexRoute
-  PhotoBooksIndexRoute: typeof PhotoBooksIndexRoute
-  TagDataIndexRoute: typeof TagDataIndexRoute
-  TagsIndexRoute: typeof TagsIndexRoute
-  TripLinesIndexRoute: typeof TripLinesIndexRoute
-  PhotoBooksIdPartRoute: typeof PhotoBooksIdPartRoute
-  TripLinesDayPartRoute: typeof TripLinesDayPartRoute
-  TripLinesTripsIdRoute: typeof TripLinesTripsIdRoute
-  PhotoBooksIdIndexRoute: typeof PhotoBooksIdIndexRoute
-  TripLinesDayIndexRoute: typeof TripLinesDayIndexRoute
+  AlbumsDotidRoute: typeof AlbumsDotidRouteWithChildren
+  Compare_DotautogroupRoute: typeof Compare_DotautogroupRoute
+  GenresDotidRoute: typeof GenresDotidRoute
+  LightroomAlbumsDotimportRoute: typeof LightroomAlbumsDotimportRoute
+  PhotoBooksDotimportRoute: typeof PhotoBooksDotimportRoute
+  Settings_DotstatusRoute: typeof Settings_DotstatusRoute
+  TagDataDotsectionRoute: typeof TagDataDotsectionRoute
+  TagToolsDotsectionRoute: typeof TagToolsDotsectionRoute
+  TagsDotidRoute: typeof TagsDotidRoute
+  AlbumsDotindexRoute: typeof AlbumsDotindexRoute
+  GenresDotindexRoute: typeof GenresDotindexRoute
+  LightroomAlbumsDotindexRoute: typeof LightroomAlbumsDotindexRoute
+  PhotoBooksDotindexRoute: typeof PhotoBooksDotindexRoute
+  PrintingIndexRoute: typeof PrintingIndexRoute
+  TagDataDotindexRoute: typeof TagDataDotindexRoute
+  TagsDotindexRoute: typeof TagsDotindexRoute
+  TripLinesDotindexRoute: typeof TripLinesDotindexRoute
+  PhotoBooksDotidDotpartRoute: typeof PhotoBooksDotidDotpartRoute
+  TripLinesDotdayDotpartRoute: typeof TripLinesDotdayDotpartRoute
+  TripLines_DottripsDotidRoute: typeof TripLines_DottripsDotidRoute
+  PhotoBooksDotidDotindexRoute: typeof PhotoBooksDotidDotindexRoute
+  PrintingQueueIndexRoute: typeof PrintingQueueIndexRoute
+  TripLinesDotdayDotindexRoute: typeof TripLinesDotdayDotindexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1096,20 +1097,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlacesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/print-queue': {
-      id: '/print-queue'
-      path: '/print-queue'
-      fullPath: '/print-queue'
-      preLoaderRoute: typeof PrintQueueRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/printing': {
-      id: '/printing'
-      path: '/printing'
-      fullPath: '/printing'
-      preLoaderRoute: typeof PrintingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/quick-edit': {
       id: '/quick-edit'
       path: '/quick-edit'
@@ -1205,215 +1192,229 @@ declare module '@tanstack/react-router' {
       id: '/albums/'
       path: '/albums'
       fullPath: '/albums/'
-      preLoaderRoute: typeof AlbumsIndexRouteImport
+      preLoaderRoute: typeof AlbumsDotindexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/albums/$id': {
       id: '/albums/$id'
       path: '/albums/$id'
       fullPath: '/albums/$id'
-      preLoaderRoute: typeof AlbumsIdRouteImport
+      preLoaderRoute: typeof AlbumsDotidRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/compare_/autogroup': {
       id: '/compare_/autogroup'
       path: '/compare/autogroup'
       fullPath: '/compare/autogroup'
-      preLoaderRoute: typeof CompareAutogroupRouteImport
+      preLoaderRoute: typeof Compare_DotautogroupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/genres/': {
       id: '/genres/'
       path: '/genres'
       fullPath: '/genres/'
-      preLoaderRoute: typeof GenresIndexRouteImport
+      preLoaderRoute: typeof GenresDotindexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/genres/$id': {
       id: '/genres/$id'
       path: '/genres/$id'
       fullPath: '/genres/$id'
-      preLoaderRoute: typeof GenresIdRouteImport
+      preLoaderRoute: typeof GenresDotidRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lightroom-albums/': {
       id: '/lightroom-albums/'
       path: '/lightroom-albums'
       fullPath: '/lightroom-albums/'
-      preLoaderRoute: typeof LightroomAlbumsIndexRouteImport
+      preLoaderRoute: typeof LightroomAlbumsDotindexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lightroom-albums/import': {
       id: '/lightroom-albums/import'
       path: '/lightroom-albums/import'
       fullPath: '/lightroom-albums/import'
-      preLoaderRoute: typeof LightroomAlbumsImportRouteImport
+      preLoaderRoute: typeof LightroomAlbumsDotimportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/photo-books/': {
       id: '/photo-books/'
       path: '/photo-books'
       fullPath: '/photo-books/'
-      preLoaderRoute: typeof PhotoBooksIndexRouteImport
+      preLoaderRoute: typeof PhotoBooksDotindexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/photo-books/import': {
       id: '/photo-books/import'
       path: '/photo-books/import'
       fullPath: '/photo-books/import'
-      preLoaderRoute: typeof PhotoBooksImportRouteImport
+      preLoaderRoute: typeof PhotoBooksDotimportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/printing/': {
+      id: '/printing/'
+      path: '/printing'
+      fullPath: '/printing/'
+      preLoaderRoute: typeof PrintingIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings_/status': {
       id: '/settings_/status'
       path: '/settings/status'
       fullPath: '/settings/status'
-      preLoaderRoute: typeof SettingsStatusRouteImport
+      preLoaderRoute: typeof Settings_DotstatusRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tag-data/': {
       id: '/tag-data/'
       path: '/tag-data'
       fullPath: '/tag-data/'
-      preLoaderRoute: typeof TagDataIndexRouteImport
+      preLoaderRoute: typeof TagDataDotindexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tag-data/$section': {
       id: '/tag-data/$section'
       path: '/tag-data/$section'
       fullPath: '/tag-data/$section'
-      preLoaderRoute: typeof TagDataSectionRouteImport
+      preLoaderRoute: typeof TagDataDotsectionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tag-tools/$section': {
       id: '/tag-tools/$section'
       path: '/tag-tools/$section'
       fullPath: '/tag-tools/$section'
-      preLoaderRoute: typeof TagToolsSectionRouteImport
+      preLoaderRoute: typeof TagToolsDotsectionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tags/': {
       id: '/tags/'
       path: '/tags'
       fullPath: '/tags/'
-      preLoaderRoute: typeof TagsIndexRouteImport
+      preLoaderRoute: typeof TagsDotindexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tags/$id': {
       id: '/tags/$id'
       path: '/tags/$id'
       fullPath: '/tags/$id'
-      preLoaderRoute: typeof TagsIdRouteImport
+      preLoaderRoute: typeof TagsDotidRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trip-lines/': {
       id: '/trip-lines/'
       path: '/trip-lines'
       fullPath: '/trip-lines/'
-      preLoaderRoute: typeof TripLinesIndexRouteImport
+      preLoaderRoute: typeof TripLinesDotindexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/update-data/': {
       id: '/update-data/'
       path: '/'
       fullPath: '/update-data/'
-      preLoaderRoute: typeof UpdateDataIndexRouteImport
+      preLoaderRoute: typeof UpdateDataDotindexRouteImport
       parentRoute: typeof UpdateDataRoute
     }
     '/update-data/$section': {
       id: '/update-data/$section'
       path: '/$section'
       fullPath: '/update-data/$section'
-      preLoaderRoute: typeof UpdateDataSectionRouteImport
+      preLoaderRoute: typeof UpdateDataDotsectionRouteImport
       parentRoute: typeof UpdateDataRoute
     }
     '/albums/$id/': {
       id: '/albums/$id/'
       path: '/'
       fullPath: '/albums/$id/'
-      preLoaderRoute: typeof AlbumsIdIndexRouteImport
-      parentRoute: typeof AlbumsIdRoute
+      preLoaderRoute: typeof AlbumsDotidDotindexRouteImport
+      parentRoute: typeof AlbumsDotidRoute
     }
     '/albums/$id/info': {
       id: '/albums/$id/info'
       path: '/info'
       fullPath: '/albums/$id/info'
-      preLoaderRoute: typeof AlbumsIdInfoRouteImport
-      parentRoute: typeof AlbumsIdRoute
+      preLoaderRoute: typeof AlbumsDotidDotinfoRouteImport
+      parentRoute: typeof AlbumsDotidRoute
     }
     '/albums/$id/layout': {
       id: '/albums/$id/layout'
       path: '/layout'
       fullPath: '/albums/$id/layout'
-      preLoaderRoute: typeof AlbumsIdLayoutRouteImport
-      parentRoute: typeof AlbumsIdRoute
+      preLoaderRoute: typeof AlbumsDotidDotlayoutRouteImport
+      parentRoute: typeof AlbumsDotidRoute
     }
     '/photo-books/$id/': {
       id: '/photo-books/$id/'
       path: '/photo-books/$id'
       fullPath: '/photo-books/$id/'
-      preLoaderRoute: typeof PhotoBooksIdIndexRouteImport
+      preLoaderRoute: typeof PhotoBooksDotidDotindexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/photo-books/$id/$part': {
       id: '/photo-books/$id/$part'
       path: '/photo-books/$id/$part'
       fullPath: '/photo-books/$id/$part'
-      preLoaderRoute: typeof PhotoBooksIdPartRouteImport
+      preLoaderRoute: typeof PhotoBooksDotidDotpartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/printing/queue/': {
+      id: '/printing/queue/'
+      path: '/printing/queue'
+      fullPath: '/printing/queue/'
+      preLoaderRoute: typeof PrintingQueueIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trip-lines/$day/': {
       id: '/trip-lines/$day/'
       path: '/trip-lines/$day'
       fullPath: '/trip-lines/$day/'
-      preLoaderRoute: typeof TripLinesDayIndexRouteImport
+      preLoaderRoute: typeof TripLinesDotdayDotindexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trip-lines/$day/$part': {
       id: '/trip-lines/$day/$part'
       path: '/trip-lines/$day/$part'
       fullPath: '/trip-lines/$day/$part'
-      preLoaderRoute: typeof TripLinesDayPartRouteImport
+      preLoaderRoute: typeof TripLinesDotdayDotpartRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trip-lines_/trips/$id': {
       id: '/trip-lines_/trips/$id'
       path: '/trip-lines/trips/$id'
       fullPath: '/trip-lines/trips/$id'
-      preLoaderRoute: typeof TripLinesTripsIdRouteImport
+      preLoaderRoute: typeof TripLines_DottripsDotidRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
 interface UpdateDataRouteChildren {
-  UpdateDataSectionRoute: typeof UpdateDataSectionRoute
-  UpdateDataIndexRoute: typeof UpdateDataIndexRoute
+  UpdateDataDotsectionRoute: typeof UpdateDataDotsectionRoute
+  UpdateDataDotindexRoute: typeof UpdateDataDotindexRoute
 }
 
 const UpdateDataRouteChildren: UpdateDataRouteChildren = {
-  UpdateDataSectionRoute: UpdateDataSectionRoute,
-  UpdateDataIndexRoute: UpdateDataIndexRoute,
+  UpdateDataDotsectionRoute: UpdateDataDotsectionRoute,
+  UpdateDataDotindexRoute: UpdateDataDotindexRoute,
 }
 
 const UpdateDataRouteWithChildren = UpdateDataRoute._addFileChildren(
   UpdateDataRouteChildren,
 )
 
-interface AlbumsIdRouteChildren {
-  AlbumsIdInfoRoute: typeof AlbumsIdInfoRoute
-  AlbumsIdLayoutRoute: typeof AlbumsIdLayoutRoute
-  AlbumsIdIndexRoute: typeof AlbumsIdIndexRoute
+interface AlbumsDotidRouteChildren {
+  AlbumsDotidDotinfoRoute: typeof AlbumsDotidDotinfoRoute
+  AlbumsDotidDotlayoutRoute: typeof AlbumsDotidDotlayoutRoute
+  AlbumsDotidDotindexRoute: typeof AlbumsDotidDotindexRoute
 }
 
-const AlbumsIdRouteChildren: AlbumsIdRouteChildren = {
-  AlbumsIdInfoRoute: AlbumsIdInfoRoute,
-  AlbumsIdLayoutRoute: AlbumsIdLayoutRoute,
-  AlbumsIdIndexRoute: AlbumsIdIndexRoute,
+const AlbumsDotidRouteChildren: AlbumsDotidRouteChildren = {
+  AlbumsDotidDotinfoRoute: AlbumsDotidDotinfoRoute,
+  AlbumsDotidDotlayoutRoute: AlbumsDotidDotlayoutRoute,
+  AlbumsDotidDotindexRoute: AlbumsDotidDotindexRoute,
 }
 
-const AlbumsIdRouteWithChildren = AlbumsIdRoute._addFileChildren(
-  AlbumsIdRouteChildren,
+const AlbumsDotidRouteWithChildren = AlbumsDotidRoute._addFileChildren(
+  AlbumsDotidRouteChildren,
 )
 
 const rootRouteChildren: RootRouteChildren = {
@@ -1444,8 +1445,6 @@ const rootRouteChildren: RootRouteChildren = {
   PhotoBookRoute: PhotoBookRoute,
   PhotoSetsRoute: PhotoSetsRoute,
   PlacesRoute: PlacesRoute,
-  PrintQueueRoute: PrintQueueRoute,
-  PrintingRoute: PrintingRoute,
   QuickEditRoute: QuickEditRoute,
   ReEditRoute: ReEditRoute,
   RelatedPhotosRoute: RelatedPhotosRoute,
@@ -1459,27 +1458,29 @@ const rootRouteChildren: RootRouteChildren = {
   TripsRoute: TripsRoute,
   UpdateDataRoute: UpdateDataRouteWithChildren,
   ViewerLikesRoute: ViewerLikesRoute,
-  AlbumsIdRoute: AlbumsIdRouteWithChildren,
-  CompareAutogroupRoute: CompareAutogroupRoute,
-  GenresIdRoute: GenresIdRoute,
-  LightroomAlbumsImportRoute: LightroomAlbumsImportRoute,
-  PhotoBooksImportRoute: PhotoBooksImportRoute,
-  SettingsStatusRoute: SettingsStatusRoute,
-  TagDataSectionRoute: TagDataSectionRoute,
-  TagToolsSectionRoute: TagToolsSectionRoute,
-  TagsIdRoute: TagsIdRoute,
-  AlbumsIndexRoute: AlbumsIndexRoute,
-  GenresIndexRoute: GenresIndexRoute,
-  LightroomAlbumsIndexRoute: LightroomAlbumsIndexRoute,
-  PhotoBooksIndexRoute: PhotoBooksIndexRoute,
-  TagDataIndexRoute: TagDataIndexRoute,
-  TagsIndexRoute: TagsIndexRoute,
-  TripLinesIndexRoute: TripLinesIndexRoute,
-  PhotoBooksIdPartRoute: PhotoBooksIdPartRoute,
-  TripLinesDayPartRoute: TripLinesDayPartRoute,
-  TripLinesTripsIdRoute: TripLinesTripsIdRoute,
-  PhotoBooksIdIndexRoute: PhotoBooksIdIndexRoute,
-  TripLinesDayIndexRoute: TripLinesDayIndexRoute,
+  AlbumsDotidRoute: AlbumsDotidRouteWithChildren,
+  Compare_DotautogroupRoute: Compare_DotautogroupRoute,
+  GenresDotidRoute: GenresDotidRoute,
+  LightroomAlbumsDotimportRoute: LightroomAlbumsDotimportRoute,
+  PhotoBooksDotimportRoute: PhotoBooksDotimportRoute,
+  Settings_DotstatusRoute: Settings_DotstatusRoute,
+  TagDataDotsectionRoute: TagDataDotsectionRoute,
+  TagToolsDotsectionRoute: TagToolsDotsectionRoute,
+  TagsDotidRoute: TagsDotidRoute,
+  AlbumsDotindexRoute: AlbumsDotindexRoute,
+  GenresDotindexRoute: GenresDotindexRoute,
+  LightroomAlbumsDotindexRoute: LightroomAlbumsDotindexRoute,
+  PhotoBooksDotindexRoute: PhotoBooksDotindexRoute,
+  PrintingIndexRoute: PrintingIndexRoute,
+  TagDataDotindexRoute: TagDataDotindexRoute,
+  TagsDotindexRoute: TagsDotindexRoute,
+  TripLinesDotindexRoute: TripLinesDotindexRoute,
+  PhotoBooksDotidDotpartRoute: PhotoBooksDotidDotpartRoute,
+  TripLinesDotdayDotpartRoute: TripLinesDotdayDotpartRoute,
+  TripLines_DottripsDotidRoute: TripLines_DottripsDotidRoute,
+  PhotoBooksDotidDotindexRoute: PhotoBooksDotidDotindexRoute,
+  PrintingQueueIndexRoute: PrintingQueueIndexRoute,
+  TripLinesDotdayDotindexRoute: TripLinesDotdayDotindexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

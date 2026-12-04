@@ -1,6 +1,8 @@
 # Printing
 
-The pipeline's **Printing** section in the sidebar, between Publish and Configuration, checks how clear a photo will be printed at a size (**Print Quality**, `/printing`) and lists the photos waiting to be printed (**Print Queue**, `/print-queue`). Their parts are in `apps/client-pipeline/src/components/printing/`, and the math is `utils/print-quality.ts`.
+The Printing plugin (`plugins/printing`) adds the pipeline's **Printing** section at the bottom of the sidebar, which checks how clear a photo will be printed at a size (**Print Quality**, `/printing`) and lists the photos waiting to be printed (**Print Queue**, `/printing/queue`). It's on unless it's switched off in Settings' Plugins card, which takes the section away and turns its pages away with Page not found.
+
+Its pages are in `plugins/printing/client-pipeline/src/routes/printing/`, with the parts both pages use in `-components/` and the math in `-utils/print-quality.ts`, and the Print Queue's own parts under `queue/`. The sidebar section is `src/components/printing-nav.tsx`, added through the `sidebar.nav-end` slot, and the choices kept in this browser are `src/stores/printing.ts`. Its `be-pipeline` part only registers it, so it has a switch; it has no routes of its own, since its pages read the photo data the pipeline already serves ([Plugin architecture](plugin-architecture.md#plugin-pages)).
 
 ## Print size
 
@@ -28,7 +30,7 @@ The ratings follow the usual printing guidance: 300 ppi is the standard for phot
 
 ## Print Queue
 
-One album is the print queue: pick it under **Print queue album**, and every photo in it, or in an album inside it, is listed in the album's order, each with its rating at the chosen size, a link to its check, and an **Original JPEG** button that downloads its original from R2, named after the photo (`DSCF4800.jpg`). The download goes through the pipeline's `GET /api/photos/original?key=…&name=…`, the same route the Instagram Planned page uses (`utils/original-download.ts`), since a browser won't save a file straight from R2's address. A photo whose JSON has no R2 key says so instead.
+One album is the print queue: pick it under **Print queue album**, and every photo in it, or in an album inside it, is listed in the album's order, each with its rating at the chosen size, a link to its check, and an **Original JPEG** button that downloads its original from R2, named after the photo (`DSCF4800.jpg`). The download goes through the pipeline's `GET /api/photos/original?key=…&name=…`, the same route the Instagram Planned page uses (the pipeline's `utils/original-download.ts`), since a browser won't save a file straight from R2's address. A photo whose JSON has no R2 key says so instead.
 
 The **heart** on a photo's corner marks it as one to actually print, out of everything queued; pressing it again takes the mark off. The card says how many of the queue's photos are hearted, and **All** / **Hearted** above the photos shows only the hearted ones. Hearts are kept in this browser under `pipeline-print-picks`, by the photo's file name, so a photo keeps its heart if it leaves the queue album and comes back.
 

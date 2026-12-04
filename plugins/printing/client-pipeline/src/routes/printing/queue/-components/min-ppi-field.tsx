@@ -1,5 +1,5 @@
-import { Input } from "#components/ui/input";
 import { printMinPpi } from "#stores/printing";
+import { Input } from "@servenup/client-pipeline/src/components/ui/input";
 
 /** The print queue's minimum pixels per inch: photos that print below it are grayed out. */
 export function MinPpiField() {

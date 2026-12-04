@@ -1,5 +1,3 @@
-import { Input } from "#components/ui/input";
-import { printChoice } from "#stores/printing";
 import {
   PRESET_SIZES,
   type PrintChoice,
@@ -7,7 +5,9 @@ import {
   type PrintSize,
   type PrintUnit,
   presetOf,
-} from "#utils/print-quality";
+} from "#routes/printing/-utils/print-quality";
+import { printChoice } from "#stores/printing";
+import { Input } from "@servenup/client-pipeline/src/components/ui/input";
 import {
   CONTROL_FRAME,
   controlButtonClass,

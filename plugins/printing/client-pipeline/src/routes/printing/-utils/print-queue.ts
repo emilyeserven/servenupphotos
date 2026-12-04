@@ -1,4 +1,4 @@
-import type { CombinedPhoto } from "#utils/group-photos";
+import type { CombinedPhoto } from "@servenup/client-pipeline/src/utils/group-photos";
 import { textOf } from "@servenup/shared/utils/values";
 
 /** The photo's original file name, which the Printing pages know it by. */

@@ -1,11 +1,17 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { QueueItem } from "#components/printing/queue-item";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { photoKey } from "#routes/printing/-utils/print-queue";
+import { QueueItem } from "#routes/printing/queue/-components/queue-item";
 import { printPicks } from "#stores/printing";
-import type { CombinedPhoto } from "#utils/group-photos";
-import type { BookAlbum } from "#utils/photo-book-album";
-import { photoKey } from "#utils/print-queue";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import type { CombinedPhoto } from "@servenup/client-pipeline/src/utils/group-photos";
+import type { BookAlbum } from "@servenup/client-pipeline/src/utils/photo-book-album";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 import { CONTROL_FRAME, controlButtonClass } from "@servenup/shared/utils/segmented-control";
 import { count } from "@servenup/shared/utils/words";

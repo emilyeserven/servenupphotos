@@ -1,9 +1,9 @@
 import { HeartIcon } from "lucide-react";
+import { photoKey, printPhotoName } from "#routes/printing/-utils/print-queue";
+import { togglePick } from "#routes/printing/queue/-utils/print-picks";
 import { printPicks } from "#stores/printing";
-import type { CombinedPhoto } from "#utils/group-photos";
-import { togglePick } from "#utils/print-picks";
-import { photoKey, printPhotoName } from "#utils/print-queue";
-import { cn } from "#utils/utils";
+import type { CombinedPhoto } from "@servenup/client-pipeline/src/utils/group-photos";
+import { cn } from "@servenup/client-pipeline/src/utils/utils";
 
 /** A heart over a print queue photo's corner that marks it as one to actually print, or unmarks it. */
 export function PrintPickButton({ photo }: { photo: CombinedPhoto }) {

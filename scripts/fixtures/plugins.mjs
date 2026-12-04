@@ -10,13 +10,22 @@ const POST_TO_INSTAGRAM = {
   enabled: true,
 };
 
+/** The Printing plugin, switched on, as GET /api/plugins lists it. */
+const PRINTING = {
+  id: "printing",
+  name: "Printing",
+  description: "Checks how clear a photo prints at a size, and keeps a print queue from one album.",
+  enabled: true,
+};
+
 /** The sample answers for the plugins routes, keyed "METHOD /api/path". */
 export function pluginsFixtures() {
   return {
-    "GET /api/plugins": { plugins: [POST_TO_INSTAGRAM] },
+    "GET /api/plugins": { plugins: [POST_TO_INSTAGRAM, PRINTING] },
     "PUT /api/plugins/post-to-instagram": ({ body }) => ({
       ...POST_TO_INSTAGRAM,
       enabled: Boolean(body?.enabled),
     }),
+    "PUT /api/plugins/printing": ({ body }) => ({ ...PRINTING, enabled: Boolean(body?.enabled) }),
   };
 }
