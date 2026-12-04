@@ -2,9 +2,9 @@ import { ImageOffIcon, XIcon } from "lucide-react";
 import { photoName, squareUrl } from "@/components/group-photo-grid";
 import { MoveArrows } from "@/components/move-arrows";
 import { Button } from "@/components/ui/button";
-import { moved } from "@/lib/album-photo-order";
-import type { CombinedPhoto } from "@/lib/group-photos";
-import { cn } from "@/lib/utils";
+import { moved } from "@/utils/album-photo-order";
+import type { CombinedPhoto } from "@/utils/group-photos";
+import { cn } from "@/utils/utils";
 
 /** A photo's Square Thumbnail, or a placeholder naming its ID when it isn't one of the album's. */
 export function LayoutThumbnail({

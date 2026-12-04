@@ -1,7 +1,7 @@
 import { CircleHelpIcon, Undo2Icon } from "lucide-react";
-import type { PublishedFile } from "@/api/photos";
 import { BulkMarkCard } from "@/components/gallery/bulk-mark-card";
 import { useSetUndecided } from "@/components/undecided-photos";
+import type { PublishedFile } from "@/queries/photos";
 
 interface BulkUndecidedProps {
   files: PublishedFile[];

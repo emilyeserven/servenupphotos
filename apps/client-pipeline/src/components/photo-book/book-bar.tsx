@@ -1,13 +1,13 @@
 import { useMutation } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Trash2Icon } from "lucide-react";
-import { deletePhotoBookMutation, photoBookId, savePhotoBookMutation } from "@/api/photo-books";
 import { NewEntryForm } from "@/components/new-entry-form";
 import { AlbumSelect } from "@/components/photo-book/album-select";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import type { BookAlbum } from "@/lib/photo-book-album";
+import { deletePhotoBookMutation, photoBookId, savePhotoBookMutation } from "@/queries/photo-books";
 import { askFirst } from "@/stores/confirm";
+import type { BookAlbum } from "@/utils/photo-book-album";
 import type { CaptionTemplate } from "@shared/utils/caption-place-form";
 import type { PhotoBook } from "@shared/utils/photo-book";
 

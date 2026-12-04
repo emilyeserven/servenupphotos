@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { AlertCircleIcon, Check } from "lucide-react";
-import { type MapDownload, transitDownloadsQuery } from "@/api/transit";
 import { ErrorNote } from "@/components/error-note";
 import { Spinner } from "@/components/ui/spinner";
+import { type MapDownload, transitDownloadsQuery } from "@/queries/transit";
 import {
   clockText,
   DOWNLOAD_STAGES,
@@ -11,7 +11,7 @@ import {
   downloadTitle,
   sourceText,
   stageState,
-} from "@/lib/map-download";
+} from "@/utils/map-download";
 
 /**
  * The rail and bus maps being downloaded or read while a look-up runs or after it failed (active),

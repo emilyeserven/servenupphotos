@@ -1,8 +1,8 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { RenameForm } from "@/components/rename-prompt";
-import { type BulkPhoto, renamed } from "@/lib/bulk-upload";
-import { jsonNameProblem, uploadNameProblem } from "@/lib/file-name";
 import { useBulkUploadStore } from "@/stores/bulk-upload";
+import { type BulkPhoto, renamed } from "@/utils/bulk-upload";
+import { jsonNameProblem, uploadNameProblem } from "@/utils/file-name";
 
 /** Renaming a photo's file before it's uploaded to R2. */
 const UPLOAD_NAME = {

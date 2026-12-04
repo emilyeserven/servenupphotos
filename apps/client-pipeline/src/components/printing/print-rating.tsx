@@ -1,7 +1,7 @@
-import type { CombinedPhoto } from "@/lib/group-photos";
-import { checkPrint, type PrintCheck, type PrintRating, RATING_TEXT } from "@/lib/print-quality";
-import { cn } from "@/lib/utils";
 import { printChoice } from "@/stores/printing";
+import type { CombinedPhoto } from "@/utils/group-photos";
+import { checkPrint, type PrintCheck, type PrintRating, RATING_TEXT } from "@/utils/print-quality";
+import { cn } from "@/utils/utils";
 import { photoPixels } from "@shared/utils/photo-book-dpi";
 
 /** The colors of each rating's badge: green for excellent through red for poor. */

@@ -1,4 +1,4 @@
-import type { Group, GroupKind, OrganizeResponse } from "@/api/organize";
+import type { Group, GroupKind, OrganizeResponse } from "@/queries/organize";
 
 /** The album, tag or genre a page shows, with every album, tag and genre it was read with. */
 export interface GroupDetailProps {

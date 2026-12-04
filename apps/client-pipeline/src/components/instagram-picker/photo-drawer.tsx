@@ -1,7 +1,5 @@
 import { PanelRightCloseIcon, PanelRightOpenIcon } from "lucide-react";
 import { type DragEvent, type ReactNode, useState } from "react";
-import type { NotStoredPost } from "@/api/not-stored";
-import type { SocialPhoto } from "@/api/publish";
 import {
   DRAWER_DRAG_TYPE,
   InDrawerProvider,
@@ -12,9 +10,11 @@ import { usePickerPhotos } from "@/components/instagram-picker/use-picker-photos
 import { SectionTitle } from "@/components/section-title";
 import { Button } from "@/components/ui/button";
 import { useDropTarget } from "@/hooks/use-drop-target";
-import { longDayFormat } from "@/lib/calendar";
-import { PHOTO_DRAG_TYPE, type Unsaved } from "@/lib/social-schedule";
-import { cn } from "@/lib/utils";
+import type { NotStoredPost } from "@/queries/not-stored";
+import type { SocialPhoto } from "@/queries/publish";
+import { longDayFormat } from "@/utils/calendar";
+import { PHOTO_DRAG_TYPE, type Unsaved } from "@/utils/social-schedule";
+import { cn } from "@/utils/utils";
 import { parseIsoDate } from "@shared/utils/dates";
 
 const STORAGE_KEY = "pipeline-instagram-photo-drawer";

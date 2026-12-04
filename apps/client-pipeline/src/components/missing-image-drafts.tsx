@@ -1,9 +1,9 @@
 import { ArchiveXIcon } from "lucide-react";
-import type { InFlightImages, PublishedFile } from "@/api/photos";
 import { CollapsiblePanel } from "@/components/collapsible-panel";
 import { Button } from "@/components/ui/button";
 import { DraftTile } from "@/components/undecided-photos";
 import { useCompareEdits } from "@/hooks/use-compare-groups";
+import type { InFlightImages, PublishedFile } from "@/queries/photos";
 import { count } from "@shared/utils/words";
 
 /** Whether R2 was searched (or its offline copy read), so a draft missing from `byPath` has no image there. */

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ScaleIcon } from "lucide-react";
-import type { NearDuplicates } from "@/api/near-duplicates";
+import type { NearDuplicates } from "@/queries/near-duplicates";
 import { count } from "@shared/utils/words";
 
 /**

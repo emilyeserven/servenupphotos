@@ -1,6 +1,4 @@
 import { useMemo } from "react";
-import type { CombinedData } from "@/api/photos";
-import type { SocialPhoto } from "@/api/publish";
 import { bookAlbums } from "@/components/photo-book/album-photos";
 import { BlurbSizesField } from "@/components/photo-book/blurb-sizes-field";
 import { BookSettings, DeleteBookButton } from "@/components/photo-book/book-bar";
@@ -13,6 +11,8 @@ import { PortfolioField } from "@/components/photo-book/portfolio-field";
 import { RefreshCaptions } from "@/components/photo-book/refresh-captions";
 import { SizeFields } from "@/components/photo-book/size-fields";
 import { TitlesField } from "@/components/photo-book/titles-field";
+import type { CombinedData } from "@/queries/photos";
+import type { SocialPhoto } from "@/queries/publish";
 import type { CaptionTemplate } from "@shared/utils/caption-place-form";
 import type { PhotoBook } from "@shared/utils/photo-book";
 

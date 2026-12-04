@@ -1,11 +1,11 @@
-import type { SocialPhoto } from "@/api/publish";
 import { useCaptionFor, usePartsFor } from "@/components/photo-book/book-captions";
 import type { PageLook } from "@/components/photo-book/page-actions";
 import { previewLook } from "@/components/photo-book/print-look";
 import { usePlacesIndexFor } from "@/components/photo-book/use-places-index";
-import { pageGuides } from "@/lib/photo-book-guides";
+import type { SocialPhoto } from "@/queries/publish";
 import { printGuides } from "@/stores/photo-book-guides";
 import { printPreview } from "@/stores/photo-book-print-preview";
+import { pageGuides } from "@/utils/photo-book-guides";
 import type { CaptionTemplate } from "@shared/utils/caption-place-form";
 import type { PhotoBook } from "@shared/utils/photo-book";
 import { pageSides } from "@shared/utils/photo-book-order";

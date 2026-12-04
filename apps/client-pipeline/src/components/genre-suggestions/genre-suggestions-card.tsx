@@ -1,13 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import {
-  type GenrePick,
-  type GenrePickWhich,
-  pickGenrePhotosMutation,
-  previewGenreSuggestionsMutation,
-} from "@/api/genre-suggestions";
-import { organizeQuery } from "@/api/organize";
-import { placesQuery, readEntries } from "@/api/places";
 import { CopyPromptButton, PickBar, usePhotoPick } from "@/components/bulk-tagging/pick-controls";
 import { PickedPhotos } from "@/components/bulk-tagging/picked-photos";
 import { ContactSheetsButton, usePickedContactSheets } from "@/components/contact-sheets-button";
@@ -20,7 +12,15 @@ import { GenreReview } from "@/components/genre-suggestions/genre-review";
 import { PasteAnswer } from "@/components/paste-answer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { usePastedAnswer } from "@/hooks/use-pasted-answer";
-import { genrePrompt } from "@/lib/genre-prompt";
+import {
+  type GenrePick,
+  type GenrePickWhich,
+  pickGenrePhotosMutation,
+  previewGenreSuggestionsMutation,
+} from "@/queries/genre-suggestions";
+import { organizeQuery } from "@/queries/organize";
+import { placesQuery, readEntries } from "@/queries/places";
+import { genrePrompt } from "@/utils/genre-prompt";
 import { count } from "@shared/utils/words";
 
 /** How many photos Genre Suggestions picks until another number is chosen: a whole batch. */

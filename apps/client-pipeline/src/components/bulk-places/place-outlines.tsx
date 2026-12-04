@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import { areasQuery } from "@/api/areas";
-import { placeAreaQuery, savePlaceAreaMutation } from "@/api/place-areas";
+import { areasQuery } from "@/queries/areas";
+import { placeAreaQuery, savePlaceAreaMutation } from "@/queries/place-areas";
 import type { Place } from "@shared/utils/place-entries";
 
 /** A new place to fetch the outline of, by the Wikidata item ID the answer gave it. */

@@ -1,13 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { CalendarIcon } from "lucide-react";
 import { useMemo, useState } from "react";
-import { socialCalendarQuery } from "@/api/publish";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { type UsedPostDays } from "@/lib/social-post-dates";
-import { type PostedPhotoFile, postedPhotoFiles } from "@/lib/social-post-days";
+import { socialCalendarQuery } from "@/queries/publish";
 import { useChangedPhotoFiles } from "@/stores/combined-data";
+import { type UsedPostDays } from "@/utils/social-post-dates";
+import { type PostedPhotoFile, postedPhotoFiles } from "@/utils/social-post-days";
 import { isoDate, parseIsoDate, weekdayDate } from "@shared/utils/dates";
 
 /**

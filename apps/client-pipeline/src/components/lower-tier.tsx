@@ -1,11 +1,11 @@
 import { ChevronsDownIcon } from "lucide-react";
 import { SettingsSwitch } from "@/components/settings-switch";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { isLowerTier } from "@/lib/lower-tier";
-import { LOWER_TIER } from "@/lib/photo-fields";
-import { editedData } from "@/lib/undecided";
-import { cn } from "@/lib/utils";
 import { useLocalEditsStore } from "@/stores/local-edits";
+import { isLowerTier } from "@/utils/lower-tier";
+import { LOWER_TIER } from "@/utils/photo-fields";
+import { editedData } from "@/utils/undecided";
+import { cn } from "@/utils/utils";
 
 /** What Lower Tier means, for tooltips and help text. */
 export const LOWER_TIER_HELP =

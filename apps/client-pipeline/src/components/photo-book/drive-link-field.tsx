@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ErrorNote } from "@/components/error-note";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { driveLinkProblem, withDriveLink } from "@/lib/photo-book-drive";
+import { driveLinkProblem, withDriveLink } from "@/utils/photo-book-drive";
 import type { PhotoBook } from "@shared/utils/photo-book";
 
 /**

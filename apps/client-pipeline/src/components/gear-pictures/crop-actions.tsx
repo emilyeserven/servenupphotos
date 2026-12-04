@@ -1,12 +1,12 @@
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
-import { cropGearImageMutation, saveGearMutation } from "@/api/gear";
 import { Busy, SaveNote } from "@/components/entry-buttons";
 import { cropLimits } from "@/components/gear-pictures/crop-limits";
 import { CropZoom } from "@/components/gear-pictures/crop-zoom";
 import type { BulkCrop, CropEntry } from "@/components/gear-pictures/use-bulk-crop";
 import { Button } from "@/components/ui/button";
-import { fitCrop, wholeCrop } from "@/lib/gear-crop";
+import { cropGearImageMutation, saveGearMutation } from "@/queries/gear";
+import { fitCrop, wholeCrop } from "@/utils/gear-crop";
 import type { GearCrop, GearFile } from "@shared/utils/gear-pictures";
 import { count } from "@shared/utils/words";
 

@@ -11,7 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { quickEditTarget } from "@/lib/quick-edit";
+import { quickEditTarget } from "@/utils/quick-edit";
 
 /**
  * The sidebar's Quick Edit button, under Bulk Upload: it opens a modal to paste a link from the

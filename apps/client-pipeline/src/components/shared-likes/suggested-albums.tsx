@@ -1,8 +1,5 @@
 import { getRouteApi } from "@tanstack/react-router";
 import { useState } from "react";
-import { applyAlbumSuggestionsMutation } from "@/api/album-suggestions";
-import { type OrganizeResponse, savedGroups } from "@/api/organize";
-import type { ViewerLikes } from "@/api/viewer-likes";
 import { PickedThumbnail } from "@/components/bulk-tagging/picked-photos";
 import { SaveReviewed, useReviewedSave } from "@/components/bulk-tagging/review-parts";
 import { HideOnPortfolioCheckbox } from "@/components/hide-on-portfolio-checkbox";
@@ -10,7 +7,10 @@ import { Segmented } from "@/components/lightroom-albums/segmented";
 import type { SavedPhoto } from "@/components/saved-photo-picker";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { toggled } from "@/lib/bulk-tags";
+import { applyAlbumSuggestionsMutation } from "@/queries/album-suggestions";
+import { type OrganizeResponse, savedGroups } from "@/queries/organize";
+import type { ViewerLikes } from "@/queries/viewer-likes";
+import { toggled } from "@/utils/bulk-tags";
 import {
   type GroupBy,
   type PhotoFacts,
@@ -21,7 +21,7 @@ import {
   idAsName,
   oneAlbum,
   sharedAlbumsToSave,
-} from "@/lib/shared-likes";
+} from "@/utils/shared-likes";
 import { textOf } from "@shared/utils/values";
 import { count } from "@shared/utils/words";
 

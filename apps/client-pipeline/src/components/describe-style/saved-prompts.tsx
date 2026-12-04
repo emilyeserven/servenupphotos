@@ -5,8 +5,8 @@ import { parseGridFilters } from "@/components/gallery/grid-filters";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { parsePublishedOnly } from "@/lib/style-prompt";
 import { type SavedStylePrompt, useStylePromptsStore } from "@/stores/style-prompts";
+import { parsePublishedOnly } from "@/utils/style-prompt";
 import { count } from "@shared/utils/words";
 
 interface SavedPromptsProps {

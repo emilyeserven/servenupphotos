@@ -12,7 +12,7 @@ import {
   markAlternate,
   pickAlternate,
   showAlternates,
-} from "@/lib/photo-book-alternates";
+} from "@/utils/photo-book-alternates";
 import { type PhotoBook, isOtherPage } from "@shared/utils/photo-book";
 import { type BookUnit, bookUnits } from "@shared/utils/photo-book-order";
 

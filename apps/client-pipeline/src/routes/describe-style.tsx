@@ -3,7 +3,7 @@ import { DescribeStylePage } from "@/components/describe-style/describe-style-pa
 import { parseGridFilters } from "@/components/gallery/grid-filters";
 import { GitHubGate } from "@/components/organize-page";
 import { Page } from "@/components/page";
-import { type DescribeStyleSearch, parsePublishedOnly } from "@/lib/style-prompt";
+import { type DescribeStyleSearch, parsePublishedOnly } from "@/utils/style-prompt";
 
 export const Route = createFileRoute("/describe-style")({
   component: DescribeStyleRoute,

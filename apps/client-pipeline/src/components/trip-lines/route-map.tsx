@@ -8,16 +8,16 @@ import {
 } from "@vis.gl/react-maplibre";
 import { setWorkerUrl } from "maplibre-gl";
 import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
-import type { TripFence, TripPoint, TripSegment, TripVisit } from "@/api/trip-lines";
 import { PipelineCoordinatesMenu } from "@/components/map-coordinates";
-import "maplibre-gl/dist/maplibre-gl.css";
 import { FenceAreas } from "@/components/trip-lines/fence-areas";
+import "maplibre-gl/dist/maplibre-gl.css";
 import { lineFeatures, pointsBounds } from "@/components/trip-lines/route-geometry";
 import { ViaNumber } from "@/components/trip-lines/via-list";
 import { VISIT_ICONS } from "@/components/trip-lines/visit-icons";
-import type { TripPhoto } from "@/lib/trip-days";
-import { fenceCorners } from "@/lib/trip-fences";
-import { cn } from "@/lib/utils";
+import type { TripFence, TripPoint, TripSegment, TripVisit } from "@/queries/trip-lines";
+import type { TripPhoto } from "@/utils/trip-days";
+import { fenceCorners } from "@/utils/trip-fences";
+import { cn } from "@/utils/utils";
 import { MAP_STYLES, tripLinePaint, tripLineStyle, useIsDark } from "@shared/utils/map-theme";
 import { LANE_OFFSET, withLanes } from "@shared/utils/trip-lanes";
 

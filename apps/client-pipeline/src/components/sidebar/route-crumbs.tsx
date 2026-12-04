@@ -1,20 +1,20 @@
 import { useQuery } from "@tanstack/react-query";
 import { type LinkOptions, useParams, useSearch } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { BOOK_PARTS, bookPart } from "@/components/photo-book/book-editor";
+import { PART_LABELS } from "@/components/trip-lines/day-page";
+import { NEW_TRIP_ID } from "@/components/trips/trips-panel";
 import {
   type Group,
   type GroupKind,
   groupLabel,
   type OrganizeResponse,
   organizeQuery,
-} from "@/api/organize";
-import { photoBooks } from "@/api/photo-books";
-import { trips } from "@/api/trips";
-import { BOOK_PARTS, bookPart } from "@/components/photo-book/book-editor";
-import { PART_LABELS } from "@/components/trip-lines/day-page";
-import { NEW_TRIP_ID } from "@/components/trips/trips-panel";
-import { isDayPart } from "@/lib/trip-lines-search";
+} from "@/queries/organize";
+import { photoBooks } from "@/queries/photo-books";
+import { trips } from "@/queries/trips";
 import { useCombinedData } from "@/stores/combined-data";
+import { isDayPart } from "@/utils/trip-lines-search";
 import { weekdayDate } from "@shared/utils/dates";
 
 /** One breadcrumb after the sidebar's pages, such as an album's name. */

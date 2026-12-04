@@ -1,8 +1,10 @@
 import { AnchorIcon } from "lucide-react";
 import { useMemo } from "react";
-import type { SocialPhoto } from "@/api/publish";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import type { SocialPhoto } from "@/queries/publish";
+import { useChangedPhotoFiles } from "@/stores/combined-data";
+import { useLocalEditsStore } from "@/stores/local-edits";
 import {
   ANCHOR_ROW,
   type AnchorPlace,
@@ -11,12 +13,10 @@ import {
   definitiveAnchor,
   nameHolder,
   readAnchorFields,
-} from "@/lib/grid-anchors";
-import { GRID_ANCHOR, GRID_GROUP_NAME } from "@/lib/photo-fields";
-import { currentData } from "@/lib/social-schedule";
-import { cn } from "@/lib/utils";
-import { useChangedPhotoFiles } from "@/stores/combined-data";
-import { useLocalEditsStore } from "@/stores/local-edits";
+} from "@/utils/grid-anchors";
+import { GRID_ANCHOR, GRID_GROUP_NAME } from "@/utils/photo-fields";
+import { currentData } from "@/utils/social-schedule";
+import { cn } from "@/utils/utils";
 
 interface GroupStyle {
   ring: string;

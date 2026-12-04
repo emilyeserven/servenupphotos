@@ -1,7 +1,7 @@
 import { Minus, Plus } from "lucide-react";
 import type { BulkCrop } from "@/components/gear-pictures/use-bulk-crop";
 import { Button } from "@/components/ui/button";
-import { wholeCrop, zoomCrop, zoomOf } from "@/lib/gear-crop";
+import { wholeCrop, zoomCrop, zoomOf } from "@/utils/gear-crop";
 import type { GearCrop } from "@shared/utils/gear-pictures";
 
 /** How much one press of − or + zooms, as a power of two. */

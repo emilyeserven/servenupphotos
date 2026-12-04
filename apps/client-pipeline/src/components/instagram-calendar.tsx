@@ -1,7 +1,5 @@
 import { ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
-import type { NotStoredPost } from "@/api/not-stored";
-import type { SocialCalendar, SocialPhoto } from "@/api/publish";
 import { WeeksSelect, useCalendarWeeks } from "@/components/calendar-weeks";
 import { ErrorNote } from "@/components/error-note";
 import { AnchorOutline, GridAnchorControls, useGridAnchors } from "@/components/grid-anchor";
@@ -27,12 +25,16 @@ import { PhotoFiles } from "@/components/photo-files";
 import { SectionTitle } from "@/components/section-title";
 import { Button } from "@/components/ui/button";
 import { useDropTarget } from "@/hooks/use-drop-target";
-import { calendarDays, dayFormat, longDayFormat } from "@/lib/calendar";
-import { isDraft, useUntitledDrafts } from "@/lib/drafts";
-import type { AnchorPlace } from "@/lib/grid-anchors";
-import { notStoredPath, withNotStoredDays } from "@/lib/not-stored";
-import { PUBLISH_DATE } from "@/lib/photo-fields";
-import { type DayPost, instagramPostsByDay } from "@/lib/social-post-days";
+import type { NotStoredPost } from "@/queries/not-stored";
+import type { SocialCalendar, SocialPhoto } from "@/queries/publish";
+import { useChangedPhotoFiles } from "@/stores/combined-data";
+import { useLocalEditsStore } from "@/stores/local-edits";
+import { calendarDays, dayFormat, longDayFormat } from "@/utils/calendar";
+import { isDraft, useUntitledDrafts } from "@/utils/drafts";
+import type { AnchorPlace } from "@/utils/grid-anchors";
+import { notStoredPath, withNotStoredDays } from "@/utils/not-stored";
+import { PUBLISH_DATE } from "@/utils/photo-fields";
+import { type DayPost, instagramPostsByDay } from "@/utils/social-post-days";
 import {
   PHOTO_DRAG_TYPE,
   type Unsaved,
@@ -43,10 +45,8 @@ import {
   photosByDay,
   unsavedFromEdits,
   withoutUndecided,
-} from "@/lib/social-schedule";
-import { cn } from "@/lib/utils";
-import { useChangedPhotoFiles } from "@/stores/combined-data";
-import { useLocalEditsStore } from "@/stores/local-edits";
+} from "@/utils/social-schedule";
+import { cn } from "@/utils/utils";
 import { isoDate, parseIsoDate } from "@shared/utils/dates";
 import { count } from "@shared/utils/words";
 

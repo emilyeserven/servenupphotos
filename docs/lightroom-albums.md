@@ -25,7 +25,7 @@ In the tree, a folder opens and closes from its name, which shows how many album
 
 ## Changing an album's parent
 
-Each album in the tree has a **Parent** select under its stage: **No parent**, every folder there is, or **New folder…**, which opens a dialog asking for a path such as `Travel/Korea` and makes the folders it needs (`moveAlbum` in `lib/lightroom-tree.ts`). A folder that already has something with the album's name refuses the move with a message, under the select or in the dialog. Folders a move leaves empty stay, as they do in Lightroom.
+Each album in the tree has a **Parent** select under its stage: **No parent**, every folder there is, or **New folder…**, which opens a dialog asking for a path such as `Travel/Korea` and makes the folders it needs (`moveAlbum` in `utils/lightroom-tree.ts`). A folder that already has something with the album's name refuses the move with a message, under the select or in the dialog. Folders a move leaves empty stay, as they do in Lightroom.
 
 A moved album read from Lightroom keeps where Lightroom has it as `lightroomPath`. A new import matches it by that path, so it keeps its stage and notes and stays where you moved it, unless the import already has something at the moved path. Moving it back to where Lightroom has it drops `lightroomPath`.
 
@@ -33,7 +33,7 @@ A moved album read from Lightroom keeps where Lightroom has it as `lightroomPath
 
 ## Adding albums by hand
 
-**Add album**, on the Albums card, adds an album the LLM missed or one not made in Lightroom yet. Its form uses the pipeline's shared fields, each with an (i) beside its title saying how to fill it in: the **Name**, the **Folder** (a single-value combobox: pick a folder that's there, or type a new path such as `Travel/Japan` and choose **Make a new folder**, which makes the folders it needs; leave it empty for the top), **Photos at first** and **Photos now** (see [Photo counts](#photo-counts)), and an **Available offline in Lightroom** checkbox. It can't share a path with a folder or album already there. It's marked **Added by hand** and saved with `"manual": true`, so importing a new list keeps it (`lib/lightroom-tree.ts`). With no list yet, adding an album starts one.
+**Add album**, on the Albums card, adds an album the LLM missed or one not made in Lightroom yet. Its form uses the pipeline's shared fields, each with an (i) beside its title saying how to fill it in: the **Name**, the **Folder** (a single-value combobox: pick a folder that's there, or type a new path such as `Travel/Japan` and choose **Make a new folder**, which makes the folders it needs; leave it empty for the top), **Photos at first** and **Photos now** (see [Photo counts](#photo-counts)), and an **Available offline in Lightroom** checkbox. It can't share a path with a folder or album already there. It's marked **Added by hand** and saved with `"manual": true`, so importing a new list keeps it (`utils/lightroom-tree.ts`). With no list yet, adding an album starts one.
 
 ## Photo counts
 
@@ -47,11 +47,11 @@ Every album has a **Remove** button (a bin on the board's cards, shown while the
 
 ## Deleting folders
 
-Every folder in the tree has a bin on the right of its row, shown while the pointer is over the row (and always on a touch screen or when it has keyboard focus), that deletes it, with every folder and album inside it (`removeFolder` in `lib/lightroom-tree.ts`). It asks first, saying how many albums go with it, counted in the whole list even while a search shows fewer. Like a removed album, albums read from Lightroom come back the next time you import a list that still has them, so delete the folder in Lightroom too; the question says so when the folder holds any. The _No Parent_ group isn't a folder and has no bin.
+Every folder in the tree has a bin on the right of its row, shown while the pointer is over the row (and always on a touch screen or when it has keyboard focus), that deletes it, with every folder and album inside it (`removeFolder` in `utils/lightroom-tree.ts`). It asks first, saying how many albums go with it, counted in the whole list even while a search shows fewer. Like a removed album, albums read from Lightroom come back the next time you import a list that still has them, so delete the folder in Lightroom too; the question says so when the folder holds any. The _No Parent_ group isn't a folder and has no bin.
 
 ## Searching
 
-The **Search** box above the tree or board shows only the albums with the typed text in their name, their folder path or their notes, ignoring case (`lib/lightroom-filter.ts`). In the tree, every folder with a match shows open while you search, without changing which folders are remembered as closed, and the stage buttons count only the albums that match. Searching works with the stage buttons, so "busan" and **Editing** shows the Busan albums being edited.
+The **Search** box above the tree or board shows only the albums with the typed text in their name, their folder path or their notes, ignoring case (`utils/lightroom-filter.ts`). In the tree, every folder with a match shows open while you search, without changing which folders are remembered as closed, and the stage buttons count only the albums that match. Searching works with the stage buttons, so "busan" and **Editing** shows the Busan albums being edited.
 
 ## Stages and notes
 
@@ -64,7 +64,7 @@ A list saved before the board's lanes is read again when the page opens: **Culli
 
 ## Next up
 
-Once there's a list, a **Next up** panel at the top of the page suggests 3 albums to work on **Overall** and 3 at each stage (Cull Round 1 to Re-editing, then No stage), leaving out albums that are Done or that Lightroom shows with 0 photos (an album whose count wasn't read stays in) (`lib/lightroom-next-up.ts`):
+Once there's a list, a **Next up** panel at the top of the page suggests 3 albums to work on **Overall** and 3 at each stage (Cull Round 1 to Re-editing, then No stage), leaving out albums that are Done or that Lightroom shows with 0 photos (an album whose count wasn't read stays in) (`utils/lightroom-next-up.ts`):
 
 - **Overall** puts the albums furthest along first, so an album you've started gets finished before a new one begins, and the ones with no stage last.
 - At the same stage, and in each stage's list, the album with fewer photos comes first, as the quicker one to finish. Albums whose photo count wasn't read go after the ones with a count.

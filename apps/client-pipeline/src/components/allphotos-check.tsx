@@ -2,12 +2,12 @@ import { type UseQueryResult, useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { CircleAlertIcon, TriangleAlertIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { type AllPhotosCheck, type PhotoIdentity, pullRequestCheckQuery } from "@/api/photos";
 import { JsonCodeBlock } from "@/components/json-code-block";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
-import { allPhotosCheck } from "@/lib/combined";
+import { type AllPhotosCheck, type PhotoIdentity, pullRequestCheckQuery } from "@/queries/photos";
 import { useCombinedData } from "@/stores/combined-data";
+import { allPhotosCheck } from "@/utils/combined";
 import { isObject } from "@shared/utils/values";
 
 interface AllPhotosGateProps {

@@ -26,6 +26,6 @@ Each change is saved shortly after the last one as a change waiting for Commit (
 { "id": "brussels-walk", "name": "Brussels walk", "photos": [297, 298, 299, 300] }
 ```
 
-`photos` are the photos' IDs, in order. Commit combines the files into `sets/SETS.json`, which the portfolio reads (`lib/photo-sets.ts`); `pnpm photos:local` makes `SETS.local.json` from them like the other kinds.
+`photos` are the photos' IDs, in order. Commit combines the files into `sets/SETS.json`, which the portfolio reads (`utils/photo-sets.ts`); `pnpm photos:local` makes `SETS.local.json` from them like the other kinds.
 
 The backend saves and removes them with `PUT /api/sets/{id}` and `DELETE /api/sets/{id}` (`internal/github/photosets.go`), checking the name, that each photo ID is listed once, and that no photo is in another set.

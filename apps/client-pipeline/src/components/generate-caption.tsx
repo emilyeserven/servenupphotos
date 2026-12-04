@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { WandSparklesIcon } from "lucide-react";
 import { useState } from "react";
-import { captionTemplates } from "@/api/captions";
 import { Button } from "@/components/ui/button";
-import { parseHashtags, type SocialPostDraft } from "@/lib/social-posts";
+import { captionTemplates } from "@/queries/captions";
 import { useCombinedData } from "@/stores/combined-data";
 import { askFirst } from "@/stores/confirm";
+import { parseHashtags, type SocialPostDraft } from "@/utils/social-posts";
 import { defaultCaptionTemplate } from "@shared/utils/caption-place-form";
 import { fillTemplate } from "@shared/utils/caption-place-form";
 import { plainCaption } from "@shared/utils/caption-styles";

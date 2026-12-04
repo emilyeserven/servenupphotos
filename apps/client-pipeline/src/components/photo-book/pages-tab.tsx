@@ -1,6 +1,4 @@
 import { useMemo, useRef, useState } from "react";
-import type { CombinedData } from "@/api/photos";
-import type { SocialPhoto } from "@/api/publish";
 import { AddPageButton } from "@/components/photo-book/add-page-button";
 import { AlternatesControl } from "@/components/photo-book/alternates-control";
 import { BookOrderControls } from "@/components/photo-book/book-order-controls";
@@ -17,8 +15,10 @@ import { PagesViewToggle } from "@/components/photo-book/pages-view-toggle";
 import { ShowHiddenToggle } from "@/components/photo-book/show-hidden-toggle";
 import { TagButton, TagChips } from "@/components/photo-book/unit-tags";
 import { usePickerLayouts } from "@/components/photo-book/use-picker-layouts";
-import { isHidden, markAlternates } from "@/lib/photo-book-alternates";
-import { cn } from "@/lib/utils";
+import type { CombinedData } from "@/queries/photos";
+import type { SocialPhoto } from "@/queries/publish";
+import { isHidden, markAlternates } from "@/utils/photo-book-alternates";
+import { cn } from "@/utils/utils";
 import { ScrollButton } from "@shared/components/back-to-top-button";
 import { EmptyNote } from "@shared/components/empty-note";
 import {

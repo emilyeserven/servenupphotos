@@ -1,12 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { CheckIcon, DownloadIcon } from "lucide-react";
 import { useState } from "react";
-import {
-  albumDescendants,
-  type Group,
-  organizeQuery,
-  setAlbumLayoutMutation,
-} from "@/api/organize";
 import { AlbumImportDialog } from "@/components/album-layout/album-import-dialog";
 import { CoverPicker } from "@/components/album-layout/cover-picker";
 import { LayoutPreview } from "@/components/album-layout/layout-preview";
@@ -25,15 +19,21 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import { WaitingForCommit } from "@/components/waiting-for-commit";
 import {
+  albumDescendants,
+  type Group,
+  organizeQuery,
+  setAlbumLayoutMutation,
+} from "@/queries/organize";
+import {
   type AlbumLayout,
   albumExportText,
   downloadFile,
   emptyRow,
   sameLayout,
   savedLayout,
-} from "@/lib/album-layout-editor";
-import { albumPhotoOrder, photoId } from "@/lib/album-photo-order";
-import type { CombinedPhoto } from "@/lib/group-photos";
+} from "@/utils/album-layout-editor";
+import { albumPhotoOrder, photoId } from "@/utils/album-photo-order";
+import type { CombinedPhoto } from "@/utils/group-photos";
 
 /**
  * An album's cover photos and its rows of photos with Markdown text above and below each, as the

@@ -4,7 +4,7 @@ import type { Matcher } from "react-day-picker";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/utils";
 import { isoDate, parseIsoDate, weekdayDate } from "@shared/utils/dates";
 
 /** The years the month and year menus offer: from 1970 to ten years from now. */

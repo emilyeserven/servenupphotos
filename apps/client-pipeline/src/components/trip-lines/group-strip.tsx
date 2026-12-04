@@ -1,6 +1,5 @@
 import { ChevronDown, ChevronRight, Eye, EyeOff, Merge, Plus, Shuffle } from "lucide-react";
 import { useState } from "react";
-import type { TripVisit } from "@/api/trip-lines";
 import { BreakSpots } from "@/components/trip-lines/break-spots";
 import { GroupAreaButton } from "@/components/trip-lines/group-area-button";
 import { PhotoStrip } from "@/components/trip-lines/photo-strip";
@@ -10,13 +9,19 @@ import type { StripVia } from "@/components/trip-lines/via-list";
 import { VisitInsert } from "@/components/trip-lines/visit-insert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { insertChoices, insertedVisit, withGapKeepingStops, withStopWay } from "@/lib/stop-insert";
-import type { TripPhoto } from "@/lib/trip-days";
-import type { Gap, GapDraft } from "@/lib/trip-gaps";
-import { type PhotoGroup, photoGroups, withGroupName, withGroupStart } from "@/lib/trip-groups";
-import { firstStops, movedVisit, placedVisit, visitsAfter } from "@/lib/trip-visits";
-import { isWandered, withWandered } from "@/lib/trip-wander";
-import { cn } from "@/lib/utils";
+import type { TripVisit } from "@/queries/trip-lines";
+import {
+  insertChoices,
+  insertedVisit,
+  withGapKeepingStops,
+  withStopWay,
+} from "@/utils/stop-insert";
+import type { TripPhoto } from "@/utils/trip-days";
+import type { Gap, GapDraft } from "@/utils/trip-gaps";
+import { type PhotoGroup, photoGroups, withGroupName, withGroupStart } from "@/utils/trip-groups";
+import { firstStops, movedVisit, placedVisit, visitsAfter } from "@/utils/trip-visits";
+import { isWandered, withWandered } from "@/utils/trip-wander";
+import { cn } from "@/utils/utils";
 
 interface GroupStripProps {
   photos: TripPhoto[];

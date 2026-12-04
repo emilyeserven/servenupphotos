@@ -40,7 +40,7 @@ export default defineConfig({
           {
             paths: [
               {
-                name: "@/lib/pasted-json",
+                name: "@/utils/pasted-json",
                 importNames: ["parsePastedJson"],
                 message:
                   "Read a pasted LLM answer with readPastedObject or readPastedList, so every answer box finds the JSON and says the same thing when it can't (.claude/rules/pasted-llm-answers.md).",
@@ -59,8 +59,8 @@ export default defineConfig({
     },
     {
       files: [
-        "apps/client-pipeline/src/api/viewer-likes.ts",
-        "apps/client-pipeline/src/lib/pasted-json.test.ts",
+        "apps/client-pipeline/src/queries/viewer-likes.ts",
+        "apps/client-pipeline/src/utils/pasted-json.test.ts",
       ],
       rules: {
         "no-restricted-imports": "off",

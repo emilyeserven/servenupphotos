@@ -1,14 +1,14 @@
 import { useState } from "react";
+import { EntryEditorButtons } from "@/components/entry-buttons";
+import { NameAndOrder, whyNotPreset } from "@/components/graph-presets/editor-parts";
+import { GroupSettings } from "@/components/graph-presets/group-settings";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   deletePresetMutation,
   lastOrder,
   newPresetId,
   savePresetMutation,
-} from "@/api/graph-presets";
-import { EntryEditorButtons } from "@/components/entry-buttons";
-import { NameAndOrder, whyNotPreset } from "@/components/graph-presets/editor-parts";
-import { GroupSettings } from "@/components/graph-presets/group-settings";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+} from "@/queries/graph-presets";
 import type { GraphPresetFile } from "@shared/utils/graph-presets";
 
 interface GroupEditorProps {

@@ -1,14 +1,14 @@
 import { useSearch } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { photoBooks } from "@/api/photo-books";
-import type { InFlightFileRead } from "@/api/photos";
-import { type ViewerLikes, viewerLikes } from "@/api/viewer-likes";
 import { Card, CardContent } from "@/components/ui/card";
-import type { CombinedPhoto } from "@/lib/group-photos";
-import { readEntries } from "@/lib/smart-album-photos";
-import { editedData } from "@/lib/undecided";
+import { photoBooks } from "@/queries/photo-books";
+import type { InFlightFileRead } from "@/queries/photos";
+import { type ViewerLikes, viewerLikes } from "@/queries/viewer-likes";
 import { useCombinedData } from "@/stores/combined-data";
 import { type LocalEdit, useLocalEditsStore } from "@/stores/local-edits";
+import type { CombinedPhoto } from "@/utils/group-photos";
+import { readEntries } from "@/utils/smart-album-photos";
+import { editedData } from "@/utils/undecided";
 import { CameraFilterBar } from "@shared/components/camera-filters";
 import { ScriptDisplayProvider } from "@shared/components/script-display-provider";
 import {

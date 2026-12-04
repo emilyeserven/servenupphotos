@@ -55,7 +55,7 @@ Once a photo's faces are pixelated, the Photo page's **Square Thumbnail** card s
 
 ## Pixelated versions are shown in place of the original
 
-Wherever the pipeline shows a photo large, it shows its largest pixelated version once there is one, and the original only before that (`shownImageUrl` in `lib/face-json.ts`): the Gallery's and Compare's full-size view, the In Flight page's photo, and Trip Lines' casual photos. Squares and small tiles already come from the versions. The face editor itself still draws on the original, since it needs every face to place the areas. The portfolio only ever shows versions.
+Wherever the pipeline shows a photo large, it shows its largest pixelated version once there is one, and the original only before that (`shownImageUrl` in `utils/face-json.ts`): the Gallery's and Compare's full-size view, the In Flight page's photo, and Trip Lines' casual photos. Squares and small tiles already come from the versions. The face editor itself still draws on the original, since it needs every face to place the areas. The portfolio only ever shows versions.
 
 ## Replace image keeps the faces hidden
 

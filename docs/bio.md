@@ -46,4 +46,4 @@ The bio is one file, `bio/bio.json`, and **Commit** combines it into `bio/ALLBIO
 - **`text`** is the bio in Markdown, up to 20,000 characters.
 - **`photos`** are in the order the bio shows them, up to 200. Each has either **`photo`**, a portfolio photo's file path, or **`portrait`**, a self-portrait: the links of its two versions, the large one's **`width`** and **`height`** in pixels, and its **`alt`** text (up to 1000 characters, or `""`). A photo can be on the bio once.
 
-`apps/client-pipeline/src/lib/bio.ts` makes the changes (`addPortrait`, `moveBioPhoto`, …), `apps/be-pipeline/internal/github/bio.go` checks and saves the file, and `apps/be-pipeline/internal/storage/bio.go` makes the self-portraits' versions.
+`apps/client-pipeline/src/utils/bio.ts` makes the changes (`addPortrait`, `moveBioPhoto`, …), `apps/be-pipeline/internal/github/bio.go` checks and saves the file, and `apps/be-pipeline/internal/storage/bio.go` makes the self-portraits' versions.

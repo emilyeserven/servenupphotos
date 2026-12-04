@@ -25,7 +25,7 @@ A full sheet is 1496 × 1398 pixels: 6 columns and 5 rows of 240-pixel tiles. Th
 - `storage.UploadContactSheets` puts the sheets in R2 at `contact-sheets/<time>-<random>/sheet-01.jpg`, a new folder every time, so an old link never shows a newer sheet. They need the public URL in Settings, like every other link a prompt uses: the pipeline is reached over Tailscale, so an LLM can't open anything the pipeline serves itself.
 - It can take a few minutes for hundreds of photos, so the BFF waits up to 5 minutes for it ([BFF timeouts](bff-timeouts.md)).
 
-The prompt text is in `lib/contact-sheets.ts`; the button and the hook that keeps the sheets with their photos are in `components/contact-sheets-button.tsx`.
+The prompt text is in `utils/contact-sheets.ts`; the button and the hook that keeps the sheets with their photos are in `components/contact-sheets-button.tsx`.
 
 ## Deleting them after a day
 

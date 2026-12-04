@@ -1,6 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { StarIcon } from "lucide-react";
+import { ErrorNote } from "@/components/error-note";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   type Group,
   type GroupKind,
@@ -8,11 +11,8 @@ import {
   groupLabel,
   organizeQuery,
   setTagFavoritesMutation,
-} from "@/api/organize";
-import { ErrorNote } from "@/components/error-note";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+} from "@/queries/organize";
+import { cn } from "@/utils/utils";
 import { EmptyNote } from "@shared/components/empty-note";
 
 /** Saves whether tags are favorites, reading the tags again after. */

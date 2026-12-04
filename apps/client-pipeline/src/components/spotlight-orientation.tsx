@@ -1,5 +1,5 @@
-import type { SpotlightOrientation } from "@/api/organize";
 import { Button } from "@/components/ui/button";
+import type { SpotlightOrientation } from "@/queries/organize";
 
 /** The choices for which photos a spotlight spot puts first, with what each does. */
 const CHOICES: { value: SpotlightOrientation; label: string; hint: string }[] = [

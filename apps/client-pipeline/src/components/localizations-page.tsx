@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import type { LocalizationRow } from "@/lib/place-seeds";
+import type { LocalizationRow } from "@/utils/place-seeds";
 import { EmptyNote } from "@shared/components/empty-note";
 import type { LocalizationType } from "@shared/utils/place-entries";
 

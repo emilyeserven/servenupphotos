@@ -15,7 +15,7 @@ The Gallery, Photos in Flight, its Undecided queue, the drafts lists and the alb
 
 Other pages preview photos from the offline copy too:
 
-- **Square tiles**: album and tag pages, the album layout editor and its pickers, Reorder, the Instagram calendar and its picker, the saved-photo picker, Bulk Tagging's and Album Suggestions' picked photos, and Bulk Places' review show the Square Thumbnail, or else the Small version, from the offline copy (`tileImageUrl`, `offlineImageUrl` in `lib/offline-thumbnails.ts`).
+- **Square tiles**: album and tag pages, the album layout editor and its pickers, Reorder, the Instagram calendar and its picker, the saved-photo picker, Bulk Tagging's and Album Suggestions' picked photos, and Bulk Places' review show the Square Thumbnail, or else the Small version, from the offline copy (`tileImageUrl`, `offlineImageUrl` in `utils/offline-thumbnails.ts`).
 - **Larger images**: Photos in Flight's photo, the Site Spotlight preview and every lightbox still load the full or Medium image from R2, and switch to the Small version from the offline copy when it doesn't load (`FallbackImage` with `offlineSmallUrl`), so they show something offline instead of a broken image.
 
 Pages that work on R2 itself (Explore Bucket, Manage Sizes, uploading, and the Photo page's crop editor, which needs the original) still need the internet.

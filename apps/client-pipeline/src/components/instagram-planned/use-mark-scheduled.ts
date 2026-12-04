@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { socialCalendarQuery } from "@/api/publish";
-import { type PlannedPhoto, withScheduled } from "@/lib/instagram-planned";
-import { socialPostsToSave } from "@/lib/social-posts";
+import { socialCalendarQuery } from "@/queries/publish";
 import { useLocalEditsStore } from "@/stores/local-edits";
+import { type PlannedPhoto, withScheduled } from "@/utils/instagram-planned";
+import { socialPostsToSave } from "@/utils/social-posts";
 
 /** The photo last marked scheduled, with its `socialPosts` from before, so it can be undone. */
 interface Marked {

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { CopyPromptButton } from "@/components/bulk-tagging/pick-controls";
 import { Segmented } from "@/components/lightroom-albums/segmented";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { type LightroomCapture, lightroomAlbumsPrompts } from "@/lib/lightroom-albums";
+import { type LightroomCapture, lightroomAlbumsPrompts } from "@/utils/lightroom-albums";
 
 const CAPTURES: { value: LightroomCapture; label: string }[] = [
   { value: "screenshots", label: "Screenshots" },

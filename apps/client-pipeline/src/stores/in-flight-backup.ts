@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import type { InFlightWork } from "@/api/backup";
+import type { InFlightWork } from "@/queries/backup";
 
 interface InFlightBackupState {
   /**

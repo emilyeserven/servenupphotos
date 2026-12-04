@@ -2,10 +2,10 @@ import { DownloadOriginalButton } from "@/components/printing/download-original-
 import { PrintPhotoTile } from "@/components/printing/print-photo-tile";
 import { PrintPickButton } from "@/components/printing/print-pick-button";
 import { usePrintCheck } from "@/components/printing/print-rating";
-import type { CombinedPhoto } from "@/lib/group-photos";
-import { belowMinimum } from "@/lib/print-quality";
-import { cn } from "@/lib/utils";
 import { printMinPpi } from "@/stores/printing";
+import type { CombinedPhoto } from "@/utils/group-photos";
+import { belowMinimum } from "@/utils/print-quality";
+import { cn } from "@/utils/utils";
 
 /**
  * One photo in the print queue: its tile with its rating, its heart to pick it for printing, and its

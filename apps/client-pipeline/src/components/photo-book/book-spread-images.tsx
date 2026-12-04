@@ -2,16 +2,16 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { ImagesIcon } from "lucide-react";
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import { bookPdfProgressQuery, spreadImagesMutation } from "@/api/photo-books";
 import { ErrorNote } from "@/components/error-note";
 import { drawnPages, settle } from "@/components/photo-book/book-pdf";
 import { SpreadSheets, drawnSheet } from "@/components/photo-book/book-spread-image";
 import type { PageLook } from "@/components/photo-book/page-actions";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { downloadBlob } from "@/lib/download-blob";
-import { pdfProgressText } from "@/lib/photo-book-pdf";
-import { SPREAD_ROOT_ID, spreadImageName } from "@/lib/photo-book-spread-image";
+import { bookPdfProgressQuery, spreadImagesMutation } from "@/queries/photo-books";
+import { downloadBlob } from "@/utils/download-blob";
+import { pdfProgressText } from "@/utils/photo-book-pdf";
+import { SPREAD_ROOT_ID, spreadImageName } from "@/utils/photo-book-spread-image";
 import type { PhotoBook } from "@shared/utils/photo-book";
 import {
   type BookUnit,

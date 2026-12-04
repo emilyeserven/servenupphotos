@@ -1,8 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Trash2Icon } from "lucide-react";
 import { useState } from "react";
-import { deleteContactSheetsMutation } from "@/api/contact-sheets";
-import { type BucketImage, bucketImagesQuery } from "@/api/photos";
 import { ErrorNote } from "@/components/error-note";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,7 +12,9 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
-import { type ContactSheetSet, contactSheetSets } from "@/lib/contact-sheets";
+import { deleteContactSheetsMutation } from "@/queries/contact-sheets";
+import { type BucketImage, bucketImagesQuery } from "@/queries/photos";
+import { type ContactSheetSet, contactSheetSets } from "@/utils/contact-sheets";
 import { dateTimeText } from "@shared/utils/dates";
 import { count } from "@shared/utils/words";
 

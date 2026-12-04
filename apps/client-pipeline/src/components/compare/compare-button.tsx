@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ScaleIcon, XIcon } from "lucide-react";
 import { useState } from "react";
-import type { InFlightFileRead } from "@/api/photos";
 import { IconToolButton } from "@/components/icon-tool-button";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,10 +12,11 @@ import {
 } from "@/components/ui/dialog";
 import { SingleCombobox } from "@/components/ui/single-combobox";
 import { useCompareEdits, useCompareGroups } from "@/hooks/use-compare-groups";
-import { canCompare, compareGroupOf } from "@/lib/compare-groups";
-import { editedData } from "@/lib/undecided";
-import { cn } from "@/lib/utils";
+import type { InFlightFileRead } from "@/queries/photos";
 import { useLocalEditsStore } from "@/stores/local-edits";
+import { canCompare, compareGroupOf } from "@/utils/compare-groups";
+import { editedData } from "@/utils/undecided";
+import { cn } from "@/utils/utils";
 import { count } from "@shared/utils/words";
 
 /** The compare group the file is in with its local edits made, or undefined when it's in none. */

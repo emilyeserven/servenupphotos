@@ -12,9 +12,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { photoId } from "@/lib/album-photo-order";
-import type { CombinedPhoto } from "@/lib/group-photos";
-import { cn } from "@/lib/utils";
+import { photoId } from "@/utils/album-photo-order";
+import type { CombinedPhoto } from "@/utils/group-photos";
+import { cn } from "@/utils/utils";
 import { count } from "@shared/utils/words";
 
 interface PhotoPickDialogProps {

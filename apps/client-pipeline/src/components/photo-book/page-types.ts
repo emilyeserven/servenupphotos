@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import type { SocialPhoto } from "@/api/publish";
-import type { PageGuides } from "@/lib/photo-book-guides";
+import type { SocialPhoto } from "@/queries/publish";
+import type { PageGuides } from "@/utils/photo-book-guides";
 import { pageName } from "@shared/components/photo-book/page-parts";
 import type { CustomLayout, BookPage as Page, PageSide, SlotPlace } from "@shared/utils/photo-book";
 import type { GeneratedPage } from "@shared/utils/photo-book-generated";

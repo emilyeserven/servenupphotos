@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import type { PastedAnswer } from "@/hooks/use-pasted-answer";
-import { canReview } from "@/lib/pasted-json";
+import { canReview } from "@/utils/pasted-json";
 
 interface PasteAnswerProps {
   /** The box's state, from `usePastedAnswer`. */

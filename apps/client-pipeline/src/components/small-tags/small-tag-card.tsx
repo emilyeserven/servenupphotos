@@ -1,5 +1,4 @@
 import { useState } from "react";
-import type { TagLibraryExport } from "@/api/tag-library";
 import { ErrorNote } from "@/components/error-note";
 import { AddToPhotos } from "@/components/small-tags/add-to-photos";
 import type { SaveChange } from "@/components/small-tags/page";
@@ -7,7 +6,8 @@ import { type PhotosById, TaggedPhotos } from "@/components/small-tags/small-pho
 import { RemoveTag, RenameTag } from "@/components/small-tags/tag-actions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { SmallTag } from "@/lib/small-tags";
+import type { TagLibraryExport } from "@/queries/tag-library";
+import type { SmallTag } from "@/utils/small-tags";
 import { count } from "@shared/utils/words";
 
 /** What can be done to a small tag, one at a time. */

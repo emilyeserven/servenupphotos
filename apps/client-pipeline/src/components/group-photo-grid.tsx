@@ -1,20 +1,20 @@
 import { Link } from "@tanstack/react-router";
 import { ImageOffIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import type { GroupKind } from "@/api/organize";
 import { ImageLightbox } from "@/components/image-lightbox";
 import { QueryResult } from "@/components/query-result";
-import { albumPhotoOrder } from "@/lib/album-photo-order";
+import type { GroupKind } from "@/queries/organize";
+import { useCombinedData } from "@/stores/combined-data";
+import { albumPhotoOrder } from "@/utils/album-photo-order";
 import {
   type CombinedPhoto,
   currentPhotos,
   photoImage,
   photoIn,
   photoText,
-} from "@/lib/group-photos";
-import { squareImages, tileImageUrl } from "@/lib/offline-thumbnails";
-import { FILE, TITLE } from "@/lib/photo-fields";
-import { useCombinedData } from "@/stores/combined-data";
+} from "@/utils/group-photos";
+import { squareImages, tileImageUrl } from "@/utils/offline-thumbnails";
+import { FILE, TITLE } from "@/utils/photo-fields";
 import { EmptyNote } from "@shared/components/empty-note";
 
 /** ALLPHOTOS.json from the combined data store, and its photos listing any of ids under kind. */

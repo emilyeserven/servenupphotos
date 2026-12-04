@@ -2,18 +2,23 @@ import { type UseMutationResult, useMutation, useQuery } from "@tanstack/react-q
 import { Link } from "@tanstack/react-router";
 import { CheckIcon, SaveIcon, TriangleAlertIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { suggestedNameOf } from "@/api/errors";
-import type { SanitizedExif } from "@/api/exif";
-import type { PhotoGroups } from "@/api/organize";
-import { type PhotoData, type PublishResult, publishPhotoMutation } from "@/api/photos";
-import { type SettingsResponse, dataFolder, githubIsSetUp, settingsQuery } from "@/api/settings";
 import { ErrorNote } from "@/components/error-note";
 import { FloatingFlyout } from "@/components/floating-flyout";
 import { PublishSuccess } from "@/components/github-save";
 import { RenameForm } from "@/components/rename-prompt";
 import { Spinner } from "@/components/ui/spinner";
-import { jsonFileName, jsonNameProblem } from "@/lib/file-name";
-import { photoData } from "@/lib/photo-data";
+import { suggestedNameOf } from "@/queries/errors";
+import type { SanitizedExif } from "@/queries/exif";
+import type { PhotoGroups } from "@/queries/organize";
+import { type PhotoData, type PublishResult, publishPhotoMutation } from "@/queries/photos";
+import {
+  type SettingsResponse,
+  dataFolder,
+  githubIsSetUp,
+  settingsQuery,
+} from "@/queries/settings";
+import { jsonFileName, jsonNameProblem } from "@/utils/file-name";
+import { photoData } from "@/utils/photo-data";
 
 type Publish = UseMutationResult<PublishResult, Error, PhotoData>;
 

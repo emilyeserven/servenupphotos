@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
-import type { TripLeg } from "@/api/trips";
 import { LegRow } from "@/components/trips/leg-row";
 import { Button } from "@/components/ui/button";
-import type { TripDay } from "@/lib/trip-days";
+import type { TripLeg } from "@/queries/trips";
+import type { TripDay } from "@/utils/trip-days";
 import { weekdayDate } from "@shared/utils/dates";
 
 /** How a leg's mode reads in a sentence, such as "Flight". */

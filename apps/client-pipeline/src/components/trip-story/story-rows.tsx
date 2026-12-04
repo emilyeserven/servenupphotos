@@ -10,7 +10,7 @@ import {
   type StoryItem,
   storyRows,
   withItem,
-} from "@/lib/trip-story";
+} from "@/utils/trip-story";
 
 interface StoryRowsProps {
   draft: StoryDraft;

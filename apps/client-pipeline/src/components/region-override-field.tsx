@@ -1,8 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import { placesQuery, readEntries } from "@/api/places";
 import type { ComboboxOption } from "@/components/ui/combobox";
 import { SingleCombobox } from "@/components/ui/single-combobox";
-import { locationNames } from "@/lib/location-names";
+import { placesQuery, readEntries } from "@/queries/places";
+import { useCombinedData } from "@/stores/combined-data";
+import { locationNames } from "@/utils/location-names";
 import {
   type CityRow,
   type CountryRow,
@@ -10,9 +11,8 @@ import {
   cityRows,
   countryRows,
   stateRows,
-} from "@/lib/place-cities";
-import { shownPhotos } from "@/lib/place-seeds";
-import { useCombinedData } from "@/stores/combined-data";
+} from "@/utils/place-cities";
+import { shownPhotos } from "@/utils/place-seeds";
 import { count } from "@shared/utils/words";
 
 /** How a city, state or country is known: from places, or else inferred from photos, or else only added. */

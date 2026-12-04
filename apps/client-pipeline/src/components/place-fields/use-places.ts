@@ -1,9 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { cacheSavedEntry, placesQuery, readEntries, savePlaceMutation } from "@/api/places";
 import { type ComboboxOption } from "@/components/ui/combobox";
-import { inferredOptions, inferredPlaces } from "@/lib/inferred-places";
-import { shownPhotos } from "@/lib/place-seeds";
+import { cacheSavedEntry, placesQuery, readEntries, savePlaceMutation } from "@/queries/places";
 import { useCombinedData } from "@/stores/combined-data";
+import { inferredOptions, inferredPlaces } from "@/utils/inferred-places";
+import { shownPhotos } from "@/utils/place-seeds";
 import { entryId } from "@shared/utils/entry-ids";
 import { type Localization, localizationId, type Place } from "@shared/utils/place-entries";
 

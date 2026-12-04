@@ -1,5 +1,5 @@
-import { type CloudflareResponse, cloudflareFailureOf } from "@/api/errors";
 import { CopyTextButton } from "@/components/copy-text";
+import { type CloudflareResponse, cloudflareFailureOf } from "@/queries/errors";
 
 /**
  * Cloudflare's answer to the R2 request behind error, for looking up a failure its plain-language

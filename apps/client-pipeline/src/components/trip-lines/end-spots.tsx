@@ -1,8 +1,8 @@
 import { X } from "lucide-react";
-import type { TripPoint } from "@/api/trip-lines";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import type { BreakPick } from "@/lib/break-ends";
+import type { TripPoint } from "@/queries/trip-lines";
+import type { BreakPick } from "@/utils/break-ends";
 
 /** Which of the day's spots with no photo, the start or the end, the map is waiting to have picked. */
 export type EndKey = "start" | "end";

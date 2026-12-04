@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { Search } from "lucide-react";
 import { useState } from "react";
-import { type Area, areasQuery } from "@/api/areas";
 import { ErrorNote } from "@/components/error-note";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { type Area, areasQuery } from "@/queries/areas";
 import { EmptyNote } from "@shared/components/empty-note";
 
 /** Finds an area on OpenStreetMap by name or Wikidata ID, and adds the one picked. */

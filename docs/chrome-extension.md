@@ -6,7 +6,7 @@ A small Chrome extension whose toolbar button, on any page of the portfolio, ope
 
 **Settings** (`/settings`) has an **Edit in Pipeline (Chrome extension)** card with **Download extension** and the steps to install it: unzip, open `chrome://extensions`, turn on **Developer mode**, **Load unpacked** and pick the `servenup-edit-in-pipeline` folder, then pin it. To update it, replace the folder's files and click the extension's reload arrow.
 
-The zip is made in the page (`lib/chrome-extension.ts`, zipped by `lib/zip.ts`) for the pipeline at the page's own address (`location.origin`), which is written into the extension's `background.js`. So it works however the pipeline is opened, including over plain HTTP on `localhost` or a local network address: the download is a `blob:` link, and nothing in it needs HTTPS (no `crypto.subtle` or clipboard). Opening the pipeline at another address means downloading the extension again.
+The zip is made in the page (`utils/chrome-extension.ts`, zipped by `utils/zip.ts`) for the pipeline at the page's own address (`location.origin`), which is written into the extension's `background.js`. So it works however the pipeline is opened, including over plain HTTP on `localhost` or a local network address: the download is a `blob:` link, and nothing in it needs HTTPS (no `crypto.subtle` or clipboard). Opening the pipeline at another address means downloading the extension again.
 
 > **Frontend analogy:** it's like a "Download config" button that builds a JSON file with `new Blob()` and `URL.createObjectURL()` instead of fetching one from the server, with the app's own URL filled in.
 

@@ -1,7 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { type ReactNode, useMemo, useState } from "react";
-import type { CombinedData } from "@/api/photos";
-import type { SocialPhoto } from "@/api/publish";
 import { PhotoDrawerToggle } from "@/components/instagram-picker/photo-drawer";
 import { useBookTemplate } from "@/components/photo-book/book-captions";
 import { BookTab } from "@/components/photo-book/book-tab";
@@ -14,7 +12,9 @@ import { PagesTab } from "@/components/photo-book/pages-tab";
 import { useBookLook } from "@/components/photo-book/use-book-look";
 import { usePhotoBookDraft } from "@/components/photo-book/use-photo-book";
 import { SaveState } from "@/components/save-state";
-import { cn } from "@/lib/utils";
+import type { CombinedData } from "@/queries/photos";
+import type { SocialPhoto } from "@/queries/publish";
+import { cn } from "@/utils/utils";
 import type { PhotoBook } from "@shared/utils/photo-book";
 
 /**

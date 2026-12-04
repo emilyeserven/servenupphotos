@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { NO_FOCUS, type SocialFocus } from "@/lib/social-focus";
+import { NO_FOCUS, type SocialFocus } from "@/utils/social-focus";
 
 interface SocialFocusState {
   /** The filters the Instagram calendar's photo picker starts with. */

@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import type { TripLine } from "@/api/trip-lines";
 import { LinePreview } from "@/components/trip-lines/line-preview";
-import type { TripDay } from "@/lib/trip-days";
-import { type DayFilter, useTripLinesSearch } from "@/lib/trip-lines-search";
-import { cn } from "@/lib/utils";
+import type { TripLine } from "@/queries/trip-lines";
+import type { TripDay } from "@/utils/trip-days";
+import { type DayFilter, useTripLinesSearch } from "@/utils/trip-lines-search";
+import { cn } from "@/utils/utils";
 import { EmptyNote } from "@shared/components/empty-note";
 import { weekdayDate } from "@shared/utils/dates";
 import { count } from "@shared/utils/words";

@@ -12,9 +12,9 @@ import { FaceBoxOverlay } from "@/components/face-pixelation/face-box-overlay";
 import { type PreviewZoom, usePreviewZoom } from "@/components/face-pixelation/use-preview-zoom";
 import { ZoomControls } from "@/components/face-pixelation/zoom-controls";
 import { ReadingNote } from "@/components/query-result";
-import type { Size } from "@/lib/crop";
-import { type FaceBox, type Point, drawnBox, isBigEnough } from "@/lib/face-boxes";
-import { cn } from "@/lib/utils";
+import type { Size } from "@/utils/crop";
+import { type FaceBox, type Point, drawnBox, isBigEnough } from "@/utils/face-boxes";
+import { cn } from "@/utils/utils";
 
 /**
  * The photo at src, once loaded. It's loaded without CORS, which is enough to draw it on a canvas:

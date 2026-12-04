@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/utils";
 
 /** How big a section title is: a part of a card or panel, or a section of a page. */
 type SectionTitleSize = "sm" | "lg";

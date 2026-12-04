@@ -1,14 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { LocateFixedIcon, LocateIcon, LocateOffIcon, MapPinIcon, XIcon } from "lucide-react";
-import type { PublishedFile } from "@/api/photos";
-import { placesQuery, readEntries } from "@/api/places";
 import { FilterToggle, type ToggleChoices } from "@/components/photo-filter-bar";
-import type { CombinedPhoto } from "@/lib/group-photos";
-import { type PhotoGpsSource, photoGpsSource } from "@/lib/photo-map";
-import { editedData } from "@/lib/undecided";
-import { cn } from "@/lib/utils";
+import type { PublishedFile } from "@/queries/photos";
+import { placesQuery, readEntries } from "@/queries/places";
 import { type LocalEdit, useLocalEditsStore } from "@/stores/local-edits";
+import type { CombinedPhoto } from "@/utils/group-photos";
+import { type PhotoGpsSource, photoGpsSource } from "@/utils/photo-map";
+import { editedData } from "@/utils/undecided";
+import { cn } from "@/utils/utils";
 import { type Place, savedPlaces } from "@shared/utils/place-entries";
 
 /**

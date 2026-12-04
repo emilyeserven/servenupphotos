@@ -2,7 +2,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { useEffect } from "react";
 import { DatePicker } from "@/components/date-picker";
 import { Button } from "@/components/ui/button";
-import { arrowStep, shiftDay } from "@/lib/social-feed";
+import { arrowStep, shiftDay } from "@/utils/social-feed";
 
 interface FeedDayPickerProps {
   /** The day the Social Feed preview shows, as YYYY-MM-DD. */

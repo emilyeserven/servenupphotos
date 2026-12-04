@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
-import { regenerateVersionsMutation } from "@/api/versions";
 import type { PhotoJson } from "@/components/edit-in-flight/photo-json";
-import { facesFromJson, facesToReapply, withReappliedFaces } from "@/lib/face-json";
+import { regenerateVersionsMutation } from "@/queries/versions";
+import { facesFromJson, facesToReapply, withReappliedFaces } from "@/utils/face-json";
 
 /**
  * Pixelating a photo's saved faces again after Replace image uploads its new original: when the new

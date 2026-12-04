@@ -1,10 +1,10 @@
 import { useState } from "react";
-import type { TagLibraryPhotoInfo } from "@/api/tag-library";
 import { PickablePhoto } from "@/components/small-tags/small-photos";
 import type { ActionProps } from "@/components/small-tags/small-tag-card";
 import { Input } from "@/components/ui/input";
 import { SaveButton } from "@/components/update-data-shared";
-import { type SmallTag, emptyLibrary } from "@/lib/small-tags";
+import type { TagLibraryPhotoInfo } from "@/queries/tag-library";
+import { type SmallTag, emptyLibrary } from "@/utils/small-tags";
 import { count } from "@shared/utils/words";
 
 /** How many photos the picker shows at once. */

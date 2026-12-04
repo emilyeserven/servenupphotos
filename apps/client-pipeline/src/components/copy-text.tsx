@@ -10,7 +10,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
-import { copyFromBox, copyText, isTouchOnly, selectAll } from "@/lib/copy-text";
+import { copyFromBox, copyText, isTouchOnly, selectAll } from "@/utils/copy-text";
 
 interface CopyTextOptions {
   /** The modal's title when the text is shown, such as "The tag prompt". */

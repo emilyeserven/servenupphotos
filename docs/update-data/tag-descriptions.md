@@ -2,7 +2,7 @@
 
 **Tag descriptions** writes descriptions for the tags that have none (an empty or missing `description`), with one LLM prompt for a batch of them. The batch is the first tags without a description by ID; **Tags per batch** sets its size (25 at first, 1 to 50), **Skip these N** moves on to the next ones without saving, and **Start over** brings the skipped ones back. Everything it reads is already in the app: the tags from `GET /api/organize`, and the photos from the [combined data store](../combined-data-store.md), with the changes waiting for Commit.
 
-**Copy the description prompt** (`lib/tag-description-prompt.ts`) lists each tag by its ID with what's known of it: its parent tag and the tags under it, how many photos have it, the three countries they're most often from, and the six tags most often beside it, so the LLM can tell which meaning a word has. It asks for one short lowercase phrase per tag, saying which culture a cultural term comes from, and shows up to 8 tags that have descriptions as examples of the style. The answer is JSON:
+**Copy the description prompt** (`utils/tag-description-prompt.ts`) lists each tag by its ID with what's known of it: its parent tag and the tags under it, how many photos have it, the three countries they're most often from, and the six tags most often beside it, so the LLM can tell which meaning a word has. It asks for one short lowercase phrase per tag, saying which culture a cultural term comes from, and shows up to 8 tags that have descriptions as examples of the style. The answer is JSON:
 
 ```json
 {

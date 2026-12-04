@@ -1,8 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { photoBookId, photoBooks } from "@/api/photo-books";
-import type { CombinedData } from "@/api/photos";
-import type { SocialPhoto } from "@/api/publish";
 import { ImportedPages } from "@/components/book-import/imported-pages";
 import { MissingPhotos } from "@/components/book-import/missing-photos";
 import { useImportBook } from "@/components/book-import/use-import-book";
@@ -13,8 +10,11 @@ import { bookAlbums } from "@/components/photo-book/album-photos";
 import { Input } from "@/components/ui/input";
 import { SaveButton } from "@/components/update-data-shared";
 import { WaitingForCommit } from "@/components/waiting-for-commit";
-import { type BookImport, importedPhotos } from "@/lib/book-import";
-import { type ImportChoices, type ImportSaves, importSaves } from "@/lib/book-import-save";
+import { photoBookId, photoBooks } from "@/queries/photo-books";
+import type { CombinedData } from "@/queries/photos";
+import type { SocialPhoto } from "@/queries/publish";
+import { type BookImport, importedPhotos } from "@/utils/book-import";
+import { type ImportChoices, type ImportSaves, importSaves } from "@/utils/book-import-save";
 import { EmptyNote } from "@shared/components/empty-note";
 import { count } from "@shared/utils/words";
 

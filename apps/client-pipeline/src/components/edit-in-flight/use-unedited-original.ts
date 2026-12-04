@@ -1,12 +1,16 @@
 import { type QueryClient, useMutation, useQueryClient } from "@tanstack/react-query";
-import { exifMutation, type SanitizedExif } from "@/api/exif";
-import { photosInFlightQuery, publishedPhotosQuery, updateInFlightMutation } from "@/api/photos";
-import { renamePhoto, uploadMutation } from "@/api/upload";
-import { regenerateVersionsMutation } from "@/api/versions";
 import { type Editable, type PhotoJson, photoFile } from "@/components/edit-in-flight/photo-json";
 import { newSize } from "@/components/edit-in-flight/replace-image";
 import type { PixelateSave } from "@/components/face-pixelation/use-pixelate-save";
-import type { FaceBox } from "@/lib/face-boxes";
+import { exifMutation, type SanitizedExif } from "@/queries/exif";
+import {
+  photosInFlightQuery,
+  publishedPhotosQuery,
+  updateInFlightMutation,
+} from "@/queries/photos";
+import { renamePhoto, uploadMutation } from "@/queries/upload";
+import { regenerateVersionsMutation } from "@/queries/versions";
+import type { FaceBox } from "@/utils/face-boxes";
 import {
   type OriginalCrop,
   type OriginalEntry,
@@ -16,7 +20,7 @@ import {
   savedFaces,
   uploadedOriginal,
   withOriginal,
-} from "@/lib/unedited-original";
+} from "@/utils/unedited-original";
 
 /** The chosen JPEG and its size, once its EXIF has been read. */
 function chosenOriginal(photo: File | undefined, sanitized: SanitizedExif | null | undefined) {

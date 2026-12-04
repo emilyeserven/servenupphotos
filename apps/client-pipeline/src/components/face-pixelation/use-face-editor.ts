@@ -1,7 +1,14 @@
 import { useCallback, useState } from "react";
 import type { VisibleArea } from "@/components/face-pixelation/face-preview";
-import type { Size } from "@/lib/crop";
-import { type FaceBox, MAX_FACES, middleBox, newArea, newFaces, sameBoxes } from "@/lib/face-boxes";
+import type { Size } from "@/utils/crop";
+import {
+  type FaceBox,
+  MAX_FACES,
+  middleBox,
+  newArea,
+  newFaces,
+  sameBoxes,
+} from "@/utils/face-boxes";
 
 /**
  * The faces being edited against the saved ones, which one is picked, and how to change them. They

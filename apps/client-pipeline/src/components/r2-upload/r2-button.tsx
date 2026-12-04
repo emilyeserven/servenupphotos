@@ -1,12 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { CheckIcon, CloudUploadIcon, CropIcon, TriangleAlertIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { missingSettings } from "@/api/connections";
-import { settingsQuery } from "@/api/settings";
 import { FloatingFlyout } from "@/components/floating-flyout";
 import { R2Details } from "@/components/r2-upload/details";
 import { type R2Action, type R2Upload, sameNameError } from "@/components/r2-upload/use-r2-upload";
 import { Spinner } from "@/components/ui/spinner";
+import { missingSettings } from "@/queries/connections";
+import { settingsQuery } from "@/queries/settings";
 
 /** What the button shows. */
 interface Look {

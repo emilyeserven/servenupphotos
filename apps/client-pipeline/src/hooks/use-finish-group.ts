@@ -3,8 +3,8 @@ import { useState } from "react";
 import type { LosersForm } from "@/components/compare/losers-options";
 import { type LosersChoice, useCompareEdits } from "@/hooks/use-compare-groups";
 import { type DiscardFailure, useDiscardImages } from "@/hooks/use-discard-images";
-import { type CompareGroup, type ComparePhoto, losersOf } from "@/lib/compare-groups";
-import type { UnselectedImages } from "@/lib/unselected";
+import { type CompareGroup, type ComparePhoto, losersOf } from "@/utils/compare-groups";
+import type { UnselectedImages } from "@/utils/unselected";
 
 /** What each loser has left in R2 after deleting, when the delete left some of it there. */
 function imagesAfter(

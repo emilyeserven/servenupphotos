@@ -1,6 +1,6 @@
 import { type QueryClient, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { combinedStatusQuery, discardPending } from "@/api/photos";
+import { combinedStatusQuery, discardPending } from "@/queries/photos";
 import { useCombinedDataStore } from "@/stores/combined-data";
 import { askFirst } from "@/stores/confirm";
 import { useInFlightBackupStore } from "@/stores/in-flight-backup";

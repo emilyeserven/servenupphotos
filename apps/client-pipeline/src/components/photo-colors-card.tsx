@@ -1,12 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import {
-  type ColorFile,
-  type ColorsPreview,
-  type ColorsResult,
-  colorsPreviewQuery,
-  writeColorsMutation,
-} from "@/api/data";
 import { ColorData } from "@/components/color-data";
 import { ErrorNote } from "@/components/error-note";
 import { QueryResult } from "@/components/query-result";
@@ -21,6 +14,13 @@ import {
   SaveButton,
   ScanPreviewBody,
 } from "@/components/update-data-shared";
+import {
+  type ColorFile,
+  type ColorsPreview,
+  type ColorsResult,
+  colorsPreviewQuery,
+  writeColorsMutation,
+} from "@/queries/data";
 import { count } from "@shared/utils/words";
 
 interface PhotoColorsCardProps {

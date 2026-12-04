@@ -11,8 +11,8 @@ import {
   CodeBlockTitle,
 } from "@/components/ui/code-block";
 import { useHighlightedCode } from "@/hooks/use-highlighted-code";
-import { type DiffRow, diffLines, foldUnchanged } from "@/lib/line-diff";
-import { cn } from "@/lib/utils";
+import { type DiffRow, diffLines, foldUnchanged } from "@/utils/line-diff";
+import { cn } from "@/utils/utils";
 import { count } from "@shared/utils/words";
 
 type View = "changes" | "file";

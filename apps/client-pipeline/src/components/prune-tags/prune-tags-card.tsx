@@ -1,17 +1,17 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { metaGroups } from "@/api/metainfo";
-import { organizeQuery } from "@/api/organize";
-import { previewPruneTagsMutation } from "@/api/prune-tags";
-import { tagLibraryQuery } from "@/api/tag-library";
 import { CopyPromptButton } from "@/components/bulk-tagging/pick-controls";
 import { PasteAnswer } from "@/components/paste-answer";
 import { PruneTagReview } from "@/components/prune-tags/prune-tag-review";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { usePastedAnswer } from "@/hooks/use-pasted-answer";
-import { currentPhotos, photoCounts } from "@/lib/group-photos";
-import { pruneTagPrompt } from "@/lib/prune-tag-prompt";
-import { fewPhotoTagLines } from "@/lib/tag-library-prompt";
+import { metaGroups } from "@/queries/metainfo";
+import { organizeQuery } from "@/queries/organize";
+import { previewPruneTagsMutation } from "@/queries/prune-tags";
+import { tagLibraryQuery } from "@/queries/tag-library";
 import { useCombinedData } from "@/stores/combined-data";
+import { currentPhotos, photoCounts } from "@/utils/group-photos";
+import { pruneTagPrompt } from "@/utils/prune-tag-prompt";
+import { fewPhotoTagLines } from "@/utils/tag-library-prompt";
 
 /**
  * Tag pruning: copies a prompt listing every tag with its parent, description and photo count, and

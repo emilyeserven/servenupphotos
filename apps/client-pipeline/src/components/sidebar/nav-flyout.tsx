@@ -3,7 +3,7 @@ import { Popover as PopoverPrimitive } from "radix-ui";
 import { Fragment, type ReactNode, useRef, useState } from "react";
 import { isUnder, pagePath, type NavPage } from "@/components/sidebar/nav-groups";
 import { Popover, PopoverContent } from "@/components/ui/popover";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/utils";
 
 /** How long the flyout stays after the pointer leaves, so it can cross the gap to the flyout. */
 const closeDelayMs = 150;

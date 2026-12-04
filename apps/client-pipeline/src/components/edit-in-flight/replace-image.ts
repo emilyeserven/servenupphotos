@@ -1,10 +1,10 @@
-import type { SanitizedExif } from "@/api/exif";
-import type { UploadResponse } from "@/api/upload";
-import { thumbnailCropField } from "@/api/versions";
 import { type LensSettings, withNewLens } from "@/components/edit-in-flight/lens-edit";
 import { type PhotoJson } from "@/components/edit-in-flight/photo-json";
-import { type Size } from "@/lib/crop";
-import { savedLensChoice } from "@/lib/custom-lens";
+import type { SanitizedExif } from "@/queries/exif";
+import type { UploadResponse } from "@/queries/upload";
+import { thumbnailCropField } from "@/queries/versions";
+import { type Size } from "@/utils/crop";
+import { savedLensChoice } from "@/utils/custom-lens";
 
 /**
  * The fields read from a photo's EXIF that refreshing them from the new image writes over the saved

@@ -1,9 +1,15 @@
 import { Link } from "@tanstack/react-router";
-import { GROUP_KINDS, type Group, type GroupKind, albumAncestry, groupLabel } from "@/api/organize";
 import { ErrorNote } from "@/components/error-note";
 import type { GroupDetailProps } from "@/components/group-detail/types";
 import { GroupStatus } from "@/components/group-status";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  GROUP_KINDS,
+  type Group,
+  type GroupKind,
+  albumAncestry,
+  groupLabel,
+} from "@/queries/organize";
 
 /** What the album, tag or genre is: its ID, file, status and the ones it sits in. */
 export function AboutCard({ kind, group, organize }: GroupDetailProps) {

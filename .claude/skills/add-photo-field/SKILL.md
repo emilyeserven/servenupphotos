@@ -8,7 +8,7 @@ description: Use when adding a field to the photo JSON file, so its default, bac
 A photo is one JSON file, `photos/<PHOTONAME>.json`, combined by Commit into `ALLPHOTOS.json` (`docs/data-model.md`). Decide first which kind of field it is:
 
 - **A field every photo has.** It goes in `newPhotoJSON`, so new photos get its default and Update Data → Missing fields adds it to older files (`docs/update-data.md`, "Missing fields"). Most fields are this kind.
-- **A field only some photos have.** It's left out of the defaults and read by its key, like `perceptualHash` and `colors` (tagged `omitempty` in `photoJSON`) or `undecided` and `spotlightZoneFocus`, which the pipeline reads with string constants (`UNDECIDED` in `apps/client-pipeline/src/lib/undecided.ts`, `SPOTLIGHT_ZONE_FOCUS` in `apps/client-pipeline/src/lib/spotlight-focus-edits.ts`). Skip steps 1 and 2 for these.
+- **A field only some photos have.** It's left out of the defaults and read by its key, like `perceptualHash` and `colors` (tagged `omitempty` in `photoJSON`) or `undecided` and `spotlightZoneFocus`, which the pipeline reads with string constants (`UNDECIDED` in `apps/client-pipeline/src/utils/undecided.ts`, `SPOTLIGHT_ZONE_FOCUS` in `apps/client-pipeline/src/utils/spotlight-focus-edits.ts`). Skip steps 1 and 2 for these.
 
 ## 1. Default, in the backend
 
@@ -24,7 +24,7 @@ A photo is one JSON file, `photos/<PHOTONAME>.json`, combined by Commit into `AL
 
 ## 3. Reading and writing it in the pipeline
 
-- Type the field in `apps/client-pipeline/src/api/photos.ts` where the pipeline reads photo data, and edit it where the page that owns it saves: the Photo page's parts are in `apps/client-pipeline/src/components/edit-in-flight/` (`photo-json.ts` builds the JSON that `Update` saves), Site Spotlight's in `src/lib/spotlight-focus-edits.ts`. Put new UI in a new component file.
+- Type the field in `apps/client-pipeline/src/queries/photos.ts` where the pipeline reads photo data, and edit it where the page that owns it saves: the Photo page's parts are in `apps/client-pipeline/src/components/edit-in-flight/` (`photo-json.ts` builds the JSON that `Update` saves), Site Spotlight's in `src/utils/spotlight-focus-edits.ts`. Put new UI in a new component file.
 - A field the pipeline reads but the portfolio shouldn't see is stripped at build time like `notes` (`apps/portfolio/private-notes.ts`, `docs/photo-notes.md`).
 
 ## 4. The portfolio

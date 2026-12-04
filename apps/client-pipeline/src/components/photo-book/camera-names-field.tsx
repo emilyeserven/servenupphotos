@@ -1,6 +1,6 @@
-import type { SocialPhoto } from "@/api/publish";
 import { BookNameRow } from "@/components/photo-book/book-name-row";
 import { useBookNames } from "@/components/photo-book/book-names";
+import type { SocialPhoto } from "@/queries/publish";
 import { EmptyNote } from "@shared/components/empty-note";
 import type { PhotoBook } from "@shared/utils/photo-book";
 import { cameraNameNote, withCameraName } from "@shared/utils/photo-book-cameras";

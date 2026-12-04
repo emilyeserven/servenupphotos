@@ -1,8 +1,8 @@
-import type { TripLine } from "@/api/trip-lines";
-import type { Trip } from "@/api/trips";
 import { lineFeatures } from "@/components/trip-lines/route-geometry";
-import type { TripDay } from "@/lib/trip-days";
-import { orderedPhotos } from "@/lib/trip-order";
+import type { TripLine } from "@/queries/trip-lines";
+import type { Trip } from "@/queries/trips";
+import type { TripDay } from "@/utils/trip-days";
+import { orderedPhotos } from "@/utils/trip-order";
 import { SketchDrawing } from "@shared/components/sketch-drawing";
 import { routePlaces } from "@shared/utils/route-places";
 import {

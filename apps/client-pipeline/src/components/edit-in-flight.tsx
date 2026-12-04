@@ -1,13 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeftIcon } from "lucide-react";
-import {
-  type InFlightFileRead,
-  type InFlightRead,
-  photosInFlightQuery,
-  publishedPhotosQuery,
-} from "@/api/photos";
-import { savedThumbnailCrop, thumbnailCropQuery } from "@/api/versions";
 import { CameraOverridesCard } from "@/components/edit-in-flight/camera-overrides-card";
 import { DeletePhotoCard } from "@/components/edit-in-flight/delete-photo-card";
 import { overridesApplied } from "@/components/edit-in-flight/lens-edit";
@@ -44,12 +37,19 @@ import { SocialPostsCard } from "@/components/social-posts-card";
 import { ThumbnailCrop } from "@/components/thumbnail-crop";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { type Crop } from "@/lib/crop";
-import { hasLensChoice, lensChanged, savedLensChoice, withLensChoice } from "@/lib/custom-lens";
-import { pixelatedVersionUrl } from "@/lib/face-json";
-import { detailsSmallImage } from "@/lib/offline-thumbnails";
-import { promptImageUrl } from "@/lib/tag-prompt";
+import {
+  type InFlightFileRead,
+  type InFlightRead,
+  photosInFlightQuery,
+  publishedPhotosQuery,
+} from "@/queries/photos";
+import { savedThumbnailCrop, thumbnailCropQuery } from "@/queries/versions";
 import { useTabSubject } from "@/stores/tab-title";
+import { type Crop } from "@/utils/crop";
+import { hasLensChoice, lensChanged, savedLensChoice, withLensChoice } from "@/utils/custom-lens";
+import { pixelatedVersionUrl } from "@/utils/face-json";
+import { detailsSmallImage } from "@/utils/offline-thumbnails";
+import { promptImageUrl } from "@/utils/tag-prompt";
 
 /**
  * The Photo page for a photo in the photo data pull request, or already in the portfolio: its

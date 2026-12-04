@@ -1,6 +1,5 @@
 import { ArrowDownUpIcon, MinusIcon } from "lucide-react";
 import { useState } from "react";
-import { type Group, type GroupKind, albumDescendants } from "@/api/organize";
 import {
   type AlbumAdd,
   AlbumAddOutcome,
@@ -26,8 +25,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import type { PhotoShape } from "@/lib/aspect-ratio";
-import { photosOfShape } from "@/lib/photo-shapes";
+import { type Group, type GroupKind, albumDescendants } from "@/queries/organize";
+import type { PhotoShape } from "@/utils/aspect-ratio";
+import { photosOfShape } from "@/utils/photo-shapes";
 import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
 import { isSmartAlbum } from "@shared/utils/smart-albums";
 

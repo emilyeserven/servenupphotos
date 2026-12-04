@@ -10,7 +10,7 @@ import { SectionTitle } from "@/components/section-title";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { editablePageIndex } from "@/lib/photo-book-page-editor";
+import { editablePageIndex } from "@/utils/photo-book-page-editor";
 import { pageName } from "@shared/components/photo-book/page-parts";
 import {
   type BookPage,

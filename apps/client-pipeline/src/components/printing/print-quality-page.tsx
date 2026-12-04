@@ -5,9 +5,9 @@ import { PrintSizePicker } from "@/components/printing/print-size-picker";
 import { QueryResult } from "@/components/query-result";
 import { SavedPhotoSearch } from "@/components/saved-photo-picker";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { type CombinedPhoto, currentPhotos } from "@/lib/group-photos";
-import { photoKey, printPhotoName } from "@/lib/print-queue";
 import { useCombinedData } from "@/stores/combined-data";
+import { type CombinedPhoto, currentPhotos } from "@/utils/group-photos";
+import { photoKey, printPhotoName } from "@/utils/print-queue";
 import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
 
 /**

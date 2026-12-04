@@ -1,14 +1,14 @@
 import { ImageIcon, XIcon } from "lucide-react";
 import { useState } from "react";
-import type { SocialPhoto } from "@/api/publish";
 import { usePrintedSize, usePrinting } from "@/components/photo-book/printing";
 import { useSlotDpi } from "@/components/photo-book/use-slot-dpi";
 import { Button } from "@/components/ui/button";
 import { useDropTarget } from "@/hooks/use-drop-target";
-import { offlineSmallImage } from "@/lib/offline-thumbnails";
-import { currentData, photoName } from "@/lib/social-schedule";
-import { cn } from "@/lib/utils";
+import type { SocialPhoto } from "@/queries/publish";
 import { useChangedPhotoFiles } from "@/stores/combined-data";
+import { offlineSmallImage } from "@/utils/offline-thumbnails";
+import { currentData, photoName } from "@/utils/social-schedule";
+import { cn } from "@/utils/utils";
 import { type SlotShape, shapeStyle } from "@shared/components/photo-book/page-parts";
 import { PHOTO_BOX_ATTRIBUTE } from "@shared/components/photo-book/photo-edges";
 import type { BookSlot, SlotPlace } from "@shared/utils/photo-book";

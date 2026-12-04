@@ -1,14 +1,14 @@
 import { useMutation } from "@tanstack/react-query";
+import { ErrorNote } from "@/components/error-note";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Spinner } from "@/components/ui/spinner";
 import {
   type OrganizeResponse,
   groupLabel,
   normalizeTagNamesMutation,
   unnormalizedTags,
-} from "@/api/organize";
-import { ErrorNote } from "@/components/error-note";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
+} from "@/queries/organize";
 import { count } from "@shared/utils/words";
 
 interface TagNamesCardProps {

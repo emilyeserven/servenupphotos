@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
+import { type SwitchConfig } from "@/components/settings-switch";
+import { InstagramTokenHelp } from "@/components/settings/instagram-token-help";
+import { GitHubTokenHelp, R2TokenHelp } from "@/components/settings/token-help";
 import {
   type ConnectionTestResult,
   type SettingsBody,
   type SettingsSection,
   testSettings,
-} from "@/api/settings";
-import { type SwitchConfig } from "@/components/settings-switch";
-import { InstagramTokenHelp } from "@/components/settings/instagram-token-help";
-import { GitHubTokenHelp, R2TokenHelp } from "@/components/settings/token-help";
+} from "@/queries/settings";
 
 /** One text setting on a Settings card. */
 export interface FieldConfig {

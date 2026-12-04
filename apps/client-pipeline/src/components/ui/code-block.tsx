@@ -2,7 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import * as React from "react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/utils";
 
 // Ported from the shadcn/ui Code Block (radix base, mira style):
 // https://ui.shadcn.com/docs/components/radix/code-block

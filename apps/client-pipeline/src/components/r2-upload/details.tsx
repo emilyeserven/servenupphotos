@@ -1,9 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ImageOffIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import type { BucketImage } from "@/api/photos";
-import { type UploadRequest, type UploadResponse, UploadError, renamePhoto } from "@/api/upload";
-import { PUBLISHED } from "@/api/versions";
 import { CopyTextButton } from "@/components/copy-text";
 import { ErrorNote } from "@/components/error-note";
 import { type R2Upload, sameNameError } from "@/components/r2-upload/use-r2-upload";
@@ -11,7 +8,15 @@ import { RenameForm } from "@/components/rename-prompt";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
-import { uploadNameProblem } from "@/lib/file-name";
+import type { BucketImage } from "@/queries/photos";
+import {
+  type UploadRequest,
+  type UploadResponse,
+  UploadError,
+  renamePhoto,
+} from "@/queries/upload";
+import { PUBLISHED } from "@/queries/versions";
+import { uploadNameProblem } from "@/utils/file-name";
 import { dateTimeText } from "@shared/utils/dates";
 
 interface R2DetailsProps {

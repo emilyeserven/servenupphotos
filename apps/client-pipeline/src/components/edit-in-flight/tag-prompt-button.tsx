@@ -1,12 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
-import { metaGroups } from "@/api/metainfo";
-import { organizeQuery } from "@/api/organize";
-import { placesQuery, readEntries } from "@/api/places";
 import { PromptCopyButton } from "@/components/edit-in-flight/prompt-copy-button";
 import type { ExifPlace, PhotoDetails } from "@/components/photo-details";
-import { knownLines } from "@/lib/location-prompt";
-import { tagPrompt } from "@/lib/tag-prompt";
+import { metaGroups } from "@/queries/metainfo";
+import { organizeQuery } from "@/queries/organize";
+import { placesQuery, readEntries } from "@/queries/places";
 import { useCombinedData } from "@/stores/combined-data";
+import { knownLines } from "@/utils/location-prompt";
+import { tagPrompt } from "@/utils/tag-prompt";
 
 interface TagPromptButtonProps {
   /** The public URL of the photo's version the prompt links to. */

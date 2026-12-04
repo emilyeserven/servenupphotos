@@ -1,7 +1,7 @@
 import type { UseMutationResult } from "@tanstack/react-query";
 import { useState } from "react";
-import type { ExifResponse, SanitizedExif } from "@/api/exif";
 import { fileStem, type PhotoDetails } from "@/components/photo-details";
+import type { ExifResponse, SanitizedExif } from "@/queries/exif";
 
 /** The mutation that analyzes the chosen photo on the Go backend. */
 export type ExifMutation = UseMutationResult<ExifResponse, Error, File>;

@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import type { StationSource } from "@/api/transit";
+import type { StationSource } from "@/queries/transit";
 
 interface StationSourceState {
   /** The service station searches ask: Photon, or OpenStreetMap's Overpass servers. */

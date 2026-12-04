@@ -1,12 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { TriangleAlertIcon, Trash2Icon } from "lucide-react";
 import { useId, useState } from "react";
-import {
-  type BucketImage,
-  type DeleteBucketImagesResult,
-  bucketImagesQuery,
-  deleteBucketImagesMutation,
-} from "@/api/photos";
 import type { PhotoState } from "@/components/bucket-filters";
 import { ErrorNote } from "@/components/error-note";
 import { Button } from "@/components/ui/button";
@@ -20,6 +14,12 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Spinner } from "@/components/ui/spinner";
+import {
+  type BucketImage,
+  type DeleteBucketImagesResult,
+  bucketImagesQuery,
+  deleteBucketImagesMutation,
+} from "@/queries/photos";
 
 interface DeleteImageProps {
   image: BucketImage;

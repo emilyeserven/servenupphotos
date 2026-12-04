@@ -8,8 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { usedPostDays } from "@/lib/social-post-dates";
-import { type PostedPhotoFile } from "@/lib/social-post-days";
+import { usedPostDays } from "@/utils/social-post-dates";
+import { type PostedPhotoFile } from "@/utils/social-post-days";
 import {
   type SocialPostDraft,
   newSocialPost,
@@ -18,8 +18,8 @@ import {
   type SocialPostStatus,
   socialPlatforms,
   statusLabels,
-} from "@/lib/social-posts";
-import { cn } from "@/lib/utils";
+} from "@/utils/social-posts";
+import { cn } from "@/utils/utils";
 import { EmptyNote } from "@shared/components/empty-note";
 import { count } from "@shared/utils/words";
 

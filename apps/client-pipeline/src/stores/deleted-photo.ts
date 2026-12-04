@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { DeletePhotoResult } from "@/api/photos";
+import type { DeletePhotoResult } from "@/queries/photos";
 
 /**
  * The photo the Photo page last deleted, so the page can say what deleting did once the photo's

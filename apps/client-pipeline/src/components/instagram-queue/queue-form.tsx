@@ -2,13 +2,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { SendIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import {
-  type InstagramCrop,
-  type QueuedInstagramPost,
-  instagramQueueQuery,
-  queueInstagramPost,
-} from "@/api/instagram";
-import { instagramIsSetUp, settingsQuery } from "@/api/settings";
 import { ErrorNote } from "@/components/error-note";
 import { CropPicker } from "@/components/instagram-queue/crop-picker";
 import { SectionTitle } from "@/components/section-title";
@@ -16,7 +9,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
-import type { PlannedPhoto } from "@/lib/instagram-planned";
+import {
+  type InstagramCrop,
+  type QueuedInstagramPost,
+  instagramQueueQuery,
+  queueInstagramPost,
+} from "@/queries/instagram";
+import { instagramIsSetUp, settingsQuery } from "@/queries/settings";
+import type { PlannedPhoto } from "@/utils/instagram-planned";
 import {
   type QueueBlocker,
   type QueueSource,
@@ -25,7 +25,7 @@ import {
   queueBlocker,
   queueId,
   queueSource,
-} from "@/lib/instagram-queue";
+} from "@/utils/instagram-queue";
 import { dateTimeText, shortDate } from "@shared/utils/dates";
 
 /** What to do before a photo can be queued, by what stops it. */

@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { combinedStatusQuery } from "@/api/photos";
+import { combinedStatusQuery } from "@/queries/photos";
 import { useCombinedData, useCombinedDataStore } from "@/stores/combined-data";
 
 /**

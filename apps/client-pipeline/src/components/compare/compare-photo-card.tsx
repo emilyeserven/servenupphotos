@@ -13,11 +13,11 @@ import {
   compareMediumUrl,
   comparePhotoName,
   isWinner,
-} from "@/lib/compare-groups";
-import { offlineSmallUrl } from "@/lib/offline-thumbnails";
-import { readableDate } from "@/lib/photo-date";
-import { CREATE_DATE, CUSTOM_DATE } from "@/lib/photo-fields";
-import { cn } from "@/lib/utils";
+} from "@/utils/compare-groups";
+import { offlineSmallUrl } from "@/utils/offline-thumbnails";
+import { readableDate } from "@/utils/photo-date";
+import { CREATE_DATE, CUSTOM_DATE } from "@/utils/photo-fields";
+import { cn } from "@/utils/utils";
 import { SETTING_FORMATS } from "@shared/utils/photo-settings";
 
 /**

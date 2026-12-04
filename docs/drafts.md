@@ -30,4 +30,4 @@ A draft gets its photo ID when its file is made, like any photo, and keeps it. A
 
 An [unselected photo](compare-groups.md#off-the-portfolio) is left out of `ALLPHOTOS.json` too, whatever this setting says, and so is a [casual photo](trip-lines/trip-stops.md#casual-photos) (`"casual": true`), which shows only with its place on a Trip page (`isCasual`).
 
-The rule lives in `isDraft` (`apps/be-pipeline/internal/github/drafts.go`) and `isDraft` (`apps/client-pipeline/src/lib/drafts.ts`), which the workflow's `jq` filter and the local script match.
+The rule lives in `isDraft` (`apps/be-pipeline/internal/github/drafts.go`) and `isDraft` (`apps/client-pipeline/src/utils/drafts.ts`), which the workflow's `jq` filter and the local script match.

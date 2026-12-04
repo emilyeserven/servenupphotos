@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { reapplyMutation, reapplyPreviewQuery } from "@/api/cameras";
 import { FieldChangesCard } from "@/components/field-changes-card";
+import { reapplyMutation, reapplyPreviewQuery } from "@/queries/cameras";
 import { count } from "@shared/utils/words";
 
 /** Applies the camera and lens overrides again to every photo file, after they've changed. */

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { FieldLabel } from "@/components/field-label";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/utils";
 import type { Place } from "@shared/utils/place-entries";
 import { JOIN_WORDS, chainPhrase, childJoin, joinLabel } from "@shared/utils/place-joins";
 

@@ -1,12 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { type ReactNode, useState } from "react";
-import { cacheSavedEntry, placesQuery, readEntries, savePlaceMutation } from "@/api/places";
 import { PromptCopyButton } from "@/components/edit-in-flight/prompt-copy-button";
 import { ErrorNote } from "@/components/error-note";
 import { PasteAnswer } from "@/components/paste-answer";
 import type { ExifPlace, PhotoDetails } from "@/components/photo-details";
 import { Button } from "@/components/ui/button";
 import { usePastedAnswer } from "@/hooks/use-pasted-answer";
+import { cacheSavedEntry, placesQuery, readEntries, savePlaceMutation } from "@/queries/places";
 import {
   type LocationClues,
   type LocationField,
@@ -18,7 +18,7 @@ import {
   newPlace,
   parseLocationAnswer,
   withLocation,
-} from "@/lib/location-prompt";
+} from "@/utils/location-prompt";
 import { type Place } from "@shared/utils/place-entries";
 
 interface LocationPromptProps {

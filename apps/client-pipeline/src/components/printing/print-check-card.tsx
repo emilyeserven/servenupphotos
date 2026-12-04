@@ -1,8 +1,8 @@
 import { DownloadOriginalButton } from "@/components/printing/download-original-button";
 import { PrintRatingBadge, usePrintCheck } from "@/components/printing/print-rating";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { type CombinedPhoto, photoImage } from "@/lib/group-photos";
-import { offlineImageUrl } from "@/lib/offline-thumbnails";
+import { type CombinedPhoto, photoImage } from "@/utils/group-photos";
+import { offlineImageUrl } from "@/utils/offline-thumbnails";
 import {
   type Dimensions,
   GOOD_PPI,
@@ -12,9 +12,9 @@ import {
   type PrintChoice,
   RATING_TEXT,
   sizeText,
-} from "@/lib/print-quality";
-import { printPhotoName } from "@/lib/print-queue";
-import { cn } from "@/lib/utils";
+} from "@/utils/print-quality";
+import { printPhotoName } from "@/utils/print-queue";
+import { cn } from "@/utils/utils";
 import { EmptyNote } from "@shared/components/empty-note";
 import { PRINT_DPI } from "@shared/utils/photo-book-dpi";
 

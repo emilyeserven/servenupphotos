@@ -2,8 +2,6 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { CheckIcon, CircleDotIcon, GitPullRequestIcon, TriangleAlertIcon } from "lucide-react";
 import { type ReactNode, useRef, useState } from "react";
-import type { CombinedCommit } from "@/api/photos";
-import { githubIsSetUp, settingsQuery } from "@/api/settings";
 import { CommitButton } from "@/components/all-photos-rebuild";
 import { UploadProgressBadge, UploadQueueSection } from "@/components/bulk-upload/upload-progress";
 import { DiscardButton } from "@/components/discard-changes";
@@ -14,8 +12,10 @@ import { NextUntitledPhoto } from "@/components/next-untitled-photo";
 import { SkippedEdits } from "@/components/skipped-edits";
 import { Spinner } from "@/components/ui/spinner";
 import { useDismiss } from "@/hooks/use-dismiss";
-import { cn } from "@/lib/utils";
+import type { CombinedCommit } from "@/queries/photos";
+import { githubIsSetUp, settingsQuery } from "@/queries/settings";
 import { useCombinedData, useCombinedSync } from "@/stores/combined-data";
+import { cn } from "@/utils/utils";
 
 type Sync = ReturnType<typeof useCombinedSync>;
 

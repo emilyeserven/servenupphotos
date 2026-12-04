@@ -2,7 +2,7 @@ import { ImageIcon } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/utils";
 
 /** The pull request summary's rows, with how wide each value's placeholder is. */
 const SUMMARY_ROWS: [string, string][] = [

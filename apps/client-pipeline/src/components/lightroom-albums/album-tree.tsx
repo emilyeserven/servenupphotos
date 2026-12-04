@@ -5,16 +5,16 @@ import { AlbumTree, FolderButtons } from "@/components/lightroom-albums/folder-t
 import { Segmented } from "@/components/lightroom-albums/segmented";
 import { SearchBox } from "@/components/search-box";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { type LightroomView, useLightroomAlbumsStore } from "@/stores/lightroom-albums";
 import {
   LIGHTROOM_STAGES,
   type LightroomAlbum,
   type LightroomAlbumsFile,
   type LightroomStage,
   allAlbums,
-} from "@/lib/lightroom-albums";
-import { filterTree, matchesSearch } from "@/lib/lightroom-filter";
-import { cn } from "@/lib/utils";
-import { type LightroomView, useLightroomAlbumsStore } from "@/stores/lightroom-albums";
+} from "@/utils/lightroom-albums";
+import { filterTree, matchesSearch } from "@/utils/lightroom-filter";
+import { cn } from "@/utils/utils";
 import { EmptyNote } from "@shared/components/empty-note";
 import { count } from "@shared/utils/words";
 

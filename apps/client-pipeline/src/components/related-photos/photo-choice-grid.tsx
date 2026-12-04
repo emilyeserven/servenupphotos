@@ -5,7 +5,7 @@ import {
   SavedPhotoSearch,
   SavedPhotoSquare,
 } from "@/components/saved-photo-picker";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/utils";
 import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
 
 interface PhotoChoiceGridProps {

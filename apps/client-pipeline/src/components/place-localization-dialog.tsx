@@ -1,7 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { LanguagesIcon } from "lucide-react";
 import { useState } from "react";
-import { cacheSavedEntry, saveLocalizationMutation } from "@/api/places";
 import { ErrorNote } from "@/components/error-note";
 import { FIELDS, type Fields, savedFields } from "@/components/localization-row";
 import { Button } from "@/components/ui/button";
@@ -16,6 +15,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
+import { cacheSavedEntry, saveLocalizationMutation } from "@/queries/places";
 import { localizationId, type Place } from "@shared/utils/place-entries";
 
 /**

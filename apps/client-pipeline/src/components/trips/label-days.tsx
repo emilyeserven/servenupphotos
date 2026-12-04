@@ -1,6 +1,6 @@
 import { format, parseISO } from "date-fns";
 import { useState } from "react";
-import type { TripLabel } from "@/api/trips";
+import type { TripLabel } from "@/queries/trips";
 import { weekdayDate } from "@shared/utils/dates";
 
 /** A label's first and last days. */

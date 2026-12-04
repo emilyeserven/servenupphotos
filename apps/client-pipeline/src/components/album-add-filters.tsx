@@ -1,5 +1,4 @@
 import { useMemo } from "react";
-import type { InFlightFileRead } from "@/api/photos";
 import { GallerySortToggle, sortGallery, useGallerySort } from "@/components/gallery/gallery-sort";
 import {
   GRID_FILTER_PARAMS,
@@ -8,6 +7,7 @@ import {
 } from "@/components/gallery/grid-filters";
 import { PhotoFilterBar, usePhotoFilters } from "@/components/photo-filter-bar";
 import { type SavedPhoto, matchesSearch } from "@/components/saved-photo-picker";
+import type { InFlightFileRead } from "@/queries/photos";
 
 /**
  * The prefix of the Add photos modal's With and Without filters in the album page's URL, such as

@@ -1,12 +1,12 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { cacheSavedEntry, savePlaceMutation } from "@/api/places";
 import { ErrorNote } from "@/components/error-note";
 import { SectionTitle } from "@/components/section-title";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { type InferredPlace, inferredPlaces } from "@/lib/inferred-places";
-import { shownPhotos } from "@/lib/place-seeds";
+import { cacheSavedEntry, savePlaceMutation } from "@/queries/places";
 import { useCombinedData } from "@/stores/combined-data";
+import { type InferredPlace, inferredPlaces } from "@/utils/inferred-places";
+import { shownPhotos } from "@/utils/place-seeds";
 import { type Place } from "@shared/utils/place-entries";
 
 /**

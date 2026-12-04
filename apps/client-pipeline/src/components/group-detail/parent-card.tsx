@@ -1,6 +1,13 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { CheckIcon } from "lucide-react";
 import { useState } from "react";
+import { AllPhotosRebuild, useAllPhotosRebuild } from "@/components/all-photos-rebuild";
+import { ErrorNote } from "@/components/error-note";
+import { GroupCombobox } from "@/components/photo-groups-card";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Spinner } from "@/components/ui/spinner";
+import { WaitingForCommit } from "@/components/waiting-for-commit";
 import {
   GROUP_KINDS,
   type Group,
@@ -9,14 +16,7 @@ import {
   albumDescendants,
   organizeQuery,
   setGroupParentMutation,
-} from "@/api/organize";
-import { AllPhotosRebuild, useAllPhotosRebuild } from "@/components/all-photos-rebuild";
-import { ErrorNote } from "@/components/error-note";
-import { GroupCombobox } from "@/components/photo-groups-card";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
-import { WaitingForCommit } from "@/components/waiting-for-commit";
+} from "@/queries/organize";
 
 /** How the parent card describes each kind's parent. */
 const PARENT_TEXT: Record<GroupKind, { title: string; description: string; none: string }> = {

@@ -1,6 +1,4 @@
 import { PenLine, Search, X } from "lucide-react";
-import type { HopAsk, LookupSource, Spot, TransitLine } from "@/api/transit";
-import type { TransitLike, TripPoint, TripSegment } from "@/api/trip-lines";
 import { Busy, SaveNote } from "@/components/entry-buttons";
 import { SectionTitle } from "@/components/section-title";
 import { HopEndsPicker } from "@/components/trip-lines/hop-ends";
@@ -17,19 +15,21 @@ import { SearchedNote } from "@/components/trip-lines/searched-note";
 import { TransitLikePicker } from "@/components/trip-lines/transit-like-picker";
 import { type HopEnds, useHopRide } from "@/components/trip-lines/use-hop-ride";
 import { Button } from "@/components/ui/button";
-import { legKeys } from "@/lib/hop-legs";
+import type { HopAsk, LookupSource, Spot, TransitLine } from "@/queries/transit";
+import type { TransitLike, TripPoint, TripSegment } from "@/queries/trip-lines";
+import { legKeys } from "@/utils/hop-legs";
 import {
   type RopewayPick,
   type RopewayRide,
   ropewayPick,
   type RopewaySide,
   withRopeway,
-} from "@/lib/ropeway-ends";
-import { withLegLike } from "@/lib/transit-like";
-import type { Ride } from "@/lib/transit-ride";
-import type { TripPhoto } from "@/lib/trip-days";
-import type { Gap, GapDraft } from "@/lib/trip-gaps";
-import { isNamedLine, ridesLine, withHopLine, withNamedLine } from "@/lib/trip-hop-lines";
+} from "@/utils/ropeway-ends";
+import { withLegLike } from "@/utils/transit-like";
+import type { Ride } from "@/utils/transit-ride";
+import type { TripPhoto } from "@/utils/trip-days";
+import type { Gap, GapDraft } from "@/utils/trip-gaps";
+import { isNamedLine, ridesLine, withHopLine, withNamedLine } from "@/utils/trip-hop-lines";
 
 interface HopLinesProps {
   photos: TripPhoto[];

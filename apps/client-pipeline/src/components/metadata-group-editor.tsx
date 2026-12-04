@@ -1,13 +1,4 @@
 import { useState } from "react";
-import {
-  deleteMetaGroupMutation,
-  type MetaFieldInfo,
-  type MetaGroup,
-  metaGroupId,
-  type MetaRange,
-  type MetaValue,
-  saveMetaGroupMutation,
-} from "@/api/metainfo";
 import { EntryEditorButtons } from "@/components/entry-buttons";
 import { FieldLabel } from "@/components/field-label";
 import { MetaParentField } from "@/components/metadata-parent-field";
@@ -17,8 +8,17 @@ import { MetaValuePicker } from "@/components/metadata-value-picker";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { uncoveredValues } from "@/lib/meta-groups";
-import type { MetaValueCount } from "@/lib/meta-values";
+import {
+  deleteMetaGroupMutation,
+  type MetaFieldInfo,
+  type MetaGroup,
+  metaGroupId,
+  type MetaRange,
+  type MetaValue,
+  saveMetaGroupMutation,
+} from "@/queries/metainfo";
+import { uncoveredValues } from "@/utils/meta-groups";
+import type { MetaValueCount } from "@/utils/meta-values";
 
 interface MetaGroupEditorProps {
   info: MetaFieldInfo;

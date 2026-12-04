@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { type CircleEdge, type FaceBox, type FaceShape, hasEdge } from "@/lib/face-boxes";
+import { type CircleEdge, type FaceBox, type FaceShape, hasEdge } from "@/utils/face-boxes";
 
 interface Choice<T extends string> {
   value: T;

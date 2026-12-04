@@ -1,12 +1,12 @@
 import { PlusIcon } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
-import type { CombinedData } from "@/api/photos";
 import { type FormExample, PlaceFormRow } from "@/components/caption-templates/place-form-row";
 import { PlaceReplacements } from "@/components/caption-templates/place-replacements";
 import { shuffled } from "@/components/caption-templates/placeholder-list";
 import { photoLabel, previewPhotos } from "@/components/caption-templates/preview";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import type { CombinedData } from "@/queries/photos";
 import { EmptyNote } from "@shared/components/empty-note";
 import type { CaptionTemplate } from "@shared/utils/caption-place-form";
 import {

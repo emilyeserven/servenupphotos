@@ -13,7 +13,7 @@ import {
   facesChecked,
   knownSize,
   originalShown,
-} from "@/lib/unedited-original";
+} from "@/utils/unedited-original";
 import {
   type ComparisonMode,
   ComparisonModePicker,

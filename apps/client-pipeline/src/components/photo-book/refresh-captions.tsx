@@ -1,10 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { RotateCcwIcon } from "lucide-react";
-import { combinedStatusQuery } from "@/api/photos";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { refreshCaptions, typedCaptionCount } from "@/lib/photo-book-captions";
+import { combinedStatusQuery } from "@/queries/photos";
 import { askFirst } from "@/stores/confirm";
+import { refreshCaptions, typedCaptionCount } from "@/utils/photo-book-captions";
 import type { PhotoBook } from "@shared/utils/photo-book";
 import { count } from "@shared/utils/words";
 

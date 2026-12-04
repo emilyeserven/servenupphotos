@@ -1,7 +1,5 @@
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { META_FIELDS, type MetaFieldInfo, type MetaGroup, metaGroups } from "@/api/metainfo";
-import type { CombinedData } from "@/api/photos";
 import { CustomLensesSection } from "@/components/custom-lenses/section";
 import { MetaGroupEditor } from "@/components/metadata-group-editor";
 import { MetaMoveButtons } from "@/components/metadata-move-buttons";
@@ -12,12 +10,14 @@ import { QueryResult } from "@/components/query-result";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import type { CombinedPhoto } from "@/lib/group-photos";
-import { groupPhotoCount, groupTree, uncoveredValues } from "@/lib/meta-groups";
-import { fieldValues, type MetaValueCount, showRange } from "@/lib/meta-values";
-import { shownPhotos } from "@/lib/place-seeds";
-import { cn } from "@/lib/utils";
+import { META_FIELDS, type MetaFieldInfo, type MetaGroup, metaGroups } from "@/queries/metainfo";
+import type { CombinedData } from "@/queries/photos";
 import { useCombinedData } from "@/stores/combined-data";
+import type { CombinedPhoto } from "@/utils/group-photos";
+import { groupPhotoCount, groupTree, uncoveredValues } from "@/utils/meta-groups";
+import { fieldValues, type MetaValueCount, showRange } from "@/utils/meta-values";
+import { shownPhotos } from "@/utils/place-seeds";
+import { cn } from "@/utils/utils";
 import { EmptyNote } from "@shared/components/empty-note";
 import { count } from "@shared/utils/words";
 

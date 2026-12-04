@@ -1,6 +1,3 @@
-import type { ExifResponse, SanitizedExif } from "@/api/exif";
-import { NO_GROUPS, type PhotoGroups } from "@/api/organize";
-import type { PhotoIdentity } from "@/api/photos";
 import type { ExifMutation } from "@/components/add-photo/photo-state";
 import { AllPhotosGate } from "@/components/allphotos-check";
 import { QueuePhotoButton, useQueuedPhoto } from "@/components/bulk-upload/queue-photo-button";
@@ -11,8 +8,11 @@ import { R2Button } from "@/components/r2-upload/r2-button";
 import type { R2Upload } from "@/components/r2-upload/use-r2-upload";
 import { ThumbnailCrop } from "@/components/thumbnail-crop";
 import { VersionPreviews } from "@/components/version-previews";
-import type { Crop } from "@/lib/crop";
+import type { ExifResponse, SanitizedExif } from "@/queries/exif";
+import { NO_GROUPS, type PhotoGroups } from "@/queries/organize";
+import type { PhotoIdentity } from "@/queries/photos";
 import type { AnalyzedPhoto } from "@/stores/bulk-upload";
+import type { Crop } from "@/utils/crop";
 
 /** Once a photo is chosen, a button by the title to choose another; until then, the cards offer it. */
 export function TitleAction({ chosen }: { chosen: boolean }) {

@@ -2,8 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { ExternalLinkIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import type { AutogroupPhoto } from "@/lib/compare-autogroup";
-import { titleOf } from "@/lib/drafts";
+import type { AutogroupPhoto } from "@/utils/compare-autogroup";
+import { titleOf } from "@/utils/drafts";
 
 /** The photo's title and file name, or its file name alone when it has no title. */
 export function PhotoName({ name, title }: { name: string; title: string | undefined }) {

@@ -1,9 +1,4 @@
 import {
-  type TagLibrary,
-  type TagLibraryPreview,
-  applyTagLibraryMutation,
-} from "@/api/tag-library";
-import {
   PruneSections,
   ReviewSave,
   notesToSave,
@@ -18,6 +13,11 @@ import {
   PhotoSections,
 } from "@/components/tag-library/library-sections";
 import { CommitSuccess } from "@/components/update-data-shared";
+import {
+  type TagLibrary,
+  type TagLibraryPreview,
+  applyTagLibraryMutation,
+} from "@/queries/tag-library";
 import { count } from "@shared/utils/words";
 
 /** The ticked changes of preview, as the save takes them. */

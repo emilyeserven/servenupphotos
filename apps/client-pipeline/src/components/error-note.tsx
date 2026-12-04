@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { type GitHubFailure, githubFailureOf } from "@/api/errors";
 import { CloudflareFailureDetails } from "@/components/cloudflare-details";
 import { JsonCodeBlock } from "@/components/json-code-block";
-import { cn } from "@/lib/utils";
+import { type GitHubFailure, githubFailureOf } from "@/queries/errors";
+import { cn } from "@/utils/utils";
 
 /** What went wrong: an Error from a failed request or read, or a sentence written for the page. */
 type ErrorLike = Error | string;

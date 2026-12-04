@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/utils";
 import type { PageLayout } from "@shared/utils/photo-book";
 import { type LayoutLook, textBeside, textFirst } from "@shared/utils/photo-book-layouts";
 

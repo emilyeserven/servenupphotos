@@ -8,7 +8,7 @@ import {
   middleCrop,
   movedCrop,
   resizedCrop,
-} from "@/lib/unedited-original";
+} from "@/utils/unedited-original";
 
 interface OriginalCropPickerProps {
   /** A version of the original to draw on. */

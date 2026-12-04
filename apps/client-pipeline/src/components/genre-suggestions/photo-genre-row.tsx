@@ -1,13 +1,13 @@
-import type { BulkTagPhoto, BulkTagPhotoPlan } from "@/api/bulk-tags";
-import { type Group, savedGroups } from "@/api/organize";
 import { PickedThumbnail } from "@/components/bulk-tagging/picked-photos";
 import { PlanNotes } from "@/components/bulk-tagging/review-parts";
+import type { BulkTagPhoto, BulkTagPhotoPlan } from "@/queries/bulk-tags";
+import { type Group, savedGroups } from "@/queries/organize";
 import {
   type GenreChoices,
   chosenGenre,
   genreSlots,
   withChosenGenre,
-} from "@/lib/genre-suggestions";
+} from "@/utils/genre-suggestions";
 
 /** A genre a photo's dropdown can pick, by ID, with its name and whether the answer made it up. */
 export interface GenreOption {

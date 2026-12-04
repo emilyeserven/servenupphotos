@@ -7,8 +7,8 @@ import {
   type SortOrder,
 } from "@/components/gallery/photo-sort";
 import { FilterToggle, type ToggleChoices } from "@/components/photo-filter-bar";
-import { type ShowSearch, shownKinds } from "@/lib/gallery-show";
-import { cn } from "@/lib/utils";
+import { type ShowSearch, shownKinds } from "@/utils/gallery-show";
+import { cn } from "@/utils/utils";
 
 /** Changes some of the Gallery's search params, keeping the page where it's scrolled to. */
 export function useSetShowSearch() {

@@ -5,8 +5,8 @@ import { PhotoRow } from "@/components/quality-check/photo-parts";
 import { ReadingNote } from "@/components/query-result";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useCompareGroups } from "@/hooks/use-compare-groups";
-import { type AutogroupPhoto, autogroupPhotos } from "@/lib/compare-autogroup";
-import { type MarkedPhoto, markedPhotos } from "@/lib/re-edit";
+import { type AutogroupPhoto, autogroupPhotos } from "@/utils/compare-autogroup";
+import { type MarkedPhoto, markedPhotos } from "@/utils/re-edit";
 import { EmptyNote } from "@shared/components/empty-note";
 import { count } from "@shared/utils/words";
 

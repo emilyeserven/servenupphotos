@@ -4,7 +4,7 @@ import type { FaceEditorState } from "@/components/face-pixelation/use-face-edit
 import type { PixelateSave } from "@/components/face-pixelation/use-pixelate-save";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import type { FaceBox } from "@/lib/face-boxes";
+import type { FaceBox } from "@/utils/face-boxes";
 
 interface PixelateActionsProps {
   editor: FaceEditorState;

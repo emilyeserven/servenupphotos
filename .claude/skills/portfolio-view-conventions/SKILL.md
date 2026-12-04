@@ -10,7 +10,7 @@ Every portfolio view (`apps/portfolio/src/routes/grid.tsx`, `timeline.tsx`, `map
 ## Where the photos come from
 
 - Every view reads `photos` (or calls `photosFromData`) from `shared/utils/photos.ts`, which turns the committed photo JSON (or `ALLPHOTOS.local.json` from `pnpm photos:local`) into the `Photo` type. A new field a view needs goes on `Photo` there, not into a view's own parsing. The fields are listed in `docs/data-model.md`.
-- The Gallery reads its photos the same way (`photosFromData` in `apps/client-pipeline/src/lib/smart-album-photos.ts`), so a change to `Photo` reaches both apps.
+- The Gallery reads its photos the same way (`photosFromData` in `apps/client-pipeline/src/utils/smart-album-photos.ts`), so a change to `Photo` reaches both apps.
 
 ## Display Options
 

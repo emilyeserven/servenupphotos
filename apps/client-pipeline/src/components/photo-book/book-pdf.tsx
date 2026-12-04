@@ -2,7 +2,6 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { FileDownIcon } from "lucide-react";
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import { bookPdfMutation, bookPdfProgressQuery } from "@/api/photo-books";
 import { ErrorNote } from "@/components/error-note";
 import { BookPage } from "@/components/photo-book/book-page";
 import { NO_ACTIONS, type PageLook } from "@/components/photo-book/page-actions";
@@ -10,7 +9,8 @@ import { pdfLook } from "@/components/photo-book/print-look";
 import { PrintingContext } from "@/components/photo-book/printing";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { downloadBlob } from "@/lib/download-blob";
+import { bookPdfMutation, bookPdfProgressQuery } from "@/queries/photo-books";
+import { downloadBlob } from "@/utils/download-blob";
 import {
   PRINT_ROOT_ID,
   absoluteSrcSet,
@@ -21,13 +21,13 @@ import {
   printSide,
   printSize,
   spreadSheets,
-} from "@/lib/photo-book-pdf";
+} from "@/utils/photo-book-pdf";
 import {
   type FontFaceSource,
   firstFontUrl,
   fontsUsedBy,
   withFontSrc,
-} from "@/lib/photo-book-pdf-fonts";
+} from "@/utils/photo-book-pdf-fonts";
 import { FrontCoverPage } from "@shared/components/photo-book/book-cover";
 import type { BookPage as Page, PageSide, PhotoBook } from "@shared/utils/photo-book";
 import { coverOf } from "@shared/utils/photo-book-cover";

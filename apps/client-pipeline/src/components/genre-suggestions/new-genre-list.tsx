@@ -1,8 +1,8 @@
-import type { GenreNew, GenreSuggestionsPreview } from "@/api/genre-suggestions";
-import type { Group } from "@/api/organize";
-import { toggled } from "@/lib/bulk-tags";
-import { type GenreChoices, chosenParent, withChosenParent } from "@/lib/genre-suggestions";
-import { type GenreChoice, genreChoices } from "@/lib/genre-tree";
+import type { GenreNew, GenreSuggestionsPreview } from "@/queries/genre-suggestions";
+import type { Group } from "@/queries/organize";
+import { toggled } from "@/utils/bulk-tags";
+import { type GenreChoices, chosenParent, withChosenParent } from "@/utils/genre-suggestions";
+import { type GenreChoice, genreChoices } from "@/utils/genre-tree";
 
 interface NewGenreListProps {
   preview: GenreSuggestionsPreview;

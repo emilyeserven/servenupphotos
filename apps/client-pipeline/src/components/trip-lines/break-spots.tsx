@@ -1,11 +1,11 @@
 import { Flag, MapPin } from "lucide-react";
 import { useState } from "react";
-import type { TripPoint } from "@/api/trip-lines";
 import { SpotChoice, type StripEnds } from "@/components/trip-lines/strip-ends";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { type BreakPick, breakEndOf, withBreakEnd } from "@/lib/break-ends";
-import type { GapDraft } from "@/lib/trip-gaps";
-import { cn } from "@/lib/utils";
+import type { TripPoint } from "@/queries/trip-lines";
+import { type BreakPick, breakEndOf, withBreakEnd } from "@/utils/break-ends";
+import type { GapDraft } from "@/utils/trip-gaps";
+import { cn } from "@/utils/utils";
 
 interface BreakSpotsProps {
   draft: GapDraft;

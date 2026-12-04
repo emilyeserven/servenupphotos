@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ErrorNote } from "@/components/error-note";
 import { Input } from "@/components/ui/input";
-import { MAX_BUDGET_PAGES, budgetText, readBudget } from "@/lib/photo-book-budget";
+import { MAX_BUDGET_PAGES, budgetText, readBudget } from "@/utils/photo-book-budget";
 import type { PageBudget, PhotoBook } from "@shared/utils/photo-book";
 
 /**

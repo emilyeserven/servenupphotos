@@ -8,16 +8,16 @@ import { useDatedPhotos } from "@/components/timezone-shift/use-day-photos";
 import { ZonePickers, zoneOptions } from "@/components/timezone-shift/zone-pickers";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { type ClockSetting, DEFAULT_CLOCK } from "@/lib/clock-setting";
-import { CUSTOM_DATE } from "@/lib/photo-fields";
-import { type ShiftSide, type ShiftZones, browserZone } from "@/lib/timezone-shift";
+import { type FieldChange, useLocalEditsStore } from "@/stores/local-edits";
+import { type ClockSetting, DEFAULT_CLOCK } from "@/utils/clock-setting";
+import { CUSTOM_DATE } from "@/utils/photo-fields";
+import { type ShiftSide, type ShiftZones, browserZone } from "@/utils/timezone-shift";
 import {
   type PlannedShift,
   photosInRange,
   planShifts,
   tripLineEffects,
-} from "@/lib/timezone-shift-plan";
-import { type FieldChange, useLocalEditsStore } from "@/stores/local-edits";
+} from "@/utils/timezone-shift-plan";
 import { count } from "@shared/utils/words";
 
 /**

@@ -6,15 +6,15 @@ import { RemoveAlbumButton } from "@/components/lightroom-albums/remove-album";
 import { RemoveFolderButton } from "@/components/lightroom-albums/remove-folder";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { useLightroomAlbumsStore } from "@/stores/lightroom-albums";
 import {
   type LightroomAlbum,
   type LightroomFolder,
   type LightroomItem,
   allAlbums,
-} from "@/lib/lightroom-albums";
-import { folderPaths } from "@/lib/lightroom-tree";
-import { cn } from "@/lib/utils";
-import { useLightroomAlbumsStore } from "@/stores/lightroom-albums";
+} from "@/utils/lightroom-albums";
+import { folderPaths } from "@/utils/lightroom-tree";
+import { cn } from "@/utils/utils";
 import { EmptyNote } from "@shared/components/empty-note";
 import { count } from "@shared/utils/words";
 

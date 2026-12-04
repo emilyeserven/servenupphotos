@@ -1,17 +1,17 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Shapes, Trash2 } from "lucide-react";
 import { useState } from "react";
-import type { Area } from "@/api/areas";
+import { AreaSearch } from "@/components/area-search";
+import { Button } from "@/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import type { Area } from "@/queries/areas";
 import {
   deletePlaceAreaMutation,
   type PlaceArea,
   placeAreaQuery,
   savePlaceAreaMutation,
-} from "@/api/place-areas";
-import { AreaSearch } from "@/components/area-search";
-import { Button } from "@/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { cn } from "@/lib/utils";
+} from "@/queries/place-areas";
+import { cn } from "@/utils/utils";
 
 /** The saved place a group's photos are at. */
 interface GroupPlace {

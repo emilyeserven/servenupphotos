@@ -1,5 +1,5 @@
 import * as React from "react";
-import type { loadHighlighter } from "@/lib/highlighter";
+import type { loadHighlighter } from "@/utils/highlighter";
 
 /**
  * Highlights code with Shiki and returns one React node per line. Returns plain lines
@@ -21,7 +21,7 @@ export function useHighlightedCode(value: string, language: string) {
     let cancelled = false;
 
     // Shiki loads on first use, so it stays out of the page's own bundle.
-    import("@/lib/highlighter")
+    import("@/utils/highlighter")
       .then((module) => module.loadHighlighter(language))
       .then((next) => {
         if (!cancelled) {

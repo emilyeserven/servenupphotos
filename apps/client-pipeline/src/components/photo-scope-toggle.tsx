@@ -1,5 +1,5 @@
-import type { AutogroupScope } from "@/lib/compare-autogroup";
-import { cn } from "@/lib/utils";
+import type { AutogroupScope } from "@/utils/compare-autogroup";
+import { cn } from "@/utils/utils";
 
 const SCOPES: [AutogroupScope, string][] = [
   ["all", "All photos"],

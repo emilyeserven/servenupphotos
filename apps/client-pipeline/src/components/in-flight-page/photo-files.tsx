@@ -1,10 +1,4 @@
 import { useSearch } from "@tanstack/react-router";
-import {
-  type InFlightFile,
-  type InFlightImages,
-  type InFlightResponse,
-  type RemoveResult,
-} from "@/api/photos";
 import { CollapsiblePhotos } from "@/components/collapsible-photos";
 import { EmptySection } from "@/components/in-flight-loading";
 import { FileSection } from "@/components/in-flight-page/file-section";
@@ -14,8 +8,14 @@ import { PhotoFilterBar, usePhotoFilters } from "@/components/photo-filter-bar";
 import { SavedDrafts } from "@/components/saved-drafts";
 import { UndecidedQueue } from "@/components/undecided-photos";
 import { useRevealed } from "@/hooks/use-revealed";
-import { undecidedPaths } from "@/lib/undecided";
+import {
+  type InFlightFile,
+  type InFlightImages,
+  type InFlightResponse,
+  type RemoveResult,
+} from "@/queries/photos";
 import { useLocalEditsStore } from "@/stores/local-edits";
+import { undecidedPaths } from "@/utils/undecided";
 import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
 
 /**

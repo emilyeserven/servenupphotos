@@ -1,6 +1,6 @@
 import { WifiOffIcon } from "lucide-react";
 import { useEffect } from "react";
-import type { InFlightImages } from "@/api/photos";
+import type { InFlightImages } from "@/queries/photos";
 import { useInFlightBackupStore } from "@/stores/in-flight-backup";
 
 /**

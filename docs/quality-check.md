@@ -10,7 +10,7 @@ Every photo is cropped to **16:9** when it's wider than tall and **5:7** when it
 
 This is plain code, not an LLM. `POST /api/photos/bucket/sizes` takes `{ urls }` and answers `{ images: [{ url, width, height, error? }] }` in the same order. The backend (`internal/httpapi/imagesizes.go`) reads each Small version from the [offline copy](offline-mode.md), downloading it from R2 first when it isn't kept yet, 8 at a time, and reads only the WEBP header for its size, so checking every photo is quick once they're kept. It remembers each size by URL until the backend restarts; a remade version gets a new URL mark, so its size is read again. Nothing is saved. The BFF waits up to 5 minutes for it ([BFF timeouts](bff-timeouts.md)).
 
-The ratio rules are in `lib/aspect-ratio.ts` (`aspectProblem`, `checkAspectRatios`).
+The ratio rules are in `utils/aspect-ratio.ts` (`aspectProblem`, `checkAspectRatios`).
 
 > **Frontend analogy:** it's `img.naturalWidth / img.naturalHeight` for every photo, done on the backend so the browser doesn't have to download hundreds of images. Reading only the header is like a `HEAD` request: the size is in the first few bytes of the file, so the pixels are never decoded.
 
@@ -37,7 +37,7 @@ The prompt asks for only the photos to flag:
 }
 ```
 
-`reEdit` becomes the re-edit reason and `note` the photographer note, after `Quality Check (pixelation): `. An answer that leaves either out gets one made from `pixelate`, such as "Pixelate face". A photo the answer names that the prompt didn't ask about (such as a photo that isn't a draft) is flagged too, names that aren't any photo's are listed as skipped, and a photo named twice is flagged once. The answer is read in the browser (`readPixelationAnswer` in `lib/pixelation-prompt.ts`); nothing is sent to the backend.
+`reEdit` becomes the re-edit reason and `note` the photographer note, after `Quality Check (pixelation): `. An answer that leaves either out gets one made from `pixelate`, such as "Pixelate face". A photo the answer names that the prompt didn't ask about (such as a photo that isn't a draft) is flagged too, names that aren't any photo's are listed as skipped, and a photo named twice is flagged once. The answer is read in the browser (`readPixelationAnswer` in `utils/pixelation-prompt.ts`); nothing is sent to the backend.
 
 Each flagged photo links to **Pixelate faces**: the Photo page's Image section (`/exif?edit=<path>&section=image`), where the [face pixelation](face-pixelation.md) card hides faces and plates alike, since a box can go anywhere.
 
@@ -49,7 +49,7 @@ The **Places** section lists every chosen photo with no place row that has an ID
 - **Bulk Places' LLM found no place for it**: remembered in this browser ([No place found](update-data/bulk-places.md#no-place-found)), so Bulk Places doesn't pick it again.
 - **No GPS position**, or **Marked as going without GPS**: add a position or a place on the Photo page.
 
-Each row has **Open the photo**, and the list shows 30 until **Show all** is pressed. Nothing is flagged for re-edit here, since a missing place is fixed in the data, not in Lightroom. The test is `missingPlaces` in `lib/missing-places.ts`.
+Each row has **Open the photo**, and the list shows 30 until **Show all** is pressed. Nothing is flagged for re-edit here, since a missing place is fixed in the data, not in Lightroom. The test is `missingPlaces` in `utils/missing-places.ts`.
 
 ## Flagging photos that fail
 
@@ -58,4 +58,4 @@ The aspect ratio and pixelation checks list the photos that failed with their Sm
 - `reEdit` is set with the reason, such as "Crop to 16:9", dated today. A photo already marked keeps its day, and its reason gets the new one after `; `, unless it already says it.
 - `notes` gets the note after the ones it has, following a blank line, as Tag pruning adds them, such as `Quality Check (aspect ratio): the Small version is 640 × 427 (3:2), not the 16:9 crop for a landscape photo.` A note the photo has already isn't added again.
 
-A photo that has both already shows **Flagged for re-edit** and can't be flagged twice. The flags show at once on the Photo page and in Photos in Flight's **Re-edit** filter, and the next Commit saves them. The rules are in `lib/quality-flags.ts`; the page is `components/quality-check/`.
+A photo that has both already shows **Flagged for re-edit** and can't be flagged twice. The flags show at once on the Photo page and in Photos in Flight's **Re-edit** filter, and the next Commit saves them. The rules are in `utils/quality-flags.ts`; the page is `components/quality-check/`.

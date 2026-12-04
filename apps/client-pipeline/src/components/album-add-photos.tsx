@@ -1,8 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { CheckIcon, PlusIcon } from "lucide-react";
 import { useMemo, useState } from "react";
-import { type Group, addPhotoGroupsMutation, groupLabel } from "@/api/organize";
-import { photosInFlightQuery, publishedPhotosQuery } from "@/api/photos";
 import { AddPhotoFilters, useAddChoices } from "@/components/album-add-filters";
 import { AllPhotosRebuild, useAllPhotosRebuild } from "@/components/all-photos-rebuild";
 import { ErrorNote } from "@/components/error-note";
@@ -25,7 +23,9 @@ import {
 } from "@/components/ui/dialog";
 import { Spinner } from "@/components/ui/spinner";
 import { WaitingForCommit } from "@/components/waiting-for-commit";
-import { cn } from "@/lib/utils";
+import { type Group, addPhotoGroupsMutation, groupLabel } from "@/queries/organize";
+import { photosInFlightQuery, publishedPhotosQuery } from "@/queries/photos";
+import { cn } from "@/utils/utils";
 import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
 import { count } from "@shared/utils/words";
 

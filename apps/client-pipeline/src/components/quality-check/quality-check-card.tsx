@@ -8,7 +8,7 @@ import { ReadingNote } from "@/components/query-result";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useCompareGroups } from "@/hooks/use-compare-groups";
-import { type AutogroupScope, autogroupPhotos } from "@/lib/compare-autogroup";
+import { type AutogroupScope, autogroupPhotos } from "@/utils/compare-autogroup";
 
 /**
  * Quality Check: checks every photo, or only the drafts, for what should be fixed before it's

@@ -1,7 +1,7 @@
-import type { BulkTagPhoto } from "@/api/bulk-tags";
-import { tileImageUrl } from "@/lib/offline-thumbnails";
-import { promptImageUrl } from "@/lib/tag-prompt";
-import { cn } from "@/lib/utils";
+import type { BulkTagPhoto } from "@/queries/bulk-tags";
+import { tileImageUrl } from "@/utils/offline-thumbnails";
+import { promptImageUrl } from "@/utils/tag-prompt";
+import { cn } from "@/utils/utils";
 
 /** The photo's title, or "" when it's a draft without one. */
 function title(data: Record<string, unknown>): string {

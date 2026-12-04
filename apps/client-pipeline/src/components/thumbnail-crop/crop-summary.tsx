@@ -1,9 +1,9 @@
 import { RotateCcwIcon } from "lucide-react";
-import { THUMBNAIL } from "@/api/versions";
 import { type Placed } from "@/components/thumbnail-crop/crop-box";
 import { type Overlay, CropOverlays } from "@/components/thumbnail-crop/crop-overlays";
 import { Button } from "@/components/ui/button";
-import { type Crop, centerCrop, cropText, sameCrop } from "@/lib/crop";
+import { THUMBNAIL } from "@/queries/versions";
+import { type Crop, centerCrop, cropText, sameCrop } from "@/utils/crop";
 
 interface CropSummaryProps {
   src: string;

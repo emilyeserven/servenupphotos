@@ -51,4 +51,4 @@ Regions are the photos' states, provinces and prefectures, as the pipeline reads
 
 A row with no photos is left out, except on the linked cards. Every row is shown, a long group scrolling within the card (at most 24rem tall), and a group says how many photos it couldn't count, such as photos without a lens in their EXIF ("10 photos don't say"). A focal length row counts the photos within the range the Grid's slider would set for it, so the count matches the Grid.
 
-> **Frontend analogy:** each card is a `groupBy` + `count` over the photo array (`lib/stats.ts`). A card that narrows another is like a master–detail list: its click sets a bit of `useState` in the page, and the detail card runs the same `filterWithCamera` the Grid uses on the chosen row's filter before counting.
+> **Frontend analogy:** each card is a `groupBy` + `count` over the photo array (`utils/stats.ts`). A card that narrows another is like a master–detail list: its click sets a bit of `useState` in the page, and the detail card runs the same `filterWithCamera` the Grid uses on the chosen row's filter before counting.

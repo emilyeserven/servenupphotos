@@ -1,14 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { GitPullRequestArrowIcon } from "lucide-react";
-import {
-  type GroupKind,
-  type OrganizeResponse,
-  groupLabel,
-  organizeQuery,
-  savedGroups,
-} from "@/api/organize";
-import type { InFlightImages } from "@/api/photos";
 import { UnselectedMark } from "@/components/compare/unselected-mark";
 import { DraftMark } from "@/components/draft-mark";
 import { CardTools } from "@/components/gallery/card-tools";
@@ -26,7 +18,15 @@ import { LowerTierMark } from "@/components/lower-tier";
 import { ReEditMark } from "@/components/re-edit-card";
 import { LikesMark, useLikeCounts } from "@/components/viewer-likes/likes-mark";
 import { useRevealed } from "@/hooks/use-revealed";
-import { cn } from "@/lib/utils";
+import {
+  type GroupKind,
+  type OrganizeResponse,
+  groupLabel,
+  organizeQuery,
+  savedGroups,
+} from "@/queries/organize";
+import type { InFlightImages } from "@/queries/photos";
+import { cn } from "@/utils/utils";
 import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
 
 interface PhotoGridProps {

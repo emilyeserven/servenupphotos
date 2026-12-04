@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import type { SocialPhoto } from "@/api/publish";
 import { PickerFilters, PickerLists } from "@/components/instagram-picker/picker-lists";
 import { usePickerPhotos } from "@/components/instagram-picker/use-picker-photos";
 import { Button } from "@/components/ui/button";
@@ -11,8 +10,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { longDayFormat } from "@/lib/calendar";
-import { type Unsaved, photoName } from "@/lib/social-schedule";
+import type { SocialPhoto } from "@/queries/publish";
+import { longDayFormat } from "@/utils/calendar";
+import { type Unsaved, photoName } from "@/utils/social-schedule";
 import { parseIsoDate } from "@shared/utils/dates";
 
 interface PhotoPickerProps {

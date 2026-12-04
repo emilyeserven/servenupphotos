@@ -2,9 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { ImageIcon, TrophyIcon } from "lucide-react";
 import { useId } from "react";
 import { Combobox } from "@/components/ui/combobox";
-import { type ComparePhoto, comparePhotoName } from "@/lib/compare-groups";
-import { squareImages } from "@/lib/offline-thumbnails";
-import { photoId } from "@/lib/unselected";
+import { type ComparePhoto, comparePhotoName } from "@/utils/compare-groups";
+import { squareImages } from "@/utils/offline-thumbnails";
+import { photoId } from "@/utils/unselected";
 
 /** The photos with an ID, as options to pick winners from, by ID. */
 function winnerOptions(photos: ComparePhoto[]) {

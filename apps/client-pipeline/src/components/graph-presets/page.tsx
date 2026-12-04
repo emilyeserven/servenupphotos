@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { graphPresetFiles } from "@/api/graph-presets";
-import type { CombinedData } from "@/api/photos";
 import { GroupEditor } from "@/components/graph-presets/group-editor";
 import { PresetEditor } from "@/components/graph-presets/preset-editor";
 import {
@@ -12,6 +10,8 @@ import {
 import { GitHubGate } from "@/components/organize-page";
 import { Page } from "@/components/page";
 import { QueryResult } from "@/components/query-result";
+import { graphPresetFiles } from "@/queries/graph-presets";
+import type { CombinedData } from "@/queries/photos";
 import { useCombinedData } from "@/stores/combined-data";
 import type { GraphPresetFile } from "@shared/utils/graph-presets";
 

@@ -3,7 +3,7 @@ import type { ActionProps } from "@/components/small-tags/small-tag-card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { SaveButton } from "@/components/update-data-shared";
-import { type SmallTag, removalNote, removeChange, renameChange, tagId } from "@/lib/small-tags";
+import { type SmallTag, removalNote, removeChange, renameChange, tagId } from "@/utils/small-tags";
 import { count } from "@shared/utils/words";
 
 /**

@@ -1,12 +1,12 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import { bookPdfMutation, bookPdfProgressQuery } from "@/api/photo-books";
 import { PdfButton, PrintBook, drawnPages, settle } from "@/components/photo-book/book-pdf";
 import type { PageLook } from "@/components/photo-book/page-actions";
 import { printLook } from "@/components/photo-book/print-look";
-import { downloadBlob } from "@/lib/download-blob";
-import { PRINT_ROOT_ID, pdfProgressText, sheetCss } from "@/lib/photo-book-pdf";
+import { bookPdfMutation, bookPdfProgressQuery } from "@/queries/photo-books";
+import { downloadBlob } from "@/utils/download-blob";
+import { PRINT_ROOT_ID, pdfProgressText, sheetCss } from "@/utils/photo-book-pdf";
 import { CoverSheet } from "@shared/components/photo-book/book-cover";
 import type { PhotoBook } from "@shared/utils/photo-book";
 import { type BlurbPdf, blurbOf, blurbPdfs, coverOf } from "@shared/utils/photo-book-cover";

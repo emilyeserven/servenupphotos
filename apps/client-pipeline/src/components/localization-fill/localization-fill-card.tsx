@@ -9,9 +9,9 @@ import { PasteAnswer } from "@/components/paste-answer";
 import { ReadingNote } from "@/components/query-result";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { usePastedAnswer } from "@/hooks/use-pasted-answer";
-import { readLocalizationAnswer } from "@/lib/localization-answer";
-import { localizationPrompt, rowsToFill } from "@/lib/localization-prompt";
-import type { LocalizationRow } from "@/lib/place-seeds";
+import { readLocalizationAnswer } from "@/utils/localization-answer";
+import { localizationPrompt, rowsToFill } from "@/utils/localization-prompt";
+import type { LocalizationRow } from "@/utils/place-seeds";
 import type { Place } from "@shared/utils/place-entries";
 import { count } from "@shared/utils/words";
 

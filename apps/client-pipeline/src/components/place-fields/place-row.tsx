@@ -7,8 +7,8 @@ import { PlaceLocalizationDialog } from "@/components/place-localization-dialog"
 import type { PlaceMenu } from "@/components/place-scope";
 import { Button } from "@/components/ui/button";
 import { SingleCombobox } from "@/components/ui/single-combobox";
-import { inferredName } from "@/lib/inferred-places";
-import { cn } from "@/lib/utils";
+import { inferredName } from "@/utils/inferred-places";
+import { cn } from "@/utils/utils";
 import { BETWEEN, type Place, type PhotoPlace, RELATIONS } from "@shared/utils/place-entries";
 import { isLocalized, isUnitedStates } from "@shared/utils/place-hierarchy";
 

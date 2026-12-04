@@ -14,7 +14,7 @@ A photo shows once in a section where it can: a card leaves out the photos alrea
 
 The tags with none under them come after the parent tags as one grid of cards, by name, headed **More tags** when there are parent tags above. Tags without photos are left out, and a loop of parents stops where it comes back round.
 
-> **Frontend analogy:** the page is a static tree render worked out once at build time, like a `useMemo` with no dependencies: `lib/tag-list.ts` walks `ALLTAGS.json` (`lib/groups.ts`) from the top-level tags down, and each card is just a `<Link to="/grid" search={{ tag }}>`.
+> **Frontend analogy:** the page is a static tree render worked out once at build time, like a `useMemo` with no dependencies: `lib/tag-list.ts` walks `ALLTAGS.json` (`utils/groups.ts`) from the top-level tags down, and each card is just a `<Link to="/grid" search={{ tag }}>`.
 
 ## Sorting and top level only
 

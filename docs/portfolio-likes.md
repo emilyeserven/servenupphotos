@@ -14,7 +14,7 @@ A single tap on the photo does nothing while the details are shown, so it can't 
 
 ## What's saved
 
-Two entries in the browser's `localStorage`, read once on load and kept in memory (`lib/stored-value.ts`, `lib/likes.ts`):
+Two entries in the browser's `localStorage`, read once on load and kept in memory (`utils/stored-value.ts`, `lib/likes.ts`):
 
 | Key | Holds |
 | --- | --- |

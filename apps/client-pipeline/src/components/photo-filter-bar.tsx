@@ -3,6 +3,7 @@ import { FilterIcon, XIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { useLocalEditsStore } from "@/stores/local-edits";
 import {
   type FilterChoice,
   type FilterKey,
@@ -13,10 +14,9 @@ import {
   filterParam,
   matchesFilters,
   parseFilters,
-} from "@/lib/photo-data-filters";
-import { editedData } from "@/lib/undecided";
-import { cn } from "@/lib/utils";
-import { useLocalEditsStore } from "@/stores/local-edits";
+} from "@/utils/photo-data-filters";
+import { editedData } from "@/utils/undecided";
+import { cn } from "@/utils/utils";
 import { count } from "@shared/utils/words";
 
 /** A photo file as the filters read it. */

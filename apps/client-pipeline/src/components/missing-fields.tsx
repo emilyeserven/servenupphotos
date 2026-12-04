@@ -1,12 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import {
-  type AddedField,
-  type MissingFieldsPreview,
-  type MissingFieldsResult,
-  addMissingFieldsMutation,
-  missingFieldsQuery,
-} from "@/api/data";
 import { ErrorNote } from "@/components/error-note";
 import { QueryResult } from "@/components/query-result";
 import { ReadProgressView } from "@/components/read-progress";
@@ -20,6 +13,13 @@ import {
   SaveButton,
   ScanPreviewBody,
 } from "@/components/update-data-shared";
+import {
+  type AddedField,
+  type MissingFieldsPreview,
+  type MissingFieldsResult,
+  addMissingFieldsMutation,
+  missingFieldsQuery,
+} from "@/queries/data";
 import { count } from "@shared/utils/words";
 
 interface MissingFieldsCardProps {

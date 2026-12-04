@@ -1,12 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
-import {
-  deleteGearMutation,
-  gearId,
-  type GearRow,
-  saveGearMutation,
-  uploadGearImageMutation,
-} from "@/api/gear";
 import { Busy, EntryEditorButtons, SaveNote } from "@/components/entry-buttons";
 import {
   type GearPictureEditor,
@@ -17,6 +10,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  deleteGearMutation,
+  gearId,
+  type GearRow,
+  saveGearMutation,
+  uploadGearImageMutation,
+} from "@/queries/gear";
 import { GearPicture } from "@shared/components/gear-graphics";
 import type { GearFile } from "@shared/utils/gear-pictures";
 

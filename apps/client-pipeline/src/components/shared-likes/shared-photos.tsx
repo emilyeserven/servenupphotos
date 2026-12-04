@@ -1,13 +1,13 @@
 import { useState } from "react";
-import type { OrganizeResponse } from "@/api/organize";
-import type { ViewerLikes } from "@/api/viewer-likes";
 import { PickedThumbnail } from "@/components/bulk-tagging/picked-photos";
 import type { SavedPhoto } from "@/components/saved-photo-picker";
 import { SuggestedAlbums } from "@/components/shared-likes/suggested-albums";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { LikeCount } from "@/components/viewer-likes/most-liked";
-import { toggled } from "@/lib/bulk-tags";
-import type { SharedLike } from "@/lib/shared-likes";
+import type { OrganizeResponse } from "@/queries/organize";
+import type { ViewerLikes } from "@/queries/viewer-likes";
+import { toggled } from "@/utils/bulk-tags";
+import type { SharedLike } from "@/utils/shared-likes";
 import { EmptyNote } from "@shared/components/empty-note";
 import { count } from "@shared/utils/words";
 

@@ -12,7 +12,7 @@ The cover is drawn as Blurb prints it: the back, the spine and the front on one 
 - The **spine band**, in the text color (white to start), covers the spine and reaches 0.681 in (49 pt) past each fold into the front and back, as the white strip along the spine of Vol. 3's front and back does (`SPINE_BAND`).
 - **Background** and **Text**, the colors, black and white to start.
 
-The front's words are placed and sized in shares of the width of the front right of the spine band once Blurb trims it, measured off Vol. 3's cover: the title's capitals 1% below the top and 8% in, each line 17.5% tall with 1.2 lines between them; the author and volume 5.65% tall, their baseline 4.2% above the bottom, the volume 3.5% in from the right (`FRONT_INSETS` in `lib/photo-book-cover.ts`). So the cover keeps Vol. 3's look at any of Blurb's sizes. Each change saves as typed, as a [change waiting for Commit](../pending-changes.md).
+The front's words are placed and sized in shares of the width of the front right of the spine band once Blurb trims it, measured off Vol. 3's cover: the title's capitals 1% below the top and 8% in, each line 17.5% tall with 1.2 lines between them; the author and volume 5.65% tall, their baseline 4.2% above the bottom, the volume 3.5% in from the right (`FRONT_INSETS` in `utils/photo-book-cover.ts`). So the cover keeps Vol. 3's look at any of Blurb's sizes. Each change saves as typed, as a [change waiting for Commit](../pending-changes.md).
 
 The preview draws dashed lines where Blurb trims the cover and where the spine folds. They're only on the screen, never printed.
 
@@ -34,7 +34,7 @@ Blurb's bleed, margins and safe boundary are only warned about under the preview
 
 ## Bleed and safe boundary guides
 
-**Show bleed and safe boundary**, a checkbox on the Book tab (under the page budget) and the Layouts tab (under the preview), draws Blurb's guides over every page, as **PDF for Blurb** prints it at Blurb's page size: the bleed Blurb trims off the top, bottom and outside edge shaded red (the left edge of a left page, the right of a right page), and Blurb's safe boundary dashed in blue, 0.25 in inside the trim and 0.5 in from the binding edge. The bleed is how much larger Blurb's page PDF is than the book's page size, or 0.125 in when the size is in pixels (`lib/photo-book-guides.ts`). The checkbox is kept in this browser and shared by both tabs. The guides are only on the screen, never in a PDF or a spread's image, and nothing on the page moves for them.
+**Show bleed and safe boundary**, a checkbox on the Book tab (under the page budget) and the Layouts tab (under the preview), draws Blurb's guides over every page, as **PDF for Blurb** prints it at Blurb's page size: the bleed Blurb trims off the top, bottom and outside edge shaded red (the left edge of a left page, the right of a right page), and Blurb's safe boundary dashed in blue, 0.25 in inside the trim and 0.5 in from the binding edge. The bleed is how much larger Blurb's page PDF is than the book's page size, or 0.125 in when the size is in pixels (`utils/photo-book-guides.ts`). The checkbox is kept in this browser and shared by both tabs. The guides are only on the screen, never in a PDF or a spread's image, and nothing on the page moves for them.
 
 ## PDF for Blurb
 

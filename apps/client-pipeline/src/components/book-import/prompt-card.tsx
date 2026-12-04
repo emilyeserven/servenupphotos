@@ -10,7 +10,7 @@ import {
   type CatalogPhoto,
   bookImportPrompt,
   catalogSheetPhotos,
-} from "@/lib/book-import-prompt";
+} from "@/utils/book-import-prompt";
 import { EmptyNote } from "@shared/components/empty-note";
 import { count } from "@shared/utils/words";
 

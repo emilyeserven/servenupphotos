@@ -1,10 +1,4 @@
 import { useRef, useState } from "react";
-import {
-  captionTemplateId,
-  deleteCaptionTemplateMutation,
-  saveCaptionTemplateMutation,
-} from "@/api/captions";
-import type { CombinedData } from "@/api/photos";
 import { NameOptions } from "@/components/caption-templates/name-options";
 import { PlaceFormBuilder } from "@/components/caption-templates/place-form-builder";
 import { PlaceholderList } from "@/components/caption-templates/placeholder-list";
@@ -14,7 +8,13 @@ import { EntryEditorButtons } from "@/components/entry-buttons";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { PHOTO_BOOK_PLATFORM, socialPlatforms } from "@/lib/social-posts";
+import {
+  captionTemplateId,
+  deleteCaptionTemplateMutation,
+  saveCaptionTemplateMutation,
+} from "@/queries/captions";
+import type { CombinedData } from "@/queries/photos";
+import { PHOTO_BOOK_PLATFORM, socialPlatforms } from "@/utils/social-posts";
 import { type CaptionTemplate } from "@shared/utils/caption-place-form";
 import { formConditions } from "@shared/utils/caption-place-form";
 import { STARTER_TEMPLATE } from "@shared/utils/caption-template";

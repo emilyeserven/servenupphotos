@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import type { SocialCalendar } from "@/api/publish";
 import { PhotoImage } from "@/components/instagram-picker/photo-image";
 import { PhotoFiles } from "@/components/photo-files";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useSocialQueue } from "@/hooks/use-social-queue";
-import { dayFormat } from "@/lib/calendar";
-import type { SocialQueue } from "@/lib/social-queue";
-import { photoName } from "@/lib/social-schedule";
+import type { SocialCalendar } from "@/queries/publish";
+import { dayFormat } from "@/utils/calendar";
+import type { SocialQueue } from "@/utils/social-queue";
+import { photoName } from "@/utils/social-schedule";
 import { parseIsoDate } from "@shared/utils/dates";
 import { count } from "@shared/utils/words";
 

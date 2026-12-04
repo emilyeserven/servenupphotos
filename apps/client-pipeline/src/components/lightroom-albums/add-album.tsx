@@ -18,9 +18,9 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { SingleCombobox } from "@/components/ui/single-combobox";
-import type { LightroomItem } from "@/lib/lightroom-albums";
-import { type ManualAlbum, folderPaths, manualAlbum, pathTaken } from "@/lib/lightroom-tree";
 import { useLightroomAlbumsStore } from "@/stores/lightroom-albums";
+import type { LightroomItem } from "@/utils/lightroom-albums";
+import { type ManualAlbum, folderPaths, manualAlbum, pathTaken } from "@/utils/lightroom-tree";
 
 const EMPTY: ManualAlbum = {
   name: "",

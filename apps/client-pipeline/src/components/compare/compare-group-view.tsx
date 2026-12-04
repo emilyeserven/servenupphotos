@@ -8,8 +8,8 @@ import { FinishComparing } from "@/components/compare/finish-comparing";
 import { ReadingNote } from "@/components/query-result";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { type CompareGroup, photoNames, winnersOf } from "@/lib/compare-groups";
-import { cn } from "@/lib/utils";
+import { type CompareGroup, photoNames, winnersOf } from "@/utils/compare-groups";
+import { cn } from "@/utils/utils";
 import { count } from "@shared/utils/words";
 
 /** Columns for a group of two, or three for a larger one, so photos sit side by side. */

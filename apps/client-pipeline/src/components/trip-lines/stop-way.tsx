@@ -1,5 +1,5 @@
-import type { TripVisit } from "@/api/trip-lines";
 import { GAPS, gapInfo } from "@/components/trip-lines/modes";
+import type { TripVisit } from "@/queries/trip-lines";
 
 /** The ways a trip stop can be reached: any a gap can be travelled, but a break or a wander. */
 const WAYS = GAPS.filter((g) => g.gap !== "break" && g.gap !== "wander").map((g) => ({
