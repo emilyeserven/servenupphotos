@@ -10,6 +10,15 @@ const BIO = {
   enabled: true,
 };
 
+/** The Likes plugin, switched on, as GET /api/plugins lists it. */
+const LIKES = {
+  id: "likes",
+  name: "Likes",
+  description:
+    "Imports the photos people liked on the portfolio's My Likes page, and finds the ones several of them liked.",
+  enabled: true,
+};
+
 /** The Post Directly to Instagram plugin, switched on, as GET /api/plugins lists it. */
 const POST_TO_INSTAGRAM = {
   id: "post-to-instagram",
@@ -39,7 +48,7 @@ const LIGHTROOM_ALBUMS = {
 /** The sample answers for the plugins routes, keyed "METHOD /api/path". */
 export function pluginsFixtures() {
   return {
-    "GET /api/plugins": { plugins: [BIO, LIGHTROOM_ALBUMS, POST_TO_INSTAGRAM, PRINTING] },
+    "GET /api/plugins": { plugins: [BIO, LIGHTROOM_ALBUMS, LIKES, POST_TO_INSTAGRAM, PRINTING] },
     "PUT /api/plugins/bio": ({ body }) => ({ ...BIO, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/post-to-instagram": ({ body }) => ({
       ...POST_TO_INSTAGRAM,
@@ -49,6 +58,7 @@ export function pluginsFixtures() {
       ...LIGHTROOM_ALBUMS,
       enabled: Boolean(body?.enabled),
     }),
+    "PUT /api/plugins/likes": ({ body }) => ({ ...LIKES, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/printing": ({ body }) => ({ ...PRINTING, enabled: Boolean(body?.enabled) }),
   };
 }

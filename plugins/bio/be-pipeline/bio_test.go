@@ -28,6 +28,10 @@ func (f *fakeData) Save(_ context.Context, folder, id string, entry any) (any, e
 	return map[string]bool{"changed": true}, nil
 }
 
+func (f *fakeData) Delete(context.Context, string, string) (any, error) {
+	return nil, nil
+}
+
 // put sends body to PUT /bio/<id> on a router with data, answering its
 // recorder.
 func put(t *testing.T, data plugin.Data, id, body string) *httptest.ResponseRecorder {

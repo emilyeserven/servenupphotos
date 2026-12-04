@@ -1,10 +1,16 @@
 import { Link, getRouteApi } from "@tanstack/react-router";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
-import type { ViewerLikes } from "#queries/viewer-likes";
-import { clampAtLeast } from "#utils/shared-likes";
+import type { ViewerLikes } from "#queries/likes";
+import { clampAtLeast } from "#routes/likes/shared/-utils/shared-likes";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
 import { count } from "@servenup/shared/utils/words";
 
-const route = getRouteApi("/shared-likes");
+const route = getRouteApi("/likes/shared/");
 
 interface ListsCardProps {
   /** Every Like list on User Likes. */
@@ -42,7 +48,7 @@ export function ListsCard({ viewers, chosen, shared }: ListsCardProps) {
         <CardTitle>Like lists</CardTitle>
         <CardDescription>
           Each person&apos;s list from{" "}
-          <Link to="/viewer-likes" className="text-foreground underline underline-offset-4">
+          <Link to="/likes" className="text-foreground underline underline-offset-4">
             User Likes
           </Link>
           . Untick a list to leave it out, or let a photo count when most lists have it.

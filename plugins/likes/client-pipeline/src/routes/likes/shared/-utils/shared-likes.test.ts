@@ -2,14 +2,13 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   type PhotoFacts,
-  albumFor,
   groupByLocation,
   groupByTheme,
   idAsName,
   oneAlbum,
   sharedAlbumsToSave,
   sharedLikes,
-} from "#utils/shared-likes";
+} from "#routes/likes/shared/-utils/shared-likes";
 
 const lists = [
   { id: "jane", name: "Jane", photos: [1, 2, 3, 4] },
@@ -78,16 +77,6 @@ test("theme takes the most shared tag first, then genres, each photo once", () =
       ["Other themes", [6]],
     ],
   );
-});
-
-test("a suggested name is an existing album by ID or name, or a new one", () => {
-  const albums = [
-    { id: "kyoto", name: "Kyoto" },
-    { id: "jp", name: "Japan" },
-  ];
-  assert.deepEqual(albumFor("kyoto", albums), { id: "kyoto", existing: true });
-  assert.deepEqual(albumFor("japan", albums), { id: "jp", existing: true });
-  assert.deepEqual(albumFor("Nara Deer", albums), { id: "nara-deer", existing: false });
 });
 
 test("the save makes new albums and puts each photo file in its albums", () => {

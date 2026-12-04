@@ -57,6 +57,13 @@ type Data interface {
 	// routes answer (the path, the file as saved and before, and whether it
 	// changed), for WriteResult.
 	Save(ctx context.Context, folder, id string, entry any) (any, error)
+	// Delete removes <folder>/<id>.json from the data folder as a change
+	// waiting for Commit, such as when a person's list is removed on the
+	// plugin's page. It's never called because a plugin is switched off: a
+	// plugin's files stay as they are while it's off. The result is what the
+	// host's delete routes answer, for WriteResult; a file that isn't there is
+	// a *Failure with status 404.
+	Delete(ctx context.Context, folder, id string) (any, error)
 }
 
 // PictureSize is one WEBP version Pictures.Upload makes of a picture.

@@ -47,7 +47,6 @@ var dataKinds = []combinedKind{
 	{name: "lenses", folder: Lenses.Folder, allFile: Lenses.AllFile},
 	{name: "captions", folder: Captions.Folder, allFile: Captions.AllFile},
 	{name: "timeline", folder: Trips.Folder, allFile: Trips.AllFile},
-	{name: "likes", folder: ViewerLikesKind.Folder, allFile: ViewerLikesKind.AllFile},
 	{name: "triplines", folder: TripLines.Folder, allFile: TripLines.AllFile},
 	{name: "graphs", folder: GraphPresets.Folder, allFile: GraphPresets.AllFile},
 	{name: "gear", folder: GearKind.Folder, allFile: GearKind.AllFile},

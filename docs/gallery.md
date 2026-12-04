@@ -61,7 +61,7 @@ A package that a shared portfolio file imports (React, `date-fns`, `lucide-react
 
 #### Likes in the Groups picker
 
-The Gallery's **Groups** picker has a fourth section, **Likes** (`?liked=<person>`), that the portfolio leaves out: **Liked by anyone** (`?liked=_anyone`), the photos in at least one person's list, and under it each person who sent a list on [User Likes](viewer-likes.md), with how many of the photos the other filters leave they liked. It has the same search box and **Sort** menu (A to Z first) as Tags. The lists are read from the [combined data store](combined-data-store.md)'s `LIKES.json` with the changes waiting for Commit made over it, so a list imported a moment ago filters at once; `useGridFilters` puts each person on the photos in their list (`likedBy`), and `utils/liked-by.ts` in the portfolio makes the choices and matches them.
+The Gallery's **Groups** picker has a fourth section, **Likes** (`?liked=<person>`), that the portfolio leaves out: **Liked by anyone** (`?liked=_anyone`), the photos in at least one person's list, and under it each person who sent a list on [User Likes](viewer-likes.md), with how many of the photos the other filters leave they liked. It has the same search box and **Sort** menu (A to Z first) as Tags. The lists come from the Likes plugin: its manifest's `likedBy` reads the [combined data store](combined-data-store.md)'s `LIKES.json` with the changes waiting for Commit made over it, so a list imported a moment ago filters at once, and `usePhotoLikers` gathers it from every switched-on plugin that gives one. `useGridFilters` puts each person on the photos in their list (`likedBy`), and `utils/liked-by.ts` in the portfolio makes the choices and matches them. While the plugin is off, nobody liked anything, so the section and the hearts are gone.
 
 > **Frontend analogy:** it's a join done in the client before filtering: each photo object gets a `likedBy` array from a `Map<photoId, person[]>`, so the shared filter code can stay a pure `photos.filter(...)` without knowing where the likes came from.
 
@@ -83,7 +83,7 @@ While a place is chosen, each tile says which: a green **Own GPS position**, a b
 
 Each photo with its image in R2 has an **Edit** button that opens it on the Photo page: the base branch's copy (`/exif?edit=<path>&from=gallery`) when the photo is only there, or else the pull request's (`/exif?edit=<path>`), the same editor Photos in Flight uses, and each tile lists the photo's album, tag and genre names. Saving keeps the JSON as a [change waiting for Commit](pending-changes.md), which Commit sends to the open pull request (the branch must already have the file; update it from the base branch if it was made before the photo merged), or to a new one when none is open. From then on the photo is in Photos in Flight, and edits go to that copy, whether or not a pull request is open yet. A new title doesn't rename the file, since the pull request would then delete the old file from the portfolio when it merges and the photo's file name would change under it.
 
-A photo people liked shows a heart and how many of them liked it beside its title, summed from the lists on [User Likes](viewer-likes.md).
+A photo people liked shows a heart and how many of them liked it beside its title, summed from the lists on [User Likes](viewer-likes.md) (none while the Likes plugin is off).
 
 Beside **Edit**, each tile has a button group of icons, each named in a tooltip on hover or focus and filled in while its mark is on:
 

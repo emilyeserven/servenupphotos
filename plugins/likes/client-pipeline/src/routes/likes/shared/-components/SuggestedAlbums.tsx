@@ -1,31 +1,40 @@
 import { getRouteApi } from "@tanstack/react-router";
 import { useState } from "react";
-import { PickedThumbnail } from "#components/bulk-tagging/picked-photos";
-import { SaveReviewed, useReviewedSave } from "#components/bulk-tagging/review-parts";
-import { HideOnPortfolioCheckbox } from "#components/hide-on-portfolio-checkbox";
-import type { SavedPhoto } from "#components/saved-photo-picker";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
-import { Input } from "#components/ui/input";
-import { applyAlbumSuggestionsMutation } from "#queries/album-suggestions";
-import { type OrganizeResponse, savedGroups } from "#queries/organize";
-import type { ViewerLikes } from "#queries/viewer-likes";
-import { toggled } from "#utils/bulk-tags";
+import type { ViewerLikes } from "#queries/likes";
 import {
   type GroupBy,
   type PhotoFacts,
   type SuggestedGroup,
-  albumFor,
   groupByLocation,
   groupByTheme,
   idAsName,
   oneAlbum,
   sharedAlbumsToSave,
-} from "#utils/shared-likes";
+} from "#routes/likes/shared/-utils/shared-likes";
+import { PickedThumbnail } from "@servenup/client-pipeline/src/components/bulk-tagging/picked-photos";
+import {
+  SaveReviewed,
+  useReviewedSave,
+} from "@servenup/client-pipeline/src/components/bulk-tagging/review-parts";
+import { HideOnPortfolioCheckbox } from "@servenup/client-pipeline/src/components/hide-on-portfolio-checkbox";
+import type { SavedPhoto } from "@servenup/client-pipeline/src/components/saved-photo-picker";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import { Input } from "@servenup/client-pipeline/src/components/ui/input";
+import { applyAlbumSuggestionsMutation } from "@servenup/client-pipeline/src/queries/album-suggestions";
+import { type OrganizeResponse, savedGroups } from "@servenup/client-pipeline/src/queries/organize";
+import { albumFor } from "@servenup/client-pipeline/src/utils/album-for";
+import { toggled } from "@servenup/client-pipeline/src/utils/bulk-tags";
 import { Segmented } from "@servenup/shared/components/Segmented";
 import { textOf } from "@servenup/shared/utils/values";
 import { count } from "@servenup/shared/utils/words";
 
-const route = getRouteApi("/shared-likes");
+const route = getRouteApi("/likes/shared/");
 
 const GROUPINGS: { value: GroupBy; label: string }[] = [
   { value: "one", label: "One album" },

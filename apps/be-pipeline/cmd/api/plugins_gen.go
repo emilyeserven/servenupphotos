@@ -6,6 +6,7 @@ package main
 import (
 	_ "github.com/emilyeserven/servenupphotos/plugins/bio/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/lightroom-albums/be-pipeline"
+	_ "github.com/emilyeserven/servenupphotos/plugins/likes/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/post-to-instagram/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/printing/be-pipeline"
 )

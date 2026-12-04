@@ -14,7 +14,7 @@ import (
 )
 
 // EntryKind is a kind of data file the pipeline saves whole, by ID: places,
-// localizations, metadata groups, camera overrides, custom lenses, timeline labels, viewer likes, trip lines, graph presets, gear pictures, Not Stored posts, photo books, Photo Sets and plugin switches, and each plugin's own kinds (plugin.DataKind). Each is one JSON file in its kind's folder, and Commit
+// localizations, metadata groups, camera overrides, custom lenses, timeline labels, trip lines, graph presets, gear pictures, Not Stored posts, photo books, Photo Sets and plugin switches, and each plugin's own kinds (plugin.DataKind). Each is one JSON file in its kind's folder, and Commit
 // combines them into the kind's AllFile.
 type EntryKind struct {
 	// Name is the kind's singular name, as shown: "place" or "localization".
@@ -47,9 +47,6 @@ var (
 	// Timeline shows beside those days, with the legs travelled between them.
 	// They're kept in the timeline folder, as the timeline labels were.
 	Trips = EntryKind{Name: "Trip", Folder: "timeline", AllFile: "TIMELINE.json"}
-	// ViewerLikesKind is the photos each person who sent their My Likes list
-	// liked, one file per person.
-	ViewerLikesKind = EntryKind{Name: "viewer", Folder: "likes", AllFile: "LIKES.json"}
 	// TripLines are the days' routes, drawn on the portfolio's map: one file
 	// per day, named by the day.
 	TripLines = EntryKind{Name: "trip line", Folder: "triplines", AllFile: "TRIPLINES.json"}
@@ -75,7 +72,7 @@ var (
 	// plugin, named by its ID, which the portfolio's build reads to leave out
 	// the plugins that are off.
 	PluginSwitches = EntryKind{Name: "plugin switch", Folder: "plugins", AllFile: "PLUGINS.json"}
-	entryKinds     = []EntryKind{Places, Localizations, MetaInfo, Cameras, LensOverrides, Lenses, Captions, Trips, ViewerLikesKind, TripLines, GraphPresets, GearKind, NotStoredKind, PhotoBooks, BookLayouts, PhotoSets, PluginSwitches}
+	entryKinds     = []EntryKind{Places, Localizations, MetaInfo, Cameras, LensOverrides, Lenses, Captions, Trips, TripLines, GraphPresets, GearKind, NotStoredKind, PhotoBooks, BookLayouts, PhotoSets, PluginSwitches}
 )
 
 // EntryKindByFolder returns the entry kind whose folder is folder, such as
@@ -270,6 +267,13 @@ func (c *Client) SaveLocalization(ctx context.Context, gh settings.GitHub, local
 // (plugin.Data), which check their files themselves.
 func (c *Client) SaveEntry(ctx context.Context, gh settings.GitHub, kind EntryKind, id string, content any) (EntryResult, error) {
 	return c.saveEntry(ctx, gh, kind, id, content, func([]Entry) *PublishError { return nil })
+}
+
+// DeleteEntry removes kind's file named id in the pending changes, with no
+// check on the kind's other files: for a plugin's own data kinds
+// (plugin.Data). It fails when there's no such file.
+func (c *Client) DeleteEntry(ctx context.Context, gh settings.GitHub, kind EntryKind, id string) (EntryResult, error) {
+	return c.deleteEntry(ctx, gh, kind, id, func([]Entry) *PublishError { return nil })
 }
 
 // saveEntry saves content as kind's file named id in the pending changes,

@@ -1,7 +1,7 @@
 import type { AlbumSuggestions } from "#queries/album-suggestions";
 import type { Group } from "#queries/organize";
+import { albumFor } from "#utils/album-for";
 import { type BookImport, importedBook, importedPhotos } from "#utils/book-import";
-import { albumFor } from "#utils/shared-likes";
 import type { PhotoBook } from "@servenup/shared/utils/photo-book";
 
 /** What the review chose: the name for the album and book, and whether the album starts hidden. */

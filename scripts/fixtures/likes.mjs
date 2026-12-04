@@ -1,4 +1,4 @@
-// Sample answers for the routes in routes_likes.go.
+// Sample answers for the Likes plugin's routes (plugins/likes/be-pipeline/likes_routes.go).
 import { FOLDER, added, pendingSave } from "./shared.mjs";
 
 /** The sample answers for the likes routes, keyed "METHOD /api/path". */

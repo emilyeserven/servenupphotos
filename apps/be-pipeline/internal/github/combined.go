@@ -29,8 +29,6 @@ type CombinedFiles struct {
 	Captions InFlightAllPhotos `json:"captions"`
 	// Timeline is TIMELINE.json, the Trips.
 	Timeline InFlightAllPhotos `json:"timeline"`
-	// Likes is LIKES.json, the photos each viewer liked.
-	Likes InFlightAllPhotos `json:"likes"`
 	// TripLines is TRIPLINES.json, the days' trip lines as marked.
 	TripLines InFlightAllPhotos `json:"triplines"`
 	// Graphs is GRAPHS.json, the Graph page's presets and preset groups.

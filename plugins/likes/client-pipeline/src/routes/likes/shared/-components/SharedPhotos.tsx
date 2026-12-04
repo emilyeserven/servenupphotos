@@ -1,13 +1,19 @@
 import { useState } from "react";
-import { PickedThumbnail } from "#components/bulk-tagging/picked-photos";
-import type { SavedPhoto } from "#components/saved-photo-picker";
-import { SuggestedAlbums } from "#components/shared-likes/suggested-albums";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
-import { LikeCount } from "#components/viewer-likes/most-liked";
-import type { OrganizeResponse } from "#queries/organize";
-import type { ViewerLikes } from "#queries/viewer-likes";
-import { toggled } from "#utils/bulk-tags";
-import type { SharedLike } from "#utils/shared-likes";
+import type { ViewerLikes } from "#queries/likes";
+import { SuggestedAlbums } from "#routes/likes/shared/-components/SuggestedAlbums";
+import type { SharedLike } from "#routes/likes/shared/-utils/shared-likes";
+import { PickedThumbnail } from "@servenup/client-pipeline/src/components/bulk-tagging/picked-photos";
+import { LikeCount } from "@servenup/client-pipeline/src/components/like-count";
+import type { SavedPhoto } from "@servenup/client-pipeline/src/components/saved-photo-picker";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import type { OrganizeResponse } from "@servenup/client-pipeline/src/queries/organize";
+import { toggled } from "@servenup/client-pipeline/src/utils/bulk-tags";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 import { count } from "@servenup/shared/utils/words";
 
