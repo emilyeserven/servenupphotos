@@ -1,13 +1,13 @@
 import { type ReactNode, useId } from "react";
 import { PickedThumbnail } from "@/components/bulk-tagging/picked-photos";
-import type { AutogroupPhoto } from "@/lib/compare-autogroup";
+import type { AutogroupPhoto } from "@/utils/compare-autogroup";
 import {
   type AutogroupMerge,
   type AutogroupRemoval,
   type AutogroupSuggestion,
   movingPhotos,
-} from "@/lib/compare-autogroup-answer";
-import { comparePhotoName } from "@/lib/compare-groups";
+} from "@/utils/compare-autogroup-answer";
+import { comparePhotoName } from "@/utils/compare-groups";
 import { count } from "@shared/utils/words";
 
 /** Whether a change is kept, whether it can still be changed, and what changes it. */

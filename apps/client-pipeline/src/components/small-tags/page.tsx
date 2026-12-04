@@ -1,11 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import {
-  type TagLibrary,
-  type TagLibraryExport,
-  applyTagLibraryMutation,
-  tagLibraryQuery,
-} from "@/api/tag-library";
 import { GitHubGate } from "@/components/organize-page";
 import { Page } from "@/components/page";
 import { useTagSave } from "@/components/prune-tags/change-list";
@@ -16,7 +10,13 @@ import { SmallTagCard } from "@/components/small-tags/small-tag-card";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { CommitSuccess } from "@/components/update-data-shared";
-import { smallTags } from "@/lib/small-tags";
+import {
+  type TagLibrary,
+  type TagLibraryExport,
+  applyTagLibraryMutation,
+  tagLibraryQuery,
+} from "@/queries/tag-library";
+import { smallTags } from "@/utils/small-tags";
 import { count } from "@shared/utils/words";
 
 /** The Small Tags page: every tag or subtag with fewer than 3 photos, to clean up one by one. */

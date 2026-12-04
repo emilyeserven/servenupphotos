@@ -1,5 +1,5 @@
-import { readPicks } from "@/lib/print-picks";
-import { readPrintChoice } from "@/lib/print-quality";
+import { readPicks } from "@/utils/print-picks";
+import { readPrintChoice } from "@/utils/print-quality";
 import { storedValue } from "@shared/utils/stored-value";
 
 /** The print size and fit chosen on the Printing pages, kept in this browser. */

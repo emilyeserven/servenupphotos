@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { ImageIcon, PencilIcon } from "lucide-react";
-import type { SocialPhoto } from "@/api/publish";
 import type { PageLook } from "@/components/photo-book/page-actions";
 import { SectionTitle } from "@/components/section-title";
-import { type ListedPage, listedPages, photoCount } from "@/lib/photo-book-list";
-import { photoName } from "@/lib/social-schedule";
+import type { SocialPhoto } from "@/queries/publish";
+import { type ListedPage, listedPages, photoCount } from "@/utils/photo-book-list";
+import { photoName } from "@/utils/social-schedule";
 import { EmptyNote } from "@shared/components/empty-note";
 import { pageName } from "@shared/components/photo-book/page-parts";
 import { plainCaption } from "@shared/utils/caption-styles";

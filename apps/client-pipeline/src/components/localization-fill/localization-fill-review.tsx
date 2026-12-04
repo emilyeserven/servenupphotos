@@ -8,8 +8,8 @@ import {
 } from "@/components/localization-row";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import type { LocalizationAnswer } from "@/lib/localization-answer";
-import type { LocalizationRow } from "@/lib/place-seeds";
+import type { LocalizationAnswer } from "@/utils/localization-answer";
+import type { LocalizationRow } from "@/utils/place-seeds";
 import { count } from "@shared/utils/words";
 
 /** The row's saved fields, with the answer's in the ones that are empty, so nothing saved is replaced. */

@@ -4,7 +4,7 @@ import type { LocalizationDrafts } from "@/components/localization-drafts";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
-import type { LocalizationRow } from "@/lib/place-seeds";
+import type { LocalizationRow } from "@/utils/place-seeds";
 import type { Localization } from "@shared/utils/place-entries";
 import { count } from "@shared/utils/words";
 

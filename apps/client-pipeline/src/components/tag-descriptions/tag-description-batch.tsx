@@ -1,4 +1,3 @@
-import type { Group } from "@/api/organize";
 import { CopyPromptButton } from "@/components/bulk-tagging/pick-controls";
 import { PasteAnswer } from "@/components/paste-answer";
 import {
@@ -6,8 +5,9 @@ import {
   TagDescriptionReview,
 } from "@/components/tag-descriptions/tag-description-review";
 import { usePastedAnswer } from "@/hooks/use-pasted-answer";
-import type { CombinedPhoto } from "@/lib/group-photos";
-import { readTagDescriptions, tagDescriptionPrompt } from "@/lib/tag-description-prompt";
+import type { Group } from "@/queries/organize";
+import type { CombinedPhoto } from "@/utils/group-photos";
+import { readTagDescriptions, tagDescriptionPrompt } from "@/utils/tag-description-prompt";
 import { count } from "@shared/utils/words";
 
 interface TagDescriptionBatchProps {

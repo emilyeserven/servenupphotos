@@ -1,4 +1,4 @@
-import { standardLayoutsFile } from "@/api/standard-layouts";
+import { standardLayoutsFile } from "@/queries/standard-layouts";
 import { useCombinedData } from "@/stores/combined-data";
 import type { PageLayout, PhotoBook } from "@shared/utils/photo-book";
 import { type LayoutChoice, layoutChoices } from "@shared/utils/photo-book-layouts";

@@ -8,10 +8,10 @@ import {
 } from "@vis.gl/react-maplibre";
 import { setWorkerUrl } from "maplibre-gl";
 import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
-import type { Trip } from "@/api/trips";
 import { PipelineCoordinatesMenu } from "@/components/map-coordinates";
+import type { Trip } from "@/queries/trips";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { type TripMapDays, tripMapData, tripMapPoints } from "@/lib/trip-map";
+import { type TripMapDays, tripMapData, tripMapPoints } from "@/utils/trip-map";
 import { weekdayDate } from "@shared/utils/dates";
 import { MAP_STYLES, useIsDark } from "@shared/utils/map-theme";
 import { withLanes } from "@shared/utils/trip-lanes";

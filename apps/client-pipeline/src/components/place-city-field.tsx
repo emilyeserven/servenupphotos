@@ -1,13 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
-import { placesQuery, readEntries } from "@/api/places";
 import { FieldLabel } from "@/components/field-label";
 import { usedBy } from "@/components/region-override-field";
 import type { ComboboxOption } from "@/components/ui/combobox";
 import { SingleCombobox } from "@/components/ui/single-combobox";
-import { locationNames } from "@/lib/location-names";
-import { type CityRow, cityRows, regionKey } from "@/lib/place-cities";
-import { shownPhotos } from "@/lib/place-seeds";
+import { placesQuery, readEntries } from "@/queries/places";
 import { useCombinedData } from "@/stores/combined-data";
+import { locationNames } from "@/utils/location-names";
+import { type CityRow, cityRows, regionKey } from "@/utils/place-cities";
+import { shownPhotos } from "@/utils/place-seeds";
 import { type Place } from "@shared/utils/place-entries";
 
 /** What an option says under the city: its country, and how many places are in it or photos show it. */

@@ -2,12 +2,6 @@ import { useQuery } from "@tanstack/react-query";
 import { EyeIcon, TriangleAlertIcon, XIcon } from "lucide-react";
 import { Dialog } from "radix-ui";
 import { type CSSProperties, type ReactNode, useEffect, useState } from "react";
-import {
-  type JpegComparison,
-  type VersionName,
-  VERSIONS,
-  versionPreviewQuery,
-} from "@/api/versions";
 import { ErrorNote } from "@/components/error-note";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -22,6 +16,12 @@ import {
 } from "@/components/ui/table";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useObjectUrl } from "@/hooks/use-object-url";
+import {
+  type JpegComparison,
+  type VersionName,
+  VERSIONS,
+  versionPreviewQuery,
+} from "@/queries/versions";
 
 const sizeFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
 

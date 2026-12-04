@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { useCopyText } from "@/components/copy-text";
-import { copyText } from "@/lib/copy-text";
+import { copyText } from "@/utils/copy-text";
 import { type CopyCoordinates, CoordinatesMenu } from "@shared/components/map-coordinates-menu";
 
 /**

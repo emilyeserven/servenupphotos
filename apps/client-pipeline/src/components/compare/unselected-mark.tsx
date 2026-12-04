@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { ArchiveXIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import type { InFlightFileRead } from "@/api/photos";
-import { isUnselected } from "@/lib/drafts";
-import { editedData } from "@/lib/undecided";
+import type { InFlightFileRead } from "@/queries/photos";
 import { useLocalEditsStore } from "@/stores/local-edits";
+import { isUnselected } from "@/utils/drafts";
+import { editedData } from "@/utils/undecided";
 
 /**
  * "Unselected", linked to Unselected Photos on the Compare page, when the photo wasn't chosen in a

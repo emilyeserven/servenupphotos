@@ -1,11 +1,4 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import {
-  type BulkPlacePick,
-  findPhotosByNameMutation,
-  pickBulkPlacePhotosMutation,
-} from "@/api/bulk-places";
-import type { BulkTagPhoto } from "@/api/bulk-tags";
-import { placesQuery, readEntries } from "@/api/places";
 import { BulkPlaceReview } from "@/components/bulk-places/bulk-place-review";
 import { NoPlaceFoundNote } from "@/components/bulk-places/no-place-found";
 import { CopyPromptButton, PickBar, usePhotoPick } from "@/components/bulk-tagging/pick-controls";
@@ -16,9 +9,16 @@ import { ErrorNote } from "@/components/error-note";
 import { PasteAnswer } from "@/components/paste-answer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { usePastedAnswer } from "@/hooks/use-pasted-answer";
-import { bulkPlacePrompt, parseBulkPlaceAnswer } from "@/lib/bulk-place-prompt";
-import { noPlacePaths, reviewBulkPlaces, unpickedNames } from "@/lib/bulk-places";
+import {
+  type BulkPlacePick,
+  findPhotosByNameMutation,
+  pickBulkPlacePhotosMutation,
+} from "@/queries/bulk-places";
+import type { BulkTagPhoto } from "@/queries/bulk-tags";
+import { placesQuery, readEntries } from "@/queries/places";
 import { useNoPlaceFoundStore } from "@/stores/no-place-found";
+import { bulkPlacePrompt, parseBulkPlaceAnswer } from "@/utils/bulk-place-prompt";
+import { noPlacePaths, reviewBulkPlaces, unpickedNames } from "@/utils/bulk-places";
 import { type Place } from "@shared/utils/place-entries";
 
 /**

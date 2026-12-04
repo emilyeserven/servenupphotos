@@ -1,20 +1,20 @@
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
-import {
-  deleteTripStoryMutation,
-  saveTripStoryMutation,
-  storyId,
-  type TripStory,
-} from "@/api/trip-stories";
-import type { Trip } from "@/api/trips";
 import { Busy, RemoveEntryButton, SaveNote } from "@/components/entry-buttons";
 import { LeftOut } from "@/components/trip-story/left-out";
 import { StoryRows } from "@/components/trip-story/story-rows";
 import { StoryText } from "@/components/trip-story/story-text";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { TripDay } from "@/lib/trip-days";
-import { storyDraft, storyOf, type StoryDraft } from "@/lib/trip-story";
+import {
+  deleteTripStoryMutation,
+  saveTripStoryMutation,
+  storyId,
+  type TripStory,
+} from "@/queries/trip-stories";
+import type { Trip } from "@/queries/trips";
+import type { TripDay } from "@/utils/trip-days";
+import { storyDraft, storyOf, type StoryDraft } from "@/utils/trip-story";
 
 interface StoryCardProps {
   day: TripDay;

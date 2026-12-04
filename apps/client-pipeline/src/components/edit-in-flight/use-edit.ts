@@ -1,16 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { allOverrides } from "@/api/cameras";
-import { customLenses } from "@/api/lenses";
-import { savedGroups } from "@/api/organize";
-import {
-  type UpdateResult,
-  photosInFlightQuery,
-  publishedPhotosQuery,
-  updateInFlightMutation,
-} from "@/api/photos";
-import { regenerateVersionsMutation, thumbnailCropQuery } from "@/api/versions";
 import { useAllPhotosRebuild } from "@/components/all-photos-rebuild";
 import {
   type LensEdit,
@@ -39,12 +29,22 @@ import { useDropLocalLowerTier, useLocalFields } from "@/components/lower-tier";
 import { savedDetails } from "@/components/photo-details";
 import { savedPicks } from "@/components/related-photos/picks";
 import { useLeaveUndecided } from "@/components/undecided-photos";
-import { type Crop } from "@/lib/crop";
-import { savedLensChoice } from "@/lib/custom-lens";
-import { isLowerTier, withLocalLowerTier } from "@/lib/lower-tier";
-import { savedReEditDraft } from "@/lib/re-edit";
-import { savedSocialPosts } from "@/lib/social-posts";
+import { allOverrides } from "@/queries/cameras";
+import { customLenses } from "@/queries/lenses";
+import { savedGroups } from "@/queries/organize";
+import {
+  type UpdateResult,
+  photosInFlightQuery,
+  publishedPhotosQuery,
+  updateInFlightMutation,
+} from "@/queries/photos";
+import { regenerateVersionsMutation, thumbnailCropQuery } from "@/queries/versions";
 import { useCombinedData } from "@/stores/combined-data";
+import { type Crop } from "@/utils/crop";
+import { savedLensChoice } from "@/utils/custom-lens";
+import { isLowerTier, withLocalLowerTier } from "@/utils/lower-tier";
+import { savedReEditDraft } from "@/utils/re-edit";
+import { savedSocialPosts } from "@/utils/social-posts";
 
 /** A saved photo's lens edit before anything is changed. */
 function startingLensEdit(data: PhotoJson): LensEdit {

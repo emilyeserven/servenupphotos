@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { socialCalendarQuery } from "@/api/publish";
-import { settingsQuery } from "@/api/settings";
 import { PlannedWalkthrough } from "@/components/instagram-planned/walkthrough";
 import { Page } from "@/components/page";
 import { QueryResult } from "@/components/query-result";
+import { socialCalendarQuery } from "@/queries/publish";
+import { settingsQuery } from "@/queries/settings";
 
 export const Route = createFileRoute("/instagram-planned")({
   component: InstagramPlannedPage,

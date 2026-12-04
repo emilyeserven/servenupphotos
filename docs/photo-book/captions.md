@@ -16,7 +16,7 @@ A caption with no title is kept with a blank first line, so a caption typed over
 
 ## Captions that overflow
 
-A caption whose text runs past the room its layout gives it (above or below), or off the page's printed area, is outlined in red with **Caption overflows** beside it, on Photo Pages and in the Book tab's preview; neither shows in Preview Mode or the PDF. Under the Book tab's preview, a list names each overflowing caption in the book by page and photo, and clicking one shows its page. A caption is measured whenever it or its page changes size or its text changes, so it's listed once its page has been drawn, here or on Photo Pages, and leaves the list as soon as it fits. Captions are sized in shares of the page's width, so a small preview measures the same as a full page (`apps/client-pipeline/src/lib/caption-overflow.ts`).
+A caption whose text runs past the room its layout gives it (above or below), or off the page's printed area, is outlined in red with **Caption overflows** beside it, on Photo Pages and in the Book tab's preview; neither shows in Preview Mode or the PDF. Under the Book tab's preview, a list names each overflowing caption in the book by page and photo, and clicking one shows its page. A caption is measured whenever it or its page changes size or its text changes, so it's listed once its page has been drawn, here or on Photo Pages, and leaves the list as soon as it fits. Captions are sized in shares of the page's width, so a small preview measures the same as a full page (`apps/client-pipeline/src/utils/caption-overflow.ts`).
 
 ## Hiding places
 

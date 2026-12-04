@@ -1,8 +1,8 @@
 import { type RefObject, useEffect, useState } from "react";
-import type { SocialPhoto } from "@/api/publish";
-import { currentData } from "@/lib/social-schedule";
+import type { SocialPhoto } from "@/queries/publish";
 import { useChangedPhotoFiles } from "@/stores/combined-data";
 import { placeKey, usePrintResolutionStore } from "@/stores/print-resolution";
+import { currentData } from "@/utils/social-schedule";
 import { PAGE_SHEET_ATTRIBUTE } from "@shared/components/photo-book/page-sheet";
 import { photoPixels, printDpi } from "@shared/utils/photo-book-dpi";
 

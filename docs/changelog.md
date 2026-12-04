@@ -24,4 +24,4 @@ The backend reads 100 commits at a time from GitHub's [list commits endpoint](ht
 
 > **Frontend analogy:** it's a `useInfiniteQuery` over a paginated REST list. The Go backend is the `fetch` wrapper that adds the token header and trims each GitHub commit down to the few fields the page renders, like a `select` that runs on the server, so the token never reaches the browser.
 
-The code is `internal/github/changelog.go` (reading and filtering) and `internal/httpapi/changelog.go` in the backend, and `api/changelog.ts`, `routes/changelog.tsx` and `components/changelog/` in the client. `pnpm shot` answers `/api/changelog` from the checkout's own `git log`.
+The code is `internal/github/changelog.go` (reading and filtering) and `internal/httpapi/changelog.go` in the backend, and `queries/changelog.ts`, `routes/changelog.tsx` and `components/changelog/` in the client. `pnpm shot` answers `/api/changelog` from the checkout's own `git log`.

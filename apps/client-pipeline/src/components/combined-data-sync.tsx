@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { combinedStatusQuery } from "@/api/photos";
-import { githubIsSetUp, settingsQuery } from "@/api/settings";
+import { combinedStatusQuery } from "@/queries/photos";
+import { githubIsSetUp, settingsQuery } from "@/queries/settings";
 import { useCombinedDataStore } from "@/stores/combined-data";
 
 /**

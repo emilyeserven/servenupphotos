@@ -1,13 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { CircleHelpIcon, ImageIcon, PencilIcon, Undo2Icon } from "lucide-react";
-import type { InFlightFileRead, InFlightImages } from "@/api/photos";
 import { CollapsiblePanel } from "@/components/collapsible-panel";
 import { CompareButton } from "@/components/compare/compare-button";
 import { SeeInGallery } from "@/components/gallery/see-in-gallery";
 import { Button } from "@/components/ui/button";
-import { squareImages } from "@/lib/offline-thumbnails";
-import { UNDECIDED } from "@/lib/photo-fields";
+import type { InFlightFileRead, InFlightImages } from "@/queries/photos";
 import { useLocalEditsStore } from "@/stores/local-edits";
+import { squareImages } from "@/utils/offline-thumbnails";
+import { UNDECIDED } from "@/utils/photo-fields";
 import { count } from "@shared/utils/words";
 
 /** A photo file the Undecided mark is set on. */

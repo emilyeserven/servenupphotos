@@ -1,7 +1,7 @@
 import { ChartColumnIcon, FolderIcon, PlusIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/utils";
 import { EmptyNote } from "@shared/components/empty-note";
 import { type GraphPresetFile, type PresetItem, presetRow } from "@shared/utils/graph-presets";
 

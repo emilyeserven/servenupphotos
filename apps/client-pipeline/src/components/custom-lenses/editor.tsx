@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { type CustomLens, deleteLensMutation, lensId, saveLensMutation } from "@/api/lenses";
 import { EntryEditorButtons } from "@/components/entry-buttons";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { type CustomLens, deleteLensMutation, lensId, saveLensMutation } from "@/queries/lenses";
 import { count } from "@shared/utils/words";
 
 /** The lens as typed, its numbers still text. */

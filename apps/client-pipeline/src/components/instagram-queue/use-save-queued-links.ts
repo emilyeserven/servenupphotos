@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { instagramQueueQuery } from "@/api/instagram";
-import { socialCalendarQuery } from "@/api/publish";
 import { usePostedPhotoFiles } from "@/components/social-post-date-picker";
-import { linksToSave } from "@/lib/instagram-queue";
+import { instagramQueueQuery } from "@/queries/instagram";
+import { socialCalendarQuery } from "@/queries/publish";
 import { useLocalEditsStore } from "@/stores/local-edits";
+import { linksToSave } from "@/utils/instagram-queue";
 
 /**
  * Puts the link of each post the Instagram queue has put up on the photo's Instagram post for that

@@ -1,6 +1,5 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import type { SocialPhoto } from "@/api/publish";
 import { CopyPromptButton } from "@/components/bulk-tagging/pick-controls";
 import { ContactSheetsButton, useContactSheets } from "@/components/contact-sheets-button";
 import { SavedPrompts } from "@/components/describe-style/saved-prompts";
@@ -10,6 +9,7 @@ import { GridFilterBar, useGridFilters } from "@/components/gallery/grid-filters
 import { DecidedPhotoFiles } from "@/components/photo-files";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import type { SocialPhoto } from "@/queries/publish";
 import {
   defaultStyleCount,
   samplePhotos,
@@ -17,7 +17,7 @@ import {
   styleSheetPhotos,
   stylePrompt,
   takenDay,
-} from "@/lib/style-prompt";
+} from "@/utils/style-prompt";
 import { isoDate } from "@shared/utils/dates";
 
 /** The Describe my style page's content, once the photo files are read. */

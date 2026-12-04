@@ -1,4 +1,3 @@
-import { type PruneTags, type PruneTagsPreview, applyPruneTagsMutation } from "@/api/prune-tags";
 import {
   NoteSection,
   PruneSections,
@@ -9,6 +8,11 @@ import {
   useTagSave,
 } from "@/components/prune-tags/change-list";
 import { CommitSuccess } from "@/components/update-data-shared";
+import {
+  type PruneTags,
+  type PruneTagsPreview,
+  applyPruneTagsMutation,
+} from "@/queries/prune-tags";
 import { count } from "@shared/utils/words";
 
 /** How many changes save makes, notes too. */

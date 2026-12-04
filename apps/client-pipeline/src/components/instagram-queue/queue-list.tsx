@@ -1,20 +1,20 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ExternalLinkIcon, SendIcon, Trash2Icon } from "lucide-react";
+import { ErrorNote } from "@/components/error-note";
+import { useSaveQueuedLinks } from "@/components/instagram-queue/use-save-queued-links";
+import { QueryResult } from "@/components/query-result";
+import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import {
   type InstagramPostStatus,
   type QueuedInstagramPost,
   deleteInstagramPost,
   instagramQueueQuery,
   publishInstagramPost,
-} from "@/api/instagram";
-import { ErrorNote } from "@/components/error-note";
-import { useSaveQueuedLinks } from "@/components/instagram-queue/use-save-queued-links";
-import { QueryResult } from "@/components/query-result";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import { canPublish, shownTime } from "@/lib/instagram-queue";
-import { cn } from "@/lib/utils";
+} from "@/queries/instagram";
+import { canPublish, shownTime } from "@/utils/instagram-queue";
+import { cn } from "@/utils/utils";
 import { EmptyNote } from "@shared/components/empty-note";
 import { dateTimeText } from "@shared/utils/dates";
 

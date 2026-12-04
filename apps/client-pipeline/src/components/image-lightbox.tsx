@@ -3,7 +3,7 @@ import { Dialog } from "radix-ui";
 import type { KeyboardEvent, ReactNode } from "react";
 import { FallbackImage } from "@/components/fallback-image";
 import { Button } from "@/components/ui/button";
-import { offlineSmallUrl } from "@/lib/offline-thumbnails";
+import { offlineSmallUrl } from "@/utils/offline-thumbnails";
 
 interface ImageLightboxProps {
   open: boolean;

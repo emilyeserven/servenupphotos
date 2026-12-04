@@ -10,7 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
-import { useUntitledDrafts } from "@/lib/drafts";
+import { useUntitledDrafts } from "@/utils/drafts";
 import { EmptyNote } from "@shared/components/empty-note";
 import { type PhotoPlace, savedPlaces } from "@shared/utils/place-entries";
 import { stringOf } from "@shared/utils/values";

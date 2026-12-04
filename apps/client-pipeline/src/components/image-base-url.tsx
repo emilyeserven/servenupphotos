@@ -1,13 +1,6 @@
 import { useForm } from "@tanstack/react-form";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { type ReactNode, useState } from "react";
-import {
-  type BaseUrlChange,
-  type BaseUrlPreview,
-  type BaseUrlResult,
-  baseUrlPreviewQuery,
-  replaceBaseUrlMutation,
-} from "@/api/data";
 import { ErrorNote } from "@/components/error-note";
 import { QueryResult } from "@/components/query-result";
 import { Button } from "@/components/ui/button";
@@ -19,6 +12,13 @@ import {
   SaveButton,
   Unreadable,
 } from "@/components/update-data-shared";
+import {
+  type BaseUrlChange,
+  type BaseUrlPreview,
+  type BaseUrlResult,
+  baseUrlPreviewQuery,
+  replaceBaseUrlMutation,
+} from "@/queries/data";
 import { count } from "@shared/utils/words";
 
 /** Trims a base URL and its trailing slashes, as the backend does. */

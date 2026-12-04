@@ -1,5 +1,5 @@
-import { savePhotoBookMutation } from "@/api/photo-books";
 import { useDelayedDraft } from "@/hooks/use-delayed-draft";
+import { savePhotoBookMutation } from "@/queries/photo-books";
 import type { PhotoBook } from "@shared/utils/photo-book";
 
 /**

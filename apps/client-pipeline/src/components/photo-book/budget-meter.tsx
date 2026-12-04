@@ -4,8 +4,8 @@ import {
   type BudgetStatus,
   budgetMeterParts,
   budgetStatus,
-} from "@/lib/photo-book-budget";
-import { cn } from "@/lib/utils";
+} from "@/utils/photo-book-budget";
+import { cn } from "@/utils/utils";
 import type { PhotoBook } from "@shared/utils/photo-book";
 import { count } from "@shared/utils/words";
 

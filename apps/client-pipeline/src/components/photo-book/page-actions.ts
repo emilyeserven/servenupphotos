@@ -1,8 +1,8 @@
-import type { SocialPhoto } from "@/api/publish";
 import type { useCaptionFor, usePartsFor } from "@/components/photo-book/book-captions";
 import type { PageActions } from "@/components/photo-book/page-types";
 import type { usePlacesIndexFor } from "@/components/photo-book/use-places-index";
-import type { PageGuides } from "@/lib/photo-book-guides";
+import type { SocialPhoto } from "@/queries/publish";
+import type { PageGuides } from "@/utils/photo-book-guides";
 import {
   type CustomLayout,
   type PageSide,

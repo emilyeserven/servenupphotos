@@ -12,7 +12,7 @@ import {
   SidebarMenuSubItem,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/utils";
 
 interface NavItemProps {
   page: NavPage;

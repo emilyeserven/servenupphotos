@@ -1,7 +1,7 @@
 import { ChevronDownIcon, XIcon } from "lucide-react";
 import { type KeyboardEvent, type ReactNode, useId, useRef, useState } from "react";
 import { ComboboxList } from "@/components/ui/combobox-list";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/utils";
 
 export interface ComboboxOption {
   value: string;

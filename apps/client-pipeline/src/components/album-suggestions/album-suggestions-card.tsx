@@ -1,12 +1,4 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import {
-  type AlbumPick,
-  pickAlbumPhotosMutation,
-  previewAlbumSuggestionsMutation,
-} from "@/api/album-suggestions";
-import { metaGroups } from "@/api/metainfo";
-import { organizeQuery } from "@/api/organize";
-import { placesQuery, readEntries } from "@/api/places";
 import { AlbumSuggestionReview } from "@/components/album-suggestions/album-suggestion-review";
 import { CopyPromptButton, PickBar, usePhotoPick } from "@/components/bulk-tagging/pick-controls";
 import { defaultBulkTagCount } from "@/components/bulk-tagging/pick-count";
@@ -15,8 +7,16 @@ import { ErrorNote } from "@/components/error-note";
 import { PasteAnswer } from "@/components/paste-answer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { usePastedAnswer } from "@/hooks/use-pasted-answer";
-import { albumPrompt } from "@/lib/album-prompt";
+import {
+  type AlbumPick,
+  pickAlbumPhotosMutation,
+  previewAlbumSuggestionsMutation,
+} from "@/queries/album-suggestions";
+import { metaGroups } from "@/queries/metainfo";
+import { organizeQuery } from "@/queries/organize";
+import { placesQuery, readEntries } from "@/queries/places";
 import { useCombinedData } from "@/stores/combined-data";
+import { albumPrompt } from "@/utils/album-prompt";
 
 /**
  * Album Suggestions: picks up to the chosen number of related photos without an album (5 at first,

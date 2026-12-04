@@ -1,11 +1,11 @@
 import { X } from "lucide-react";
-import type { Spot } from "@/api/transit";
-import type { LegMode, TripLeg } from "@/api/trips";
 import { LegEndField } from "@/components/trips/leg-end";
 import { LegRoute } from "@/components/trips/leg-route";
 import { Button } from "@/components/ui/button";
-import type { TripDay } from "@/lib/trip-days";
-import { dayPhotos, endPhoto, endPosition, endSpot, withLegEnd } from "@/lib/trip-legs";
+import type { Spot } from "@/queries/transit";
+import type { LegMode, TripLeg } from "@/queries/trips";
+import type { TripDay } from "@/utils/trip-days";
+import { dayPhotos, endPhoto, endPosition, endSpot, withLegEnd } from "@/utils/trip-legs";
 import { distanceKm } from "@shared/utils/distance";
 import { SELECT_CLASS } from "@shared/utils/segmented-control";
 

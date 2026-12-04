@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { GROUP_KINDS, type GroupKind, type OrganizeResponse } from "@/api/organize";
-import type { PublishResult } from "@/api/photos";
 import { AllPhotosRebuild, type RebuildWatch } from "@/components/all-photos-rebuild";
 import { NewGroupForm } from "@/components/organize-page/new-group-form";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { WaitingForCommit } from "@/components/waiting-for-commit";
+import { GROUP_KINDS, type GroupKind, type OrganizeResponse } from "@/queries/organize";
+import type { PublishResult } from "@/queries/photos";
 
 interface NewGroupCardProps {
   kind: GroupKind;

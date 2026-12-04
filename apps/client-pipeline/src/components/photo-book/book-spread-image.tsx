@@ -2,20 +2,20 @@ import { useMutation } from "@tanstack/react-query";
 import { ImageDownIcon } from "lucide-react";
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import { spreadImageMutation } from "@/api/photo-books";
 import { ErrorNote } from "@/components/error-note";
 import { PrintPage, drawnPages, settle } from "@/components/photo-book/book-pdf";
 import type { PageLook } from "@/components/photo-book/page-actions";
 import { pdfLook } from "@/components/photo-book/print-look";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { downloadBlob } from "@/lib/download-blob";
-import { printSize } from "@/lib/photo-book-pdf";
+import { spreadImageMutation } from "@/queries/photo-books";
+import { downloadBlob } from "@/utils/download-blob";
+import { printSize } from "@/utils/photo-book-pdf";
 import {
   SPREAD_IMAGE_LONGEST,
   SPREAD_ROOT_ID,
   spreadImageName,
-} from "@/lib/photo-book-spread-image";
+} from "@/utils/photo-book-spread-image";
 import type { PhotoBook } from "@shared/utils/photo-book";
 import type { BookView } from "@shared/utils/photo-book-order";
 

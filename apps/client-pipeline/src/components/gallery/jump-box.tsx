@@ -2,8 +2,8 @@ import { ChevronDownIcon, LocateFixedIcon } from "lucide-react";
 import { useState } from "react";
 import type { GalleryFile } from "@/components/gallery/gallery-files";
 import { KIND_MARKS } from "@/components/gallery/kind-mark";
-import { tileImageUrl } from "@/lib/offline-thumbnails";
-import { cn } from "@/lib/utils";
+import { tileImageUrl } from "@/utils/offline-thumbnails";
+import { cn } from "@/utils/utils";
 import { count } from "@shared/utils/words";
 
 /**

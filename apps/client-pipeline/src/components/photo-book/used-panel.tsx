@@ -7,8 +7,8 @@ import { UnitSheets } from "@/components/photo-book/unit-sheets";
 import { SectionTitle } from "@/components/section-title";
 import { Button } from "@/components/ui/button";
 import { useDropTarget } from "@/hooks/use-drop-target";
-import { isEditablePage } from "@/lib/photo-book-page-editor";
-import { cn } from "@/lib/utils";
+import { isEditablePage } from "@/utils/photo-book-page-editor";
+import { cn } from "@/utils/utils";
 import type { BookUnit } from "@shared/utils/photo-book-order";
 
 interface UsedPanelProps {

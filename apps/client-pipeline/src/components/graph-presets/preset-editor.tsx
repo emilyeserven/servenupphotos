@@ -1,10 +1,4 @@
 import { useState } from "react";
-import {
-  deletePresetMutation,
-  lastOrder,
-  newPresetId,
-  savePresetMutation,
-} from "@/api/graph-presets";
 import { EntryEditorButtons } from "@/components/entry-buttons";
 import { DescriptionField } from "@/components/graph-presets/description-field";
 import { Field, NameAndOrder, whyNotPreset } from "@/components/graph-presets/editor-parts";
@@ -16,6 +10,12 @@ import {
 } from "@/components/graph-presets/preset-graph";
 import { SectionTitle } from "@/components/section-title";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  deletePresetMutation,
+  lastOrder,
+  newPresetId,
+  savePresetMutation,
+} from "@/queries/graph-presets";
 import { GraphControls } from "@shared/components/graph-builder/graph-controls";
 import type { GraphConfig } from "@shared/utils/graph-data";
 import type { GraphPresetFile, PresetGraph } from "@shared/utils/graph-presets";

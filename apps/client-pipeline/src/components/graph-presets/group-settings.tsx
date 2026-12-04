@@ -1,12 +1,12 @@
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
-import { savePresetMutation } from "@/api/graph-presets";
 import { Busy, SaveNote } from "@/components/entry-buttons";
 import { changeLines } from "@/components/graph-presets/group-change-lines";
 import { fullGraph, presetChange, savedGraph } from "@/components/graph-presets/preset-graph";
 import { SectionTitle } from "@/components/section-title";
 import { Button } from "@/components/ui/button";
-import { canonicalJson } from "@/lib/combined";
+import { savePresetMutation } from "@/queries/graph-presets";
+import { canonicalJson } from "@/utils/combined";
 import { GraphControls } from "@shared/components/graph-builder/graph-controls";
 import type { GraphPresetFile, PresetGraph } from "@shared/utils/graph-presets";
 import { count } from "@shared/utils/words";

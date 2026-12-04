@@ -4,7 +4,7 @@
 
 **Make contact sheets**, optional, puts the picked photos on numbered sheets in R2 for the prompt to link ([Contact sheets](../contact-sheets.md)).
 
-**Copy the tag prompt** (`lib/bulk-tag-prompt.ts`) copies one prompt for all of them: each photo by its file name (without `.json`), with a link to its Small version, what's known of where it was taken, and the tags it already has, then the same rules, existing tags and **Already filtered** list as one photo's [tag prompt](../albums-and-tags.md#suggest-tags) (`TAG_RULES` and `tagListsSection` in `lib/tag-prompt.ts`), asking for 3 to 8 new tags each and for the answer as JSON:
+**Copy the tag prompt** (`utils/bulk-tag-prompt.ts`) copies one prompt for all of them: each photo by its file name (without `.json`), with a link to its Small version, what's known of where it was taken, and the tags it already has, then the same rules, existing tags and **Already filtered** list as one photo's [tag prompt](../albums-and-tags.md#suggest-tags) (`TAG_RULES` and `tagListsSection` in `utils/tag-prompt.ts`), asking for 3 to 8 new tags each and for the answer as JSON:
 
 ```json
 {

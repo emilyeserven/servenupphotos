@@ -1,5 +1,4 @@
 import { CheckIcon, RotateCcwIcon } from "lucide-react";
-import { type InFlightFileRead, type UpdateResult } from "@/api/photos";
 import { AllPhotosRebuild } from "@/components/all-photos-rebuild";
 import {
   type SquareUrls,
@@ -14,7 +13,8 @@ import { SquareThumbnailImage } from "@/components/square-thumbnail-image";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { WaitingForCommit } from "@/components/waiting-for-commit";
-import { sameCrop } from "@/lib/crop";
+import { type InFlightFileRead, type UpdateResult } from "@/queries/photos";
+import { sameCrop } from "@/utils/crop";
 
 /**
  * Save changes and, once the square has moved, a way back to the saved crop, floated next to the

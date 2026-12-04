@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { untaggedPhotosQuery } from "@/api/bulk-tags";
 import { QueryResult } from "@/components/query-result";
+import { untaggedPhotosQuery } from "@/queries/bulk-tags";
 
 /** How many photos have no tags yet, read before anything is picked and again after each save. */
 export function UntaggedCount() {

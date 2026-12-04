@@ -1,7 +1,7 @@
 import { useQueries } from "@tanstack/react-query";
-import { type PlaceArea, placeAreaQuery } from "@/api/place-areas";
-import type { AreaShape, TripFence } from "@/api/trip-lines";
-import type { TripPhoto, TripPlace } from "@/lib/trip-days";
+import { type PlaceArea, placeAreaQuery } from "@/queries/place-areas";
+import type { AreaShape, TripFence } from "@/queries/trip-lines";
+import type { TripPhoto, TripPlace } from "@/utils/trip-days";
 import { circleShape } from "@shared/utils/place-circle";
 
 /** The places the day's photos are at, each once, in the order first seen. */

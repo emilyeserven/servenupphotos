@@ -5,8 +5,8 @@ import type { UneditedOriginal } from "@/components/edit-in-flight/use-unedited-
 import { FaceEditor } from "@/components/face-pixelation/face-pixelation-card";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { FaceBox } from "@/lib/face-boxes";
-import { facesFromJson } from "@/lib/face-json";
+import type { FaceBox } from "@/utils/face-boxes";
+import { facesFromJson } from "@/utils/face-json";
 import {
   type OriginalCrop,
   type OriginalEntry,
@@ -15,7 +15,7 @@ import {
   facesChecked,
   knownSize,
   scaledFaces,
-} from "@/lib/unedited-original";
+} from "@/utils/unedited-original";
 
 interface OriginalPartsProps {
   original: UneditedOriginal;

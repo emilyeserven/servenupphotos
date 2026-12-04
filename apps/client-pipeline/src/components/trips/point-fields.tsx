@@ -1,7 +1,7 @@
 import { useState } from "react";
-import type { TripPoint } from "@/api/trip-lines";
 import { Input } from "@/components/ui/input";
-import { parsePosition } from "@/lib/trip-legs";
+import type { TripPoint } from "@/queries/trip-lines";
+import { parsePosition } from "@/utils/trip-legs";
 
 interface PointFieldsProps {
   point: TripPoint;

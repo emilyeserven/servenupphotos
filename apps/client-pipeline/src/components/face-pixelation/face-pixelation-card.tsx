@@ -8,7 +8,6 @@ import {
   ShieldOffIcon,
 } from "lucide-react";
 import { type ReactNode, useRef, useState } from "react";
-import { detectFacesMutation, savedFacesQuery } from "@/api/faces";
 import type { Editable } from "@/components/edit-in-flight/photo-json";
 import type { Edit, Save } from "@/components/edit-in-flight/use-edit";
 import { ErrorNote } from "@/components/error-note";
@@ -25,8 +24,9 @@ import { QueryResult } from "@/components/query-result";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
-import type { FaceBox } from "@/lib/face-boxes";
-import { facesFromJson } from "@/lib/face-json";
+import { detectFacesMutation, savedFacesQuery } from "@/queries/faces";
+import type { FaceBox } from "@/utils/face-boxes";
+import { facesFromJson } from "@/utils/face-json";
 import { count } from "@shared/utils/words";
 
 interface FacePixelationCardProps {

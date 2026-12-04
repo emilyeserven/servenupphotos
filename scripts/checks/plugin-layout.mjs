@@ -1,4 +1,4 @@
-// Checks that shared/ and plugins/ follow the plugin monorepo's folder layout
+// Checks that the hosts' src/ folders, shared/ and plugins/ follow the plugin monorepo's folder layout
 // (.claude/skills/plugin-architecture/SKILL.md): each plugin's parts have the five allowed names,
 // a TypeScript part has a package.json named @servenup/<plugin>-<part> and only the allowed src/
 // folders, a Go part has a go.mod listed in go.work and no src/, and shared/ has only its allowed
@@ -18,6 +18,14 @@ const PARTS = {
   portfolio: [...CLIENT, "routes"],
   "client-pipeline": [...CLIENT, "routes"],
   "bff-pipeline": ["utils", "constants", "components", "routes"],
+};
+
+/**
+ * The src/ folders each TypeScript host may have, for the hosts whose folders have been reshaped so
+ * far; the others join as they're moved.
+ */
+const HOSTS = {
+  "client-pipeline": [...CLIENT, "routes"],
 };
 
 /** A plugin's Go part, a Go module rather than a package.json. */
@@ -94,7 +102,11 @@ async function goWorkModules() {
 const used = await goWorkModules();
 const plugins = await folders(path.join(root, "plugins"));
 const sharedExtra = (await folders(path.join(root, "shared"))).filter((n) => !CLIENT.includes(n));
+const hostProblems = await Promise.all(
+  Object.entries(HOSTS).map(([host, allowed]) => srcProblems(`apps/${host}`, allowed)),
+);
 const found = [
+  ...hostProblems.flat(),
   ...sharedExtra.map(
     (name) => `shared/${name} isn't an allowed folder (allowed: ${CLIENT.join(", ")})`,
   ),

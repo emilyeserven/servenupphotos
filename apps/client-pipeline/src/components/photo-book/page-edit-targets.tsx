@@ -1,6 +1,6 @@
 import { PencilIcon } from "lucide-react";
-import { isEditablePage } from "@/lib/photo-book-page-editor";
-import { cn } from "@/lib/utils";
+import { isEditablePage } from "@/utils/photo-book-page-editor";
+import { cn } from "@/utils/utils";
 import { pageName } from "@shared/components/photo-book/page-parts";
 import type { BookPage } from "@shared/utils/photo-book";
 import { isGeneratedPage } from "@shared/utils/photo-book-generated";

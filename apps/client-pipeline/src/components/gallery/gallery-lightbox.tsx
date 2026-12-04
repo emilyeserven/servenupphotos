@@ -3,8 +3,8 @@ import { type GalleryFile, fullImageUrl } from "@/components/gallery/gallery-fil
 import { EditButton, KIND_MARKS } from "@/components/gallery/kind-mark";
 import { ImageLightbox } from "@/components/image-lightbox";
 import { focusLightboxPhoto, LightboxSideArrows } from "@/components/lightbox-side-arrows";
-import { steppedPath } from "@/lib/compare-keys";
-import { arrowStep } from "@/lib/social-feed";
+import { steppedPath } from "@/utils/compare-keys";
+import { arrowStep } from "@/utils/social-feed";
 
 interface GalleryLightboxProps {
   /** The photos the Gallery shows, in its sort; the ones without an image in R2 are skipped. */

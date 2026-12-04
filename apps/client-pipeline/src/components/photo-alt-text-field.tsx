@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Textarea } from "@/components/ui/textarea";
-import { ALT_TEXT_MAX, ALT_TEXT_TARGET, altTextLength } from "@/lib/alt-text";
-import { cn } from "@/lib/utils";
+import { ALT_TEXT_MAX, ALT_TEXT_TARGET, altTextLength } from "@/utils/alt-text";
+import { cn } from "@/utils/utils";
 
 interface PhotoAltTextFieldProps {
   value: string;

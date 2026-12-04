@@ -3,8 +3,8 @@ import { CloudDownloadIcon } from "lucide-react";
 import { ErrorNote } from "@/components/error-note";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import type { CombinedPhoto } from "@/lib/group-photos";
-import { offlineXSmallUrl } from "@/lib/offline-thumbnails";
+import type { CombinedPhoto } from "@/utils/group-photos";
+import { offlineXSmallUrl } from "@/utils/offline-thumbnails";
 
 /** How many X-Small versions are asked for at once. */
 const AT_ONCE = 4;

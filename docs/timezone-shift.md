@@ -34,4 +34,4 @@ Changing a time can move a photo to another day or change the order of a day's p
   - other photos move onto that day: any with an exact spot aren't on the line, so Needs Attention lists it too;
   - only the order of its photos changes: Needs Attention doesn't catch that, so check the line by hand.
 
-The work is in `lib/timezone-shift.ts` (timezone arithmetic with `Intl.DateTimeFormat`), `lib/clock-setting.ts` (what the camera's clock kept) and `lib/timezone-shift-plan.ts` (which photos are on the day, what each becomes, and the trip line effects); the dialog is in `components/timezone-shift/`.
+The work is in `utils/timezone-shift.ts` (timezone arithmetic with `Intl.DateTimeFormat`), `utils/clock-setting.ts` (what the camera's clock kept) and `utils/timezone-shift-plan.ts` (which photos are on the day, what each becomes, and the trip line effects); the dialog is in `components/timezone-shift/`.

@@ -1,6 +1,6 @@
 /**
  * `servenup/json-request`: the pipeline's client sends JSON through `post`, `put` and `del` in
- * `apps/client-pipeline/src/api/request.ts`, so a `content-type` key written anywhere else in the
+ * `apps/client-pipeline/src/queries/request.ts`, so a `content-type` key written anywhere else in the
  * client is a request built by hand. The BFF and the portfolio are left alone.
  */
 import { fileOf } from "../helpers.mjs";
@@ -9,15 +9,15 @@ import { fileOf } from "../helpers.mjs";
 export const severity = "error";
 
 const PIPELINE_CLIENT = /apps[\\/]client-pipeline[\\/]src[\\/]/;
-const REQUEST_FILE = /api[\\/]request\.ts$/;
+const REQUEST_FILE = /queries[\\/]request\.ts$/;
 
 export default {
   meta: {
     type: "suggestion",
-    docs: { description: "Send JSON with post, put or del from @/api/request." },
+    docs: { description: "Send JSON with post, put or del from @/queries/request." },
     messages: {
       header:
-        "Send JSON with post, put or del from @/api/request instead of writing a content-type header.",
+        "Send JSON with post, put or del from @/queries/request instead of writing a content-type header.",
     },
   },
   create(context) {

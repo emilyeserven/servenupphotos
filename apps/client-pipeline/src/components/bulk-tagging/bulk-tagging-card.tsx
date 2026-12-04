@@ -1,13 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import {
-  type BulkTagPick,
-  pickBulkTagPhotosMutation,
-  previewBulkTagsMutation,
-} from "@/api/bulk-tags";
-import { metaGroups } from "@/api/metainfo";
-import { organizeQuery } from "@/api/organize";
-import { placesQuery, readEntries } from "@/api/places";
 import { BulkTagReview } from "@/components/bulk-tagging/bulk-tag-review";
 import { CopyPromptButton, PickBar, usePhotoPick } from "@/components/bulk-tagging/pick-controls";
 import { defaultBulkTagCount } from "@/components/bulk-tagging/pick-count";
@@ -19,8 +11,16 @@ import { PasteAnswer } from "@/components/paste-answer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { OptionCheckbox } from "@/components/update-data-shared";
 import { usePastedAnswer } from "@/hooks/use-pasted-answer";
-import { bulkTagPrompt } from "@/lib/bulk-tag-prompt";
+import {
+  type BulkTagPick,
+  pickBulkTagPhotosMutation,
+  previewBulkTagsMutation,
+} from "@/queries/bulk-tags";
+import { metaGroups } from "@/queries/metainfo";
+import { organizeQuery } from "@/queries/organize";
+import { placesQuery, readEntries } from "@/queries/places";
 import { useCombinedData } from "@/stores/combined-data";
+import { bulkTagPrompt } from "@/utils/bulk-tag-prompt";
 
 /**
  * Bulk Tagging: picks up to the chosen number of photos without tags (5 at first, up to 50, or

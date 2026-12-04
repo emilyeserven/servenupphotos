@@ -1,10 +1,10 @@
 import { useState } from "react";
-import type { CombinedData } from "@/api/photos";
 import { ErrorNote } from "@/components/error-note";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { type CombinedPhoto, photoText } from "@/lib/group-photos";
-import { FILE, TITLE } from "@/lib/photo-fields";
-import { shownPhotos } from "@/lib/place-seeds";
+import type { CombinedData } from "@/queries/photos";
+import { type CombinedPhoto, photoText } from "@/utils/group-photos";
+import { FILE, TITLE } from "@/utils/photo-fields";
+import { shownPhotos } from "@/utils/place-seeds";
 import { CaptionRuns } from "@shared/components/caption-runs";
 import type { CaptionTemplate } from "@shared/utils/caption-place-form";
 import { fillTemplate, templateValues } from "@shared/utils/caption-place-form";

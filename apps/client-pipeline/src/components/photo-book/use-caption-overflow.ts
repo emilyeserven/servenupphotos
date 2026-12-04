@@ -1,6 +1,6 @@
 import { type RefObject, useEffect, useState } from "react";
-import { type CaptionBox, captionOverflows, pastEdges } from "@/lib/caption-overflow";
 import { useCaptionOverflowStore } from "@/stores/caption-overflow";
+import { type CaptionBox, captionOverflows, pastEdges } from "@/utils/caption-overflow";
 import { PAGE_SHEET_ATTRIBUTE } from "@shared/components/photo-book/page-sheet";
 
 /** The edges of the page sheet's printed area, inside its padding; none outside a sheet. */

@@ -10,7 +10,7 @@ import {
   CodeBlockTitle,
 } from "@/components/ui/code-block";
 import { useHighlightedCode } from "@/hooks/use-highlighted-code";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/utils";
 
 /** Pretty-prints a value as syntax-highlighted JSON with line numbers and a Copy button. */
 export function JsonCodeBlock({

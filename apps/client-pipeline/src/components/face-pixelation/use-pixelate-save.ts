@@ -1,10 +1,10 @@
 import { type UseMutationResult, useMutation, useQueryClient } from "@tanstack/react-query";
-import { savedFacesQuery } from "@/api/faces";
-import { regenerateVersionsMutation } from "@/api/versions";
 import type { Editable } from "@/components/edit-in-flight/photo-json";
 import type { Edit, Save } from "@/components/edit-in-flight/use-edit";
-import type { FaceBox } from "@/lib/face-boxes";
-import { withPixelatedFaces } from "@/lib/face-json";
+import { savedFacesQuery } from "@/queries/faces";
+import { regenerateVersionsMutation } from "@/queries/versions";
+import type { FaceBox } from "@/utils/face-boxes";
+import { withPixelatedFaces } from "@/utils/face-json";
 
 /**
  * Remakes every version of the photo in R2 with faces pixelated (none stops pixelating), then saves

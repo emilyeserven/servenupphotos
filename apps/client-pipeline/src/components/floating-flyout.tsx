@@ -2,7 +2,7 @@ import { ChevronDownIcon } from "lucide-react";
 import { type MouseEvent, type ReactNode, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useDismiss } from "@/hooks/use-dismiss";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/utils";
 
 interface FloatingFlyoutProps {
   /** What the button shows before its label, such as an icon or a spinner. */

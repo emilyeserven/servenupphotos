@@ -1,5 +1,5 @@
 import { Layer, type LayerProps, Source } from "@vis.gl/react-maplibre";
-import type { AreaShape, TripFence } from "@/api/trip-lines";
+import type { AreaShape, TripFence } from "@/queries/trip-lines";
 import { areaEdgePaint, areaFillPaint } from "@shared/utils/map-theme";
 
 /** The shaded inside of an area. */

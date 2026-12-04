@@ -1,19 +1,19 @@
 import { useState } from "react";
 import {
-  type BulkTagNew,
-  type BulkTagPick,
-  type BulkTagsPreview,
-  applyBulkTagsMutation,
-} from "@/api/bulk-tags";
-import {
   PlannedPhoto,
   SaveReviewed,
   pickedTitle,
   useReviewedSave,
 } from "@/components/bulk-tagging/review-parts";
 import { UnknownPhotos } from "@/components/paste-answer";
-import { withOthers } from "@/lib/answered-photos";
-import { type BulkTagChoices, NO_CHOICES, bulkTagsToSave, toggled } from "@/lib/bulk-tags";
+import {
+  type BulkTagNew,
+  type BulkTagPick,
+  type BulkTagsPreview,
+  applyBulkTagsMutation,
+} from "@/queries/bulk-tags";
+import { withOthers } from "@/utils/answered-photos";
+import { type BulkTagChoices, NO_CHOICES, bulkTagsToSave, toggled } from "@/utils/bulk-tags";
 import { count } from "@shared/utils/words";
 
 interface BulkTagReviewProps {

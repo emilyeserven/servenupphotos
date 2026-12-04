@@ -1,6 +1,6 @@
 import { Eye } from "lucide-react";
 import { photoName, squareUrl } from "@/components/group-photo-grid";
-import { type StoryDraft, withItem } from "@/lib/trip-story";
+import { type StoryDraft, withItem } from "@/utils/trip-story";
 
 /** The day's photos left off the Trip page, each a button that puts it back. */
 export function LeftOut({

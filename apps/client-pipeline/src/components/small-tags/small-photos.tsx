@@ -1,9 +1,9 @@
 import { ImageOffIcon } from "lucide-react";
-import type { TagLibraryPhotoInfo } from "@/api/tag-library";
 import { PhotoTile, squareUrl } from "@/components/group-photo-grid";
-import { type CombinedPhoto, currentListedPhotos } from "@/lib/group-photos";
-import { cn } from "@/lib/utils";
+import type { TagLibraryPhotoInfo } from "@/queries/tag-library";
 import { useCombinedData } from "@/stores/combined-data";
+import { type CombinedPhoto, currentListedPhotos } from "@/utils/group-photos";
+import { cn } from "@/utils/utils";
 import { EmptyNote } from "@shared/components/empty-note";
 
 /** The photos ALLPHOTOS.json lists, by photo ID, for their Square Thumbnails. */

@@ -1,13 +1,6 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useState } from "react";
 import {
-  type CameraOverride,
-  cameraOverrides,
-  type LensOverride,
-  lensOverrides,
-} from "@/api/cameras";
-import type { CombinedData } from "@/api/photos";
-import {
   CameraOverrideEditor,
   LensOverrideEditor,
 } from "@/components/camera-overrides/override-editors";
@@ -17,15 +10,22 @@ import { QueryResult } from "@/components/query-result";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
+  type CameraOverride,
+  cameraOverrides,
+  type LensOverride,
+  lensOverrides,
+} from "@/queries/cameras";
+import type { CombinedData } from "@/queries/photos";
+import { useCombinedData } from "@/stores/combined-data";
+import {
   type OverrideSubject,
   type SubjectRow,
   subjectPhotos,
   subjectRows,
-} from "@/lib/camera-overrides";
-import type { CombinedPhoto } from "@/lib/group-photos";
-import { shownPhotos } from "@/lib/place-seeds";
-import { cn } from "@/lib/utils";
-import { useCombinedData } from "@/stores/combined-data";
+} from "@/utils/camera-overrides";
+import type { CombinedPhoto } from "@/utils/group-photos";
+import { shownPhotos } from "@/utils/place-seeds";
+import { cn } from "@/utils/utils";
 import { EmptyNote } from "@shared/components/empty-note";
 import { count } from "@shared/utils/words";
 

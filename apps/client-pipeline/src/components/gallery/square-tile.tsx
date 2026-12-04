@@ -2,8 +2,8 @@ import { ImageOffIcon } from "lucide-react";
 import { useState } from "react";
 import { type GalleryFile, fullImageUrl } from "@/components/gallery/gallery-files";
 import { KindBadge } from "@/components/gallery/kind-mark";
-import { squareImages } from "@/lib/offline-thumbnails";
-import { cn } from "@/lib/utils";
+import { squareImages } from "@/utils/offline-thumbnails";
+import { cn } from "@/utils/utils";
 
 /**
  * The photo's Square Thumbnail, over its blurred Thumbnail Preview, with its Draft, Undecided or

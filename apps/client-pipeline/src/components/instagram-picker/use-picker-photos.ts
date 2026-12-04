@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react";
-import type { SocialPhoto } from "@/api/publish";
-import { isFocused, matchesFocus } from "@/lib/social-focus";
-import { type Neighbors, neighborsFor } from "@/lib/social-neighbors";
-import { type Unsaved, dateOf, pickerChoices } from "@/lib/social-schedule";
-import { type Suggestion, suggestionsFor } from "@/lib/social-suggestions";
+import type { SocialPhoto } from "@/queries/publish";
 import { useChangedPhotoFiles } from "@/stores/combined-data";
 import { useSocialFocusStore } from "@/stores/social-focus";
+import { isFocused, matchesFocus } from "@/utils/social-focus";
+import { type Neighbors, neighborsFor } from "@/utils/social-neighbors";
+import { type Unsaved, dateOf, pickerChoices } from "@/utils/social-schedule";
+import { type Suggestion, suggestionsFor } from "@/utils/social-suggestions";
 
 /** Which photos are allowed through the Focus. */
 type Allowed = (photo: SocialPhoto) => boolean;

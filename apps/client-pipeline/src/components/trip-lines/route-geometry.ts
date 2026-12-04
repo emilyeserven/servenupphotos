@@ -1,9 +1,9 @@
-import type { StationWalk, TripPoint, TripSegment } from "@/api/trip-lines";
-import type { TripLegRide } from "@/api/trips";
-import { walkLine } from "@/lib/station-walks";
-import { wayOf } from "@/lib/transit-like";
-import type { TripPhoto } from "@/lib/trip-days";
-import { type LngLat, linePoints } from "@/lib/trip-points";
+import type { StationWalk, TripPoint, TripSegment } from "@/queries/trip-lines";
+import type { TripLegRide } from "@/queries/trips";
+import { walkLine } from "@/utils/station-walks";
+import { wayOf } from "@/utils/transit-like";
+import type { TripPhoto } from "@/utils/trip-days";
+import { type LngLat, linePoints } from "@/utils/trip-points";
 
 /** What the map draws a line by: its mode (the one a transit hop borrows), and for a hop along its line, that line's color. */
 interface LineProps {

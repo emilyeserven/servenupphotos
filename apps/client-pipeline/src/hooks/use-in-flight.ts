@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect } from "react";
-import { type InFlightRead, photosInFlightQuery } from "@/api/photos";
-import { withCombined } from "@/lib/combined";
+import { type InFlightRead, photosInFlightQuery } from "@/queries/photos";
 import { useCombinedData, useCombinedDataStore } from "@/stores/combined-data";
+import { withCombined } from "@/utils/combined";
 
 /**
  * The photo data pull request's files, checked against the combined lists as GitHub has them, so

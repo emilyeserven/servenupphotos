@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { type SecretStatus } from "@/api/settings";
 import { ErrorNote } from "@/components/error-note";
 import { type SectionConfig } from "@/components/settings/sections";
 import {
@@ -9,6 +8,7 @@ import {
 } from "@/components/settings/use-settings-form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { type SecretStatus } from "@/queries/settings";
 
 interface SettingsSecretProps {
   form: SettingsForm;

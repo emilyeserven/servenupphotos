@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { type LucideIcon, MapPinPlus } from "lucide-react";
 import { useState } from "react";
-import type { TripVisit } from "@/api/trip-lines";
 import { VISIT_ICONS } from "@/components/trip-lines/visit-icons";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { isAgain } from "@/lib/stop-insert";
-import { cn } from "@/lib/utils";
+import type { TripVisit } from "@/queries/trip-lines";
+import { isAgain } from "@/utils/stop-insert";
+import { cn } from "@/utils/utils";
 
 interface VisitInsertProps {
   /**

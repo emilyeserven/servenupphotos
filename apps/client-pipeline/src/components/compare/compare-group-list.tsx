@@ -12,10 +12,10 @@ import {
   isWinner,
   photoNames,
   winnersOf,
-} from "@/lib/compare-groups";
-import { squareImages } from "@/lib/offline-thumbnails";
-import { unselectedPhotos } from "@/lib/unselected";
-import { cn } from "@/lib/utils";
+} from "@/utils/compare-groups";
+import { squareImages } from "@/utils/offline-thumbnails";
+import { unselectedPhotos } from "@/utils/unselected";
+import { cn } from "@/utils/utils";
 import { count } from "@shared/utils/words";
 
 /** The photos and compare groups, as `useCompareGroups` reads them. */

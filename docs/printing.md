@@ -1,6 +1,6 @@
 # Printing
 
-The pipeline's **Printing** section in the sidebar, between Publish and Configuration, checks how clear a photo will be printed at a size (**Print Quality**, `/printing`) and lists the photos waiting to be printed (**Print Queue**, `/print-queue`). Their parts are in `apps/client-pipeline/src/components/printing/`, and the math is `lib/print-quality.ts`.
+The pipeline's **Printing** section in the sidebar, between Publish and Configuration, checks how clear a photo will be printed at a size (**Print Quality**, `/printing`) and lists the photos waiting to be printed (**Print Queue**, `/print-queue`). Their parts are in `apps/client-pipeline/src/components/printing/`, and the math is `utils/print-quality.ts`.
 
 ## Print size
 
@@ -28,7 +28,7 @@ The ratings follow the usual printing guidance: 300 ppi is the standard for phot
 
 ## Print Queue
 
-One album is the print queue: pick it under **Print queue album**, and every photo in it, or in an album inside it, is listed in the album's order, each with its rating at the chosen size, a link to its check, and an **Original JPEG** button that downloads its original from R2, named after the photo (`DSCF4800.jpg`). The download goes through the pipeline's `GET /api/photos/original?key=…&name=…`, the same route the Instagram Planned page uses (`lib/original-download.ts`), since a browser won't save a file straight from R2's address. A photo whose JSON has no R2 key says so instead.
+One album is the print queue: pick it under **Print queue album**, and every photo in it, or in an album inside it, is listed in the album's order, each with its rating at the chosen size, a link to its check, and an **Original JPEG** button that downloads its original from R2, named after the photo (`DSCF4800.jpg`). The download goes through the pipeline's `GET /api/photos/original?key=…&name=…`, the same route the Instagram Planned page uses (`utils/original-download.ts`), since a browser won't save a file straight from R2's address. A photo whose JSON has no R2 key says so instead.
 
 The **heart** on a photo's corner marks it as one to actually print, out of everything queued; pressing it again takes the mark off. The card says how many of the queue's photos are hearted, and **All** / **Hearted** above the photos shows only the hearted ones. Hearts are kept in this browser under `pipeline-print-picks`, by the photo's file name, so a photo keeps its heart if it leaves the queue album and comes back.
 

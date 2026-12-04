@@ -10,4 +10,4 @@ After the albums, **Trips** lists the [Trip pages](trip-pages.md), newest first,
 
 Each album's name links to its own page, `/albums/<id>` (`routes/albums.$id.tsx`), with its description, then the rows of its [layout](album-layouts.md#on-the-portfolio) with their Markdown text (`components/album-rows.tsx`), when it has one, then every photo no row has, one under another, each as large as it fits: the full width, or the full height of the screen when that's smaller (`components/fitted-photo.tsx`). Clicking a photo opens the photo viewer, which steps through the whole album. A hidden album's page says there's no album with its ID.
 
-The album order and the zones come from `ALLALBUMS.json` (`lib/groups.ts`), and an album's photos from `lib/spotlight-zones.ts`, which the [homepage](portfolio-homepage.md) uses too.
+The album order and the zones come from `ALLALBUMS.json` (`utils/groups.ts`), and an album's photos from `lib/spotlight-zones.ts`, which the [homepage](portfolio-homepage.md) uses too.

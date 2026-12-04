@@ -1,13 +1,13 @@
 import { GripVerticalIcon, ImageOffIcon, XIcon } from "lucide-react";
-import type { SocialPhoto } from "@/api/publish";
 import { MoveArrows } from "@/components/move-arrows";
 import { TileDropList } from "@/components/tile-drop-list";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { type BioPhoto, bioPhotoKey, bioPhotoName, bioTileImage } from "@/lib/bio";
-import { offlineImageUrl } from "@/lib/offline-thumbnails";
-import { photoName } from "@/lib/social-schedule";
-import { cn } from "@/lib/utils";
+import type { SocialPhoto } from "@/queries/publish";
+import { type BioPhoto, bioPhotoKey, bioPhotoName, bioTileImage } from "@/utils/bio";
+import { offlineImageUrl } from "@/utils/offline-thumbnails";
+import { photoName } from "@/utils/social-schedule";
+import { cn } from "@/utils/utils";
 
 /** A photo dragged from the drawer onto the bio's photos, as its file's path. */
 export const BIO_PHOTO_DRAG_TYPE = "application/x-bio-photo";

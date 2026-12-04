@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ImageIcon } from "lucide-react";
-import type { ComparePhoto } from "@/lib/compare-groups";
-import { comparePhotoName } from "@/lib/compare-groups";
-import { squareImages } from "@/lib/offline-thumbnails";
+import type { ComparePhoto } from "@/utils/compare-groups";
+import { comparePhotoName } from "@/utils/compare-groups";
+import { squareImages } from "@/utils/offline-thumbnails";
 
 /** Where the Photo page opens the photo for editing, as the Gallery or Photos in Flight would. */
 function editSearch(photo: ComparePhoto) {

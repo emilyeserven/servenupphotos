@@ -1,9 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, getRouteApi } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { type OrganizeResponse, organizeQuery } from "@/api/organize";
-import type { CombinedData } from "@/api/photos";
-import { viewerLikes } from "@/api/viewer-likes";
 import { GitHubGate } from "@/components/organize-page";
 import { Page } from "@/components/page";
 import { QueryResult, ReadingNote } from "@/components/query-result";
@@ -11,8 +8,11 @@ import { type SavedPhoto, useSavedPhotos } from "@/components/saved-photo-picker
 import { ListsCard } from "@/components/shared-likes/lists-card";
 import { SharedPhotos } from "@/components/shared-likes/shared-photos";
 import { Card, CardContent } from "@/components/ui/card";
-import { sharedLikes } from "@/lib/shared-likes";
+import { type OrganizeResponse, organizeQuery } from "@/queries/organize";
+import type { CombinedData } from "@/queries/photos";
+import { viewerLikes } from "@/queries/viewer-likes";
 import { useCombinedData } from "@/stores/combined-data";
+import { sharedLikes } from "@/utils/shared-likes";
 import { EmptyNote } from "@shared/components/empty-note";
 
 /**

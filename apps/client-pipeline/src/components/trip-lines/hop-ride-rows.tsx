@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
-import type { TripPoint, TripSegment } from "@/api/trip-lines";
-import type { TripLegRide } from "@/api/trips";
 import { LineBadge } from "@/components/trip-lines/line-choices";
+import type { TripPoint, TripSegment } from "@/queries/trip-lines";
+import type { TripLegRide } from "@/queries/trips";
 
 /**
  * Each line a hop rode in turn, one row each, such as 北松江線 from 電鉄出雲市 to 川跡 and then

@@ -3,7 +3,7 @@ import { TrophyIcon } from "lucide-react";
 import type { CompareRead } from "@/components/compare/compare-group-list";
 import { ReadingNote } from "@/components/query-result";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { type CompareGroup, winnersOf } from "@/lib/compare-groups";
+import { type CompareGroup, winnersOf } from "@/utils/compare-groups";
 import { EmptyNote } from "@shared/components/empty-note";
 import { count } from "@shared/utils/words";
 

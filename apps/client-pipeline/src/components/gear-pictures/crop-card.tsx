@@ -7,8 +7,8 @@ import {
   useBulkCrop,
 } from "@/components/gear-pictures/use-bulk-crop";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { cropStyle, moveCrop, wholeCrop } from "@/lib/gear-crop";
-import { cn } from "@/lib/utils";
+import { cropStyle, moveCrop, wholeCrop } from "@/utils/gear-crop";
+import { cn } from "@/utils/utils";
 import { EmptyNote } from "@shared/components/empty-note";
 import type { GearFile, GearKind } from "@shared/utils/gear-pictures";
 import { count } from "@shared/utils/words";

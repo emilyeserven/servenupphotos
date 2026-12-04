@@ -1,10 +1,11 @@
-import type { SocialPhoto } from "@/api/publish";
 import { HeaderPreview } from "@/components/header-preview";
 import { SpotlightPlacement } from "@/components/spotlight-placement";
 import { SpotlightPreview } from "@/components/spotlight-preview";
 import { Button } from "@/components/ui/button";
-import { SPOTLIGHT_ZONE_FOCUS } from "@/lib/photo-fields";
-import type { SpotlightZone } from "@/lib/site-spotlight";
+import type { SocialPhoto } from "@/queries/publish";
+import { useLocalEditsStore } from "@/stores/local-edits";
+import { SPOTLIGHT_ZONE_FOCUS } from "@/utils/photo-fields";
+import type { SpotlightZone } from "@/utils/site-spotlight";
 import {
   type Focus,
   clickedFocus,
@@ -12,9 +13,8 @@ import {
   wholePhoto,
   zoneFocusChange,
   zoneFocusOf,
-} from "@/lib/spotlight-focus-edits";
-import { previewOf } from "@/lib/spotlight-preview";
-import { useLocalEditsStore } from "@/stores/local-edits";
+} from "@/utils/spotlight-focus-edits";
+import { previewOf } from "@/utils/spotlight-preview";
 import type { ZoneFocus } from "@shared/utils/photos";
 
 /**

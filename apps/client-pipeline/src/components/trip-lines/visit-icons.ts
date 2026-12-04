@@ -9,7 +9,7 @@ import {
   UtensilsCrossed,
   Wine,
 } from "lucide-react";
-import type { VisitKind } from "@/api/trip-lines";
+import type { VisitKind } from "@/queries/trip-lines";
 
 /** The icon each sort of trip stop shows, on the map and in the list. */
 export const VISIT_ICONS: Record<VisitKind, LucideIcon> = {

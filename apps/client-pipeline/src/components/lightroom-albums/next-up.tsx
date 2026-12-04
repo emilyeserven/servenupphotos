@@ -2,14 +2,14 @@ import { AlbumTitle } from "@/components/lightroom-albums/album-parts";
 import { Segmented } from "@/components/lightroom-albums/segmented";
 import { SectionTitle } from "@/components/section-title";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { type LightroomAlbum, albumFolder, allAlbums } from "@/lib/lightroom-albums";
+import { useLightroomAlbumsStore } from "@/stores/lightroom-albums";
+import { type LightroomAlbum, albumFolder, allAlbums } from "@/utils/lightroom-albums";
 import {
   type LightroomConnection,
   NEXT_UP_STAGES,
   topAtStage,
   topOverall,
-} from "@/lib/lightroom-next-up";
-import { useLightroomAlbumsStore } from "@/stores/lightroom-albums";
+} from "@/utils/lightroom-next-up";
 import { EmptyNote } from "@shared/components/empty-note";
 
 const CONNECTIONS: { value: LightroomConnection; label: string }[] = [

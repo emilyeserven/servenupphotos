@@ -1,10 +1,4 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import {
-  type AltTextPick,
-  pickAltTextPhotosMutation,
-  previewAltTextMutation,
-} from "@/api/alt-text";
-import { placesQuery, readEntries } from "@/api/places";
 import { AltTextReview } from "@/components/alt-text/alt-text-review";
 import { CopyPromptButton, PickBar, usePhotoPick } from "@/components/bulk-tagging/pick-controls";
 import { PickedPhotos } from "@/components/bulk-tagging/picked-photos";
@@ -12,7 +6,13 @@ import { ErrorNote } from "@/components/error-note";
 import { PasteAnswer } from "@/components/paste-answer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { usePastedAnswer } from "@/hooks/use-pasted-answer";
-import { altTextPrompt } from "@/lib/alt-text-prompt";
+import {
+  type AltTextPick,
+  pickAltTextPhotosMutation,
+  previewAltTextMutation,
+} from "@/queries/alt-text";
+import { placesQuery, readEntries } from "@/queries/places";
+import { altTextPrompt } from "@/utils/alt-text-prompt";
 
 /** How many photos the Alt Text page picks until another number is chosen. */
 const defaultAltTextCount = 20;

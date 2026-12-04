@@ -1,11 +1,11 @@
 import { useState } from "react";
-import type { SocialPhoto } from "@/api/publish";
 import { AnswerCard } from "@/components/book-import/answer-card";
 import { PromptCard } from "@/components/book-import/prompt-card";
 import { GitHubGate } from "@/components/organize-page";
 import { Page } from "@/components/page";
 import { DecidedPhotoFiles } from "@/components/photo-files";
-import { type BookSource, type CatalogDates, catalogPhotos } from "@/lib/book-import-prompt";
+import type { SocialPhoto } from "@/queries/publish";
+import { type BookSource, type CatalogDates, catalogPhotos } from "@/utils/book-import-prompt";
 
 /**
  * Photo Books › Import Book: copies a prompt that has an LLM read a photo book made before (a PDF,

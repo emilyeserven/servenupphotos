@@ -2,7 +2,7 @@ import { MinusIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
 import Markdown from "react-markdown";
 import type { PageActions } from "@/components/photo-book/page-types";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/utils";
 import type { PageParts } from "@shared/components/photo-book/page-parts";
 import {
   MARKDOWN_PLUGINS,

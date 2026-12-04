@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { settingsQuery } from "@/api/settings";
 import { type DraftSort, parseDraftSort } from "@/components/draft-sort";
 import { PhotoFilesSkeleton, PullRequestCardSkeleton } from "@/components/in-flight-loading";
 import { InFlightCard } from "@/components/in-flight-page/in-flight-card";
@@ -9,7 +8,8 @@ import { Page } from "@/components/page";
 import { QueryResult } from "@/components/query-result";
 import { DRAFT_FILTERS } from "@/components/saved-drafts";
 import { Card, CardContent } from "@/components/ui/card";
-import { type PhotoFilters, parseFilters, prefixedFilters } from "@/lib/photo-data-filters";
+import { settingsQuery } from "@/queries/settings";
+import { type PhotoFilters, parseFilters, prefixedFilters } from "@/utils/photo-data-filters";
 
 interface InFlightSearch extends PhotoFilters {
   /** Shows ALLPHOTOS.json in a panel beside the photo files. */

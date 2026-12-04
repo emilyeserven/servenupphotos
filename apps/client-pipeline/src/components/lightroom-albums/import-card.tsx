@@ -6,14 +6,14 @@ import { PasteAnswer } from "@/components/paste-answer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { usePastedAnswer } from "@/hooks/use-pasted-answer";
-import { downloadFile } from "@/lib/album-layout-editor";
+import { askFirst } from "@/stores/confirm";
+import { useLightroomAlbumsStore } from "@/stores/lightroom-albums";
+import { downloadFile } from "@/utils/album-layout-editor";
 import {
   type LightroomMerge,
   mergeLightroomAlbums,
   readLightroomAlbums,
-} from "@/lib/lightroom-albums";
-import { askFirst } from "@/stores/confirm";
-import { useLightroomAlbumsStore } from "@/stores/lightroom-albums";
+} from "@/utils/lightroom-albums";
 import { count } from "@shared/utils/words";
 
 /** A read import: the merge to look over and the source it came from. */

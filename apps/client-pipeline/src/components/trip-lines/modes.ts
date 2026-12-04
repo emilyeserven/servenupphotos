@@ -10,7 +10,7 @@ import {
   TrainFront,
   TramFront,
 } from "lucide-react";
-import type { Gap } from "@/lib/trip-gaps";
+import type { Gap } from "@/utils/trip-gaps";
 
 /** What each gap between two photos can be, as the photo strip offers it, with its icon. */
 export const GAPS: { gap: Gap; label: string; icon: LucideIcon }[] = [

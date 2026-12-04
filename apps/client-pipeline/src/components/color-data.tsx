@@ -1,7 +1,7 @@
 import type * as React from "react";
-import type { Bin, ColorSummary, RawColorData as RawData } from "@/api/exif";
 import { JsonCodeBlock } from "@/components/json-code-block";
 import { SectionTitle } from "@/components/section-title";
+import type { Bin, ColorSummary, RawColorData as RawData } from "@/queries/exif";
 
 export function ColorData({ colors }: { colors: ColorSummary }) {
   return (

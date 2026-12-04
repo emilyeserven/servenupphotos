@@ -1,9 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
 import { PlusIcon, Trash2Icon } from "lucide-react";
 import { useState } from "react";
-import { deletePhotoSetMutation, photoSetId, savePhotoSetMutation } from "@/api/photo-sets";
 import { NewEntryForm } from "@/components/new-entry-form";
 import { Button } from "@/components/ui/button";
+import { deletePhotoSetMutation, photoSetId, savePhotoSetMutation } from "@/queries/photo-sets";
 import { askFirst } from "@/stores/confirm";
 import type { PhotoSet } from "@shared/utils/photo-sets";
 

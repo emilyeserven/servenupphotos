@@ -1,7 +1,7 @@
 import { PageBody } from "@/components/photo-book/page-body";
 import { type BookPageProps } from "@/components/photo-book/page-types";
 import { PageGuidesOverlay } from "@/components/photo-book/print-guides";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/utils";
 import { pageName } from "@shared/components/photo-book/page-parts";
 import { PageSheet } from "@shared/components/photo-book/page-sheet";
 

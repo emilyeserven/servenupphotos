@@ -1,8 +1,8 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import type { InFlightFileRead } from "@/api/photos";
 import { savedString } from "@/components/gallery/published-file";
 import { FilterToggle, type ToggleChoices } from "@/components/photo-filter-bar";
-import { ADDED_DATE, CREATE_DATE, CUSTOM_DATE } from "@/lib/photo-fields";
+import type { InFlightFileRead } from "@/queries/photos";
+import { ADDED_DATE, CREATE_DATE, CUSTOM_DATE } from "@/utils/photo-fields";
 
 /**
  * What the Gallery is sorted by besides when each photo was taken, newest first: "added", when

@@ -2,14 +2,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ImageOffIcon, RefreshCwIcon, TriangleAlertIcon, ZapIcon } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
-import { type BucketImage, bucketImagesQuery } from "@/api/photos";
-import { r2IsSetUp, settingsQuery } from "@/api/settings";
-import {
-  PUBLISHED,
-  type PublishedName,
-  isSquare,
-  regenerateVersionsMutation,
-} from "@/api/versions";
 import { ImageLightbox } from "@/components/image-lightbox";
 import { Page } from "@/components/page";
 import { QueryResult } from "@/components/query-result";
@@ -23,7 +15,15 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
-import { cn } from "@/lib/utils";
+import { type BucketImage, bucketImagesQuery } from "@/queries/photos";
+import { r2IsSetUp, settingsQuery } from "@/queries/settings";
+import {
+  PUBLISHED,
+  type PublishedName,
+  isSquare,
+  regenerateVersionsMutation,
+} from "@/queries/versions";
+import { cn } from "@/utils/utils";
 import { EmptyNote } from "@shared/components/empty-note";
 import { count } from "@shared/utils/words";
 

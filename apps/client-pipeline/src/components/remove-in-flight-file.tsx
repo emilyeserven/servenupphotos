@@ -1,16 +1,16 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { CheckIcon, Trash2Icon, XIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
+import { ErrorNote } from "@/components/error-note";
+import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import {
   type InFlightFile,
   type InFlightImages,
   type RemoveResult,
   bucketImagesQuery,
   removeInFlightMutation,
-} from "@/api/photos";
-import { ErrorNote } from "@/components/error-note";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
+} from "@/queries/photos";
 
 interface RemoveFileProps {
   file: InFlightFile;

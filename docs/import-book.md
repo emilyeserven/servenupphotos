@@ -10,7 +10,7 @@ The **Read the book with an LLM** card makes the prompt:
 - **Taken from** and **Taken to** limit the catalog to the photos taken between those days, both included, so a book of one trip doesn't list every photo. With either set, photos with no date taken are left out. Both empty lists every photo.
 - **Make contact sheets** is optional, as on the other prompts ([Contact sheets](contact-sheets.md)): the LLM looks through a few numbered sheets of the catalog instead of opening each photo's link.
 
-The catalog is every photo file the pipeline reads (in flight ones too, not the [Undecided](photos-in-flight.md#undecided) ones), oldest first, one line each: its JSON file's name in quotes (the name the answer uses), its Small version's link, and its title, day taken, city and country, and orientation, which help tell similar shots apart. The prompt also lists the planner's page layouts from `LAYOUTS` in `lib/photo-book.ts`, so a new layout reaches the prompt on its own.
+The catalog is every photo file the pipeline reads (in flight ones too, not the [Undecided](photos-in-flight.md#undecided) ones), oldest first, one line each: its JSON file's name in quotes (the name the answer uses), its Small version's link, and its title, day taken, city and country, and orientation, which help tell similar shots apart. The prompt also lists the planner's page layouts from `LAYOUTS` in `utils/photo-book.ts`, so a new layout reaches the prompt on its own.
 
 The LLM is asked to:
 
@@ -19,7 +19,7 @@ The LLM is asked to:
 3. give a printed photo that isn't on the website an empty `"photo"` and a description, and list it under `notOnWebsite`,
 4. copy each page's heading as its title, and a photo's printed caption only when it says more than its title and facts (place, date, camera, settings), since the book's [caption template](caption-templates.md) writes those.
 
-The prompt is `bookImportPrompt` in `lib/book-import-prompt.ts`.
+The prompt is `bookImportPrompt` in `utils/book-import-prompt.ts`.
 
 ## The answer
 
@@ -48,7 +48,7 @@ The prompt is `bookImportPrompt` in `lib/book-import-prompt.ts`.
 }
 ```
 
-**Read the book** reads it like every other pasted answer ([Pasting the answer](copy-prompts.md#pasting-the-answer)), with `readBookImport` in `lib/book-import.ts`:
+**Read the book** reads it like every other pasted answer ([Pasting the answer](copy-prompts.md#pasting-the-answer)), with `readBookImport` in `utils/book-import.ts`:
 
 - Photos are matched by name with `matchName`, among every photo file rather than only the catalog's, so an answer to a prompt with other dates still matches. Its original file's name (such as `DSCF4800.JPG`) works too. A name that isn't any photo's is listed as skipped, and its place is left empty.
 - A layout the planner doesn't have becomes a full page for one photo, or two photos on the left for more. A page with more photos than its layout holds goes on as many pages as it needs, the title on the first.
@@ -58,7 +58,7 @@ The review shows how many pages and photos there are, the photos not on the webs
 
 ## Saving
 
-**Name** names both the album and the photo book, the book's name from the answer at first. **Make the album and photo book** saves, one step after another (`importSaves` in `lib/book-import-save.ts`, saved by `useImportBook`):
+**Name** names both the album and the photo book, the book's name from the answer at first. **Make the album and photo book** saves, one step after another (`importSaves` in `utils/book-import-save.ts`, saved by `useImportBook`):
 
 1. The album, with every matched photo. A new album gets the answer's description and starts hidden on the portfolio, as working albums do ([Showing or hiding on the portfolio](albums-and-tags.md#showing-or-hiding-on-the-portfolio)), unless **Hide the new album on the portfolio** is unticked. When an album already has the name, the photos are added to it instead. All the photos go in one save (`POST /api/data/album-suggestions`, the same save [Album suggestions](update-data/album-suggestions.md) uses, which takes any number of photos).
 2. A new album's photo order, the book's order (`PUT /api/organize/albums/<id>/photo-order`), so the book's photo drawer lists them in it.

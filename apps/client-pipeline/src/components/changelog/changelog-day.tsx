@@ -1,7 +1,7 @@
 import { GitCommitHorizontalIcon, GitPullRequestIcon } from "lucide-react";
-import type { ChangelogEntry } from "@/api/changelog";
 import type { ChangelogDay } from "@/components/changelog/days";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import type { ChangelogEntry } from "@/queries/changelog";
 
 const dayFormat = new Intl.DateTimeFormat(undefined, {
   weekday: "long",

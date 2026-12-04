@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ClockIcon } from "lucide-react";
-import type { InFlightResponse } from "@/api/photos";
 import { CommitButton } from "@/components/all-photos-rebuild";
+import type { InFlightResponse } from "@/queries/photos";
 import { EmptyNote } from "@shared/components/empty-note";
 import { count } from "@shared/utils/words";
 

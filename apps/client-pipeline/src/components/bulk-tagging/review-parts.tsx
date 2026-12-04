@@ -6,11 +6,11 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import type { ReactNode } from "react";
-import type { BulkTagPhoto, BulkTagPhotoPlan } from "@/api/bulk-tags";
-import { organizeQuery } from "@/api/organize";
-import type { PendingSave } from "@/api/scan-changes";
 import { CommitSuccess, SaveButton, invalidatePhotoReads } from "@/components/update-data-shared";
-import { photoTagKey } from "@/lib/bulk-tags";
+import type { BulkTagPhoto, BulkTagPhotoPlan } from "@/queries/bulk-tags";
+import { organizeQuery } from "@/queries/organize";
+import type { PendingSave } from "@/queries/scan-changes";
+import { photoTagKey } from "@/utils/bulk-tags";
 import { EmptyNote } from "@shared/components/empty-note";
 import { count } from "@shared/utils/words";
 

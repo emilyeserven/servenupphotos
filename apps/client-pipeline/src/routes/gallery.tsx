@@ -1,13 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import {
-  type InFlightRead,
-  photosInFlightQuery,
-  publishedPhotosQuery,
-  type PublishedResponse,
-} from "@/api/photos";
-import { settingsQuery } from "@/api/settings";
 import { BulkGroupsCard } from "@/components/gallery/bulk-groups-card";
 import { BulkLowerTier } from "@/components/gallery/bulk-lower-tier";
 import { BulkUndecided } from "@/components/gallery/bulk-undecided";
@@ -37,17 +30,24 @@ import { Page } from "@/components/page";
 import { PhotoFilterBar, usePhotoFilters } from "@/components/photo-filter-bar";
 import { QueryResult } from "@/components/query-result";
 import { Card, CardContent } from "@/components/ui/card";
-import { useUntitledDrafts } from "@/lib/drafts";
-import { GALLERY_FILTER_KEYS, galleryFilters } from "@/lib/gallery-filters";
+import {
+  type InFlightRead,
+  photosInFlightQuery,
+  publishedPhotosQuery,
+  type PublishedResponse,
+} from "@/queries/photos";
+import { settingsQuery } from "@/queries/settings";
+import { useLocalEditsStore } from "@/stores/local-edits";
+import { useUntitledDrafts } from "@/utils/drafts";
+import { GALLERY_FILTER_KEYS, galleryFilters } from "@/utils/gallery-filters";
 import {
   type ShowSearch,
   SHOW_PARAMS,
   applyShow,
   parseShowSearch,
   showChanged,
-} from "@/lib/gallery-show";
-import { prefixedFilters } from "@/lib/photo-data-filters";
-import { useLocalEditsStore } from "@/stores/local-edits";
+} from "@/utils/gallery-show";
+import { prefixedFilters } from "@/utils/photo-data-filters";
 
 /**
  * The prefix of the Gallery's With and Without filters in the URL, such as `?hasTitle=without`, so

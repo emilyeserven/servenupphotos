@@ -1,13 +1,18 @@
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
-import { type UploadRequest, type UploadResponse, UploadError, uploadMutation } from "@/api/upload";
+import {
+  type UploadRequest,
+  type UploadResponse,
+  UploadError,
+  uploadMutation,
+} from "@/queries/upload";
 import {
   type PublishedName,
   type RegenerateResult,
   regenerateVersionsMutation,
   thumbnailUrlWithCrop,
-} from "@/api/versions";
-import { type Crop, sameCrop } from "@/lib/crop";
+} from "@/queries/versions";
+import { type Crop, sameCrop } from "@/utils/crop";
 
 /** The versions cut from the Square Thumbnail's square, which moving it remakes. */
 const SQUARES: PublishedName[] = ["thumbnail", "thumbnailpreview"];

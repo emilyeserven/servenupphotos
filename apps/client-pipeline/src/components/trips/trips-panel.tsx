@@ -1,16 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { Combine, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
-import type { CombinedData } from "@/api/photos";
-import { tripLines } from "@/api/trip-lines";
-import { legacyTripIds, photosBetween, type Trip, trips } from "@/api/trips";
 import { CombineBar } from "@/components/trips/combine-trips";
 import { dayRange } from "@/components/trips/day-range";
 import { type DayLines, TripPreview } from "@/components/trips/trip-preview";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { shownPhotos } from "@/lib/place-seeds";
-import { lineDays } from "@/lib/stale-trip-lines";
+import type { CombinedData } from "@/queries/photos";
+import { tripLines } from "@/queries/trip-lines";
+import { legacyTripIds, photosBetween, type Trip, trips } from "@/queries/trips";
+import { shownPhotos } from "@/utils/place-seeds";
+import { lineDays } from "@/utils/stale-trip-lines";
 import { EmptyNote } from "@shared/components/empty-note";
 import { count } from "@shared/utils/words";
 

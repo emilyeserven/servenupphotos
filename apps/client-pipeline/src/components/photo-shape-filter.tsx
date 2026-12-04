@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
-import type { PhotoShape } from "@/lib/aspect-ratio";
-import type { CombinedPhoto } from "@/lib/group-photos";
-import { PHOTO_SHAPES, shapeCounts } from "@/lib/photo-shapes";
+import type { PhotoShape } from "@/utils/aspect-ratio";
+import type { CombinedPhoto } from "@/utils/group-photos";
+import { PHOTO_SHAPES, shapeCounts } from "@/utils/photo-shapes";
 
 /** What the quick filter calls each shape. */
 const SHAPE_LABELS: Record<PhotoShape, string> = {

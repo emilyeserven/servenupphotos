@@ -1,16 +1,16 @@
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { captionTemplates } from "@/api/captions";
-import type { CombinedData } from "@/api/photos";
 import { TemplateEditor } from "@/components/caption-templates/editor";
 import { GitHubGate } from "@/components/organize-page";
 import { Page } from "@/components/page";
 import { QueryResult } from "@/components/query-result";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { platformLabel } from "@/lib/social-posts";
-import { cn } from "@/lib/utils";
+import { captionTemplates } from "@/queries/captions";
+import type { CombinedData } from "@/queries/photos";
 import { useCombinedData } from "@/stores/combined-data";
+import { platformLabel } from "@/utils/social-posts";
+import { cn } from "@/utils/utils";
 import { EmptyNote } from "@shared/components/empty-note";
 import { type CaptionTemplate } from "@shared/utils/caption-place-form";
 

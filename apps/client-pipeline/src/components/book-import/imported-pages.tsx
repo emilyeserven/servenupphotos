@@ -1,8 +1,8 @@
-import type { SocialPhoto } from "@/api/publish";
 import { PickedThumbnail } from "@/components/bulk-tagging/picked-photos";
 import { LayoutGlyph } from "@/components/photo-book/layout-glyph";
 import { SectionTitle } from "@/components/section-title";
-import type { ImportedPage, ImportedSlot } from "@/lib/book-import";
+import type { SocialPhoto } from "@/queries/publish";
+import type { ImportedPage, ImportedSlot } from "@/utils/book-import";
 import { LAYOUTS } from "@shared/utils/photo-book";
 
 interface ImportedPagesProps {

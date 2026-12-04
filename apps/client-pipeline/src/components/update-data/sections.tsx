@@ -15,7 +15,6 @@ import {
   TextCursorInputIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import { r2IsSetUp, type SettingsResponse } from "@/api/settings";
 import { BulkTaggingCard } from "@/components/bulk-tagging/bulk-tagging-card";
 import { ImageBaseUrlCard } from "@/components/image-base-url";
 import { ImageNamesCard } from "@/components/image-names-card";
@@ -29,6 +28,7 @@ import { ReapplyOverridesCard } from "@/components/reapply-overrides";
 import { TagDescriptionsCard } from "@/components/tag-descriptions/tag-descriptions-card";
 import { TagLibraryCard } from "@/components/tag-library/tag-library-card";
 import { TimezoneShiftCard } from "@/components/timezone-shift/timezone-shift-card";
+import { r2IsSetUp, type SettingsResponse } from "@/queries/settings";
 
 /** One of Update Data's subpages or one of the tag tools: a single bulk change, shown as its card. */
 export interface UpdateDataSection {

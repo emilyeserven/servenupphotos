@@ -1,5 +1,10 @@
 import { UploadIcon } from "lucide-react";
 import { useRef, useState } from "react";
+import { EntryEditorButtons } from "@/components/entry-buttons";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import {
   deleteViewerMutation,
   type ViewerLikes,
@@ -9,12 +14,7 @@ import {
   type ParsedLikes,
   parseLikes,
   saveViewerMutation,
-} from "@/api/viewer-likes";
-import { EntryEditorButtons } from "@/components/entry-buttons";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+} from "@/queries/viewer-likes";
 import { count } from "@shared/utils/words";
 
 interface ViewerImporterProps {

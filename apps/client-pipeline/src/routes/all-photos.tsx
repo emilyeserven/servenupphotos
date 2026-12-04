@@ -1,5 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { parseShowSearch } from "@/lib/gallery-show";
+import { parseShowSearch } from "@/utils/gallery-show";
 
 /**
  * All Photos is part of the Gallery now: an old `/all-photos` link opens the Gallery with the same

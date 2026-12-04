@@ -1,8 +1,5 @@
 import { useIsFetching, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { connectionQuery, connectionQueryKey, missingSettings } from "@/api/connections";
-import { type SettingsResponse, type SettingsSection, settingsQuery } from "@/api/settings";
-import { healthQuery, helloQuery } from "@/api/status";
 import { ConnectionStatus, toTestState } from "@/components/connection-status";
 import { Page } from "@/components/page";
 import { QueryResult } from "@/components/query-result";
@@ -15,6 +12,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { connectionQuery, connectionQueryKey, missingSettings } from "@/queries/connections";
+import { type SettingsResponse, type SettingsSection, settingsQuery } from "@/queries/settings";
+import { healthQuery, helloQuery } from "@/queries/status";
 
 export const Route = createFileRoute("/settings_/status")({
   component: StatusPage,

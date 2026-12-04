@@ -1,6 +1,6 @@
 # Suggest a location
 
-When a photo is being edited, the sparkle button beside the Location card's **Place** label asks an LLM where it was taken, like [Suggest tags](../albums-and-tags.md#suggest-tags) does for tags. It copies a prompt to paste into a chat with any LLM that can see images (`lib/location-prompt.ts`). It has:
+When a photo is being edited, the sparkle button beside the Location card's **Place** label asks an LLM where it was taken, like [Suggest tags](../albums-and-tags.md#suggest-tags) does for tags. It copies a prompt to paste into a chat with any LLM that can see images (`utils/location-prompt.ts`). It has:
 
 - A link to the photo's **Small** version (500px on its long edge), or its Medium one when it has no Small, for the same token reasons as Suggest tags.
 - Everything already known of where it was taken, one fact per line, leaving out what's empty: its title, its places (with their relation, city, state, country and GPS position, and whether that position is exact), the place name when it has no places, the EXIF GPS position and custom one, the EXIF and custom city, state and country, and the comment.

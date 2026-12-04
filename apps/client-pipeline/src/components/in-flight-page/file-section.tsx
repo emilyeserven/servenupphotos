@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { CircleMinusIcon, ImageOffIcon, PencilIcon } from "lucide-react";
 import { useState } from "react";
-import { type InFlightFile, type InFlightImages, type RemoveResult } from "@/api/photos";
 import { CompareButton } from "@/components/compare/compare-button";
 import { UnselectedMark } from "@/components/compare/unselected-mark";
 import { DraftMark } from "@/components/draft-mark";
@@ -18,10 +17,11 @@ import { SectionTitle } from "@/components/section-title";
 import { SquareThumbnailImage } from "@/components/square-thumbnail-image";
 import { Button } from "@/components/ui/button";
 import { MoveToUndecided } from "@/components/undecided-photos";
-import { shownImageUrl } from "@/lib/face-json";
-import { offlineSmallUrl, squareImages } from "@/lib/offline-thumbnails";
-import { savedTitle } from "@/lib/untitled-photos";
-import { cn } from "@/lib/utils";
+import { type InFlightFile, type InFlightImages, type RemoveResult } from "@/queries/photos";
+import { shownImageUrl } from "@/utils/face-json";
+import { offlineSmallUrl, squareImages } from "@/utils/offline-thumbnails";
+import { savedTitle } from "@/utils/untitled-photos";
+import { cn } from "@/utils/utils";
 
 /** One photo in flight: its title row with its marks and actions, then its image beside its JSON. */
 export function FileSection({

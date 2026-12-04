@@ -1,18 +1,18 @@
 import { useQuery } from "@tanstack/react-query";
 import { ImagePlus, X } from "lucide-react";
 import { useMemo } from "react";
+import { galleryFiles, isListable } from "@/components/gallery/gallery-files";
+import { Button } from "@/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
   type InFlightRead,
   photosInFlightQuery,
   type PublishedResponse,
   publishedPhotosQuery,
-} from "@/api/photos";
-import type { TripVisit } from "@/api/trip-lines";
-import { galleryFiles, isListable } from "@/components/gallery/gallery-files";
-import { Button } from "@/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { shownImageUrl } from "@/lib/face-json";
+} from "@/queries/photos";
+import type { TripVisit } from "@/queries/trip-lines";
 import { useLocalEditsStore } from "@/stores/local-edits";
+import { shownImageUrl } from "@/utils/face-json";
 
 /** The JSON field marking a casual photo: `true`, or left out when it isn't one. */
 const CASUAL = "casual";

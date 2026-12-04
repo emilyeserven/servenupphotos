@@ -1,8 +1,8 @@
 import { MapPin, X } from "lucide-react";
-import type { TripPoint, TripSegment } from "@/api/trip-lines";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { isRopeway, type RopewaySide } from "@/lib/ropeway-ends";
+import type { TripPoint, TripSegment } from "@/queries/trip-lines";
+import { isRopeway, type RopewaySide } from "@/utils/ropeway-ends";
 
 interface StationPickProps {
   /** Which side's station the map is waiting to have clicked, if either. */

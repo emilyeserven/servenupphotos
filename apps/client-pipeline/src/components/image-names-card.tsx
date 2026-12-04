@@ -1,6 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { type ImageRename, imageNamesPreviewQuery, renameImagesMutation } from "@/api/image-names";
 import { FieldChangesCard } from "@/components/field-changes-card";
+import {
+  type ImageRename,
+  imageNamesPreviewQuery,
+  renameImagesMutation,
+} from "@/queries/image-names";
 import { count } from "@shared/utils/words";
 
 /** The new name stem beside a renamed photo's file, shortened to fit on one line. */

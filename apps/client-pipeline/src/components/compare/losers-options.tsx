@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Textarea } from "@/components/ui/textarea";
-import { type ComparePhoto, photoNames } from "@/lib/compare-groups";
-import type { UnselectedImages } from "@/lib/unselected";
+import { type ComparePhoto, photoNames } from "@/utils/compare-groups";
+import type { UnselectedImages } from "@/utils/unselected";
 
 /** What Finish comparing does with the photos that didn't win, as its form has it. */
 export interface LosersForm {

@@ -4,7 +4,7 @@ Each photo file can have `altText`: a short description of what the photo shows,
 
 ## On the portfolio
 
-`lib/photos.ts` reads it into each photo's `alt`: the alt text, or the title when there's none (the file name for a photo without a title). The Grid's tiles, the photo viewer, and an album's rows and strips (`fitted-photo.tsx`, `album-rows.tsx`, `album-strip.tsx`) use it. Those album buttons used to be named "Show _title_" with an empty `alt`; now the image inside names the button, as the Grid's tiles do, and the title stays as the tooltip. Blurred placeholders, backdrops and the header spotlight keep `alt=""`, since they're decoration or a second copy of a photo already described. Small thumbnails and map pins keep "Show _title_", where a whole description would be too much.
+`utils/photos.ts` reads it into each photo's `alt`: the alt text, or the title when there's none (the file name for a photo without a title). The Grid's tiles, the photo viewer, and an album's rows and strips (`fitted-photo.tsx`, `album-rows.tsx`, `album-strip.tsx`) use it. Those album buttons used to be named "Show _title_" with an empty `alt`; now the image inside names the button, as the Grid's tiles do, and the title stays as the tooltip. Blurred placeholders, backdrops and the header spotlight keep `alt=""`, since they're decoration or a second copy of a photo already described. Small thumbnails and map pins keep "Show _title_", where a whole description would be too much.
 
 ## On the Photo page
 
@@ -17,7 +17,7 @@ The field is in every new photo file (`newPhotoJSON`), so Update Data → **Miss
 **Alt Text** (`/alt-text`, under **Photo** in the sidebar, `components/alt-text/`) writes alt text for a batch of up to 50 photos with one LLM prompt, the way [Genre suggestions](update-data/genre-suggestions.md) works:
 
 1. **Pick photos** (`POST /api/data/alt-text/pick`, `{ skip, count }`, `PickAltTextPhotos` in `github/alttext.go`) reads every photo file as the next Commit will have it and picks the first `count` (20 at first, 1 to 50) without alt text, by file name. Blank alt text counts as none. **Pick other photos** leaves out the ones already shown; **Start over** picks from the start again.
-2. **Copy the alt text prompt** (`lib/alt-text-prompt.ts`) copies one prompt for all of them: each photo by its file name, with a link to its Small version, its title, where it was taken and its tags, to help the LLM name what it sees. It asks for one or two plain sentences each, subject first, under 125 characters, without "Photo of", guesses at who people are, hashtags or opinions, as JSON:
+2. **Copy the alt text prompt** (`utils/alt-text-prompt.ts`) copies one prompt for all of them: each photo by its file name, with a link to its Small version, its title, where it was taken and its tags, to help the LLM name what it sees. It asks for one or two plain sentences each, subject first, under 125 characters, without "Photo of", guesses at who people are, hashtags or opinions, as JSON:
 
    ```json
    {

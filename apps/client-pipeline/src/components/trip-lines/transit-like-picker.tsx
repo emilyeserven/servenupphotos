@@ -1,4 +1,4 @@
-import type { TransitLike, TripSegment } from "@/api/trip-lines";
+import type { TransitLike, TripSegment } from "@/queries/trip-lines";
 
 /** What a transit hop can be drawn as, and what each does. */
 const LIKES: { like: TransitLike | ""; label: string }[] = [

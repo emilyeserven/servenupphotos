@@ -2,8 +2,8 @@ import { RotateCcwIcon } from "lucide-react";
 import { SettingsSwitch } from "@/components/settings-switch";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
-import { type ReEditDraft, savedReEdit } from "@/lib/re-edit";
-import { cn } from "@/lib/utils";
+import { type ReEditDraft, savedReEdit } from "@/utils/re-edit";
+import { cn } from "@/utils/utils";
 
 interface ReEditCardProps {
   value: ReEditDraft;

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { settleAnswer } from "@/lib/pasted-json";
+import { settleAnswer } from "@/utils/pasted-json";
 
 /** An answer box's state, from `usePastedAnswer`, for `PasteAnswer` and the review under it. */
 export interface PastedAnswer<T> {

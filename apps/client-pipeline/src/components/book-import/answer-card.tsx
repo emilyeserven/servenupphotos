@@ -1,11 +1,11 @@
-import type { SocialPhoto } from "@/api/publish";
 import { ImportReview } from "@/components/book-import/import-review";
 import { PasteAnswer } from "@/components/paste-answer";
 import { QueryResult } from "@/components/query-result";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { usePastedAnswer } from "@/hooks/use-pasted-answer";
-import { readBookImport } from "@/lib/book-import";
+import type { SocialPhoto } from "@/queries/publish";
 import { useCombinedData } from "@/stores/combined-data";
+import { readBookImport } from "@/utils/book-import";
 
 /**
  * Import: the box the LLM's answer is pasted into, read against every photo file (not only the

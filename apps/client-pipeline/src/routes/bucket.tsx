@@ -2,9 +2,6 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { BookCheckIcon, GitPullRequestIcon, ImageOffIcon } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
-import { type BucketImage, bucketImagesQuery } from "@/api/photos";
-import { r2IsSetUp, settingsQuery } from "@/api/settings";
-import { type PUBLISHED, isSquare, keyStem, parseVersionKey } from "@/api/versions";
 import { ContactSheetsCard } from "@/components/bucket-contact-sheets";
 import { DeleteImageButton } from "@/components/bucket-delete";
 import {
@@ -28,8 +25,11 @@ import {
 } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { type PhotoMarks, usePhotoMarks } from "@/hooks/use-photo-marks";
-import { isContactSheetKey } from "@/lib/contact-sheets";
-import { cn } from "@/lib/utils";
+import { type BucketImage, bucketImagesQuery } from "@/queries/photos";
+import { r2IsSetUp, settingsQuery } from "@/queries/settings";
+import { type PUBLISHED, isSquare, keyStem, parseVersionKey } from "@/queries/versions";
+import { isContactSheetKey } from "@/utils/contact-sheets";
+import { cn } from "@/utils/utils";
 import { EmptyNote } from "@shared/components/empty-note";
 import { dateTimeText } from "@shared/utils/dates";
 import { count } from "@shared/utils/words";

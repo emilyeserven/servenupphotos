@@ -1,6 +1,5 @@
 import { CopyPlus, ExternalLink, MapPinPlus, Trash2 } from "lucide-react";
 import { useState } from "react";
-import type { TripPoint, TripVisit, VisitKind } from "@/api/trip-lines";
 import { CasualPhotos, useClearCasual } from "@/components/trip-lines/casual-photos";
 import { StationStopAdder } from "@/components/trip-lines/station-stop-adder";
 import { StopNames } from "@/components/trip-lines/stop-names";
@@ -8,10 +7,12 @@ import { StopWaySelect } from "@/components/trip-lines/stop-way";
 import { VISIT_ICONS } from "@/components/trip-lines/visit-icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { currentLists } from "@/lib/group-photos";
-import { writtenPosition } from "@/lib/place-gps";
-import type { TripDay } from "@/lib/trip-days";
-import type { GapDraft } from "@/lib/trip-gaps";
+import type { TripPoint, TripVisit, VisitKind } from "@/queries/trip-lines";
+import { useCombinedData } from "@/stores/combined-data";
+import { currentLists } from "@/utils/group-photos";
+import { writtenPosition } from "@/utils/place-gps";
+import type { TripDay } from "@/utils/trip-days";
+import type { GapDraft } from "@/utils/trip-gaps";
 import {
   againVisit,
   changedVisit,
@@ -21,8 +22,7 @@ import {
   VISIT_KINDS,
   webLink,
   withVisit,
-} from "@/lib/trip-visits";
-import { useCombinedData } from "@/stores/combined-data";
+} from "@/utils/trip-visits";
 import type { Place } from "@shared/utils/place-entries";
 
 interface VisitsProps {

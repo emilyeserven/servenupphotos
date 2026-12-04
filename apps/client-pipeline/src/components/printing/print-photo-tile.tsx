@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { ImageOffIcon } from "lucide-react";
 import { PrintRatingBadge, usePrintCheck } from "@/components/printing/print-rating";
-import { type CombinedPhoto, photoImage } from "@/lib/group-photos";
-import { offlineImageUrl } from "@/lib/offline-thumbnails";
-import { photoKey, printPhotoName } from "@/lib/print-queue";
-import { cn } from "@/lib/utils";
+import { type CombinedPhoto, photoImage } from "@/utils/group-photos";
+import { offlineImageUrl } from "@/utils/offline-thumbnails";
+import { photoKey, printPhotoName } from "@/utils/print-queue";
+import { cn } from "@/utils/utils";
 
 /**
  * A photo's Square Thumbnail and name with its print rating at the chosen size, opening it on the

@@ -1,20 +1,4 @@
 import { type UseQueryResult } from "@tanstack/react-query";
-import { type PhotoGroups, sameGroups, savedGroups, withGroups } from "@/api/organize";
-import {
-  type InFlightFileRead,
-  type InFlightImages,
-  type InFlightRead,
-  type PublishedFile,
-  type PublishedResponse,
-  type UpdateResult,
-} from "@/api/photos";
-import {
-  savedThumbnailCrop,
-  squareThumbnailUrl,
-  thumbnailCropField,
-  thumbnailPreviewUrl,
-  thumbnailUrlWithCrop,
-} from "@/api/versions";
 import {
   chosenPlaces,
   type PhotoDetails,
@@ -28,13 +12,29 @@ import {
   savedPicks,
   withPickedSimilar,
 } from "@/components/related-photos/picks";
-import { canonicalJson } from "@/lib/combined";
-import { type Crop, sameCrop } from "@/lib/crop";
-import { jsonFileName } from "@/lib/file-name";
-import { isLowerTier, withLowerTier } from "@/lib/lower-tier";
-import { UNDECIDED } from "@/lib/photo-fields";
-import { type ReEditDraft, reEditChanged, withReEdit } from "@/lib/re-edit";
-import { type SocialPostDraft, socialPostsChanged, withSocialPosts } from "@/lib/social-posts";
+import { type PhotoGroups, sameGroups, savedGroups, withGroups } from "@/queries/organize";
+import {
+  type InFlightFileRead,
+  type InFlightImages,
+  type InFlightRead,
+  type PublishedFile,
+  type PublishedResponse,
+  type UpdateResult,
+} from "@/queries/photos";
+import {
+  savedThumbnailCrop,
+  squareThumbnailUrl,
+  thumbnailCropField,
+  thumbnailPreviewUrl,
+  thumbnailUrlWithCrop,
+} from "@/queries/versions";
+import { canonicalJson } from "@/utils/combined";
+import { type Crop, sameCrop } from "@/utils/crop";
+import { jsonFileName } from "@/utils/file-name";
+import { isLowerTier, withLowerTier } from "@/utils/lower-tier";
+import { UNDECIDED } from "@/utils/photo-fields";
+import { type ReEditDraft, reEditChanged, withReEdit } from "@/utils/re-edit";
+import { type SocialPostDraft, socialPostsChanged, withSocialPosts } from "@/utils/social-posts";
 import { isObject } from "@shared/utils/values";
 
 /**

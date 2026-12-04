@@ -1,6 +1,6 @@
 import { useMemo } from "react";
-import type { SocialPhoto } from "@/api/publish";
 import { usePhotoFields } from "@/components/photo-book/book-captions";
+import type { SocialPhoto } from "@/queries/publish";
 import { useCombinedData } from "@/stores/combined-data";
 import { captionLists } from "@shared/utils/caption-template";
 import type { PhotoBook } from "@shared/utils/photo-book";

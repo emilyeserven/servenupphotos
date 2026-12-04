@@ -1,9 +1,5 @@
 import { type QueryClient, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { exifMutation, type SanitizedExif } from "@/api/exif";
-import { photosInFlightQuery, publishedPhotosQuery, updateInFlightMutation } from "@/api/photos";
-import { renamePhoto, uploadMutation } from "@/api/upload";
-import { thumbnailCropQuery } from "@/api/versions";
 import { type Editable, type PhotoJson, photoFile } from "@/components/edit-in-flight/photo-json";
 import {
   newSize,
@@ -14,8 +10,16 @@ import {
 import { useLensSettings } from "@/components/edit-in-flight/use-edit";
 import { useReapplyFaces } from "@/components/edit-in-flight/use-reapply-faces";
 import { fileStem } from "@/components/photo-details";
-import { type Crop } from "@/lib/crop";
+import { exifMutation, type SanitizedExif } from "@/queries/exif";
+import {
+  photosInFlightQuery,
+  publishedPhotosQuery,
+  updateInFlightMutation,
+} from "@/queries/photos";
+import { renamePhoto, uploadMutation } from "@/queries/upload";
+import { thumbnailCropQuery } from "@/queries/versions";
 import { useReplacedImageStore } from "@/stores/replaced-image";
+import { type Crop } from "@/utils/crop";
 
 /**
  * Replacing a saved photo's image with a new JPEG, such as a re-edit of the same shot: reading the

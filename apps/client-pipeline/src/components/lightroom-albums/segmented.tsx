@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/utils";
 
 interface SegmentedProps<T extends string> {
   /** What the buttons choose, for screen readers, such as "Show the albums as". */

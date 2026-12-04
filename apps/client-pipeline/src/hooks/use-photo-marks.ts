@@ -1,7 +1,7 @@
 import { useMemo } from "react";
-import type { BucketImage, InFlightResponse } from "@/api/photos";
-import { versionKeys } from "@/api/versions";
 import { useInFlight } from "@/hooks/use-in-flight";
+import type { BucketImage, InFlightResponse } from "@/queries/photos";
+import { versionKeys } from "@/queries/versions";
 import { useCombinedData } from "@/stores/combined-data";
 
 /** The images whose photo data is in the open pull request, and that pull request's number. */

@@ -18,9 +18,9 @@ import {
   autogroupPrompt,
   autogroupSheetPhotos,
   linkedPhotos,
-} from "@/lib/compare-autogroup";
-import { readAutogroupAnswer } from "@/lib/compare-autogroup-answer";
-import type { ComparePhoto } from "@/lib/compare-groups";
+} from "@/utils/compare-autogroup";
+import { readAutogroupAnswer } from "@/utils/compare-autogroup-answer";
+import type { ComparePhoto } from "@/utils/compare-groups";
 import { EmptyNote } from "@shared/components/empty-note";
 import { count } from "@shared/utils/words";
 

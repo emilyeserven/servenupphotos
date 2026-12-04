@@ -1,7 +1,7 @@
-import type { Spot } from "@/api/transit";
-import type { TripLeg } from "@/api/trips";
 import { LegRides } from "@/components/trips/leg-rides";
-import { ridesLegLine } from "@/lib/trip-legs";
+import type { Spot } from "@/queries/transit";
+import type { TripLeg } from "@/queries/trips";
+import { ridesLegLine } from "@/utils/trip-legs";
 
 interface LegRouteProps {
   leg: TripLeg;

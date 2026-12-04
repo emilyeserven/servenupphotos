@@ -1,6 +1,4 @@
 import { type ReactNode, useState } from "react";
-import type { CombinedData } from "@/api/photos";
-import type { SocialPhoto } from "@/api/publish";
 import { BlurbPdfButton } from "@/components/photo-book/blurb-pdf";
 import { SavePdfButton } from "@/components/photo-book/book-pdf";
 import { BookPhotoDrawer } from "@/components/photo-book/book-photo-drawer";
@@ -16,9 +14,11 @@ import { PrintGuidesToggle, PrintPreviewToggle } from "@/components/photo-book/p
 import { UnitsDrawer } from "@/components/photo-book/units-drawer";
 import { usePickerLayouts } from "@/components/photo-book/use-picker-layouts";
 import { UsedPanel } from "@/components/photo-book/used-panel";
-import { firstEmptySlotOn, insertNewPage, insertPoints } from "@/lib/photo-book-edit";
-import { unitLayouts } from "@/lib/photo-book-layout-filter";
-import { sidePanelShows } from "@/lib/photo-book-page-editor";
+import type { CombinedData } from "@/queries/photos";
+import type { SocialPhoto } from "@/queries/publish";
+import { firstEmptySlotOn, insertNewPage, insertPoints } from "@/utils/photo-book-edit";
+import { unitLayouts } from "@/utils/photo-book-layout-filter";
+import { sidePanelShows } from "@/utils/photo-book-page-editor";
 import { type PageLayout, type PhotoBook, placePhoto } from "@shared/utils/photo-book";
 import {
   addGeneratedPage,

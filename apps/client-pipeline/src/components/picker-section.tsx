@@ -1,6 +1,6 @@
 import { ChevronRightIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/utils";
 
 interface PickerSectionProps {
   /** The section's name, such as "Suggested". */

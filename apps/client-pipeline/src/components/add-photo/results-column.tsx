@@ -1,7 +1,3 @@
-import type { SanitizedExif } from "@/api/exif";
-import type { CustomLens } from "@/api/lenses";
-import type { PhotoGroups } from "@/api/organize";
-import type { PhotoIdentity } from "@/api/photos";
 import { ExifResult } from "@/components/add-photo/exif-result";
 import type { ExifMutation } from "@/components/add-photo/photo-state";
 import { AllPhotosGate } from "@/components/allphotos-check";
@@ -15,8 +11,12 @@ import {
 } from "@/components/photo-details";
 import { PhotoGroupsCard } from "@/components/photo-groups-card";
 import { PhotoLocationCard } from "@/components/photo-location-card";
-import type { LensChoice } from "@/lib/custom-lens";
-import type { CombinedPhoto } from "@/lib/group-photos";
+import type { SanitizedExif } from "@/queries/exif";
+import type { CustomLens } from "@/queries/lenses";
+import type { PhotoGroups } from "@/queries/organize";
+import type { PhotoIdentity } from "@/queries/photos";
+import type { LensChoice } from "@/utils/custom-lens";
+import type { CombinedPhoto } from "@/utils/group-photos";
 
 interface ResultsColumnProps {
   extract: ExifMutation;

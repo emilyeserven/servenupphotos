@@ -3,7 +3,7 @@ import type { PageLook } from "@/components/photo-book/page-actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/utils";
 import { EmptyNote } from "@shared/components/empty-note";
 import type { BookPage } from "@shared/utils/photo-book";
 import { ENTRY_SIZES, entrySize, withEntrySize } from "@shared/utils/photo-book-entry-sizes";

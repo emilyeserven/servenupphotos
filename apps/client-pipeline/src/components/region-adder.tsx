@@ -10,8 +10,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
-import { winningName } from "@/lib/location-names";
-import { regionNodeKey } from "@/lib/region-tree";
+import { winningName } from "@/utils/location-names";
+import { regionNodeKey } from "@/utils/region-tree";
 import { type Localization, localizationId } from "@shared/utils/place-entries";
 
 /** A country, state or city that can be added on the Places page. */

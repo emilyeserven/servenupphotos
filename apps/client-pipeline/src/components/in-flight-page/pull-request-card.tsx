@@ -1,7 +1,6 @@
 import { type UseQueryResult } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { PanelRightCloseIcon, PanelRightOpenIcon } from "lucide-react";
-import { type InFlightResponse } from "@/api/photos";
 import { CommitButton } from "@/components/all-photos-rebuild";
 import { ErrorNote } from "@/components/error-note";
 import { FileChecks } from "@/components/in-flight-checks";
@@ -19,6 +18,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
+import { type InFlightResponse } from "@/queries/photos";
 import { useCombinedSync } from "@/stores/combined-data";
 
 /** The "Add photo data" pull request's card: where it is, its summary, and the ALLPHOTOS.json and Refresh buttons. */

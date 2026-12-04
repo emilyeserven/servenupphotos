@@ -10,8 +10,8 @@ import {
   blockSide,
   normalRotation,
   roundedBox,
-} from "@/lib/face-boxes";
-import { cn } from "@/lib/utils";
+} from "@/utils/face-boxes";
+import { cn } from "@/utils/utils";
 
 interface FaceListProps {
   faces: FaceBox[];

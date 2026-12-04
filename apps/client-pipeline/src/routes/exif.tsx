@@ -1,8 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { exifMutation } from "@/api/exif";
-import { NO_GROUPS } from "@/api/organize";
 import { NewPhotoActions, TitleAction, UploadSteps } from "@/components/add-photo/photo-actions";
 import { PhotoCard } from "@/components/add-photo/photo-picker";
 import { newPhotoName, photoIdentity, usePhotoState } from "@/components/add-photo/photo-state";
@@ -18,11 +16,13 @@ import { EditPhotoById, photoIdSearch } from "@/components/edit-photo-by-id";
 import { Page } from "@/components/page";
 import { NO_DETAILS, withDetails } from "@/components/photo-details";
 import { useR2Upload } from "@/components/r2-upload/use-r2-upload";
-import type { Crop } from "@/lib/crop";
-import type { LensChoice } from "@/lib/custom-lens";
-import { withImages } from "@/lib/photo-images";
+import { exifMutation } from "@/queries/exif";
+import { NO_GROUPS } from "@/queries/organize";
 import { useDeletedPhotoStore } from "@/stores/deleted-photo";
 import { useTabSubject } from "@/stores/tab-title";
+import type { Crop } from "@/utils/crop";
+import type { LensChoice } from "@/utils/custom-lens";
+import { withImages } from "@/utils/photo-images";
 
 interface PhotoSearch {
   /**

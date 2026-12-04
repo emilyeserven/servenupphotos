@@ -3,9 +3,9 @@ import type { ComponentType } from "react";
 import { photoName, squareUrl } from "@/components/group-photo-grid";
 import { StoryText } from "@/components/trip-story/story-text";
 import { Button } from "@/components/ui/button";
-import { photoText } from "@/lib/group-photos";
-import type { StoryItem, TextSide } from "@/lib/trip-story";
-import { cn } from "@/lib/utils";
+import { photoText } from "@/utils/group-photos";
+import type { StoryItem, TextSide } from "@/utils/trip-story";
+import { cn } from "@/utils/utils";
 
 interface StoryPhotoProps {
   item: StoryItem;

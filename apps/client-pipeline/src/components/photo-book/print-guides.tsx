@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
-import type { PageGuides } from "@/lib/photo-book-guides";
 import { printGuides } from "@/stores/photo-book-guides";
 import { printPreview } from "@/stores/photo-book-print-preview";
+import type { PageGuides } from "@/utils/photo-book-guides";
 import type { PageSide } from "@shared/utils/photo-book";
 
 /**

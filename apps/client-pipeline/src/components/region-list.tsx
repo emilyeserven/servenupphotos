@@ -1,6 +1,5 @@
 import { ChevronRightIcon } from "lucide-react";
 import { useState } from "react";
-import { type PlacesResponse } from "@/api/places";
 import { ErrorNote } from "@/components/error-note";
 import { InferredPlaceList } from "@/components/inferred-place-list";
 import { NewRegionButton } from "@/components/new-region-button";
@@ -19,16 +18,17 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import type { CombinedPhoto } from "@/lib/group-photos";
-import type { LocationNames } from "@/lib/location-names";
+import { type PlacesResponse } from "@/queries/places";
+import type { CombinedPhoto } from "@/utils/group-photos";
+import type { LocationNames } from "@/utils/location-names";
 import {
   type RegionKind,
   type RegionNode,
   type RegionTreeRow,
   regionParentKeys,
   regionTreeRows,
-} from "@/lib/region-tree";
-import { cn } from "@/lib/utils";
+} from "@/utils/region-tree";
+import { cn } from "@/utils/utils";
 import { EmptyNote } from "@shared/components/empty-note";
 import { type Localization, type Place } from "@shared/utils/place-entries";
 

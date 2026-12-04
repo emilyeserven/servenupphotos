@@ -1,12 +1,12 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { LocateFixedIcon } from "lucide-react";
 import { useState } from "react";
-import { optimisticEntry, savePlaceMutation } from "@/api/places";
 import { ErrorNote } from "@/components/error-note";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
-import { decimalGps, gpsSource, parseGps } from "@/lib/place-gps";
+import { optimisticEntry, savePlaceMutation } from "@/queries/places";
+import { decimalGps, gpsSource, parseGps } from "@/utils/place-gps";
 import { type PhotoPlace, type Place } from "@shared/utils/place-entries";
 
 interface PlaceGpsAddersProps {

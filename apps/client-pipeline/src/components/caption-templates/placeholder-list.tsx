@@ -1,6 +1,5 @@
 import { ShuffleIcon } from "lucide-react";
 import { useState } from "react";
-import type { CombinedData } from "@/api/photos";
 import { photoLabel, previewPhotos } from "@/components/caption-templates/preview";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,6 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import type { CombinedData } from "@/queries/photos";
 import type { CaptionTemplate } from "@shared/utils/caption-place-form";
 import { templateValues } from "@shared/utils/caption-place-form";
 import {

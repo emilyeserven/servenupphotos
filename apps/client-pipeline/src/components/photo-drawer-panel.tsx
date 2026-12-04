@@ -1,6 +1,5 @@
 import { CornerDownRightIcon, PanelRightCloseIcon } from "lucide-react";
 import { type DragEvent, type ReactNode, useMemo, useState } from "react";
-import type { SocialPhoto } from "@/api/publish";
 import { DraftBadge } from "@/components/draft-mark";
 import { GridFilterButton } from "@/components/gallery/grid-filter-button";
 import { GridFilterBar, useGridFilters } from "@/components/gallery/grid-filters";
@@ -10,9 +9,10 @@ import { SectionTitle } from "@/components/section-title";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useDropTarget } from "@/hooks/use-drop-target";
-import { takenDay } from "@/lib/social-focus";
-import { photoName } from "@/lib/social-schedule";
-import { cn } from "@/lib/utils";
+import type { SocialPhoto } from "@/queries/publish";
+import { takenDay } from "@/utils/social-focus";
+import { photoName } from "@/utils/social-schedule";
+import { cn } from "@/utils/utils";
 import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
 import type { Photo } from "@shared/utils/photos";
 

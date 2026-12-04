@@ -57,4 +57,4 @@ func TestSetThing(t *testing.T) {
 
 - [ ] A doc comment on every exported function, type and field, in plain sentences and the user's words ("the photo data pull request", "Square Thumbnail"), with a "Frontend analogy:" line where the idea is backend-only.
 - [ ] `cd apps/be-pipeline && go test ./internal/github/` and `golangci-lint run` (CI pins v2.14.0).
-- [ ] Then the handler in `internal/httpapi/<area>.go` and its line in `routes_<area>.go`, `apps/client-pipeline/src/api/<area>.ts`, a fixture in `scripts/fixtures/<area>.mjs`, and `docs/<feature>.md`.
+- [ ] Then the handler in `internal/httpapi/<area>.go` and its line in `routes_<area>.go`, `apps/client-pipeline/src/queries/<area>.ts`, a fixture in `scripts/fixtures/<area>.mjs`, and `docs/<feature>.md`.

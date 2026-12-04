@@ -1,13 +1,13 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { missingSettings } from "@/api/connections";
-import { type SettingsResponse, settingsQuery } from "@/api/settings";
 import { BulkPhotoRow } from "@/components/bulk-upload/bulk-photo-row";
 import { DropZone } from "@/components/bulk-upload/drop-zone";
 import { QueryResult } from "@/components/query-result";
 import { Button } from "@/components/ui/button";
-import type { BulkPhoto, BulkStep } from "@/lib/bulk-upload";
+import { missingSettings } from "@/queries/connections";
+import { type SettingsResponse, settingsQuery } from "@/queries/settings";
 import { useBulkUploadStore } from "@/stores/bulk-upload";
+import type { BulkPhoto, BulkStep } from "@/utils/bulk-upload";
 
 /** Bulk Upload's drop zone and queue, as its page and the sidebar's Bulk Upload modal show them. */
 export function BulkUploadPanel({ onAdded }: { onAdded?: () => void }) {

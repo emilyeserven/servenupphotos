@@ -10,15 +10,15 @@ import {
   compareFullUrl,
   comparePhotoName,
   isWinner,
-} from "@/lib/compare-groups";
+} from "@/utils/compare-groups";
 import {
   type CompareKeyAction,
   LOWER_TIER_KEY,
   WINNER_KEY,
   compareKeyAction,
   steppedPath,
-} from "@/lib/compare-keys";
-import { isLowerTier } from "@/lib/lower-tier";
+} from "@/utils/compare-keys";
+import { isLowerTier } from "@/utils/lower-tier";
 
 interface CompareLightboxProps {
   /** The group's photos, in the order they're shown on the page. */

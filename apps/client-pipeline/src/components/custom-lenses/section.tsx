@@ -1,16 +1,16 @@
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { type CustomLens, customLenses } from "@/api/lenses";
-import type { CombinedData } from "@/api/photos";
 import { LensEditor } from "@/components/custom-lenses/editor";
 import { SectionTitle } from "@/components/section-title";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { chosenLens } from "@/lib/custom-lens";
-import type { CombinedPhoto } from "@/lib/group-photos";
-import { shownPhotos } from "@/lib/place-seeds";
-import { cn } from "@/lib/utils";
+import { type CustomLens, customLenses } from "@/queries/lenses";
+import type { CombinedData } from "@/queries/photos";
 import { useCombinedData } from "@/stores/combined-data";
+import { chosenLens } from "@/utils/custom-lens";
+import type { CombinedPhoto } from "@/utils/group-photos";
+import { shownPhotos } from "@/utils/place-seeds";
+import { cn } from "@/utils/utils";
 import { EmptyNote } from "@shared/components/empty-note";
 
 /**

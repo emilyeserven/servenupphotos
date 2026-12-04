@@ -8,9 +8,9 @@ import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { useCompareEdits } from "@/hooks/use-compare-groups";
 import { useDiscardImages } from "@/hooks/use-discard-images";
-import { type ComparePhoto, comparePhotoName } from "@/lib/compare-groups";
-import { offlineImageUrl, squareImages } from "@/lib/offline-thumbnails";
-import { notChosenIn, UNSELECTED_IMAGES, type Unselected, unselectedOf } from "@/lib/unselected";
+import { type ComparePhoto, comparePhotoName } from "@/utils/compare-groups";
+import { offlineImageUrl, squareImages } from "@/utils/offline-thumbnails";
+import { notChosenIn, UNSELECTED_IMAGES, type Unselected, unselectedOf } from "@/utils/unselected";
 import { count } from "@shared/utils/words";
 
 /**

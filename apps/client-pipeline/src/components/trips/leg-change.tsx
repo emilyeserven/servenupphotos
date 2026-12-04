@@ -1,10 +1,10 @@
 import { PenLine, Plus, TrainFront, X } from "lucide-react";
 import { useState } from "react";
-import type { Spot } from "@/api/transit";
-import type { TripPoint } from "@/api/trip-lines";
 import { PointFields } from "@/components/trips/point-fields";
 import { StationSearch } from "@/components/trips/station-search";
 import { Button } from "@/components/ui/button";
+import type { Spot } from "@/queries/transit";
+import type { TripPoint } from "@/queries/trip-lines";
 
 interface ChangeStopProps {
   change?: TripPoint;

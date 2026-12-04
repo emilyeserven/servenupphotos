@@ -5,12 +5,12 @@ import { PasteAnswer, UnknownPhotos } from "@/components/paste-answer";
 import { type FlagItem, FlagList } from "@/components/quality-check/flag-list";
 import { SectionTitle } from "@/components/section-title";
 import { usePastedAnswer } from "@/hooks/use-pasted-answer";
-import { type AutogroupPhoto, autogroupSheetPhotos } from "@/lib/compare-autogroup";
+import { type AutogroupPhoto, autogroupSheetPhotos } from "@/utils/compare-autogroup";
 import {
   type PixelationAnswer,
   pixelationPrompt,
   readPixelationAnswer,
-} from "@/lib/pixelation-prompt";
+} from "@/utils/pixelation-prompt";
 import { count } from "@shared/utils/words";
 
 /**

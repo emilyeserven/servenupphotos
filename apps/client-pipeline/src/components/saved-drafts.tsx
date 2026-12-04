@@ -1,11 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import { useSearch } from "@tanstack/react-router";
-import {
-  type InFlightImages,
-  type PublishedFile,
-  publishedPhotosQuery,
-  type PublishedResponse,
-} from "@/api/photos";
 import { CollapsiblePanel } from "@/components/collapsible-panel";
 import { DraftSortToggle, parseDraftSort, sortDrafts } from "@/components/draft-sort";
 import { ErrorNote } from "@/components/error-note";
@@ -15,9 +9,15 @@ import { PhotoFilterBar, usePhotoFilters } from "@/components/photo-filter-bar";
 import { SectionTitle } from "@/components/section-title";
 import { DraftTile, UndecidedQueue } from "@/components/undecided-photos";
 import { useRevealed } from "@/hooks/use-revealed";
-import { isDraft, isUnselected, useUntitledDrafts } from "@/lib/drafts";
-import { editedData, undecidedPaths } from "@/lib/undecided";
+import {
+  type InFlightImages,
+  type PublishedFile,
+  publishedPhotosQuery,
+  type PublishedResponse,
+} from "@/queries/photos";
 import { type LocalEdit, useLocalEditsStore } from "@/stores/local-edits";
+import { isDraft, isUnselected, useUntitledDrafts } from "@/utils/drafts";
+import { editedData, undecidedPaths } from "@/utils/undecided";
 import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
 import { count } from "@shared/utils/words";
 

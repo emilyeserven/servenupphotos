@@ -1,11 +1,12 @@
 import { BookmarkPlusIcon, PlusIcon, Trash2Icon } from "lucide-react";
-import type { CombinedData } from "@/api/photos";
-import { saveStandardLayoutsMutation, standardLayoutsFile } from "@/api/standard-layouts";
 import { LayoutGlyph } from "@/components/photo-book/layout-glyph";
 import { SaveState } from "@/components/save-state";
 import { SectionTitle } from "@/components/section-title";
 import { Button } from "@/components/ui/button";
 import { useDelayedDraft } from "@/hooks/use-delayed-draft";
+import type { CombinedData } from "@/queries/photos";
+import { saveStandardLayoutsMutation, standardLayoutsFile } from "@/queries/standard-layouts";
+import { askFirst } from "@/stores/confirm";
 import {
   type StandardLayouts,
   copyOf,
@@ -13,8 +14,7 @@ import {
   removeStandard,
   saveAsStandard,
   setHiddenEverywhere,
-} from "@/lib/photo-book-standard";
-import { askFirst } from "@/stores/confirm";
+} from "@/utils/photo-book-standard";
 import { EmptyNote } from "@shared/components/empty-note";
 import type { BuiltInLayout, CustomLayout, PhotoBook } from "@shared/utils/photo-book";
 import { describeLook } from "@shared/utils/photo-book-layouts";

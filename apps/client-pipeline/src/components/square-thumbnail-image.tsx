@@ -1,7 +1,7 @@
 import { ImageOffIcon } from "lucide-react";
 import { useState } from "react";
-import { THUMBNAIL } from "@/api/versions";
 import { ImageLightbox } from "@/components/image-lightbox";
+import { THUMBNAIL } from "@/queries/versions";
 
 interface SquareThumbnailImageProps {
   name: string;

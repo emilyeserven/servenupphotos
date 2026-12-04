@@ -1,17 +1,17 @@
 import { PlusIcon, XIcon } from "lucide-react";
+import { SectionTitle } from "@/components/section-title";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   fieldLabel,
   OVERRIDE_FIELDS,
   type OverrideField,
   type OverrideRule,
   type OverrideValue,
-} from "@/api/cameras";
-import { SectionTitle } from "@/components/section-title";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { exifValueCounts, type OverrideSubject } from "@/lib/camera-overrides";
-import { canonicalJson } from "@/lib/combined";
-import type { CombinedPhoto } from "@/lib/group-photos";
+} from "@/queries/cameras";
+import { exifValueCounts, type OverrideSubject } from "@/utils/camera-overrides";
+import { canonicalJson } from "@/utils/combined";
+import type { CombinedPhoto } from "@/utils/group-photos";
 
 const selectClass = "border-input bg-background h-9 min-w-0 rounded-md border px-3 text-sm";
 

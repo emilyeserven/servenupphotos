@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ImagesIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import type { RegionNode } from "@/lib/region-tree";
+import type { RegionNode } from "@/utils/region-tree";
 import type { Place } from "@shared/utils/place-entries";
 
 /**

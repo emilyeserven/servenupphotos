@@ -1,4 +1,3 @@
-import type { TripSegment } from "@/api/trip-lines";
 import { AreaEnds } from "@/components/trip-lines/area-ends";
 import type { EndKey } from "@/components/trip-lines/end-spots";
 import { Fences } from "@/components/trip-lines/fences";
@@ -6,11 +5,12 @@ import { HopLines } from "@/components/trip-lines/hop-lines";
 import { ShapeTools } from "@/components/trip-lines/shape-tools";
 import { ViaList } from "@/components/trip-lines/via-list";
 import { Visits } from "@/components/trip-lines/visits";
-import type { BreakPick } from "@/lib/break-ends";
-import type { RopewayPick } from "@/lib/ropeway-ends";
-import type { TripDay } from "@/lib/trip-days";
-import type { GapDraft } from "@/lib/trip-gaps";
-import { type AreaPick, isAreaPick } from "@/lib/trip-wander";
+import type { TripSegment } from "@/queries/trip-lines";
+import type { BreakPick } from "@/utils/break-ends";
+import type { RopewayPick } from "@/utils/ropeway-ends";
+import type { TripDay } from "@/utils/trip-days";
+import type { GapDraft } from "@/utils/trip-gaps";
+import { type AreaPick, isAreaPick } from "@/utils/trip-wander";
 
 /**
  * What a click on the map places: the day's start or end spot, a break's, a trip stop, or a

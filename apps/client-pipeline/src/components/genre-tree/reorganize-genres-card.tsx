@@ -1,13 +1,6 @@
 import { type UseMutationResult, useMutation, useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import {
-  type GenreTreeEntry,
-  type GenreTreeResult,
-  type Group,
-  organizeQuery,
-  setGenreTreeMutation,
-} from "@/api/organize";
 import { Busy } from "@/components/entry-buttons";
 import { ErrorNote } from "@/components/error-note";
 import { GenreTreeRow } from "@/components/genre-tree/genre-tree-row";
@@ -17,7 +10,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { SavedInApp } from "@/components/waiting-for-commit";
 import { usePhotoCounts } from "@/hooks/use-photo-counts";
-import { genreDraft, genreTreeChanged, genreTreeProblem, genreTreeRows } from "@/lib/genre-tree";
+import {
+  type GenreTreeEntry,
+  type GenreTreeResult,
+  type Group,
+  organizeQuery,
+  setGenreTreeMutation,
+} from "@/queries/organize";
+import { genreDraft, genreTreeChanged, genreTreeProblem, genreTreeRows } from "@/utils/genre-tree";
 import { EmptyNote } from "@shared/components/empty-note";
 
 /**

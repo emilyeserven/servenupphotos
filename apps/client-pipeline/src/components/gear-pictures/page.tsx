@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { gearFiles, type GearRow, gearRows } from "@/api/gear";
-import type { CombinedData } from "@/api/photos";
 import { GearCropCard } from "@/components/gear-pictures/crop-card";
 import { GearEditor } from "@/components/gear-pictures/editor";
 import { GearList } from "@/components/gear-pictures/gear-list";
 import { GitHubGate } from "@/components/organize-page";
 import { Page } from "@/components/page";
 import { QueryResult } from "@/components/query-result";
-import { shownPhotos } from "@/lib/place-seeds";
+import { gearFiles, type GearRow, gearRows } from "@/queries/gear";
+import type { CombinedData } from "@/queries/photos";
 import { useCombinedData } from "@/stores/combined-data";
+import { shownPhotos } from "@/utils/place-seeds";
 import { EmptyNote } from "@shared/components/empty-note";
 import type { GearKind } from "@shared/utils/gear-pictures";
 

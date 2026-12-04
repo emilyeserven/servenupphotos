@@ -1,6 +1,6 @@
 import { Input } from "@/components/ui/input";
-import type { LightroomAlbum } from "@/lib/lightroom-albums";
 import { useLightroomAlbumsStore } from "@/stores/lightroom-albums";
+import type { LightroomAlbum } from "@/utils/lightroom-albums";
 
 /** A typed count as a whole number of 0 or more, or null when the box is empty. */
 export function readCount(value: string): number | null {

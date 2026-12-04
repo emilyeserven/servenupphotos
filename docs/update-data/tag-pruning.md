@@ -1,6 +1,6 @@
 # Tag pruning
 
-**Tag pruning** asks an LLM which tags to tidy up. **Copy the pruning prompt** (`lib/prune-tag-prompt.ts`) copies every tag as a tree, each under its [parent](../albums-and-tags.md#parent-tags), with how many photos in `ALLPHOTOS.json` have it and its description, then the **Already filtered** names (albums, genres and metadata groups, as the [tag prompt](../albums-and-tags.md#suggest-tags) lists them). It asks for three kinds of change, conservatively and with a short reason each, using only the listed tags:
+**Tag pruning** asks an LLM which tags to tidy up. **Copy the pruning prompt** (`utils/prune-tag-prompt.ts`) copies every tag as a tree, each under its [parent](../albums-and-tags.md#parent-tags), with how many photos in `ALLPHOTOS.json` have it and its description, then the **Already filtered** names (albums, genres and metadata groups, as the [tag prompt](../albums-and-tags.md#suggest-tags) lists them). It asks for three kinds of change, conservatively and with a short reason each, using only the listed tags:
 
 - **Merge** a tag into another that means the same or nearly so (a singular and a plural, a synonym, another spelling). A culture's own word is put under a general tag instead of merged into it.
 - **Remove** a tag that doesn't help find photos: too vague, naming a specific place or thing, or repeating what the site already filters by. Having only one photo isn't a reason on its own.

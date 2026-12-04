@@ -1,8 +1,8 @@
 import { HeartIcon } from "lucide-react";
-import type { CombinedData } from "@/api/photos";
-import { type ViewerLikes, likeCounts } from "@/api/viewer-likes";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { shownPhotos } from "@/lib/place-seeds";
+import type { CombinedData } from "@/queries/photos";
+import { type ViewerLikes, likeCounts } from "@/queries/viewer-likes";
+import { shownPhotos } from "@/utils/place-seeds";
 import { EmptyNote } from "@shared/components/empty-note";
 import { count } from "@shared/utils/words";
 

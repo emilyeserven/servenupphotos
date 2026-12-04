@@ -8,9 +8,9 @@ import {
   type LightroomItem,
   normalizeLightroomItems,
   updateAlbum,
-} from "@/lib/lightroom-albums";
-import type { LightroomConnection } from "@/lib/lightroom-next-up";
-import { insertAlbum, moveAlbum, removeAlbum, removeFolder } from "@/lib/lightroom-tree";
+} from "@/utils/lightroom-albums";
+import type { LightroomConnection } from "@/utils/lightroom-next-up";
+import { insertAlbum, moveAlbum, removeAlbum, removeFolder } from "@/utils/lightroom-tree";
 
 /** How the Albums card shows the albums: as Lightroom's folder tree, or as a board with a lane per stage. */
 export type LightroomView = "tree" | "board";

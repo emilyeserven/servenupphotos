@@ -1,15 +1,15 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { DownloadIcon, ImportIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { photoBooks } from "@/api/photo-books";
-import type { CombinedData } from "@/api/photos";
 import { bookAlbums } from "@/components/photo-book/album-photos";
 import { NewBookForm } from "@/components/photo-book/book-bar";
 import { QueryResult } from "@/components/query-result";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { BookAlbum } from "@/lib/photo-book-album";
+import { photoBooks } from "@/queries/photo-books";
+import type { CombinedData } from "@/queries/photos";
 import { useCombinedData } from "@/stores/combined-data";
+import type { BookAlbum } from "@/utils/photo-book-album";
 import { EmptyNote } from "@shared/components/empty-note";
 import type { PhotoBook } from "@shared/utils/photo-book";
 import { bookPages, photosInBook } from "@shared/utils/photo-book-order";

@@ -1,5 +1,4 @@
 import { ImageUpIcon } from "lucide-react";
-import type { SanitizedExif } from "@/api/exif";
 import { OriginalComparisonCard } from "@/components/edit-in-flight/original-comparison-card";
 import { OriginalFacesCards } from "@/components/edit-in-flight/original-faces-card";
 import { type Editable, type PhotoJson } from "@/components/edit-in-flight/photo-json";
@@ -14,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
+import type { SanitizedExif } from "@/queries/exif";
 
 interface UneditedOriginalCardsProps {
   editable: Editable;

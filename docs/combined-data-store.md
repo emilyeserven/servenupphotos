@@ -10,7 +10,7 @@ Saves (photo JSON, edits, removals, new albums and tags, moved albums, places, l
 
 > **Frontend analogy:** it's an optimistic update over a client-side cache: like TanStack Query's `onMutate` writing the new value into the cache before the server confirms it, except the "confirmation" is the **Commit** you press by hand.
 
-Finding "the entry equal to the old data" compares entries as JSON with their keys sorted. Every page part that calls `useCombinedData` makes the changes again after each save, so turning every entry into JSON for every change froze the page for seconds once a few dozen changes were waiting (about 1.3 s for 40 changes over 378 photos, for each part). `entryJson` in `lib/combined.ts` keeps each entry's JSON in a `WeakMap` by the object itself, so it's worked out once: the same 40 changes now take about 7 ms. It's only safe because the lists' entries are never changed in place.
+Finding "the entry equal to the old data" compares entries as JSON with their keys sorted. Every page part that calls `useCombinedData` makes the changes again after each save, so turning every entry into JSON for every change froze the page for seconds once a few dozen changes were waiting (about 1.3 s for 40 changes over 378 photos, for each part). `entryJson` in `utils/combined.ts` keeps each entry's JSON in a `WeakMap` by the object itself, so it's worked out once: the same 40 changes now take about 7 ms. It's only safe because the lists' entries are never changed in place.
 
 > **Frontend analogy:** it's `useMemo` per object instead of per component: a `WeakMap` keyed by the entry, which forgets the JSON once the entry is garbage-collected.
 
@@ -23,7 +23,7 @@ Some changes aren't even kept by the backend: they're kept in the browser until 
 There are 15 kinds of combined data: photos, albums, tags, genres, places, localizations, metainfo (metadata groups), cameras (camera overrides), lenses (custom lenses), captions (caption templates), timeline (Trips), likes (viewer likes), triplines (trip lines), graphs (graph presets) and gear (gear pictures). Each is a folder of JSON files under the data folder and one combined list in it. The list of them is written once per language:
 
 - **Go:** `dataKinds` in `apps/be-pipeline/internal/github/kinds.go` (name, folder, combined file). Commit, the snapshot's GraphQL query, `GET /photos/combined` and Photos in Flight all go through it. The answers keep one typed field per kind (`CombinedFiles`, `InFlightResult`), filled by their JSON names.
-- **Pipeline UI:** `COMBINED_KINDS` and `KIND_INFO` (combined file name, heading, the word the sync button counts) in `apps/client-pipeline/src/lib/data-kinds.ts`. `CombinedFiles`, `InFlightRead` and the pending summary are typed from it, and the optimistic updates and Photos in Flight go through it.
+- **Pipeline UI:** `COMBINED_KINDS` and `KIND_INFO` (combined file name, heading, the word the sync button counts) in `apps/client-pipeline/src/utils/data-kinds.ts`. `CombinedFiles`, `InFlightRead` and the pending summary are typed from it, and the optimistic updates and Photos in Flight go through it.
 - **Workflow and script:** `scripts/data-kinds.json`, which the **Combine photo data** workflow reads with `jq` and `pnpm photos:local` reads at start.
 
 Adding a kind is one entry in each, plus its field in Go's `CombinedFiles` and `InFlightResult`. `kinds_test.go` fails when the Go list, those fields and `scripts/data-kinds.json` don't match.

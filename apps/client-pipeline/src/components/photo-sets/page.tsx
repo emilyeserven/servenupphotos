@@ -1,12 +1,12 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { photoSetFiles } from "@/api/photo-sets";
-import type { SocialPhoto } from "@/api/publish";
 import { GitHubGate } from "@/components/organize-page";
 import { Page } from "@/components/page";
 import { DecidedPhotoFiles } from "@/components/photo-files";
 import { SetChooser } from "@/components/photo-sets/set-chooser";
 import { SetEditor } from "@/components/photo-sets/set-editor";
 import { QueryResult } from "@/components/query-result";
+import { photoSetFiles } from "@/queries/photo-sets";
+import type { SocialPhoto } from "@/queries/publish";
 import { useCombinedData } from "@/stores/combined-data";
 import type { PhotoSet } from "@shared/utils/photo-sets";
 

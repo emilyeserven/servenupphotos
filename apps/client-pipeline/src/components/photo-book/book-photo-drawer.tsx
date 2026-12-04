@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
 import { useMemo } from "react";
-import type { CombinedData } from "@/api/photos";
-import type { SocialPhoto } from "@/api/publish";
 import { useAlbumPhotos } from "@/components/photo-book/album-photos";
 import {
   BOOK_PHOTO_DRAG_TYPE,
@@ -9,6 +7,8 @@ import {
   fromPlace,
 } from "@/components/photo-book/page-slot";
 import { PhotoDrawerPanel } from "@/components/photo-drawer-panel";
+import type { CombinedData } from "@/queries/photos";
+import type { SocialPhoto } from "@/queries/publish";
 import { type PhotoBook, removePhoto } from "@shared/utils/photo-book";
 import { photosInBook } from "@shared/utils/photo-book-order";
 

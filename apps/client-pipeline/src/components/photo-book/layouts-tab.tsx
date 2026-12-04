@@ -1,7 +1,5 @@
 import { CopyPlusIcon, ShuffleIcon, Trash2Icon } from "lucide-react";
 import { useState } from "react";
-import type { CombinedData } from "@/api/photos";
-import type { SocialPhoto } from "@/api/publish";
 import { useAlbumPhotos } from "@/components/photo-book/album-photos";
 import { LayoutFields } from "@/components/photo-book/layout-fields";
 import { LayoutList } from "@/components/photo-book/layout-list";
@@ -20,9 +18,11 @@ import {
 import { UnitSheets } from "@/components/photo-book/unit-sheets";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { frameFits, photoAspect, pickForFrames } from "@/lib/photo-book-preview";
-import { type StandardLayouts, addStandard } from "@/lib/photo-book-standard";
+import type { CombinedData } from "@/queries/photos";
+import type { SocialPhoto } from "@/queries/publish";
 import { askFirst } from "@/stores/confirm";
+import { frameFits, photoAspect, pickForFrames } from "@/utils/photo-book-preview";
+import { type StandardLayouts, addStandard } from "@/utils/photo-book-standard";
 import {
   type BookPage,
   type BuiltInLayout,

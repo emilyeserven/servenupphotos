@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
-import type { CombinedData } from "@/api/photos";
+import type { CombinedData } from "@/queries/photos";
 import { useCombinedDataStore } from "@/stores/combined-data";
 
 const store = useCombinedDataStore;

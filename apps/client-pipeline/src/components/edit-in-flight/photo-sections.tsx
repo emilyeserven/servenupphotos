@@ -17,7 +17,7 @@ import {
   locationChanged,
 } from "@/components/edit-in-flight/photo-json";
 import type { Edit } from "@/components/edit-in-flight/use-edit";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/utils";
 
 /** The Photo page's sections, in the order the subnavigation lists them. */
 const PHOTO_SECTIONS = [

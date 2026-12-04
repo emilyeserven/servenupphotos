@@ -1,6 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { optimisticEntry, savePlaceMutation } from "@/api/places";
 import { ErrorNote } from "@/components/error-note";
 import { FieldLabel } from "@/components/field-label";
 import { FloatingSaveButton } from "@/components/floating-save-button";
@@ -29,8 +28,9 @@ import { Input } from "@/components/ui/input";
 import { SingleCombobox } from "@/components/ui/single-combobox";
 import { Spinner } from "@/components/ui/spinner";
 import { SavedInApp } from "@/components/waiting-for-commit";
-import { parentOptions } from "@/lib/place-bulk";
-import { decimalGps, gpsText, parseGps } from "@/lib/place-gps";
+import { optimisticEntry, savePlaceMutation } from "@/queries/places";
+import { parentOptions } from "@/utils/place-bulk";
+import { decimalGps, gpsText, parseGps } from "@/utils/place-gps";
 import { entryId } from "@shared/utils/entry-ids";
 import { type Localization, localizationId, type Place } from "@shared/utils/place-entries";
 import { notParentsOf } from "@shared/utils/place-hierarchy";

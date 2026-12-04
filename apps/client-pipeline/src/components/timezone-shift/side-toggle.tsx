@@ -1,5 +1,5 @@
-import type { ShiftSide } from "@/lib/timezone-shift";
-import { cn } from "@/lib/utils";
+import type { ShiftSide } from "@/utils/timezone-shift";
+import { cn } from "@/utils/utils";
 
 const SIDES: [ShiftSide, string][] = [
   ["before", "Before"],

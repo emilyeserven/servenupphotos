@@ -1,11 +1,11 @@
 import { useState } from "react";
-import type { TripLegEnd } from "@/api/trips";
 import { ErrorNote } from "@/components/error-note";
 import { LegStation } from "@/components/trips/leg-station";
 import { PointFields } from "@/components/trips/point-fields";
 import { StationSearch } from "@/components/trips/station-search";
-import type { TripPhoto } from "@/lib/trip-days";
-import { endSpot, ridesLegLine } from "@/lib/trip-legs";
+import type { TripLegEnd } from "@/queries/trips";
+import type { TripPhoto } from "@/utils/trip-days";
+import { endSpot, ridesLegLine } from "@/utils/trip-legs";
 import { weekdayDate } from "@shared/utils/dates";
 import { SELECT_CLASS } from "@shared/utils/segmented-control";
 

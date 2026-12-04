@@ -1,7 +1,6 @@
 import { type UseQueryResult } from "@tanstack/react-query";
 import { useSearch } from "@tanstack/react-router";
 import { useState } from "react";
-import { type CombinedStatus, type InFlightResponse, type RemoveResult } from "@/api/photos";
 import { AllPhotosRebuild, useAllPhotosRebuild } from "@/components/all-photos-rebuild";
 import { AllGroupFiles } from "@/components/in-flight-groups";
 import { PhotoFilesSkeleton } from "@/components/in-flight-loading";
@@ -10,6 +9,7 @@ import { PhotoFiles } from "@/components/in-flight-page/photo-files";
 import { PullRequestCard } from "@/components/in-flight-page/pull-request-card";
 import { RemovedNotice } from "@/components/remove-in-flight-file";
 import { useInFlight } from "@/hooks/use-in-flight";
+import { type CombinedStatus, type InFlightResponse, type RemoveResult } from "@/queries/photos";
 import { useCombinedDataStore } from "@/stores/combined-data";
 
 /** The In Flight page once Settings has a repository and token: the pull request card, the photo files and the optional ALLPHOTOS.json panel. */

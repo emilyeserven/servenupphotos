@@ -1,13 +1,13 @@
 import { CornerDownRightIcon } from "lucide-react";
-import { type Group, albumDescendants, albumTree } from "@/api/organize";
 import { AlbumDeleteCard } from "@/components/album-delete";
 import { useAlbumPage } from "@/components/album-page/album-page";
 import { AlbumVisibilityCard } from "@/components/album-visibility-card";
 import { AboutCard, GroupLink } from "@/components/group-detail/about-card";
 import { ParentCard } from "@/components/group-detail/parent-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { currentPhotos, photoCounts } from "@/lib/group-photos";
+import { type Group, albumDescendants, albumTree } from "@/queries/organize";
 import { useCombinedData } from "@/stores/combined-data";
+import { currentPhotos, photoCounts } from "@/utils/group-photos";
 import { EmptyNote } from "@shared/components/empty-note";
 import { count } from "@shared/utils/words";
 
