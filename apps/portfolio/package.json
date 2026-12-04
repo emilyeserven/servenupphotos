@@ -66,9 +66,9 @@
     "react": "catalog:",
     "react-day-picker": "catalog:",
     "react-dom": "catalog:",
-    "react-markdown": "10.1.0",
+    "react-markdown": "catalog:",
     "recharts": "catalog:",
-    "remark-breaks": "4.0.0",
+    "remark-breaks": "catalog:",
     "tailwind-merge": "catalog:"
   },
   "devDependencies": {

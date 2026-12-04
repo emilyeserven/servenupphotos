@@ -1,11 +1,9 @@
 import { ChevronRightIcon, FolderIcon } from "lucide-react";
-import { AlbumCounts } from "#components/lightroom-albums/album-counts";
-import { AlbumTitle, StageSelect, Uncertain } from "#components/lightroom-albums/album-parts";
-import { ParentSelect } from "#components/lightroom-albums/parent-select";
-import { RemoveAlbumButton } from "#components/lightroom-albums/remove-album";
-import { RemoveFolderButton } from "#components/lightroom-albums/remove-folder";
-import { Button } from "#components/ui/button";
-import { Textarea } from "#components/ui/textarea";
+import { AlbumTitle, StageSelect, Uncertain } from "#components/AlbumTitle";
+import { AlbumCounts } from "#routes/lightroom-albums/-components/AlbumCounts";
+import { ParentSelect } from "#routes/lightroom-albums/-components/ParentSelect";
+import { RemoveAlbumButton } from "#routes/lightroom-albums/-components/RemoveAlbumButton";
+import { RemoveFolderButton } from "#routes/lightroom-albums/-components/RemoveFolderButton";
 import { useLightroomAlbumsStore } from "#stores/lightroom-albums";
 import {
   type LightroomAlbum,
@@ -14,7 +12,9 @@ import {
   allAlbums,
 } from "#utils/lightroom-albums";
 import { folderPaths } from "#utils/lightroom-tree";
-import { cn } from "#utils/utils";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import { Textarea } from "@servenup/client-pipeline/src/components/ui/textarea";
+import { cn } from "@servenup/client-pipeline/src/utils/utils";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 import { count } from "@servenup/shared/utils/words";
 

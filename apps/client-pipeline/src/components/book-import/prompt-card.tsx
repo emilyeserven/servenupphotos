@@ -1,7 +1,7 @@
 import { CopyPromptButton } from "#components/bulk-tagging/pick-controls";
 import { ContactSheetsButton, useContactSheets } from "#components/contact-sheets-button";
 import { FieldLabel } from "#components/field-label";
-import { Segmented } from "#components/lightroom-albums/segmented";
+import { Segmented } from "#components/segmented";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { Input } from "#components/ui/input";
 import {

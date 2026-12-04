@@ -4,7 +4,7 @@ The repo is moving to a plugin monorepo: host apps in `apps/`, code every host m
 
 ## Status
 
-The empty frame exists: `shared/` is the `@servenup/shared` workspace package, `plugins/*/*` are workspace packages (each plugin's `be-pipeline` part excepted, which `go.work` at the repo root lists instead), and `pnpm check plugin-layout` (`scripts/checks/plugin-layout.mjs`) checks that `shared/` and every plugin follow the layout. `shared/` holds the portfolio code the pipeline uses (its `lib/` files in `shared/utils/`, its components in `shared/components/`), which both apps import as `@servenup/shared/…`. The pipeline loads plugins (below): [Post Directly to Instagram](post-to-instagram.md) is in `plugins/post-to-instagram`, and [Printing](printing.md), the first with pages of its own, in `plugins/printing`. No plugin has a BFF part or a portfolio part yet.
+The empty frame exists: `shared/` is the `@servenup/shared` workspace package, `plugins/*/*` are workspace packages (each plugin's `be-pipeline` part excepted, which `go.work` at the repo root lists instead), and `pnpm check plugin-layout` (`scripts/checks/plugin-layout.mjs`) checks that `shared/` and every plugin follow the layout. `shared/` holds the portfolio code the pipeline uses (its `lib/` files in `shared/utils/`, its components in `shared/components/`), which both apps import as `@servenup/shared/…`. The pipeline loads plugins (below): [Post Directly to Instagram](post-to-instagram.md) is in `plugins/post-to-instagram`, [Printing](printing.md), the first with pages of its own, in `plugins/printing`, and [Lightroom Albums](lightroom-albums.md) in `plugins/lightroom-albums`. No plugin has a BFF part or a portfolio part yet.
 
 > **Frontend analogy:** `go.work` is Go's `pnpm-workspace.yaml`: it lists the Go modules in the repo so they build together from their local folders ([go.dev](https://go.dev/ref/mod#workspaces)).
 
@@ -27,6 +27,8 @@ Plugins add to a host's UI only through slots: places in the host's pages marked
 The pipeline's slots:
 
 - `sidebar.nav-end`: below the sidebar's page groups, for a plugin's own group of links. It passes `onNavigate`, which closes the sidebar's sheet on a phone; the host's `NavGroup` (`components/sidebar/nav-group.tsx`) draws a group the way the sidebar's own are.
+- `sidebar.pipeline`: at the end of the sidebar's Pipeline section, for one page's link (the host's `NavItem`). It passes `onNavigate`.
+- `dashboard.cards`: at the top of the Dashboard's left column, for a plugin's card.
 - `settings.cards`: Settings, under the host's own cards, for a plugin's settings (a `SettingsCard` with its own `save`).
 - `instagram.tab-list` and `instagram.tab-panels`: the Instagram page's tabs, for a plugin's tab: a `TabsTrigger` in the list and its `TabsContent` in the panels, with the same `value`, which the page keeps as `?tab=`.
 - `instagram-planned.photo`: under each photo on Planned Posts. It passes `planned`, `caption` (with the photo's hashtags) and `onQueued`, which marks the photo Scheduled and moves on.
@@ -41,7 +43,7 @@ A plugin's client-pipeline part may have pages: TanStack Router file routes in i
 
 - **Merged into the host's route tree:** the pipeline's `vite.config.ts` gives the router plugin a virtual route config ([TanStack Router: virtual file routes](https://tanstack.com/router/latest/docs/framework/react/routing/virtual-file-routes)): the pipeline's own `src/routes/` and each plugin's `src/routes/`, found by looking for the folder, each merged in at the top level with `physical("", dir)`. So `routeTree.gen.ts` still has every page, typed, and a host `Link to="/printing"` is checked like any other. Two pages with the same path fail the route generator.
 - **Loaded only while the plugin is on:** a page's component is split into its own chunk (`autoCodeSplitting`), fetched only when the page opens. `__root.tsx`'s `beforeLoad` asks `guardPluginPage` (`utils/plugin-pages.ts`) first: when the path starts with the ID of a plugin in `pluginPages` (written to `plugins.gen.ts` by `pnpm plugins:gen`) and that plugin is off in `GET /api/plugins`, it throws `notFound()`, so the page shows **Page not found** and its chunk is never fetched. The pipeline's own pages never wait on that request.
-- **Linked from a slot:** the host's sidebar never names a plugin's page; the plugin adds its links through `sidebar.nav-end`.
+- **Linked from a slot:** the host's sidebar never names a plugin's page; the plugin adds its links through `sidebar.nav-end` (a group of its own) or `sidebar.pipeline` (one link in the Pipeline section).
 - **A Go part to switch it:** the switch comes from the backend's plugin list, so a plugin with pages registers a `be-pipeline` part even when it has no routes, as Printing's does.
 
 Inside its `src/routes/`, a plugin follows the same colocation as the host (below), and its files import each other with `#routes/…`.

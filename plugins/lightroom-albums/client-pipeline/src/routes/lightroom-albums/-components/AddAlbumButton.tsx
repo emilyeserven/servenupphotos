@@ -1,12 +1,18 @@
 import { useForm } from "@tanstack/react-form";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { ErrorNote } from "#components/error-note";
-import { FieldLabel } from "#components/field-label";
-import { readCount } from "#components/lightroom-albums/album-counts";
-import { type SwitchConfig, SettingsSwitch } from "#components/settings-switch";
-import { Button } from "#components/ui/button";
-import type { ComboboxOption } from "#components/ui/combobox";
+import { readCount } from "#routes/lightroom-albums/-components/AlbumCounts";
+import { useLightroomAlbumsStore } from "#stores/lightroom-albums";
+import type { LightroomItem } from "#utils/lightroom-albums";
+import { type ManualAlbum, folderPaths, manualAlbum, pathTaken } from "#utils/lightroom-tree";
+import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
+import { FieldLabel } from "@servenup/client-pipeline/src/components/field-label";
+import {
+  type SwitchConfig,
+  SettingsSwitch,
+} from "@servenup/client-pipeline/src/components/settings-switch";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import type { ComboboxOption } from "@servenup/client-pipeline/src/components/ui/combobox";
 import {
   Dialog,
   DialogContent,
@@ -15,12 +21,9 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "#components/ui/dialog";
-import { Input } from "#components/ui/input";
-import { SingleCombobox } from "#components/ui/single-combobox";
-import { useLightroomAlbumsStore } from "#stores/lightroom-albums";
-import type { LightroomItem } from "#utils/lightroom-albums";
-import { type ManualAlbum, folderPaths, manualAlbum, pathTaken } from "#utils/lightroom-tree";
+} from "@servenup/client-pipeline/src/components/ui/dialog";
+import { Input } from "@servenup/client-pipeline/src/components/ui/input";
+import { SingleCombobox } from "@servenup/client-pipeline/src/components/ui/single-combobox";
 
 const EMPTY: ManualAlbum = {
   name: "",

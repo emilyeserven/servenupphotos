@@ -4,6 +4,7 @@ go 1.26.0
 
 use (
 	./apps/be-pipeline
+	./plugins/lightroom-albums/be-pipeline
 	./plugins/post-to-instagram/be-pipeline
 	./plugins/printing/be-pipeline
 )

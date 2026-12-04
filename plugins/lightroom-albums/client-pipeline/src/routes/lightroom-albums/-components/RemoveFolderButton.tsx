@@ -1,10 +1,10 @@
 import { Trash2Icon } from "lucide-react";
-import { SHOW_ON_HOVER } from "#components/lightroom-albums/remove-album";
-import { Button } from "#components/ui/button";
-import { askFirst, type ConfirmAsk } from "#stores/confirm";
+import { SHOW_ON_HOVER } from "#routes/lightroom-albums/-components/RemoveAlbumButton";
 import { useLightroomAlbumsStore } from "#stores/lightroom-albums";
 import { allAlbums, type LightroomFolder } from "#utils/lightroom-albums";
 import { findFolder } from "#utils/lightroom-tree";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import { askFirst, type ConfirmAsk } from "@servenup/client-pipeline/src/stores/confirm";
 import { count } from "@servenup/shared/utils/words";
 
 /**

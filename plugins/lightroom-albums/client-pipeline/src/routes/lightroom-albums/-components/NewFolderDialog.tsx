@@ -1,6 +1,6 @@
 import { type FormEvent, useState } from "react";
-import { ErrorNote } from "#components/error-note";
-import { Button } from "#components/ui/button";
+import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -8,8 +8,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "#components/ui/dialog";
-import { Input } from "#components/ui/input";
+} from "@servenup/client-pipeline/src/components/ui/dialog";
+import { Input } from "@servenup/client-pipeline/src/components/ui/input";
 
 interface NewFolderDialogProps {
   /** The album being moved, named in the title. */

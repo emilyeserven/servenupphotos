@@ -5,7 +5,7 @@ import {
   type LightroomAlbum,
   type LightroomStage,
 } from "#utils/lightroom-albums";
-import { cn } from "#utils/utils";
+import { cn } from "@servenup/client-pipeline/src/utils/utils";
 import { count } from "@servenup/shared/utils/words";
 
 interface AlbumTitleProps {

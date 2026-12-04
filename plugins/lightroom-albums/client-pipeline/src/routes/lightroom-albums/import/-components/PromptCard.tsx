@@ -1,8 +1,14 @@
 import { useState } from "react";
-import { CopyPromptButton } from "#components/bulk-tagging/pick-controls";
-import { Segmented } from "#components/lightroom-albums/segmented";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { type LightroomCapture, lightroomAlbumsPrompts } from "#utils/lightroom-albums";
+import { CopyPromptButton } from "@servenup/client-pipeline/src/components/bulk-tagging/pick-controls";
+import { Segmented } from "@servenup/client-pipeline/src/components/segmented";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
 
 const CAPTURES: { value: LightroomCapture; label: string }[] = [
   { value: "screenshots", label: "Screenshots" },

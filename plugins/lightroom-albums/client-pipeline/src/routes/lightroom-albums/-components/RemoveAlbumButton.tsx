@@ -1,8 +1,8 @@
 import { Trash2Icon } from "lucide-react";
-import { Button } from "#components/ui/button";
-import { askFirst, type ConfirmAsk } from "#stores/confirm";
 import { useLightroomAlbumsStore } from "#stores/lightroom-albums";
 import type { LightroomAlbum } from "#utils/lightroom-albums";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import { askFirst, type ConfirmAsk } from "@servenup/client-pipeline/src/stores/confirm";
 
 /**
  * Hides an icon-only bin until the pointer is over its row (the nearest `group/row`), keeping it shown while it has

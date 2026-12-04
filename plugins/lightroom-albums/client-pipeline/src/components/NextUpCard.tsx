@@ -1,7 +1,4 @@
-import { AlbumTitle } from "#components/lightroom-albums/album-parts";
-import { Segmented } from "#components/lightroom-albums/segmented";
-import { SectionTitle } from "#components/section-title";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { AlbumTitle } from "#components/AlbumTitle";
 import { useLightroomAlbumsStore } from "#stores/lightroom-albums";
 import { type LightroomAlbum, albumFolder, allAlbums } from "#utils/lightroom-albums";
 import {
@@ -10,6 +7,15 @@ import {
   topAtStage,
   topOverall,
 } from "#utils/lightroom-next-up";
+import { SectionTitle } from "@servenup/client-pipeline/src/components/section-title";
+import { Segmented } from "@servenup/client-pipeline/src/components/segmented";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 const CONNECTIONS: { value: LightroomConnection; label: string }[] = [

@@ -1,6 +1,8 @@
 # Lightroom Albums
 
-`/lightroom-albums`, under **Workflow** in the sidebar, lists your Lightroom folders and albums (Lightroom Classic's collection sets and collections, or Lightroom's folders and albums) so you can keep a **stage** and **notes** on each album, such as which ones are still being culled and which are ready to upload. Getting the list from Lightroom, and Export and Import, are on a page of their own, **Lightroom Albums › Import** (`/lightroom-albums/import`), opened with **Import or export** at the top of the page. The breadcrumb shows a page under a sidebar page from its route's `staticData.crumbs` ([Sidebar › Breadcrumbs](sidebar.md#breadcrumbs)).
+The Lightroom Albums plugin (`plugins/lightroom-albums`) adds `/lightroom-albums`, under **Pipeline** in the sidebar, which lists your Lightroom folders and albums (Lightroom Classic's collection sets and collections, or Lightroom's folders and albums) so you can keep a **stage** and **notes** on each album, such as which ones are still being culled and which are ready to upload. Getting the list from Lightroom, and Export and Import, are on a page of their own, **Lightroom Albums › Import** (`/lightroom-albums/import`), opened with **Import or export** at the top of the page. The breadcrumbs come from each page's `staticData.crumbs` ([Sidebar › Breadcrumbs](sidebar.md#breadcrumbs)).
+
+It's on unless it's switched off in Settings' Plugins card, which takes away its sidebar link and its Dashboard card and turns its pages away with Page not found. Its pages are in `plugins/lightroom-albums/client-pipeline/src/routes/lightroom-albums/` (the Import page's own parts under `import/`); the sidebar link (the `sidebar.pipeline` slot), the Dashboard card (the `dashboard.cards` slot) and the Next up lists both use are in its `src/components/`, and the list's logic and store in `src/utils/` and `src/stores/`. Its `be-pipeline` part only registers it, for its switch ([Plugin architecture › Plugin pages](plugin-architecture.md#plugin-pages)).
 
 ## Getting the list
 
@@ -51,7 +53,7 @@ Every folder in the tree has a bin on the right of its row, shown while the poin
 
 ## Searching
 
-The **Search** box above the tree or board shows only the albums with the typed text in their name, their folder path or their notes, ignoring case (`utils/lightroom-filter.ts`). In the tree, every folder with a match shows open while you search, without changing which folders are remembered as closed, and the stage buttons count only the albums that match. Searching works with the stage buttons, so "busan" and **Editing** shows the Busan albums being edited.
+The **Search** box above the tree or board shows only the albums with the typed text in their name, their folder path or their notes, ignoring case (`routes/lightroom-albums/-utils/lightroom-filter.ts`). In the tree, every folder with a match shows open while you search, without changing which folders are remembered as closed, and the stage buttons count only the albums that match. Searching works with the stage buttons, so "busan" and **Editing** shows the Busan albums being edited.
 
 ## Stages and notes
 

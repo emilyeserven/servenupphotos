@@ -1,5 +1,5 @@
 import { insertAlbum, keepMove } from "#utils/lightroom-tree";
-import { readPastedObject } from "#utils/pasted-json";
+import { readPastedObject } from "@servenup/client-pipeline/src/utils/pasted-json";
 import { stringOf } from "@servenup/shared/utils/values";
 import screenshotsPrompt from "./lightroom-albums-prompt.md?raw";
 import recordingPrompt from "./lightroom-albums-recording-prompt.md?raw";

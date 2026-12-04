@@ -1,19 +1,25 @@
 import { useNavigate } from "@tanstack/react-router";
 import { DownloadIcon, Trash2Icon } from "lucide-react";
 import type { ChangeEvent } from "react";
-import { ErrorNote } from "#components/error-note";
-import { PasteAnswer } from "#components/paste-answer";
-import { Button } from "#components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
-import { usePastedAnswer } from "#hooks/use-pasted-answer";
-import { askFirst } from "#stores/confirm";
 import { useLightroomAlbumsStore } from "#stores/lightroom-albums";
-import { downloadFile } from "#utils/album-layout-editor";
 import {
   type LightroomMerge,
   mergeLightroomAlbums,
   readLightroomAlbums,
 } from "#utils/lightroom-albums";
+import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
+import { PasteAnswer } from "@servenup/client-pipeline/src/components/paste-answer";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import { usePastedAnswer } from "@servenup/client-pipeline/src/hooks/use-pasted-answer";
+import { askFirst } from "@servenup/client-pipeline/src/stores/confirm";
+import { downloadFile } from "@servenup/client-pipeline/src/utils/album-layout-editor";
 import { count } from "@servenup/shared/utils/words";
 
 /** A read import: the merge to look over and the source it came from. */

@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import type { CompareRead } from "#components/compare/compare-group-list";
 import { DashboardPhotoTile } from "#components/dashboard/photo-tile";
-import { Segmented } from "#components/lightroom-albums/segmented";
+import { Segmented } from "#components/segmented";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { Skeleton } from "#components/ui/skeleton";
 import type { ComparePhoto } from "#utils/compare-groups";

@@ -1,10 +1,8 @@
 import { useState } from "react";
-import { AddAlbumButton } from "#components/lightroom-albums/add-album";
-import { AlbumBoard } from "#components/lightroom-albums/album-board";
-import { AlbumTree, FolderButtons } from "#components/lightroom-albums/folder-tree";
-import { Segmented } from "#components/lightroom-albums/segmented";
-import { SearchBox } from "#components/search-box";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { AddAlbumButton } from "#routes/lightroom-albums/-components/AddAlbumButton";
+import { AlbumBoard } from "#routes/lightroom-albums/-components/AlbumBoard";
+import { AlbumTree, FolderButtons } from "#routes/lightroom-albums/-components/AlbumTree";
+import { filterTree, matchesSearch } from "#routes/lightroom-albums/-utils/lightroom-filter";
 import { type LightroomView, useLightroomAlbumsStore } from "#stores/lightroom-albums";
 import {
   LIGHTROOM_STAGES,
@@ -13,8 +11,16 @@ import {
   type LightroomStage,
   allAlbums,
 } from "#utils/lightroom-albums";
-import { filterTree, matchesSearch } from "#utils/lightroom-filter";
-import { cn } from "#utils/utils";
+import { SearchBox } from "@servenup/client-pipeline/src/components/search-box";
+import { Segmented } from "@servenup/client-pipeline/src/components/segmented";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import { cn } from "@servenup/client-pipeline/src/utils/utils";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 import { count } from "@servenup/shared/utils/words";
 
