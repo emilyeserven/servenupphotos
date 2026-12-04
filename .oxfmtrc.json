@@ -6,7 +6,7 @@
     "internalPattern": ["@/", "@data/", "@shared/"],
     "newlinesBetween": false
   },
-  "ignorePatterns": ["**/routeTree.gen.ts", "pnpm-lock.yaml", "**/testdata/**"],
+  "ignorePatterns": ["**/routeTree.gen.ts", "**/*.gen.ts", "pnpm-lock.yaml", "**/testdata/**"],
   "overrides": [
     {
       "files": ["apps/*/src/**/*.md"],
