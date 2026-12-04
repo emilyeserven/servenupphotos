@@ -5,6 +5,7 @@ package main
 // Each import runs that plugin's init function, which calls plugin.Register.
 import (
 	_ "github.com/emilyeserven/servenupphotos/plugins/bio/be-pipeline"
+	_ "github.com/emilyeserven/servenupphotos/plugins/graphs/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/lightroom-albums/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/likes/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/photo-sets/be-pipeline"
