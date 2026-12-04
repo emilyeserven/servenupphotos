@@ -25,8 +25,9 @@ const COMBINED_KINDS = [
   "notstored",
   "photobooks",
   "booklayouts",
-  "bio",
   "sets",
+  "plugins",
+  "bio",
 ] as const;
 
 /** A kind of combined data, by its name, which is also its folder in the data folder. */
@@ -77,8 +78,9 @@ export const KIND_INFO: Record<CombinedKind, KindInfo> = {
     heading: "Standard photo book layouts",
     pending: "standard layouts file",
   },
-  bio: { file: "ALLBIO.json", heading: "Bio", pending: "bio" },
   sets: { file: "SETS.json", heading: "Photo Sets", pending: "Photo Set" },
+  plugins: { file: "PLUGINS.json", heading: "Plugin switches", pending: "plugin switch" },
+  bio: { file: "ALLBIO.json", heading: "Bio", pending: "bio" },
 };
 
 /** An object with value(kind) for each of kinds, by kind. */

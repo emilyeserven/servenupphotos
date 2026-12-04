@@ -1,12 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BioEditorPage } from "#components/bio/bio-page";
-import { type GridFilters, parseGridFilters } from "#components/gallery/grid-filters";
-import { GitHubGate } from "#components/organize-page";
-import { Page } from "#components/page";
+import { BioEditorPage } from "#routes/bio/-components/BioEditorPage";
+import {
+  type GridFilters,
+  parseGridFilters,
+} from "@servenup/client-pipeline/src/components/gallery/grid-filters";
+import { GitHubGate } from "@servenup/client-pipeline/src/components/organize-page";
+import { Page } from "@servenup/client-pipeline/src/components/page";
+import { fixedCrumbs } from "@servenup/client-pipeline/src/components/sidebar/route-crumbs";
 
-export const Route = createFileRoute("/bio")({
+export const Route = createFileRoute("/bio/")({
   component: BioRoute,
-  staticData: { wide: true },
+  staticData: { wide: true, crumbs: fixedCrumbs("Publish", "Bio") },
   validateSearch: (search: Record<string, unknown>): GridFilters => parseGridFilters(search),
 });
 

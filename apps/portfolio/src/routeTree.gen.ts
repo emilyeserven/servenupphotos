@@ -23,14 +23,15 @@ import { Route as StatsRouteImport } from './routes/stats'
 import { Route as TableRouteImport } from './routes/table'
 import { Route as TagsRouteImport } from './routes/tags'
 import { Route as TimelineRouteImport } from './routes/timeline'
-import { Route as AlbumsIndexRouteImport } from './routes/albums.index'
-import { Route as AlbumsIdRouteImport } from './routes/albums.$id'
-import { Route as BooksIndexRouteImport } from './routes/books.index'
-import { Route as BooksIdRouteImport } from './routes/books.$id'
-import { Route as MapsAllRouteImport } from './routes/maps.all'
-import { Route as PhotosIdRouteImport } from './routes/photos.$id'
-import { Route as AlbumsTripsIdRouteImport } from './routes/albums.trips.$id'
-import { Route as MapsKindSlugRouteImport } from './routes/maps.$kind.$slug'
+import { Route as AlbumsDotindexRouteImport } from './routes/albums.index'
+import { Route as AlbumsDotidRouteImport } from './routes/albums.$id'
+import { Route as BioIndexRouteImport } from './../../../plugins/bio/portfolio/src/routes/bio/index'
+import { Route as BooksDotindexRouteImport } from './routes/books.index'
+import { Route as BooksDotidRouteImport } from './routes/books.$id'
+import { Route as MapsDotallRouteImport } from './routes/maps.all'
+import { Route as PhotosDotidRouteImport } from './routes/photos.$id'
+import { Route as AlbumsDottripsDotidRouteImport } from './routes/albums.trips.$id'
+import { Route as MapsDotkindDotslugRouteImport } from './routes/maps.$kind.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -102,42 +103,47 @@ const TimelineRoute = TimelineRouteImport.update({
   path: '/timeline',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AlbumsIndexRoute = AlbumsIndexRouteImport.update({
+const AlbumsDotindexRoute = AlbumsDotindexRouteImport.update({
   id: '/albums/',
   path: '/albums/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AlbumsIdRoute = AlbumsIdRouteImport.update({
+const AlbumsDotidRoute = AlbumsDotidRouteImport.update({
   id: '/albums/$id',
   path: '/albums/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BooksIndexRoute = BooksIndexRouteImport.update({
+const BioIndexRoute = BioIndexRouteImport.update({
+  id: '/bio/',
+  path: '/bio/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BooksDotindexRoute = BooksDotindexRouteImport.update({
   id: '/books/',
   path: '/books/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BooksIdRoute = BooksIdRouteImport.update({
+const BooksDotidRoute = BooksDotidRouteImport.update({
   id: '/books/$id',
   path: '/books/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MapsAllRoute = MapsAllRouteImport.update({
+const MapsDotallRoute = MapsDotallRouteImport.update({
   id: '/maps/all',
   path: '/maps/all',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PhotosIdRoute = PhotosIdRouteImport.update({
+const PhotosDotidRoute = PhotosDotidRouteImport.update({
   id: '/photos/$id',
   path: '/photos/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AlbumsTripsIdRoute = AlbumsTripsIdRouteImport.update({
+const AlbumsDottripsDotidRoute = AlbumsDottripsDotidRouteImport.update({
   id: '/albums/trips/$id',
   path: '/albums/trips/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MapsKindSlugRoute = MapsKindSlugRouteImport.update({
+const MapsDotkindDotslugRoute = MapsDotkindDotslugRouteImport.update({
   id: '/maps/$kind/$slug',
   path: '/maps/$kind/$slug',
   getParentRoute: () => rootRouteImport,
@@ -158,14 +164,15 @@ export interface FileRoutesByFullPath {
   '/table': typeof TableRoute
   '/tags': typeof TagsRoute
   '/timeline': typeof TimelineRoute
-  '/albums/$id': typeof AlbumsIdRoute
-  '/books/$id': typeof BooksIdRoute
-  '/maps/all': typeof MapsAllRoute
-  '/photos/$id': typeof PhotosIdRoute
-  '/albums/': typeof AlbumsIndexRoute
-  '/books/': typeof BooksIndexRoute
-  '/albums/trips/$id': typeof AlbumsTripsIdRoute
-  '/maps/$kind/$slug': typeof MapsKindSlugRoute
+  '/albums/$id': typeof AlbumsDotidRoute
+  '/books/$id': typeof BooksDotidRoute
+  '/maps/all': typeof MapsDotallRoute
+  '/photos/$id': typeof PhotosDotidRoute
+  '/albums/': typeof AlbumsDotindexRoute
+  '/bio/': typeof BioIndexRoute
+  '/books/': typeof BooksDotindexRoute
+  '/albums/trips/$id': typeof AlbumsDottripsDotidRoute
+  '/maps/$kind/$slug': typeof MapsDotkindDotslugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -182,14 +189,15 @@ export interface FileRoutesByTo {
   '/table': typeof TableRoute
   '/tags': typeof TagsRoute
   '/timeline': typeof TimelineRoute
-  '/albums/$id': typeof AlbumsIdRoute
-  '/books/$id': typeof BooksIdRoute
-  '/maps/all': typeof MapsAllRoute
-  '/photos/$id': typeof PhotosIdRoute
-  '/albums': typeof AlbumsIndexRoute
-  '/books': typeof BooksIndexRoute
-  '/albums/trips/$id': typeof AlbumsTripsIdRoute
-  '/maps/$kind/$slug': typeof MapsKindSlugRoute
+  '/albums/$id': typeof AlbumsDotidRoute
+  '/books/$id': typeof BooksDotidRoute
+  '/maps/all': typeof MapsDotallRoute
+  '/photos/$id': typeof PhotosDotidRoute
+  '/albums': typeof AlbumsDotindexRoute
+  '/bio': typeof BioIndexRoute
+  '/books': typeof BooksDotindexRoute
+  '/albums/trips/$id': typeof AlbumsDottripsDotidRoute
+  '/maps/$kind/$slug': typeof MapsDotkindDotslugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -207,14 +215,15 @@ export interface FileRoutesById {
   '/table': typeof TableRoute
   '/tags': typeof TagsRoute
   '/timeline': typeof TimelineRoute
-  '/albums/$id': typeof AlbumsIdRoute
-  '/books/$id': typeof BooksIdRoute
-  '/maps/all': typeof MapsAllRoute
-  '/photos/$id': typeof PhotosIdRoute
-  '/albums/': typeof AlbumsIndexRoute
-  '/books/': typeof BooksIndexRoute
-  '/albums/trips/$id': typeof AlbumsTripsIdRoute
-  '/maps/$kind/$slug': typeof MapsKindSlugRoute
+  '/albums/$id': typeof AlbumsDotidRoute
+  '/books/$id': typeof BooksDotidRoute
+  '/maps/all': typeof MapsDotallRoute
+  '/photos/$id': typeof PhotosDotidRoute
+  '/albums/': typeof AlbumsDotindexRoute
+  '/bio/': typeof BioIndexRoute
+  '/books/': typeof BooksDotindexRoute
+  '/albums/trips/$id': typeof AlbumsDottripsDotidRoute
+  '/maps/$kind/$slug': typeof MapsDotkindDotslugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -238,6 +247,7 @@ export interface FileRouteTypes {
     | '/maps/all'
     | '/photos/$id'
     | '/albums/'
+    | '/bio/'
     | '/books/'
     | '/albums/trips/$id'
     | '/maps/$kind/$slug'
@@ -262,6 +272,7 @@ export interface FileRouteTypes {
     | '/maps/all'
     | '/photos/$id'
     | '/albums'
+    | '/bio'
     | '/books'
     | '/albums/trips/$id'
     | '/maps/$kind/$slug'
@@ -286,6 +297,7 @@ export interface FileRouteTypes {
     | '/maps/all'
     | '/photos/$id'
     | '/albums/'
+    | '/bio/'
     | '/books/'
     | '/albums/trips/$id'
     | '/maps/$kind/$slug'
@@ -306,14 +318,15 @@ export interface RootRouteChildren {
   TableRoute: typeof TableRoute
   TagsRoute: typeof TagsRoute
   TimelineRoute: typeof TimelineRoute
-  AlbumsIdRoute: typeof AlbumsIdRoute
-  BooksIdRoute: typeof BooksIdRoute
-  MapsAllRoute: typeof MapsAllRoute
-  PhotosIdRoute: typeof PhotosIdRoute
-  AlbumsIndexRoute: typeof AlbumsIndexRoute
-  BooksIndexRoute: typeof BooksIndexRoute
-  AlbumsTripsIdRoute: typeof AlbumsTripsIdRoute
-  MapsKindSlugRoute: typeof MapsKindSlugRoute
+  AlbumsDotidRoute: typeof AlbumsDotidRoute
+  BooksDotidRoute: typeof BooksDotidRoute
+  MapsDotallRoute: typeof MapsDotallRoute
+  PhotosDotidRoute: typeof PhotosDotidRoute
+  AlbumsDotindexRoute: typeof AlbumsDotindexRoute
+  BioIndexRoute: typeof BioIndexRoute
+  BooksDotindexRoute: typeof BooksDotindexRoute
+  AlbumsDottripsDotidRoute: typeof AlbumsDottripsDotidRoute
+  MapsDotkindDotslugRoute: typeof MapsDotkindDotslugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -420,56 +433,63 @@ declare module '@tanstack/react-router' {
       id: '/albums/'
       path: '/albums'
       fullPath: '/albums/'
-      preLoaderRoute: typeof AlbumsIndexRouteImport
+      preLoaderRoute: typeof AlbumsDotindexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/albums/$id': {
       id: '/albums/$id'
       path: '/albums/$id'
       fullPath: '/albums/$id'
-      preLoaderRoute: typeof AlbumsIdRouteImport
+      preLoaderRoute: typeof AlbumsDotidRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bio/': {
+      id: '/bio/'
+      path: '/bio'
+      fullPath: '/bio/'
+      preLoaderRoute: typeof BioIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/books/': {
       id: '/books/'
       path: '/books'
       fullPath: '/books/'
-      preLoaderRoute: typeof BooksIndexRouteImport
+      preLoaderRoute: typeof BooksDotindexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/books/$id': {
       id: '/books/$id'
       path: '/books/$id'
       fullPath: '/books/$id'
-      preLoaderRoute: typeof BooksIdRouteImport
+      preLoaderRoute: typeof BooksDotidRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/maps/all': {
       id: '/maps/all'
       path: '/maps/all'
       fullPath: '/maps/all'
-      preLoaderRoute: typeof MapsAllRouteImport
+      preLoaderRoute: typeof MapsDotallRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/photos/$id': {
       id: '/photos/$id'
       path: '/photos/$id'
       fullPath: '/photos/$id'
-      preLoaderRoute: typeof PhotosIdRouteImport
+      preLoaderRoute: typeof PhotosDotidRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/albums/trips/$id': {
       id: '/albums/trips/$id'
       path: '/albums/trips/$id'
       fullPath: '/albums/trips/$id'
-      preLoaderRoute: typeof AlbumsTripsIdRouteImport
+      preLoaderRoute: typeof AlbumsDottripsDotidRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/maps/$kind/$slug': {
       id: '/maps/$kind/$slug'
       path: '/maps/$kind/$slug'
       fullPath: '/maps/$kind/$slug'
-      preLoaderRoute: typeof MapsKindSlugRouteImport
+      preLoaderRoute: typeof MapsDotkindDotslugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -490,14 +510,15 @@ const rootRouteChildren: RootRouteChildren = {
   TableRoute: TableRoute,
   TagsRoute: TagsRoute,
   TimelineRoute: TimelineRoute,
-  AlbumsIdRoute: AlbumsIdRoute,
-  BooksIdRoute: BooksIdRoute,
-  MapsAllRoute: MapsAllRoute,
-  PhotosIdRoute: PhotosIdRoute,
-  AlbumsIndexRoute: AlbumsIndexRoute,
-  BooksIndexRoute: BooksIndexRoute,
-  AlbumsTripsIdRoute: AlbumsTripsIdRoute,
-  MapsKindSlugRoute: MapsKindSlugRoute,
+  AlbumsDotidRoute: AlbumsDotidRoute,
+  BooksDotidRoute: BooksDotidRoute,
+  MapsDotallRoute: MapsDotallRoute,
+  PhotosDotidRoute: PhotosDotidRoute,
+  AlbumsDotindexRoute: AlbumsDotindexRoute,
+  BioIndexRoute: BioIndexRoute,
+  BooksDotindexRoute: BooksDotindexRoute,
+  AlbumsDottripsDotidRoute: AlbumsDottripsDotidRoute,
+  MapsDotkindDotslugRoute: MapsDotkindDotslugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

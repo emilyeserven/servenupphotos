@@ -29,7 +29,7 @@ export function SavedPrompts({ count: n, focus, onLoad }: SavedPromptsProps) {
   const [name, setName] = useState("");
   const load = (prompt: SavedStylePrompt) => {
     void navigate({
-      to: "/describe-style",
+      to: "/prompts/describe-style",
       search: { ...prompt.filters, published: prompt.published ? true : undefined },
     });
     onLoad(prompt);

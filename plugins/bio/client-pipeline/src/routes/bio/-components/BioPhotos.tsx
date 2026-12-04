@@ -1,13 +1,13 @@
 import { GripVerticalIcon, ImageOffIcon, XIcon } from "lucide-react";
-import { MoveArrows } from "#components/move-arrows";
-import { TileDropList } from "#components/tile-drop-list";
-import { Button } from "#components/ui/button";
-import { Input } from "#components/ui/input";
-import type { SocialPhoto } from "#queries/publish";
-import { type BioPhoto, bioPhotoKey, bioPhotoName, bioTileImage } from "#utils/bio";
-import { offlineImageUrl } from "#utils/offline-thumbnails";
-import { photoName } from "#utils/social-schedule";
-import { cn } from "#utils/utils";
+import { type BioPhoto, bioPhotoKey, bioPhotoName, bioTileImage } from "#routes/bio/-utils/bio";
+import { MoveArrows } from "@servenup/client-pipeline/src/components/move-arrows";
+import { TileDropList } from "@servenup/client-pipeline/src/components/tile-drop-list";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import { Input } from "@servenup/client-pipeline/src/components/ui/input";
+import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
+import { offlineImageUrl } from "@servenup/client-pipeline/src/utils/offline-thumbnails";
+import { photoName } from "@servenup/client-pipeline/src/utils/social-schedule";
+import { cn } from "@servenup/client-pipeline/src/utils/utils";
 
 /** A photo dragged from the drawer onto the bio's photos, as its file's path. */
 export const BIO_PHOTO_DRAG_TYPE = "application/x-bio-photo";

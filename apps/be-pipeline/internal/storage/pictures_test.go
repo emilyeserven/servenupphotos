@@ -28,17 +28,23 @@ func (f *fakeR2Puts) start(t *testing.T) string {
 	return srv.URL
 }
 
-func TestUploadBioPortrait(t *testing.T) {
+// portraitSizes are the bio's two self-portrait sizes.
+var portraitSizes = []PictureSize{{MaxEdge: 1800, Quality: 90}, {Suffix: "-small", MaxEdge: 500, Quality: 90}}
+
+func TestUploadPicture(t *testing.T) {
 	f := &fakeR2Puts{}
 	endpoint := f.start(t)
-	got, err := uploadBioPortrait(t.Context(), gearR2, endpoint, "Me at Seoul.png", bytes.NewReader(gearPNG(t, 2400, 1200)))
+	got, err := uploadPicture(t.Context(), gearR2, endpoint, "bio", "Me at Seoul.png", bytes.NewReader(gearPNG(t, 2400, 1200)), portraitSizes)
 	if err != nil {
-		t.Fatalf("uploadBioPortrait() error = %v", err)
+		t.Fatalf("uploadPicture() error = %v", err)
 	}
-	if !strings.HasPrefix(got.Image, "https://cdn.example/bio/") || !strings.HasSuffix(got.Image, "-me-at-seoul.webp") {
-		t.Errorf("image = %q, want https://cdn.example/bio/<hash>-me-at-seoul.webp", got.Image)
+	if len(got.Links) != 2 {
+		t.Fatalf("links = %v, want two", got.Links)
 	}
-	if !strings.HasSuffix(got.Small, "-me-at-seoul-small.webp") || got.Width != 1800 || got.Height != 900 {
+	if !strings.HasPrefix(got.Links[0], "https://cdn.example/bio/") || !strings.HasSuffix(got.Links[0], "-me-at-seoul.webp") {
+		t.Errorf("image = %q, want https://cdn.example/bio/<hash>-me-at-seoul.webp", got.Links[0])
+	}
+	if !strings.HasSuffix(got.Links[1], "-me-at-seoul-small.webp") || got.Width != 1800 || got.Height != 900 {
 		t.Errorf("got %+v, want a small link and an 1800x900 size", got)
 	}
 	// Only the two WEBP versions are put in the bucket, not the picture as
@@ -52,15 +58,15 @@ func TestUploadBioPortrait(t *testing.T) {
 	}
 }
 
-func TestUploadBioPortraitProblems(t *testing.T) {
+func TestUploadPictureProblems(t *testing.T) {
 	var uerr *UploadError
-	_, err := uploadBioPortrait(t.Context(), gearR2, "http://unused", "a.png", strings.NewReader("not a picture"))
+	_, err := uploadPicture(t.Context(), gearR2, "http://unused", "bio", "a.png", strings.NewReader("not a picture"), portraitSizes)
 	if !errors.As(err, &uerr) || !uerr.NotAPhoto {
 		t.Errorf("unreadable picture: error = %v, want NotAPhoto", err)
 	}
 	empty := gearR2
 	empty.Bucket = ""
-	_, err = uploadBioPortrait(t.Context(), empty, "http://unused", "a.png", strings.NewReader("x"))
+	_, err = uploadPicture(t.Context(), empty, "http://unused", "bio", "a.png", strings.NewReader("x"), portraitSizes)
 	if !errors.As(err, &uerr) || !uerr.NotConfigured {
 		t.Errorf("no bucket: error = %v, want NotConfigured", err)
 	}

@@ -13,6 +13,7 @@
     "photo-previews.ts",
     "private-notes.ts",
     "published-books-plugin.ts",
-    "map-preview"
+    "map-preview",
+    "../../plugins/*/portfolio/src/**/*.d.ts"
   ]
 }

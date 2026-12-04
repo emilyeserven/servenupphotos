@@ -24,8 +24,12 @@ export const pluginsQuery = queryOptions({
   queryFn: () => requestJson<PluginsResponse>("/api/plugins"),
 });
 
-/** Turns one plugin on or off; the backend follows the switch from the next request on. */
+/**
+ * Turns one plugin on or off; the backend follows the switch from the next request on, and saves it
+ * as a change waiting for Commit (`plugins/<id>.json`) so the portfolio's next build follows it too.
+ */
 export const switchPluginMutation = mutationOptions({
+  meta: { saves: true },
   mutationFn: ({ id, enabled }: { id: string; enabled: boolean }) =>
     put<PluginInfo>(`/api/plugins/${encodeURIComponent(id)}`, { enabled }),
 });

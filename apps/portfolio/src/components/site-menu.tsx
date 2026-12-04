@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { MenuIcon, Settings } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { SiteHomeLink } from "#components/site-home-link";
-import { mainViews, minorViews, type PortfolioView } from "#utils/portfolio-views";
+import { mainViews, type MenuView, minorViews, type PortfolioView } from "#utils/portfolio-views";
 import { rememberedViewOptions } from "#utils/view-options";
 import { Button } from "@servenup/shared/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@servenup/shared/components/ui/popover";
@@ -110,7 +110,7 @@ const ACTIVE_PROPS = {
 } as const;
 
 interface ViewLinkProps {
-  view: PortfolioView;
+  view: MenuView;
   onClick: () => void;
   className: string;
   children: ReactNode;
@@ -121,7 +121,9 @@ function ViewLink({ view, onClick, className, children }: ViewLinkProps) {
   return (
     <Link
       to={view.to}
-      search={(prev: Record<string, unknown>) => carriedSearch(view.to, prev)}
+      search={(prev: Record<string, unknown>) =>
+        "plugin" in view ? {} : carriedSearch(view.to, prev)
+      }
       disabled={!view.enabled}
       onClick={onClick}
       className={cn(LINK_CLASSES, className)}

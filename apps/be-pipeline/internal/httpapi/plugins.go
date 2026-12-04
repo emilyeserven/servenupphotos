@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"time"
 
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/github"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/storage"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/versions"
@@ -51,8 +52,11 @@ func handlePlugins(store *settings.Store, plugins []plugin.Plugin) http.HandlerF
 
 // handleSwitchPlugin turns one plugin on or off and answers it as
 // GET /plugins lists it. Its routes and background work follow the switch
-// from the next request on, with no restart.
-func handleSwitchPlugin(store *settings.Store, plugins []plugin.Plugin) http.HandlerFunc {
+// from the next request on, with no restart. The switch is also saved as a
+// change waiting for Commit (plugins/<id>.json), so the portfolio's next
+// build follows it too; when that can't be saved, such as before GitHub is
+// set up, the switch still works in the pipeline.
+func handleSwitchPlugin(store *settings.Store, gh *github.Client, plugins []plugin.Plugin) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		p, ok := findPlugin(plugins, r.PathValue("id"))
 		if !ok {
@@ -67,7 +71,25 @@ func handleSwitchPlugin(store *settings.Store, plugins []plugin.Plugin) http.Han
 			writeError(w, http.StatusInternalServerError, "Couldn't save the plugin switch ("+err.Error()+").")
 			return
 		}
+		saveSwitchForPortfolio(r.Context(), store, gh, p.ID, body.Enabled)
 		writeJSON(w, http.StatusOK, pluginInfo{ID: p.ID, Name: p.Name, Description: p.Description, Enabled: body.Enabled})
+	}
+}
+
+// saveSwitchForPortfolio saves the plugin with id's switch as a change
+// waiting for Commit, for the portfolio's build, logging why when it can't.
+func saveSwitchForPortfolio(ctx context.Context, store *settings.Store, gh *github.Client, id string, enabled bool) {
+	if gh == nil {
+		return
+	}
+	cfg, err := store.GitHub()
+	if err != nil || cfg.Repo == "" {
+		return
+	}
+	ctx, cancel := context.WithTimeout(ctx, publishTimeout)
+	defer cancel()
+	if _, err := gh.SavePluginSwitch(ctx, cfg, id, enabled); err != nil {
+		slog.Warn("couldn't save the plugin switch for the portfolio", "plugin", id, "err", err)
 	}
 }
 
@@ -82,8 +104,10 @@ func findPlugin(plugins []plugin.Plugin, id string) (plugin.Plugin, bool) {
 }
 
 // pluginServices is what the backend hands the plugin p: its switch, a
-// logger tagged with its ID and a folder for its files next to the settings.
-func pluginServices(store *settings.Store, p plugin.Plugin) plugin.Services {
+// logger tagged with its ID, its settings, the photos, picture uploads and
+// its own data files, and a folder for its files next to the settings.
+func pluginServices(d routeDeps, p plugin.Plugin) plugin.Services {
+	store := d.store
 	dir := ""
 	if store != nil {
 		dir = filepath.Join(store.Dir(), "plugins", p.ID)
@@ -96,6 +120,8 @@ func pluginServices(store *settings.Store, p plugin.Plugin) plugin.Services {
 		Logger:   slog.Default().With("plugin", p.ID),
 		Settings: pluginSettings{store: store, id: p.ID},
 		Photos:   pluginPhotos{store: store},
+		Pictures: pluginPictures{store: store},
+		Data:     pluginData{store: store, gh: d.gh, kinds: p.DataKinds},
 		Dir:      dir,
 	}
 }
@@ -169,7 +195,7 @@ func addPluginRoutes(mux *http.ServeMux, d routeDeps) {
 		if p.Routes == nil {
 			continue
 		}
-		s := pluginServices(d.store, p)
+		s := pluginServices(d, p)
 		p.Routes(plugin.NewRouter(mux, p.ID, s.Enabled), s)
 	}
 }
@@ -181,6 +207,6 @@ func runPlugins(ctx context.Context, d routeDeps) {
 		if p.Start == nil {
 			continue
 		}
-		go p.Start(ctx, pluginServices(d.store, p))
+		go p.Start(ctx, pluginServices(d, p))
 	}
 }

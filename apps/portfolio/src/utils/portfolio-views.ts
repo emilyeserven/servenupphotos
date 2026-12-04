@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import { publishedBookCount } from "virtual:published-book-count";
 import { shownOriginals } from "virtual:shown-originals";
+import type { PluginView } from "#utils/plugin-manifest";
+import { portfolioPlugins } from "#utils/plugins.gen";
 
 export interface PortfolioView {
   to:
@@ -149,8 +151,26 @@ function hasContent(view: PortfolioView): boolean {
   return view.to !== "/raw-vs-edited" || shownOriginals > 0;
 }
 
-/** The lesser views, listed in small text under the site menu's tiles. */
-export const minorViews = portfolioViews.filter((view) => view.minor && hasContent(view));
+/** A plugin's page as the site menu lists it: a lesser view, which carries no filters to it. */
+export type MenuView = PortfolioView | (PluginView & { enabled: true; minor: true; plugin: true });
+
+/** The pages the switched-on plugins list in the site menu, while they have something to show. */
+const pluginViews: MenuView[] = portfolioPlugins.flatMap((p) =>
+  (p.views ?? [])
+    .filter((view) => view.hasContent)
+    .map((view) => ({
+      ...view,
+      enabled: true as const,
+      minor: true as const,
+      plugin: true as const,
+    })),
+);
+
+/** The lesser views, listed in small text under the site menu's tiles, with the plugins' pages after them. */
+export const minorViews: MenuView[] = [
+  ...portfolioViews.filter((view) => view.minor && hasContent(view)),
+  ...pluginViews,
+];
 
 export function getPortfolioView(to: PortfolioView["to"]): PortfolioView {
   const view = portfolioViews.find((v) => v.to === to);

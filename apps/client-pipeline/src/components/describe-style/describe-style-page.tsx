@@ -39,8 +39,8 @@ function byDateTaken(photos: SocialPhoto[]): SocialPhoto[] {
  * number, and the prompt that asks an LLM to describe the photographer's style from them.
  */
 function DescribeStyle({ photos }: { photos: SocialPhoto[] }) {
-  const publishedOnly = useSearch({ from: "/describe-style" }).published === true;
-  const navigate = useNavigate({ from: "/describe-style" });
+  const publishedOnly = useSearch({ from: "/prompts/describe-style" }).published === true;
+  const navigate = useNavigate({ from: "/prompts/describe-style" });
   const sorted = useMemo(
     () => byDateTaken(publishedOnly ? photos.filter((photo) => photo.inAllPhotos) : photos),
     [photos, publishedOnly],

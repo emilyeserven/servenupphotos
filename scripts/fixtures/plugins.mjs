@@ -1,6 +1,15 @@
 // Sample answers for the routes in routes_plugins.go: the plugins compiled into the backend and
 // their switches.
 
+/** The Bio plugin, switched on, as GET /api/plugins lists it. */
+const BIO = {
+  id: "bio",
+  name: "Bio",
+  description:
+    "Writes the bio the portfolio will show about you, with your self-portraits and photos in order.",
+  enabled: true,
+};
+
 /** The Post Directly to Instagram plugin, switched on, as GET /api/plugins lists it. */
 const POST_TO_INSTAGRAM = {
   id: "post-to-instagram",
@@ -30,7 +39,8 @@ const LIGHTROOM_ALBUMS = {
 /** The sample answers for the plugins routes, keyed "METHOD /api/path". */
 export function pluginsFixtures() {
   return {
-    "GET /api/plugins": { plugins: [LIGHTROOM_ALBUMS, POST_TO_INSTAGRAM, PRINTING] },
+    "GET /api/plugins": { plugins: [BIO, LIGHTROOM_ALBUMS, POST_TO_INSTAGRAM, PRINTING] },
+    "PUT /api/plugins/bio": ({ body }) => ({ ...BIO, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/post-to-instagram": ({ body }) => ({
       ...POST_TO_INSTAGRAM,
       enabled: Boolean(body?.enabled),

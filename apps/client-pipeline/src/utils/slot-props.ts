@@ -10,6 +10,11 @@ export interface SlotProps {
     /** Closes the sidebar's sheet on a phone after a link is followed. */
     onNavigate: () => void;
   };
+  /** At the end of the sidebar's Publish section, for a plugin's page (a `NavItem`). */
+  "sidebar.publish": {
+    /** Closes the sidebar's sheet on a phone after a link is followed. */
+    onNavigate: () => void;
+  };
   /** Below the sidebar's page groups, for a plugin's own group of links. */
   "sidebar.nav-end": {
     /** Closes the sidebar's sheet on a phone after a link is followed. */

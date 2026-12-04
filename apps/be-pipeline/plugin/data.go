@@ -1,0 +1,120 @@
+package plugin
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"log/slog"
+	"net/http"
+)
+
+// DataKind is a kind of photo data file a plugin keeps in the data folder,
+// one JSON file per entry, which Commit combines into AllFile in the photo
+// data pull request like the host's own kinds. A plugin's kinds are combined,
+// read and cleaned up whether the plugin is on or off, so switching it off
+// never drops its committed files from the next Commit.
+//
+// > Frontend analogy: it's like a feature module adding its own slice to a
+// shared store: the store keeps the slice's data even while the feature's
+// pages are hidden.
+type DataKind struct {
+	// Key is the kind's key in the API's answers (GET /photos/combined,
+	// GET /inflight) and in Commit's counts, such as "bio". It's unique
+	// across the host's kinds and every plugin's.
+	Key string
+	// Name is the kind's singular name, as an error message shows it, such
+	// as "bio".
+	Name string
+	// Folder is the data folder's subfolder of the kind's files, such as
+	// "bio". scripts/data-kinds.json lists it with the plugin's ID, for the
+	// "Combine photo data" workflow and `pnpm photos:local`.
+	Folder string
+	// AllFile is the combined list of the kind's files, such as
+	// "ALLBIO.json".
+	AllFile string
+	// WithoutPhoto takes a photo being deleted out of one of the kind's
+	// files, given as saved, returning the file as it should be saved and
+	// true, or false when the file doesn't name the photo. May be nil when
+	// the kind never names a photo.
+	WithoutPhoto func(entry json.RawMessage, photo DeletedPhoto) (cleaned any, changed bool)
+}
+
+// DeletedPhoto is a photo being deleted, as a DataKind's files may name it.
+type DeletedPhoto struct {
+	// File is the path of its photo JSON file, such as
+	// "data/photos/img-0001.json".
+	File string
+	// ID is its numeric ID, or 0 when its file has none.
+	ID int
+}
+
+// Data saves a plugin's own data files as changes waiting for Commit, with
+// the GitHub settings from Settings.
+type Data interface {
+	// Save saves entry as <folder>/<id>.json in the data folder, new or
+	// replacing the one there, as a change waiting for Commit. folder must be
+	// one of the plugin's own DataKinds. The result is what the host's save
+	// routes answer (the path, the file as saved and before, and whether it
+	// changed), for WriteResult.
+	Save(ctx context.Context, folder, id string, entry any) (any, error)
+}
+
+// PictureSize is one WEBP version Pictures.Upload makes of a picture.
+type PictureSize struct {
+	// Suffix goes after the picture's name in its key, such as "-small";
+	// "" for none.
+	Suffix string
+	// MaxEdge is the most pixels on the version's long edge.
+	MaxEdge int
+	// Quality is its WEBP quality, 1 to 100.
+	Quality int
+}
+
+// Picture is where Pictures.Upload put a picture's versions in R2.
+type Picture struct {
+	// Links is each version's public link, in the order of the sizes asked
+	// for.
+	Links []string
+	// Width and Height are the first version's size in pixels.
+	Width, Height int
+}
+
+// Pictures puts pictures uploaded from the pipeline, such as a
+// self-portrait, in R2, with the R2 settings from Settings.
+type Pictures interface {
+	// Upload reads the picture in the "image" part of r's multipart body,
+	// turns it upright, makes a WEBP version for each of sizes and puts them
+	// in the bucket as <folder>/<hash>-<name><suffix>.webp. The picture as
+	// uploaded isn't kept, so nothing from its EXIF ends up in the bucket.
+	// When it can't, it answers the request itself, as the host's uploads
+	// do, and returns false.
+	Upload(ctx context.Context, w http.ResponseWriter, r *http.Request, folder string, sizes []PictureSize) (Picture, bool)
+}
+
+// Failure is an error a host service answers with its own status and body,
+// such as GitHub's answer when a save failed, so WriteResult can answer it
+// as the host's routes do.
+type Failure struct {
+	Status  int
+	Message string
+	// Body is the JSON answer, with Message in its "message".
+	Body any
+}
+
+func (f *Failure) Error() string { return f.Message }
+
+// WriteResult answers a call to a host service: result when it went well, a
+// *Failure with its own status and body, and any other error as failure,
+// logged and answered as a server error.
+func WriteResult(w http.ResponseWriter, result any, err error, failure string) {
+	var f *Failure
+	switch {
+	case errors.As(err, &f):
+		WriteJSON(w, f.Status, f.Body)
+	case err != nil:
+		slog.Error("request failed", "message", failure, "err", err)
+		WriteError(w, http.StatusInternalServerError, failure)
+	default:
+		WriteJSON(w, http.StatusOK, result)
+	}
+}

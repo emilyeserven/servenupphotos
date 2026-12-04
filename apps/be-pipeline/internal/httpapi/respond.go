@@ -28,11 +28,17 @@ func writeJSON(w http.ResponseWriter, status int, body any) {
 // writePublishError responds with perr's message and, when a GitHub call
 // failed, GitHub's own answer, so the page can show what went wrong.
 func writePublishError(w http.ResponseWriter, perr *github.PublishError) {
+	writeJSON(w, perr.Status, publishErrorAnswer(perr))
+}
+
+// publishErrorAnswer is the body perr is answered with, after logging
+// GitHub's own answer when a GitHub call failed.
+func publishErrorAnswer(perr *github.PublishError) publishErrorBody {
 	if perr.GitHub != nil {
 		slog.Warn("github call failed", "step", perr.GitHub.Step, "method", perr.GitHub.Method, "path", perr.GitHub.Path,
 			"status", perr.GitHub.Status, "message", perr.GitHub.Message, "requestId", perr.GitHub.RequestID)
 	}
-	writeJSON(w, perr.Status, publishErrorBody{Message: perr.Message, GitHub: perr.GitHub, SuggestedName: perr.SuggestedName})
+	return publishErrorBody{Message: perr.Message, GitHub: perr.GitHub, SuggestedName: perr.SuggestedName}
 }
 
 // publishErrorBody is the answer to a request that failed with a

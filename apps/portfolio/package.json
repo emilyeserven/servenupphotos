@@ -39,18 +39,20 @@
       ],
       "default": "./map-preview/*"
     },
-    "#photo-previews": "./photo-previews.ts"
+    "#photo-previews": "./photo-previews.ts",
+    "#routeTree.gen": "./src/routeTree.gen.ts"
   },
   "scripts": {
     "dev": "vite",
     "build": "vite build --logLevel warn && cp dist/index.html dist/404.html",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "node ../../scripts/plugins-gen.mjs --lists && tsc --noEmit -p tsconfig.json",
     "test": "node --import ../../scripts/test-aliases-register.mjs --test --test-reporter=dot map-preview/*.test.ts src/utils/*.test.ts",
     "map-attribution": "node map-preview/make-attribution.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "catalog:",
+    "@servenup/bio-portfolio": "workspace:*",
     "@servenup/photo-data": "workspace:*",
     "@servenup/shared": "workspace:*",
     "@tanstack/react-query": "catalog:",
@@ -74,6 +76,7 @@
   "devDependencies": {
     "@tailwindcss/vite": "catalog:",
     "@tanstack/router-plugin": "catalog:",
+    "@tanstack/virtual-file-routes": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
