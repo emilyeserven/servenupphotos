@@ -6,6 +6,8 @@ The R2 secret access key and the GitHub token are **write-only**: `GET /settings
 
 > **Frontend analogy:** it works like the "Change password" field on an account page. You can set a new password, but the site never shows you the current one. The real value exists only on the backend.
 
+The **Instagram** card holds the access token the [Instagram queue](publish/instagram-queue.md) posts with, write-only like the others (`PUT /settings/instagram`); **Test connection** asks Instagram which account it's for. Saving a new token records when (`tokenSavedAt`), so the backend can refresh it a week later.
+
 The GitHub card also has **Keep untitled photos as drafts**, on by default, saved as `includeUntitled: false`; leaving `includeUntitled` out of a `PUT /settings/github` body keeps it. See [Drafts](drafts.md).
 
 Below them, **Edit in Pipeline (Chrome extension)** downloads the [Chrome extension](chrome-extension.md) made for the pipeline's own address, with the steps to install it.

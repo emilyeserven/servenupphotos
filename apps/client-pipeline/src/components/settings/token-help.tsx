@@ -60,7 +60,8 @@ export function GitHubTokenHelp({ repo }: { repo: string }) {
   );
 }
 
-function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
+/** A link that opens in a new tab, with an icon saying so. */
+export function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a
       href={href}

@@ -7,12 +7,12 @@ import { QueryResult } from "@/components/query-result";
 
 /** The Instagram page's search: which tab is open, left out for the Calendar. */
 interface InstagramSearch {
-  tab?: "feed";
+  tab?: "feed" | "queue";
 }
 
 export const Route = createFileRoute("/instagram")({
   validateSearch: (search: Record<string, unknown>): InstagramSearch =>
-    search.tab === "feed" ? { tab: "feed" } : {},
+    search.tab === "feed" || search.tab === "queue" ? { tab: search.tab } : {},
   component: InstagramPage,
 });
 

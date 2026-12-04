@@ -58,6 +58,7 @@ function settingsFixture() {
       token: secret,
       includeUntitled: false,
     },
+    instagram: { token: secret },
   };
 }
 
