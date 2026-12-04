@@ -1,0 +1,19 @@
+{
+  "name": "@servenup/photo-sets-shared",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#utils/*": {
+      "types": [
+        "./src/utils/*.ts",
+        "./src/utils/*.tsx",
+        "./src/utils/*/index.ts",
+        "./src/utils/*"
+      ],
+      "default": "./src/utils/*"
+    }
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}

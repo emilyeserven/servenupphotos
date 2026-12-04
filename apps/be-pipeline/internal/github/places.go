@@ -14,7 +14,7 @@ import (
 )
 
 // EntryKind is a kind of data file the pipeline saves whole, by ID: places,
-// localizations, metadata groups, camera overrides, custom lenses, timeline labels, trip lines, graph presets, Not Stored posts, photo books, Photo Sets and plugin switches, and each plugin's own kinds (plugin.DataKind). Each is one JSON file in its kind's folder, and Commit
+// localizations, metadata groups, camera overrides, custom lenses, timeline labels, trip lines, graph presets, Not Stored posts, photo books, and plugin switches, and each plugin's own kinds (plugin.DataKind). Each is one JSON file in its kind's folder, and Commit
 // combines them into the kind's AllFile.
 type EntryKind struct {
 	// Name is the kind's singular name, as shown: "place" or "localization".
@@ -62,14 +62,11 @@ var (
 	// BookLayouts is the standard layouts every photo book can use, and the
 	// built-in layouts hidden in every book, one file, standard.json.
 	BookLayouts = EntryKind{Name: "standard layouts file", Folder: "booklayouts", AllFile: "BOOKLAYOUTS.json"}
-	// PhotoSets are photos the portfolio's map always shows as one marker,
-	// one file per set.
-	PhotoSets = EntryKind{Name: "Photo Set", Folder: "sets", AllFile: "SETS.json"}
 	// PluginSwitches are the switches in Settings → Plugins, one file per
 	// plugin, named by its ID, which the portfolio's build reads to leave out
 	// the plugins that are off.
 	PluginSwitches = EntryKind{Name: "plugin switch", Folder: "plugins", AllFile: "PLUGINS.json"}
-	entryKinds     = []EntryKind{Places, Localizations, MetaInfo, Cameras, LensOverrides, Lenses, Captions, Trips, TripLines, GraphPresets, NotStoredKind, PhotoBooks, BookLayouts, PhotoSets, PluginSwitches}
+	entryKinds     = []EntryKind{Places, Localizations, MetaInfo, Cameras, LensOverrides, Lenses, Captions, Trips, TripLines, GraphPresets, NotStoredKind, PhotoBooks, BookLayouts, PluginSwitches}
 )
 
 // EntryKindByFolder returns the entry kind whose folder is folder, such as
@@ -259,11 +256,37 @@ func (c *Client) SaveLocalization(ctx context.Context, gh settings.GitHub, local
 	})
 }
 
-// SaveEntry saves content as kind's file named id in the pending changes,
-// with no check on the kind's other files: for a plugin's own data kinds
-// (plugin.Data), which check their files themselves.
-func (c *Client) SaveEntry(ctx context.Context, gh settings.GitHub, kind EntryKind, id string, content any) (EntryResult, error) {
-	return c.saveEntry(ctx, gh, kind, id, content, func([]Entry) *PublishError { return nil })
+// SaveEntry saves content as kind's file named id in the pending changes:
+// for a plugin's own data kinds (plugin.Data), which check their files
+// themselves. clash, when not nil, is given content and the kind's other
+// files as JSON, and a message it returns refuses the save with a 409.
+func (c *Client) SaveEntry(ctx context.Context, gh settings.GitHub, kind EntryKind, id string, content any, clash func(entry json.RawMessage, others []json.RawMessage) string) (EntryResult, error) {
+	return c.saveEntry(ctx, gh, kind, id, content, func(others []Entry) *PublishError {
+		return entryClash(content, others, clash)
+	})
+}
+
+// entryClash is clash's answer for content and the other files, as a 409,
+// or nil when clash is nil or finds nothing. Files that can't be read are
+// left out.
+func entryClash(content any, others []Entry, clash func(entry json.RawMessage, others []json.RawMessage) string) *PublishError {
+	if clash == nil {
+		return nil
+	}
+	b, err := json.Marshal(content)
+	if err != nil {
+		return publishErr(http.StatusInternalServerError, "Couldn't read the file being saved.")
+	}
+	var raw []json.RawMessage
+	for _, o := range others {
+		if o.Data != nil {
+			raw = append(raw, o.Data)
+		}
+	}
+	if message := clash(b, raw); message != "" {
+		return publishErr(http.StatusConflict, "%s", message)
+	}
+	return nil
 }
 
 // EntriesOf is every readable file of kind as the next Commit will have

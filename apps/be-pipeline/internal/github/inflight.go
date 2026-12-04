@@ -123,8 +123,6 @@ type InFlightResult struct {
 	PhotoBooks InFlightGroups `json:"photobooks"`
 	// BookLayouts is the standard layouts file in the pull request.
 	BookLayouts InFlightGroups `json:"booklayouts"`
-	// Sets are the Photo Set files in the pull request.
-	Sets InFlightGroups `json:"sets"`
 	// PluginSwitches are the plugin switch files in the pull request.
 	PluginSwitches InFlightGroups `json:"plugins"`
 	// PluginKinds is each plugin's files in the pull request, by kind key

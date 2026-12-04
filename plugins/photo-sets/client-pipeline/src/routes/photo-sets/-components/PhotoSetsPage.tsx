@@ -1,14 +1,14 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { GitHubGate } from "#components/organize-page";
-import { Page } from "#components/page";
-import { DecidedPhotoFiles } from "#components/photo-files";
-import { SetChooser } from "#components/photo-sets/set-chooser";
-import { SetEditor } from "#components/photo-sets/set-editor";
-import { QueryResult } from "#components/query-result";
 import { photoSetFiles } from "#queries/photo-sets";
-import type { SocialPhoto } from "#queries/publish";
-import { useCombinedData } from "#stores/combined-data";
-import type { PhotoSet } from "@servenup/shared/utils/photo-sets";
+import { SetChooser } from "#routes/photo-sets/-components/SetChooser";
+import { SetEditor } from "#routes/photo-sets/-components/SetEditor";
+import { GitHubGate } from "@servenup/client-pipeline/src/components/organize-page";
+import { Page } from "@servenup/client-pipeline/src/components/page";
+import { DecidedPhotoFiles } from "@servenup/client-pipeline/src/components/photo-files";
+import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
+import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
+import { useCombinedData } from "@servenup/client-pipeline/src/stores/combined-data";
+import type { PhotoSet } from "@servenup/photo-sets-shared/src/utils/photo-sets";
 
 /**
  * The Photo Sets page, under Organize: photos the portfolio's map always keeps together as one
@@ -19,7 +19,7 @@ export function PhotoSetsPage() {
     <Page
       wide
       title="Photo Sets"
-      description="Photos the portfolio's map always shows as one marker, a photo with another stacked behind it, however far in or out it's zoomed; clicking it opens the set's photos. A photo can be in one set. Each set is one JSON file, combined into SETS.json."
+      description="Photos the portfolio's map always shows as one marker, a photo with another stacked behind it, however far in or out it's zoomed; clicking it opens the set's photos. A photo can be in one set. Each set is one JSON file, combined into PHOTOSETS.json."
     >
       <GitHubGate>
         {() => <DecidedPhotoFiles>{(photos) => <Sets photos={photos} />}</DecidedPhotoFiles>}

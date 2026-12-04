@@ -4,8 +4,8 @@ import type { NavSection } from "#components/section-nav";
 import { ChromeExtensionCard } from "#components/settings/chrome-extension-card";
 import { ConnectionCards } from "#components/settings/connection-cards";
 import { PluginsCard } from "#components/settings/plugins-card";
-import { PluginBoundary } from "#components/slot";
 import { usePluginManifests } from "#hooks/use-plugin-manifests";
+import { PluginBoundary } from "@servenup/shared/components/plugin-boundary";
 
 /** One of Settings' pages, picked from its side navigation. */
 export interface SettingsPage extends NavSection {

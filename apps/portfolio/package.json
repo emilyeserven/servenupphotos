@@ -55,6 +55,7 @@
     "@servenup/bio-portfolio": "workspace:*",
     "@servenup/gear-photos-portfolio": "workspace:*",
     "@servenup/photo-data": "workspace:*",
+    "@servenup/photo-sets-portfolio": "workspace:*",
     "@servenup/shared": "workspace:*",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",

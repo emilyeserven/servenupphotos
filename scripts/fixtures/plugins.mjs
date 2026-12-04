@@ -28,6 +28,15 @@ const LIKES = {
   enabled: true,
 };
 
+/** The Photo Sets plugin, switched on, as GET /api/plugins lists it. */
+const PHOTO_SETS = {
+  id: "photo-sets",
+  name: "Photo Sets",
+  description:
+    "Keeps a few photos together as one marker on the portfolio's map, however far in or out it's zoomed.",
+  enabled: true,
+};
+
 /** The Post Directly to Instagram plugin, switched on, as GET /api/plugins lists it. */
 const POST_TO_INSTAGRAM = {
   id: "post-to-instagram",
@@ -58,7 +67,7 @@ const LIGHTROOM_ALBUMS = {
 export function pluginsFixtures() {
   return {
     "GET /api/plugins": {
-      plugins: [BIO, GEAR_PHOTOS, LIGHTROOM_ALBUMS, LIKES, POST_TO_INSTAGRAM, PRINTING],
+      plugins: [BIO, GEAR_PHOTOS, LIGHTROOM_ALBUMS, LIKES, PHOTO_SETS, POST_TO_INSTAGRAM, PRINTING],
     },
     "PUT /api/plugins/bio": ({ body }) => ({ ...BIO, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/post-to-instagram": ({ body }) => ({
@@ -74,6 +83,10 @@ export function pluginsFixtures() {
       enabled: Boolean(body?.enabled),
     }),
     "PUT /api/plugins/likes": ({ body }) => ({ ...LIKES, enabled: Boolean(body?.enabled) }),
+    "PUT /api/plugins/photo-sets": ({ body }) => ({
+      ...PHOTO_SETS,
+      enabled: Boolean(body?.enabled),
+    }),
     "PUT /api/plugins/printing": ({ body }) => ({ ...PRINTING, enabled: Boolean(body?.enabled) }),
   };
 }

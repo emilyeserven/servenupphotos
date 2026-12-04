@@ -19,7 +19,7 @@ type SettingKind =
   | "photobooks"
   | "booklayouts"
   | "bio"
-  | "sets";
+  | "photosets";
 
 /** What saving or removing a setting file did; nothing is saved when it already had that content. */
 interface SettingResult<T> {

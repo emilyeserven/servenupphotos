@@ -37,6 +37,13 @@ type DataKind struct {
 	// true, or false when the file doesn't name the photo. May be nil when
 	// the kind never names a photo.
 	WithoutPhoto func(entry json.RawMessage, photo DeletedPhoto) (cleaned any, changed bool)
+	// Clash checks a file being saved against the kind's other files, as
+	// they'll be at the next Commit, such as a Photo Set taking a photo that
+	// another set already has. It returns "" when the file may be saved, or
+	// the message Data.Save answers with as a 409. It's given the file as
+	// JSON, and is checked in the same step as the save, so two saves can't
+	// both pass it. May be nil when the kind's files never clash.
+	Clash func(entry json.RawMessage, others []json.RawMessage) string
 }
 
 // DeletedPhoto is a photo being deleted, as a DataKind's files may name it.
