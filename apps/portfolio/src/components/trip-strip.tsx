@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { StripPhoto } from "@/components/album-strip";
-import type { ImagePhoto } from "@/lib/spotlight-zones";
-import { pageDates, pageTitle, type TripPage } from "@/lib/trip-pages";
+import type { ImagePhoto } from "@/utils/spotlight-zones";
+import { pageDates, pageTitle, type TripPage } from "@/utils/trip-pages";
 import { count } from "@shared/utils/words";
 
 /** How many photos stand for a Trip on the Albums page, as for an album. */

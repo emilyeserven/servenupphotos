@@ -8,7 +8,7 @@ A set's marker is its first photo's square pin with a second square stacked behi
 
 The map's filters still apply: the marker stands for the set's photos the filters leave. With fewer than two of them left (or fewer than two the map can place), there's no set marker, and a photo left over is drawn on its own. The map's **Key** lists **Photo Set** whenever a set is drawn.
 
-> **Frontend analogy:** the map hands MapLibre every photo but the sets' to group, like keeping pinned rows out of a virtualized list, and draws each set as one extra marker of its own (`splitSets` in `lib/map-sets.ts`).
+> **Frontend analogy:** the map hands MapLibre every photo but the sets' to group, like keeping pinned rows out of a virtualized list, and draws each set as one extra marker of its own (`splitSets` in `utils/map-sets.ts`).
 
 ## Making and editing sets
 

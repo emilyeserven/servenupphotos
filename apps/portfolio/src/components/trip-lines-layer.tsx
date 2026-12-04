@@ -1,7 +1,7 @@
 import { Layer, Source } from "@vis.gl/react-maplibre";
 import { TripFlowLayer } from "@/components/trip-flow-layer";
-import type { PlacedPhoto } from "@/lib/map-photos";
-import { type TripLinesMap, useShownTripLines } from "@/lib/trip-lines-map";
+import type { PlacedPhoto } from "@/utils/map-photos";
+import { type TripLinesMap, useShownTripLines } from "@/utils/trip-lines-map";
 import { useIsDark } from "@shared/utils/map-theme";
 import { tripLineLayers } from "@shared/utils/trip-line-layers";
 

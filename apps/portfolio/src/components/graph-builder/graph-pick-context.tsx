@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { GraphPick } from "@/lib/graph-pick";
+import type { GraphPick } from "@/utils/graph-pick";
 import type { GraphDatum } from "@shared/utils/graph-data";
 
 /** The value picked on the graph, and picking another by clicking a bar, point, slice or dot. */

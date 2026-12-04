@@ -1,9 +1,9 @@
 import { ChevronsUpDown, Globe, MapPin, Route } from "lucide-react";
 import { useState } from "react";
 import { MapTripToggles } from "@/components/map-trip-toggles";
-import type { MapDisplay } from "@/lib/map-display";
-import type { PlacedPhoto } from "@/lib/map-photos";
-import { hiddenText } from "@/lib/map-trips";
+import type { MapDisplay } from "@/utils/map-display";
+import type { PlacedPhoto } from "@/utils/map-photos";
+import { hiddenText } from "@/utils/map-trips";
 import { PlacesBody } from "@shared/components/place-columns";
 import { SectionPicker } from "@shared/components/section-picker";
 import { Button } from "@shared/components/ui/button";

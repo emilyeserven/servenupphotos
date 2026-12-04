@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { writeFile } from "node:fs/promises";
 import { test } from "node:test";
-import { frameOf, IMAGE } from "../src/lib/map-preview-view.ts";
+import { frameOf, IMAGE } from "../src/utils/map-preview-view.ts";
 import { markersOf, type Pin } from "./pins.ts";
 import { decodePng, encodePng } from "./png.ts";
 import { renderPreview, tilesFor } from "./render.ts";

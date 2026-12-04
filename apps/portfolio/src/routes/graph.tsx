@@ -9,9 +9,9 @@ import {
   graphFromSearch,
   graphToSearch,
   parseGraphSearch,
-} from "@/lib/graph-search";
-import { useGraphWide } from "@/lib/graph-wide";
-import { parseShownPhoto, type ShownPhotoSearch } from "@/lib/shown-photo";
+} from "@/utils/graph-search";
+import { useGraphWide } from "@/utils/graph-wide";
+import { parseShownPhoto, type ShownPhotoSearch } from "@/utils/shown-photo";
 import { photos } from "@shared/utils/all-photos";
 import {
   type CameraFilters,

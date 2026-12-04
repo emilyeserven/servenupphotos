@@ -1,5 +1,5 @@
 import { ArrowDownToLine } from "lucide-react";
-import { useShownPhoto } from "@/lib/shown-photo";
+import { useShownPhoto } from "@/utils/shown-photo";
 import type { Photo } from "@shared/utils/photos";
 
 /** The attribute each photo's tile or row on the Grid and Timeline carries, with its ID, as `data-photo-id={photo.id}`. */

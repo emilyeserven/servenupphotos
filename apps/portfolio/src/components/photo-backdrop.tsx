@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { BackdropCaption } from "@/components/backdrop-caption";
-import { focusIn, HOMEPAGE_ZONE, type ImagePhoto } from "@/lib/spotlight-zones";
-import { useArrowKeys } from "@/lib/use-arrow-keys";
-import { isNear, useTurn } from "@/lib/use-turn";
+import { focusIn, HOMEPAGE_ZONE, type ImagePhoto } from "@/utils/spotlight-zones";
+import { useArrowKeys } from "@/utils/use-arrow-keys";
+import { isNear, useTurn } from "@/utils/use-turn";
 import { objectPosition } from "@shared/utils/spotlight-focus";
 import { useSize } from "@shared/utils/use-size";
 import { cn } from "@shared/utils/utils";

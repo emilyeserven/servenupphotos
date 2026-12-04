@@ -1,6 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { parseShownPhoto } from "@/lib/shown-photo";
-import { parseTableSearch } from "@/lib/table-search";
+import { parseShownPhoto } from "@/utils/shown-photo";
+import { parseTableSearch } from "@/utils/table-search";
 import { parseCameraFilters } from "@shared/utils/camera-filters";
 import { parseFilters } from "@shared/utils/photo-filters";
 

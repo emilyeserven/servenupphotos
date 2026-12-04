@@ -2,9 +2,9 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback } from "react";
 import { BookLightbox } from "@/components/book-viewer/book-lightbox";
 import { BookColumn, ViewSheets } from "@/components/book-viewer/view-sheets";
-import { type ViewerView, viewLabel, viewSides } from "@/lib/book-viewer-views";
-import type { PublishedLook } from "@/lib/published-book-look";
-import { useArrowKeys } from "@/lib/use-arrow-keys";
+import { type ViewerView, viewLabel, viewSides } from "@/utils/book-viewer-views";
+import type { PublishedLook } from "@/utils/published-book-look";
+import { useArrowKeys } from "@/utils/use-arrow-keys";
 import { Button } from "@shared/components/ui/button";
 import { Slider } from "@shared/components/ui/slider";
 

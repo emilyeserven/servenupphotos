@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { createContext, type ReactNode, use, useMemo } from "react";
-import { type TripMapFeature, useTripLinesMap } from "@/lib/trip-lines-map";
+import { type TripMapFeature, useTripLinesMap } from "@/utils/trip-lines-map";
 import { SketchDrawing } from "@shared/components/sketch-drawing";
 import { fitView } from "@shared/utils/fit-view";
 import { type RoutePlace, routePlaces } from "@shared/utils/route-places";

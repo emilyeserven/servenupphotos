@@ -11,9 +11,9 @@ import {
   type TagSection,
   type TagSort,
   tagSections,
-} from "@/lib/tag-list";
-import { searchTagEntries, searchTags } from "@/lib/tag-search";
-import { useRememberViewOptions } from "@/lib/view-options";
+} from "@/utils/tag-list";
+import { searchTagEntries, searchTags } from "@/utils/tag-search";
+import { useRememberViewOptions } from "@/utils/view-options";
 
 export const Route = createFileRoute("/tags")({
   validateSearch: parseTagsSearch,

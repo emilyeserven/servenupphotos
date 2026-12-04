@@ -11,8 +11,8 @@ import {
   SQUARE_COLUMNS,
   SQUARE_TILE_SIZES,
   squareSize,
-} from "@/lib/grid-size";
-import { type NaturalRow, ratioOf, rowHeightOf, type RowSizes } from "@/lib/natural-rows";
+} from "@/utils/grid-size";
+import { type NaturalRow, ratioOf, rowHeightOf, type RowSizes } from "@/utils/natural-rows";
 import type { Photo, PhotoImage } from "@shared/utils/photos";
 import { cn } from "@shared/utils/utils";
 

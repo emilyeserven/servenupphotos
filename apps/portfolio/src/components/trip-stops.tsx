@@ -1,5 +1,5 @@
 import { ChevronRight, ExternalLink, MapPin } from "lucide-react";
-import type { CasualPhoto, TripStop } from "@/lib/trip-pages";
+import type { CasualPhoto, TripStop } from "@/utils/trip-pages";
 import { useScriptDisplay } from "@shared/components/script-display-provider";
 import { localizeStop, type ScriptDisplay } from "@shared/utils/localize";
 import { count } from "@shared/utils/words";

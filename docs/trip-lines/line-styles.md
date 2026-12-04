@@ -1,6 +1,6 @@
 # Line styles
 
-Every drawing of a trip line uses the same style, from `tripLineStyle(mode, { onLine, colour }, dark, size)` in `portfolio/src/lib/map-theme.ts`: the portfolio's Map, the pipeline's Trip map, the route map on the Route page, a day's preview in the list, a Trip card, and the Timeline's sketches. MapLibre layers read it with `tripLinePaint` and SVG drawings with `tripLineStroke`, which turns its dashes (in line widths, as MapLibre counts them) into pixels.
+Every drawing of a trip line uses the same style, from `tripLineStyle(mode, { onLine, colour }, dark, size)` in `portfolio/src/utils/map-theme.ts`: the portfolio's Map, the pipeline's Trip map, the route map on the Route page, a day's preview in the list, a Trip card, and the Timeline's sketches. MapLibre layers read it with `tripLinePaint` and SVG drawings with `tripLineStroke`, which turns its dashes (in line widths, as MapLibre counts them) into pixels.
 
 | Line | Drawn as | Map | Sketch |
 | --- | --- | --- | --- |

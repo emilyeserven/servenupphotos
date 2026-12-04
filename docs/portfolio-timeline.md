@@ -41,7 +41,7 @@ On a phone, Large and Huge thumbnails sit above their photo's title instead of b
 
 The days shown are the **When** filter's date range in [Filters](portfolio-filters.md) (`?start=…&end=…`); with no date range the Timeline shows every photo, from the oldest to today. Seasons, months and the rest of the When filter narrow it the same way they do on the other views. Clearing the filters goes back to every photo.
 
-The Timeline used to have its own range picker, label picker and **Quick dates** menu. Links made with them still open on the same photos (`lib/timeline-old-links.ts`), turned into filters as the page loads:
+The Timeline used to have its own range picker, label picker and **Quick dates** menu. Links made with them still open on the same photos (`utils/timeline-old-links.ts`), turned into filters as the page loads:
 
 | Old link                           | Becomes                                                    |
 | ---------------------------------- | ---------------------------------------------------------- |

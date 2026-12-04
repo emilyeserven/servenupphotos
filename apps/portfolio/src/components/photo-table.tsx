@@ -22,20 +22,20 @@ import { PhotoLocation } from "@/components/photo-location";
 import { PhotoThumbnailButton } from "@/components/photo-thumbnail";
 import { StickyTableHeader } from "@/components/sticky-table-header";
 import { TableViewMenu } from "@/components/table-view-menu";
-import { type CommonSize, sizeParam, TABLE_THUMBNAILS } from "@/lib/grid-size";
+import { type CommonSize, sizeParam, TABLE_THUMBNAILS } from "@/utils/grid-size";
 import {
   DEFAULT_LOCATION_DETAIL,
   LOCATION_DETAILS,
   type LocationDetail,
   locationText,
   parseLocationDetail,
-} from "@/lib/location-detail";
+} from "@/utils/location-detail";
 import {
   HIDEABLE,
   type HideableColumn,
   type SortColumn,
   type TableSearch,
-} from "@/lib/table-search";
+} from "@/utils/table-search";
 import { Button } from "@shared/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@shared/components/ui/popover";
 import { exposureSeconds } from "@shared/utils/camera-filters";

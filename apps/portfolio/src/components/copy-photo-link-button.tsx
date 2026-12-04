@@ -1,6 +1,6 @@
 import { CheckIcon, LinkIcon } from "lucide-react";
 import { useState } from "react";
-import { photoShareUrl } from "@/lib/photo-share";
+import { photoShareUrl } from "@/utils/photo-share";
 import { Button } from "@shared/components/ui/button";
 
 /**

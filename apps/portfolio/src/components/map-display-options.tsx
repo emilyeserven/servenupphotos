@@ -5,7 +5,7 @@ import {
   OptionGroup,
   ViewOptionsButton,
 } from "@/components/view-options-button";
-import { DEFAULT_MAP_DISPLAY, type GroupPhotos, type MapDisplay } from "@/lib/map-display";
+import { DEFAULT_MAP_DISPLAY, type GroupPhotos, type MapDisplay } from "@/utils/map-display";
 
 /** The choices for which photos a group's marker shows, with their labels. */
 const GROUP_PHOTOS: [GroupPhotos, string][] = [

@@ -1,4 +1,4 @@
-import { type Frame, IMAGE, pointIn, SCALE } from "../src/lib/map-preview-view.ts";
+import { type Frame, IMAGE, pointIn, SCALE } from "../src/utils/map-preview-view.ts";
 /**
  * The photo pins on a map preview: grouped the way the map groups them, then drawn like its
  * markers. A photo is a rounded square in the photo's average color (the map shows its thumbnail

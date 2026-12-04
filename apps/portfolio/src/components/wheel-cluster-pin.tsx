@@ -1,5 +1,5 @@
 import { PhotoThumbnail } from "@/components/photo-thumbnail";
-import type { WheelPoint } from "@/lib/color-wheel";
+import type { WheelPoint } from "@/utils/color-wheel";
 import type { PhotoImage } from "@shared/utils/photos";
 import { cn } from "@shared/utils/utils";
 

@@ -1,7 +1,7 @@
 import { useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { JumpToCover } from "@/components/jump-to-cover";
-import { rememberSpotlightPhoto, spotlightStart } from "@/lib/last-spotlight-photo";
+import { rememberSpotlightPhoto, spotlightStart } from "@/utils/last-spotlight-photo";
 import {
   focusIn,
   GRID_HEADER_ZONE,
@@ -11,9 +11,9 @@ import {
   STATS_HEADER_ZONE,
   TIMELINE_HEADER_ZONE,
   UPRIGHT_PHONE_QUERY,
-} from "@/lib/spotlight-zones";
-import { useMediaQuery } from "@/lib/use-media-query";
-import { isNear, useTurn } from "@/lib/use-turn";
+} from "@/utils/spotlight-zones";
+import { useMediaQuery } from "@/utils/use-media-query";
+import { isNear, useTurn } from "@/utils/use-turn";
 import { objectPosition } from "@shared/utils/spotlight-focus";
 import { useSize } from "@shared/utils/use-size";
 import { cn } from "@shared/utils/utils";

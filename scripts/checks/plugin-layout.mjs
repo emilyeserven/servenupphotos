@@ -26,6 +26,8 @@ const PARTS = {
  */
 const HOSTS = {
   "client-pipeline": [...CLIENT, "routes"],
+  // The committed photo data stays in the portfolio (docs/plugin-architecture.md).
+  portfolio: [...CLIENT, "routes", "data"],
 };
 
 /** A plugin's Go part, a Go module rather than a package.json. */

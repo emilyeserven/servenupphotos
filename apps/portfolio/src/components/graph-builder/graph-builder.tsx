@@ -17,8 +17,8 @@ import { PhotoDotsGraph } from "@/components/graph-builder/photo-dots-graph";
 import { PickedPhotos } from "@/components/graph-builder/picked-photos";
 import { ScatterGraph } from "@/components/graph-builder/scatter-graph";
 import { TypeButtons } from "@/components/graph-builder/type-buttons";
-import { photoDots } from "@/lib/graph-photo-dots";
-import { type GraphPick, samePick } from "@/lib/graph-pick";
+import { photoDots } from "@/utils/graph-photo-dots";
+import { type GraphPick, samePick } from "@/utils/graph-pick";
 import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
 import { type ConfigChange } from "@shared/components/graph-builder/graph-controls";
 import {

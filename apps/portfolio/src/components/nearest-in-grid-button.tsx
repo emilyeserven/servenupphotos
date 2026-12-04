@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Crosshair } from "lucide-react";
 import type { LngLatBounds } from "maplibre-gl";
-import { pointText } from "@/lib/distance-sort";
-import { rememberedViewOptions } from "@/lib/view-options";
+import { pointText } from "@/utils/distance-sort";
+import { rememberedViewOptions } from "@/utils/view-options";
 import type { PhotoFilters } from "@shared/utils/photo-filters";
 import { cn } from "@shared/utils/utils";
 

@@ -1,6 +1,6 @@
 import { type MouseEvent, type ReactNode, useState } from "react";
 import { useGraphDisplay } from "@/components/graph-builder/graph-display";
-import { pieLabelPlaces } from "@/lib/pie-label-layout";
+import { pieLabelPlaces } from "@/utils/pie-label-layout";
 import { formatValue, type Measure } from "@shared/utils/graph-data";
 import { useSize } from "@shared/utils/use-size";
 

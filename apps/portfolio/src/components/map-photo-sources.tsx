@@ -1,6 +1,6 @@
 import { Layer, Source } from "@vis.gl/react-maplibre";
-import { SOURCE_ID } from "@/lib/map-country-groups";
-import type { MapPhotos } from "@/lib/map-photos";
+import { SOURCE_ID } from "@/utils/map-country-groups";
+import type { MapPhotos } from "@/utils/map-photos";
 
 /**
  * One of the map's photo sources, which MapLibre groups into clusters. The markers are HTML, drawn

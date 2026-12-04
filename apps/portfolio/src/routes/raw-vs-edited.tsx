@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, SquareSplitHorizontal } from "lucide-react";
 import { SiteHomeLink } from "@/components/site-home-link";
-import { parseShownPhoto, type ShownPhotoSearch } from "@/lib/shown-photo";
+import { parseShownPhoto, type ShownPhotoSearch } from "@/utils/shown-photo";
 import {
   ComparisonModePicker,
   EditComparison,

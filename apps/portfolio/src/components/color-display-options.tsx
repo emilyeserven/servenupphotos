@@ -6,7 +6,7 @@ import {
   type ColorDisplay,
   colorDisplaySearch,
   DEFAULT_COLOR_DISPLAY,
-} from "@/lib/color-display";
+} from "@/utils/color-display";
 
 /** What the Black & white chart's height can stand for, with their labels. */
 const CHART_UPS: [ChartUp, string][] = [

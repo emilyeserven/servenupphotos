@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
-import type { WheelPoint } from "@/lib/color-wheel";
-import { centerOn, type WheelView } from "@/lib/use-wheel-zoom";
+import type { WheelPoint } from "@/utils/color-wheel";
+import { centerOn, type WheelView } from "@/utils/use-wheel-zoom";
 import { cn } from "@shared/utils/utils";
 
 /**

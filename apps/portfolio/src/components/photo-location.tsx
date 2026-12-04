@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { type LocationDetail, locationDetails, locationText } from "@/lib/location-detail";
+import { type LocationDetail, locationDetails, locationText } from "@/utils/location-detail";
 import { useScriptDisplay } from "@shared/components/script-display-provider";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@shared/components/ui/tooltip";
 import type { LocalizedLocation, PhotoLocation as Location } from "@shared/utils/photos";

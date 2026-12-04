@@ -1,7 +1,7 @@
 import { pinStyle, stopAtMarker } from "@/components/map-pin-style";
 import { PhotoThumbnail } from "@/components/photo-thumbnail";
-import type { MapDisplay } from "@/lib/map-display";
-import type { MapSet } from "@/lib/map-photos";
+import type { MapDisplay } from "@/utils/map-display";
+import type { MapSet } from "@/utils/map-photos";
 import { cn } from "@shared/utils/utils";
 
 /** How far the square behind a Photo Set's photo sits up and to the right, in pixels. */

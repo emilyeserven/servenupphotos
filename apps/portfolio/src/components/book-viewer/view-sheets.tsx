@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { PrintedPage } from "@/components/book-viewer/printed-page";
-import type { ViewerView } from "@/lib/book-viewer-views";
-import type { PublishedLook } from "@/lib/published-book-look";
+import type { ViewerView } from "@/utils/book-viewer-views";
+import type { PublishedLook } from "@/utils/published-book-look";
 import { BackCoverPage, FrontCoverPage } from "@shared/components/photo-book/book-cover";
 import { PageSheet } from "@shared/components/photo-book/page-sheet";
 import { type BookPage, pageAspect } from "@shared/utils/photo-book";

@@ -1,7 +1,7 @@
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { useState } from "react";
-import { useLikeComments } from "@/lib/likes";
-import { photoPageUrl } from "@/lib/shown-photo";
+import { useLikeComments } from "@/utils/likes";
+import { photoPageUrl } from "@/utils/shown-photo";
 import { Button } from "@shared/components/ui/button";
 import type { Photo } from "@shared/utils/photos";
 import { CONTROL_FRAME, controlButtonClass } from "@shared/utils/segmented-control";

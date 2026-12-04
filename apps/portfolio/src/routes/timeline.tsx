@@ -12,7 +12,7 @@ import { TimelineDisplayOptions } from "@/components/timeline-display-options";
 import { MonthMaps, TripLinesButton, useMonthTripLines } from "@/components/timeline-month-map";
 import { RouteSketches, TimelineRouteSketch } from "@/components/timeline-route-sketch";
 import { TimelineScrubber } from "@/components/timeline-scrubber";
-import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/lib/shown-photo";
+import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/utils/shown-photo";
 import {
   parseTimelineDisplay,
   resolveTimelineDisplay,
@@ -20,9 +20,9 @@ import {
   timelineDisplaySearch,
   type TimelineDisplay,
   type TimelineDisplaySearch,
-} from "@/lib/timeline-display";
-import { withOldTimelineLinks } from "@/lib/timeline-old-links";
-import { useRememberViewOptions } from "@/lib/view-options";
+} from "@/utils/timeline-display";
+import { withOldTimelineLinks } from "@/utils/timeline-old-links";
+import { useRememberViewOptions } from "@/utils/view-options";
 import { CameraFilterBar } from "@shared/components/camera-filters";
 import { EmptyNote } from "@shared/components/empty-note";
 import { photos as allPhotos } from "@shared/utils/all-photos";

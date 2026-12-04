@@ -16,13 +16,13 @@ import {
   SetSymbol,
   WalkSymbol,
 } from "@/components/map-legend-symbols";
-import type { MapDisplay } from "@/lib/map-display";
-import { type LegendItems, legendItems } from "@/lib/map-legend";
-import type { PlacedPhoto } from "@/lib/map-photos";
-import { splitSets } from "@/lib/map-sets";
-import { type ShownArea, usePlaceArea } from "@/lib/place-areas";
-import { modifierKey } from "@/lib/platform";
-import { useShownTripLines } from "@/lib/trip-lines-map";
+import type { MapDisplay } from "@/utils/map-display";
+import { type LegendItems, legendItems } from "@/utils/map-legend";
+import type { PlacedPhoto } from "@/utils/map-photos";
+import { splitSets } from "@/utils/map-sets";
+import { type ShownArea, usePlaceArea } from "@/utils/place-areas";
+import { modifierKey } from "@/utils/platform";
+import { useShownTripLines } from "@/utils/trip-lines-map";
 import { EmptyNote } from "@shared/components/empty-note";
 import { useIsDark } from "@shared/utils/map-theme";
 import { photoSets } from "@shared/utils/photo-sets";

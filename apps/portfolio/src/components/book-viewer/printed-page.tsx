@@ -1,5 +1,5 @@
 import { BookPhoto } from "@/components/book-viewer/book-photo";
-import type { PublishedLook } from "@/lib/published-book-look";
+import type { PublishedLook } from "@/utils/published-book-look";
 import { PrintedCaption } from "@shared/components/photo-book/caption-lines";
 import { PageLayout } from "@shared/components/photo-book/page-layout";
 import type { PageParts } from "@shared/components/photo-book/page-parts";

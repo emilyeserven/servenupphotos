@@ -1,6 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { Shuffle } from "lucide-react";
-import { DEFAULT_LUCKY_ROWS, type LuckyChoice, LUCKY_ROWS, type LuckyRows } from "@/lib/lucky";
+import { DEFAULT_LUCKY_ROWS, type LuckyChoice, LUCKY_ROWS, type LuckyRows } from "@/utils/lucky";
 import { SELECT_CLASS } from "@shared/utils/segmented-control";
 import { count } from "@shared/utils/words";
 

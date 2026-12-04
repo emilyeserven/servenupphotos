@@ -14,7 +14,7 @@ A photo shows once in a section where it can: a card leaves out the photos alrea
 
 The tags with none under them come after the parent tags as one grid of cards, by name, headed **More tags** when there are parent tags above. Tags without photos are left out, and a loop of parents stops where it comes back round.
 
-> **Frontend analogy:** the page is a static tree render worked out once at build time, like a `useMemo` with no dependencies: `lib/tag-list.ts` walks `ALLTAGS.json` (`utils/groups.ts`) from the top-level tags down, and each card is just a `<Link to="/grid" search={{ tag }}>`.
+> **Frontend analogy:** the page is a static tree render worked out once at build time, like a `useMemo` with no dependencies: `utils/tag-list.ts` walks `ALLTAGS.json` (`utils/groups.ts`) from the top-level tags down, and each card is just a `<Link to="/grid" search={{ tag }}>`.
 
 ## Sorting and top level only
 
@@ -27,4 +27,4 @@ The page works out every order once at build time (`tagSections("name")`, `tagSe
 
 ## Search
 
-The **Search tags…** box beside the buttons narrows the page to the tags with its text in their name or description, ignoring case (`lib/tag-search.ts`). A parent tag that matches keeps its whole section; one that doesn't stays only to head the tags under it that match, without the box of its own photos. In **Top level only**, a top-level tag shows when it or a tag under it matches. With nothing matching, the page says `No tags match "…"`. The search isn't kept in the URL or remembered, unlike the sort and **Top level only**.
+The **Search tags…** box beside the buttons narrows the page to the tags with its text in their name or description, ignoring case (`utils/tag-search.ts`). A parent tag that matches keeps its whole section; one that doesn't stays only to head the tags under it that match, without the box of its own photos. In **Top level only**, a top-level tag shows when it or a tag under it matches. With nothing matching, the page says `No tags match "…"`. The search isn't kept in the URL or remembered, unlike the sort and **Top level only**.

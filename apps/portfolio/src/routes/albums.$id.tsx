@@ -4,9 +4,9 @@ import { AlbumRows } from "@/components/album-rows";
 import { FittedPhoto } from "@/components/fitted-photo";
 import { PhotoLightbox } from "@/components/photo-lightbox";
 import { SiteHomeLink } from "@/components/site-home-link";
-import { albumRows } from "@/lib/album-layout";
-import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/lib/shown-photo";
-import { albumPhotos } from "@/lib/spotlight-zones";
+import { albumRows } from "@/utils/album-layout";
+import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/utils/shown-photo";
+import { albumPhotos } from "@/utils/spotlight-zones";
 import { albums, albumShown, type Group } from "@shared/utils/groups";
 import { count } from "@shared/utils/words";
 

@@ -1,7 +1,7 @@
 import { GalleryVerticalEndIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { PhotoThumbnail } from "@/components/photo-thumbnail";
-import { showablePhoto } from "@/lib/shown-photo";
+import { showablePhoto } from "@/utils/shown-photo";
 import { Button } from "@shared/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@shared/components/ui/tooltip";
 import { type Photo, type PhotoImage } from "@shared/utils/photos";

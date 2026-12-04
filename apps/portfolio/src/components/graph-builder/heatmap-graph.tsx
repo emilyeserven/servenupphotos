@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { useGraphPick } from "@/components/graph-builder/graph-pick-context";
-import type { GraphPick } from "@/lib/graph-pick";
+import type { GraphPick } from "@/utils/graph-pick";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@shared/components/ui/tooltip";
 import {
   formatValue,

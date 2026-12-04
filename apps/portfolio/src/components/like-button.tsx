@@ -1,5 +1,5 @@
 import { HeartIcon, HeartOffIcon } from "lucide-react";
-import { like, unlike, useIsLiked } from "@/lib/likes";
+import { like, unlike, useIsLiked } from "@/utils/likes";
 import { Button } from "@shared/components/ui/button";
 import { cn } from "@shared/utils/utils";
 

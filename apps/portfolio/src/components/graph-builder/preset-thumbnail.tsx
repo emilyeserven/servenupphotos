@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { photoDots } from "@/lib/graph-photo-dots";
+import { photoDots } from "@/utils/graph-photo-dots";
 import {
   barShapes,
   heatmapShapes,
@@ -10,7 +10,7 @@ import {
   THUMB_HEIGHT,
   THUMB_WIDTH,
   type ThumbShape,
-} from "@/lib/graph-thumbnail";
+} from "@/utils/graph-thumbnail";
 import { type GraphConfig, graphData, scatterData, seriesColor } from "@shared/utils/graph-data";
 import type { Photo } from "@shared/utils/photos";
 

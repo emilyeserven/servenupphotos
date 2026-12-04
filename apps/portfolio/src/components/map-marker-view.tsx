@@ -3,11 +3,11 @@ import { type MouseEvent, useEffect, useState } from "react";
 import { MARKER_RING, pinStyle, stopAtMarker } from "@/components/map-pin-style";
 import { SetMarker } from "@/components/map-set-marker";
 import { PhotoThumbnail } from "@/components/photo-thumbnail";
-import type { GroupPhotos, MapDisplay } from "@/lib/map-display";
-import { type MapMarker, photosInCluster } from "@/lib/map-markers";
-import type { MapSet, PlacedPhoto } from "@/lib/map-photos";
-import { modifierKey } from "@/lib/platform";
-import { useTurn } from "@/lib/use-turn";
+import type { GroupPhotos, MapDisplay } from "@/utils/map-display";
+import { type MapMarker, photosInCluster } from "@/utils/map-markers";
+import type { MapSet, PlacedPhoto } from "@/utils/map-photos";
+import { modifierKey } from "@/utils/platform";
+import { useTurn } from "@/utils/use-turn";
 import { cn } from "@shared/utils/utils";
 
 /** A marker for a group of photos, as the map reads it from its source. */
