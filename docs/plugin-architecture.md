@@ -15,6 +15,12 @@ Only the conventions exist so far. No `shared/` or `plugins/` folder has been cr
 
 > **Frontend analogy:** the Go side works like a route manifest where every module is imported eagerly instead of with `React.lazy`, and each module pushes itself into a shared registry when its file runs. The generated plugin list is like `routeTree.gen.ts`: a script writes the one file that names every plugin, so no hand-written host code does.
 
+## UI slots
+
+Plugins add to a host's UI only through slots: places in the host's pages marked `<Slot id="gallery.toolbar" />`, each with a unique ID. A script scans the host for those IDs and writes `src/constants/slots.gen.ts`, a `SlotId` type and list that plugins import, so a plugin naming a slot that doesn't exist fails the typecheck. A plugin's manifest lists the components it adds to each slot, and `<Slot>` lazy-loads those of every switched-on plugin, each in its own error boundary.
+
+> **Frontend analogy:** a slot is a named `children` prop the host leaves open, like a layout's `<Outlet />`, except any number of plugins can fill it and the host never imports them.
+
 ## Where client-side code goes
 
 Client-side code sits beside the routes that use it: a component, util or constant used by one route (and the routes below it) goes in a `-components/`, `-utils/` or `-constants/` folder in that route's folder, raised to the highest parent route that covers every user. Code used across branches of the route tree goes in the plugin's `shared` part (or, in a host, the host's own `src/` folders), and code used by more than one plugin goes in the root `shared/`.

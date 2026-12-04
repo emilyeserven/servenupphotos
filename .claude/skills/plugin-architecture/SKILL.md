@@ -54,6 +54,17 @@ plugins/photo-book/client-pipeline/src/routes/
 
 Routes that hold colocated folders are written as folders (`photo-books/route.tsx`), not flat names (`photo-books.index.tsx`). When code moves up a level, move it in the same pull request that adds its new user.
 
+## UI slots
+
+A plugin adds to a host's UI only through slots. A slot is a place in the host's UI with a unique ID, where plugins' components are drawn.
+
+- The host marks a place with `<Slot id="gallery.toolbar" />`. The ID is a string literal written in the JSX, so it can be found without running the code. IDs are `<page-or-area>.<place>` in kebab-case (`photo.sidebar`, `nav.main`, `settings.sections`) and unique within the host.
+- The list of slot IDs is generated, never written by hand: a script scans the host's `src/` for `<Slot id="…">` and writes `src/constants/slots.gen.ts`, which exports a `SlotId` union type and the `SLOT_IDS` list. It runs with the other generators (`dev`, `build`, `pnpm shot`), and a check fails when the file is out of date or two slots share an ID.
+- A plugin's manifest contributes to slots by ID: `slots: [{ slot: "gallery.toolbar", component: lazy(() => import("./-components/instagram-button")), order: 10 }]`. `slot` is typed `SlotId`, so `pnpm check` fails on a slot that doesn't exist.
+- `<Slot>` draws the components of every switched-on plugin that contributes to it, in `order`, each lazy-loaded inside its own error boundary and `Suspense`, so a failing plugin can't break the page. A slot with no contributions draws nothing.
+- To give plugins a new place, add a `<Slot id>` in the host; never import a plugin component into a host page.
+- `portfolio` and `client-pipeline` each have their own slots and their own `slots.gen.ts`. A plugin part imports the `SlotId` of the host it belongs to.
+
 ## Go folders
 
 Go has its own layout ([go.dev: module layout](https://go.dev/doc/modules/layout)), so a Go part doesn't copy the TypeScript folders:
@@ -78,5 +89,6 @@ If code a host needs is in a plugin, the code belongs in `shared/` (or in the ho
 - [ ] Create `plugins/<plugin-name>/` with only the parts the feature needs, each with the `src/` folders above (or the Go layout).
 - [ ] TypeScript parts: a `package.json` named `@servenup/<plugin-name>-<part>`. The workspace already includes `plugins/*/*`.
 - [ ] Go part: `go.mod`, `plugin.go` registering the plugin, and a line in `go.work`.
+- [ ] Add the plugin's UI through its manifest's `slots`. If no slot fits, add a `<Slot id>` to the host in the same pull request.
 - [ ] Regenerate the hosts' plugin lists, then run `pnpm check` and `go test ./...` from `apps/be-pipeline`.
 - [ ] Add `docs/<plugin-name>.md` (`.claude/rules/docs.md`), and add the plugin's screenshot fixtures.
