@@ -75,6 +75,10 @@ Go has its own layout ([go.dev: module layout](https://go.dev/doc/modules/layout
 - Every Go plugin is built into the binary and registered at startup, whether it's switched on or not. Switching a plugin on or off in the pipeline only lazy-loads its TypeScript; Go code checks whether the plugin is on at runtime (a background job skips its work while it's off). Never use Go's runtime `plugin` package.
 - Add a new Go plugin module to `go.work`.
 
+## Portfolio builds
+
+The portfolio is built in Docker, which copies only the plugins switched on in the pipeline's plugin config. So a portfolio part must build on its own: nothing outside a plugin may import from it, and a host page reaches it only through a slot. Don't make the portfolio build depend on a plugin folder being there.
+
 ## Who may import what
 
 - A host (`apps/*`) imports from `shared/` and from itself. Never from `plugins/`, and never from another host.
