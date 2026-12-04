@@ -7,7 +7,6 @@ import {
   LibraryIcon,
   Link2Icon,
   ListPlusIcon,
-  type LucideIcon,
   PaletteIcon,
   ScissorsIcon,
   ShieldCheckIcon,
@@ -15,6 +14,7 @@ import {
   TextCursorInputIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import type { NavSection } from "#components/section-nav";
 import { BulkTaggingCard } from "#components/bulk-tagging/bulk-tagging-card";
 import { ImageBaseUrlCard } from "#components/image-base-url";
 import { ImageNamesCard } from "#components/image-names-card";
@@ -31,13 +31,7 @@ import { TimezoneShiftCard } from "#components/timezone-shift/timezone-shift-car
 import { r2IsSetUp, type SettingsResponse } from "#queries/settings";
 
 /** One of Update Data's subpages or one of the tag tools: a single bulk change, shown as its card. */
-export interface UpdateDataSection {
-  /** The last part of its URL, such as `image-names` in `/update-data/image-names`. */
-  slug: string;
-  /** Its name in the side navigation, the same as its card's title. */
-  title: string;
-  /** The icon left of its name in the side navigation. */
-  icon: LucideIcon;
+export interface UpdateDataSection extends NavSection {
   /** Draws its card, given the saved settings. */
   render: (settings: SettingsResponse) => ReactNode;
 }

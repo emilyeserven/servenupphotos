@@ -1,13 +1,13 @@
-import { useQueries, useQuery } from "@tanstack/react-query";
 import { Component, type ComponentType, type ReactNode } from "react";
 import type { SlotId } from "#constants/slots.gen";
-import { pluginsQuery } from "#queries/plugins";
-import type { PluginLoader } from "#utils/plugin-manifest";
-import { pluginLoaders } from "#utils/plugins.gen";
+import { usePluginManifests } from "#hooks/use-plugin-manifests";
 import type { PropsOf, SlotProps } from "#utils/slot-props";
 
-/** Keeps a plugin's broken component from taking the host page down with it: it shows nothing. */
-class PluginBoundary extends Component<
+/**
+ * Keeps a plugin's broken component, in a slot or on its Settings page, from taking the host page
+ * down with it: it shows nothing.
+ */
+export class PluginBoundary extends Component<
   { plugin: string; children: ReactNode },
   { failed: boolean }
 > {
@@ -26,28 +26,11 @@ class PluginBoundary extends Component<
   }
 }
 
-/** The IDs of the plugins switched on in Settings that have client code, with their loaders. */
-function useEnabledLoaders(loaders: Record<string, PluginLoader>): [string, PluginLoader][] {
-  const plugins = useQuery({ ...pluginsQuery, enabled: Object.keys(loaders).length > 0 });
-  return (plugins.data?.plugins ?? []).flatMap(({ id, enabled }): [string, PluginLoader][] => {
-    const load = loaders[id];
-    return enabled && load ? [[id, load]] : [];
-  });
-}
-
 /** Every switched-on plugin's components for one slot, as [plugin ID, component] pairs. */
-function useSlotParts<K extends SlotId>(id: K, loaders: Record<string, PluginLoader>) {
-  const enabled = useEnabledLoaders(loaders);
-  const manifests = useQueries({
-    queries: enabled.map(([plugin, load]) => ({
-      queryKey: ["plugin-manifest", plugin],
-      queryFn: async () => (await load()).default,
-      staleTime: Infinity,
-    })),
-  });
-  return manifests.flatMap(({ data }): [string, ComponentType<PropsOf<K>>][] => {
-    const parts = (data?.slots?.[id] ?? []) as ComponentType<PropsOf<K>>[];
-    return parts.map((part) => [data!.id, part]);
+function useSlotParts<K extends SlotId>(id: K) {
+  return usePluginManifests().manifests.flatMap((manifest): [string, ComponentType<PropsOf<K>>][] => {
+    const parts = (manifest.slots?.[id] ?? []) as ComponentType<PropsOf<K>>[];
+    return parts.map((part) => [manifest.id, part]);
   });
 }
 
@@ -59,7 +42,7 @@ function useSlotParts<K extends SlotId>(id: K, loaders: Record<string, PluginLoa
  * in `constants/slots.gen.ts` for plugins to name (`docs/plugin-architecture.md`).
  */
 export function Slot<K extends SlotId>({ id, ...props }: SlotElementProps<K>) {
-  const parts = useSlotParts(id, pluginLoaders);
+  const parts = useSlotParts(id);
   return parts.map(([plugin, part], i) => {
     // Each part takes this slot's props; TypeScript can't follow K through the spread.
     const Part = part as ComponentType<object>;

@@ -1,6 +1,6 @@
 // Package printing registers the Printing plugin: the Print Quality and Print Queue pages
-// (docs/printing.md). Its pages are all in its client-pipeline part and read the photo data the
-// pipeline already serves, so the backend only lists it, for its switch in Settings.
+// (docs/printing.md). Its pages are in its client-pipeline part and read the photo data the
+// pipeline already serves; the backend keeps only its print sizes, edited on its Settings page.
 package printing
 
 import "github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
@@ -16,5 +16,8 @@ func init() {
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,
+		Routes: func(r *plugin.Router, s plugin.Services) {
+			(&server{settings: s.Settings}).addRoutes(r)
+		},
 	})
 }

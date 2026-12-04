@@ -17,7 +17,7 @@ export interface FieldConfig {
 
 /**
  * One Settings card: its fields, its write-only secret and its on-or-off settings. A plugin's card
- * (in the `settings.cards` slot) uses one too, with its own `save`.
+ * (on its own Settings page, from its manifest's `settings`) uses one too, with its own `save`.
  */
 export interface SectionConfig {
   /** The card's name, such as `r2`, unique on the page; a host section is a key of the settings. */

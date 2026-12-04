@@ -1,20 +1,30 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import type { UpdateDataSection } from "#components/update-data/sections";
+import type { LucideIcon } from "lucide-react";
 import { cn } from "#utils/utils";
 
-/** The URL of a page with subpages picked from a side navigation: Update Data. */
-export type SectionsRoute = "/update-data/$section";
+/** The URL of a page with subpages picked from a side navigation: Update Data or Settings. */
+export type SectionsRoute = "/update-data/$section" | "/settings/$section";
+
+/** One subpage in a side navigation. */
+export interface NavSection {
+  /** The last part of its URL, such as `image-names` in `/update-data/image-names`. */
+  slug: string;
+  /** Its name in the side navigation. */
+  title: string;
+  /** The icon left of its name. */
+  icon: LucideIcon;
+}
 
 interface SectionNavProps {
   /** The page's name, such as Update Data, which labels the navigation. */
   name: string;
-  sections: readonly UpdateDataSection[];
+  sections: readonly NavSection[];
   to: SectionsRoute;
   current: string | undefined;
 }
 
 /**
- * A side navigation of subpages, as on Update Data: one link per subpage, its icon left
+ * A side navigation of subpages, as on Update Data and Settings: one link per subpage, its icon left
  * of its name. On a phone it's a dropdown above the card instead, so the card keeps the whole width.
  */
 export function SectionNav({ name, sections, to, current }: SectionNavProps) {

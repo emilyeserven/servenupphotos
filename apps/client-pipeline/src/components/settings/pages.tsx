@@ -1,0 +1,54 @@
+import { AppWindowIcon, CableIcon, PuzzleIcon } from "lucide-react";
+import type { ReactNode } from "react";
+import type { NavSection } from "#components/section-nav";
+import { ChromeExtensionCard } from "#components/settings/chrome-extension-card";
+import { ConnectionCards } from "#components/settings/connection-cards";
+import { PluginsCard } from "#components/settings/plugins-card";
+import { PluginBoundary } from "#components/slot";
+import { usePluginManifests } from "#hooks/use-plugin-manifests";
+
+/** One of Settings' pages, picked from its side navigation. */
+export interface SettingsPage extends NavSection {
+  /** Draws the page's cards. */
+  render: () => ReactNode;
+}
+
+/** The pipeline's own Settings pages, in the order the side navigation lists them. */
+const HOST_PAGES: readonly SettingsPage[] = [
+  { slug: "connections", title: "Connections", icon: CableIcon, render: () => <ConnectionCards /> },
+  { slug: "plugins", title: "Plugins", icon: PuzzleIcon, render: () => <PluginsCard /> },
+  {
+    slug: "chrome-extension",
+    title: "Chrome extension",
+    icon: AppWindowIcon,
+    render: () => <ChromeExtensionCard />,
+  },
+];
+
+/** The Settings page `/settings` opens: Connections. */
+export const FIRST_SETTINGS_PAGE = "connections";
+
+/**
+ * Settings' pages: the pipeline's own, then one for each switched-on plugin with settings (its
+ * manifest's `settings`), at `/settings/<plugin ID>`. `pending` is true while the plugins load.
+ */
+export function useSettingsPages(): { pages: SettingsPage[]; pending: boolean } {
+  const { manifests, pending } = usePluginManifests();
+  const plugins = manifests.flatMap(({ id, settings }): SettingsPage[] => {
+    if (!settings) return [];
+    const Settings = settings.component;
+    return [
+      {
+        slug: id,
+        title: settings.title,
+        icon: settings.icon,
+        render: () => (
+          <PluginBoundary plugin={id}>
+            <Settings />
+          </PluginBoundary>
+        ),
+      },
+    ];
+  });
+  return { pages: [...HOST_PAGES, ...plugins], pending };
+}
