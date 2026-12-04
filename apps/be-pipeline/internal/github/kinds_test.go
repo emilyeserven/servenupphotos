@@ -24,7 +24,7 @@ type testBio struct {
 }
 
 func init() {
-	plugin.Register(plugin.Plugin{ID: "test-bio", DataKinds: []plugin.DataKind{{
+	plugin.Register(plugin.Plugin{ID: "bio", DataKinds: []plugin.DataKind{{
 		Key: "bio", Name: "bio", Folder: "bio", AllFile: "ALLBIO.json",
 		WithoutPhoto: func(entry json.RawMessage, photo plugin.DeletedPhoto) (any, bool) {
 			var bio testBio
@@ -139,5 +139,25 @@ func TestPluginKindSavedThenCommitted(t *testing.T) {
 	}
 	if b, _ := json.Marshal(combined); !strings.Contains(string(b), `"bio":{`) || !strings.Contains(string(b), `"branch":`) {
 		t.Errorf("Combined() as JSON = %s, want the bio kind beside the others", b)
+	}
+}
+
+func TestKindNamedFor(t *testing.T) {
+	cases := []struct {
+		id     string
+		kind   plugin.DataKind
+		expect bool
+	}{
+		{"bio", plugin.DataKind{Folder: "bio", AllFile: "ALLBIO.json"}, true},
+		{"likes", plugin.DataKind{Folder: "likes", AllFile: "LIKES.json"}, true},
+		{"photo-books", plugin.DataKind{Folder: "photo-books-layouts", AllFile: "ALLPHOTOBOOKSLAYOUTS.json"}, true},
+		{"likes", plugin.DataKind{Folder: "viewers", AllFile: "LIKES.json"}, false},
+		{"likes", plugin.DataKind{Folder: "likes", AllFile: "VIEWERS.json"}, false},
+		{"likes", plugin.DataKind{Folder: "likesextra", AllFile: "LIKES.json"}, false},
+	}
+	for _, c := range cases {
+		if got := kindNamedFor(c.id, c.kind); got != c.expect {
+			t.Errorf("kindNamedFor(%q, %s/%s) = %v, want %v", c.id, c.kind.Folder, c.kind.AllFile, got, c.expect)
+		}
 	}
 }

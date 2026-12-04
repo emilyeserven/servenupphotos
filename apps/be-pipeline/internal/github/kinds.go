@@ -71,8 +71,9 @@ func groupKinds() []combinedKind {
 }
 
 // pluginKinds is every registered plugin's data kinds, by plugin ID. It
-// panics on a kind whose key or folder another kind already has, which is a
-// mistake in the plugin, so it shows on the first request.
+// panics on a kind whose key or folder another kind already has, or whose
+// folder and combined file aren't named for its plugin (kindNamedFor), which
+// is a mistake in the plugin, so it shows on the first request.
 func pluginKinds() []combinedKind {
 	var out []combinedKind
 	taken := map[string]bool{}
@@ -85,11 +86,30 @@ func pluginKinds() []combinedKind {
 			if !kindKey.MatchString(k.Key) || taken["key "+k.Key] || taken["folder "+k.Folder] {
 				panic(fmt.Sprintf("plugin %q: data kind %q (folder %q) is already taken, or its key isn't lowercase letters", p.ID, k.Key, k.Folder))
 			}
+			if !kindNamedFor(p.ID, *k) {
+				panic(fmt.Sprintf("plugin %q: data kind %q must be in the folder %q (or %q) with the plugin's name in its combined file, such as %q", p.ID, k.Key, p.ID, p.ID+"-…", "ALL"+pluginFileName(p.ID)+".json"))
+			}
 			taken["key "+k.Key], taken["folder "+k.Folder] = true, true
 			out = append(out, combinedKind{name: k.Key, folder: k.Folder, allFile: k.AllFile, plugin: k})
 		}
 	}
 	return out
+}
+
+// kindNamedFor reports whether a plugin's data kind is named for the plugin,
+// so the photo data shows whose files are whose: its folder is the plugin's ID
+// (or starts with the ID and a hyphen, for a plugin with more than one kind),
+// and its combined file's name has the ID in capitals, such as the Bio
+// plugin's bio/ALLBIO.json or the Likes plugin's likes/LIKES.json.
+func kindNamedFor(id string, k plugin.DataKind) bool {
+	inFolder := k.Folder == id || strings.HasPrefix(k.Folder, id+"-")
+	return inFolder && strings.Contains(k.AllFile, pluginFileName(id))
+}
+
+// pluginFileName is a plugin's ID as its combined files spell it: capitals
+// with no hyphens, such as LIGHTROOMALBUMS for lightroom-albums.
+func pluginFileName(id string) string {
+	return strings.ToUpper(strings.ReplaceAll(id, "-", ""))
 }
 
 // kindKey is a kind's key: lowercase letters, as the snapshot query's
