@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { SocialPhoto } from "@/queries/publish";
-import { instagramShortBy, instagramUrgency, photoProblems } from "@/utils/needs-attention";
+import type { SocialPhoto } from "#queries/publish";
+import { instagramShortBy, instagramUrgency, photoProblems } from "#utils/needs-attention";
 
 test("is high with 5 or more days to schedule and medium with 4 or fewer", () => {
   assert.equal(instagramUrgency(instagramShortBy(0)), "high");

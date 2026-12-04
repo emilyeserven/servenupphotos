@@ -1,22 +1,22 @@
 import { Link } from "@tanstack/react-router";
 import { CalendarCheckIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { useMemo, useState } from "react";
-import { PlannedCaption } from "@/components/instagram-planned/planned-caption";
-import { PlannedPhotoView } from "@/components/instagram-planned/planned-photo";
-import { useMarkScheduled } from "@/components/instagram-planned/use-mark-scheduled";
-import { Slot } from "@/components/slot";
-import { usePostedPhotoFiles } from "@/components/social-post-date-picker";
-import { Button } from "@/components/ui/button";
-import { captionTemplates } from "@/queries/captions";
-import { useCombinedData } from "@/stores/combined-data";
-import { type PlannedPhoto, plannedPhotos, withHashtags } from "@/utils/instagram-planned";
-import { parseHashtags } from "@/utils/social-posts";
-import { EmptyNote } from "@shared/components/empty-note";
-import { defaultCaptionTemplate } from "@shared/utils/caption-place-form";
-import { fillTemplate } from "@shared/utils/caption-place-form";
-import { plainCaption } from "@shared/utils/caption-styles";
-import { captionLists, captionValues } from "@shared/utils/caption-template";
-import { isoDate } from "@shared/utils/dates";
+import { PlannedCaption } from "#components/instagram-planned/planned-caption";
+import { PlannedPhotoView } from "#components/instagram-planned/planned-photo";
+import { useMarkScheduled } from "#components/instagram-planned/use-mark-scheduled";
+import { Slot } from "#components/slot";
+import { usePostedPhotoFiles } from "#components/social-post-date-picker";
+import { Button } from "#components/ui/button";
+import { captionTemplates } from "#queries/captions";
+import { useCombinedData } from "#stores/combined-data";
+import { type PlannedPhoto, plannedPhotos, withHashtags } from "#utils/instagram-planned";
+import { parseHashtags } from "#utils/social-posts";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { defaultCaptionTemplate } from "@servenup/shared/utils/caption-place-form";
+import { fillTemplate } from "@servenup/shared/utils/caption-place-form";
+import { plainCaption } from "@servenup/shared/utils/caption-styles";
+import { captionLists, captionValues } from "@servenup/shared/utils/caption-template";
+import { isoDate } from "@servenup/shared/utils/dates";
 
 /** The planned post's own caption, trimmed, or "" when it has none. */
 function writtenCaption(planned: PlannedPhoto): string {

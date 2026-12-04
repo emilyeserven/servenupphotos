@@ -1,6 +1,6 @@
-import type { SanitizedExif } from "@/queries/exif";
-import type { PhotoGroups } from "@/queries/organize";
-import type { PhotoData } from "@/queries/photos";
+import type { SanitizedExif } from "#queries/exif";
+import type { PhotoGroups } from "#queries/organize";
+import type { PhotoData } from "#queries/photos";
 
 /**
  * The body Save sends for a new photo: its places and its "no GPS on purpose" box, which the Photo

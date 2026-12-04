@@ -1,6 +1,6 @@
-import type { TripVisit } from "@/queries/trip-lines";
-import { type Gap, type GapDraft, withGap } from "@/utils/trip-gaps";
-import { againVisit, firstVisit, offRoute, placedVisit } from "@/utils/trip-visits";
+import type { TripVisit } from "#queries/trip-lines";
+import { type Gap, type GapDraft, withGap } from "#utils/trip-gaps";
+import { againVisit, firstVisit, offRoute, placedVisit } from "#utils/trip-visits";
 
 /** Whether the trip stop is on the route: after a photo, or before the day's first. */
 function onRoute(visit: TripVisit): boolean {

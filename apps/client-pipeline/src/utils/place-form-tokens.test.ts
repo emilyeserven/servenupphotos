@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { formTokens } from "@/utils/place-form-tokens";
+import { formTokens } from "#utils/place-form-tokens";
 
 test("a form is drawn as its text and each placeholder's value, a part in brackets dropped when empty", () => {
   assert.deepEqual(

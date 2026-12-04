@@ -1,5 +1,5 @@
-import { DatePicker } from "@/components/date-picker";
-import { Input } from "@/components/ui/input";
+import { DatePicker } from "#components/date-picker";
+import { Input } from "#components/ui/input";
 
 /** The time a newly picked day starts at, before one is typed. */
 const MIDNIGHT = "00:00:00";

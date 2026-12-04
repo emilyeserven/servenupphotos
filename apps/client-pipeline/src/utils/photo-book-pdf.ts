@@ -1,11 +1,11 @@
-import type { BookPdfProgress } from "@/queries/photo-books";
+import type { BookPdfProgress } from "#queries/photo-books";
 import {
   type BookSize,
   DEFAULT_SIZE,
   type PageSide,
   type PhotoBook,
-} from "@shared/utils/photo-book";
-import { count } from "@shared/utils/words";
+} from "@servenup/shared/utils/photo-book";
+import { count } from "@servenup/shared/utils/words";
 
 /** The ID of the element **Save as PDF** draws the book's pages in. */
 export const PRINT_ROOT_ID = "photo-book-print";

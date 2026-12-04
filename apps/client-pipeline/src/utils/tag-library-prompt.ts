@@ -2,7 +2,7 @@ import type {
   TagLibraryExport,
   TagLibraryFewPhotos,
   TagLibraryPhotoInfo,
-} from "@/queries/tag-library";
+} from "#queries/tag-library";
 
 /**
  * A photo's export with its empty fields left out, and its path and ID, which the LLM names it

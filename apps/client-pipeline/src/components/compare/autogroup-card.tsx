@@ -1,15 +1,15 @@
 import { useId, useMemo, useState } from "react";
-import { CopyPromptButton } from "@/components/bulk-tagging/pick-controls";
-import { PickedThumbnail } from "@/components/bulk-tagging/picked-photos";
-import { AutogroupReview } from "@/components/compare/autogroup-review";
-import { ReadProblems } from "@/components/compare/compare-group-list";
-import { ContactSheetsButton, useContactSheets } from "@/components/contact-sheets-button";
-import { PasteAnswer } from "@/components/paste-answer";
-import { PhotoScopeToggle } from "@/components/photo-scope-toggle";
-import { ReadingNote } from "@/components/query-result";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { useCompareGroups } from "@/hooks/use-compare-groups";
-import { usePastedAnswer } from "@/hooks/use-pasted-answer";
+import { CopyPromptButton } from "#components/bulk-tagging/pick-controls";
+import { PickedThumbnail } from "#components/bulk-tagging/picked-photos";
+import { AutogroupReview } from "#components/compare/autogroup-review";
+import { ReadProblems } from "#components/compare/compare-group-list";
+import { ContactSheetsButton, useContactSheets } from "#components/contact-sheets-button";
+import { PasteAnswer } from "#components/paste-answer";
+import { PhotoScopeToggle } from "#components/photo-scope-toggle";
+import { ReadingNote } from "#components/query-result";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { useCompareGroups } from "#hooks/use-compare-groups";
+import { usePastedAnswer } from "#hooks/use-pasted-answer";
 import {
   type AutogroupAsk,
   type AutogroupOptions,
@@ -18,11 +18,11 @@ import {
   autogroupPrompt,
   autogroupSheetPhotos,
   linkedPhotos,
-} from "@/utils/compare-autogroup";
-import { readAutogroupAnswer } from "@/utils/compare-autogroup-answer";
-import type { ComparePhoto } from "@/utils/compare-groups";
-import { EmptyNote } from "@shared/components/empty-note";
-import { count } from "@shared/utils/words";
+} from "#utils/compare-autogroup";
+import { readAutogroupAnswer } from "#utils/compare-autogroup-answer";
+import type { ComparePhoto } from "#utils/compare-groups";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { count } from "@servenup/shared/utils/words";
 
 /**
  * Autogroup: chooses every photo or only the drafts, copies one prompt linking all their Small

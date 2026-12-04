@@ -1,13 +1,13 @@
-import type { UploadResponse } from "@/queries/upload";
-import { type FaceBox, withFacesMark } from "@/utils/face-boxes";
-import { FACES, ORIGINAL } from "@/utils/photo-fields";
+import type { UploadResponse } from "#queries/upload";
+import { type FaceBox, withFacesMark } from "#utils/face-boxes";
+import { FACES, ORIGINAL } from "#utils/photo-fields";
 import {
   type OriginalCrop,
   type OriginalEntry,
   isPublishedOriginal,
-} from "@shared/utils/unedited-original";
+} from "@servenup/shared/utils/unedited-original";
 
-export type { OriginalCrop, OriginalEntry } from "@shared/utils/unedited-original";
+export type { OriginalCrop, OriginalEntry } from "@servenup/shared/utils/unedited-original";
 
 /** A width and height in pixels. */
 export interface Size {

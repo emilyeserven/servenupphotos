@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ReEditList } from "@/components/re-edit-list";
-import { CardPage } from "@/components/update-data/card-page";
+import { ReEditList } from "#components/re-edit-list";
+import { CardPage } from "#components/update-data/card-page";
 
 export const Route = createFileRoute("/re-edit")({
   component: ReEditPage,

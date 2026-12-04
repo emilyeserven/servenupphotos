@@ -1,4 +1,4 @@
-import { SELECT_CLASS } from "@shared/utils/segmented-control";
+import { SELECT_CLASS } from "@servenup/shared/utils/segmented-control";
 
 interface SourceSelectProps<T extends string> {
   /** The choices, each its value and name, such as Photon. */

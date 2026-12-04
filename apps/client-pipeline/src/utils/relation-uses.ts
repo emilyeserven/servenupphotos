@@ -1,5 +1,5 @@
-import { relationLocalizationId, savedPlaces } from "@shared/utils/place-entries";
-import { textOf } from "@shared/utils/values";
+import { relationLocalizationId, savedPlaces } from "@servenup/shared/utils/place-entries";
+import { textOf } from "@servenup/shared/utils/values";
 
 /** A photo's country and places, as relation words are counted from them. */
 interface RelationPhoto {

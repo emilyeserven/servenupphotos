@@ -1,10 +1,10 @@
 import { CheckIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { selectProblem } from "@/components/gallery/published-file";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { PublishedFile } from "@/queries/photos";
-import { count } from "@shared/utils/words";
+import { selectProblem } from "#components/gallery/published-file";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import type { PublishedFile } from "#queries/photos";
+import { count } from "@servenup/shared/utils/words";
 
 /** What a Gallery card that puts a mark on the chosen photos, or takes it off, says and does. */
 export interface BulkMarkCardProps {

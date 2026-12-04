@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
-import { type SwitchConfig } from "@/components/settings-switch";
-import { GitHubTokenHelp, R2TokenHelp } from "@/components/settings/token-help";
+import { type SwitchConfig } from "#components/settings-switch";
+import { GitHubTokenHelp, R2TokenHelp } from "#components/settings/token-help";
 import {
   type ConnectionTestResult,
   type SettingsBody,
   type SettingsSection,
   testSettings,
-} from "@/queries/settings";
+} from "#queries/settings";
 
 /** One text setting on a Settings card. */
 export interface FieldConfig {

@@ -1,5 +1,5 @@
-import type { LocationOption } from "@shared/utils/filter-options";
-import type { ScriptDisplay } from "@shared/utils/localize";
+import type { LocationOption } from "#utils/filter-options";
+import type { ScriptDisplay } from "#utils/localize";
 
 /** A choice's value as the Places filter keeps it: its key and value, such as "city:Seoul". */
 export function valueOf(option: LocationOption): string {

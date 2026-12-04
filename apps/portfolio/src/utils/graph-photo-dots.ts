@@ -1,4 +1,4 @@
-import { isSplit } from "@/utils/graph-pick";
+import { isSplit } from "#utils/graph-pick";
 import {
   axisRows,
   type GraphConfig,
@@ -7,8 +7,8 @@ import {
   seriesColor,
   splitSeries,
   statById,
-} from "@shared/utils/graph-data";
-import type { Photo } from "@shared/utils/photos";
+} from "@servenup/shared/utils/graph-data";
+import type { Photo } from "@servenup/shared/utils/photos";
 
 /** One photo on a photo dot graph, with its dot's color: its split value's, or the graph's own. */
 export interface PhotoDot {

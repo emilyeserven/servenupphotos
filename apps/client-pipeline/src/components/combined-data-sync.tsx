@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { combinedStatusQuery } from "@/queries/photos";
-import { githubIsSetUp, settingsQuery } from "@/queries/settings";
-import { useCombinedDataStore } from "@/stores/combined-data";
+import { combinedStatusQuery } from "#queries/photos";
+import { githubIsSetUp, settingsQuery } from "#queries/settings";
+import { useCombinedDataStore } from "#stores/combined-data";
 
 /**
  * Checks once, when the app starts, whether ALLPHOTOS.json, ALLALBUMS.json and ALLTAGS.json on the

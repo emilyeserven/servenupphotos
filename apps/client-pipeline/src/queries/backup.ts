@@ -1,5 +1,5 @@
-import { post, requestJson } from "@/queries/request";
-import type { LocalEdit } from "@/stores/local-edits";
+import { post, requestJson } from "#queries/request";
+import type { LocalEdit } from "#stores/local-edits";
 
 /** One data file waiting for Commit: its data as saved, or `deleted` when the change removes it. */
 export interface BackupFile {

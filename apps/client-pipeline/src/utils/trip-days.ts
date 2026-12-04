@@ -1,9 +1,9 @@
-import { isCasual } from "@/utils/drafts";
-import type { CombinedPhoto } from "@/utils/group-photos";
-import { writtenPosition } from "@/utils/place-gps";
-import type { Place } from "@shared/utils/place-entries";
-import { savedPlaces } from "@shared/utils/place-entries";
-import { textOf } from "@shared/utils/values";
+import { isCasual } from "#utils/drafts";
+import type { CombinedPhoto } from "#utils/group-photos";
+import { writtenPosition } from "#utils/place-gps";
+import type { Place } from "@servenup/shared/utils/place-entries";
+import { savedPlaces } from "@servenup/shared/utils/place-entries";
+import { textOf } from "@servenup/shared/utils/values";
 
 /** A photo a trip line can go through: one with an ID, a date and an exact spot. */
 export interface TripPhoto {

@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import { axisStatRows, type GraphConfig, hasYStat, yBuckets } from "@shared/utils/graph-data";
-import { roundSteps } from "@shared/utils/graph-ranges";
-import type { Photo } from "@shared/utils/photos";
-import { SELECT_CLASS } from "@shared/utils/segmented-control";
-import type { StatRow } from "@shared/utils/stat-groups";
+import { axisStatRows, type GraphConfig, hasYStat, yBuckets } from "#utils/graph-data";
+import { roundSteps } from "#utils/graph-ranges";
+import type { Photo } from "#utils/photos";
+import { SELECT_CLASS } from "#utils/segmented-control";
+import type { StatRow } from "#utils/stat-groups";
 
 /** A change to some of the graph's settings. */
 type ConfigChange = (change: Partial<GraphConfig>) => void;

@@ -5,7 +5,7 @@ import {
   rowHeightOf,
   type RowSizes,
   type Shaped,
-} from "@/utils/natural-rows";
+} from "#utils/natural-rows";
 
 /**
  * How much taller than their starting height rows aim to be. The Natural view's rows start at

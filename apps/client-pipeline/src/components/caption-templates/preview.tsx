@@ -1,14 +1,18 @@
 import { useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { CombinedData } from "@/queries/photos";
-import { type CombinedPhoto, photoText } from "@/utils/group-photos";
-import { FILE, TITLE } from "@/utils/photo-fields";
-import { shownPhotos } from "@/utils/place-seeds";
-import { CaptionRuns } from "@shared/components/caption-runs";
-import type { CaptionTemplate } from "@shared/utils/caption-place-form";
-import { fillTemplate, templateValues } from "@shared/utils/caption-place-form";
-import { captionLists, captionValues, unknownPlaceholders } from "@shared/utils/caption-template";
+import { ErrorNote } from "#components/error-note";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import type { CombinedData } from "#queries/photos";
+import { type CombinedPhoto, photoText } from "#utils/group-photos";
+import { FILE, TITLE } from "#utils/photo-fields";
+import { shownPhotos } from "#utils/place-seeds";
+import { CaptionRuns } from "@servenup/shared/components/caption-runs";
+import type { CaptionTemplate } from "@servenup/shared/utils/caption-place-form";
+import { fillTemplate, templateValues } from "@servenup/shared/utils/caption-place-form";
+import {
+  captionLists,
+  captionValues,
+  unknownPlaceholders,
+} from "@servenup/shared/utils/caption-template";
 
 /** A photo's name in the preview's list: its title, or else its file. */
 export function photoLabel(photo: CombinedPhoto, index: number): string {

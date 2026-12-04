@@ -1,8 +1,8 @@
 import { useNavigate } from "@tanstack/react-router";
-import { sortGallery } from "@/components/gallery/gallery-sort";
-import { fileName } from "@/components/gallery/published-file";
-import { FilterToggle, type ToggleChoices } from "@/components/photo-filter-bar";
-import type { InFlightFileRead, PublishedFile } from "@/queries/photos";
+import { sortGallery } from "#components/gallery/gallery-sort";
+import { fileName } from "#components/gallery/published-file";
+import { FilterToggle, type ToggleChoices } from "#components/photo-filter-bar";
+import type { InFlightFileRead, PublishedFile } from "#queries/photos";
 
 /**
  * What the drafts on Photos in Flight are sorted by besides their file name: "taken", when each

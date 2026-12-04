@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { cn } from "@shared/utils/utils";
+import { cn } from "#utils/utils";
 
 /** A range a slider can be set to in one click, from a metadata group such as **Wide angle**. */
 export interface RangePreset {

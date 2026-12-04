@@ -1,9 +1,9 @@
 import { useNavigate } from "@tanstack/react-router";
-import { bySaved, byFileName } from "@/components/draft-sort";
-import { sortGallery } from "@/components/gallery/gallery-sort";
-import { FilterToggle, type ToggleChoices } from "@/components/photo-filter-bar";
-import type { InFlightFileRead } from "@/queries/photos";
-import { savedTitle, untitledFirst } from "@/utils/untitled-photos";
+import { bySaved, byFileName } from "#components/draft-sort";
+import { sortGallery } from "#components/gallery/gallery-sort";
+import { FilterToggle, type ToggleChoices } from "#components/photo-filter-bar";
+import type { InFlightFileRead } from "#queries/photos";
+import { savedTitle, untitledFirst } from "#utils/untitled-photos";
 
 /**
  * What the photos on Photos in Flight are sorted by besides untitled first: "taken", when each

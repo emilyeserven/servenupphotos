@@ -1,4 +1,4 @@
-import { TabsContent, TabsTrigger } from "@/components/ui/tabs";
+import { TabsContent, TabsTrigger } from "@servenup/client-pipeline/src/components/ui/tabs";
 import { InstagramQueue } from "./queue-list";
 
 /** The Queue tab's button on the Instagram page (`?tab=queue`). */

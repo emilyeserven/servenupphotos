@@ -1,4 +1,4 @@
-import type { SpotlightFocus } from "@shared/utils/photos";
+import type { SpotlightFocus } from "#utils/photos";
 
 /** A width and a height in pixels. */
 export interface Size {

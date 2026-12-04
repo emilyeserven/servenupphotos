@@ -6,8 +6,8 @@ import {
   viewerViews,
   viewLabel,
   viewSides,
-} from "@/utils/book-viewer-views";
-import type { BookPage, PhotoBook } from "@shared/utils/photo-book";
+} from "#utils/book-viewer-views";
+import type { BookPage, PhotoBook } from "@servenup/shared/utils/photo-book";
 
 /** A page with one empty photo place. */
 function page(id: string): BookPage {

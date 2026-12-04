@@ -1,6 +1,6 @@
 import { CheckIcon, CopyIcon, ScrollTextIcon } from "lucide-react";
 import { type ReactNode, useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "#components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -8,9 +8,9 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
-import { Textarea } from "@/components/ui/textarea";
-import { copyFromBox, copyText, isTouchOnly, selectAll } from "@/utils/copy-text";
+} from "#components/ui/dialog";
+import { Textarea } from "#components/ui/textarea";
+import { copyFromBox, copyText, isTouchOnly, selectAll } from "#utils/copy-text";
 
 interface CopyTextOptions {
   /** The modal's title when the text is shown, such as "The tag prompt". */

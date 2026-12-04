@@ -1,4 +1,4 @@
-import { photoPageUrl } from "@/utils/shown-photo";
+import { photoPageUrl } from "#utils/shown-photo";
 
 /** The search key that keeps, in a photo's own link, the page it was copied from. */
 const FROM = "from";

@@ -2,6 +2,72 @@
   "name": "@servenup/client-pipeline",
   "private": true,
   "type": "module",
+  "imports": {
+    "#components/*": {
+      "types": [
+        "./src/components/*.ts",
+        "./src/components/*.tsx",
+        "./src/components/*/index.ts",
+        "./src/components/*"
+      ],
+      "default": "./src/components/*"
+    },
+    "#constants/*": {
+      "types": [
+        "./src/constants/*.ts",
+        "./src/constants/*.tsx",
+        "./src/constants/*/index.ts",
+        "./src/constants/*"
+      ],
+      "default": "./src/constants/*"
+    },
+    "#hooks/*": {
+      "types": [
+        "./src/hooks/*.ts",
+        "./src/hooks/*.tsx",
+        "./src/hooks/*/index.ts",
+        "./src/hooks/*"
+      ],
+      "default": "./src/hooks/*"
+    },
+    "#queries/*": {
+      "types": [
+        "./src/queries/*.ts",
+        "./src/queries/*.tsx",
+        "./src/queries/*/index.ts",
+        "./src/queries/*"
+      ],
+      "default": "./src/queries/*"
+    },
+    "#routes/*": {
+      "types": [
+        "./src/routes/*.ts",
+        "./src/routes/*.tsx",
+        "./src/routes/*/index.ts",
+        "./src/routes/*"
+      ],
+      "default": "./src/routes/*"
+    },
+    "#stores/*": {
+      "types": [
+        "./src/stores/*.ts",
+        "./src/stores/*.tsx",
+        "./src/stores/*/index.ts",
+        "./src/stores/*"
+      ],
+      "default": "./src/stores/*"
+    },
+    "#utils/*": {
+      "types": [
+        "./src/utils/*.ts",
+        "./src/utils/*.tsx",
+        "./src/utils/*/index.ts",
+        "./src/utils/*"
+      ],
+      "default": "./src/utils/*"
+    },
+    "#routeTree.gen": "./src/routeTree.gen.ts"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build --logLevel warn",
@@ -14,6 +80,8 @@
     "@fontsource/noto-sans-arabic": "catalog:",
     "@fontsource/noto-sans-jp": "catalog:",
     "@fontsource/noto-sans-kr": "catalog:",
+    "@servenup/photo-data": "workspace:*",
+    "@servenup/post-to-instagram-client-pipeline": "workspace:*",
     "@servenup/shared": "workspace:*",
     "@tanstack/react-form": "1.33.5",
     "@tanstack/react-query": "catalog:",

@@ -1,4 +1,4 @@
-import { cn } from "@/utils/utils";
+import { cn } from "#utils/utils";
 
 /** The kinds a transit hop's lines can be looked up as, by the mode the backend asks for. */
 const LOOKUP_KINDS: { mode: string; label: string }[] = [

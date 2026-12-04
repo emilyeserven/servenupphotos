@@ -1,7 +1,7 @@
-import { CopyTextButton } from "@/components/copy-text";
-import { NoTemplates } from "@/components/generate-caption";
-import { SectionTitle } from "@/components/section-title";
-import { type CaptionTemplate } from "@shared/utils/caption-place-form";
+import { CopyTextButton } from "#components/copy-text";
+import { NoTemplates } from "#components/generate-caption";
+import { SectionTitle } from "#components/section-title";
+import { type CaptionTemplate } from "@servenup/shared/utils/caption-place-form";
 
 interface PlannedCaptionProps {
   caption: string;

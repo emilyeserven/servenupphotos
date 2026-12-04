@@ -1,9 +1,9 @@
 import { mutationOptions } from "@tanstack/react-query";
-import type { BulkTagPhoto } from "@/queries/bulk-tags";
-import { locationChanges } from "@/queries/data";
-import { post } from "@/queries/request";
-import type { PendingSave } from "@/queries/scan-changes";
-import type { PhotoPlace, Place } from "@shared/utils/place-entries";
+import type { BulkTagPhoto } from "#queries/bulk-tags";
+import { locationChanges } from "#queries/data";
+import { post } from "#queries/request";
+import type { PendingSave } from "#queries/scan-changes";
+import type { PhotoPlace, Place } from "@servenup/shared/utils/place-entries";
 
 /** Up to the chosen number of related photos without places: one, then the ones most like it. */
 export interface BulkPlacePick {

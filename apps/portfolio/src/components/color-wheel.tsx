@@ -1,12 +1,12 @@
 import { useMemo } from "react";
-import { PinBoard, type BoardLook } from "@/components/pin-board";
-import type { ColorDisplay } from "@/utils/color-display";
-import { hueAngle, keepInWheel, WHEEL_BACKGROUND, wheelPoint } from "@/utils/color-wheel";
-import { PIN_GAP_PX } from "@/utils/pin-markers";
-import type { ViewportSize } from "@/utils/use-wheel-zoom";
-import { type VividMeasure, vividnessOf } from "@shared/utils/color-sort";
-import type { ColorShare } from "@shared/utils/photo-colors";
-import type { PhotoImage } from "@shared/utils/photos";
+import { PinBoard, type BoardLook } from "#components/pin-board";
+import type { ColorDisplay } from "#utils/color-display";
+import { hueAngle, keepInWheel, WHEEL_BACKGROUND, wheelPoint } from "#utils/color-wheel";
+import { PIN_GAP_PX } from "#utils/pin-markers";
+import type { ViewportSize } from "#utils/use-wheel-zoom";
+import { type VividMeasure, vividnessOf } from "@servenup/shared/utils/color-sort";
+import type { ColorShare } from "@servenup/shared/utils/photo-colors";
+import type { PhotoImage } from "@servenup/shared/utils/photos";
 
 /** A photo the wheel can place: its thumbnail, colors and vividness. */
 interface WheelPhoto {

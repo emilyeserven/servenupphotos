@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { TripVisit } from "@/queries/trip-lines";
+import type { TripVisit } from "#queries/trip-lines";
 import {
   insertChoices,
   insertedVisit,
   stopWay,
   withGapKeepingStops,
   withStopWay,
-} from "@/utils/stop-insert";
-import { type GapDraft, segmentsOf, walkingDraft, withGap } from "@/utils/trip-gaps";
+} from "#utils/stop-insert";
+import { type GapDraft, segmentsOf, walkingDraft, withGap } from "#utils/trip-gaps";
 
 const bottom: TripVisit = { name: "Sanroku", kind: "station", latitude: 1, longitude: 1, after: 1 };
 const top: TripVisit = { name: "Sancho", kind: "station", latitude: 2, longitude: 2, after: 1 };

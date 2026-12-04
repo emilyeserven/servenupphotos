@@ -15,20 +15,20 @@ import {
   TextCursorInputIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import { BulkTaggingCard } from "@/components/bulk-tagging/bulk-tagging-card";
-import { ImageBaseUrlCard } from "@/components/image-base-url";
-import { ImageNamesCard } from "@/components/image-names-card";
-import { LocalizationFillCard } from "@/components/localization-fill/localization-fill-card";
-import { MissingFieldsCard } from "@/components/missing-fields";
-import { PhotoColorsCard } from "@/components/photo-colors-card";
-import { PruneTagsCard } from "@/components/prune-tags/prune-tags-card";
-import { QualityCheckCard } from "@/components/quality-check/quality-check-card";
-import { R2ExifCard } from "@/components/r2-exif/r2-exif-card";
-import { ReapplyOverridesCard } from "@/components/reapply-overrides";
-import { TagDescriptionsCard } from "@/components/tag-descriptions/tag-descriptions-card";
-import { TagLibraryCard } from "@/components/tag-library/tag-library-card";
-import { TimezoneShiftCard } from "@/components/timezone-shift/timezone-shift-card";
-import { r2IsSetUp, type SettingsResponse } from "@/queries/settings";
+import { BulkTaggingCard } from "#components/bulk-tagging/bulk-tagging-card";
+import { ImageBaseUrlCard } from "#components/image-base-url";
+import { ImageNamesCard } from "#components/image-names-card";
+import { LocalizationFillCard } from "#components/localization-fill/localization-fill-card";
+import { MissingFieldsCard } from "#components/missing-fields";
+import { PhotoColorsCard } from "#components/photo-colors-card";
+import { PruneTagsCard } from "#components/prune-tags/prune-tags-card";
+import { QualityCheckCard } from "#components/quality-check/quality-check-card";
+import { R2ExifCard } from "#components/r2-exif/r2-exif-card";
+import { ReapplyOverridesCard } from "#components/reapply-overrides";
+import { TagDescriptionsCard } from "#components/tag-descriptions/tag-descriptions-card";
+import { TagLibraryCard } from "#components/tag-library/tag-library-card";
+import { TimezoneShiftCard } from "#components/timezone-shift/timezone-shift-card";
+import { r2IsSetUp, type SettingsResponse } from "#queries/settings";
 
 /** One of Update Data's subpages or one of the tag tools: a single bulk change, shown as its card. */
 export interface UpdateDataSection {

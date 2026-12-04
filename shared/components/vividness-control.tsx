@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { parseSliderValue, SearchSlider, type SliderRange } from "@shared/components/search-slider";
-import type { VividMeasure } from "@shared/utils/color-sort";
-import { CONTROL_FRAME, controlButtonClass } from "@shared/utils/segmented-control";
+import { parseSliderValue, SearchSlider, type SliderRange } from "#components/search-slider";
+import type { VividMeasure } from "#utils/color-sort";
+import { CONTROL_FRAME, controlButtonClass } from "#utils/segmented-control";
 
 /**
  * The vividness a photo can be asked to have at least, from 0 (any photo) up, in CIELAB chroma:

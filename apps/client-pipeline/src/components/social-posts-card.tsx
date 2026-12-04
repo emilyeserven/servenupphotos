@@ -1,15 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { CalendarIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { type ReactNode, useMemo } from "react";
-import { FieldLabel } from "@/components/field-label";
-import { GenerateCaption } from "@/components/generate-caption";
-import { SocialPostDatePicker, usePostedPhotoFiles } from "@/components/social-post-date-picker";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { usedPostDays } from "@/utils/social-post-dates";
-import { type PostedPhotoFile } from "@/utils/social-post-days";
+import { FieldLabel } from "#components/field-label";
+import { GenerateCaption } from "#components/generate-caption";
+import { SocialPostDatePicker, usePostedPhotoFiles } from "#components/social-post-date-picker";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Input } from "#components/ui/input";
+import { Textarea } from "#components/ui/textarea";
+import { usedPostDays } from "#utils/social-post-dates";
+import { type PostedPhotoFile } from "#utils/social-post-days";
 import {
   type SocialPostDraft,
   newSocialPost,
@@ -18,10 +18,10 @@ import {
   type SocialPostStatus,
   socialPlatforms,
   statusLabels,
-} from "@/utils/social-posts";
-import { cn } from "@/utils/utils";
-import { EmptyNote } from "@shared/components/empty-note";
-import { count } from "@shared/utils/words";
+} from "#utils/social-posts";
+import { cn } from "#utils/utils";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { count } from "@servenup/shared/utils/words";
 
 interface SocialPostsCardProps {
   value: SocialPostDraft[];

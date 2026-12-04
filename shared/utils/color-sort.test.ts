@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { type SortSpec, sortPhotos } from "@shared/utils/color-sort";
-import type { ColorShare } from "@shared/utils/photo-colors";
+import { type SortSpec, sortPhotos } from "#utils/color-sort";
+import type { ColorShare } from "#utils/photo-colors";
 
 /** A photo named id with this palette, largest color first, and vividness. */
 function photo(id: string, palette: ColorShare[], vividness = 0) {

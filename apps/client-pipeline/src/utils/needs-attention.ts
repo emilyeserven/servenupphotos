@@ -1,6 +1,6 @@
-import type { SocialPhoto } from "@/queries/publish";
-import { isCasual } from "@/utils/drafts";
-import { currentData } from "@/utils/social-schedule";
+import type { SocialPhoto } from "#queries/publish";
+import { isCasual } from "#utils/drafts";
+import { currentData } from "#utils/social-schedule";
 
 /** How many days in a row from today should have an Instagram post scheduled on the site, at least. */
 export const INSTAGRAM_DAYS_WANTED = 7;

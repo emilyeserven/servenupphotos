@@ -1,12 +1,12 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { RotateCcwIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import { combinedStatusQuery } from "@/queries/photos";
-import { askFirst } from "@/stores/confirm";
-import { refreshCaptions, typedCaptionCount } from "@/utils/photo-book-captions";
-import type { PhotoBook } from "@shared/utils/photo-book";
-import { count } from "@shared/utils/words";
+import { Button } from "#components/ui/button";
+import { Spinner } from "#components/ui/spinner";
+import { combinedStatusQuery } from "#queries/photos";
+import { askFirst } from "#stores/confirm";
+import { refreshCaptions, typedCaptionCount } from "#utils/photo-book-captions";
+import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import { count } from "@servenup/shared/utils/words";
 
 /**
  * Asks before replacing the typed captions, then reads the changes waiting for Commit from the

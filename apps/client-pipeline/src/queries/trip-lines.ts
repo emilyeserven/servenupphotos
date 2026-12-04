@@ -1,8 +1,8 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
-import { settingMutations } from "@/queries/data-files";
-import type { CombinedData } from "@/queries/photos";
-import { post, requestJson } from "@/queries/request";
-import type { TripLegRide } from "@/queries/trips";
+import { settingMutations } from "#queries/data-files";
+import type { CombinedData } from "#queries/photos";
+import { post, requestJson } from "#queries/request";
+import type { TripLegRide } from "#queries/trips";
 
 /**
  * How a stretch of a day was travelled. A walk is drawn through every photo in it; the others are

@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { InstagramCalendar } from "@/components/instagram-calendar";
-import { Page } from "@/components/page";
-import { QueryResult } from "@/components/query-result";
-import { settingsQuery } from "@/queries/settings";
+import { InstagramCalendar } from "#components/instagram-calendar";
+import { Page } from "#components/page";
+import { QueryResult } from "#components/query-result";
+import { settingsQuery } from "#queries/settings";
 
 /**
  * The Instagram page's search: which tab is open, left out for the Calendar. Besides `feed`, a

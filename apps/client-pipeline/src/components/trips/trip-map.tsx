@@ -8,14 +8,14 @@ import {
 } from "@vis.gl/react-maplibre";
 import { setWorkerUrl } from "maplibre-gl";
 import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
-import { PipelineCoordinatesMenu } from "@/components/map-coordinates";
-import type { Trip } from "@/queries/trips";
+import { PipelineCoordinatesMenu } from "#components/map-coordinates";
+import type { Trip } from "#queries/trips";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { type TripMapDays, tripMapData, tripMapPoints } from "@/utils/trip-map";
-import { weekdayDate } from "@shared/utils/dates";
-import { MAP_STYLES, useIsDark } from "@shared/utils/map-theme";
-import { withLanes } from "@shared/utils/trip-lanes";
-import { tripLineLayers } from "@shared/utils/trip-line-layers";
+import { type TripMapDays, tripMapData, tripMapPoints } from "#utils/trip-map";
+import { weekdayDate } from "@servenup/shared/utils/dates";
+import { MAP_STYLES, useIsDark } from "@servenup/shared/utils/map-theme";
+import { withLanes } from "@servenup/shared/utils/trip-lanes";
+import { tripLineLayers } from "@servenup/shared/utils/trip-line-layers";
 
 setWorkerUrl(maplibreWorkerUrl);
 

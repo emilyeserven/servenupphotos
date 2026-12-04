@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { bookViewerPhotos } from "@/utils/book-viewer-photos";
-import type { ViewerView } from "@/utils/book-viewer-views";
-import type { BookPage } from "@shared/utils/photo-book";
+import { bookViewerPhotos } from "#utils/book-viewer-photos";
+import type { ViewerView } from "#utils/book-viewer-views";
+import type { BookPage } from "@servenup/shared/utils/photo-book";
 
 /** A page placing these photo paths, in this order. */
 function page(id: string, paths: string[]): BookPage {

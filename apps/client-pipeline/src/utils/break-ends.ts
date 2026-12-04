@@ -1,5 +1,5 @@
-import type { TripPoint, TripSegment } from "@/queries/trip-lines";
-import type { Gap, GapDraft } from "@/utils/trip-gaps";
+import type { TripPoint, TripSegment } from "#queries/trip-lines";
+import type { Gap, GapDraft } from "#utils/trip-gaps";
 
 /**
  * Which end of a break a spot is, and the photo it's beside: "break-end:12" is where the line before

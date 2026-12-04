@@ -4,10 +4,10 @@ import {
   type BudgetStatus,
   budgetMeterParts,
   budgetStatus,
-} from "@/utils/photo-book-budget";
-import { cn } from "@/utils/utils";
-import type { PhotoBook } from "@shared/utils/photo-book";
-import { count } from "@shared/utils/words";
+} from "#utils/photo-book-budget";
+import { cn } from "#utils/utils";
+import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import { count } from "@servenup/shared/utils/words";
 
 /** The bar's fill for each state: under the target, at or past it, past the max. */
 const FILL: Record<BudgetStatus["state"], string> = {

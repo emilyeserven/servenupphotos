@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { ConfirmDeleteCard } from "@/components/confirm-delete-card";
-import { type Group, deleteAlbumMutation, groupLabel, organizeQuery } from "@/queries/organize";
-import { photosInFlightQuery, publishedPhotosQuery } from "@/queries/photos";
-import { count } from "@shared/utils/words";
+import { ConfirmDeleteCard } from "#components/confirm-delete-card";
+import { type Group, deleteAlbumMutation, groupLabel, organizeQuery } from "#queries/organize";
+import { photosInFlightQuery, publishedPhotosQuery } from "#queries/photos";
+import { count } from "@servenup/shared/utils/words";
 
 /** Deletes an album, then reads the albums and saved photos again and goes back to the Albums list. */
 function useAlbumDelete() {

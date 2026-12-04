@@ -1,19 +1,19 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { CameraPicker } from "@shared/components/camera-picker";
-import { type OwnFilters, PhotoFilterBar } from "@shared/components/photo-filters";
-import { VisualsPicker } from "@shared/components/visuals-picker";
-import type { BlockerSource } from "@shared/utils/camera-blockers";
+import { CameraPicker } from "#components/camera-picker";
+import { type OwnFilters, PhotoFilterBar } from "#components/photo-filters";
+import { VisualsPicker } from "#components/visuals-picker";
+import type { BlockerSource } from "#utils/camera-blockers";
 import {
   CAMERA_FILTER_KEYS,
   filterByCamera,
   type CameraFilters,
   parseCameraFilters,
-} from "@shared/utils/camera-filters";
-import { COLOR_FILTER_KEYS, colorFilterCount, parseColorFilters } from "@shared/utils/color-search";
-import { filterPhotos, parseFilters } from "@shared/utils/photo-filters";
-import type { Photo } from "@shared/utils/photos";
-import { parseTextSearch, searchPhotos } from "@shared/utils/text-search";
+} from "#utils/camera-filters";
+import { COLOR_FILTER_KEYS, colorFilterCount, parseColorFilters } from "#utils/color-search";
+import { filterPhotos, parseFilters } from "#utils/photo-filters";
+import type { Photo } from "#utils/photos";
+import { parseTextSearch, searchPhotos } from "#utils/text-search";
 
 /** Sets some of the camera filters in the URL, keeping everything else. */
 function useSetCameraFilters() {

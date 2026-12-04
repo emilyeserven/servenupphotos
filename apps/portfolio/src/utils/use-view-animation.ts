@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { WheelView } from "@/utils/use-wheel-zoom";
+import type { WheelView } from "#utils/use-wheel-zoom";
 
 /** How long an animated zoom takes, in milliseconds: slow enough to follow where it's going. */
 const ANIMATION_MS = 700;

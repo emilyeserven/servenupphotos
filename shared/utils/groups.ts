@@ -1,7 +1,7 @@
-import committedAlbums from "@data/albums/ALLALBUMS.json";
-import committedGenres from "@data/genres/ALLGENRES.json";
-import committedTags from "@data/tags/ALLTAGS.json";
-import { localFile } from "@shared/utils/localize";
+import { localFile } from "#utils/localize";
+import committedAlbums from "@servenup/photo-data/albums/ALLALBUMS.json";
+import committedGenres from "@servenup/photo-data/genres/ALLGENRES.json";
+import committedTags from "@servenup/photo-data/tags/ALLTAGS.json";
 
 /** An album, tag or genre from ALLALBUMS.json, ALLTAGS.json or ALLGENRES.json, which photos list by ID. */
 export interface Group {
@@ -85,7 +85,7 @@ function byOrder(a: Group, b: Group): number {
 /** Every album, from ALLALBUMS.json, in the order set on the pipeline's Albums page. */
 export const albums: Group[] = (
   localFile(
-    import.meta.glob<Group[]>("@data/albums/ALLALBUMS.local.json", {
+    import.meta.glob<Group[]>("@servenup/photo-data/albums/ALLALBUMS.local.json", {
       eager: true,
       import: "default",
     }),
@@ -95,7 +95,7 @@ export const albums: Group[] = (
 /** Every tag, from ALLTAGS.json. */
 export const tags: Group[] =
   localFile(
-    import.meta.glob<Group[]>("@data/tags/ALLTAGS.local.json", {
+    import.meta.glob<Group[]>("@servenup/photo-data/tags/ALLTAGS.local.json", {
       eager: true,
       import: "default",
     }),
@@ -107,7 +107,7 @@ export const tags: Group[] =
  */
 export const genres: Group[] = (
   localFile(
-    import.meta.glob<Group[]>("@data/genres/ALLGENRES.local.json", {
+    import.meta.glob<Group[]>("@servenup/photo-data/genres/ALLGENRES.local.json", {
       eager: true,
       import: "default",
     }),

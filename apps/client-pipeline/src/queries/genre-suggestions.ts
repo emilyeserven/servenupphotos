@@ -1,7 +1,7 @@
 import { mutationOptions } from "@tanstack/react-query";
-import type { BulkTagPhoto, BulkTagPhotoPlan } from "@/queries/bulk-tags";
-import { post } from "@/queries/request";
-import type { PendingSave } from "@/queries/scan-changes";
+import type { BulkTagPhoto, BulkTagPhotoPlan } from "#queries/bulk-tags";
+import { post } from "#queries/request";
+import type { PendingSave } from "#queries/scan-changes";
 
 /**
  * Up to the chosen number of photos without genres (or, to reassign, with genres), in file name

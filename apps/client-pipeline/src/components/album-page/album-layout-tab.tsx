@@ -1,8 +1,8 @@
-import { AlbumLayoutCard } from "@/components/album-layout/album-layout-card";
-import { useAlbumPage } from "@/components/album-page/album-page";
-import { byHand } from "@/components/group-detail/photos-card";
-import { Card, CardContent } from "@/components/ui/card";
-import { EmptyNote } from "@shared/components/empty-note";
+import { AlbumLayoutCard } from "#components/album-layout/album-layout-card";
+import { useAlbumPage } from "#components/album-page/album-page";
+import { byHand } from "#components/group-detail/photos-card";
+import { Card, CardContent } from "#components/ui/card";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 /** An album's Layout tab: its covers and the rows the portfolio shows it in. */
 export function AlbumLayoutTab() {

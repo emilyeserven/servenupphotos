@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { alreadyFlagged, flaggedNotes, flaggedReEdit } from "@/utils/quality-flags";
+import { alreadyFlagged, flaggedNotes, flaggedReEdit } from "#utils/quality-flags";
 
 const flag = { reason: "Crop to 16:9", note: "Quality Check (aspect ratio): too tall." };
 

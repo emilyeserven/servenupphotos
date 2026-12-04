@@ -1,7 +1,7 @@
-import { DatePicker } from "@/components/date-picker";
-import type { RuleParams } from "@/components/smart-album/rule-params";
-import { SingleCombobox } from "@/components/ui/single-combobox";
-import { allTimelineLabels, type TimelineLabel } from "@shared/utils/timeline-labels";
+import { DatePicker } from "#components/date-picker";
+import type { RuleParams } from "#components/smart-album/rule-params";
+import { SingleCombobox } from "#components/ui/single-combobox";
+import { allTimelineLabels, type TimelineLabel } from "@servenup/shared/utils/timeline-labels";
 
 /** The text of a rule, or "" when it isn't set. */
 function textRule(value: unknown): string {

@@ -12,8 +12,8 @@ import {
 } from "@tanstack/react-table";
 import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import type { Urgency } from "@/utils/needs-attention";
-import { cn } from "@/utils/utils";
+import type { Urgency } from "#utils/needs-attention";
+import { cn } from "#utils/utils";
 
 /** One row of the Needs attention table: a problem, how urgent it is, how many photos, and where to fix it. */
 export interface AttentionRow {

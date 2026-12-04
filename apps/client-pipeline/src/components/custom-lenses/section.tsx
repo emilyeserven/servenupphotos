@@ -1,17 +1,17 @@
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { LensEditor } from "@/components/custom-lenses/editor";
-import { SectionTitle } from "@/components/section-title";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { type CustomLens, customLenses } from "@/queries/lenses";
-import type { CombinedData } from "@/queries/photos";
-import { useCombinedData } from "@/stores/combined-data";
-import { chosenLens } from "@/utils/custom-lens";
-import type { CombinedPhoto } from "@/utils/group-photos";
-import { shownPhotos } from "@/utils/place-seeds";
-import { cn } from "@/utils/utils";
-import { EmptyNote } from "@shared/components/empty-note";
+import { LensEditor } from "#components/custom-lenses/editor";
+import { SectionTitle } from "#components/section-title";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { type CustomLens, customLenses } from "#queries/lenses";
+import type { CombinedData } from "#queries/photos";
+import { useCombinedData } from "#stores/combined-data";
+import { chosenLens } from "#utils/custom-lens";
+import type { CombinedPhoto } from "#utils/group-photos";
+import { shownPhotos } from "#utils/place-seeds";
+import { cn } from "#utils/utils";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 /**
  * The Lenses tab's custom lenses: lenses the EXIF doesn't name well, such as manual ones, to pick on

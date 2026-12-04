@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { Group, OrganizeResponse } from "@/queries/organize";
-import { matchTags, parseDefinitions } from "@/utils/tag-prompt";
+import type { Group, OrganizeResponse } from "#queries/organize";
+import { matchTags, parseDefinitions } from "#utils/tag-prompt";
 
 test("the LLM's definitions are read by tag ID, with the parent tag a line names", () => {
   const answer = [

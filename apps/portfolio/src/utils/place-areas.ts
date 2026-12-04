@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { placeById } from "@shared/utils/localize";
-import { circleShape } from "@shared/utils/place-circle";
+import { placeById } from "@servenup/shared/utils/localize";
+import { circleShape } from "@servenup/shared/utils/place-circle";
 
 /** A GeoJSON MultiPolygon's coordinates: polygons of rings of [longitude, latitude]. */
 type Shape = [number, number][][][];
@@ -17,7 +17,7 @@ export interface PlaceAreaFeature {
 
 // Each area is its own file, loaded only when the map shows it, so outlines don't weigh on the
 // pages that never draw them.
-const files = import.meta.glob<PlaceAreaFeature>("../data/places/*.geo.json", {
+const files = import.meta.glob<PlaceAreaFeature>("@servenup/photo-data/places/*.geo.json", {
   import: "default",
 });
 

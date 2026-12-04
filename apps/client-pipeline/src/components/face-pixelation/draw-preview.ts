@@ -1,6 +1,6 @@
-import type { Size } from "@/utils/crop";
-import { type FaceBox, type Rect, touchedCells } from "@/utils/face-boxes";
-import { boxCenter, turnedGrid } from "@/utils/face-turn";
+import type { Size } from "#utils/crop";
+import { type FaceBox, type Rect, touchedCells } from "#utils/face-boxes";
+import { boxCenter, turnedGrid } from "#utils/face-turn";
 
 /** The longest edge the preview is drawn at unzoomed; the page shows it smaller, so more is wasted. */
 const PREVIEW_EDGE = 1600;

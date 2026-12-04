@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { TripVisit } from "@/queries/trip-lines";
-import { draftOf, type GapDraft, segmentsOf, walkingDraft, withGap } from "@/utils/trip-gaps";
+import type { TripVisit } from "#queries/trip-lines";
+import { draftOf, type GapDraft, segmentsOf, walkingDraft, withGap } from "#utils/trip-gaps";
 
 /** A station trip stop at x, after photo after (or before the first photo), reached by mode. */
 function station(

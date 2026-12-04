@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import Markdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
-import type { PageParts } from "@shared/components/photo-book/page-parts";
-import type { BookPage, TextSide } from "@shared/utils/photo-book";
-import { textColumns, textPlace } from "@shared/utils/photo-book-text";
-import { sidePhotoColumns } from "@shared/utils/photo-book-text";
-import { cn } from "@shared/utils/utils";
+import type { PageParts } from "#components/photo-book/page-parts";
+import type { BookPage, TextSide } from "#utils/photo-book";
+import { textColumns, textPlace } from "#utils/photo-book-text";
+import { sidePhotoColumns } from "#utils/photo-book-text";
+import { cn } from "#utils/utils";
 
 /** Keeps each line break written. */
 export const MARKDOWN_PLUGINS = [remarkBreaks];

@@ -1,6 +1,6 @@
-import type { GalleryFile, PhotoKind } from "@/components/gallery/gallery-files";
-import type { PhotoSort, SortOrder } from "@/components/gallery/photo-sort";
-import { parseOrder, parseSort } from "@/components/gallery/photo-sort";
+import type { GalleryFile, PhotoKind } from "#components/gallery/gallery-files";
+import type { PhotoSort, SortOrder } from "#components/gallery/photo-sort";
+import { parseOrder, parseSort } from "#components/gallery/photo-sort";
 
 /** The Gallery's search params for which photos it shows, the photo it points to, and its sort. */
 export interface ShowSearch {

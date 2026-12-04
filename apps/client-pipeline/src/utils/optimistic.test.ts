@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { CombinedData } from "@/queries/photos";
-import { GROUP_KINDS, byKind } from "@/utils/data-kinds";
-import { type FileChange, pendingText, summarizeChanges, withChanges } from "@/utils/optimistic";
+import type { CombinedData } from "#queries/photos";
+import { GROUP_KINDS, byKind } from "#utils/data-kinds";
+import { type FileChange, pendingText, summarizeChanges, withChanges } from "#utils/optimistic";
 
 const photoAdded: FileChange = { kind: "photos", path: "a.json", after: { title: "A" } };
 const photoEdited: FileChange = {

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SharedLikesPage } from "@/components/shared-likes/page";
+import { SharedLikesPage } from "#components/shared-likes/page";
 
 /**
  * Shared Likes' search: the people whose Like lists are left out (`skip`), the fewest lists a photo

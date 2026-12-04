@@ -1,4 +1,4 @@
-import type { MapDownload, MapLoadStep } from "@/queries/transit";
+import type { MapDownload, MapLoadStep } from "#queries/transit";
 
 /** What a map being loaded is doing, such as "Downloading OpenStreetMap's bus map of South Korea". */
 export function downloadTitle({ map, step }: Pick<MapDownload, "map" | "step">): string {

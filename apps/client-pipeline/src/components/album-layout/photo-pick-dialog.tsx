@@ -1,8 +1,8 @@
 import { CheckIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { LayoutThumbnail } from "@/components/album-layout/layout-photo";
-import { photoName } from "@/components/group-photo-grid";
-import { Button } from "@/components/ui/button";
+import { LayoutThumbnail } from "#components/album-layout/layout-photo";
+import { photoName } from "#components/group-photo-grid";
+import { Button } from "#components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -11,11 +11,11 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import { photoId } from "@/utils/album-photo-order";
-import type { CombinedPhoto } from "@/utils/group-photos";
-import { cn } from "@/utils/utils";
-import { count } from "@shared/utils/words";
+} from "#components/ui/dialog";
+import { photoId } from "#utils/album-photo-order";
+import type { CombinedPhoto } from "#utils/group-photos";
+import { cn } from "#utils/utils";
+import { count } from "@servenup/shared/utils/words";
 
 interface PhotoPickDialogProps {
   /** The button's text, such as "Add photos". */

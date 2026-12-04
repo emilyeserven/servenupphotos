@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { Place } from "@shared/utils/place-entries";
+import type { Place } from "#utils/place-entries";
 import {
   ancestors,
   isLocalized,
@@ -10,7 +10,7 @@ import {
   specificFirst,
   unrelatedPair,
   withParent,
-} from "@shared/utils/place-hierarchy";
+} from "#utils/place-hierarchy";
 
 /** A place with only the fields these tests read. */
 function place(id: string, fields: Partial<Place> = {}): Place {

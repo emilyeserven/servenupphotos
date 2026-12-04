@@ -1,15 +1,15 @@
 import { useMutation } from "@tanstack/react-query";
-import { ErrorNote } from "@/components/error-note";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
+import { ErrorNote } from "#components/error-note";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Spinner } from "#components/ui/spinner";
 import {
   type OrganizeResponse,
   groupLabel,
   normalizeTagNamesMutation,
   unnormalizedTags,
-} from "@/queries/organize";
-import { count } from "@shared/utils/words";
+} from "#queries/organize";
+import { count } from "@servenup/shared/utils/words";
 
 interface TagNamesCardProps {
   /** Every album and tag; undefined until it's read. */

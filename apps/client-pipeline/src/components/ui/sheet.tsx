@@ -1,8 +1,8 @@
 import { XIcon } from "lucide-react";
 import { Dialog as SheetPrimitive } from "radix-ui";
 import * as React from "react";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/utils/utils";
+import { Button } from "#components/ui/button";
+import { cn } from "#utils/utils";
 
 function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />;

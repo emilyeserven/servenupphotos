@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { isoDate, parseIsoDate, shortDate, weekdayDate } from "@shared/utils/dates";
+import { isoDate, parseIsoDate, shortDate, weekdayDate } from "#utils/dates";
 
 test("writes a day with zero-padded parts and reads it back at local midnight", () => {
   assert.equal(isoDate(new Date(2026, 0, 5)), "2026-01-05");

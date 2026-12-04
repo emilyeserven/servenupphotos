@@ -1,9 +1,9 @@
 import { ListFilter } from "lucide-react";
 import type { ReactNode } from "react";
-import { ClearableTrigger, TriggerArrows } from "@shared/components/clearable-trigger";
-import { FilterCount } from "@shared/components/filter-count";
-import { Button } from "@shared/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@shared/components/ui/popover";
+import { ClearableTrigger, TriggerArrows } from "#components/clearable-trigger";
+import { FilterCount } from "#components/filter-count";
+import { Button } from "#components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "#components/ui/popover";
 
 /**
  * A **More filters** button that opens the filters it holds in a popup, such as the map's **Groups**

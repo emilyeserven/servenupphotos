@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
-import { mapPreviewPages } from "./map-preview/pages.ts";
+import { mapPreviewPages } from "#map-preview/pages.ts";
 import { photoPreviewPages } from "./photo-previews.ts";
 import { privatePhotoNotes, shownOriginals } from "./private-notes.ts";
 import { publishedBooksPlugin } from "./published-books-plugin.ts";
@@ -68,11 +68,9 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      "@": path.resolve(import.meta.dirname, "./src"),
-      // Code both apps use (.claude/skills/plugin-architecture/SKILL.md), and the committed photo
-      // data it reads, which every package may import.
-      "@shared": path.resolve(import.meta.dirname, "../../shared"),
-      "@data": path.resolve(import.meta.dirname, "./src/data"),
+      // The committed photo data, a package of its own (@servenup/photo-data). An alias too, because
+      // Vite's import.meta.glob takes only paths and aliases, not package names.
+      "@servenup/photo-data": path.resolve(import.meta.dirname, "./src/data"),
     },
     // shared/'s files take these from this app, so there's one React and one router.
     dedupe: [

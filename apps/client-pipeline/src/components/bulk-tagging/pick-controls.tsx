@@ -1,9 +1,9 @@
 import { type UseMutationOptions, useMutation } from "@tanstack/react-query";
 import { useState } from "react";
-import { PickCount, bulkTagCount } from "@/components/bulk-tagging/pick-count";
-import { CopyTextButton } from "@/components/copy-text";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
+import { PickCount, bulkTagCount } from "#components/bulk-tagging/pick-count";
+import { CopyTextButton } from "#components/copy-text";
+import { Button } from "#components/ui/button";
+import { Spinner } from "#components/ui/spinner";
 
 interface PickButtonsProps {
   /** Whether photos have been picked already, so the next pick leaves them out. */

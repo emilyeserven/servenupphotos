@@ -4,8 +4,8 @@ import {
   type ShiftZones,
   clockFromPhoto,
   photoZone,
-} from "@/utils/timezone-shift";
-import type { DayPhoto } from "@/utils/timezone-shift-plan";
+} from "#utils/timezone-shift";
+import type { DayPhoto } from "#utils/timezone-shift-plan";
 
 /**
  * What the camera's clock was set to that session: the start or end timezone, another one, or not

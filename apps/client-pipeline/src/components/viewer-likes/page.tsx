@@ -1,17 +1,17 @@
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { GitHubGate } from "@/components/organize-page";
-import { Page } from "@/components/page";
-import { QueryResult } from "@/components/query-result";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ViewerImporter } from "@/components/viewer-likes/importer";
-import { MostLiked, photoTitles } from "@/components/viewer-likes/most-liked";
-import type { CombinedData } from "@/queries/photos";
-import { type ViewerLikes, viewerLikes, importedText } from "@/queries/viewer-likes";
-import { useCombinedData } from "@/stores/combined-data";
-import { cn } from "@/utils/utils";
-import { EmptyNote } from "@shared/components/empty-note";
+import { GitHubGate } from "#components/organize-page";
+import { Page } from "#components/page";
+import { QueryResult } from "#components/query-result";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { ViewerImporter } from "#components/viewer-likes/importer";
+import { MostLiked, photoTitles } from "#components/viewer-likes/most-liked";
+import type { CombinedData } from "#queries/photos";
+import { type ViewerLikes, viewerLikes, importedText } from "#queries/viewer-likes";
+import { useCombinedData } from "#stores/combined-data";
+import { cn } from "#utils/utils";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 /** The User Likes page: the lists of liked photos people sent from the portfolio's My Likes page. */
 export function ViewerLikesPage() {

@@ -2,13 +2,13 @@ import { type UseQueryResult, useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { CircleAlertIcon, TriangleAlertIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { JsonCodeBlock } from "@/components/json-code-block";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
-import { type AllPhotosCheck, type PhotoIdentity, pullRequestCheckQuery } from "@/queries/photos";
-import { useCombinedData } from "@/stores/combined-data";
-import { allPhotosCheck } from "@/utils/combined";
-import { isObject } from "@shared/utils/values";
+import { JsonCodeBlock } from "#components/json-code-block";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Spinner } from "#components/ui/spinner";
+import { type AllPhotosCheck, type PhotoIdentity, pullRequestCheckQuery } from "#queries/photos";
+import { useCombinedData } from "#stores/combined-data";
+import { allPhotosCheck } from "#utils/combined";
+import { isObject } from "@servenup/shared/utils/values";
 
 interface AllPhotosGateProps {
   /** The analyzed photo, or null when its EXIF couldn't be read and it can't be checked. */

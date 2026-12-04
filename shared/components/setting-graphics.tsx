@@ -1,6 +1,6 @@
 import { type ReactNode, useId } from "react";
-import { MotionGraphic } from "@shared/components/motion-graphic";
-import type { RangeKey } from "@shared/utils/camera-filters";
+import { MotionGraphic } from "#components/motion-graphic";
+import type { RangeKey } from "#utils/camera-filters";
 import {
   apertureOpening,
   backgroundBlur,
@@ -8,7 +8,7 @@ import {
   grainCount,
   SETTING_NOTES,
   viewAngle,
-} from "@shared/utils/setting-scales";
+} from "#utils/setting-scales";
 
 /** The size every setting graphic is drawn at. */
 const WIDTH = 56;

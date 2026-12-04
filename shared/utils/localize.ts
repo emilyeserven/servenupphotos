@@ -1,6 +1,6 @@
-import committedLocalizations from "@data/localizations/LOCALIZATIONS.json";
-import committedPlaces from "@data/places/PLACES.json";
-import { textOf } from "@shared/utils/values";
+import { textOf } from "#utils/values";
+import committedLocalizations from "@servenup/photo-data/localizations/LOCALIZATIONS.json";
+import committedPlaces from "@servenup/photo-data/places/PLACES.json";
 
 /**
  * How place, city and country names are written: as named in English, romanized, as they're said
@@ -72,7 +72,7 @@ export function localFile<T>(files: Record<string, T[]>): T[] | undefined {
 // when they're missing.
 const places: Place[] =
   localFile(
-    import.meta.glob<Place[]>("@data/places/PLACES.local.json", {
+    import.meta.glob<Place[]>("@servenup/photo-data/places/PLACES.local.json", {
       eager: true,
       import: "default",
     }),
@@ -80,10 +80,13 @@ const places: Place[] =
 
 const localizations: Localization[] =
   localFile(
-    import.meta.glob<Localization[]>("@data/localizations/LOCALIZATIONS.local.json", {
-      eager: true,
-      import: "default",
-    }),
+    import.meta.glob<Localization[]>(
+      "@servenup/photo-data/localizations/LOCALIZATIONS.local.json",
+      {
+        eager: true,
+        import: "default",
+      },
+    ),
   ) ?? (committedLocalizations as Localization[]);
 
 /** The place with the ID, from PLACES.json. */

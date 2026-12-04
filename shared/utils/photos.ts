@@ -1,6 +1,6 @@
-import type { Group } from "@shared/utils/groups";
-import type { BookRef } from "@shared/utils/in-book";
-import type { Liker } from "@shared/utils/liked-by";
+import type { Group } from "#utils/groups";
+import type { BookRef } from "#utils/in-book";
+import type { Liker } from "#utils/liked-by";
 import {
   type ColorShare,
   type PhotoColorData,
@@ -10,10 +10,10 @@ import {
   photoLightness,
   photoPeakVividness,
   photoVividness,
-} from "@shared/utils/photo-colors";
-import { parseAddedDate, parseCreateDate } from "@shared/utils/photo-dates";
-import { photoPosition } from "@shared/utils/photo-gps";
-import { parseImage, type PhotoImage, type PhotoImages } from "@shared/utils/photo-image";
+} from "#utils/photo-colors";
+import { parseAddedDate, parseCreateDate } from "#utils/photo-dates";
+import { photoPosition } from "#utils/photo-gps";
+import { parseImage, type PhotoImage, type PhotoImages } from "#utils/photo-image";
 import {
   custom,
   type LocalizedLocation,
@@ -21,23 +21,15 @@ import {
   type PhotoPlaces,
   photoLocation,
   withCityCountries,
-} from "@shared/utils/photo-places";
-import { type CameraSettings, cameraSettings } from "@shared/utils/photo-settings";
-import { relatedPhotos, type RelatedPhoto } from "@shared/utils/related-photos";
-import { withSmartAlbums } from "@shared/utils/smart-albums";
-import type { TimelineLabel } from "@shared/utils/timeline-labels";
-import {
-  type OriginalCrop,
-  type OriginalEntry,
-  publicOriginal,
-} from "@shared/utils/unedited-original";
+} from "#utils/photo-places";
+import { type CameraSettings, cameraSettings } from "#utils/photo-settings";
+import { relatedPhotos, type RelatedPhoto } from "#utils/related-photos";
+import { withSmartAlbums } from "#utils/smart-albums";
+import type { TimelineLabel } from "#utils/timeline-labels";
+import { type OriginalCrop, type OriginalEntry, publicOriginal } from "#utils/unedited-original";
 
-export type { PhotoImage } from "@shared/utils/photo-image";
-export type {
-  LocalizedLocation,
-  PhotoLocation,
-  PhotoLocationParts,
-} from "@shared/utils/photo-places";
+export type { PhotoImage } from "#utils/photo-image";
+export type { LocalizedLocation, PhotoLocation, PhotoLocationParts } from "#utils/photo-places";
 
 export interface Photo {
   /**

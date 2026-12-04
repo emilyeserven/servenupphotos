@@ -4,9 +4,9 @@ import type {
   TagLibraryFewPhotos,
   TagLibraryPhotoInfo,
   TagLibraryTag,
-} from "@/queries/tag-library";
-import { fewPhotosLine, tagLibraryPrompt } from "@/utils/tag-library-prompt";
-import { count } from "@shared/utils/words";
+} from "#queries/tag-library";
+import { fewPhotosLine, tagLibraryPrompt } from "#utils/tag-library-prompt";
+import { count } from "@servenup/shared/utils/words";
 
 /** A tag with fewer photos than a tag should have, with what the Small Tags page shows of it. */
 export interface SmallTag extends TagLibraryTag {

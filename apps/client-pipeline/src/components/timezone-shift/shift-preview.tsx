@@ -7,12 +7,12 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { readableDate } from "@/utils/photo-date";
-import { dayOf, readableDay, readableShift } from "@/utils/timezone-shift";
-import { type PlannedShift, type TripLineEffect, movesDay } from "@/utils/timezone-shift-plan";
-import { cn } from "@/utils/utils";
-import { count } from "@shared/utils/words";
+} from "#components/ui/table";
+import { readableDate } from "#utils/photo-date";
+import { dayOf, readableDay, readableShift } from "#utils/timezone-shift";
+import { type PlannedShift, type TripLineEffect, movesDay } from "#utils/timezone-shift-plan";
+import { cn } from "#utils/utils";
+import { count } from "@servenup/shared/utils/words";
 
 interface ShiftPreviewProps {
   plans: PlannedShift[];

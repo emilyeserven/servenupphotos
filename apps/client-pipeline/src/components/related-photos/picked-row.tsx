@@ -1,11 +1,11 @@
 import { XIcon } from "lucide-react";
-import { MoveArrows } from "@/components/move-arrows";
-import { MAX_PICK_NOTE, type Pick } from "@/components/related-photos/picks";
-import { type SavedPhoto, SavedPhotoSquare } from "@/components/saved-photo-picker";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { moved } from "@/utils/album-photo-order";
-import { EmptyNote } from "@shared/components/empty-note";
+import { MoveArrows } from "#components/move-arrows";
+import { MAX_PICK_NOTE, type Pick } from "#components/related-photos/picks";
+import { type SavedPhoto, SavedPhotoSquare } from "#components/saved-photo-picker";
+import { Button } from "#components/ui/button";
+import { Textarea } from "#components/ui/textarea";
+import { moved } from "#utils/album-photo-order";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 interface PickedRowProps {
   picks: Pick[];

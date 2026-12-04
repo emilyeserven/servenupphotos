@@ -1,6 +1,6 @@
 import { ImagesIcon } from "lucide-react";
 import { useState } from "react";
-import { cn } from "@/utils/utils";
+import { cn } from "#utils/utils";
 
 interface DropZoneProps {
   /** Called with the photos chosen or dropped, in their order. */

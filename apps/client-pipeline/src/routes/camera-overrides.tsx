@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CameraOverridesPage } from "@/components/camera-overrides/page";
+import { CameraOverridesPage } from "#components/camera-overrides/page";
 
 /** The Camera Overrides page's search: `tab`, the Lenses tab when it's "lenses". */
 interface CameraOverridesSearch {

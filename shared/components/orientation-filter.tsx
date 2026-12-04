@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
-import { ORIENTATIONS, type Orientation } from "@shared/utils/orientation";
-import { cn } from "@shared/utils/utils";
+import { ORIENTATIONS, type Orientation } from "#utils/orientation";
+import { cn } from "#utils/utils";
 
 /** A frame's size in the shape's 32 × 32 drawing, centered in it. */
 interface Frame {

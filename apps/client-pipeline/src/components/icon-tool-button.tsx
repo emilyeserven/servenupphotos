@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
-import { Button } from "@/components/ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { cn } from "@/utils/utils";
+import { Button } from "#components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "#components/ui/tooltip";
+import { cn } from "#utils/utils";
 
 interface IconToolButtonProps extends Omit<ComponentProps<typeof Button>, "children" | "size"> {
   /** The button's name, read out by screen readers and shown on hover, such as "Compare". */

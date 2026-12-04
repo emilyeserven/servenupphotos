@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { GitHubGate } from "@/components/organize-page";
-import { Page } from "@/components/page";
-import { PrintQuality } from "@/components/printing/print-quality-page";
+import { GitHubGate } from "#components/organize-page";
+import { Page } from "#components/page";
+import { PrintQuality } from "#components/printing/print-quality-page";
 
 /** The Print Quality page's search: the photo being checked, by its file name. */
 interface PrintingSearch {

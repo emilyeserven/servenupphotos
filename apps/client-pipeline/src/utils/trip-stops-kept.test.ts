@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { TripSegment, TripVisit } from "@/queries/trip-lines";
-import { withStopVias } from "@/utils/trip-stops-kept";
+import type { TripSegment, TripVisit } from "#queries/trip-lines";
+import { withStopVias } from "#utils/trip-stops-kept";
 
 /** A trip stop after photo `after`. */
 function visit(after: number | undefined): TripVisit {

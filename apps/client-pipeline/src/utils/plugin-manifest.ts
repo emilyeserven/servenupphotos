@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
-import type { SlotId } from "@/constants/slots.gen";
-import type { PropsOf } from "@/utils/slot-props";
+import type { SlotId } from "#constants/slots.gen";
+import type { PropsOf } from "#utils/slot-props";
 
 /**
  * What a plugin's client-pipeline part adds to the pipeline, exported as the default of its

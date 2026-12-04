@@ -1,14 +1,14 @@
 import { CartesianGrid, Cell, Scatter, ScatterChart, XAxis, YAxis, ZAxis } from "recharts";
-import { hovered, shortLabel, TOOLTIP_CLASS } from "@/components/graph-builder/graph-parts";
-import { useGraphPick } from "@/components/graph-builder/graph-pick-context";
-import { ChartContainer, ChartTooltip } from "@/components/ui/chart";
-import type { GraphPick } from "@/utils/graph-pick";
+import { hovered, shortLabel, TOOLTIP_CLASS } from "#components/graph-builder/graph-parts";
+import { useGraphPick } from "#components/graph-builder/graph-pick-context";
+import { ChartContainer, ChartTooltip } from "#components/ui/chart";
+import type { GraphPick } from "#utils/graph-pick";
 import {
   formatValue,
   type Measure,
   type ScatterData,
   type ScatterPoint,
-} from "@shared/utils/graph-data";
+} from "@servenup/shared/utils/graph-data";
 
 /** The places of an axis's values, 0 up, for its ticks. */
 function places(labels: string[]): number[] {

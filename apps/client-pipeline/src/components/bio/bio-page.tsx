@@ -1,17 +1,17 @@
 import { useMemo, useState } from "react";
-import { MarkdownField } from "@/components/album-layout/markdown-field";
-import { BIO_PHOTO_DRAG_TYPE, type BioPhotoActions, BioPhotos } from "@/components/bio/bio-photos";
-import { PortraitUpload } from "@/components/bio/portrait-upload";
-import { PhotoDrawerToggle } from "@/components/instagram-picker/photo-drawer";
-import { PhotoDrawerPanel } from "@/components/photo-drawer-panel";
-import { DecidedPhotoFiles } from "@/components/photo-files";
-import { QueryResult } from "@/components/query-result";
-import { SaveState } from "@/components/save-state";
-import { SectionTitle } from "@/components/section-title";
-import { useDelayedDraft } from "@/hooks/use-delayed-draft";
-import { bioFile, saveBioMutation } from "@/queries/bio";
-import type { SocialPhoto } from "@/queries/publish";
-import { useCombinedData } from "@/stores/combined-data";
+import { MarkdownField } from "#components/album-layout/markdown-field";
+import { BIO_PHOTO_DRAG_TYPE, type BioPhotoActions, BioPhotos } from "#components/bio/bio-photos";
+import { PortraitUpload } from "#components/bio/portrait-upload";
+import { PhotoDrawerToggle } from "#components/instagram-picker/photo-drawer";
+import { PhotoDrawerPanel } from "#components/photo-drawer-panel";
+import { DecidedPhotoFiles } from "#components/photo-files";
+import { QueryResult } from "#components/query-result";
+import { SaveState } from "#components/save-state";
+import { SectionTitle } from "#components/section-title";
+import { useDelayedDraft } from "#hooks/use-delayed-draft";
+import { bioFile, saveBioMutation } from "#queries/bio";
+import type { SocialPhoto } from "#queries/publish";
+import { useCombinedData } from "#stores/combined-data";
 import {
   type Bio,
   addPortrait,
@@ -21,7 +21,7 @@ import {
   setPortraitAlt,
   setText,
   sitePhotosIn,
-} from "@/utils/bio";
+} from "#utils/bio";
 
 /** What the photo drawer says beside the bio. */
 const BIO_DRAWER_WORDS = {

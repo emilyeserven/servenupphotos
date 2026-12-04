@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { publishedBookFiles } from "@/utils/published-book-files";
+import { publishedBookFiles } from "#utils/published-book-files";
 
 const slot = (photo: string) => ({ photo, caption: null });
 

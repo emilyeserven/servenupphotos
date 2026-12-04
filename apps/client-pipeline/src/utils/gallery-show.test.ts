@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { PhotoKind } from "@/components/gallery/gallery-files";
-import { applyShow, parseShowSearch, showChanged } from "@/utils/gallery-show";
+import type { PhotoKind } from "#components/gallery/gallery-files";
+import { applyShow, parseShowSearch, showChanged } from "#utils/gallery-show";
 
 const files: { path: string; kind: PhotoKind }[] = [
   { path: "a.json", kind: "published" },

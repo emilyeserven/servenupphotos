@@ -1,7 +1,7 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { Slot } from "@/components/slot";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Slot } from "#components/slot";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "#components/ui/tabs";
 
 interface ScheduleTabsProps {
   /** The Calendar tab: the calendar of the coming weeks and its Instagram posts. */

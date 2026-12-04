@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { TripTransitLine } from "@/queries/trip-lines";
-import { isRopewayPick, ropewayPick, withRopeway, withRopewayEnd } from "@/utils/ropeway-ends";
-import { draftOf, type GapDraft, segmentsOf, walkingDraft, withGap } from "@/utils/trip-gaps";
+import type { TripTransitLine } from "#queries/trip-lines";
+import { isRopewayPick, ropewayPick, withRopeway, withRopewayEnd } from "#utils/ropeway-ends";
+import { draftOf, type GapDraft, segmentsOf, walkingDraft, withGap } from "#utils/trip-gaps";
 
 const shinKobe: TripTransitLine = { id: 0, name: "Shin-Kobe Ropeway", source: "named" };
 const spots = new Map([

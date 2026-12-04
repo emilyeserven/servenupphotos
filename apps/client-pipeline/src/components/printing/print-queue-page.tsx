@@ -1,18 +1,18 @@
-import { bookAlbums } from "@/components/photo-book/album-photos";
-import { AlbumSelect } from "@/components/photo-book/album-select";
-import { MinPpiField } from "@/components/printing/min-ppi-field";
-import { PrintSizePicker } from "@/components/printing/print-size-picker";
-import { QueueCard } from "@/components/printing/queue-card";
-import { queuePhotos } from "@/components/printing/queue-photos";
-import { QueryResult } from "@/components/query-result";
-import { Card, CardContent } from "@/components/ui/card";
-import type { CombinedData } from "@/queries/photos";
-import { useCombinedData } from "@/stores/combined-data";
-import { printQueueAlbum } from "@/stores/printing";
-import { currentPhotos } from "@/utils/group-photos";
-import type { BookAlbum } from "@/utils/photo-book-album";
-import { EmptyNote } from "@shared/components/empty-note";
-import { SELECT_CLASS } from "@shared/utils/segmented-control";
+import { bookAlbums } from "#components/photo-book/album-photos";
+import { AlbumSelect } from "#components/photo-book/album-select";
+import { MinPpiField } from "#components/printing/min-ppi-field";
+import { PrintSizePicker } from "#components/printing/print-size-picker";
+import { QueueCard } from "#components/printing/queue-card";
+import { queuePhotos } from "#components/printing/queue-photos";
+import { QueryResult } from "#components/query-result";
+import { Card, CardContent } from "#components/ui/card";
+import type { CombinedData } from "#queries/photos";
+import { useCombinedData } from "#stores/combined-data";
+import { printQueueAlbum } from "#stores/printing";
+import { currentPhotos } from "#utils/group-photos";
+import type { BookAlbum } from "#utils/photo-book-album";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { SELECT_CLASS } from "@servenup/shared/utils/segmented-control";
 
 /**
  * The Print Queue page's content: the album used as the print queue, the print size, and the

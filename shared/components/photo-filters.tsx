@@ -1,16 +1,16 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { SlidersHorizontal, X } from "lucide-react";
 import { type ReactNode, useId, useState } from "react";
-import { ClearableTrigger, SwapOut } from "@shared/components/clearable-trigger";
-import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
-import { FilterCount } from "@shared/components/filter-count";
-import { GroupPicker } from "@shared/components/group-picker";
-import { MoreFilters } from "@shared/components/more-filters";
-import { PhotoSearchBox } from "@shared/components/photo-search-box";
-import { PlacesFilter } from "@shared/components/places-filter";
-import { Button } from "@shared/components/ui/button";
-import { WhenFilter } from "@shared/components/when-filter";
-import { locationOptions } from "@shared/utils/filter-options";
+import { ClearableTrigger, SwapOut } from "#components/clearable-trigger";
+import { EmptyNote, NO_PHOTOS_MATCH } from "#components/empty-note";
+import { FilterCount } from "#components/filter-count";
+import { GroupPicker } from "#components/group-picker";
+import { MoreFilters } from "#components/more-filters";
+import { PhotoSearchBox } from "#components/photo-search-box";
+import { PlacesFilter } from "#components/places-filter";
+import { Button } from "#components/ui/button";
+import { WhenFilter } from "#components/when-filter";
+import { locationOptions } from "#utils/filter-options";
 import {
   FILTER_KEYS,
   filterCount,
@@ -21,9 +21,9 @@ import {
   parseFilters,
   type PhotoFilters,
   withoutFilters,
-} from "@shared/utils/photo-filters";
-import type { Photo } from "@shared/utils/photos";
-import { parseTextSearch, searchPhotos, TEXT_SEARCH_KEY } from "@shared/utils/text-search";
+} from "#utils/photo-filters";
+import type { Photo } from "#utils/photos";
+import { parseTextSearch, searchPhotos, TEXT_SEARCH_KEY } from "#utils/text-search";
 
 /** The filter count badge, here too for the views that read it with the filter bar. */
 export { FilterCount };

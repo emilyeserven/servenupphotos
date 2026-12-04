@@ -1,11 +1,6 @@
-import type { Photo } from "@shared/utils/photos";
-import { cn } from "@shared/utils/utils";
-import {
-  type Daypart,
-  daypartSpan,
-  type Season,
-  type WhenChoice,
-} from "@shared/utils/when-filters";
+import type { Photo } from "#utils/photos";
+import { cn } from "#utils/utils";
+import { type Daypart, daypartSpan, type Season, type WhenChoice } from "#utils/when-filters";
 
 /** How a toggle looks: on, off with no photos, or off. */
 type ToggleState = "on" | "empty" | "off";

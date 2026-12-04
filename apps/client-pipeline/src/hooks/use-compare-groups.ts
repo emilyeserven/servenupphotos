@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { type InFlightFileRead, photosInFlightQuery, publishedPhotosQuery } from "@/queries/photos";
-import { type FieldChange, useLocalEditsStore } from "@/stores/local-edits";
+import { type InFlightFileRead, photosInFlightQuery, publishedPhotosQuery } from "#queries/photos";
+import { type FieldChange, useLocalEditsStore } from "#stores/local-edits";
 import {
   type CompareGroup,
   type ComparePhoto,
@@ -9,16 +9,16 @@ import {
   comparePhotos,
   losersOf,
   winnersOf,
-} from "@/utils/compare-groups";
-import { titleOf } from "@/utils/drafts";
-import { COMPARE_GROUP, COMPARE_WINNER, UNDECIDED, UNSELECTED } from "@/utils/photo-fields";
+} from "#utils/compare-groups";
+import { titleOf } from "#utils/drafts";
+import { COMPARE_GROUP, COMPARE_WINNER, UNDECIDED, UNSELECTED } from "#utils/photo-fields";
 import {
   type Unselected,
   type UnselectedImages,
   missingImages,
   photoId,
   today,
-} from "@/utils/unselected";
+} from "#utils/unselected";
 
 /** The error messages of the reads that failed. */
 function readProblems(...errors: (Error | null)[]): string[] {

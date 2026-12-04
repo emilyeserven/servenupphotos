@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { Page } from "@/components/page";
-import { WithGitHub } from "@/components/update-data/sections-layout";
+import { Page } from "#components/page";
+import { WithGitHub } from "#components/update-data/sections-layout";
 
 interface CardPageProps {
   title: string;

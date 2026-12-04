@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
-import { UploadError, uploadMutation } from "@/queries/upload";
+import { UploadError, uploadMutation } from "#queries/upload";
 
 const realFetch = globalThis.fetch;
 afterEach(() => {

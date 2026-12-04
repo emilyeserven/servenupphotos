@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { type CustomLens } from "@/queries/lenses";
-import { type LensChoice, lensFields, savedLensChoice } from "@/utils/custom-lens";
-import type { CombinedPhoto } from "@/utils/group-photos";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { type CustomLens } from "#queries/lenses";
+import { type LensChoice, lensFields, savedLensChoice } from "#utils/custom-lens";
+import type { CombinedPhoto } from "#utils/group-photos";
 
 const NO_LENS = "";
 

@@ -1,16 +1,16 @@
 import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from "fastify";
-import { env } from "../env.js";
-import { relayToBackend } from "../utils/backend.js";
+import { env } from "#env";
+import { relayToBackend } from "#utils/backend.js";
 import {
   overpassLines,
   overpassStations,
   overpassStops,
   overpassTrack,
-} from "../utils/overpass-lookups.js";
-import { OverpassClient } from "../utils/overpass.js";
-import { photonStationSearch } from "../utils/photon.js";
-import { firstParam, pathEscape } from "../utils/query.js";
-import { timeoutFor } from "../utils/timeouts.js";
+} from "#utils/overpass-lookups.js";
+import { OverpassClient } from "#utils/overpass.js";
+import { photonStationSearch } from "#utils/photon.js";
+import { firstParam, pathEscape } from "#utils/query.js";
+import { timeoutFor } from "#utils/timeouts.js";
 import {
   type Answer,
   asksMap,
@@ -26,8 +26,8 @@ import {
   stopsAnswer,
   TRANSIT_TIMEOUT_MS,
   trackAnswer,
-} from "../utils/transit-answers.js";
-import { TransitlandClient } from "../utils/transitland.js";
+} from "#utils/transit-answers.js";
+import { TransitlandClient } from "#utils/transitland.js";
 import { RELAY_HEADERS } from "./relay.js";
 
 /** The request's path parameters on a line's routes. */

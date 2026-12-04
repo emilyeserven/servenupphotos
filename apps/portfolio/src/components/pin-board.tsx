@@ -1,11 +1,11 @@
 import { type CSSProperties, type ReactNode, useMemo } from "react";
-import { MarkerPin, type PinPhoto } from "@/components/marker-pin";
-import { WheelMinimap } from "@/components/wheel-minimap";
-import { WheelZoomControls } from "@/components/wheel-zoom-controls";
-import type { ColorDisplay } from "@/utils/color-display";
-import type { KeepInside, WheelPoint } from "@/utils/color-wheel";
-import { clusterSpan, pinMarkers } from "@/utils/pin-markers";
-import { pinFactor } from "@/utils/pin-scale";
+import { MarkerPin, type PinPhoto } from "#components/marker-pin";
+import { WheelMinimap } from "#components/wheel-minimap";
+import { WheelZoomControls } from "#components/wheel-zoom-controls";
+import type { ColorDisplay } from "#utils/color-display";
+import type { KeepInside, WheelPoint } from "#utils/color-wheel";
+import { clusterSpan, pinMarkers } from "#utils/pin-markers";
+import { pinFactor } from "#utils/pin-scale";
 import {
   centerOn,
   MAX_ZOOM,
@@ -13,10 +13,10 @@ import {
   type ViewportSize,
   type WheelView,
   zoomAt,
-} from "@/utils/use-wheel-zoom";
-import type { WheelMarker } from "@/utils/wheel-clusters";
-import { useSize } from "@shared/utils/use-size";
-import { cn } from "@shared/utils/utils";
+} from "#utils/use-wheel-zoom";
+import type { WheelMarker } from "#utils/wheel-clusters";
+import { useSize } from "@servenup/shared/utils/use-size";
+import { cn } from "@servenup/shared/utils/utils";
 
 /** The board's top fading in from transparent, as a mask. */
 const TOP_FADE = "linear-gradient(to bottom, transparent, black 3rem)";

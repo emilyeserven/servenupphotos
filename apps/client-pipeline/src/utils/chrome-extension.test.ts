@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { chromeExtensionFiles, EXTENSION_FOLDER } from "@/utils/chrome-extension";
-import { zipFiles } from "@/utils/zip";
-import { crc32 } from "@shared/utils/crc32";
+import { chromeExtensionFiles, EXTENSION_FOLDER } from "#utils/chrome-extension";
+import { zipFiles } from "#utils/zip";
+import { crc32 } from "@servenup/shared/utils/crc32";
 
 test("crc32 matches zip's checksum", () => {
   assert.equal(crc32(new TextEncoder().encode("123456789")), 0xcbf43926);

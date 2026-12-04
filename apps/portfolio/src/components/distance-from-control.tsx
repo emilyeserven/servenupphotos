@@ -1,12 +1,12 @@
 import { useNavigate } from "@tanstack/react-router";
 import { ChevronsUpDown, LocateFixed, MapPin, X } from "lucide-react";
 import { useMemo, useState } from "react";
-import { DEFAULT_NEAR_LABEL, nearLabel, pointText } from "@/utils/distance-sort";
-import { PlacesPanel } from "@shared/components/place-columns";
-import { Button } from "@shared/components/ui/button";
-import { Popover, PopoverTrigger } from "@shared/components/ui/popover";
-import { photos } from "@shared/utils/all-photos";
-import { locationOptions } from "@shared/utils/filter-options";
+import { DEFAULT_NEAR_LABEL, nearLabel, pointText } from "#utils/distance-sort";
+import { PlacesPanel } from "@servenup/shared/components/place-columns";
+import { Button } from "@servenup/shared/components/ui/button";
+import { Popover, PopoverTrigger } from "@servenup/shared/components/ui/popover";
+import { photos } from "@servenup/shared/utils/all-photos";
+import { locationOptions } from "@servenup/shared/utils/filter-options";
 
 /**
  * Distance's **From** button, shown beside **Sort** while the Grid is sorted by Distance: it opens

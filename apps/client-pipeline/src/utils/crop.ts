@@ -1,4 +1,4 @@
-import { clamp } from "@shared/utils/values";
+import { clamp } from "@servenup/shared/utils/values";
 
 /** A square on a photo, in pixels of the photo as it's shown (turned upright from its EXIF orientation). */
 export interface Crop {

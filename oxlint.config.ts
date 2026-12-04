@@ -40,7 +40,7 @@ export default defineConfig({
           {
             paths: [
               {
-                name: "@/utils/pasted-json",
+                name: "#utils/pasted-json",
                 importNames: ["parsePastedJson"],
                 message:
                   "Read a pasted LLM answer with readPastedObject or readPastedList, so every answer box finds the JSON and says the same thing when it can't (.claude/rules/pasted-llm-answers.md).",

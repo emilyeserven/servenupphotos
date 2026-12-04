@@ -1,5 +1,5 @@
-import { SectionTitle } from "@/components/section-title";
-import type { MissingPhoto } from "@/utils/book-import";
+import { SectionTitle } from "#components/section-title";
+import type { MissingPhoto } from "#utils/book-import";
 
 /** The book's photos that aren't on the website, each with its page and what it shows. */
 export function MissingPhotos({ missing }: { missing: MissingPhoto[] }) {

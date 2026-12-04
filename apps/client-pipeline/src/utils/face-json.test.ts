@@ -8,7 +8,7 @@ import {
   withFaces,
   withPixelatedFaces,
   withReappliedFaces,
-} from "@/utils/face-json";
+} from "#utils/face-json";
 
 const area = { x: 1, y: 2, width: 30, height: 40, blocks: 8 };
 

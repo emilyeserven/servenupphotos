@@ -1,7 +1,7 @@
 import { useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { JumpToCover } from "@/components/jump-to-cover";
-import { rememberSpotlightPhoto, spotlightStart } from "@/utils/last-spotlight-photo";
+import { JumpToCover } from "#components/jump-to-cover";
+import { rememberSpotlightPhoto, spotlightStart } from "#utils/last-spotlight-photo";
 import {
   focusIn,
   GRID_HEADER_ZONE,
@@ -11,12 +11,12 @@ import {
   STATS_HEADER_ZONE,
   TIMELINE_HEADER_ZONE,
   UPRIGHT_PHONE_QUERY,
-} from "@/utils/spotlight-zones";
-import { useMediaQuery } from "@/utils/use-media-query";
-import { isNear, useTurn } from "@/utils/use-turn";
-import { objectPosition } from "@shared/utils/spotlight-focus";
-import { useSize } from "@shared/utils/use-size";
-import { cn } from "@shared/utils/utils";
+} from "#utils/spotlight-zones";
+import { useMediaQuery } from "#utils/use-media-query";
+import { isNear, useTurn } from "#utils/use-turn";
+import { objectPosition } from "@servenup/shared/utils/spotlight-focus";
+import { useSize } from "@servenup/shared/utils/use-size";
+import { cn } from "@servenup/shared/utils/utils";
 
 /** How long each photo shows in a page's header, in milliseconds. */
 const HEADER_MS = 7000;

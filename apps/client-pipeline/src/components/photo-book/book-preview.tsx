@@ -7,18 +7,18 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { SaveSpreadImageButton } from "@/components/photo-book/book-spread-image";
-import { InsertPagePoints, type PageInserting } from "@/components/photo-book/insert-page-points";
-import type { PageLook } from "@/components/photo-book/page-actions";
-import { PageEditTargets } from "@/components/photo-book/page-edit-targets";
-import { UnitSheets, sheetsAspect } from "@/components/photo-book/unit-sheets";
-import { Button } from "@/components/ui/button";
-import { viewPageRange } from "@/utils/photo-book-spread-image";
-import { cn } from "@/utils/utils";
-import { EmptyNote } from "@shared/components/empty-note";
-import { pageName } from "@shared/components/photo-book/page-parts";
-import type { PhotoBook } from "@shared/utils/photo-book";
-import { type BookView, isInsideCover } from "@shared/utils/photo-book-order";
+import { SaveSpreadImageButton } from "#components/photo-book/book-spread-image";
+import { InsertPagePoints, type PageInserting } from "#components/photo-book/insert-page-points";
+import type { PageLook } from "#components/photo-book/page-actions";
+import { PageEditTargets } from "#components/photo-book/page-edit-targets";
+import { UnitSheets, sheetsAspect } from "#components/photo-book/unit-sheets";
+import { Button } from "#components/ui/button";
+import { viewPageRange } from "#utils/photo-book-spread-image";
+import { cn } from "#utils/utils";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { pageName } from "@servenup/shared/components/photo-book/page-parts";
+import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import { type BookView, isInsideCover } from "@servenup/shared/utils/photo-book-order";
 
 interface BookPreviewProps {
   views: BookView[];

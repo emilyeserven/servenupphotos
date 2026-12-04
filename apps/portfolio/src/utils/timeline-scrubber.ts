@@ -1,4 +1,4 @@
-import { clamp } from "@shared/utils/values";
+import { clamp } from "@servenup/shared/utils/values";
 
 /**
  * How big a mark's tick is: 0 for a plain month or day, 1 for the first day of a month, and 2 for

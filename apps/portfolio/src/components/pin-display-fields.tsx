@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { OptionCheckbox, OptionChoices, OptionGroup } from "@/components/view-options-button";
-import { GROUPING_RANGE } from "@/utils/map-display";
-import { Slider } from "@shared/components/ui/slider";
+import { OptionCheckbox, OptionChoices, OptionGroup } from "#components/view-options-button";
+import { GROUPING_RANGE } from "#utils/map-display";
+import { Slider } from "@servenup/shared/components/ui/slider";
 
 /** How big pins are, on the map or the Color page. */
 type PinSize = "small" | "medium" | "large";

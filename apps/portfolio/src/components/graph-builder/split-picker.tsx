@@ -1,7 +1,7 @@
-import { AxisSelect } from "@/components/graph-builder/axis-select";
-import type { ConfigChange } from "@shared/components/graph-builder/graph-controls";
-import { StatOptions } from "@shared/components/graph-builder/graph-field";
-import type { GraphConfig } from "@shared/utils/graph-data";
+import { AxisSelect } from "#components/graph-builder/axis-select";
+import type { ConfigChange } from "@servenup/shared/components/graph-builder/graph-controls";
+import { StatOptions } from "@servenup/shared/components/graph-builder/graph-field";
+import type { GraphConfig } from "@servenup/shared/utils/graph-data";
 
 /**
  * What splits the graph, named on the graph beside its **Key** like the axes' names: a dropdown of

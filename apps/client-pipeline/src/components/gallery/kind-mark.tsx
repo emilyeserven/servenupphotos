@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { PencilIcon } from "lucide-react";
-import type { GalleryFile, PhotoKind } from "@/components/gallery/gallery-files";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/utils/utils";
+import type { GalleryFile, PhotoKind } from "#components/gallery/gallery-files";
+import { Button } from "#components/ui/button";
+import { cn } from "#utils/utils";
 
 /** The id of a photo's tile, which the jump box and `?photo=` scroll to. */
 export function tileId(path: string): string {

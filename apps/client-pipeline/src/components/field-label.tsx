@@ -1,6 +1,6 @@
 import { InfoIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "#components/ui/tooltip";
 
 interface FieldLabelProps {
   /** The input the label is for; use `id` instead for a combobox labelled by it. */

@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { Page } from "@/components/page";
-import { QueryResult } from "@/components/query-result";
-import { SiteSpotlight } from "@/components/site-spotlight";
-import { settingsQuery } from "@/queries/settings";
+import { Page } from "#components/page";
+import { QueryResult } from "#components/query-result";
+import { SiteSpotlight } from "#components/site-spotlight";
+import { settingsQuery } from "#queries/settings";
 
 export const Route = createFileRoute("/site-spotlight")({
   component: SiteSpotlightPage,

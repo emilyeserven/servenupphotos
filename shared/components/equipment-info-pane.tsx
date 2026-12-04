@@ -1,7 +1,7 @@
-import { GearInfo } from "@shared/components/gear-info";
-import type { EquipmentKey } from "@shared/utils/camera-filters";
-import type { FilterOption } from "@shared/utils/filter-options";
-import type { Photo } from "@shared/utils/photos";
+import { GearInfo } from "#components/gear-info";
+import type { EquipmentKey } from "#utils/camera-filters";
+import type { FilterOption } from "#utils/filter-options";
+import type { Photo } from "#utils/photos";
 
 /** What each equipment list's info pane says while no camera or lens by name is pointed at or chosen. */
 const EMPTY_TEXT: Record<EquipmentKey, string> = {

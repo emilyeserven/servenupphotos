@@ -6,8 +6,8 @@ import {
   autogroupPrompt,
   autogroupSheetPhotos,
   linkedPhotos,
-} from "@/utils/compare-autogroup";
-import type { ComparePhoto } from "@/utils/compare-groups";
+} from "#utils/compare-autogroup";
+import type { ComparePhoto } from "#utils/compare-groups";
 
 const photo = (name: string, data: Record<string, unknown> = {}): ComparePhoto => ({
   file: { path: `photos/${name}.json`, status: "modified", fileUrl: "", photoName: `${name}.jpg` },

@@ -1,26 +1,26 @@
 import { ChevronDownIcon, ChevronUpIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { DrawerFilters, useDrawerFilters } from "@/components/photo-book/drawer-filters";
-import { GeneratePageMenu } from "@/components/photo-book/generate-page-menu";
+import { DrawerFilters, useDrawerFilters } from "#components/photo-book/drawer-filters";
+import { GeneratePageMenu } from "#components/photo-book/generate-page-menu";
 import {
   type GeneratedPageChanges,
   GeneratedPageOptions,
-} from "@/components/photo-book/generated-page-options";
-import type { PageLook } from "@/components/photo-book/page-actions";
-import { InBookBadge } from "@/components/photo-book/page-controls";
-import { unitName } from "@/components/photo-book/page-types";
-import { BOOK_UNIT_DRAG_TYPE, dragUnit } from "@/components/photo-book/unit-drag";
-import { UnitSheets } from "@/components/photo-book/unit-sheets";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { useDropTarget } from "@/hooks/use-drop-target";
-import type { LayoutOption } from "@/utils/photo-book-layout-filter";
-import { cn } from "@/utils/utils";
-import { EmptyNote } from "@shared/components/empty-note";
-import { isOtherPage } from "@shared/utils/photo-book";
-import type { GeneratedKind } from "@shared/utils/photo-book-generated";
-import type { BookUnit } from "@shared/utils/photo-book-order";
-import { count } from "@shared/utils/words";
+} from "#components/photo-book/generated-page-options";
+import type { PageLook } from "#components/photo-book/page-actions";
+import { InBookBadge } from "#components/photo-book/page-controls";
+import { unitName } from "#components/photo-book/page-types";
+import { BOOK_UNIT_DRAG_TYPE, dragUnit } from "#components/photo-book/unit-drag";
+import { UnitSheets } from "#components/photo-book/unit-sheets";
+import { Button } from "#components/ui/button";
+import { Input } from "#components/ui/input";
+import { useDropTarget } from "#hooks/use-drop-target";
+import type { LayoutOption } from "#utils/photo-book-layout-filter";
+import { cn } from "#utils/utils";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { isOtherPage } from "@servenup/shared/utils/photo-book";
+import type { GeneratedKind } from "@servenup/shared/utils/photo-book-generated";
+import type { BookUnit } from "@servenup/shared/utils/photo-book-order";
+import { count } from "@servenup/shared/utils/words";
 
 interface UnitsDrawerProps {
   /** Every page and spread made for the book. */

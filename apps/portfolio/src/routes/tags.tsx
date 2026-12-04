@@ -1,19 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Tags } from "lucide-react";
 import { useState } from "react";
-import { SiteHomeLink } from "@/components/site-home-link";
-import { CARD_GRID, ParentTagSection, SPOTLIGHT_GRID, TagCard } from "@/components/tag-card";
-import { parseTagsSearch, TagControls } from "@/components/tag-controls";
-import { TagSearchBox } from "@/components/tag-search-box";
+import { SiteHomeLink } from "#components/site-home-link";
+import { CARD_GRID, ParentTagSection, SPOTLIGHT_GRID, TagCard } from "#components/tag-card";
+import { parseTagsSearch, TagControls } from "#components/tag-controls";
+import { TagSearchBox } from "#components/tag-search-box";
 import {
   favoriteTags,
   type TagEntry,
   type TagSection,
   type TagSort,
   tagSections,
-} from "@/utils/tag-list";
-import { searchTagEntries, searchTags } from "@/utils/tag-search";
-import { useRememberViewOptions } from "@/utils/view-options";
+} from "#utils/tag-list";
+import { searchTagEntries, searchTags } from "#utils/tag-search";
+import { useRememberViewOptions } from "#utils/view-options";
 
 export const Route = createFileRoute("/tags")({
   validateSearch: parseTagsSearch,

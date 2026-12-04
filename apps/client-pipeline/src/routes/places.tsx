@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PlacesPage } from "@/components/places-page";
+import { PlacesPage } from "#components/places-page";
 
 /** The Places page's search: `edit`, the row Quick Edit opens, such as `city/seoul` or `place/<id>`. */
 interface PlacesSearch {

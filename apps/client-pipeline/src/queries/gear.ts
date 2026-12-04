@@ -1,9 +1,9 @@
 import { mutationOptions } from "@tanstack/react-query";
-import { settingEntries, settingMutations } from "@/queries/data-files";
-import { post, requestJson } from "@/queries/request";
-import type { CombinedPhoto } from "@/utils/group-photos";
-import { entryId } from "@shared/utils/entry-ids";
-import type { GearBox, GearCrop, GearFile, GearKind } from "@shared/utils/gear-pictures";
+import { settingEntries, settingMutations } from "#queries/data-files";
+import { post, requestJson } from "#queries/request";
+import type { CombinedPhoto } from "#utils/group-photos";
+import { entryId } from "@servenup/shared/utils/entry-ids";
+import type { GearBox, GearCrop, GearFile, GearKind } from "@servenup/shared/utils/gear-pictures";
 
 function isGearFile(value: unknown): value is GearFile {
   const file = value as Partial<GearFile> | null;

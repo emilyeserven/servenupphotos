@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { CombinedData } from "@/queries/photos";
-import { parseLikes, viewerLikes } from "@/queries/viewer-likes";
+import type { CombinedData } from "#queries/photos";
+import { parseLikes, viewerLikes } from "#queries/viewer-likes";
 
 test("a list of likes reads photo IDs from text split at commas and spaces, listing what isn't one", () => {
   assert.deepEqual(parseLikes("12, 3 3; 0 abc"), {

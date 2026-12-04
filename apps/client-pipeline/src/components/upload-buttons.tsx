@@ -1,17 +1,17 @@
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { ImagesIcon, UploadIcon } from "lucide-react";
 import { useEffect, useState } from "react";
-import { BulkUploadDialog } from "@/components/bulk-upload/bulk-upload-dialog";
-import { DropZone } from "@/components/bulk-upload/drop-zone";
-import { Button } from "@/components/ui/button";
+import { BulkUploadDialog } from "#components/bulk-upload/bulk-upload-dialog";
+import { DropZone } from "#components/bulk-upload/drop-zone";
+import { Button } from "#components/ui/button";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
-import { usePendingPhotoStore } from "@/stores/pending-photo";
+} from "#components/ui/dialog";
+import { usePendingPhotoStore } from "#stores/pending-photo";
 
 type Open = "single" | "bulk" | null;
 

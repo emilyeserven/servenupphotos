@@ -1,16 +1,16 @@
-import { GitHubGate } from "@/components/organize-page";
-import { Page } from "@/components/page";
-import { QueryResult } from "@/components/query-result";
-import { DayGrid } from "@/components/trip-lines/day-grid";
-import { PlanDay } from "@/components/trip-lines/plan-day";
-import { TripsPanel } from "@/components/trips/trips-panel";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useSessionData } from "@/hooks/use-session-data";
-import type { CombinedData } from "@/queries/photos";
-import { tripLines } from "@/queries/trip-lines";
-import { lineDays, staleTripLines } from "@/utils/stale-trip-lines";
-import { useTripLinesSearch } from "@/utils/trip-lines-search";
-import { EmptyNote } from "@shared/components/empty-note";
+import { GitHubGate } from "#components/organize-page";
+import { Page } from "#components/page";
+import { QueryResult } from "#components/query-result";
+import { DayGrid } from "#components/trip-lines/day-grid";
+import { PlanDay } from "#components/trip-lines/plan-day";
+import { TripsPanel } from "#components/trips/trips-panel";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "#components/ui/tabs";
+import { useSessionData } from "#hooks/use-session-data";
+import type { CombinedData } from "#queries/photos";
+import { tripLines } from "#queries/trip-lines";
+import { lineDays, staleTripLines } from "#utils/stale-trip-lines";
+import { useTripLinesSearch } from "#utils/trip-lines-search";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 /** The Trip Lines page: each day's route, drawn on the portfolio's map. */
 export function TripLinesPage() {

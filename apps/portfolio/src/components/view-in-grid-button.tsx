@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Grid3x3 } from "lucide-react";
-import { rememberedViewOptions } from "@/utils/view-options";
-import type { PhotoFilters } from "@shared/utils/photo-filters";
-import { cn } from "@shared/utils/utils";
+import { rememberedViewOptions } from "#utils/view-options";
+import type { PhotoFilters } from "@servenup/shared/utils/photo-filters";
+import { cn } from "@servenup/shared/utils/utils";
 
 /**
  * A **View in grid** button that opens the Grid on the filters given, such as the ones showing the

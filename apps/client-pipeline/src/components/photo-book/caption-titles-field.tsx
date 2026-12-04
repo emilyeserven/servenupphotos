@@ -1,5 +1,5 @@
-import { BookCheckField } from "@/components/photo-book/book-check-field";
-import type { PhotoBook } from "@shared/utils/photo-book";
+import { BookCheckField } from "#components/photo-book/book-check-field";
+import type { PhotoBook } from "@servenup/shared/utils/photo-book";
 
 /**
  * **Caption titles** on a book's Info tab: whether its captions start with the photo's title in

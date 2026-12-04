@@ -1,4 +1,4 @@
-import type { Group, SpotlightOrientation } from "@/queries/organize";
+import type { Group, SpotlightOrientation } from "#queries/organize";
 
 /** A spot on the portfolio that shows the photos of the album picked for it. */
 export interface SpotlightZone {

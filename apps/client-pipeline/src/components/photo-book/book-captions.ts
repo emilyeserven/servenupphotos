@@ -1,28 +1,28 @@
 import { useMemo } from "react";
-import { allOverrides } from "@/queries/cameras";
-import { captionTemplates } from "@/queries/captions";
-import { customLenses } from "@/queries/lenses";
-import type { SocialPhoto } from "@/queries/publish";
-import { useChangedPhotoFiles, useCombinedData } from "@/stores/combined-data";
-import { overrideChanges } from "@/utils/camera-overrides";
-import { PHOTO_BOOK_PLATFORM } from "@/utils/social-posts";
-import { currentData } from "@/utils/social-schedule";
-import { defaultCaptionTemplate } from "@shared/utils/caption-place-form";
-import { type CaptionTemplate } from "@shared/utils/caption-place-form";
-import { captionLists } from "@shared/utils/caption-template";
-import type { BookSlot, PhotoBook } from "@shared/utils/photo-book";
+import { allOverrides } from "#queries/cameras";
+import { captionTemplates } from "#queries/captions";
+import { customLenses } from "#queries/lenses";
+import type { SocialPhoto } from "#queries/publish";
+import { useChangedPhotoFiles, useCombinedData } from "#stores/combined-data";
+import { overrideChanges } from "#utils/camera-overrides";
+import { PHOTO_BOOK_PLATFORM } from "#utils/social-posts";
+import { currentData } from "#utils/social-schedule";
+import { defaultCaptionTemplate } from "@servenup/shared/utils/caption-place-form";
+import { type CaptionTemplate } from "@servenup/shared/utils/caption-place-form";
+import { captionLists } from "@servenup/shared/utils/caption-template";
+import type { BookSlot, PhotoBook } from "@servenup/shared/utils/photo-book";
 import {
   type LocationPart,
   captionLineParts,
   locationParts,
-} from "@shared/utils/photo-book-hidden";
+} from "@servenup/shared/utils/photo-book-hidden";
 import {
   type BookNames,
   type TemplateCaption,
   bookTemplate,
   slotCaption,
   templateCaption,
-} from "@shared/utils/photo-book-slot-caption";
+} from "@servenup/shared/utils/photo-book-slot-caption";
 
 /**
  * The caption templates, and the one the book's captions are filled in with: the book's own, or

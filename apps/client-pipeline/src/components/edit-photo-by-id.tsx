@@ -1,13 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
-import { EditInFlightPhoto } from "@/components/edit-in-flight";
-import { ErrorNote } from "@/components/error-note";
-import { QueryResult } from "@/components/query-result";
+import { EditInFlightPhoto } from "#components/edit-in-flight";
+import { ErrorNote } from "#components/error-note";
+import { QueryResult } from "#components/query-result";
 import {
   type InFlightFileRead,
   type InFlightRead,
   photosInFlightQuery,
   publishedPhotosQuery,
-} from "@/queries/photos";
+} from "#queries/photos";
 
 /** The Photo page's `?photo=`: the ID of a photo to edit, for pages that know a photo only by ID. */
 export function photoIdSearch(search: Record<string, unknown>): { photo?: number } {

@@ -1,11 +1,11 @@
-import { DateTimePicker } from "@/components/date-time-picker";
-import { ZoneField } from "@/components/timezone-shift/zone-pickers";
-import type { ComboboxOption } from "@/components/ui/combobox";
-import type { ClockSetting } from "@/utils/clock-setting";
-import { fromInputValue, inputValue } from "@/utils/photo-date";
-import { readableTime, zoneOffsetOn } from "@/utils/timezone-shift";
-import type { DayPhoto } from "@/utils/timezone-shift-plan";
-import { cn } from "@/utils/utils";
+import { DateTimePicker } from "#components/date-time-picker";
+import { ZoneField } from "#components/timezone-shift/zone-pickers";
+import type { ComboboxOption } from "#components/ui/combobox";
+import type { ClockSetting } from "#utils/clock-setting";
+import { fromInputValue, inputValue } from "#utils/photo-date";
+import { readableTime, zoneOffsetOn } from "#utils/timezone-shift";
+import type { DayPhoto } from "#utils/timezone-shift-plan";
+import { cn } from "#utils/utils";
 
 type Kind = ClockSetting["kind"];
 

@@ -5,15 +5,15 @@ import {
   PickerClear,
   type PickerSection,
   SectionPicker,
-} from "@shared/components/section-picker";
+} from "#components/section-picker";
 import {
   type WhenProps,
   type WhenSection,
   type WhenSetters,
   WhenPickerPart,
-} from "@shared/components/when-picker-parts";
-import { shortDate } from "@shared/utils/dates";
-import { type PhotoFilters, withoutFilters } from "@shared/utils/photo-filters";
+} from "#components/when-picker-parts";
+import { shortDate } from "#utils/dates";
+import { type PhotoFilters, withoutFilters } from "#utils/photo-filters";
 import {
   DAYPARTS,
   hasDateRange,
@@ -24,7 +24,7 @@ import {
   WHEN_KEYS,
   type WhenChoice,
   whenCount,
-} from "@shared/utils/when-filters";
+} from "#utils/when-filters";
 
 /** Each kind of list's name in the picker, what several chosen are called, and its choices. */
 const KINDS: [ListKey, string, string, WhenChoice[]][] = [

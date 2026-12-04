@@ -1,5 +1,5 @@
-import { type FaceBox, roundedBox, withFacesMark } from "@/utils/face-boxes";
-import { FACES } from "@/utils/photo-fields";
+import { type FaceBox, roundedBox, withFacesMark } from "#utils/face-boxes";
+import { FACES } from "#utils/photo-fields";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);

@@ -1,7 +1,7 @@
-import type { CombinedPhoto } from "@/utils/group-photos";
-import { PHOTO_FILTERS, type PhotoFilter } from "@/utils/photo-data-filters";
-import { isOnMap } from "@/utils/photo-map";
-import type { Place } from "@shared/utils/place-entries";
+import type { CombinedPhoto } from "#utils/group-photos";
+import { PHOTO_FILTERS, type PhotoFilter } from "#utils/photo-data-filters";
+import { isOnMap } from "#utils/photo-map";
+import type { Place } from "@servenup/shared/utils/place-entries";
 
 /** The Gallery's On the map filter, without the places it needs to read a photo. */
 const MAP_FILTER = {

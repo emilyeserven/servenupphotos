@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
-import { LegRow } from "@/components/trips/leg-row";
-import { Button } from "@/components/ui/button";
-import type { TripLeg } from "@/queries/trips";
-import type { TripDay } from "@/utils/trip-days";
-import { weekdayDate } from "@shared/utils/dates";
+import { LegRow } from "#components/trips/leg-row";
+import { Button } from "#components/ui/button";
+import type { TripLeg } from "#queries/trips";
+import type { TripDay } from "#utils/trip-days";
+import { weekdayDate } from "@servenup/shared/utils/dates";
 
 /** How a leg's mode reads in a sentence, such as "Flight". */
 const MODE_WORDS: Record<TripLeg["mode"], string> = {

@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { FieldLabel } from "@/components/field-label";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import type { MetaFieldInfo, MetaGroup, MetaValue } from "@/queries/metainfo";
-import { otherGroupNames } from "@/utils/meta-groups";
-import { type MetaValueCount, showValue, typedValue, valueKey } from "@/utils/meta-values";
-import { EmptyNote } from "@shared/components/empty-note";
+import { FieldLabel } from "#components/field-label";
+import { Button } from "#components/ui/button";
+import { Input } from "#components/ui/input";
+import type { MetaFieldInfo, MetaGroup, MetaValue } from "#queries/metainfo";
+import { otherGroupNames } from "#utils/meta-groups";
+import { type MetaValueCount, showValue, typedValue, valueKey } from "#utils/meta-values";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 interface MetaValuePickerProps {
   info: MetaFieldInfo;

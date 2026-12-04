@@ -1,6 +1,6 @@
-import { settingEntries, settingMutations } from "@/queries/data-files";
-import type { CombinedData } from "@/queries/photos";
-import { EMPTY_STANDARD, type StandardLayouts } from "@/utils/photo-book-standard";
+import { settingEntries, settingMutations } from "#queries/data-files";
+import type { CombinedData } from "#queries/photos";
+import { EMPTY_STANDARD, type StandardLayouts } from "#utils/photo-book-standard";
 
 function isStandardLayouts(value: unknown): value is StandardLayouts {
   const file = value as Partial<StandardLayouts> | null;

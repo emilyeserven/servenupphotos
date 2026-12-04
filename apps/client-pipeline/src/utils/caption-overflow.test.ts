@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { captionOverflows, overflowingCaptions, pastEdges } from "@/utils/caption-overflow";
-import type { PhotoBook } from "@shared/utils/photo-book";
+import { captionOverflows, overflowingCaptions, pastEdges } from "#utils/caption-overflow";
+import type { PhotoBook } from "@servenup/shared/utils/photo-book";
 
 const fits = { scrollWidth: 100, scrollHeight: 50, clientWidth: 100, clientHeight: 50 };
 

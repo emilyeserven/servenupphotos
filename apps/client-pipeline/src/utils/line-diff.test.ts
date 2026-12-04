@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { type DiffLine, diffLines } from "@/utils/line-diff";
+import { type DiffLine, diffLines } from "#utils/line-diff";
 
 /** The diff as the unified diff would print it: " a", "-b", "+c". */
 function render(before: string[], after: string[], lines: DiffLine[]): string[] {

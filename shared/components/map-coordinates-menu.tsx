@@ -2,9 +2,9 @@ import { Popup, useMap } from "@vis.gl/react-maplibre";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import type { MapMouseEvent } from "maplibre-gl";
 import { useCallback, useEffect, useState } from "react";
-import { MAP_POPUP } from "@shared/components/map-popup";
-import { Button } from "@shared/components/ui/button";
-import { formatCoordinates, type MapSpot } from "@shared/utils/map-coordinates";
+import { MAP_POPUP } from "#components/map-popup";
+import { Button } from "#components/ui/button";
+import { formatCoordinates, type MapSpot } from "#utils/map-coordinates";
 
 /**
  * Copies the coordinates' text and says whether it could. Each app copies its own way: the

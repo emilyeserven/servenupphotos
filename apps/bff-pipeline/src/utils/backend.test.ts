@@ -3,7 +3,7 @@ import { type Server, createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { test } from "node:test";
 import Fastify from "fastify";
-import { env } from "../env.js";
+import { env } from "#env";
 import { relayToBackend } from "./backend.js";
 
 /** A backend that starts sending a PDF, then drops the connection part way through. */

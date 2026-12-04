@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { R2ExifPhotoRow } from "@/components/r2-exif/r2-exif-photo";
-import { Button } from "@/components/ui/button";
-import { Unreadable } from "@/components/update-data-shared";
-import type { R2ExifPhoto, R2ExifPreview } from "@/queries/r2-exif";
-import { count } from "@shared/utils/words";
+import { R2ExifPhotoRow } from "#components/r2-exif/r2-exif-photo";
+import { Button } from "#components/ui/button";
+import { Unreadable } from "#components/update-data-shared";
+import type { R2ExifPhoto, R2ExifPreview } from "#queries/r2-exif";
+import { count } from "@servenup/shared/utils/words";
 
 /** Which photos the list shows. */
 type Show = "all" | "mismatch" | "written";

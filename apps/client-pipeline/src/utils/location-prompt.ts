@@ -1,10 +1,14 @@
-import type { ExifPlace, PhotoDetails } from "@/components/photo-details";
-import { readPastedObject } from "@/utils/pasted-json";
-import { gpsText, writtenPosition } from "@/utils/place-gps";
-import { entryId } from "@shared/utils/entry-ids";
-import { type Place, type PhotoPlace, ONE_PLACE_RELATIONS } from "@shared/utils/place-entries";
-import { placeCity, withParent } from "@shared/utils/place-hierarchy";
-import { textOf } from "@shared/utils/values";
+import type { ExifPlace, PhotoDetails } from "#components/photo-details";
+import { readPastedObject } from "#utils/pasted-json";
+import { gpsText, writtenPosition } from "#utils/place-gps";
+import { entryId } from "@servenup/shared/utils/entry-ids";
+import {
+  type Place,
+  type PhotoPlace,
+  ONE_PLACE_RELATIONS,
+} from "@servenup/shared/utils/place-entries";
+import { placeCity, withParent } from "@servenup/shared/utils/place-hierarchy";
+import { textOf } from "@servenup/shared/utils/values";
 
 /** What the location prompt tells the LLM about: what's already known of where the photo was taken. */
 export interface LocationClues {

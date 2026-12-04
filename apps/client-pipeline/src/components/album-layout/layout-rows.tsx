@@ -1,21 +1,21 @@
 import { ArrowDownIcon, ArrowUpIcon, PlusIcon, Rows3Icon, Trash2Icon } from "lucide-react";
-import { LayoutPhotoList } from "@/components/album-layout/layout-photo";
-import { MarkdownField } from "@/components/album-layout/markdown-field";
-import { PhotoPickDialog } from "@/components/album-layout/photo-pick-dialog";
-import { ErrorNote } from "@/components/error-note";
-import { SectionTitle } from "@/components/section-title";
-import { Button } from "@/components/ui/button";
-import type { AlbumRow } from "@/queries/organize";
+import { LayoutPhotoList } from "#components/album-layout/layout-photo";
+import { MarkdownField } from "#components/album-layout/markdown-field";
+import { PhotoPickDialog } from "#components/album-layout/photo-pick-dialog";
+import { ErrorNote } from "#components/error-note";
+import { SectionTitle } from "#components/section-title";
+import { Button } from "#components/ui/button";
+import type { AlbumRow } from "#queries/organize";
 import {
   EMPTY_ROW,
   MAX_ROW_PHOTOS,
   emptyRow,
   placedIds,
   withRow,
-} from "@/utils/album-layout-editor";
-import { moved, photoId } from "@/utils/album-photo-order";
-import type { CombinedPhoto } from "@/utils/group-photos";
-import { count } from "@shared/utils/words";
+} from "#utils/album-layout-editor";
+import { moved, photoId } from "#utils/album-photo-order";
+import type { CombinedPhoto } from "#utils/group-photos";
+import { count } from "@servenup/shared/utils/words";
 
 interface LayoutRowsProps {
   layout: AlbumRow[];

@@ -1,6 +1,6 @@
-import { settingEntries, settingMutations } from "@/queries/data-files";
-import { entryId } from "@shared/utils/entry-ids";
-import type { GraphPresetFile } from "@shared/utils/graph-presets";
+import { settingEntries, settingMutations } from "#queries/data-files";
+import { entryId } from "@servenup/shared/utils/entry-ids";
+import type { GraphPresetFile } from "@servenup/shared/utils/graph-presets";
 
 function isPresetFile(value: unknown): value is GraphPresetFile {
   const file = value as Partial<GraphPresetFile> | null;

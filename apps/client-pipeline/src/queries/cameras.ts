@@ -1,10 +1,10 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
-import type { ScannedPhotos } from "@/queries/data";
-import { settingEntries, settingMutations } from "@/queries/data-files";
-import type { CombinedData } from "@/queries/photos";
-import { post } from "@/queries/request";
-import { type PendingSave, photoChanges } from "@/queries/scan-changes";
-import { entryId } from "@shared/utils/entry-ids";
+import type { ScannedPhotos } from "#queries/data";
+import { settingEntries, settingMutations } from "#queries/data-files";
+import type { CombinedData } from "#queries/photos";
+import { post } from "#queries/request";
+import { type PendingSave, photoChanges } from "#queries/scan-changes";
+import { entryId } from "@servenup/shared/utils/entry-ids";
 
 /**
  * A photo field a camera or lens override can set: the ones read from EXIF, except the photo's size, and

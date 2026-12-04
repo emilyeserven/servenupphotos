@@ -1,10 +1,10 @@
 import { XIcon } from "lucide-react";
-import type { AlbumRemove } from "@/components/album-remove-photos";
-import { type GroupPhotos, GroupPhotoGrid, photoName } from "@/components/group-photo-grid";
-import { Spinner } from "@/components/ui/spinner";
-import type { Group } from "@/queries/organize";
-import { photoId } from "@/utils/album-photo-order";
-import { type CombinedPhoto, photoIn } from "@/utils/group-photos";
+import type { AlbumRemove } from "#components/album-remove-photos";
+import { type GroupPhotos, GroupPhotoGrid, photoName } from "#components/group-photo-grid";
+import { Spinner } from "#components/ui/spinner";
+import type { Group } from "#queries/organize";
+import { photoId } from "#utils/album-photo-order";
+import { type CombinedPhoto, photoIn } from "#utils/group-photos";
 
 interface AlbumPhotoGridProps extends Pick<GroupPhotos, "combined" | "photos"> {
   album: Group;

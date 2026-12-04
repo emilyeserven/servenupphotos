@@ -1,7 +1,7 @@
 import { PenLine } from "lucide-react";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Button } from "#components/ui/button";
+import { Input } from "#components/ui/input";
 
 /**
  * Names the line a hop rode by hand, for one no source has, such as a local bus: a name field and a

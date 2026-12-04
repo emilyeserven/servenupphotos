@@ -1,5 +1,5 @@
-import { FieldLabel } from "@/components/field-label";
-import { RegionOverrideField } from "@/components/region-override-field";
+import { FieldLabel } from "#components/field-label";
+import { RegionOverrideField } from "#components/region-override-field";
 
 /** Where a city or state is: a city's state and country, or a state's country, as written. */
 export interface RegionWhere {

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { photoContrast, photoLightness } from "@shared/utils/photo-colors";
+import { photoContrast, photoLightness } from "#utils/photo-colors";
 
 /** A photo's colors with these lightness bins of blacks, grays and whites. */
 function neutrals(histogram: { from: number; to?: number; share: number }[]) {

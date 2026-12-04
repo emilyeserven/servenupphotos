@@ -1,8 +1,8 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
-import type { FieldChange } from "@/queries/cameras";
-import type { ScannedPhotos } from "@/queries/data";
-import { post } from "@/queries/request";
-import { type PendingSave, photoChanges } from "@/queries/scan-changes";
+import type { FieldChange } from "#queries/cameras";
+import type { ScannedPhotos } from "#queries/data";
+import { post } from "#queries/request";
+import { type PendingSave, photoChanges } from "#queries/scan-changes";
 
 /** A photo whose image moves in R2 to keys named after its title. */
 export interface ImageRename {

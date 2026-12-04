@@ -1,22 +1,22 @@
-import { ExifResult } from "@/components/add-photo/exif-result";
-import type { ExifMutation } from "@/components/add-photo/photo-state";
-import { AllPhotosGate } from "@/components/allphotos-check";
-import { SavedPhotoCard } from "@/components/choose-photo-dialog";
-import { NewPhotoLens } from "@/components/custom-lens-card";
+import { ExifResult } from "#components/add-photo/exif-result";
+import type { ExifMutation } from "#components/add-photo/photo-state";
+import { AllPhotosGate } from "#components/allphotos-check";
+import { SavedPhotoCard } from "#components/choose-photo-dialog";
+import { NewPhotoLens } from "#components/custom-lens-card";
 import {
   fileStem,
   type ExifPlace,
   type PhotoDetails,
   PhotoDetailsCard,
-} from "@/components/photo-details";
-import { PhotoGroupsCard } from "@/components/photo-groups-card";
-import { PhotoLocationCard } from "@/components/photo-location-card";
-import type { SanitizedExif } from "@/queries/exif";
-import type { CustomLens } from "@/queries/lenses";
-import type { PhotoGroups } from "@/queries/organize";
-import type { PhotoIdentity } from "@/queries/photos";
-import type { LensChoice } from "@/utils/custom-lens";
-import type { CombinedPhoto } from "@/utils/group-photos";
+} from "#components/photo-details";
+import { PhotoGroupsCard } from "#components/photo-groups-card";
+import { PhotoLocationCard } from "#components/photo-location-card";
+import type { SanitizedExif } from "#queries/exif";
+import type { CustomLens } from "#queries/lenses";
+import type { PhotoGroups } from "#queries/organize";
+import type { PhotoIdentity } from "#queries/photos";
+import type { LensChoice } from "#utils/custom-lens";
+import type { CombinedPhoto } from "#utils/group-photos";
 
 interface ResultsColumnProps {
   extract: ExifMutation;

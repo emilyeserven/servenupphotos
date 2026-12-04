@@ -9,7 +9,7 @@ import {
   oneAlbum,
   sharedAlbumsToSave,
   sharedLikes,
-} from "@/utils/shared-likes";
+} from "#utils/shared-likes";
 
 const lists = [
   { id: "jane", name: "Jane", photos: [1, 2, 3, 4] },

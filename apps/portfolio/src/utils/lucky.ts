@@ -1,4 +1,4 @@
-import { seededRandom } from "@/utils/seeded-random";
+import { seededRandom } from "#utils/seeded-random";
 
 /** How many rows of photos the Lucky page can draw, picked in its dropdown. */
 export const LUCKY_ROWS = [1, 2, 3, 4, 6, 8] as const;

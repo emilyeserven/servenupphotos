@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import type { PlacedPhoto } from "@/utils/map-photos";
-import { withoutTrips } from "@/utils/map-trips";
-import { isoDate } from "@shared/utils/dates";
-import { withLanes } from "@shared/utils/trip-lanes";
+import type { PlacedPhoto } from "#utils/map-photos";
+import { withoutTrips } from "#utils/map-trips";
+import { isoDate } from "@servenup/shared/utils/dates";
+import { withLanes } from "@servenup/shared/utils/trip-lanes";
 
 /**
  * One feature of TRIPLINES.geo.json, which the pipeline's Commit bakes: a segment of a day's trip
@@ -42,7 +42,7 @@ export function useTripLinesMap(on: boolean): TripLinesMap | undefined {
   useEffect(() => {
     if (!on || map) return;
     let current = true;
-    void import("@/data/triplines/TRIPLINES.geo.json").then((file) => {
+    void import("@servenup/photo-data/triplines/TRIPLINES.geo.json").then((file) => {
       if (current) setMap(file.default as TripLinesMap);
     });
     return () => {

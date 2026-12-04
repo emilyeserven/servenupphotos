@@ -1,7 +1,7 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
-import type { ScannedPhotos } from "@/queries/data";
-import { post } from "@/queries/request";
-import { type PendingSave, photoChanges } from "@/queries/scan-changes";
+import type { ScannedPhotos } from "#queries/data";
+import { post } from "#queries/request";
+import { type PendingSave, photoChanges } from "#queries/scan-changes";
 
 /** A photo field whose value can be written into its original's EXIF in R2. */
 export type R2ExifField =

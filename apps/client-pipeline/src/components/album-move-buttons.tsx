@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ArrowDownIcon, ArrowUpIcon } from "lucide-react";
-import { ErrorNote } from "@/components/error-note";
-import { Button } from "@/components/ui/button";
-import { type Group, groupLabel, organizeQuery, setAlbumOrderMutation } from "@/queries/organize";
-import { movedAlbumOrder } from "@/utils/album-order";
+import { ErrorNote } from "#components/error-note";
+import { Button } from "#components/ui/button";
+import { type Group, groupLabel, organizeQuery, setAlbumOrderMutation } from "#queries/organize";
+import { movedAlbumOrder } from "#utils/album-order";
 
 interface AlbumMoveButtonsProps {
   album: Group;

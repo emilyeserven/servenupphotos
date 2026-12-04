@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { keepTogether, unglued } from "@shared/utils/caption-keep-together";
+import { keepTogether, unglued } from "#utils/caption-keep-together";
 
 test("a part marked Keep together loses its breaks and its marks", () => {
   assert.equal(keepTogether("f/2.8 <nobr>ISO 400</nobr>"), "f/2.8 ISO 400");

@@ -1,22 +1,22 @@
 import { SparklesIcon } from "lucide-react";
 import { createContext, useContext } from "react";
-import { DraftBadge } from "@/components/draft-mark";
-import { focusSummary } from "@/components/instagram-focus";
-import { PhotoImage } from "@/components/instagram-picker/photo-image";
-import type { PickerPhotos } from "@/components/instagram-picker/use-picker-photos";
-import { PickerSection, peekClass } from "@/components/picker-section";
-import { SectionTitle } from "@/components/section-title";
-import { Input } from "@/components/ui/input";
-import type { SocialPhoto } from "@/queries/publish";
-import { dayFormat } from "@/utils/calendar";
-import { isFocused } from "@/utils/social-focus";
-import type { Neighbors } from "@/utils/social-neighbors";
-import { PHOTO_DRAG_TYPE, type Unsaved, dateOf, photoName } from "@/utils/social-schedule";
-import type { Suggestion } from "@/utils/social-suggestions";
-import { cn } from "@/utils/utils";
-import { NO_PHOTOS_MATCH } from "@shared/components/empty-note";
-import { parseIsoDate } from "@shared/utils/dates";
-import { count } from "@shared/utils/words";
+import { DraftBadge } from "#components/draft-mark";
+import { focusSummary } from "#components/instagram-focus";
+import { PhotoImage } from "#components/instagram-picker/photo-image";
+import type { PickerPhotos } from "#components/instagram-picker/use-picker-photos";
+import { PickerSection, peekClass } from "#components/picker-section";
+import { SectionTitle } from "#components/section-title";
+import { Input } from "#components/ui/input";
+import type { SocialPhoto } from "#queries/publish";
+import { dayFormat } from "#utils/calendar";
+import { isFocused } from "#utils/social-focus";
+import type { Neighbors } from "#utils/social-neighbors";
+import { PHOTO_DRAG_TYPE, type Unsaved, dateOf, photoName } from "#utils/social-schedule";
+import type { Suggestion } from "#utils/social-suggestions";
+import { cn } from "#utils/utils";
+import { NO_PHOTOS_MATCH } from "@servenup/shared/components/empty-note";
+import { parseIsoDate } from "@servenup/shared/utils/dates";
+import { count } from "@servenup/shared/utils/words";
 
 /**
  * Whether the lists are in the calendar's photo drawer: 3 photos wide at every size, and each

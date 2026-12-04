@@ -1,8 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Trash2Icon } from "lucide-react";
 import { useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { Button } from "@/components/ui/button";
+import { ErrorNote } from "#components/error-note";
+import { Button } from "#components/ui/button";
 import {
   Card,
   CardAction,
@@ -10,13 +10,13 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
-import { deleteContactSheetsMutation } from "@/queries/contact-sheets";
-import { type BucketImage, bucketImagesQuery } from "@/queries/photos";
-import { type ContactSheetSet, contactSheetSets } from "@/utils/contact-sheets";
-import { dateTimeText } from "@shared/utils/dates";
-import { count } from "@shared/utils/words";
+} from "#components/ui/card";
+import { Spinner } from "#components/ui/spinner";
+import { deleteContactSheetsMutation } from "#queries/contact-sheets";
+import { type BucketImage, bucketImagesQuery } from "#queries/photos";
+import { type ContactSheetSet, contactSheetSets } from "#utils/contact-sheets";
+import { dateTimeText } from "@servenup/shared/utils/dates";
+import { count } from "@servenup/shared/utils/words";
 
 /** A size in bytes as KB or MB. */
 function sizeText(bytes: number): string {

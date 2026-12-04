@@ -1,12 +1,12 @@
 import type { CSSProperties } from "react";
-import type { BlurbSizes } from "@shared/utils/photo-book";
+import type { BlurbSizes } from "#utils/photo-book";
 import {
   type CoverBox,
   FRONT_INSETS,
   type FullCover,
   coverParts,
   frontBandShare,
-} from "@shared/utils/photo-book-cover";
+} from "#utils/photo-book-cover";
 
 /** An inset of the front's as a share of its width, in `cqw`. */
 const cqw = (share: number) => `${share * 100}cqw`;

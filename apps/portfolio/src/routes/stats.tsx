@@ -1,20 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, Hash } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { ShowInGrid } from "@/components/show-in-grid";
-import { SiteHomeLink } from "@/components/site-home-link";
-import { type FocusChain, type StatFocus, StatGroupCard } from "@/components/stat-group";
-import { photos } from "@shared/utils/all-photos";
-import { filterWithCamera } from "@shared/utils/camera-filters";
-import { LOCATION_KEYS } from "@shared/utils/photo-filters";
-import type { Photo } from "@shared/utils/photos";
+import { ShowInGrid } from "#components/show-in-grid";
+import { SiteHomeLink } from "#components/site-home-link";
+import { type FocusChain, type StatFocus, StatGroupCard } from "#components/stat-group";
+import { photos } from "@servenup/shared/utils/all-photos";
+import { filterWithCamera } from "@servenup/shared/utils/camera-filters";
+import { LOCATION_KEYS } from "@servenup/shared/utils/photo-filters";
+import type { Photo } from "@servenup/shared/utils/photos";
 import {
   type GroupDef,
   type GroupVariant,
   groupChains,
   type StatRow,
-} from "@shared/utils/stat-groups";
-import { type StatSection, STAT_SECTIONS, type StatTotals, statTotals } from "@shared/utils/stats";
+} from "@servenup/shared/utils/stat-groups";
+import {
+  type StatSection,
+  STAT_SECTIONS,
+  type StatTotals,
+  statTotals,
+} from "@servenup/shared/utils/stats";
 
 export const Route = createFileRoute("/stats")({
   component: StatsView,

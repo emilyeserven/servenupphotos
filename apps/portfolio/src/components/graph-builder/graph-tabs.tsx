@@ -1,17 +1,20 @@
 import { useSearch } from "@tanstack/react-router";
 import { Bookmark, BookmarkPlus, type LucideIcon, SlidersHorizontal, Filter } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { PresetPicker } from "@/components/graph-builder/preset-picker";
-import { SavePresetForm } from "@/components/graph-builder/saved-presets";
-import { type SavedGraphs, useSavedGraphs } from "@/utils/saved-graphs";
-import { CameraFilterBar } from "@shared/components/camera-filters";
-import { type ConfigChange, GraphControls } from "@shared/components/graph-builder/graph-controls";
-import { FilterCount } from "@shared/components/photo-filters";
-import { parseCameraFilters } from "@shared/utils/camera-filters";
-import type { GraphConfig } from "@shared/utils/graph-data";
-import { filterCount, parseFilters } from "@shared/utils/photo-filters";
-import type { Photo } from "@shared/utils/photos";
-import { CONTROL_FRAME, controlButtonClass } from "@shared/utils/segmented-control";
+import { PresetPicker } from "#components/graph-builder/preset-picker";
+import { SavePresetForm } from "#components/graph-builder/saved-presets";
+import { type SavedGraphs, useSavedGraphs } from "#utils/saved-graphs";
+import { CameraFilterBar } from "@servenup/shared/components/camera-filters";
+import {
+  type ConfigChange,
+  GraphControls,
+} from "@servenup/shared/components/graph-builder/graph-controls";
+import { FilterCount } from "@servenup/shared/components/photo-filters";
+import { parseCameraFilters } from "@servenup/shared/utils/camera-filters";
+import type { GraphConfig } from "@servenup/shared/utils/graph-data";
+import { filterCount, parseFilters } from "@servenup/shared/utils/photo-filters";
+import type { Photo } from "@servenup/shared/utils/photos";
+import { CONTROL_FRAME, controlButtonClass } from "@servenup/shared/utils/segmented-control";
 
 /** The Graph page's tabs. */
 type GraphTab = "presets" | "adjust" | "filters" | "save";

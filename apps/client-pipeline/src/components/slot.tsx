@@ -1,10 +1,10 @@
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { Component, type ComponentType, type ReactNode } from "react";
-import type { SlotId } from "@/constants/slots.gen";
-import { pluginsQuery } from "@/queries/plugins";
-import type { PluginLoader } from "@/utils/plugin-manifest";
-import { pluginLoaders } from "@/utils/plugins.gen";
-import type { PropsOf, SlotProps } from "@/utils/slot-props";
+import type { SlotId } from "#constants/slots.gen";
+import { pluginsQuery } from "#queries/plugins";
+import type { PluginLoader } from "#utils/plugin-manifest";
+import { pluginLoaders } from "#utils/plugins.gen";
+import type { PropsOf, SlotProps } from "#utils/slot-props";
 
 /** Keeps a plugin's broken component from taking the host page down with it: it shows nothing. */
 class PluginBoundary extends Component<

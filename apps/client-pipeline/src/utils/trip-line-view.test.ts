@@ -1,15 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { EditorView } from "@/components/trip-lines/editor-actions";
-import type { TripLine, TripVisit } from "@/queries/trip-lines";
-import {
-  canSave,
-  editedView,
-  endName,
-  modeView,
-  saveLabel,
-  saveNote,
-} from "@/utils/trip-line-view";
+import type { EditorView } from "#components/trip-lines/editor-actions";
+import type { TripLine, TripVisit } from "#queries/trip-lines";
+import { canSave, editedView, endName, modeView, saveLabel, saveNote } from "#utils/trip-line-view";
 
 const ids = [1, 2, 3];
 const dinner: TripVisit = { name: "Dinner", kind: "restaurant", latitude: 1, longitude: 2 };

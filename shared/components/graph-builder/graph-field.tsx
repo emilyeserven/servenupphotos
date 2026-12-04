@@ -1,4 +1,4 @@
-import { GRAPH_STATS, type GraphStat } from "@shared/utils/graph-data";
+import { GRAPH_STATS, type GraphStat } from "#utils/graph-data";
 
 /** The stats, by the section they're in, such as Gear, as the dropdowns and the Graph type picker list them. */
 export function statsBySection(): [string, GraphStat[]][] {

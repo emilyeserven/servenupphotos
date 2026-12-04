@@ -1,15 +1,15 @@
-import { layoutNaturalRows, useMeasuredWidth } from "@/components/natural-grid";
-import type { ImagePhoto, TileMode } from "@/components/photo-tiles";
+import { layoutNaturalRows, useMeasuredWidth } from "#components/natural-grid";
+import type { ImagePhoto, TileMode } from "#components/photo-tiles";
 import {
   type GridSize,
   NATURAL_ROW_SIZES,
   naturalSize,
   squareColumnCount,
   squareSize,
-} from "@/utils/grid-size";
-import { DEFAULT_LUCKY_ROWS, type LuckyChoice, LUCKY_ROWS, type LuckyRows } from "@/utils/lucky";
-import type { NaturalRow } from "@/utils/natural-rows";
-import { useWindowWidth } from "@/utils/use-window-width";
+} from "#utils/grid-size";
+import { DEFAULT_LUCKY_ROWS, type LuckyChoice, LUCKY_ROWS, type LuckyRows } from "#utils/lucky";
+import type { NaturalRow } from "#utils/natural-rows";
+import { useWindowWidth } from "#utils/use-window-width";
 
 /** What the Lucky page shows: its photos, how they're laid out, and the dropdown's choices. */
 export interface LuckyDraw {

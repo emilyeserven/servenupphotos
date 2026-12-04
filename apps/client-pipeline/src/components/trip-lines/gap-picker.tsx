@@ -1,6 +1,6 @@
-import { GAPS, gapInfo } from "@/components/trip-lines/modes";
-import { END_GAP, type Gap } from "@/utils/trip-gaps";
-import { cn } from "@/utils/utils";
+import { GAPS, gapInfo } from "#components/trip-lines/modes";
+import { END_GAP, type Gap } from "#utils/trip-gaps";
+import { cn } from "#utils/utils";
 
 /** The ways the day can go from its start to the first photo, or from the last photo to its end. */
 export const END_GAPS = GAPS.filter((g) => g.gap !== "break" && g.gap !== "wander");

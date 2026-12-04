@@ -1,11 +1,11 @@
 import { CopyPlusIcon, ShuffleIcon, Trash2Icon } from "lucide-react";
 import { useState } from "react";
-import { useAlbumPhotos } from "@/components/photo-book/album-photos";
-import { LayoutFields } from "@/components/photo-book/layout-fields";
-import { LayoutList } from "@/components/photo-book/layout-list";
-import { LeftPagesField } from "@/components/photo-book/left-pages-field";
-import type { PageLook } from "@/components/photo-book/page-actions";
-import { PrintGuidesToggle, PrintPreviewToggle } from "@/components/photo-book/print-guides";
+import { useAlbumPhotos } from "#components/photo-book/album-photos";
+import { LayoutFields } from "#components/photo-book/layout-fields";
+import { LayoutList } from "#components/photo-book/layout-list";
+import { LeftPagesField } from "#components/photo-book/left-pages-field";
+import type { PageLook } from "#components/photo-book/page-actions";
+import { PrintGuidesToggle, PrintPreviewToggle } from "#components/photo-book/print-guides";
 import {
   HideEverywhereField,
   SaveStandardButton,
@@ -14,15 +14,15 @@ import {
   StandardSettings,
   standardIdOf,
   useStandardLayouts,
-} from "@/components/photo-book/standard-layouts";
-import { UnitSheets } from "@/components/photo-book/unit-sheets";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import type { CombinedData } from "@/queries/photos";
-import type { SocialPhoto } from "@/queries/publish";
-import { askFirst } from "@/stores/confirm";
-import { frameFits, photoAspect, pickForFrames } from "@/utils/photo-book-preview";
-import { type StandardLayouts, addStandard } from "@/utils/photo-book-standard";
+} from "#components/photo-book/standard-layouts";
+import { UnitSheets } from "#components/photo-book/unit-sheets";
+import { Button } from "#components/ui/button";
+import { Input } from "#components/ui/input";
+import type { CombinedData } from "#queries/photos";
+import type { SocialPhoto } from "#queries/publish";
+import { askFirst } from "#stores/confirm";
+import { frameFits, photoAspect, pickForFrames } from "#utils/photo-book-preview";
+import { type StandardLayouts, addStandard } from "#utils/photo-book-standard";
 import {
   type BookPage,
   type BuiltInLayout,
@@ -30,7 +30,7 @@ import {
   type PageLayout,
   type PageSide,
   type PhotoBook,
-} from "@shared/utils/photo-book";
+} from "@servenup/shared/utils/photo-book";
 import {
   addLayout,
   changeLayout,
@@ -42,8 +42,8 @@ import {
   setHidden,
   setLeftPages,
   sideLook,
-} from "@shared/utils/photo-book-layouts";
-import { count } from "@shared/utils/words";
+} from "@servenup/shared/utils/photo-book-layouts";
+import { count } from "@servenup/shared/utils/words";
 
 interface LayoutsTabProps {
   book: PhotoBook;

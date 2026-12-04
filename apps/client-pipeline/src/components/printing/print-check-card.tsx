@@ -1,8 +1,8 @@
-import { DownloadOriginalButton } from "@/components/printing/download-original-button";
-import { PrintRatingBadge, usePrintCheck } from "@/components/printing/print-rating";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { type CombinedPhoto, photoImage } from "@/utils/group-photos";
-import { offlineImageUrl } from "@/utils/offline-thumbnails";
+import { DownloadOriginalButton } from "#components/printing/download-original-button";
+import { PrintRatingBadge, usePrintCheck } from "#components/printing/print-rating";
+import { Card, CardContent, CardHeader, CardTitle } from "#components/ui/card";
+import { type CombinedPhoto, photoImage } from "#utils/group-photos";
+import { offlineImageUrl } from "#utils/offline-thumbnails";
 import {
   type Dimensions,
   GOOD_PPI,
@@ -12,11 +12,11 @@ import {
   type PrintChoice,
   RATING_TEXT,
   sizeText,
-} from "@/utils/print-quality";
-import { printPhotoName } from "@/utils/print-queue";
-import { cn } from "@/utils/utils";
-import { EmptyNote } from "@shared/components/empty-note";
-import { PRINT_DPI } from "@shared/utils/photo-book-dpi";
+} from "#utils/print-quality";
+import { printPhotoName } from "#utils/print-queue";
+import { cn } from "#utils/utils";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { PRINT_DPI } from "@servenup/shared/utils/photo-book-dpi";
 
 /**
  * How clear the photo will be printed at the chosen size: its pixels per inch with a rating, a

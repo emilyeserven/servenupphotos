@@ -1,11 +1,11 @@
 import { type UseMutationResult, useMutation, useQueryClient } from "@tanstack/react-query";
 import { BracesIcon } from "lucide-react";
 import { useState } from "react";
-import { AllPhotosGate } from "@/components/allphotos-check";
-import { ErrorNote } from "@/components/error-note";
-import { GitHubSaveCard } from "@/components/github-save";
-import { JsonCodeBlock } from "@/components/json-code-block";
-import { Button } from "@/components/ui/button";
+import { AllPhotosGate } from "#components/allphotos-check";
+import { ErrorNote } from "#components/error-note";
+import { GitHubSaveCard } from "#components/github-save";
+import { JsonCodeBlock } from "#components/json-code-block";
+import { Button } from "#components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -13,11 +13,11 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import { Spinner } from "@/components/ui/spinner";
-import type { ExifResponse, SanitizedExif } from "@/queries/exif";
-import { type BucketImage, bucketExifMutation, photosInFlightQuery } from "@/queries/photos";
-import { PUBLISHED, parseVersionKey } from "@/queries/versions";
+} from "#components/ui/dialog";
+import { Spinner } from "#components/ui/spinner";
+import type { ExifResponse, SanitizedExif } from "#queries/exif";
+import { type BucketImage, bucketExifMutation, photosInFlightQuery } from "#queries/photos";
+import { PUBLISHED, parseVersionKey } from "#queries/versions";
 
 interface GenerateJsonProps {
   /** The original JPEG in R2. */

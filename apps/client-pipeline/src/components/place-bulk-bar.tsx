@@ -1,15 +1,15 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { FieldLabel } from "@/components/field-label";
-import { PlaceCityField } from "@/components/place-city-field";
-import { Button } from "@/components/ui/button";
-import { SingleCombobox } from "@/components/ui/single-combobox";
-import { Spinner } from "@/components/ui/spinner";
-import { optimisticEntry, savePlaceMutation } from "@/queries/places";
-import { type BulkChange, bulkChanged, bulkNotParents, parentOptions } from "@/utils/place-bulk";
-import { type Place } from "@shared/utils/place-entries";
-import { count } from "@shared/utils/words";
+import { ErrorNote } from "#components/error-note";
+import { FieldLabel } from "#components/field-label";
+import { PlaceCityField } from "#components/place-city-field";
+import { Button } from "#components/ui/button";
+import { SingleCombobox } from "#components/ui/single-combobox";
+import { Spinner } from "#components/ui/spinner";
+import { optimisticEntry, savePlaceMutation } from "#queries/places";
+import { type BulkChange, bulkChanged, bulkNotParents, parentOptions } from "#utils/place-bulk";
+import { type Place } from "@servenup/shared/utils/place-entries";
+import { count } from "@servenup/shared/utils/words";
 
 interface PlaceBulkBarProps {
   /** The places checked in the list. */

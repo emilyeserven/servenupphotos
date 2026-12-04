@@ -1,21 +1,21 @@
 import { ArrowUpDown, Eye, EyeOff, ListTree } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
-import type { CameraPickerProps } from "@shared/components/camera-picker";
-import { ChoiceRow } from "@shared/components/choice-row";
-import { EquipmentRow } from "@shared/components/equipment-row";
-import { hiddenText } from "@shared/components/hidden-note";
-import { PickMenu } from "@shared/components/pick-menu";
-import { blockersOf, cameraBlockers } from "@shared/utils/camera-blockers";
-import type { EquipmentKey } from "@shared/utils/camera-filters";
-import { equipmentChoices, equipmentFilters, isChosen } from "@shared/utils/camera-picker";
+import type { CameraPickerProps } from "#components/camera-picker";
+import { ChoiceRow } from "#components/choice-row";
+import { EquipmentRow } from "#components/equipment-row";
+import { hiddenText } from "#components/hidden-note";
+import { PickMenu } from "#components/pick-menu";
+import { blockersOf, cameraBlockers } from "#utils/camera-blockers";
+import type { EquipmentKey } from "#utils/camera-filters";
+import { equipmentChoices, equipmentFilters, isChosen } from "#utils/camera-picker";
 import {
   equipmentGroupings,
   groupingOf,
   groupingOptions,
   HEADING,
-} from "@shared/utils/equipment-groupings";
-import { type EquipmentSort, sortEquipment } from "@shared/utils/equipment-sort";
-import type { FilterOption } from "@shared/utils/filter-options";
+} from "#utils/equipment-groupings";
+import { type EquipmentSort, sortEquipment } from "#utils/equipment-sort";
+import type { FilterOption } from "#utils/filter-options";
 
 /** What each equipment list calls all of its choices. */
 const ANY_LABELS: Record<EquipmentKey, string> = { camera: "All cameras", lens: "All lenses" };

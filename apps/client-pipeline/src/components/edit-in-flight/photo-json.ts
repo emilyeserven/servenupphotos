@@ -5,14 +5,14 @@ import {
   TEXT_FIELDS,
   savedDetails,
   withDetails,
-} from "@/components/photo-details";
+} from "#components/photo-details";
 import {
   picksChanged,
   type Pick,
   savedPicks,
   withPickedSimilar,
-} from "@/components/related-photos/picks";
-import { type PhotoGroups, sameGroups, savedGroups, withGroups } from "@/queries/organize";
+} from "#components/related-photos/picks";
+import { type PhotoGroups, sameGroups, savedGroups, withGroups } from "#queries/organize";
 import {
   type InFlightFileRead,
   type InFlightImages,
@@ -20,22 +20,22 @@ import {
   type PublishedFile,
   type PublishedResponse,
   type UpdateResult,
-} from "@/queries/photos";
+} from "#queries/photos";
 import {
   savedThumbnailCrop,
   squareThumbnailUrl,
   thumbnailCropField,
   thumbnailPreviewUrl,
   thumbnailUrlWithCrop,
-} from "@/queries/versions";
-import { canonicalJson } from "@/utils/combined";
-import { type Crop, sameCrop } from "@/utils/crop";
-import { jsonFileName } from "@/utils/file-name";
-import { isLowerTier, withLowerTier } from "@/utils/lower-tier";
-import { UNDECIDED } from "@/utils/photo-fields";
-import { type ReEditDraft, reEditChanged, withReEdit } from "@/utils/re-edit";
-import { type SocialPostDraft, socialPostsChanged, withSocialPosts } from "@/utils/social-posts";
-import { isObject } from "@shared/utils/values";
+} from "#queries/versions";
+import { canonicalJson } from "#utils/combined";
+import { type Crop, sameCrop } from "#utils/crop";
+import { jsonFileName } from "#utils/file-name";
+import { isLowerTier, withLowerTier } from "#utils/lower-tier";
+import { UNDECIDED } from "#utils/photo-fields";
+import { type ReEditDraft, reEditChanged, withReEdit } from "#utils/re-edit";
+import { type SocialPostDraft, socialPostsChanged, withSocialPosts } from "#utils/social-posts";
+import { isObject } from "@servenup/shared/utils/values";
 
 /**
  * A photo JSON file in the pull request, or one already in the portfolio that the pull request

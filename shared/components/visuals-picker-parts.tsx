@@ -1,11 +1,11 @@
 import { useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { ChoiceRow } from "@shared/components/choice-row";
-import { ColorFilter } from "@shared/components/color-filter";
-import { ShareThreshold } from "@shared/components/color-match-control";
-import { OrientationFilter } from "@shared/components/orientation-filter";
-import { type PickerInfo, PickerPart } from "@shared/components/section-picker";
-import { VividnessSlider } from "@shared/components/vividness-control";
+import { ChoiceRow } from "#components/choice-row";
+import { ColorFilter } from "#components/color-filter";
+import { ShareThreshold } from "#components/color-match-control";
+import { OrientationFilter } from "#components/orientation-filter";
+import { type PickerInfo, PickerPart } from "#components/section-picker";
+import { VividnessSlider } from "#components/vividness-control";
 import {
   type ColorFilters,
   countsFor,
@@ -13,14 +13,14 @@ import {
   filterByColors,
   matchOf,
   vividEnough,
-} from "@shared/utils/color-search";
+} from "#utils/color-search";
 import {
   matchesOrientation,
   ORIENTATION_KEY,
   type Orientation,
   orientationCounts,
-} from "@shared/utils/orientation";
-import type { Photo } from "@shared/utils/photos";
+} from "#utils/orientation";
+import type { Photo } from "#utils/photos";
 
 /** One section of the Visuals picker: the color, how a photo matches it, vividness or orientation. */
 export type VisualSection = "color" | "match" | "vivid" | "orientation";

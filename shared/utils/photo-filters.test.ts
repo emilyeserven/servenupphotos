@@ -10,8 +10,8 @@ import {
   NO_STATE,
   parseFilters,
   withoutFilters,
-} from "@shared/utils/photo-filters";
-import type { Photo } from "@shared/utils/photos";
+} from "#utils/photo-filters";
+import type { Photo } from "#utils/photos";
 
 /** A photo with only what the shared filters read, in Seoul unless changed. */
 function photo(overrides: Partial<Photo> = {}): Photo {

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AlbumPage } from "@/components/album-page/album-page";
-import { AlbumCrumbs } from "@/components/sidebar/route-crumbs";
+import { AlbumPage } from "#components/album-page/album-page";
+import { AlbumCrumbs } from "#components/sidebar/route-crumbs";
 
 /** One album's page, whose Photos, Info and Layout tabs are the routes under it. */
 export const Route = createFileRoute("/albums/$id")({

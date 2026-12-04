@@ -1,6 +1,6 @@
 import type { MapRef } from "@vis.gl/react-maplibre";
 import type { GeoJSONFeature, GeoJSONSource } from "maplibre-gl";
-import { groupingSources } from "@/utils/map-country-groups";
+import { groupingSources } from "#utils/map-country-groups";
 import {
   FAN_MIN_ZOOM,
   fanLimit,
@@ -9,8 +9,8 @@ import {
   fanSpacing,
   type MarkerOnScreen,
   type ScreenPoint,
-} from "@/utils/map-fan";
-import { type MapSet, type PhotoPoint, type PlacedPhoto, placedById } from "@/utils/map-photos";
+} from "#utils/map-fan";
+import { type MapSet, type PhotoPoint, type PlacedPhoto, placedById } from "#utils/map-photos";
 
 /**
  * A marker on the map: one photo, a cluster of photos too close together to tell apart, or a Photo

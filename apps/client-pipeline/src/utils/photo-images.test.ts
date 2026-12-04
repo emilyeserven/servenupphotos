@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { SanitizedExif } from "@/queries/exif";
-import type { UploadResponse } from "@/queries/upload";
-import { thumbnailCropField } from "@/queries/versions";
-import { withImages } from "@/utils/photo-images";
+import type { SanitizedExif } from "#queries/exif";
+import type { UploadResponse } from "#queries/upload";
+import { thumbnailCropField } from "#queries/versions";
+import { withImages } from "#utils/photo-images";
 
 const NAMES = [
   "xlarge",

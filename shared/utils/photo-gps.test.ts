@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { gpsDegreesText, photoGps, photoPosition } from "@shared/utils/photo-gps";
-import type { PhotoEntry } from "@shared/utils/photos";
+import { gpsDegreesText, photoGps, photoPosition } from "#utils/photo-gps";
+import type { PhotoEntry } from "#utils/photos";
 
 /** A photo with only the GPS fields. */
 function entry(fields: Record<string, unknown>): PhotoEntry {

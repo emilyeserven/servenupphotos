@@ -1,24 +1,24 @@
 import { type UseMutationResult, useMutation, useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Busy } from "@/components/entry-buttons";
-import { ErrorNote } from "@/components/error-note";
-import { GenreTreeRow } from "@/components/genre-tree/genre-tree-row";
-import { QueryResult } from "@/components/query-result";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { SavedInApp } from "@/components/waiting-for-commit";
-import { usePhotoCounts } from "@/hooks/use-photo-counts";
+import { Busy } from "#components/entry-buttons";
+import { ErrorNote } from "#components/error-note";
+import { GenreTreeRow } from "#components/genre-tree/genre-tree-row";
+import { QueryResult } from "#components/query-result";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Table, TableBody, TableHead, TableHeader, TableRow } from "#components/ui/table";
+import { SavedInApp } from "#components/waiting-for-commit";
+import { usePhotoCounts } from "#hooks/use-photo-counts";
 import {
   type GenreTreeEntry,
   type GenreTreeResult,
   type Group,
   organizeQuery,
   setGenreTreeMutation,
-} from "@/queries/organize";
-import { genreDraft, genreTreeChanged, genreTreeProblem, genreTreeRows } from "@/utils/genre-tree";
-import { EmptyNote } from "@shared/components/empty-note";
+} from "#queries/organize";
+import { genreDraft, genreTreeChanged, genreTreeProblem, genreTreeRows } from "#utils/genre-tree";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 /**
  * Reorganize Genres: every genre as a tree to rename, reorder and nest as subgenres, saved at once

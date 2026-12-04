@@ -6,9 +6,9 @@ import {
   type PhotoBook,
   isOtherPage,
   newPage,
-} from "@shared/utils/photo-book";
-import { withRunOnPages } from "@shared/utils/photo-book-generated-pages";
-import { clamp } from "@shared/utils/values";
+} from "#utils/photo-book";
+import { withRunOnPages } from "#utils/photo-book-generated-pages";
+import { clamp } from "#utils/values";
 
 /**
  * What goes in the book as one: a page on its own, or two photo pages linked into a spread. Its ID

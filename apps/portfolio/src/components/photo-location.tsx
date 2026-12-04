@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import { type LocationDetail, locationDetails, locationText } from "@/utils/location-detail";
-import { useScriptDisplay } from "@shared/components/script-display-provider";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@shared/components/ui/tooltip";
-import type { LocalizedLocation, PhotoLocation as Location } from "@shared/utils/photos";
-import { cn } from "@shared/utils/utils";
+import { type LocationDetail, locationDetails, locationText } from "#utils/location-detail";
+import { useScriptDisplay } from "@servenup/shared/components/script-display-provider";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@servenup/shared/components/ui/tooltip";
+import type { LocalizedLocation, PhotoLocation as Location } from "@servenup/shared/utils/photos";
+import { cn } from "@servenup/shared/utils/utils";
 
 interface PhotoLocationProps {
   location: LocalizedLocation;

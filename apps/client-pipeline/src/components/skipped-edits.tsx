@@ -1,4 +1,4 @@
-import { useCombinedDataStore } from "@/stores/combined-data";
+import { useCombinedDataStore } from "#stores/combined-data";
 
 /**
  * The edits the last commit left out because their photo file isn't on GitHub anymore (it was

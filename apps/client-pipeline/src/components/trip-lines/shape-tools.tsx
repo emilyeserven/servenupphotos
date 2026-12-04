@@ -1,11 +1,11 @@
 import { useMutation } from "@tanstack/react-query";
 import { Route, Spline } from "lucide-react";
-import { Busy, SaveNote } from "@/components/entry-buttons";
-import { Button } from "@/components/ui/button";
-import { routeTripLineMutation, type TripSegment } from "@/queries/trip-lines";
-import { unsnappedWalks } from "@/utils/station-walks";
-import { wayOf } from "@/utils/transit-like";
-import { type GapDraft, pathsOf } from "@/utils/trip-gaps";
+import { Busy, SaveNote } from "#components/entry-buttons";
+import { Button } from "#components/ui/button";
+import { routeTripLineMutation, type TripSegment } from "#queries/trip-lines";
+import { unsnappedWalks } from "#utils/station-walks";
+import { wayOf } from "#utils/transit-like";
+import { type GapDraft, pathsOf } from "#utils/trip-gaps";
 
 interface ShapeToolsProps {
   day: string;

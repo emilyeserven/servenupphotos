@@ -1,19 +1,19 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { CopyPromptButton } from "@/components/bulk-tagging/pick-controls";
-import { bulkTagCount, PickCount } from "@/components/bulk-tagging/pick-count";
-import { ErrorNote } from "@/components/error-note";
-import { useLocalizationRows } from "@/components/localization-drafts";
-import { LocalizationFillReview } from "@/components/localization-fill/localization-fill-review";
-import { PasteAnswer } from "@/components/paste-answer";
-import { ReadingNote } from "@/components/query-result";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { usePastedAnswer } from "@/hooks/use-pasted-answer";
-import { readLocalizationAnswer } from "@/utils/localization-answer";
-import { localizationPrompt, rowsToFill } from "@/utils/localization-prompt";
-import type { LocalizationRow } from "@/utils/place-seeds";
-import type { Place } from "@shared/utils/place-entries";
-import { count } from "@shared/utils/words";
+import { CopyPromptButton } from "#components/bulk-tagging/pick-controls";
+import { bulkTagCount, PickCount } from "#components/bulk-tagging/pick-count";
+import { ErrorNote } from "#components/error-note";
+import { useLocalizationRows } from "#components/localization-drafts";
+import { LocalizationFillReview } from "#components/localization-fill/localization-fill-review";
+import { PasteAnswer } from "#components/paste-answer";
+import { ReadingNote } from "#components/query-result";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { usePastedAnswer } from "#hooks/use-pasted-answer";
+import { readLocalizationAnswer } from "#utils/localization-answer";
+import { localizationPrompt, rowsToFill } from "#utils/localization-prompt";
+import type { LocalizationRow } from "#utils/place-seeds";
+import type { Place } from "@servenup/shared/utils/place-entries";
+import { count } from "@servenup/shared/utils/words";
 
 /** How many names a prompt asks about until another number is chosen. */
 const defaultNameCount = 25;

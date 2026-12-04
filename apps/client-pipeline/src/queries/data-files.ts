@@ -1,8 +1,8 @@
 import { mutationOptions } from "@tanstack/react-query";
-import type { CombinedData } from "@/queries/photos";
-import { del, put } from "@/queries/request";
-import type { FileChange } from "@/utils/optimistic";
-import { entryId } from "@shared/utils/entry-ids";
+import type { CombinedData } from "#queries/photos";
+import { del, put } from "#queries/request";
+import type { FileChange } from "#utils/optimistic";
+import { entryId } from "@servenup/shared/utils/entry-ids";
 
 /** A kind of setting file saved one per entry and combined by Commit: camera overrides, lens overrides, custom lenses, caption templates, Trips, viewer likes, trip lines, graph presets, gear pictures, Not Stored posts, photo books, the photo books' standard layouts, the bio or Photo Sets. */
 type SettingKind =

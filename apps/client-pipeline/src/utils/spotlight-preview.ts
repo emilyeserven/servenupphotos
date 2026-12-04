@@ -1,6 +1,6 @@
-import type { PreviewPhoto } from "@/components/spotlight-preview";
-import { CUSTOM_GPS_POSITION, FILE, GPS_POSITION, TITLE } from "@/utils/photo-fields";
-import type { Focus } from "@/utils/spotlight-focus-edits";
+import type { PreviewPhoto } from "#components/spotlight-preview";
+import { CUSTOM_GPS_POSITION, FILE, GPS_POSITION, TITLE } from "#utils/photo-fields";
+import type { Focus } from "#utils/spotlight-focus-edits";
 
 /** A string field of a photo's data, trimmed, or undefined when it's empty or not a string. */
 function text(data: Record<string, unknown>, field: string): string | undefined {

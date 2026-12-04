@@ -1,5 +1,5 @@
 import { type RefObject, useLayoutEffect, useState } from "react";
-import { fitScale } from "@shared/utils/photo-book-entry-sizes";
+import { fitScale } from "#utils/photo-book-entry-sizes";
 
 /**
  * How much **Shrink lines to fit** shrinks the text in `text` (an inline span at `size` em) so it

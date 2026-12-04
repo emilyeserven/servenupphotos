@@ -1,4 +1,4 @@
-import type { GraphType } from "@shared/utils/graph-data";
+import type { GraphType } from "#utils/graph-data";
 
 /** How well a graph type suits what's on the axes. */
 export type Fit = "best" | "good" | "poor";

@@ -1,4 +1,4 @@
-import { CopyPromptButton } from "@/components/bulk-tagging/pick-controls";
+import { CopyPromptButton } from "#components/bulk-tagging/pick-controls";
 import {
   type ChangeToggle,
   ChangeRow,
@@ -7,10 +7,10 @@ import {
   Section,
   changeKey,
   placeName,
-} from "@/components/prune-tags/change-list";
-import type { TagLibraryPreview } from "@/queries/tag-library";
-import { tagLibraryFollowUpPrompt } from "@/utils/tag-library-prompt";
-import { count } from "@shared/utils/words";
+} from "#components/prune-tags/change-list";
+import type { TagLibraryPreview } from "#queries/tag-library";
+import { tagLibraryFollowUpPrompt } from "#utils/tag-library-prompt";
+import { count } from "@servenup/shared/utils/words";
 
 interface SectionsProps {
   preview: TagLibraryPreview;

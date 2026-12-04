@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { readPicks, togglePick } from "@/utils/print-picks";
+import { readPicks, togglePick } from "#utils/print-picks";
 
 describe("readPicks", () => {
   it("keeps each saved file name once and drops anything else", () => {

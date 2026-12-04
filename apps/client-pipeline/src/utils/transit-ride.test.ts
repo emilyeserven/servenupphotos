@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ridesOf } from "@/utils/transit-ride";
+import { ridesOf } from "#utils/transit-ride";
 
 test("keeps each line of a route that changed lines, with the station it changed at", () => {
   const rides = ridesOf({

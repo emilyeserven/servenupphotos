@@ -1,8 +1,8 @@
 import { mutationOptions } from "@tanstack/react-query";
-import type { CombinedData } from "@/queries/photos";
-import { del, put } from "@/queries/request";
-import type { FileChange } from "@/utils/optimistic";
-import { entryId } from "@shared/utils/entry-ids";
+import type { CombinedData } from "#queries/photos";
+import { del, put } from "#queries/request";
+import type { FileChange } from "#utils/optimistic";
+import { entryId } from "@servenup/shared/utils/entry-ids";
 
 /** A photo field a metadata group can group the values of, as the photo files name it. */
 export type MetaField = "camera" | "lens" | "focalLength" | "aperture" | "exposure" | "iso";

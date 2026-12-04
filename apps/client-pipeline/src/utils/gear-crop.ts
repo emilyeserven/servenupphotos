@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { GearBox, GearCrop } from "@shared/utils/gear-pictures";
+import type { GearBox, GearCrop } from "@servenup/shared/utils/gear-pictures";
 
 /** A gear picture's crop's size in pixels, as the backend makes it: 200px tall and 4:3. */
 const GEAR_CROP_SIZE = { width: 267, height: 200 };

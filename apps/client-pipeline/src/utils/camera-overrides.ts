@@ -4,11 +4,11 @@ import {
   type OverrideField,
   type OverrideRule,
   type OverrideValue,
-} from "@/queries/cameras";
-import type { CustomLens } from "@/queries/lenses";
-import { canonicalJson } from "@/utils/combined";
-import { chosenLensFields } from "@/utils/custom-lens";
-import type { CombinedPhoto } from "@/utils/group-photos";
+} from "#queries/cameras";
+import type { CustomLens } from "#queries/lenses";
+import { canonicalJson } from "#utils/combined";
+import { chosenLensFields } from "#utils/custom-lens";
+import type { CombinedPhoto } from "#utils/group-photos";
 
 /** The photo JSON field that keeps the EXIF values of the fields a camera or lens override changed. */
 const EXIF_ORIGINALS = "exifOriginals";

@@ -1,4 +1,4 @@
-import type { WheelPoint } from "@/utils/color-wheel";
+import type { WheelPoint } from "#utils/color-wheel";
 
 /**
  * A marker on the color wheel: one photo's pin, or a cluster of photos whose places are too close

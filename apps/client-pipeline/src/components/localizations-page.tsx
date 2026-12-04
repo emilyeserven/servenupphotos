@@ -1,23 +1,23 @@
 import { useIsMutating } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { ErrorNote } from "@/components/error-note";
-import { FloatingAction } from "@/components/floating-actions";
+import { ErrorNote } from "#components/error-note";
+import { FloatingAction } from "#components/floating-actions";
 import {
   type LocalizationDrafts as Drafts,
   useLocalizationDrafts,
   useLocalizationRows,
-} from "@/components/localization-drafts";
-import { LocalizationRowForms } from "@/components/localization-row";
-import { GitHubGate } from "@/components/organize-page";
-import { Page } from "@/components/page";
-import { ReadingNote } from "@/components/query-result";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import type { LocalizationRow } from "@/utils/place-seeds";
-import { EmptyNote } from "@shared/components/empty-note";
-import type { LocalizationType } from "@shared/utils/place-entries";
+} from "#components/localization-drafts";
+import { LocalizationRowForms } from "#components/localization-row";
+import { GitHubGate } from "#components/organize-page";
+import { Page } from "#components/page";
+import { ReadingNote } from "#components/query-result";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Spinner } from "#components/ui/spinner";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "#components/ui/tabs";
+import type { LocalizationRow } from "#utils/place-seeds";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import type { LocalizationType } from "@servenup/shared/utils/place-entries";
 
 /**
  * The Localizations page: how each country, state, city and place is written and said where it is,

@@ -1,6 +1,6 @@
-import type { EquipmentKey } from "@shared/utils/camera-filters";
-import type { FilterOption } from "@shared/utils/filter-options";
-import { cameraBrand, cameraKind } from "@shared/utils/gear-kinds";
+import type { EquipmentKey } from "#utils/camera-filters";
+import type { FilterOption } from "#utils/filter-options";
+import { cameraBrand, cameraKind } from "#utils/gear-kinds";
 
 /** The key of a heading in a list of choices, such as **DSLR**: a label, not a choice. */
 export const HEADING = "heading";

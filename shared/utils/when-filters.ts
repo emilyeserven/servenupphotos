@@ -1,5 +1,5 @@
-import { isoDate } from "@shared/utils/dates";
-import type { Photo } from "@shared/utils/photos";
+import { isoDate } from "#utils/dates";
+import type { Photo } from "#utils/photos";
 
 /**
  * The "when" filters that take any number of choices of one kind, in any year: seasons, months,

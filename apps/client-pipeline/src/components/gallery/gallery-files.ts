@@ -1,21 +1,21 @@
-import { photoName } from "@/components/gallery/published-file";
+import { photoName } from "#components/gallery/published-file";
 import type {
   InFlightFileRead,
   InFlightImages,
   InFlightRead,
   PublishedFile,
   PublishedResponse,
-} from "@/queries/photos";
-import type { LocalEdit } from "@/stores/local-edits";
-import { isSetAside, isUnselected, titleOf } from "@/utils/drafts";
-import { shownImageUrl } from "@/utils/face-json";
-import type { CombinedPhoto } from "@/utils/group-photos";
-import { isLowerTier } from "@/utils/lower-tier";
-import { readEntries } from "@/utils/smart-album-photos";
-import { editedData } from "@/utils/undecided";
+} from "#queries/photos";
+import type { LocalEdit } from "#stores/local-edits";
+import { isSetAside, isUnselected, titleOf } from "#utils/drafts";
+import { shownImageUrl } from "#utils/face-json";
+import type { CombinedPhoto } from "#utils/group-photos";
+import { isLowerTier } from "#utils/lower-tier";
+import { readEntries } from "#utils/smart-album-photos";
+import { editedData } from "#utils/undecided";
 // The photos the Gallery lists: the base branch's with the photo data pull request's and the
 // changes waiting for Commit over them, each marked published, draft, Undecided or Lower Tier.
-import type { Photo } from "@shared/utils/photos";
+import type { Photo } from "@servenup/shared/utils/photos";
 
 /**
  * Which **Show** group a photo is in: on the portfolio, a draft without a title, set aside as

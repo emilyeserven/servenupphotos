@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { aspectProblem, checkAspectRatios } from "@/utils/aspect-ratio";
+import { aspectProblem, checkAspectRatios } from "#utils/aspect-ratio";
 
 describe("aspectProblem", () => {
   it("passes the house ratios, with room for rounding to whole pixels", () => {

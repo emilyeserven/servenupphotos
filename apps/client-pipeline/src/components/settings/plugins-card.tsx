@@ -1,15 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ErrorNote } from "@/components/error-note";
-import { QueryResult } from "@/components/query-result";
-import { SettingsSwitch } from "@/components/settings-switch";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ErrorNote } from "#components/error-note";
+import { QueryResult } from "#components/query-result";
+import { SettingsSwitch } from "#components/settings-switch";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import {
   type PluginInfo,
   type PluginsResponse,
   pluginsQuery,
   switchPluginMutation,
-} from "@/queries/plugins";
-import { EmptyNote } from "@shared/components/empty-note";
+} from "#queries/plugins";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 /** The plugins list with one plugin replaced by its saved state. */
 function withSaved(old: PluginsResponse | undefined, saved: PluginInfo) {

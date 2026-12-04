@@ -1,4 +1,4 @@
-import { unglued } from "@shared/utils/caption-keep-together";
+import { unglued } from "#utils/caption-keep-together";
 
 /** One stretch of a caption's text, with the styles marked around it. */
 export interface CaptionRun {

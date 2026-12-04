@@ -3,9 +3,9 @@ import {
   type EquipmentKey,
   filterByCamera,
   withoutCameraFilters,
-} from "@shared/utils/camera-filters";
-import { equipmentOptions, type FilterOption } from "@shared/utils/filter-options";
-import type { Photo } from "@shared/utils/photos";
+} from "#utils/camera-filters";
+import { equipmentOptions, type FilterOption } from "#utils/filter-options";
+import type { Photo } from "#utils/photos";
 
 /** The camera or lens choices the Camera picker lists, and the one chosen, if any. */
 interface EquipmentChoices {

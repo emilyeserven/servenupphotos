@@ -8,9 +8,9 @@ import type {
   InFlightRead,
   InFlightResponse,
   PhotoIdentity,
-} from "@/queries/photos";
-import type { SocialCalendar, SocialCalendarRead } from "@/queries/publish";
-import { type CombinedKind, GROUP_KINDS, KIND_INFO, byKind } from "@/utils/data-kinds";
+} from "#queries/photos";
+import type { SocialCalendar, SocialCalendarRead } from "#queries/publish";
+import { type CombinedKind, GROUP_KINDS, KIND_INFO, byKind } from "#utils/data-kinds";
 
 /** What the combined data store has for a page: the lists once read, or why they aren't. */
 export interface CombinedView {

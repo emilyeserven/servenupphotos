@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@shared/utils/utils";
+import { cn } from "#utils/utils";
 
 /**
  * The sentence every photo list shows when its filters or search leave none of its photos, in

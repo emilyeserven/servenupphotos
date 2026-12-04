@@ -1,4 +1,4 @@
-import type { ChangelogEntry } from "@/queries/changelog";
+import type { ChangelogEntry } from "#queries/changelog";
 
 /** The changes that landed on one day, in the browser's time zone. */
 export interface ChangelogDay {

@@ -7,7 +7,7 @@ import {
   isUnselected,
   leftOffPortfolio,
   titleOf,
-} from "@/utils/drafts";
+} from "#utils/drafts";
 
 test("takes a title trimmed, and none when it's blank or not text", () => {
   assert.equal(titleOf({ title: "  Gate  " }), "Gate");

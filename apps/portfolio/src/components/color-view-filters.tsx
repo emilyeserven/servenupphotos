@@ -1,9 +1,9 @@
 import { SlidersHorizontal } from "lucide-react";
 import { useId, useState } from "react";
-import { FilterCount } from "@shared/components/photo-filters";
-import { Button } from "@shared/components/ui/button";
-import { VividnessControl } from "@shared/components/vividness-control";
-import type { VividMeasure } from "@shared/utils/color-sort";
+import { FilterCount } from "@servenup/shared/components/photo-filters";
+import { Button } from "@servenup/shared/components/ui/button";
+import { VividnessControl } from "@servenup/shared/components/vividness-control";
+import type { VividMeasure } from "@servenup/shared/utils/color-sort";
 
 /**
  * The Color page's **Filters** button, beside the view picker, which opens the vividness controls:

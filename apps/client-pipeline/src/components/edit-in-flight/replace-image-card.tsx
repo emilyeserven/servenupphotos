@@ -1,19 +1,19 @@
 import { Link } from "@tanstack/react-router";
 import { ImageUpIcon } from "lucide-react";
-import { type Editable, type PhotoJson } from "@/components/edit-in-flight/photo-json";
-import { exifStripped, newSize, savedSize } from "@/components/edit-in-flight/replace-image";
-import { type ReplaceImage, useReplaceImage } from "@/components/edit-in-flight/use-replace-image";
-import { ErrorNote } from "@/components/error-note";
-import { ReadingNote } from "@/components/query-result";
-import { SettingsSwitch } from "@/components/settings-switch";
-import { ThumbnailCrop } from "@/components/thumbnail-crop";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Spinner } from "@/components/ui/spinner";
-import type { SanitizedExif } from "@/queries/exif";
-import { useReplacedImageStore } from "@/stores/replaced-image";
-import { type Crop, type Size } from "@/utils/crop";
+import { type Editable, type PhotoJson } from "#components/edit-in-flight/photo-json";
+import { exifStripped, newSize, savedSize } from "#components/edit-in-flight/replace-image";
+import { type ReplaceImage, useReplaceImage } from "#components/edit-in-flight/use-replace-image";
+import { ErrorNote } from "#components/error-note";
+import { ReadingNote } from "#components/query-result";
+import { SettingsSwitch } from "#components/settings-switch";
+import { ThumbnailCrop } from "#components/thumbnail-crop";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Input } from "#components/ui/input";
+import { Spinner } from "#components/ui/spinner";
+import type { SanitizedExif } from "#queries/exif";
+import { useReplacedImageStore } from "#stores/replaced-image";
+import { type Crop, type Size } from "#utils/crop";
 
 interface ReplaceImageCardProps {
   editable: Editable;

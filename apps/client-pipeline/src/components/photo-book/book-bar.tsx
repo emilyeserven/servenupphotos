@@ -1,15 +1,15 @@
 import { useMutation } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Trash2Icon } from "lucide-react";
-import { NewEntryForm } from "@/components/new-entry-form";
-import { AlbumSelect } from "@/components/photo-book/album-select";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { deletePhotoBookMutation, photoBookId, savePhotoBookMutation } from "@/queries/photo-books";
-import { askFirst } from "@/stores/confirm";
-import type { BookAlbum } from "@/utils/photo-book-album";
-import type { CaptionTemplate } from "@shared/utils/caption-place-form";
-import type { PhotoBook } from "@shared/utils/photo-book";
+import { NewEntryForm } from "#components/new-entry-form";
+import { AlbumSelect } from "#components/photo-book/album-select";
+import { Button } from "#components/ui/button";
+import { Input } from "#components/ui/input";
+import { deletePhotoBookMutation, photoBookId, savePhotoBookMutation } from "#queries/photo-books";
+import { askFirst } from "#stores/confirm";
+import type { BookAlbum } from "#utils/photo-book-album";
+import type { CaptionTemplate } from "@servenup/shared/utils/caption-place-form";
+import type { PhotoBook } from "@servenup/shared/utils/photo-book";
 
 const SELECT =
   "border-input dark:bg-input/30 h-9 min-w-0 rounded-md border bg-transparent px-2 text-sm shadow-xs";

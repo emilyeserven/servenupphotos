@@ -1,6 +1,6 @@
-import { keepTogether } from "@shared/utils/caption-keep-together";
-import { type CaptionValues, fillAll, fillCaption } from "@shared/utils/caption-template";
-import { withStateAbbreviations } from "@shared/utils/us-states";
+import { keepTogether } from "#utils/caption-keep-together";
+import { type CaptionValues, fillAll, fillCaption } from "#utils/caption-template";
+import { withStateAbbreviations } from "#utils/us-states";
 
 /** How many places an older place form is for: any number, or exactly none, one, two, or three or more. */
 export type PlaceCount = "any" | "0" | "1" | "2" | "3+";

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { suggestedType, type SuggestAxes, typeFits } from "@shared/utils/graph-suggest";
+import { suggestedType, type SuggestAxes, typeFits } from "#utils/graph-suggest";
 
 /** Each type's fit alone, without the reasons. */
 function fitsOf(axes: SuggestAxes) {

@@ -1,6 +1,6 @@
-import { isSetAside } from "@/utils/drafts";
-import type { PostedPhotoFile } from "@/utils/social-post-days";
-import { type SocialPostDraft, newSocialPost, savedSocialPosts } from "@/utils/social-posts";
+import { isSetAside } from "#utils/drafts";
+import type { PostedPhotoFile } from "#utils/social-post-days";
+import { type SocialPostDraft, newSocialPost, savedSocialPosts } from "#utils/social-posts";
 
 /** A photo still to put on Instagram, as the Planned page walks through them. */
 export interface PlannedPhoto {

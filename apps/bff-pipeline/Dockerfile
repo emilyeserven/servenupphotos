@@ -16,6 +16,7 @@ COPY apps/bff-pipeline/package.json apps/bff-pipeline/
 COPY apps/client-pipeline/package.json apps/client-pipeline/
 COPY apps/portfolio/package.json apps/portfolio/
 COPY shared/package.json shared/
+COPY apps/portfolio/src/data/package.json apps/portfolio/src/data/
 # Each plugin part is its own workspace package, which the pipeline's build imports by path
 # (src/utils/plugins.gen.ts), so its dependencies are installed too. Plugins are small, so all of
 # plugins/ is copied rather than each package.json.

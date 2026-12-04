@@ -1,12 +1,12 @@
 import { type MutationState, useMutationState } from "@tanstack/react-query";
-import { ErrorNote } from "@/components/error-note";
-import type { LocalizationDrafts } from "@/components/localization-drafts";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Spinner } from "@/components/ui/spinner";
-import type { LocalizationRow } from "@/utils/place-seeds";
-import type { Localization } from "@shared/utils/place-entries";
-import { count } from "@shared/utils/words";
+import { ErrorNote } from "#components/error-note";
+import type { LocalizationDrafts } from "#components/localization-drafts";
+import { Button } from "#components/ui/button";
+import { Input } from "#components/ui/input";
+import { Spinner } from "#components/ui/spinner";
+import type { LocalizationRow } from "#utils/place-seeds";
+import type { Localization } from "@servenup/shared/utils/place-entries";
+import { count } from "@servenup/shared/utils/words";
 
 /** The three fields a localization notes, as the JSON names them, with their labels. */
 export const FIELDS = [

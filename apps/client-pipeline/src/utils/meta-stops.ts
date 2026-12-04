@@ -1,4 +1,4 @@
-import type { MetaField } from "@/queries/metainfo";
+import type { MetaField } from "#queries/metainfo";
 
 /** Exposures from 1/8000 s to 30 s, a stop apart, in seconds. */
 const EXPOSURES = [8000, 4000, 2000, 1000, 500, 250, 125, 60, 30, 15, 8, 4, 2].map((d) => 1 / d);

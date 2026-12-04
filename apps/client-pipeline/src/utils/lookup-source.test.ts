@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { lookupSource } from "@/utils/lookup-source";
+import { lookupSource } from "#utils/lookup-source";
 
 test("a bus is looked up on the bus map and a ferry on OpenStreetMap while a rail map is picked", () => {
   assert.equal(lookupSource("mlit", "bus"), "osmbus");

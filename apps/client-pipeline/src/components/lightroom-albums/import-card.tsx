@@ -1,20 +1,20 @@
 import { useNavigate } from "@tanstack/react-router";
 import { DownloadIcon, Trash2Icon } from "lucide-react";
 import type { ChangeEvent } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { PasteAnswer } from "@/components/paste-answer";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { usePastedAnswer } from "@/hooks/use-pasted-answer";
-import { askFirst } from "@/stores/confirm";
-import { useLightroomAlbumsStore } from "@/stores/lightroom-albums";
-import { downloadFile } from "@/utils/album-layout-editor";
+import { ErrorNote } from "#components/error-note";
+import { PasteAnswer } from "#components/paste-answer";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { usePastedAnswer } from "#hooks/use-pasted-answer";
+import { askFirst } from "#stores/confirm";
+import { useLightroomAlbumsStore } from "#stores/lightroom-albums";
+import { downloadFile } from "#utils/album-layout-editor";
 import {
   type LightroomMerge,
   mergeLightroomAlbums,
   readLightroomAlbums,
-} from "@/utils/lightroom-albums";
-import { count } from "@shared/utils/words";
+} from "#utils/lightroom-albums";
+import { count } from "@servenup/shared/utils/words";
 
 /** A read import: the merge to look over and the source it came from. */
 interface ImportRead {

@@ -5,8 +5,7 @@
   "ignoreDependencies": [
     "@fontsource/noto-sans-arabic",
     "@fontsource/noto-sans-jp",
-    "@fontsource/noto-sans-kr",
-    "@servenup/shared"
+    "@fontsource/noto-sans-kr"
   ],
   "ignoreExports": [
     {

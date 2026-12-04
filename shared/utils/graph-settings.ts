@@ -1,9 +1,9 @@
-import { photos as allPhotos } from "@shared/utils/all-photos";
-import { type RangeKey, rangeValues } from "@shared/utils/camera-filters";
-import type { GraphStat } from "@shared/utils/graph-data";
-import { SETTING_FORMATS } from "@shared/utils/photo-settings";
-import type { Photo } from "@shared/utils/photos";
-import { type Bucket, bucketGroup, type StatGroup } from "@shared/utils/stat-groups";
+import { photos as allPhotos } from "#utils/all-photos";
+import { type RangeKey, rangeValues } from "#utils/camera-filters";
+import type { GraphStat } from "#utils/graph-data";
+import { SETTING_FORMATS } from "#utils/photo-settings";
+import type { Photo } from "#utils/photos";
+import { type Bucket, bucketGroup, type StatGroup } from "#utils/stat-groups";
 
 /** A camera setting's value as a row: written as a photographer would, filtering to just that value. */
 function settingBucket(key: RangeKey, value: string): Bucket {

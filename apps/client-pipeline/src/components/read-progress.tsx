@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { Spinner } from "@/components/ui/spinner";
-import { type ReadProgress, type ReadTask, readProgressQuery } from "@/queries/data";
+import { Spinner } from "#components/ui/spinner";
+import { type ReadProgress, type ReadTask, readProgressQuery } from "#queries/data";
 
 /** What each task's read of the originals in R2 is reading. */
 const R2_LABELS: Record<ReadTask, string> = {

@@ -1,9 +1,4 @@
-import {
-  BETWEEN,
-  ONE_PLACE_RELATIONS,
-  type PhotoPlace,
-  type Place,
-} from "@shared/utils/place-entries";
+import { BETWEEN, ONE_PLACE_RELATIONS, type PhotoPlace, type Place } from "#utils/place-entries";
 
 /**
  * The words a place can be joined to the place it's in with: the relations, and a comma. "between"

@@ -1,6 +1,6 @@
 import { CheckIcon, SparklesIcon } from "lucide-react";
-import { ShowTextButton, useCopyText } from "@/components/copy-text";
-import { Button } from "@/components/ui/button";
+import { ShowTextButton, useCopyText } from "#components/copy-text";
+import { Button } from "#components/ui/button";
 
 interface PromptCopyButtonProps {
   /** What the button does, read out and shown on hover, such as "Copy a tag prompt for an LLM". */

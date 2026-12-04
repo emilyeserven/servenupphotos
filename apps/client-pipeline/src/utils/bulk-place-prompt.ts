@@ -1,6 +1,6 @@
-import type { BulkTagPhoto } from "@/queries/bulk-tags";
-import type { ContactSheet } from "@/queries/contact-sheets";
-import { photoBasics, sheetsBlock } from "@/utils/bulk-tag-prompt";
+import type { BulkTagPhoto } from "#queries/bulk-tags";
+import type { ContactSheet } from "#queries/contact-sheets";
+import { photoBasics, sheetsBlock } from "#utils/bulk-tag-prompt";
 import {
   type PastedLocation,
   PLACE_NAME_RULES,
@@ -8,10 +8,10 @@ import {
   describePlace,
   listed,
   readLocation,
-} from "@/utils/location-prompt";
-import { readPastedList } from "@/utils/pasted-json";
-import type { Place } from "@shared/utils/place-entries";
-import { textOf } from "@shared/utils/values";
+} from "#utils/location-prompt";
+import { readPastedList } from "#utils/pasted-json";
+import type { Place } from "@servenup/shared/utils/place-entries";
+import { textOf } from "@servenup/shared/utils/values";
 
 /**
  * One photo's part of the prompt: its name, its tile on the contact sheets when there are any, its

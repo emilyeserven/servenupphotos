@@ -1,8 +1,8 @@
 import { Link2, Unlink2 } from "lucide-react";
 import { Fragment } from "react";
-import { StoryPhotoCard } from "@/components/trip-story/story-photo";
-import { StoryText } from "@/components/trip-story/story-text";
-import { Button } from "@/components/ui/button";
+import { StoryPhotoCard } from "#components/trip-story/story-photo";
+import { StoryText } from "#components/trip-story/story-text";
+import { Button } from "#components/ui/button";
 import {
   canJoin,
   MAX_ROW,
@@ -10,7 +10,7 @@ import {
   type StoryItem,
   storyRows,
   withItem,
-} from "@/utils/trip-story";
+} from "#utils/trip-story";
 
 interface StoryRowsProps {
   draft: StoryDraft;

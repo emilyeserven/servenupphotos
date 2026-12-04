@@ -1,32 +1,32 @@
 import { ChartColumn, Maximize2, Minimize2, Table2 } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
-import { AxisLabels } from "@/components/graph-builder/graph-axes";
-import { BarGraph, LineGraph, PieGraph } from "@/components/graph-builder/graph-chart";
+import { AxisLabels } from "#components/graph-builder/graph-axes";
+import { BarGraph, LineGraph, PieGraph } from "#components/graph-builder/graph-chart";
 import {
   DEFAULT_GRAPH_DISPLAY,
   type GraphDisplay,
   GraphDisplayContext,
   GraphDisplayOptions,
-} from "@/components/graph-builder/graph-display";
-import { GraphPickContext } from "@/components/graph-builder/graph-pick-context";
-import { SpotlightPresets } from "@/components/graph-builder/graph-presets";
-import { GraphTable, ScatterTable } from "@/components/graph-builder/graph-table";
-import { GraphTabs } from "@/components/graph-builder/graph-tabs";
-import { HeatmapGraph } from "@/components/graph-builder/heatmap-graph";
-import { PhotoDotsGraph } from "@/components/graph-builder/photo-dots-graph";
-import { PickedPhotos } from "@/components/graph-builder/picked-photos";
-import { ScatterGraph } from "@/components/graph-builder/scatter-graph";
-import { TypeButtons } from "@/components/graph-builder/type-buttons";
-import { photoDots } from "@/utils/graph-photo-dots";
-import { type GraphPick, samePick } from "@/utils/graph-pick";
-import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
-import { type ConfigChange } from "@shared/components/graph-builder/graph-controls";
+} from "#components/graph-builder/graph-display";
+import { GraphPickContext } from "#components/graph-builder/graph-pick-context";
+import { SpotlightPresets } from "#components/graph-builder/graph-presets";
+import { GraphTable, ScatterTable } from "#components/graph-builder/graph-table";
+import { GraphTabs } from "#components/graph-builder/graph-tabs";
+import { HeatmapGraph } from "#components/graph-builder/heatmap-graph";
+import { PhotoDotsGraph } from "#components/graph-builder/photo-dots-graph";
+import { PickedPhotos } from "#components/graph-builder/picked-photos";
+import { ScatterGraph } from "#components/graph-builder/scatter-graph";
+import { TypeButtons } from "#components/graph-builder/type-buttons";
+import { photoDots } from "#utils/graph-photo-dots";
+import { type GraphPick, samePick } from "#utils/graph-pick";
+import { EmptyNote, NO_PHOTOS_MATCH } from "@servenup/shared/components/empty-note";
+import { type ConfigChange } from "@servenup/shared/components/graph-builder/graph-controls";
 import {
   TypeNudge,
   useTypeFits,
   useTypeNudge,
-} from "@shared/components/graph-builder/type-suggestion";
-import { Button } from "@shared/components/ui/button";
+} from "@servenup/shared/components/graph-builder/type-suggestion";
+import { Button } from "@servenup/shared/components/ui/button";
 import {
   type GraphConfig,
   type GraphData,
@@ -35,11 +35,11 @@ import {
   hasYStat,
   scatterData,
   statById,
-} from "@shared/utils/graph-data";
-import { shownMeasure } from "@shared/utils/graph-measure";
-import type { Photo } from "@shared/utils/photos";
-import { CONTROL_FRAME, controlButtonClass } from "@shared/utils/segmented-control";
-import { cn } from "@shared/utils/utils";
+} from "@servenup/shared/utils/graph-data";
+import { shownMeasure } from "@servenup/shared/utils/graph-measure";
+import type { Photo } from "@servenup/shared/utils/photos";
+import { CONTROL_FRAME, controlButtonClass } from "@servenup/shared/utils/segmented-control";
+import { cn } from "@servenup/shared/utils/utils";
 
 /** Whether the graph or its numbers as a table show. */
 type View = "graph" | "table";

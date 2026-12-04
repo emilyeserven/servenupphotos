@@ -1,7 +1,11 @@
-import type { PostedPhotoFile } from "@/utils/social-post-days";
-import { type SocialPost, savedSocialPosts, socialPostsToSave } from "@/utils/social-posts";
-import { isObject, textOf } from "@shared/utils/values";
-import type { InstagramCrop, InstagramRatio, QueuedInstagramPost } from "../queries/queue";
+import type { InstagramCrop, InstagramRatio, QueuedInstagramPost } from "#queries/queue";
+import type { PostedPhotoFile } from "@servenup/client-pipeline/src/utils/social-post-days";
+import {
+  type SocialPost,
+  savedSocialPosts,
+  socialPostsToSave,
+} from "@servenup/client-pipeline/src/utils/social-posts";
+import { isObject, textOf } from "@servenup/shared/utils/values";
 
 /** The tallest shape Instagram's API takes for a feed photo, width over height: 4:5. */
 const TALLEST = 4 / 5;

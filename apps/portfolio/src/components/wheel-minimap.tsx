@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
-import type { WheelPoint } from "@/utils/color-wheel";
-import { centerOn, type WheelView } from "@/utils/use-wheel-zoom";
-import { cn } from "@shared/utils/utils";
+import type { WheelPoint } from "#utils/color-wheel";
+import { centerOn, type WheelView } from "#utils/use-wheel-zoom";
+import { cn } from "@servenup/shared/utils/utils";
 
 /**
  * The whole color wheel (or Black & white chart), small, with a dot for each photo and a box

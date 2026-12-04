@@ -1,7 +1,7 @@
 import { CrosshairIcon, GridIcon, HashIcon } from "lucide-react";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { moveStoredKey } from "@shared/utils/stored-value";
+import { Button } from "#components/ui/button";
+import { moveStoredKey } from "@servenup/shared/utils/stored-value";
 
 /** Guides drawn over the square to help compose it. */
 export type Overlay = "thirds" | "center" | "grid";

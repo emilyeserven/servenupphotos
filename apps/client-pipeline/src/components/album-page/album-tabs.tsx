@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { tabsListVariants } from "@/components/ui/tabs";
-import { cn } from "@/utils/utils";
+import { tabsListVariants } from "#components/ui/tabs";
+import { cn } from "#utils/utils";
 
 /** An album page's tabs, each its own address: Photos opens at the album's own. */
 const TABS = [

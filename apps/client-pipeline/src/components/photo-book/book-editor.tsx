@@ -1,21 +1,21 @@
 import { Link } from "@tanstack/react-router";
 import { type ReactNode, useMemo, useState } from "react";
-import { PhotoDrawerToggle } from "@/components/instagram-picker/photo-drawer";
-import { useBookTemplate } from "@/components/photo-book/book-captions";
-import { BookTab } from "@/components/photo-book/book-tab";
-import { CoverTab } from "@/components/photo-book/cover-tab";
-import { InfoTab } from "@/components/photo-book/info-tab";
-import { LayoutsTab } from "@/components/photo-book/layouts-tab";
-import { ListTab } from "@/components/photo-book/list-tab";
-import type { PageLook } from "@/components/photo-book/page-actions";
-import { PagesTab } from "@/components/photo-book/pages-tab";
-import { useBookLook } from "@/components/photo-book/use-book-look";
-import { usePhotoBookDraft } from "@/components/photo-book/use-photo-book";
-import { SaveState } from "@/components/save-state";
-import type { CombinedData } from "@/queries/photos";
-import type { SocialPhoto } from "@/queries/publish";
-import { cn } from "@/utils/utils";
-import type { PhotoBook } from "@shared/utils/photo-book";
+import { PhotoDrawerToggle } from "#components/instagram-picker/photo-drawer";
+import { useBookTemplate } from "#components/photo-book/book-captions";
+import { BookTab } from "#components/photo-book/book-tab";
+import { CoverTab } from "#components/photo-book/cover-tab";
+import { InfoTab } from "#components/photo-book/info-tab";
+import { LayoutsTab } from "#components/photo-book/layouts-tab";
+import { ListTab } from "#components/photo-book/list-tab";
+import type { PageLook } from "#components/photo-book/page-actions";
+import { PagesTab } from "#components/photo-book/pages-tab";
+import { useBookLook } from "#components/photo-book/use-book-look";
+import { usePhotoBookDraft } from "#components/photo-book/use-photo-book";
+import { SaveState } from "#components/save-state";
+import type { CombinedData } from "#queries/photos";
+import type { SocialPhoto } from "#queries/publish";
+import { cn } from "#utils/utils";
+import type { PhotoBook } from "@servenup/shared/utils/photo-book";
 
 /**
  * A book's six tabs: Info for its name, album, captions and size; Layouts for trying out page

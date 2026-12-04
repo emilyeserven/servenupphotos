@@ -1,12 +1,12 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback } from "react";
-import { BookLightbox } from "@/components/book-viewer/book-lightbox";
-import { BookColumn, ViewSheets } from "@/components/book-viewer/view-sheets";
-import { type ViewerView, viewLabel, viewSides } from "@/utils/book-viewer-views";
-import type { PublishedLook } from "@/utils/published-book-look";
-import { useArrowKeys } from "@/utils/use-arrow-keys";
-import { Button } from "@shared/components/ui/button";
-import { Slider } from "@shared/components/ui/slider";
+import { BookLightbox } from "#components/book-viewer/book-lightbox";
+import { BookColumn, ViewSheets } from "#components/book-viewer/view-sheets";
+import { type ViewerView, viewLabel, viewSides } from "#utils/book-viewer-views";
+import type { PublishedLook } from "#utils/published-book-look";
+import { useArrowKeys } from "#utils/use-arrow-keys";
+import { Button } from "@servenup/shared/components/ui/button";
+import { Slider } from "@servenup/shared/components/ui/slider";
 
 interface BookViewerProps {
   look: PublishedLook;

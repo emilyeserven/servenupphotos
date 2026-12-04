@@ -1,4 +1,4 @@
-import { isObject, stringOf } from "@shared/utils/values";
+import { isObject, stringOf } from "@servenup/shared/utils/values";
 
 /** A photo's mark for editing it again, as the photo JSON's `reEdit` saves it. */
 export interface ReEdit {

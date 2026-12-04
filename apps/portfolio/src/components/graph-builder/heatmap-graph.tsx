@@ -1,15 +1,15 @@
 import type { CSSProperties } from "react";
-import { useGraphPick } from "@/components/graph-builder/graph-pick-context";
-import type { GraphPick } from "@/utils/graph-pick";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@shared/components/ui/tooltip";
+import { useGraphPick } from "#components/graph-builder/graph-pick-context";
+import type { GraphPick } from "#utils/graph-pick";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@servenup/shared/components/ui/tooltip";
 import {
   formatValue,
   type Measure,
   type ScatterData,
   type ScatterPoint,
-} from "@shared/utils/graph-data";
-import { cn } from "@shared/utils/utils";
-import { count } from "@shared/utils/words";
+} from "@servenup/shared/utils/graph-data";
+import { cn } from "@servenup/shared/utils/utils";
+import { count } from "@servenup/shared/utils/words";
 
 /** How many x values fit before their names are written sideways. */
 const UPRIGHT_LABELS = 8;

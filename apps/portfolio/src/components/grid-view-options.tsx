@@ -4,9 +4,9 @@ import {
   OptionChoices,
   OptionGroup,
   ViewOptionsButton,
-} from "@/components/view-options-button";
-import { type GridSize, type SizedView, sizeChoices } from "@/utils/grid-size";
-import { optionsSearch, type TileOptions } from "@/utils/tile-options";
+} from "#components/view-options-button";
+import { type GridSize, type SizedView, sizeChoices } from "#utils/grid-size";
+import { optionsSearch, type TileOptions } from "#utils/tile-options";
 
 /** Distance's display options: grouping the tiles by distance, and each tile's distance on it. */
 type DistanceOptions = Pick<TileOptions, "bands" | "distances">;

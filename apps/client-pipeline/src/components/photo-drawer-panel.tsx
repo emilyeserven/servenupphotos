@@ -1,20 +1,20 @@
 import { CornerDownRightIcon, PanelRightCloseIcon } from "lucide-react";
 import { type DragEvent, type ReactNode, useMemo, useState } from "react";
-import { DraftBadge } from "@/components/draft-mark";
-import { GridFilterButton } from "@/components/gallery/grid-filter-button";
-import { GridFilterBar, useGridFilters } from "@/components/gallery/grid-filters";
-import { OrientationButtons } from "@/components/gallery/orientation-buttons";
-import { PhotoImage } from "@/components/instagram-picker/photo-image";
-import { SectionTitle } from "@/components/section-title";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { useDropTarget } from "@/hooks/use-drop-target";
-import type { SocialPhoto } from "@/queries/publish";
-import { takenDay } from "@/utils/social-focus";
-import { photoName } from "@/utils/social-schedule";
-import { cn } from "@/utils/utils";
-import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
-import type { Photo } from "@shared/utils/photos";
+import { DraftBadge } from "#components/draft-mark";
+import { GridFilterButton } from "#components/gallery/grid-filter-button";
+import { GridFilterBar, useGridFilters } from "#components/gallery/grid-filters";
+import { OrientationButtons } from "#components/gallery/orientation-buttons";
+import { PhotoImage } from "#components/instagram-picker/photo-image";
+import { SectionTitle } from "#components/section-title";
+import { Button } from "#components/ui/button";
+import { Input } from "#components/ui/input";
+import { useDropTarget } from "#hooks/use-drop-target";
+import type { SocialPhoto } from "#queries/publish";
+import { takenDay } from "#utils/social-focus";
+import { photoName } from "#utils/social-schedule";
+import { cn } from "#utils/utils";
+import { EmptyNote, NO_PHOTOS_MATCH } from "@servenup/shared/components/empty-note";
+import type { Photo } from "@servenup/shared/utils/photos";
 
 /** The words a page's photo drawer uses for what it adds photos to. */
 interface DrawerWords {

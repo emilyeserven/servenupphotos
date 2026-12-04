@@ -1,7 +1,7 @@
 import { mutationOptions } from "@tanstack/react-query";
-import { postForm } from "@/queries/request";
-import type { ThumbnailCrop } from "@/queries/versions";
-import type { PhotoPlace } from "@shared/utils/place-entries";
+import { postForm } from "#queries/request";
+import type { ThumbnailCrop } from "#queries/versions";
+import type { PhotoPlace } from "@servenup/shared/utils/place-entries";
 
 interface Color {
   hex: string;

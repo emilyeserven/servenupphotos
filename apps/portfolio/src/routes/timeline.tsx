@@ -2,17 +2,17 @@ import { createFileRoute } from "@tanstack/react-router";
 import { format } from "date-fns";
 import { CalendarClock, ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
-import { PhotoComment } from "@/components/photo-comment";
-import { PhotoLightbox } from "@/components/photo-lightbox";
-import { PhotoLocation } from "@/components/photo-location";
-import { PhotoThumbnailButton } from "@/components/photo-thumbnail";
-import { SiteHomeLink } from "@/components/site-home-link";
-import { TechnicalInfo } from "@/components/technical-info";
-import { TimelineDisplayOptions } from "@/components/timeline-display-options";
-import { MonthMaps, TripLinesButton, useMonthTripLines } from "@/components/timeline-month-map";
-import { RouteSketches, TimelineRouteSketch } from "@/components/timeline-route-sketch";
-import { TimelineScrubber } from "@/components/timeline-scrubber";
-import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/utils/shown-photo";
+import { PhotoComment } from "#components/photo-comment";
+import { PhotoLightbox } from "#components/photo-lightbox";
+import { PhotoLocation } from "#components/photo-location";
+import { PhotoThumbnailButton } from "#components/photo-thumbnail";
+import { SiteHomeLink } from "#components/site-home-link";
+import { TechnicalInfo } from "#components/technical-info";
+import { TimelineDisplayOptions } from "#components/timeline-display-options";
+import { MonthMaps, TripLinesButton, useMonthTripLines } from "#components/timeline-month-map";
+import { RouteSketches, TimelineRouteSketch } from "#components/timeline-route-sketch";
+import { TimelineScrubber } from "#components/timeline-scrubber";
+import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "#utils/shown-photo";
 import {
   parseTimelineDisplay,
   resolveTimelineDisplay,
@@ -20,24 +20,28 @@ import {
   timelineDisplaySearch,
   type TimelineDisplay,
   type TimelineDisplaySearch,
-} from "@/utils/timeline-display";
-import { withOldTimelineLinks } from "@/utils/timeline-old-links";
-import { useRememberViewOptions } from "@/utils/view-options";
-import { CameraFilterBar } from "@shared/components/camera-filters";
-import { EmptyNote } from "@shared/components/empty-note";
-import { photos as allPhotos } from "@shared/utils/all-photos";
+} from "#utils/timeline-display";
+import { withOldTimelineLinks } from "#utils/timeline-old-links";
+import { useRememberViewOptions } from "#utils/view-options";
+import { CameraFilterBar } from "@servenup/shared/components/camera-filters";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { photos as allPhotos } from "@servenup/shared/utils/all-photos";
 import {
   type CameraFilters,
   filterWithCamera,
   parseCameraFilters,
-} from "@shared/utils/camera-filters";
-import { type ColorFilters, filterByColors, parseColorFilters } from "@shared/utils/color-search";
-import { isoDate } from "@shared/utils/dates";
-import { hasFilters, parseFilters, type PhotoFilters } from "@shared/utils/photo-filters";
-import type { Photo, PhotoImage } from "@shared/utils/photos";
-import { parseTextSearch, searchPhotos } from "@shared/utils/text-search";
-import { labelOn } from "@shared/utils/timeline-labels";
-import { cn } from "@shared/utils/utils";
+} from "@servenup/shared/utils/camera-filters";
+import {
+  type ColorFilters,
+  filterByColors,
+  parseColorFilters,
+} from "@servenup/shared/utils/color-search";
+import { isoDate } from "@servenup/shared/utils/dates";
+import { hasFilters, parseFilters, type PhotoFilters } from "@servenup/shared/utils/photo-filters";
+import type { Photo, PhotoImage } from "@servenup/shared/utils/photos";
+import { parseTextSearch, searchPhotos } from "@servenup/shared/utils/text-search";
+import { labelOn } from "@servenup/shared/utils/timeline-labels";
+import { cn } from "@servenup/shared/utils/utils";
 
 /** A photo with resized versions in R2, which is all the lightbox can show. */
 type ImagePhoto = Photo & { image: PhotoImage };

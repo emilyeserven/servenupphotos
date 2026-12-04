@@ -7,7 +7,7 @@ import {
   photoIdOf,
   removeSetPhoto,
   setsByPhoto,
-} from "@/utils/photo-sets";
+} from "#utils/photo-sets";
 
 const set = { id: "market", name: "Market", photos: [1, 2, 3] };
 

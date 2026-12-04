@@ -1,14 +1,14 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { GitHubGate } from "@/components/organize-page";
-import { Page } from "@/components/page";
-import { DecidedPhotoFiles } from "@/components/photo-files";
-import { SetChooser } from "@/components/photo-sets/set-chooser";
-import { SetEditor } from "@/components/photo-sets/set-editor";
-import { QueryResult } from "@/components/query-result";
-import { photoSetFiles } from "@/queries/photo-sets";
-import type { SocialPhoto } from "@/queries/publish";
-import { useCombinedData } from "@/stores/combined-data";
-import type { PhotoSet } from "@shared/utils/photo-sets";
+import { GitHubGate } from "#components/organize-page";
+import { Page } from "#components/page";
+import { DecidedPhotoFiles } from "#components/photo-files";
+import { SetChooser } from "#components/photo-sets/set-chooser";
+import { SetEditor } from "#components/photo-sets/set-editor";
+import { QueryResult } from "#components/query-result";
+import { photoSetFiles } from "#queries/photo-sets";
+import type { SocialPhoto } from "#queries/publish";
+import { useCombinedData } from "#stores/combined-data";
+import type { PhotoSet } from "@servenup/shared/utils/photo-sets";
 
 /**
  * The Photo Sets page, under Organize: photos the portfolio's map always keeps together as one

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { CircleDot, Contrast } from "lucide-react";
-import { CONTROL_FRAME, controlButtonClass } from "@shared/utils/segmented-control";
+import { CONTROL_FRAME, controlButtonClass } from "@servenup/shared/utils/segmented-control";
 
 /** How the Color page shows its photos: on the color wheel (left out of the URL), or the black-to-white spectrum. */
 export type ColorLayout = "wheel" | "mono";

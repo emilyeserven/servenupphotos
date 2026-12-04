@@ -1,8 +1,8 @@
-import { fitView, type MapView } from "@/utils/map-preview-view";
-import { photos } from "@shared/utils/all-photos";
-import { placeById } from "@shared/utils/localize";
-import type { Photo } from "@shared/utils/photos";
-import { placeSlug } from "@shared/utils/place-slug";
+import { fitView, type MapView } from "#utils/map-preview-view";
+import { photos } from "@servenup/shared/utils/all-photos";
+import { placeById } from "@servenup/shared/utils/localize";
+import type { Photo } from "@servenup/shared/utils/photos";
+import { placeSlug } from "@servenup/shared/utils/place-slug";
 
 /**
  * The map's shareable pages (see docs/map-link-previews.md): one for every country, state, city and

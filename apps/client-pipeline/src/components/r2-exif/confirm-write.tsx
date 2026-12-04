@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { TriangleAlertIcon } from "lucide-react";
 import { useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { Button } from "@/components/ui/button";
+import { ErrorNote } from "#components/error-note";
+import { Button } from "#components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -11,8 +11,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import { Spinner } from "@/components/ui/spinner";
+} from "#components/ui/dialog";
+import { Spinner } from "#components/ui/spinner";
 import {
   R2_EXIF_FIELD_LABELS,
   type R2ExifFieldValue,
@@ -21,8 +21,8 @@ import {
   afterSave,
   r2ExifPreviewQuery,
   writeR2ExifMutation,
-} from "@/queries/r2-exif";
-import { count } from "@shared/utils/words";
+} from "#queries/r2-exif";
+import { count } from "@servenup/shared/utils/words";
 
 interface ConfirmWriteProps {
   photo: R2ExifPhoto;

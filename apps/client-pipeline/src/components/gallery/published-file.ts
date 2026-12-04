@@ -1,6 +1,6 @@
 // Helpers shared by the Gallery page and its parts, about one photo JSON file on the base branch.
-import { type InFlightFileRead, type PublishedFile } from "@/queries/photos";
-import { TITLE } from "@/utils/photo-fields";
+import { type InFlightFileRead, type PublishedFile } from "#queries/photos";
+import { TITLE } from "#utils/photo-fields";
 
 /** Which photos are chosen to add albums and tags to, by path; null when not choosing. */
 export type Selection = ReadonlySet<string> | null;

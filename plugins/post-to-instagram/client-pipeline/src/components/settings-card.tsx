@@ -1,13 +1,13 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { QueryResult } from "@/components/query-result";
-import type { SectionConfig } from "@/components/settings/sections";
-import { SettingsCard } from "@/components/settings/settings-card";
 import {
   postToInstagramSettingsQuery,
   savePostToInstagramSettings,
   testPostToInstagramSettings,
-} from "../queries/settings";
+} from "#queries/settings";
+import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
+import type { SectionConfig } from "@servenup/client-pipeline/src/components/settings/sections";
+import { SettingsCard } from "@servenup/client-pipeline/src/components/settings/settings-card";
 import { InstagramTokenHelp } from "./token-help";
 
 /** The card's form: only the token, which is write-only. */

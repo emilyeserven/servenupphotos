@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { Camera } from "lucide-react";
 import type * as React from "react";
-import { QuickEditButton } from "@/components/quick-edit-button";
-import { SidebarCollapseButton } from "@/components/sidebar-collapse-button";
-import { navGroups } from "@/components/sidebar/nav-groups";
-import { NavItem } from "@/components/sidebar/nav-item";
-import { Slot } from "@/components/slot";
-import { ThemeButton } from "@/components/theme-button";
+import { QuickEditButton } from "#components/quick-edit-button";
+import { SidebarCollapseButton } from "#components/sidebar-collapse-button";
+import { navGroups } from "#components/sidebar/nav-groups";
+import { NavItem } from "#components/sidebar/nav-item";
+import { Slot } from "#components/slot";
+import { ThemeButton } from "#components/theme-button";
 import {
   Sidebar,
   SidebarContent,
@@ -19,8 +19,8 @@ import {
   SidebarMenuItem,
   SidebarRail,
   useSidebar,
-} from "@/components/ui/sidebar";
-import { UploadButtons } from "@/components/upload-buttons";
+} from "#components/ui/sidebar";
+import { UploadButtons } from "#components/upload-buttons";
 
 /**
  * Floating sidebar navigation, adapted from shadcn's sidebar-04 block. Pages with pages under them, such as Tags, have a submenu

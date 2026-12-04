@@ -1,6 +1,6 @@
-import { SiteHomeLink } from "@/components/site-home-link";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { getPortfolioView, type PortfolioView } from "@/utils/portfolio-views";
+import { SiteHomeLink } from "#components/site-home-link";
+import { Card, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { getPortfolioView, type PortfolioView } from "#utils/portfolio-views";
 
 export function ViewPlaceholder({ to }: { to: PortfolioView["to"] }) {
   const { label, description, icon: Icon } = getPortfolioView(to);

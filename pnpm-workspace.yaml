@@ -3,6 +3,8 @@ packages:
   - apps/portfolio
   - apps/client-pipeline
   - apps/bff-pipeline
+  # The committed photo data, which every package may read (docs/data-model.md).
+  - apps/portfolio/src/data
   # Code every host and plugin may use (.claude/skills/plugin-architecture/SKILL.md).
   - shared
   # Each plugin's TypeScript parts; its be-pipeline part is a Go module in go.work.
@@ -42,3 +44,7 @@ catalog:
 
 onlyBuiltDependencies:
   - esbuild
+
+# The pipeline imports each plugin part by its package name (src/utils/plugins.gen.ts) and each
+# plugin part imports the pipeline's code, so the two depend on each other on purpose.
+ignoreWorkspaceCycles: true

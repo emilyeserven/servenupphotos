@@ -1,10 +1,10 @@
 import { PlusIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { LayoutGlyph } from "@/components/photo-book/layout-glyph";
-import { Button } from "@/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import type { PageLayout } from "@shared/utils/photo-book";
-import type { LayoutChoice } from "@shared/utils/photo-book-layouts";
+import { LayoutGlyph } from "#components/photo-book/layout-glyph";
+import { Button } from "#components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "#components/ui/popover";
+import type { PageLayout } from "@servenup/shared/utils/photo-book";
+import type { LayoutChoice } from "@servenup/shared/utils/photo-book-layouts";
 
 /**
  * **Add page**, which asks for the new page's layout, built in or made on the Layouts tab, and adds

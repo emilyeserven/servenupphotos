@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LocationNamesCard } from "@/components/location-names-card";
-import { CardPage } from "@/components/update-data/card-page";
+import { LocationNamesCard } from "#components/location-names-card";
+import { CardPage } from "#components/update-data/card-page";
 
 export const Route = createFileRoute("/location-names")({
   component: LocationNamesPage,

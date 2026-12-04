@@ -1,18 +1,18 @@
 import { useState } from "react";
-import { PresetSettings } from "@/components/graph-builder/preset-settings";
-import { PresetTiles } from "@/components/graph-builder/preset-tiles";
-import type { SavedGraphs } from "@/utils/saved-graphs";
-import { EmptyNote } from "@shared/components/empty-note";
-import { InfoButton } from "@shared/components/info-button";
-import { SectionPicker } from "@shared/components/section-picker";
-import type { GraphConfig } from "@shared/utils/graph-data";
+import { PresetSettings } from "#components/graph-builder/preset-settings";
+import { PresetTiles } from "#components/graph-builder/preset-tiles";
+import type { SavedGraphs } from "#utils/saved-graphs";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { InfoButton } from "@servenup/shared/components/info-button";
+import { SectionPicker } from "@servenup/shared/components/section-picker";
+import type { GraphConfig } from "@servenup/shared/utils/graph-data";
 import {
   type GraphPreset,
   type PresetSection,
   presetIsOn as isOn,
   presetSections,
-} from "@shared/utils/graph-presets";
-import type { Photo } from "@shared/utils/photos";
+} from "@servenup/shared/utils/graph-presets";
+import type { Photo } from "@servenup/shared/utils/photos";
 
 /** Picking a preset: the graph takes its settings, and the filters stay as they are. */
 type OnPick = (change: Partial<GraphConfig>) => void;

@@ -1,12 +1,16 @@
 import { EyeOffIcon } from "lucide-react";
-import type { PageLook } from "@/components/photo-book/page-actions";
-import { Button } from "@/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { photoName } from "@/utils/social-schedule";
-import { cn } from "@/utils/utils";
-import { type BookSlot, type PhotoBook, setHiddenParts } from "@shared/utils/photo-book";
-import { type LocationPart, isLinePart, toggledHidden } from "@shared/utils/photo-book-hidden";
-import { count } from "@shared/utils/words";
+import type { PageLook } from "#components/photo-book/page-actions";
+import { Button } from "#components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "#components/ui/popover";
+import { photoName } from "#utils/social-schedule";
+import { cn } from "#utils/utils";
+import { type BookSlot, type PhotoBook, setHiddenParts } from "@servenup/shared/utils/photo-book";
+import {
+  type LocationPart,
+  isLinePart,
+  toggledHidden,
+} from "@servenup/shared/utils/photo-book-hidden";
+import { count } from "@servenup/shared/utils/words";
 
 /** One photo on a page or spread with the parts of its location its caption can leave out. */
 interface HideablePhoto {

@@ -1,11 +1,11 @@
-import type { CaptionTemplate } from "@shared/utils/caption-place-form";
-import { fillTemplate } from "@shared/utils/caption-place-form";
-import { type CaptionLists, captionValues } from "@shared/utils/caption-template";
-import type { BookSlot, PhotoBook } from "@shared/utils/photo-book";
-import { withBookCameraName } from "@shared/utils/photo-book-cameras";
-import { bookCaption, templateHasTitle } from "@shared/utils/photo-book-caption-titles";
-import { withHiddenParts } from "@shared/utils/photo-book-hidden";
-import { withStrippedLens } from "@shared/utils/photo-book-lenses";
+import type { CaptionTemplate } from "#utils/caption-place-form";
+import { fillTemplate } from "#utils/caption-place-form";
+import { type CaptionLists, captionValues } from "#utils/caption-template";
+import type { BookSlot, PhotoBook } from "#utils/photo-book";
+import { withBookCameraName } from "#utils/photo-book-cameras";
+import { bookCaption, templateHasTitle } from "#utils/photo-book-caption-titles";
+import { withHiddenParts } from "#utils/photo-book-hidden";
+import { withStrippedLens } from "#utils/photo-book-lenses";
 
 /** How a book's captions name cameras and lenses and whether they have titles, set on its Info tab. */
 export type BookNames = Pick<PhotoBook, "cameraNames" | "lensPrefixes" | "noCaptionTitles">;

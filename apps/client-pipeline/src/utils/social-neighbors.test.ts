@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { SocialPhoto } from "@/queries/publish";
-import { neighborsFor, takenAt } from "@/utils/social-neighbors";
+import type { SocialPhoto } from "#queries/publish";
+import { neighborsFor, takenAt } from "#utils/social-neighbors";
 
 /** A photo named file, taken at createDate, on the calendar on date. */
 function photo(file: string, createDate: string, date: string | null = null): SocialPhoto {

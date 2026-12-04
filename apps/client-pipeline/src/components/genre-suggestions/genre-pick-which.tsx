@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
-import type { GenrePickWhich } from "@/queries/genre-suggestions";
-import { organizeQuery } from "@/queries/organize";
-import { genreChoices } from "@/utils/genre-tree";
+import type { GenrePickWhich } from "#queries/genre-suggestions";
+import { organizeQuery } from "#queries/organize";
+import { genreChoices } from "#utils/genre-tree";
 
 /** Photos without genres, which a Genre Suggestions pick starts with. */
 export const NO_GENRES_PICK: GenrePickWhich = { reassign: false, genre: "" };

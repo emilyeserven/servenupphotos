@@ -1,6 +1,6 @@
-import type { Fields } from "@/components/localization-row";
-import { matchName, readPastedList } from "@/utils/pasted-json";
-import { textOf } from "@shared/utils/values";
+import type { Fields } from "#components/localization-row";
+import { matchName, readPastedList } from "#utils/pasted-json";
+import { textOf } from "@servenup/shared/utils/values";
 
 /** What an LLM's answer to the localization prompt says, matched to the names it was asked about. */
 export interface LocalizationAnswer {

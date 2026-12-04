@@ -6,7 +6,7 @@ import {
   fontsUsedBy,
   parseUnicodeRange,
   withFontSrc,
-} from "@/utils/photo-book-pdf-fonts";
+} from "#utils/photo-book-pdf-fonts";
 
 test("parseUnicodeRange reads single letters, ranges and wildcards", () => {
   assert.deepEqual(parseUnicodeRange("U+0600-06FF, U+25ee8,u+4??"), [

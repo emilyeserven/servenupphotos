@@ -1,11 +1,11 @@
 import { ExternalLinkIcon } from "lucide-react";
 import { useState } from "react";
-import { NoPlaceFound } from "@/components/bulk-places/no-place-found";
-import { outlineAsks, PlaceOutlines } from "@/components/bulk-places/place-outlines";
-import { SaveReviewed, useReviewedSave } from "@/components/bulk-tagging/review-parts";
-import { UnknownPhotos } from "@/components/paste-answer";
-import { applyBulkPlacesMutation } from "@/queries/bulk-places";
-import { placesQuery } from "@/queries/places";
+import { NoPlaceFound } from "#components/bulk-places/no-place-found";
+import { outlineAsks, PlaceOutlines } from "#components/bulk-places/place-outlines";
+import { SaveReviewed, useReviewedSave } from "#components/bulk-tagging/review-parts";
+import { UnknownPhotos } from "#components/paste-answer";
+import { applyBulkPlacesMutation } from "#queries/bulk-places";
+import { placesQuery } from "#queries/places";
 import {
   type BulkPlacePlan,
   type BulkPlacesReview,
@@ -14,11 +14,11 @@ import {
   placeLabel,
   tickedAtFirst,
   whereText,
-} from "@/utils/bulk-places";
-import { tileImageUrl } from "@/utils/offline-thumbnails";
-import { promptImageUrl } from "@/utils/tag-prompt";
-import { type Place } from "@shared/utils/place-entries";
-import { count } from "@shared/utils/words";
+} from "#utils/bulk-places";
+import { tileImageUrl } from "#utils/offline-thumbnails";
+import { promptImageUrl } from "#utils/tag-prompt";
+import { type Place } from "@servenup/shared/utils/place-entries";
+import { count } from "@servenup/shared/utils/words";
 
 /** The paths of the photos that start ticked: those with a place the LLM isn't unsure of. */
 function firstTicked(review: BulkPlacesReview): Set<string> {

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
-import { type TransitStop, transitStopsQuery } from "@/queries/transit";
-import type { TripPoint, TripSegment, TripTransitLine } from "@/queries/trip-lines";
-import { type Stations, stopPoint } from "@/utils/transit-ride";
+import { type TransitStop, transitStopsQuery } from "#queries/transit";
+import type { TripPoint, TripSegment, TripTransitLine } from "#queries/trip-lines";
+import { type Stations, stopPoint } from "#utils/transit-ride";
 
 interface HopStationsProps {
   hop: TripSegment & { line: TripTransitLine };

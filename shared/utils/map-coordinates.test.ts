@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { formatCoordinates } from "@shared/utils/map-coordinates";
+import { formatCoordinates } from "#utils/map-coordinates";
 
 test("gives latitude first, then longitude, with six decimals", () => {
   assert.equal(formatCoordinates({ lat: 35.6812362, lng: 139.7671248 }), "35.681236, 139.767125");

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { clamp, isObject, stringOf, textOf } from "@shared/utils/values";
+import { clamp, isObject, stringOf, textOf } from "#utils/values";
 
 test("tells a plain object from null, an array and text", () => {
   assert.equal(isObject({ x: 1 }), true);

@@ -1,10 +1,10 @@
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { useState } from "react";
-import { useLikeComments } from "@/utils/likes";
-import { photoPageUrl } from "@/utils/shown-photo";
-import { Button } from "@shared/components/ui/button";
-import type { Photo } from "@shared/utils/photos";
-import { CONTROL_FRAME, controlButtonClass } from "@shared/utils/segmented-control";
+import { useLikeComments } from "#utils/likes";
+import { photoPageUrl } from "#utils/shown-photo";
+import { Button } from "@servenup/shared/components/ui/button";
+import type { Photo } from "@servenup/shared/utils/photos";
+import { CONTROL_FRAME, controlButtonClass } from "@servenup/shared/utils/segmented-control";
 
 /**
  * Where the visitor will send their likes, which decides the text: `discord` for a Markdown list

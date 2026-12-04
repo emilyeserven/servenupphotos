@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { QueryResult } from "@/components/query-result";
-import { R2ExifList } from "@/components/r2-exif/r2-exif-list";
-import { ReadProgressView } from "@/components/read-progress";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { r2ExifPreviewQuery } from "@/queries/r2-exif";
+import { QueryResult } from "#components/query-result";
+import { R2ExifList } from "#components/r2-exif/r2-exif-list";
+import { ReadProgressView } from "#components/read-progress";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { r2ExifPreviewQuery } from "#queries/r2-exif";
 
 interface R2ExifCardProps {
   /** Whether R2 is set up, so the originals can be read and written. */

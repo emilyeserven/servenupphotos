@@ -31,7 +31,7 @@ The original is in the photo's JSON and so in `ALLPHOTOS.json`, which the pipeli
 
 ## The comparison
 
-`EditComparison` (`shared/components/edit-comparison.tsx`, imported by both apps with `@shared/`) has three modes, picked with **Slider**, **Side by side** and **Switch**:
+`EditComparison` (`shared/components/edit-comparison.tsx`, imported by both apps with `@servenup/shared/`) has three modes, picked with **Slider**, **Side by side** and **Switch**:
 
 - **Slider**: the original over the edit, cut off at a line. Pressing anywhere on the photo moves the line there and it follows the pointer while held; the round grip on it is a slider the arrow keys move (Shift for 1%, Home and End for the ends). The original is on the left of the line.
 - **Side by side**: the whole original and the edit next to each other, one above the other on a phone.

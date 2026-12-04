@@ -1,10 +1,10 @@
-import { lineFeatures } from "@/components/trip-lines/route-geometry";
-import type { TripLine } from "@/queries/trip-lines";
-import type { Trip, TripLeg, TripLegRide } from "@/queries/trips";
-import { separateRides } from "@/utils/leg-rides";
-import type { TripDay, TripPhoto } from "@/utils/trip-days";
-import { endPhoto, endPosition } from "@/utils/trip-legs";
-import { orderedPhotos } from "@/utils/trip-order";
+import { lineFeatures } from "#components/trip-lines/route-geometry";
+import type { TripLine } from "#queries/trip-lines";
+import type { Trip, TripLeg, TripLegRide } from "#queries/trips";
+import { separateRides } from "#utils/leg-rides";
+import type { TripDay, TripPhoto } from "#utils/trip-days";
+import { endPhoto, endPosition } from "#utils/trip-legs";
+import { orderedPhotos } from "#utils/trip-order";
 
 /** A longitude and latitude, as GeoJSON writes a point. */
 type LngLat = [number, number];

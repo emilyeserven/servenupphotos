@@ -1,17 +1,17 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { createRootRouteWithContext, Outlet } from "@tanstack/react-router";
 import type * as React from "react";
-import { AppSidebar } from "@/components/app-sidebar";
-import { CombinedDataSync } from "@/components/combined-data-sync";
-import { ConfirmDialog } from "@/components/confirm-dialog";
-import { InFlightBackupKeeper } from "@/components/in-flight-backup-keeper";
-import { NavBreadcrumbs } from "@/components/sidebar/nav-breadcrumbs";
-import type { RouteCrumbs } from "@/components/sidebar/route-crumbs";
-import { SyncStatus } from "@/components/sync-status";
-import { Separator } from "@/components/ui/separator";
-import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { useSidebarStore } from "@/stores/sidebar";
+import { AppSidebar } from "#components/app-sidebar";
+import { CombinedDataSync } from "#components/combined-data-sync";
+import { ConfirmDialog } from "#components/confirm-dialog";
+import { InFlightBackupKeeper } from "#components/in-flight-backup-keeper";
+import { NavBreadcrumbs } from "#components/sidebar/nav-breadcrumbs";
+import type { RouteCrumbs } from "#components/sidebar/route-crumbs";
+import { SyncStatus } from "#components/sync-status";
+import { Separator } from "#components/ui/separator";
+import { SidebarInset, SidebarProvider, SidebarTrigger } from "#components/ui/sidebar";
+import { TooltipProvider } from "#components/ui/tooltip";
+import { useSidebarStore } from "#stores/sidebar";
 
 interface RouterContext {
   queryClient: QueryClient;

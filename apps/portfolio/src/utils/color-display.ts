@@ -1,5 +1,5 @@
-import { GROUPING_RANGE } from "@/utils/map-display";
-import { parsePinScale, type PinScale } from "@/utils/pin-scale";
+import { GROUPING_RANGE } from "#utils/map-display";
+import { parsePinScale, type PinScale } from "#utils/pin-scale";
 
 /** What the Black & white chart's height stands for: how contrasty the photos are, or how vivid. */
 export type ChartUp = "contrast" | "vividness";

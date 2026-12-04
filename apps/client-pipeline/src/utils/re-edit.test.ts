@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { markedPhotos } from "@/utils/re-edit";
+import { markedPhotos } from "#utils/re-edit";
 
 const photo = (key: string, reEdit?: unknown) => ({ key, data: { reEdit } });
 

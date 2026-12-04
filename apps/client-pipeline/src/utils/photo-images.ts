@@ -1,6 +1,6 @@
-import type { SanitizedExif } from "@/queries/exif";
-import type { UploadResponse } from "@/queries/upload";
-import { thumbnailCropField } from "@/queries/versions";
+import type { SanitizedExif } from "#queries/exif";
+import type { UploadResponse } from "#queries/upload";
+import { thumbnailCropField } from "#queries/versions";
 
 /** The Square Thumbnail's crop as the photo's JSON saves it, when the upload said what it was. */
 function uploadedCrop({ thumbnailCrop }: UploadResponse) {

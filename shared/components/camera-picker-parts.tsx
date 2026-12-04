@@ -1,19 +1,15 @@
 import { type ReactNode, useState } from "react";
-import type {
-  CameraPickerProps,
-  CameraSection,
-  PickerPartProps,
-} from "@shared/components/camera-picker";
-import { RANGE_LABELS, cameraRanges, writeSetting } from "@shared/components/camera-ranges";
-import { EquipmentInfoPane } from "@shared/components/equipment-info-pane";
-import { EquipmentList } from "@shared/components/equipment-list";
-import { InfoButton } from "@shared/components/info-button";
-import { RangeFilter } from "@shared/components/range-filter";
-import { RangePresetList } from "@shared/components/range-presets";
-import { SettingIllustration } from "@shared/components/setting-graphics";
-import { type EquipmentKey, parseRange, type RangeKey } from "@shared/utils/camera-filters";
-import { equipmentChoices } from "@shared/utils/camera-picker";
-import type { FilterOption } from "@shared/utils/filter-options";
+import type { CameraPickerProps, CameraSection, PickerPartProps } from "#components/camera-picker";
+import { RANGE_LABELS, cameraRanges, writeSetting } from "#components/camera-ranges";
+import { EquipmentInfoPane } from "#components/equipment-info-pane";
+import { EquipmentList } from "#components/equipment-list";
+import { InfoButton } from "#components/info-button";
+import { RangeFilter } from "#components/range-filter";
+import { RangePresetList } from "#components/range-presets";
+import { SettingIllustration } from "#components/setting-graphics";
+import { type EquipmentKey, parseRange, type RangeKey } from "#utils/camera-filters";
+import { equipmentChoices } from "#utils/camera-picker";
+import type { FilterOption } from "#utils/filter-options";
 
 /** The right side of the Camera picker: the chosen section's choices. */
 export function CameraPickerPart({

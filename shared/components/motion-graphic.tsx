@@ -1,4 +1,4 @@
-import { exposureShare } from "@shared/utils/setting-scales";
+import { exposureShare } from "#utils/setting-scales";
 
 /** The size the moving subject is drawn at, the same as the other setting graphics. */
 const WIDTH = 56;

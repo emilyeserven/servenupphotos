@@ -1,5 +1,5 @@
-import committedGear from "@data/gear/GEAR.json";
-import { localFile } from "@shared/utils/localize";
+import { localFile } from "#utils/localize";
+import committedGear from "@servenup/photo-data/gear/GEAR.json";
 
 /** What a gear picture is for: a camera or a lens. */
 export type GearKind = "camera" | "lens";
@@ -50,7 +50,7 @@ export interface GearFile {
 // Like ALLPHOTOS.local.json, GEAR.local.json is git-ignored and only there locally.
 const gear: GearFile[] =
   localFile(
-    import.meta.glob<GearFile[]>("@data/gear/GEAR.local.json", {
+    import.meta.glob<GearFile[]>("@servenup/photo-data/gear/GEAR.local.json", {
       eager: true,
       import: "default",
     }),

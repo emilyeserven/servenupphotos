@@ -1,10 +1,10 @@
 import { ChevronsDownIcon } from "lucide-react";
-import { LOWER_TIER_HELP, useSetLowerTier } from "@/components/lower-tier";
-import { Button } from "@/components/ui/button";
-import type { ComparePhoto } from "@/utils/compare-groups";
-import { withShortcut } from "@/utils/compare-keys";
-import { isLowerTier } from "@/utils/lower-tier";
-import { cn } from "@/utils/utils";
+import { LOWER_TIER_HELP, useSetLowerTier } from "#components/lower-tier";
+import { Button } from "#components/ui/button";
+import type { ComparePhoto } from "#utils/compare-groups";
+import { withShortcut } from "#utils/compare-keys";
+import { isLowerTier } from "#utils/lower-tier";
+import { cn } from "#utils/utils";
 
 /**
  * Marks a compare group's photo Lower Tier, or takes the mark off when it has it, as a change

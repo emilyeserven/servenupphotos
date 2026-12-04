@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { decimalGps, gpsText, parseGps, writtenPosition } from "@/utils/place-gps";
+import { decimalGps, gpsText, parseGps, writtenPosition } from "#utils/place-gps";
 
 test("a GPS position copied from Google Maps reads as decimal degrees", () => {
   assert.deepEqual(parseGps("37.5796, 126.977"), { latitude: 37.5796, longitude: 126.977 });

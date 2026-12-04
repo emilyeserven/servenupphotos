@@ -1,6 +1,6 @@
-import { SourceSelect } from "@/components/source-select";
-import type { RouteSource } from "@/queries/transit";
-import { useRouteSourceStore } from "@/stores/route-source";
+import { SourceSelect } from "#components/source-select";
+import type { RouteSource } from "#queries/transit";
+import { useRouteSourceStore } from "#stores/route-source";
 
 /** Where lines can be looked up, as the menu names them. */
 const SOURCES: { value: RouteSource; label: string }[] = [

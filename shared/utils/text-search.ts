@@ -1,4 +1,4 @@
-import type { Photo } from "@shared/utils/photos";
+import type { Photo } from "#utils/photos";
 
 /** The text search's key in the URL, such as `?q=seoul fujifilm`. */
 export const TEXT_SEARCH_KEY = "q";

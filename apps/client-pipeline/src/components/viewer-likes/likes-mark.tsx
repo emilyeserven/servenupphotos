@@ -1,7 +1,7 @@
 import { useMemo } from "react";
-import { LikeCount } from "@/components/viewer-likes/most-liked";
-import { viewerLikes, likeCounts } from "@/queries/viewer-likes";
-import { useCombinedData } from "@/stores/combined-data";
+import { LikeCount } from "#components/viewer-likes/most-liked";
+import { viewerLikes, likeCounts } from "#queries/viewer-likes";
+import { useCombinedData } from "#stores/combined-data";
 
 /** How many people liked each photo, by photo ID, as the next Commit will have the user likes. */
 export function useLikeCounts(): Map<number, number> {

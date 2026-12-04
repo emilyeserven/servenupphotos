@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
-import { CustomBody } from "@shared/components/photo-book/custom-body";
-import { GeneratedBody } from "@shared/components/photo-book/generated-body";
-import { type PageParts, pageName } from "@shared/components/photo-book/page-parts";
-import type { BookPage, BuiltInLayout, CustomLayout, PageSide } from "@shared/utils/photo-book";
-import { type GeneratedPage, isGeneratedPage } from "@shared/utils/photo-book-generated";
-import { customPageLook } from "@shared/utils/photo-book-layouts";
-import type { IndexEntry } from "@shared/utils/photo-book-places-index";
-import { cn } from "@shared/utils/utils";
+import { CustomBody } from "#components/photo-book/custom-body";
+import { GeneratedBody } from "#components/photo-book/generated-body";
+import { type PageParts, pageName } from "#components/photo-book/page-parts";
+import type { BookPage, BuiltInLayout, CustomLayout, PageSide } from "#utils/photo-book";
+import { type GeneratedPage, isGeneratedPage } from "#utils/photo-book-generated";
+import { customPageLook } from "#utils/photo-book-layouts";
+import type { IndexEntry } from "#utils/photo-book-places-index";
+import { cn } from "#utils/utils";
 
 /** A page of a photo book to lay out, and what it's drawn with. */
 export interface PageLayoutProps {

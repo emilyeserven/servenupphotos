@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Input } from "@/components/ui/input";
+import { Input } from "#components/ui/input";
 
 /** A setting in a preset or group editor: its name over its control. */
 export function Field({ label, children }: { label: string; children: ReactNode }) {

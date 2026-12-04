@@ -2,7 +2,7 @@ import {
   LIGHTROOM_STAGES,
   type LightroomAlbum,
   type LightroomStage,
-} from "@/utils/lightroom-albums";
+} from "#utils/lightroom-albums";
 
 /** Whether you have the internet, so any album can be worked on, or only the albums Lightroom keeps offline. */
 export type LightroomConnection = "online" | "offline";

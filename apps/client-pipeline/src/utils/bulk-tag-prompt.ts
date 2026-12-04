@@ -1,15 +1,10 @@
-import { savedDetails, savedExifPlace } from "@/components/photo-details";
-import type { BulkTagPhoto } from "@/queries/bulk-tags";
-import type { ContactSheet, ContactSheetPhoto } from "@/queries/contact-sheets";
-import { lookAtPhotos, tileNote } from "@/utils/contact-sheets";
-import { knownLines } from "@/utils/location-prompt";
-import {
-  TAG_RULES,
-  type TagPromptLists,
-  promptImageUrl,
-  tagListsSection,
-} from "@/utils/tag-prompt";
-import type { Place } from "@shared/utils/place-entries";
+import { savedDetails, savedExifPlace } from "#components/photo-details";
+import type { BulkTagPhoto } from "#queries/bulk-tags";
+import type { ContactSheet, ContactSheetPhoto } from "#queries/contact-sheets";
+import { lookAtPhotos, tileNote } from "#utils/contact-sheets";
+import { knownLines } from "#utils/location-prompt";
+import { TAG_RULES, type TagPromptLists, promptImageUrl, tagListsSection } from "#utils/tag-prompt";
+import type { Place } from "@servenup/shared/utils/place-entries";
 
 /** The URL of the photo's full image, for when it has no Small or Medium version. */
 function fullImage(data: Record<string, unknown>): string {

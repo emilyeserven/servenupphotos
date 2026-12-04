@@ -1,13 +1,13 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { SaveIcon, Trash2Icon } from "lucide-react";
 import { useState } from "react";
-import { parseGridFilters } from "@/components/gallery/grid-filters";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { type SavedStylePrompt, useStylePromptsStore } from "@/stores/style-prompts";
-import { parsePublishedOnly } from "@/utils/style-prompt";
-import { count } from "@shared/utils/words";
+import { parseGridFilters } from "#components/gallery/grid-filters";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Input } from "#components/ui/input";
+import { type SavedStylePrompt, useStylePromptsStore } from "#stores/style-prompts";
+import { parsePublishedOnly } from "#utils/style-prompt";
+import { count } from "@servenup/shared/utils/words";
 
 interface SavedPromptsProps {
   /** How many photos to link, as typed, to save. */

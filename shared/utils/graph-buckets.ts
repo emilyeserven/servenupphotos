@@ -1,5 +1,5 @@
-import { evenRows, isEvenStat } from "@shared/utils/even-buckets";
-import type { StatRow } from "@shared/utils/stat-groups";
+import { evenRows, isEvenStat } from "#utils/even-buckets";
+import type { StatRow } from "#utils/stat-groups";
 
 /** How many of an axis's values a bucket can put together; 0 leaves each value on its own. */
 const BUCKET_SIZES = [0, 2, 3, 4, 5, 10];

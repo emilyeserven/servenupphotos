@@ -39,7 +39,7 @@ Pick the path before writing the handler. `pnpm check fixtures` fails on a route
 
 ## 3. Client
 
-- In `apps/client-pipeline/src/queries/<area>.ts`, add the response and body types (a doc comment on each field) and a `queryOptions` for a read (`requestJson<T>` from `@/queries/settings`, as in `areas.ts`) or a `mutationOptions` for a write (`post<T>` from `@/queries/data`, as in `alt-text.ts`).
+- In `apps/client-pipeline/src/queries/<area>.ts`, add the response and body types (a doc comment on each field) and a `queryOptions` for a read (`requestJson<T>` from `#queries/settings`, as in `areas.ts`) or a `mutationOptions` for a write (`post<T>` from `#queries/data`, as in `alt-text.ts`).
 - A mutation that saves a change waiting for Commit sets `meta: { saves: true }` (with `changes:` when the result lists the files it changed; see `scan-changes.ts`), so the pending changes refresh.
 
 ## 4. Fixture

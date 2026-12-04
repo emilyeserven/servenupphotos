@@ -1,6 +1,6 @@
 import { RotateCwIcon } from "lucide-react";
 import { type KeyboardEvent, type PointerEvent, useRef } from "react";
-import type { Size } from "@/utils/crop";
+import type { Size } from "#utils/crop";
 import {
   type BoxCorner,
   type FaceBox,
@@ -9,9 +9,9 @@ import {
   keyedBox,
   movedBox,
   resizedBox,
-} from "@/utils/face-boxes";
-import { turnToward, turnedResize } from "@/utils/face-turn";
-import { cn } from "@/utils/utils";
+} from "#utils/face-boxes";
+import { turnToward, turnedResize } from "#utils/face-turn";
+import { cn } from "#utils/utils";
 
 // The handles sit just inside the box's corners, so the photo's edge never clips them.
 const CORNERS: (BoxCorner & { className: string; label: string })[] = [

@@ -1,8 +1,8 @@
 import { FilterIcon } from "lucide-react";
-import { GridFilterBar } from "@/components/gallery/grid-filters";
-import { Button } from "@/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import type { Photo } from "@shared/utils/photos";
+import { GridFilterBar } from "#components/gallery/grid-filters";
+import { Button } from "#components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "#components/ui/popover";
+import type { Photo } from "@servenup/shared/utils/photos";
 
 /**
  * **Filter**, saying how many of the portfolio Grid's filters are set, which opens them in a

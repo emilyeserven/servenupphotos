@@ -1,7 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import type { MapRef } from "@vis.gl/react-maplibre";
 import { type RefObject, useEffect, useRef } from "react";
-import { fadeTo } from "@/utils/map-fade";
+import { fadeTo } from "#utils/map-fade";
 
 /**
  * Where the map is looking, as the URL keeps it: its center and zoom, such as

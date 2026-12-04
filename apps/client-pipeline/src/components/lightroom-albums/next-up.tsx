@@ -1,16 +1,16 @@
-import { AlbumTitle } from "@/components/lightroom-albums/album-parts";
-import { Segmented } from "@/components/lightroom-albums/segmented";
-import { SectionTitle } from "@/components/section-title";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { useLightroomAlbumsStore } from "@/stores/lightroom-albums";
-import { type LightroomAlbum, albumFolder, allAlbums } from "@/utils/lightroom-albums";
+import { AlbumTitle } from "#components/lightroom-albums/album-parts";
+import { Segmented } from "#components/lightroom-albums/segmented";
+import { SectionTitle } from "#components/section-title";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { useLightroomAlbumsStore } from "#stores/lightroom-albums";
+import { type LightroomAlbum, albumFolder, allAlbums } from "#utils/lightroom-albums";
 import {
   type LightroomConnection,
   NEXT_UP_STAGES,
   topAtStage,
   topOverall,
-} from "@/utils/lightroom-next-up";
-import { EmptyNote } from "@shared/components/empty-note";
+} from "#utils/lightroom-next-up";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 const CONNECTIONS: { value: LightroomConnection; label: string }[] = [
   { value: "online", label: "Online" },

@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Page } from "@/components/page";
-import { FindSimilarCard } from "@/components/related-photos/find-similar-card";
-import { PickSimilarCard } from "@/components/related-photos/pick-similar-card";
-import { WithGitHub } from "@/components/update-data/sections-layout";
+import { Page } from "#components/page";
+import { FindSimilarCard } from "#components/related-photos/find-similar-card";
+import { PickSimilarCard } from "#components/related-photos/pick-similar-card";
+import { WithGitHub } from "#components/update-data/sections-layout";
 
 export const Route = createFileRoute("/related-photos")({
   component: SimilarPhotosPage,

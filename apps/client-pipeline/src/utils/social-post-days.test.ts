@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { SocialPhoto } from "@/queries/publish";
-import { postedPhotoFiles } from "@/utils/social-post-days";
+import type { SocialPhoto } from "#queries/publish";
+import { postedPhotoFiles } from "#utils/social-post-days";
 
 /** A calendar photo at path with this JSON, in ALLPHOTOS.json on the base branch unless said otherwise. */
 function photo(path: string, data: Record<string, unknown>, inAllPhotos = true): SocialPhoto {

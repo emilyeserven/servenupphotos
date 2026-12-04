@@ -1,5 +1,5 @@
-import type { MeasuredImage } from "@/queries/image-sizes";
-import type { QualityFlag } from "@/utils/quality-flags";
+import type { MeasuredImage } from "#queries/image-sizes";
+import type { QualityFlag } from "#utils/quality-flags";
 
 /** Which way a photo is turned: wider than tall, taller than wide, or square. */
 export type PhotoShape = "landscape" | "portrait" | "square";

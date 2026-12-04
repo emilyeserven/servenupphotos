@@ -1,5 +1,5 @@
-import type { MetaGroup } from "@/queries/metainfo";
-import { hasValue, type MetaValueCount, valueKey } from "@/utils/meta-values";
+import type { MetaGroup } from "#queries/metainfo";
+import { hasValue, type MetaValueCount, valueKey } from "#utils/meta-values";
 
 /** A group in the list, with how far it's nested. */
 export interface MetaGroupRow {

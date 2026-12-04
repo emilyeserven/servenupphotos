@@ -7,7 +7,7 @@ import {
   Grid3x3,
   type LucideIcon,
 } from "lucide-react";
-import type { GraphType } from "@shared/utils/graph-data";
+import type { GraphType } from "#utils/graph-data";
 
 /** The graph types, with their names and icons, as the Graph type picker and the graph's box list them. */
 export const GRAPH_TYPES: [GraphType, string, LucideIcon][] = [

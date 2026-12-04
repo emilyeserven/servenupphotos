@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { lightnessBand, mainColor, PHOTO_STATS } from "@shared/utils/graph-photo-stats";
-import type { Photo } from "@shared/utils/photos";
+import { lightnessBand, mainColor, PHOTO_STATS } from "#utils/graph-photo-stats";
+import type { Photo } from "#utils/photos";
 
 /** A photo with only what the Graph page's own stats read: an orange street photo unless changed. */
 function photo(overrides: Partial<Photo> = {}): Photo {

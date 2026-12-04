@@ -1,7 +1,7 @@
 import { useMemo } from "react";
-import type { ComboboxOption } from "@/components/ui/combobox";
-import { SingleCombobox } from "@/components/ui/single-combobox";
-import { type ShiftZones, knownZones, zoneOffsetOn } from "@/utils/timezone-shift";
+import type { ComboboxOption } from "#components/ui/combobox";
+import { SingleCombobox } from "#components/ui/single-combobox";
+import { type ShiftZones, knownZones, zoneOffsetOn } from "#utils/timezone-shift";
 
 interface ZonePickersProps {
   zones: ShiftZones;

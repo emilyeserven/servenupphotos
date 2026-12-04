@@ -1,6 +1,10 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
-import { ORIENTATION_KEY, ORIENTATIONS, type Orientation } from "@shared/utils/orientation";
+import { Button } from "#components/ui/button";
+import {
+  ORIENTATION_KEY,
+  ORIENTATIONS,
+  type Orientation,
+} from "@servenup/shared/utils/orientation";
 
 /** Each choice's name: any orientation, then each one. */
 const CHOICES: [Orientation | undefined, string][] = [

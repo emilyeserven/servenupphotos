@@ -1,4 +1,4 @@
-import type { PhotoEntry } from "@shared/utils/photos";
+import type { PhotoEntry } from "#utils/photos";
 
 /** How the camera was set for the photo; each is null when its EXIF didn't say. */
 export interface CameraSettings {

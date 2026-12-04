@@ -1,10 +1,10 @@
-import { Busy, SaveNote } from "@/components/entry-buttons";
-import { Button } from "@/components/ui/button";
-import type { TripLine } from "@/queries/trip-lines";
-import type { GapDraft } from "@/utils/trip-gaps";
-import { canSave, saveLabel, saveNote } from "@/utils/trip-line-view";
-import type { KeptStops } from "@/utils/trip-stops-kept";
-import { cn } from "@/utils/utils";
+import { Busy, SaveNote } from "#components/entry-buttons";
+import { Button } from "#components/ui/button";
+import type { TripLine } from "#queries/trip-lines";
+import type { GapDraft } from "#utils/trip-gaps";
+import { canSave, saveLabel, saveNote } from "#utils/trip-line-view";
+import type { KeptStops } from "#utils/trip-stops-kept";
+import { cn } from "#utils/utils";
 
 /**
  * What the day editor shows: no line, a preview of the automatic line, the automatic line turned

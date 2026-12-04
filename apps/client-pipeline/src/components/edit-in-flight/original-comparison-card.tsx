@@ -1,25 +1,25 @@
 import { Link } from "@tanstack/react-router";
 import { Trash2Icon } from "lucide-react";
 import { useState } from "react";
-import type { PhotoJson } from "@/components/edit-in-flight/photo-json";
-import type { UneditedOriginal } from "@/components/edit-in-flight/use-unedited-original";
-import { ErrorNote } from "@/components/error-note";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
+import type { PhotoJson } from "#components/edit-in-flight/photo-json";
+import type { UneditedOriginal } from "#components/edit-in-flight/use-unedited-original";
+import { ErrorNote } from "#components/error-note";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Spinner } from "#components/ui/spinner";
 import {
   type OriginalEntry,
   cropOrMiddle,
   facesChecked,
   knownSize,
   originalShown,
-} from "@/utils/unedited-original";
+} from "#utils/unedited-original";
 import {
   type ComparisonMode,
   ComparisonModePicker,
   EditComparison,
-} from "@shared/components/edit-comparison";
-import { parseImage } from "@shared/utils/photo-image";
+} from "@servenup/shared/components/edit-comparison";
+import { parseImage } from "@servenup/shared/utils/photo-image";
 
 interface OriginalComparisonCardProps {
   original: UneditedOriginal;

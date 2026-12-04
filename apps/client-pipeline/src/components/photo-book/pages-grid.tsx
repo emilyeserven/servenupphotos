@@ -1,14 +1,14 @@
 import { Layers2Icon } from "lucide-react";
 import { type DragEvent, useState } from "react";
-import { MoveToControl } from "@/components/photo-book/move-to-control";
-import type { PageLook } from "@/components/photo-book/page-actions";
-import { InBookBadge } from "@/components/photo-book/page-controls";
-import { unitName } from "@/components/photo-book/page-types";
-import { UnitSheets } from "@/components/photo-book/unit-sheets";
-import { Button } from "@/components/ui/button";
-import { useDropTarget } from "@/hooks/use-drop-target";
-import { cn } from "@/utils/utils";
-import type { BookUnit } from "@shared/utils/photo-book-order";
+import { MoveToControl } from "#components/photo-book/move-to-control";
+import type { PageLook } from "#components/photo-book/page-actions";
+import { InBookBadge } from "#components/photo-book/page-controls";
+import { unitName } from "#components/photo-book/page-types";
+import { UnitSheets } from "#components/photo-book/unit-sheets";
+import { Button } from "#components/ui/button";
+import { useDropTarget } from "#hooks/use-drop-target";
+import { cn } from "#utils/utils";
+import type { BookUnit } from "@servenup/shared/utils/photo-book-order";
 
 /** A photo page or spread dragged in the Photo Pages grid, as its unit's ID. */
 const PHOTO_UNIT_DRAG_TYPE = "application/x-photo-book-photo-unit";

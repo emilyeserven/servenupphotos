@@ -3,11 +3,11 @@ import type {
   InFlightImages,
   InFlightRead,
   PublishedResponse,
-} from "@/queries/photos";
-import type { LocalEdit } from "@/stores/local-edits";
-import { shownImageUrl } from "@/utils/face-json";
-import { COMPARE_GROUP, COMPARE_WINNER } from "@/utils/photo-fields";
-import { editedData } from "@/utils/undecided";
+} from "#queries/photos";
+import type { LocalEdit } from "#stores/local-edits";
+import { shownImageUrl } from "#utils/face-json";
+import { COMPARE_GROUP, COMPARE_WINNER } from "#utils/photo-fields";
+import { editedData } from "#utils/undecided";
 
 /** A photo that can go in a compare group, from the Gallery or Photos in Flight. */
 export interface ComparePhoto {

@@ -1,4 +1,4 @@
-import { count } from "@shared/utils/words";
+import { count } from "@servenup/shared/utils/words";
 
 /**
  * **Show hidden alternates**, beside the Photo Pages views, which also shows the alternates that

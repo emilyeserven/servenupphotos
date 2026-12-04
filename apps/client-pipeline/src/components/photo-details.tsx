@@ -1,19 +1,19 @@
 import { type ComponentProps, type ReactNode } from "react";
 import Markdown, { type ExtraProps } from "react-markdown";
 import remarkBreaks from "remark-breaks";
-import { DetailsPhotoPreview } from "@/components/details-photo-preview";
-import { CardTitleWithHint, Hint, LabeledHint } from "@/components/field-hint";
-import { PhotoAltTextField } from "@/components/photo-alt-text-field";
-import { PhotoCustomDate } from "@/components/photo-custom-date";
-import { PhotoNotesField } from "@/components/photo-notes-field";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Textarea } from "@/components/ui/textarea";
-import { useUntitledDrafts } from "@/utils/drafts";
-import { EmptyNote } from "@shared/components/empty-note";
-import { type PhotoPlace, savedPlaces } from "@shared/utils/place-entries";
-import { stringOf } from "@shared/utils/values";
+import { DetailsPhotoPreview } from "#components/details-photo-preview";
+import { CardTitleWithHint, Hint, LabeledHint } from "#components/field-hint";
+import { PhotoAltTextField } from "#components/photo-alt-text-field";
+import { PhotoCustomDate } from "#components/photo-custom-date";
+import { PhotoNotesField } from "#components/photo-notes-field";
+import { Card, CardContent } from "#components/ui/card";
+import { Input } from "#components/ui/input";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "#components/ui/tabs";
+import { Textarea } from "#components/ui/textarea";
+import { useUntitledDrafts } from "#utils/drafts";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { type PhotoPlace, savedPlaces } from "@servenup/shared/utils/place-entries";
+import { stringOf } from "@servenup/shared/utils/values";
 
 /** Spacing and list, link, code and quote styles for rendered Markdown, which Tailwind's reset strips. */
 export const MARKDOWN_CLASSES = [

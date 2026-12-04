@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { optionsSearch } from "@/utils/tile-options";
+import { optionsSearch } from "#utils/tile-options";
 
 test("leaves every default out of the URL", () => {
   const search = optionsSearch("square", {

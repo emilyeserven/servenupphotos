@@ -1,6 +1,6 @@
-import { albumPhotoOrder } from "@/utils/album-photo-order";
-import { type CombinedPhoto, photoIn } from "@/utils/group-photos";
-import { albumAndInside, type BookAlbum } from "@/utils/photo-book-album";
+import { albumPhotoOrder } from "#utils/album-photo-order";
+import { type CombinedPhoto, photoIn } from "#utils/group-photos";
+import { albumAndInside, type BookAlbum } from "#utils/photo-book-album";
 
 /**
  * The photos in the print queue album, or an album inside it, in the order the portfolio shows the

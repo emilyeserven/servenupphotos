@@ -1,7 +1,7 @@
-import { plainCaption } from "@shared/utils/caption-styles";
-import type { CaptionLists } from "@shared/utils/caption-template";
-import { savedPlaces } from "@shared/utils/place-entries";
-import { textOf } from "@shared/utils/values";
+import { plainCaption } from "#utils/caption-styles";
+import type { CaptionLists } from "#utils/caption-template";
+import { savedPlaces } from "#utils/place-entries";
+import { textOf } from "#utils/values";
 
 /** A part of a photo's location, or a line, that a book photo's caption can leave out. */
 export interface LocationPart {

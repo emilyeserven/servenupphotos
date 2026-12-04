@@ -1,14 +1,14 @@
 import { Maximize2, Plus } from "lucide-react";
 import { useState } from "react";
-import { MarkdownField } from "@/components/album-layout/markdown-field";
-import { Button } from "@/components/ui/button";
+import { MarkdownField } from "#components/album-layout/markdown-field";
+import { Button } from "#components/ui/button";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "#components/ui/dialog";
 
 interface StoryTextProps {
   /** What the text is, such as "Paragraph between photos". */

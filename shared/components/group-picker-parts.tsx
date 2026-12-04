@@ -1,21 +1,16 @@
 import { BookOpen, FolderOpen, Heart, type LucideIcon, Shapes, Tag } from "lucide-react";
 import { useState } from "react";
-import { ChoiceRow } from "@shared/components/choice-row";
-import { EmptyNote } from "@shared/components/empty-note";
-import { GroupListControls, groupSorts } from "@shared/components/group-list-controls";
-import { HiddenNote } from "@shared/components/hidden-note";
-import { useScriptDisplay } from "@shared/components/script-display-provider";
-import {
-  albumOptions,
-  type FilterOption,
-  genreOptions,
-  tagOptions,
-} from "@shared/utils/filter-options";
-import { type GroupRow, searchAndSortGroups } from "@shared/utils/group-list";
-import { bookOptions } from "@shared/utils/in-book";
-import { likeOptions } from "@shared/utils/liked-by";
-import { filterPhotos, type PhotoFilters, withoutFilters } from "@shared/utils/photo-filters";
-import type { Photo } from "@shared/utils/photos";
+import { ChoiceRow } from "#components/choice-row";
+import { EmptyNote } from "#components/empty-note";
+import { GroupListControls, groupSorts } from "#components/group-list-controls";
+import { HiddenNote } from "#components/hidden-note";
+import { useScriptDisplay } from "#components/script-display-provider";
+import { albumOptions, type FilterOption, genreOptions, tagOptions } from "#utils/filter-options";
+import { type GroupRow, searchAndSortGroups } from "#utils/group-list";
+import { bookOptions } from "#utils/in-book";
+import { likeOptions } from "#utils/liked-by";
+import { filterPhotos, type PhotoFilters, withoutFilters } from "#utils/photo-filters";
+import type { Photo } from "#utils/photos";
 
 /** The filters the Groups picker sets: the album, the tag, the genre, whose Likes and the photo book. */
 type GroupKey = "album" | "tag" | "genre" | "liked" | "book";

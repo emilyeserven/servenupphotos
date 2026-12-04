@@ -1,5 +1,5 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
-import { put, requestJson } from "@/queries/request";
+import { put, requestJson } from "#queries/request";
 
 /** One plugin compiled into the backend, as the Plugins card in Settings lists it. */
 export interface PluginInfo {

@@ -1,8 +1,8 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
-import { bulkTagChanges } from "@/queries/bulk-tags";
-import type { PruneTags, PruneTagsPreview } from "@/queries/prune-tags";
-import { post } from "@/queries/request";
-import type { PendingSave } from "@/queries/scan-changes";
+import { bulkTagChanges } from "#queries/bulk-tags";
+import type { PruneTags, PruneTagsPreview } from "#queries/prune-tags";
+import { post } from "#queries/request";
+import type { PendingSave } from "#queries/scan-changes";
 
 /** One tag as the Tag library exports it. */
 export interface TagLibraryTag {

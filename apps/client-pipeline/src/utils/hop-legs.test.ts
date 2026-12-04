@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { TripSegment, TripTransitLine, TripVisit } from "@/queries/trip-lines";
-import { legKeys } from "@/utils/hop-legs";
-import { draftOf, type GapDraft, segmentsOf, walkingDraft, withGap } from "@/utils/trip-gaps";
+import type { TripSegment, TripTransitLine, TripVisit } from "#queries/trip-lines";
+import { legKeys } from "#utils/hop-legs";
+import { draftOf, type GapDraft, segmentsOf, walkingDraft, withGap } from "#utils/trip-gaps";
 
 const stop: TripVisit = { name: "Kawato", kind: "station", latitude: 1, longitude: 1, after: 1 };
 const kita: TripTransitLine = { id: 1, name: "北松江線", source: "mlit" };

@@ -1,27 +1,27 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { CopyPromptButton, PickBar, usePhotoPick } from "@/components/bulk-tagging/pick-controls";
-import { PickedPhotos } from "@/components/bulk-tagging/picked-photos";
-import { ContactSheetsButton, usePickedContactSheets } from "@/components/contact-sheets-button";
-import { ErrorNote } from "@/components/error-note";
+import { CopyPromptButton, PickBar, usePhotoPick } from "#components/bulk-tagging/pick-controls";
+import { PickedPhotos } from "#components/bulk-tagging/picked-photos";
+import { ContactSheetsButton, usePickedContactSheets } from "#components/contact-sheets-button";
+import { ErrorNote } from "#components/error-note";
 import {
   GenrePickWhichChoice,
   NO_GENRES_PICK,
-} from "@/components/genre-suggestions/genre-pick-which";
-import { GenreReview } from "@/components/genre-suggestions/genre-review";
-import { PasteAnswer } from "@/components/paste-answer";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { usePastedAnswer } from "@/hooks/use-pasted-answer";
+} from "#components/genre-suggestions/genre-pick-which";
+import { GenreReview } from "#components/genre-suggestions/genre-review";
+import { PasteAnswer } from "#components/paste-answer";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { usePastedAnswer } from "#hooks/use-pasted-answer";
 import {
   type GenrePick,
   type GenrePickWhich,
   pickGenrePhotosMutation,
   previewGenreSuggestionsMutation,
-} from "@/queries/genre-suggestions";
-import { organizeQuery } from "@/queries/organize";
-import { placesQuery, readEntries } from "@/queries/places";
-import { genrePrompt } from "@/utils/genre-prompt";
-import { count } from "@shared/utils/words";
+} from "#queries/genre-suggestions";
+import { organizeQuery } from "#queries/organize";
+import { placesQuery, readEntries } from "#queries/places";
+import { genrePrompt } from "#utils/genre-prompt";
+import { count } from "@servenup/shared/utils/words";
 
 /** How many photos Genre Suggestions picks until another number is chosen: a whole batch. */
 const defaultGenreCount = 50;

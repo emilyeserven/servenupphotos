@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { CropBox, CropFrame, placement } from "@/components/thumbnail-crop/crop-box";
-import { OverlayToggles, useOverlays } from "@/components/thumbnail-crop/crop-overlays";
-import { CropSummary } from "@/components/thumbnail-crop/crop-summary";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { useObjectUrl } from "@/hooks/use-object-url";
-import { THUMBNAIL } from "@/queries/versions";
-import { type Crop, type Size, centerCrop } from "@/utils/crop";
+import { CropBox, CropFrame, placement } from "#components/thumbnail-crop/crop-box";
+import { OverlayToggles, useOverlays } from "#components/thumbnail-crop/crop-overlays";
+import { CropSummary } from "#components/thumbnail-crop/crop-summary";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { useObjectUrl } from "#hooks/use-object-url";
+import { THUMBNAIL } from "#queries/versions";
+import { type Crop, type Size, centerCrop } from "#utils/crop";
 
 interface ThumbnailCropProps {
   /** The chosen photo, or the URL of one already in R2. */

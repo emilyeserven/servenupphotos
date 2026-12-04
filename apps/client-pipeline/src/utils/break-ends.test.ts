@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { breakEndOf, isBreakPick, withBreakEnd } from "@/utils/break-ends";
-import { draftOf, type GapDraft, segmentsOf } from "@/utils/trip-gaps";
+import { breakEndOf, isBreakPick, withBreakEnd } from "#utils/break-ends";
+import { draftOf, type GapDraft, segmentsOf } from "#utils/trip-gaps";
 
 const hotel = { latitude: 34.66, longitude: 135.5, label: "Hotel" };
 const station = { latitude: 34.7, longitude: 135.49, label: "Station" };

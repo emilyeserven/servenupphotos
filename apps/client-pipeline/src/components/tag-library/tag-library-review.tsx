@@ -6,19 +6,15 @@ import {
   tickedIn,
   useChangeToggle,
   useTagSave,
-} from "@/components/prune-tags/change-list";
-import {
-  FewPhotos,
-  NewTagSections,
-  PhotoSections,
-} from "@/components/tag-library/library-sections";
-import { CommitSuccess } from "@/components/update-data-shared";
+} from "#components/prune-tags/change-list";
+import { FewPhotos, NewTagSections, PhotoSections } from "#components/tag-library/library-sections";
+import { CommitSuccess } from "#components/update-data-shared";
 import {
   type TagLibrary,
   type TagLibraryPreview,
   applyTagLibraryMutation,
-} from "@/queries/tag-library";
-import { count } from "@shared/utils/words";
+} from "#queries/tag-library";
+import { count } from "@servenup/shared/utils/words";
 
 /** The ticked changes of preview, as the save takes them. */
 function libraryToSave(preview: TagLibraryPreview, unticked: ReadonlySet<string>): TagLibrary {

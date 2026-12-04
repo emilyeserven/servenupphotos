@@ -1,7 +1,7 @@
-import { type ImagePhoto, newestWithImages } from "@/utils/spotlight-zones";
-import { photos } from "@shared/utils/all-photos";
-import { type Group, subTags, tagAndSubTags, tags } from "@shared/utils/groups";
-import type { Photo } from "@shared/utils/photos";
+import { type ImagePhoto, newestWithImages } from "#utils/spotlight-zones";
+import { photos } from "@servenup/shared/utils/all-photos";
+import { type Group, subTags, tagAndSubTags, tags } from "@servenup/shared/utils/groups";
+import type { Photo } from "@servenup/shared/utils/photos";
 
 /** One tag on the Tags page: its photos, counting the tags under it, and a few to preview. */
 export interface TagEntry {

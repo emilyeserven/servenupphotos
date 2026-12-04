@@ -5,8 +5,8 @@ import {
   MapPinCheckInsideIcon,
   MapPinIcon,
 } from "lucide-react";
-import type { RegionKind } from "@/utils/region-tree";
-import { cn } from "@/utils/utils";
+import type { RegionKind } from "#utils/region-tree";
+import { cn } from "#utils/utils";
 
 /** Each kind's icon, and what it's called for screen readers and tooltips. */
 const ICONS = {

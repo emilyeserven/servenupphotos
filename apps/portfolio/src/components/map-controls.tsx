@@ -1,22 +1,26 @@
 import type { LngLatBounds } from "maplibre-gl";
-import { BrowseInViewButton } from "@/components/browse-in-view-button";
-import { CopyMapLinkButton } from "@/components/copy-map-link-button";
-import { MapDisplayOptions } from "@/components/map-display-options";
-import { MapLegend } from "@/components/map-legend";
-import { MapPlacePicker } from "@/components/map-place-picker";
-import { MapViewControls } from "@/components/map-view-controls";
-import { NearestInGridButton } from "@/components/nearest-in-grid-button";
-import { PlaceAreaLayer } from "@/components/place-area-layer";
-import { TripLinesLayer } from "@/components/trip-lines-layer";
-import { ViewInGridButton } from "@/components/view-in-grid-button";
-import type { MapDisplay } from "@/utils/map-display";
-import { gridFiltersFor } from "@/utils/map-grid-link";
-import { type PlacedPhoto, placedPhotos } from "@/utils/map-photos";
-import { useShownArea } from "@/utils/place-areas";
-import { parseVisualFilters, type VisualSearch } from "@/utils/visual-filters";
-import { MoreFilterControls } from "@shared/components/photo-filters";
-import { visualsOwnFilters } from "@shared/components/visuals-picker";
-import { filterPhotos, parseFilters, type PhotoFilters } from "@shared/utils/photo-filters";
+import { BrowseInViewButton } from "#components/browse-in-view-button";
+import { CopyMapLinkButton } from "#components/copy-map-link-button";
+import { MapDisplayOptions } from "#components/map-display-options";
+import { MapLegend } from "#components/map-legend";
+import { MapPlacePicker } from "#components/map-place-picker";
+import { MapViewControls } from "#components/map-view-controls";
+import { NearestInGridButton } from "#components/nearest-in-grid-button";
+import { PlaceAreaLayer } from "#components/place-area-layer";
+import { TripLinesLayer } from "#components/trip-lines-layer";
+import { ViewInGridButton } from "#components/view-in-grid-button";
+import type { MapDisplay } from "#utils/map-display";
+import { gridFiltersFor } from "#utils/map-grid-link";
+import { type PlacedPhoto, placedPhotos } from "#utils/map-photos";
+import { useShownArea } from "#utils/place-areas";
+import { parseVisualFilters, type VisualSearch } from "#utils/visual-filters";
+import { MoreFilterControls } from "@servenup/shared/components/photo-filters";
+import { visualsOwnFilters } from "@servenup/shared/components/visuals-picker";
+import {
+  filterPhotos,
+  parseFilters,
+  type PhotoFilters,
+} from "@servenup/shared/utils/photo-filters";
 
 /**
  * The map's controls under its title: **Places**, which moves the map to a place and shades its

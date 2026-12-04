@@ -1,22 +1,22 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ExternalLinkIcon, SendIcon, Trash2Icon } from "lucide-react";
-import { ErrorNote } from "@/components/error-note";
-import { QueryResult } from "@/components/query-result";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import { cn } from "@/utils/utils";
-import { EmptyNote } from "@shared/components/empty-note";
-import { dateTimeText } from "@shared/utils/dates";
-import { useSaveQueuedLinks } from "../hooks/use-save-queued-links";
+import { useSaveQueuedLinks } from "#hooks/use-save-queued-links";
 import {
   type InstagramPostStatus,
   type QueuedInstagramPost,
   deleteInstagramPost,
   instagramQueueQuery,
   publishInstagramPost,
-} from "../queries/queue";
-import { canPublish, shownTime } from "../utils/queue";
+} from "#queries/queue";
+import { canPublish, shownTime } from "#utils/queue";
+import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
+import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import { Spinner } from "@servenup/client-pipeline/src/components/ui/spinner";
+import { cn } from "@servenup/client-pipeline/src/utils/utils";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { dateTimeText } from "@servenup/shared/utils/dates";
 
 /** Each status as the queue shows it, with its badge's colors. */
 const STATUS: Record<InstagramPostStatus, { label: string; className: string }> = {

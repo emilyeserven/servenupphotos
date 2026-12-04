@@ -1,5 +1,5 @@
-import { placeChain } from "@/utils/place-chain";
-import type { Place } from "@shared/utils/place-entries";
+import { placeChain } from "#utils/place-chain";
+import type { Place } from "@servenup/shared/utils/place-entries";
 
 /** A place's GPS position, or neither part when it has none. */
 type Coordinates = Pick<Place, "latitude" | "longitude">;

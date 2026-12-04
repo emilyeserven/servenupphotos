@@ -1,15 +1,15 @@
 import { ChevronsUpDown, Globe, MapPin, Route } from "lucide-react";
 import { useState } from "react";
-import { MapTripToggles } from "@/components/map-trip-toggles";
-import type { MapDisplay } from "@/utils/map-display";
-import type { PlacedPhoto } from "@/utils/map-photos";
-import { hiddenText } from "@/utils/map-trips";
-import { PlacesBody } from "@shared/components/place-columns";
-import { SectionPicker } from "@shared/components/section-picker";
-import { Button } from "@shared/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@shared/components/ui/popover";
-import { locationOptions } from "@shared/utils/filter-options";
-import { filterPhotos, locationFilters } from "@shared/utils/photo-filters";
+import { MapTripToggles } from "#components/map-trip-toggles";
+import type { MapDisplay } from "#utils/map-display";
+import type { PlacedPhoto } from "#utils/map-photos";
+import { hiddenText } from "#utils/map-trips";
+import { PlacesBody } from "@servenup/shared/components/place-columns";
+import { SectionPicker } from "@servenup/shared/components/section-picker";
+import { Button } from "@servenup/shared/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@servenup/shared/components/ui/popover";
+import { locationOptions } from "@servenup/shared/utils/filter-options";
+import { filterPhotos, locationFilters } from "@servenup/shared/utils/photo-filters";
 
 /** The Places menu's tabs: going to a country's places, or each Trip's trip lines. */
 type PlacesTab = "country" | "trip";

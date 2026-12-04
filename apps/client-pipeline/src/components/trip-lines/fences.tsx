@@ -1,11 +1,11 @@
 import { Trash2 } from "lucide-react";
-import { AreaSearch } from "@/components/area-search";
-import { photoName, squareUrl } from "@/components/group-photo-grid";
-import { SectionTitle } from "@/components/section-title";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import type { TripFence } from "@/queries/trip-lines";
-import type { LoosePhoto, TripDay } from "@/utils/trip-days";
+import { AreaSearch } from "#components/area-search";
+import { photoName, squareUrl } from "#components/group-photo-grid";
+import { SectionTitle } from "#components/section-title";
+import { Button } from "#components/ui/button";
+import { Input } from "#components/ui/input";
+import type { TripFence } from "#queries/trip-lines";
+import type { LoosePhoto, TripDay } from "#utils/trip-days";
 import {
   areaFence,
   changedFence,
@@ -13,9 +13,9 @@ import {
   toggledPhoto,
   unfenced,
   withFence,
-} from "@/utils/trip-fences";
-import type { GapDraft } from "@/utils/trip-gaps";
-import { cn } from "@/utils/utils";
+} from "#utils/trip-fences";
+import type { GapDraft } from "#utils/trip-gaps";
+import { cn } from "#utils/utils";
 
 interface FencesProps {
   day: TripDay;

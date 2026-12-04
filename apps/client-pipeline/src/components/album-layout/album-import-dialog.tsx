@@ -1,7 +1,7 @@
 import { CheckIcon, UploadIcon } from "lucide-react";
 import { type ChangeEvent, useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { Button } from "@/components/ui/button";
+import { ErrorNote } from "#components/error-note";
+import { Button } from "#components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -10,11 +10,11 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import { Textarea } from "@/components/ui/textarea";
-import type { Group } from "@/queries/organize";
-import { type AlbumImport, type AlbumLayout, readAlbumImport } from "@/utils/album-layout-editor";
-import { count } from "@shared/utils/words";
+} from "#components/ui/dialog";
+import { Textarea } from "#components/ui/textarea";
+import type { Group } from "#queries/organize";
+import { type AlbumImport, type AlbumLayout, readAlbumImport } from "#utils/album-layout-editor";
+import { count } from "@servenup/shared/utils/words";
 
 interface AlbumImportDialogProps {
   album: Group;

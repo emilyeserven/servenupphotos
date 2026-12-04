@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { Photo } from "@shared/utils/photos";
-import { type GroupDef, groupChains, tally } from "@shared/utils/stat-groups";
+import type { Photo } from "#utils/photos";
+import { type GroupDef, groupChains, tally } from "#utils/stat-groups";
 
 test("tally counts the photos with each key and leaves out the ones without", () => {
   const photos = [

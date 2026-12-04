@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { settingsQuery } from "@/queries/settings";
+import { settingsQuery } from "#queries/settings";
 
 /** The title saved in a photo's JSON, trimmed, or undefined without one. */
 export function titleOf(data: unknown): string | undefined {

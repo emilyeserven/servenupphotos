@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ReorganizeGenresCard } from "@/components/genre-tree/reorganize-genres-card";
-import { GitHubGate } from "@/components/organize-page";
-import { Page } from "@/components/page";
+import { ReorganizeGenresCard } from "#components/genre-tree/reorganize-genres-card";
+import { GitHubGate } from "#components/organize-page";
+import { Page } from "#components/page";
 
 export const Route = createFileRoute("/reorganize-genres")({
   component: ReorganizeGenresPage,

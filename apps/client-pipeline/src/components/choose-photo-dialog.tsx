@@ -1,10 +1,10 @@
 import { useNavigate } from "@tanstack/react-router";
 import { ImagesIcon, RefreshCwIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { DropZone } from "@/components/bulk-upload/drop-zone";
-import { SavedPhotoPicker } from "@/components/saved-photo-picker";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { DropZone } from "#components/bulk-upload/drop-zone";
+import { SavedPhotoPicker } from "#components/saved-photo-picker";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -12,9 +12,9 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { usePendingPhotoStore } from "@/stores/pending-photo";
+} from "#components/ui/dialog";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "#components/ui/tabs";
+import { usePendingPhotoStore } from "#stores/pending-photo";
 
 type Source = "upload" | "saved";
 

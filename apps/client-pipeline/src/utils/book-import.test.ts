@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { importedBook, importedPhotos, readBookImport } from "@/utils/book-import";
-import { bookImportPrompt, catalogPhotos } from "@/utils/book-import-prompt";
-import { importSaves } from "@/utils/book-import-save";
+import { importedBook, importedPhotos, readBookImport } from "#utils/book-import";
+import { bookImportPrompt, catalogPhotos } from "#utils/book-import-prompt";
+import { importSaves } from "#utils/book-import-save";
 
 const photo = (name: string, day = "") => ({
   path: `apps/portfolio/src/data/photos/${name}.json`,

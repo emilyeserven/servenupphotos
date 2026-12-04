@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { PhotoBook } from "@shared/utils/photo-book";
+import type { PhotoBook } from "#utils/photo-book";
 import {
   addGeneratedPage,
   changeGenerated,
@@ -8,7 +8,7 @@ import {
   isGeneratedPage,
   generatedTextSize,
   setGeneratedTitle,
-} from "@shared/utils/photo-book-generated";
+} from "#utils/photo-book-generated";
 
 const book: PhotoBook = {
   id: "korea",

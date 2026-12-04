@@ -4,9 +4,9 @@ import {
   type ImagePhoto,
   newestWithImages,
   spotlightPhotos,
-} from "@/utils/spotlight-zones";
-import { photos } from "@shared/utils/all-photos";
-import type { Photo } from "@shared/utils/photos";
+} from "#utils/spotlight-zones";
+import { photos } from "@servenup/shared/utils/all-photos";
+import type { Photo } from "@servenup/shared/utils/photos";
 
 /** How many of the newest photos the homepage shows when no album is picked for it. */
 const FALLBACK_COUNT = 5;

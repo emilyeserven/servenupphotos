@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { viewerId, viewerNamed } from "@/queries/viewer-likes";
+import { viewerId, viewerNamed } from "#queries/viewer-likes";
 
 const dk = { id: "dk", name: "DK", photos: [1] };
 

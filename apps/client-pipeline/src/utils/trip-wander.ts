@@ -1,6 +1,6 @@
-import type { TripPoint } from "@/queries/trip-lines";
-import type { GapDraft } from "@/utils/trip-gaps";
-import { type PhotoGroup, photoGroups } from "@/utils/trip-groups";
+import type { TripPoint } from "#queries/trip-lines";
+import type { GapDraft } from "#utils/trip-gaps";
+import { type PhotoGroup, photoGroups } from "#utils/trip-groups";
 
 /** The indexes of the gaps inside the group: between each two of its photos. */
 function innerGaps(group: PhotoGroup): number[] {

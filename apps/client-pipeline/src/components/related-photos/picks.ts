@@ -1,4 +1,4 @@
-import type { SavedPhoto } from "@/components/saved-photo-picker";
+import type { SavedPhoto } from "#components/saved-photo-picker";
 
 /** The most photos a More like this drawer shows, and so the most that can be picked by hand. */
 export const MAX_PICKS = 6;

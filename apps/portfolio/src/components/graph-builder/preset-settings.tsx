@@ -1,8 +1,13 @@
-import { graphTypeName } from "@shared/components/graph-builder/graph-type-picker";
-import { evenText } from "@shared/utils/even-buckets";
-import { type GraphConfig, hasYStat, SPLIT_TYPES, statById } from "@shared/utils/graph-data";
-import { measureName } from "@shared/utils/graph-measure";
-import { orderName } from "@shared/utils/graph-order";
+import { graphTypeName } from "@servenup/shared/components/graph-builder/graph-type-picker";
+import { evenText } from "@servenup/shared/utils/even-buckets";
+import {
+  type GraphConfig,
+  hasYStat,
+  SPLIT_TYPES,
+  statById,
+} from "@servenup/shared/utils/graph-data";
+import { measureName } from "@servenup/shared/utils/graph-measure";
+import { orderName } from "@servenup/shared/utils/graph-order";
 
 /** One line of a preset's settings: its name and what it's set to, such as X axis: Aperture. */
 type SettingLine = [string, string];

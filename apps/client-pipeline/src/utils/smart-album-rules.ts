@@ -1,9 +1,9 @@
-import type { CombinedData } from "@/queries/photos";
-import { type CombinedPhoto, currentListedPhotos, currentLists } from "@/utils/group-photos";
-import { labelsOf, readEntries } from "@/utils/smart-album-photos";
-import type { Photo } from "@shared/utils/photos";
-import { matchesRules, type SmartRules } from "@shared/utils/smart-albums";
-import type { TimelineLabel } from "@shared/utils/timeline-labels";
+import type { CombinedData } from "#queries/photos";
+import { type CombinedPhoto, currentListedPhotos, currentLists } from "#utils/group-photos";
+import { labelsOf, readEntries } from "#utils/smart-album-photos";
+import type { Photo } from "@servenup/shared/utils/photos";
+import { matchesRules, type SmartRules } from "@servenup/shared/utils/smart-albums";
+import type { TimelineLabel } from "@servenup/shared/utils/timeline-labels";
 
 /**
  * The photos a Smart Album's rules are tried on: ALLPHOTOS.json as the portfolio reads it, with

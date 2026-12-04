@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { PrintCheckCard } from "@/components/printing/print-check-card";
-import { PrintPhotoTile } from "@/components/printing/print-photo-tile";
-import { PrintSizePicker } from "@/components/printing/print-size-picker";
-import { QueryResult } from "@/components/query-result";
-import { SavedPhotoSearch } from "@/components/saved-photo-picker";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { useCombinedData } from "@/stores/combined-data";
-import { type CombinedPhoto, currentPhotos } from "@/utils/group-photos";
-import { photoKey, printPhotoName } from "@/utils/print-queue";
-import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
+import { PrintCheckCard } from "#components/printing/print-check-card";
+import { PrintPhotoTile } from "#components/printing/print-photo-tile";
+import { PrintSizePicker } from "#components/printing/print-size-picker";
+import { QueryResult } from "#components/query-result";
+import { SavedPhotoSearch } from "#components/saved-photo-picker";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { useCombinedData } from "#stores/combined-data";
+import { type CombinedPhoto, currentPhotos } from "#utils/group-photos";
+import { photoKey, printPhotoName } from "#utils/print-queue";
+import { EmptyNote, NO_PHOTOS_MATCH } from "@servenup/shared/components/empty-note";
 
 /**
  * The Print Quality page's content: the print size, the chosen photo's check, and every photo to

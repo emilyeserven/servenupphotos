@@ -1,7 +1,7 @@
-import type { PluginManifest } from "@/utils/plugin-manifest";
-import { QueueForm } from "./components/queue-form";
-import { QueueTabPanel, QueueTabTrigger } from "./components/queue-tab";
-import { PostToInstagramSettingsCard } from "./components/settings-card";
+import { QueueForm } from "#components/queue-form";
+import { QueueTabPanel, QueueTabTrigger } from "#components/queue-tab";
+import { PostToInstagramSettingsCard } from "#components/settings-card";
+import type { PluginManifest } from "@servenup/client-pipeline/src/utils/plugin-manifest";
 
 /**
  * Post Directly to Instagram: the queue of posts the backend posts to Instagram at their time, the

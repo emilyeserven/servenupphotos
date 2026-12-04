@@ -5,9 +5,9 @@ import {
   type GroupSection,
   GroupPickerPart,
   useSections,
-} from "@shared/components/group-picker-parts";
-import { FilterPickerButton, SectionPicker } from "@shared/components/section-picker";
-import { GROUP_KEYS, withoutFilters } from "@shared/utils/photo-filters";
+} from "#components/group-picker-parts";
+import { FilterPickerButton, SectionPicker } from "#components/section-picker";
+import { GROUP_KEYS, withoutFilters } from "#utils/photo-filters";
 
 /**
  * A **Groups** button that opens one picker for the album, tag, genre, Likes and Book filters, like

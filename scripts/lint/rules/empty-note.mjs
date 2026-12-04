@@ -39,7 +39,7 @@ export default {
     },
     messages: {
       paragraph:
-        "Show this empty state with <EmptyNote> from @shared/components/empty-note instead of a muted <p>.",
+        "Show this empty state with <EmptyNote> from @servenup/shared/components/empty-note instead of a muted <p>.",
     },
   },
   create(context) {

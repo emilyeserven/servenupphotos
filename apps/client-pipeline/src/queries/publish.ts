@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
-import type { CombinedFile } from "@/queries/photos";
-import { requestJson } from "@/queries/request";
+import type { CombinedFile } from "#queries/photos";
+import { requestJson } from "#queries/request";
 
 /** A photo JSON file as the backend reads it for the Instagram calendar. */
 interface SocialPhotoRead {

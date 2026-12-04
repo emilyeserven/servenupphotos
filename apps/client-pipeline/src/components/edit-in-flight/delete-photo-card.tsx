@@ -1,12 +1,12 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ConfirmDeleteCard } from "@/components/confirm-delete-card";
+import { ConfirmDeleteCard } from "#components/confirm-delete-card";
 import {
   bucketImagesQuery,
   deletePhotoMutation,
   photosInFlightQuery,
   publishedPhotosQuery,
-} from "@/queries/photos";
-import { useDeletedPhotoStore } from "@/stores/deleted-photo";
+} from "#queries/photos";
+import { useDeletedPhotoStore } from "#stores/deleted-photo";
 
 /** Deletes a photo, keeps what that did for the Photo page to show, and reads the photos again. */
 function usePhotoDelete() {
