@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ColorRouteImport } from './routes/color'
-import { Route as GraphRouteImport } from './routes/graph'
 import { Route as GridRouteImport } from './routes/grid'
 import { Route as LikesRouteImport } from './routes/likes'
 import { Route as LuckyRouteImport } from './routes/lucky'
@@ -28,7 +27,7 @@ import { Route as AlbumsDotidRouteImport } from './routes/albums.$id'
 import { Route as BioIndexRouteImport } from './../../../plugins/bio/portfolio/src/routes/bio/index'
 import { Route as BooksDotindexRouteImport } from './routes/books.index'
 import { Route as BooksDotidRouteImport } from './routes/books.$id'
-import { Route as GraphsIndexRouteImport } from './../../../plugins/graphs/portfolio/src/routes/graphs/index'
+import { Route as GraphIndexRouteImport } from './../../../plugins/graph/portfolio/src/routes/graph/index'
 import { Route as MapsDotallRouteImport } from './routes/maps.all'
 import { Route as PhotosDotidRouteImport } from './routes/photos.$id'
 import { Route as AlbumsDottripsDotidRouteImport } from './routes/albums.trips.$id'
@@ -42,11 +41,6 @@ const IndexRoute = IndexRouteImport.update({
 const ColorRoute = ColorRouteImport.update({
   id: '/color',
   path: '/color',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GraphRoute = GraphRouteImport.update({
-  id: '/graph',
-  path: '/graph',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GridRoute = GridRouteImport.update({
@@ -129,9 +123,9 @@ const BooksDotidRoute = BooksDotidRouteImport.update({
   path: '/books/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GraphsIndexRoute = GraphsIndexRouteImport.update({
-  id: '/graphs/',
-  path: '/graphs/',
+const GraphIndexRoute = GraphIndexRouteImport.update({
+  id: '/graph/',
+  path: '/graph/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MapsDotallRoute = MapsDotallRouteImport.update({
@@ -158,7 +152,6 @@ const MapsDotkindDotslugRoute = MapsDotkindDotslugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/color': typeof ColorRoute
-  '/graph': typeof GraphRoute
   '/grid': typeof GridRoute
   '/likes': typeof LikesRoute
   '/lucky': typeof LuckyRoute
@@ -177,14 +170,13 @@ export interface FileRoutesByFullPath {
   '/albums/': typeof AlbumsDotindexRoute
   '/bio/': typeof BioIndexRoute
   '/books/': typeof BooksDotindexRoute
-  '/graphs/': typeof GraphsIndexRoute
+  '/graph/': typeof GraphIndexRoute
   '/albums/trips/$id': typeof AlbumsDottripsDotidRoute
   '/maps/$kind/$slug': typeof MapsDotkindDotslugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/color': typeof ColorRoute
-  '/graph': typeof GraphRoute
   '/grid': typeof GridRoute
   '/likes': typeof LikesRoute
   '/lucky': typeof LuckyRoute
@@ -203,7 +195,7 @@ export interface FileRoutesByTo {
   '/albums': typeof AlbumsDotindexRoute
   '/bio': typeof BioIndexRoute
   '/books': typeof BooksDotindexRoute
-  '/graphs': typeof GraphsIndexRoute
+  '/graph': typeof GraphIndexRoute
   '/albums/trips/$id': typeof AlbumsDottripsDotidRoute
   '/maps/$kind/$slug': typeof MapsDotkindDotslugRoute
 }
@@ -211,7 +203,6 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/color': typeof ColorRoute
-  '/graph': typeof GraphRoute
   '/grid': typeof GridRoute
   '/likes': typeof LikesRoute
   '/lucky': typeof LuckyRoute
@@ -230,7 +221,7 @@ export interface FileRoutesById {
   '/albums/': typeof AlbumsDotindexRoute
   '/bio/': typeof BioIndexRoute
   '/books/': typeof BooksDotindexRoute
-  '/graphs/': typeof GraphsIndexRoute
+  '/graph/': typeof GraphIndexRoute
   '/albums/trips/$id': typeof AlbumsDottripsDotidRoute
   '/maps/$kind/$slug': typeof MapsDotkindDotslugRoute
 }
@@ -239,7 +230,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/color'
-    | '/graph'
     | '/grid'
     | '/likes'
     | '/lucky'
@@ -258,14 +248,13 @@ export interface FileRouteTypes {
     | '/albums/'
     | '/bio/'
     | '/books/'
-    | '/graphs/'
+    | '/graph/'
     | '/albums/trips/$id'
     | '/maps/$kind/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/color'
-    | '/graph'
     | '/grid'
     | '/likes'
     | '/lucky'
@@ -284,14 +273,13 @@ export interface FileRouteTypes {
     | '/albums'
     | '/bio'
     | '/books'
-    | '/graphs'
+    | '/graph'
     | '/albums/trips/$id'
     | '/maps/$kind/$slug'
   id:
     | '__root__'
     | '/'
     | '/color'
-    | '/graph'
     | '/grid'
     | '/likes'
     | '/lucky'
@@ -310,7 +298,7 @@ export interface FileRouteTypes {
     | '/albums/'
     | '/bio/'
     | '/books/'
-    | '/graphs/'
+    | '/graph/'
     | '/albums/trips/$id'
     | '/maps/$kind/$slug'
   fileRoutesById: FileRoutesById
@@ -318,7 +306,6 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ColorRoute: typeof ColorRoute
-  GraphRoute: typeof GraphRoute
   GridRoute: typeof GridRoute
   LikesRoute: typeof LikesRoute
   LuckyRoute: typeof LuckyRoute
@@ -337,7 +324,7 @@ export interface RootRouteChildren {
   AlbumsDotindexRoute: typeof AlbumsDotindexRoute
   BioIndexRoute: typeof BioIndexRoute
   BooksDotindexRoute: typeof BooksDotindexRoute
-  GraphsIndexRoute: typeof GraphsIndexRoute
+  GraphIndexRoute: typeof GraphIndexRoute
   AlbumsDottripsDotidRoute: typeof AlbumsDottripsDotidRoute
   MapsDotkindDotslugRoute: typeof MapsDotkindDotslugRoute
 }
@@ -356,13 +343,6 @@ declare module '@tanstack/react-router' {
       path: '/color'
       fullPath: '/color'
       preLoaderRoute: typeof ColorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/graph': {
-      id: '/graph'
-      path: '/graph'
-      fullPath: '/graph'
-      preLoaderRoute: typeof GraphRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/grid': {
@@ -477,11 +457,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BooksDotidRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/graphs/': {
-      id: '/graphs/'
-      path: '/graphs'
-      fullPath: '/graphs/'
-      preLoaderRoute: typeof GraphsIndexRouteImport
+    '/graph/': {
+      id: '/graph/'
+      path: '/graph'
+      fullPath: '/graph/'
+      preLoaderRoute: typeof GraphIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/maps/all': {
@@ -518,7 +498,6 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ColorRoute: ColorRoute,
-  GraphRoute: GraphRoute,
   GridRoute: GridRoute,
   LikesRoute: LikesRoute,
   LuckyRoute: LuckyRoute,
@@ -537,7 +516,7 @@ const rootRouteChildren: RootRouteChildren = {
   AlbumsDotindexRoute: AlbumsDotindexRoute,
   BioIndexRoute: BioIndexRoute,
   BooksDotindexRoute: BooksDotindexRoute,
-  GraphsIndexRoute: GraphsIndexRoute,
+  GraphIndexRoute: GraphIndexRoute,
   AlbumsDottripsDotidRoute: AlbumsDottripsDotidRoute,
   MapsDotkindDotslugRoute: MapsDotkindDotslugRoute,
 }

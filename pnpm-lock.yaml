@@ -204,9 +204,9 @@ importers:
       '@servenup/bio-client-pipeline':
         specifier: workspace:*
         version: link:../../plugins/bio/client-pipeline
-      '@servenup/graphs-client-pipeline':
+      '@servenup/graph-client-pipeline':
         specifier: workspace:*
-        version: link:../../plugins/graphs/client-pipeline
+        version: link:../../plugins/graph/client-pipeline
       '@servenup/lightroom-albums-client-pipeline':
         specifier: workspace:*
         version: link:../../plugins/lightroom-albums/client-pipeline
@@ -331,9 +331,9 @@ importers:
       '@servenup/bio-portfolio':
         specifier: workspace:*
         version: link:../../plugins/bio/portfolio
-      '@servenup/graphs-portfolio':
+      '@servenup/graph-portfolio':
         specifier: workspace:*
-        version: link:../../plugins/graphs/portfolio
+        version: link:../../plugins/graph/portfolio
       '@servenup/photo-data':
         specifier: workspace:*
         version: link:src/data
@@ -490,12 +490,12 @@ importers:
         specifier: 'catalog:'
         version: 8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
 
-  plugins/graphs/client-pipeline:
+  plugins/graph/client-pipeline:
     dependencies:
       '@servenup/client-pipeline':
         specifier: workspace:*
         version: link:../../../apps/client-pipeline
-      '@servenup/graphs-shared':
+      '@servenup/graph-shared':
         specifier: workspace:*
         version: link:../shared
       '@servenup/shared':
@@ -524,9 +524,9 @@ importers:
         specifier: 'catalog:'
         version: 7.0.2
 
-  plugins/graphs/portfolio:
+  plugins/graph/portfolio:
     dependencies:
-      '@servenup/graphs-shared':
+      '@servenup/graph-shared':
         specifier: workspace:*
         version: link:../shared
       '@servenup/portfolio':
@@ -567,7 +567,7 @@ importers:
         specifier: 'catalog:'
         version: 8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
 
-  plugins/graphs/shared:
+  plugins/graph/shared:
     dependencies:
       '@servenup/photo-data':
         specifier: workspace:*

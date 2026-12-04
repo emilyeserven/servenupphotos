@@ -5,7 +5,7 @@ go 1.26.0
 use (
 	./apps/be-pipeline
 	./plugins/bio/be-pipeline
-	./plugins/graphs/be-pipeline
+	./plugins/graph/be-pipeline
 	./plugins/likes/be-pipeline
 	./plugins/photo-sets/be-pipeline
 	./plugins/lightroom-albums/be-pipeline

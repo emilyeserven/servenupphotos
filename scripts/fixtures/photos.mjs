@@ -39,7 +39,7 @@ const baseLikes = readFolder("likes", "LIKES");
 
 const baseTripLines = readFolder("triplines", "TRIPLINES");
 
-const baseGraphs = readFolder("graphs", "GRAPHS");
+const baseGraphs = readFolder("graph", "GRAPH");
 
 const baseGear = readFolder("gear", "GEAR");
 
@@ -71,7 +71,7 @@ const headLikes = withAdded(baseLikes, added.likes);
 
 const headTripLines = withAdded(baseTripLines, added.triplines);
 
-const headGraphs = withAdded(baseGraphs, added.graphs);
+const headGraphs = withAdded(baseGraphs, added.graph);
 
 const headGear = withAdded(baseGear, added.gear);
 
@@ -135,7 +135,7 @@ function combinedFiles(
     timeline: combinedFile("timeline", "TIMELINE.json", timeline, branch),
     likes: combinedFile("likes", "LIKES.json", likes, branch),
     triplines: combinedFile("triplines", "TRIPLINES.json", triplines, branch),
-    graphs: combinedFile("graphs", "GRAPHS.json", graphs, branch),
+    graph: combinedFile("graph", "GRAPH.json", graphs, branch),
     gear: combinedFile("gear", "GEAR.json", gear, branch),
     notstored: combinedFile("notstored", "NOTSTORED.json", notstored, branch),
     photobooks: combinedFile("photobooks", "PHOTOBOOKS.json", photobooks, branch),

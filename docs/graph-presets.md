@@ -1,12 +1,12 @@
 # Graph Presets
 
-`/graphs`, under **Publish** in the sidebar, is the pipeline's part of the [Graph plugin](graph.md) (`plugins/graphs/client-pipeline/src/routes/graphs/`). It makes the ready-made graphs over the portfolio's [Graph](portfolio-graph.md) page, such as a photo dot graph of **Aperture**, and **preset groups**. The Graph page's **Presets** button opens a picker with the groups on the left, such as **When**, and the chosen group's presets, such as **Seasons by year** and **Time of day**, on the right as tiles, each with a small drawing of its graph and its description; presets in no group are listed together as **Other**. A **spotlight** preset also shows as its own button above Presets and Adjust Graph.
+`/graph`, under **Publish** in the sidebar, is the pipeline's part of the [Graph plugin](graph.md) (`plugins/graph/client-pipeline/src/routes/graph/`). It makes the ready-made graphs over the portfolio's [Graph](portfolio-graph.md) page, such as a photo dot graph of **Aperture**, and **preset groups**. The Graph page's **Presets** button opens a picker with the groups on the left, such as **When**, and the chosen group's presets, such as **Seasons by year** and **Time of day**, on the right as tiles, each with a small drawing of its graph and its description; presets in no group are listed together as **Other**. A **spotlight** preset also shows as its own button above Presets and Adjust Graph.
 
 > **Frontend analogy:** a preset is a saved `Partial<GraphConfig>` that the Graph page spreads over its state when its button is clicked, like a saved filter in a table. A group is only a heading the presets point to by ID, like a `<optgroup>` turned into a menu button.
 
 ## The file
 
-Each preset and each group is one file, `graphs/<id>.json`, and **Commit** combines them into `graphs/GRAPHS.json` the way it combines the [Trips](trips.md) into `TIMELINE.json`:
+Each preset and each group is one file, `graph/<id>.json`, and **Commit** combines them into `graph/GRAPH.json` the way it combines the [Trips](trips.md) into `TIMELINE.json`:
 
 ```json
 {
@@ -43,7 +43,7 @@ Each preset and each group is one file, `graphs/<id>.json`, and **Commit** combi
 
 Saving checks that a preset's group is a saved group, and removing a group fails while presets are still in it; both answer 409 with what's wrong (the data kind's `Clash` and `InUse` checks, [Plugin data](plugin-architecture.md#how-plugins-load)).
 
-> **Frontend analogy:** the backend's `Preset` struct (`plugins/graphs/be-pipeline/graphs.go`) is the file's type, like `GraphPresetFile` in `utils/graph-presets.ts`. Its `omitempty` fields, such as `description`, work like optional props left `undefined`: an empty one isn't written to the file at all.
+> **Frontend analogy:** the backend's `Preset` struct (`plugins/graph/be-pipeline/graph.go`) is the file's type, like `GraphPresetFile` in `utils/graph-presets.ts`. Its `omitempty` fields, such as `description`, work like optional props left `undefined`: an empty one isn't written to the file at all.
 
 ## The page
 
@@ -55,6 +55,6 @@ The left side lists the presets and groups in the Graph page's order, each group
 
   > **Frontend analogy:** it's a bulk edit, like selecting rows in a table and setting one column: the picks are a `Partial<GraphConfig>` spread over each preset's graph, `{ ...preset.graph, ...picked }`, then one `PUT` per preset.
 
-**Save** (`PUT /api/graphs/<id>` → `PUT /graphs/{id}`) and **Remove** (`DELETE /api/graphs/<id>` → `DELETE /graphs/{id}`) keep the file as a [change waiting for Commit](pending-changes.md), counted by the sync button as a graph preset. The page reads them from the [combined data store](combined-data-store.md)'s `GRAPHS.json` with those changes made over it, so a saved preset shows at once. Photos in Flight lists the files under **Graph presets**.
+**Save** (`PUT /api/graph/<id>` → `PUT /graph/{id}`) and **Remove** (`DELETE /api/graph/<id>` → `DELETE /graph/{id}`) keep the file as a [change waiting for Commit](pending-changes.md), counted by the sync button as a graph preset. The page reads them from the [combined data store](combined-data-store.md)'s `GRAPH.json` with those changes made over it, so a saved preset shows at once. Photos in Flight lists the files under **Graph presets**.
 
-Locally, `pnpm photos:local` also makes `GRAPHS.local.json`, which the portfolio uses in place of the committed file.
+Locally, `pnpm photos:local` also makes `GRAPH.local.json`, which the portfolio uses in place of the committed file.

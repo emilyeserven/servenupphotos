@@ -52,7 +52,7 @@ import { Route as BioIndexRouteImport } from './../../../plugins/bio/client-pipe
 import { Route as Compare_DotautogroupRouteImport } from './routes/compare_.autogroup'
 import { Route as GenresDotindexRouteImport } from './routes/genres.index'
 import { Route as GenresDotidRouteImport } from './routes/genres.$id'
-import { Route as GraphsIndexRouteImport } from './../../../plugins/graphs/client-pipeline/src/routes/graphs/index'
+import { Route as GraphIndexRouteImport } from './../../../plugins/graph/client-pipeline/src/routes/graph/index'
 import { Route as LightroomAlbumsIndexRouteImport } from './../../../plugins/lightroom-albums/client-pipeline/src/routes/lightroom-albums/index'
 import { Route as LikesIndexRouteImport } from './../../../plugins/likes/client-pipeline/src/routes/likes/index'
 import { Route as PhotoBooksDotindexRouteImport } from './routes/photo-books.index'
@@ -299,9 +299,9 @@ const GenresDotidRoute = GenresDotidRouteImport.update({
   path: '/genres/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GraphsIndexRoute = GraphsIndexRouteImport.update({
-  id: '/graphs/',
-  path: '/graphs/',
+const GraphIndexRoute = GraphIndexRouteImport.update({
+  id: '/graph/',
+  path: '/graph/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LightroomAlbumsIndexRoute = LightroomAlbumsIndexRouteImport.update({
@@ -508,7 +508,7 @@ export interface FileRoutesByFullPath {
   '/albums/': typeof AlbumsDotindexRoute
   '/bio/': typeof BioIndexRoute
   '/genres/': typeof GenresDotindexRoute
-  '/graphs/': typeof GraphsIndexRoute
+  '/graph/': typeof GraphIndexRoute
   '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
   '/likes/': typeof LikesIndexRoute
   '/photo-books/': typeof PhotoBooksDotindexRoute
@@ -581,7 +581,7 @@ export interface FileRoutesByTo {
   '/albums': typeof AlbumsDotindexRoute
   '/bio': typeof BioIndexRoute
   '/genres': typeof GenresDotindexRoute
-  '/graphs': typeof GraphsIndexRoute
+  '/graph': typeof GraphIndexRoute
   '/lightroom-albums': typeof LightroomAlbumsIndexRoute
   '/likes': typeof LikesIndexRoute
   '/photo-books': typeof PhotoBooksDotindexRoute
@@ -658,7 +658,7 @@ export interface FileRoutesById {
   '/albums/': typeof AlbumsDotindexRoute
   '/bio/': typeof BioIndexRoute
   '/genres/': typeof GenresDotindexRoute
-  '/graphs/': typeof GraphsIndexRoute
+  '/graph/': typeof GraphIndexRoute
   '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
   '/likes/': typeof LikesIndexRoute
   '/photo-books/': typeof PhotoBooksDotindexRoute
@@ -736,7 +736,7 @@ export interface FileRouteTypes {
     | '/albums/'
     | '/bio/'
     | '/genres/'
-    | '/graphs/'
+    | '/graph/'
     | '/lightroom-albums/'
     | '/likes/'
     | '/photo-books/'
@@ -809,7 +809,7 @@ export interface FileRouteTypes {
     | '/albums'
     | '/bio'
     | '/genres'
-    | '/graphs'
+    | '/graph'
     | '/lightroom-albums'
     | '/likes'
     | '/photo-books'
@@ -885,7 +885,7 @@ export interface FileRouteTypes {
     | '/albums/'
     | '/bio/'
     | '/genres/'
-    | '/graphs/'
+    | '/graph/'
     | '/lightroom-albums/'
     | '/likes/'
     | '/photo-books/'
@@ -960,7 +960,7 @@ export interface RootRouteChildren {
   AlbumsDotindexRoute: typeof AlbumsDotindexRoute
   BioIndexRoute: typeof BioIndexRoute
   GenresDotindexRoute: typeof GenresDotindexRoute
-  GraphsIndexRoute: typeof GraphsIndexRoute
+  GraphIndexRoute: typeof GraphIndexRoute
   LightroomAlbumsIndexRoute: typeof LightroomAlbumsIndexRoute
   LikesIndexRoute: typeof LikesIndexRoute
   PhotoBooksDotindexRoute: typeof PhotoBooksDotindexRoute
@@ -1283,11 +1283,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GenresDotidRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/graphs/': {
-      id: '/graphs/'
-      path: '/graphs'
-      fullPath: '/graphs/'
-      preLoaderRoute: typeof GraphsIndexRouteImport
+    '/graph/': {
+      id: '/graph/'
+      path: '/graph'
+      fullPath: '/graph/'
+      preLoaderRoute: typeof GraphIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lightroom-albums/': {
@@ -1597,7 +1597,7 @@ const rootRouteChildren: RootRouteChildren = {
   AlbumsDotindexRoute: AlbumsDotindexRoute,
   BioIndexRoute: BioIndexRoute,
   GenresDotindexRoute: GenresDotindexRoute,
-  GraphsIndexRoute: GraphsIndexRoute,
+  GraphIndexRoute: GraphIndexRoute,
   LightroomAlbumsIndexRoute: LightroomAlbumsIndexRoute,
   LikesIndexRoute: LikesIndexRoute,
   PhotoBooksDotindexRoute: PhotoBooksDotindexRoute,

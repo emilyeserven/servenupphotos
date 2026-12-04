@@ -13,7 +13,7 @@ The sidebar's **Quick Edit** button, under **Bulk Upload** (`components/quick-ed
 | `/maps/<kind>/<slug>/` (a country, state, city or place) | Places with that row open (`/places?edit=<kind>/<slug>`) |
 | A view filtered on `?album=`, `?tag=` or `?genre=` | That album's, tag's or genre's page |
 | A view filtered on `?place=`, `?city=`, `?state=` or `?country=` | Places with that row open |
-| `/`, `/albums`, `/tags`, `/bio`, `/likes`, `/graphs` (or the old `/graph`), `/maps/all/` | Site Spotlight, Albums, Tags, Bio, User Likes, Graph Presets, Places |
+| `/`, `/albums`, `/tags`, `/bio`, `/likes`, `/graph`, `/maps/all/` | Site Spotlight, Albums, Tags, Bio, User Likes, Graph Presets, Places |
 
 A view of many photos with none of these, such as `/grid?size=large`, has nothing to open, and the modal says so.
 

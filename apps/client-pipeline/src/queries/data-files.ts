@@ -13,7 +13,7 @@ type SettingKind =
   | "timeline"
   | "likes"
   | "triplines"
-  | "graphs"
+  | "graph"
   | "gear"
   | "notstored"
   | "photobooks"
