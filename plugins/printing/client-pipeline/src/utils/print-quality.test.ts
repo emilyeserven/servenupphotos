@@ -8,7 +8,7 @@ import {
   ratingOf,
   readPrintChoice,
   sizeText,
-} from "#routes/printing/-utils/print-quality";
+} from "#utils/print-quality";
 
 const sixK = { width: 6000, height: 4000 };
 

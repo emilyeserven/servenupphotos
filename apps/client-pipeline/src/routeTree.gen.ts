@@ -58,6 +58,8 @@ import { Route as LightroomAlbumsIndexRouteImport } from './../../../plugins/lig
 import { Route as PhotoBooksDotindexRouteImport } from './routes/photo-books.index'
 import { Route as PhotoBooksDotimportRouteImport } from './routes/photo-books.import'
 import { Route as PrintingIndexRouteImport } from './../../../plugins/printing/client-pipeline/src/routes/printing/index'
+import { Route as SettingsDotindexRouteImport } from './routes/settings.index'
+import { Route as SettingsDotsectionRouteImport } from './routes/settings.$section'
 import { Route as Settings_DotstatusRouteImport } from './routes/settings_.status'
 import { Route as TagDataDotindexRouteImport } from './routes/tag-data.index'
 import { Route as TagDataDotsectionRouteImport } from './routes/tag-data.$section'
@@ -323,6 +325,16 @@ const PrintingIndexRoute = PrintingIndexRouteImport.update({
   path: '/printing/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SettingsDotindexRoute = SettingsDotindexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SettingsRoute,
+} as any)
+const SettingsDotsectionRoute = SettingsDotsectionRouteImport.update({
+  id: '/$section',
+  path: '/$section',
+  getParentRoute: () => SettingsRoute,
+} as any)
 const Settings_DotstatusRoute = Settings_DotstatusRouteImport.update({
   id: '/settings_/status',
   path: '/settings/status',
@@ -452,7 +464,7 @@ export interface FileRoutesByFullPath {
   '/re-edit': typeof ReEditRoute
   '/related-photos': typeof RelatedPhotosRoute
   '/reorganize-genres': typeof ReorganizeGenresRoute
-  '/settings': typeof SettingsRoute
+  '/settings': typeof SettingsRouteWithChildren
   '/shared-likes': typeof SharedLikesRoute
   '/site-spotlight': typeof SiteSpotlightRoute
   '/sizes': typeof SizesRoute
@@ -465,6 +477,7 @@ export interface FileRoutesByFullPath {
   '/compare/autogroup': typeof Compare_DotautogroupRoute
   '/genres/$id': typeof GenresDotidRoute
   '/photo-books/import': typeof PhotoBooksDotimportRoute
+  '/settings/$section': typeof SettingsDotsectionRoute
   '/settings/status': typeof Settings_DotstatusRoute
   '/tag-data/$section': typeof TagDataDotsectionRoute
   '/tag-tools/$section': typeof TagToolsDotsectionRoute
@@ -475,6 +488,7 @@ export interface FileRoutesByFullPath {
   '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
   '/photo-books/': typeof PhotoBooksDotindexRoute
   '/printing/': typeof PrintingIndexRoute
+  '/settings/': typeof SettingsDotindexRoute
   '/tag-data/': typeof TagDataDotindexRoute
   '/tags/': typeof TagsDotindexRoute
   '/trip-lines/': typeof TripLinesDotindexRoute
@@ -522,7 +536,6 @@ export interface FileRoutesByTo {
   '/re-edit': typeof ReEditRoute
   '/related-photos': typeof RelatedPhotosRoute
   '/reorganize-genres': typeof ReorganizeGenresRoute
-  '/settings': typeof SettingsRoute
   '/shared-likes': typeof SharedLikesRoute
   '/site-spotlight': typeof SiteSpotlightRoute
   '/sizes': typeof SizesRoute
@@ -533,6 +546,7 @@ export interface FileRoutesByTo {
   '/compare/autogroup': typeof Compare_DotautogroupRoute
   '/genres/$id': typeof GenresDotidRoute
   '/photo-books/import': typeof PhotoBooksDotimportRoute
+  '/settings/$section': typeof SettingsDotsectionRoute
   '/settings/status': typeof Settings_DotstatusRoute
   '/tag-data/$section': typeof TagDataDotsectionRoute
   '/tag-tools/$section': typeof TagToolsDotsectionRoute
@@ -543,6 +557,7 @@ export interface FileRoutesByTo {
   '/lightroom-albums': typeof LightroomAlbumsIndexRoute
   '/photo-books': typeof PhotoBooksDotindexRoute
   '/printing': typeof PrintingIndexRoute
+  '/settings': typeof SettingsDotindexRoute
   '/tag-data': typeof TagDataDotindexRoute
   '/tags': typeof TagsDotindexRoute
   '/trip-lines': typeof TripLinesDotindexRoute
@@ -591,7 +606,7 @@ export interface FileRoutesById {
   '/re-edit': typeof ReEditRoute
   '/related-photos': typeof RelatedPhotosRoute
   '/reorganize-genres': typeof ReorganizeGenresRoute
-  '/settings': typeof SettingsRoute
+  '/settings': typeof SettingsRouteWithChildren
   '/shared-likes': typeof SharedLikesRoute
   '/site-spotlight': typeof SiteSpotlightRoute
   '/sizes': typeof SizesRoute
@@ -604,6 +619,7 @@ export interface FileRoutesById {
   '/compare_/autogroup': typeof Compare_DotautogroupRoute
   '/genres/$id': typeof GenresDotidRoute
   '/photo-books/import': typeof PhotoBooksDotimportRoute
+  '/settings/$section': typeof SettingsDotsectionRoute
   '/settings_/status': typeof Settings_DotstatusRoute
   '/tag-data/$section': typeof TagDataDotsectionRoute
   '/tag-tools/$section': typeof TagToolsDotsectionRoute
@@ -614,6 +630,7 @@ export interface FileRoutesById {
   '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
   '/photo-books/': typeof PhotoBooksDotindexRoute
   '/printing/': typeof PrintingIndexRoute
+  '/settings/': typeof SettingsDotindexRoute
   '/tag-data/': typeof TagDataDotindexRoute
   '/tags/': typeof TagsDotindexRoute
   '/trip-lines/': typeof TripLinesDotindexRoute
@@ -676,6 +693,7 @@ export interface FileRouteTypes {
     | '/compare/autogroup'
     | '/genres/$id'
     | '/photo-books/import'
+    | '/settings/$section'
     | '/settings/status'
     | '/tag-data/$section'
     | '/tag-tools/$section'
@@ -686,6 +704,7 @@ export interface FileRouteTypes {
     | '/lightroom-albums/'
     | '/photo-books/'
     | '/printing/'
+    | '/settings/'
     | '/tag-data/'
     | '/tags/'
     | '/trip-lines/'
@@ -733,7 +752,6 @@ export interface FileRouteTypes {
     | '/re-edit'
     | '/related-photos'
     | '/reorganize-genres'
-    | '/settings'
     | '/shared-likes'
     | '/site-spotlight'
     | '/sizes'
@@ -744,6 +762,7 @@ export interface FileRouteTypes {
     | '/compare/autogroup'
     | '/genres/$id'
     | '/photo-books/import'
+    | '/settings/$section'
     | '/settings/status'
     | '/tag-data/$section'
     | '/tag-tools/$section'
@@ -754,6 +773,7 @@ export interface FileRouteTypes {
     | '/lightroom-albums'
     | '/photo-books'
     | '/printing'
+    | '/settings'
     | '/tag-data'
     | '/tags'
     | '/trip-lines'
@@ -814,6 +834,7 @@ export interface FileRouteTypes {
     | '/compare_/autogroup'
     | '/genres/$id'
     | '/photo-books/import'
+    | '/settings/$section'
     | '/settings_/status'
     | '/tag-data/$section'
     | '/tag-tools/$section'
@@ -824,6 +845,7 @@ export interface FileRouteTypes {
     | '/lightroom-albums/'
     | '/photo-books/'
     | '/printing/'
+    | '/settings/'
     | '/tag-data/'
     | '/tags/'
     | '/trip-lines/'
@@ -872,7 +894,7 @@ export interface RootRouteChildren {
   ReEditRoute: typeof ReEditRoute
   RelatedPhotosRoute: typeof RelatedPhotosRoute
   ReorganizeGenresRoute: typeof ReorganizeGenresRoute
-  SettingsRoute: typeof SettingsRoute
+  SettingsRoute: typeof SettingsRouteWithChildren
   SharedLikesRoute: typeof SharedLikesRoute
   SiteSpotlightRoute: typeof SiteSpotlightRoute
   SizesRoute: typeof SizesRoute
@@ -1251,6 +1273,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrintingIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/settings/': {
+      id: '/settings/'
+      path: '/'
+      fullPath: '/settings/'
+      preLoaderRoute: typeof SettingsDotindexRouteImport
+      parentRoute: typeof SettingsRoute
+    }
+    '/settings/$section': {
+      id: '/settings/$section'
+      path: '/$section'
+      fullPath: '/settings/$section'
+      preLoaderRoute: typeof SettingsDotsectionRouteImport
+      parentRoute: typeof SettingsRoute
+    }
     '/settings_/status': {
       id: '/settings_/status'
       path: '/settings/status'
@@ -1387,6 +1423,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface SettingsRouteChildren {
+  SettingsDotsectionRoute: typeof SettingsDotsectionRoute
+  SettingsDotindexRoute: typeof SettingsDotindexRoute
+}
+
+const SettingsRouteChildren: SettingsRouteChildren = {
+  SettingsDotsectionRoute: SettingsDotsectionRoute,
+  SettingsDotindexRoute: SettingsDotindexRoute,
+}
+
+const SettingsRouteWithChildren = SettingsRoute._addFileChildren(
+  SettingsRouteChildren,
+)
+
 interface UpdateDataRouteChildren {
   UpdateDataDotsectionRoute: typeof UpdateDataDotsectionRoute
   UpdateDataDotindexRoute: typeof UpdateDataDotindexRoute
@@ -1449,7 +1499,7 @@ const rootRouteChildren: RootRouteChildren = {
   ReEditRoute: ReEditRoute,
   RelatedPhotosRoute: RelatedPhotosRoute,
   ReorganizeGenresRoute: ReorganizeGenresRoute,
-  SettingsRoute: SettingsRoute,
+  SettingsRoute: SettingsRouteWithChildren,
   SharedLikesRoute: SharedLikesRoute,
   SiteSpotlightRoute: SiteSpotlightRoute,
   SizesRoute: SizesRoute,

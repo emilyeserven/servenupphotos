@@ -1,10 +1,5 @@
-import {
-  checkPrint,
-  type PrintCheck,
-  type PrintRating,
-  RATING_TEXT,
-} from "#routes/printing/-utils/print-quality";
 import { printChoice } from "#stores/printing";
+import { checkPrint, type PrintCheck, type PrintRating, RATING_TEXT } from "#utils/print-quality";
 import type { CombinedPhoto } from "@servenup/client-pipeline/src/utils/group-photos";
 import { cn } from "@servenup/client-pipeline/src/utils/utils";
 import { photoPixels } from "@servenup/shared/utils/photo-book-dpi";

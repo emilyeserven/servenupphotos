@@ -1,5 +1,5 @@
-import { PostToInstagramSettingsCard } from "#components/PostToInstagramSettingsCard";
 import { SendIcon } from "lucide-react";
+import { PostToInstagramSettingsCard } from "#components/PostToInstagramSettingsCard";
 import { QueueForm } from "#components/QueueForm";
 import { QueueTabPanel, QueueTabTrigger } from "#components/QueueTab";
 import type { PluginManifest } from "@servenup/client-pipeline/src/utils/plugin-manifest";

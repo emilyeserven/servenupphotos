@@ -16,7 +16,10 @@ export interface PresetSize extends PrintSize {
   label: string;
 }
 
-/** The common print sizes, in inches, then the A sizes in centimeters. */
+/**
+ * The standard print sizes, in inches, then the A sizes in centimeters: the size picker's list until
+ * it's changed on Printing's Settings page, and what Reset there puts back.
+ */
 export const PRESET_SIZES: readonly PresetSize[] = [
   { label: "4 × 6 in", width: 4, height: 6, unit: "in" },
   { label: "5 × 7 in", width: 5, height: 7, unit: "in" },
@@ -37,9 +40,12 @@ export const PRESET_SIZES: readonly PresetSize[] = [
 /** The size the Printing pages start with: 8 × 10 in. */
 const DEFAULT_PRINT_SIZE: PrintSize = { width: 8, height: 10, unit: "in" };
 
-/** The preset with exactly this size, or undefined for a custom size. */
-export function presetOf(size: PrintSize): PresetSize | undefined {
-  return PRESET_SIZES.find(
+/** The preset in the list with exactly this size, or undefined for a custom size. */
+export function presetOf(
+  size: PrintSize,
+  presets: readonly PresetSize[] = PRESET_SIZES,
+): PresetSize | undefined {
+  return presets.find(
     (p) => p.unit === size.unit && p.width === size.width && p.height === size.height,
   );
 }

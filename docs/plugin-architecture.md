@@ -22,14 +22,13 @@ The empty frame exists: `shared/` is the `@servenup/shared` workspace package, `
 
 ## UI slots
 
-Plugins add to a host's UI only through slots: places in the host's pages marked `<Slot id="gallery.toolbar" />`, each with a unique ID. `scripts/plugins-gen.mjs` scans the host for those IDs and writes `src/constants/slots.gen.ts` (git-ignored, like `plugins.gen.ts`), the `SlotId` type plugins import, so a plugin naming a slot that doesn't exist fails the typecheck; `pnpm check plugin-lists` fails when an ID is used twice. A plugin's manifest lists the components it adds to each slot, and `<Slot>` (`src/components/slot.tsx`) draws those of every switched-on plugin, each in its own error boundary.
+Plugins add to a host's UI only through slots: places in the host's pages marked `<Slot id="gallery.toolbar" />`, each with a unique ID. `scripts/plugins-gen.mjs` scans the host for those IDs and writes `src/constants/slots.gen.ts` (git-ignored, like `plugins.gen.ts`), the `SlotId` type plugins import, so a plugin naming a slot that doesn't exist fails the typecheck; `pnpm check plugin-lists` fails when an ID is used twice. A plugin's manifest lists the components it adds to each slot, and its own Settings page, if it has one, under `settings` ([Settings › Plugin pages](settings.md#plugin-pages)), and `<Slot>` (`src/components/slot.tsx`) draws those of every switched-on plugin, each in its own error boundary.
 
 The pipeline's slots:
 
 - `sidebar.nav-end`: below the sidebar's page groups, for a plugin's own group of links. It passes `onNavigate`, which closes the sidebar's sheet on a phone; the host's `NavGroup` (`components/sidebar/nav-group.tsx`) draws a group the way the sidebar's own are.
 - `sidebar.pipeline`: at the end of the sidebar's Pipeline section, for one page's link (the host's `NavItem`). It passes `onNavigate`.
 - `dashboard.cards`: at the top of the Dashboard's left column, for a plugin's card.
-- `settings.cards`: Settings, under the host's own cards, for a plugin's settings (a `SettingsCard` with its own `save`).
 - `instagram.tab-list` and `instagram.tab-panels`: the Instagram page's tabs, for a plugin's tab: a `TabsTrigger` in the list and its `TabsContent` in the panels, with the same `value`, which the page keeps as `?tab=`.
 - `instagram-planned.photo`: under each photo on Planned Posts. It passes `planned`, `caption` (with the photo's hashtags) and `onQueued`, which marks the photo Scheduled and moves on.
 

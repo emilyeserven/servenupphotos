@@ -14,7 +14,6 @@ import {
   TextCursorInputIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import type { NavSection } from "#components/section-nav";
 import { BulkTaggingCard } from "#components/bulk-tagging/bulk-tagging-card";
 import { ImageBaseUrlCard } from "#components/image-base-url";
 import { ImageNamesCard } from "#components/image-names-card";
@@ -25,6 +24,7 @@ import { PruneTagsCard } from "#components/prune-tags/prune-tags-card";
 import { QualityCheckCard } from "#components/quality-check/quality-check-card";
 import { R2ExifCard } from "#components/r2-exif/r2-exif-card";
 import { ReapplyOverridesCard } from "#components/reapply-overrides";
+import type { NavSection } from "#components/section-nav";
 import { TagDescriptionsCard } from "#components/tag-descriptions/tag-descriptions-card";
 import { TagLibraryCard } from "#components/tag-library/tag-library-card";
 import { TimezoneShiftCard } from "#components/timezone-shift/timezone-shift-card";

@@ -2,16 +2,20 @@
 
 The Printing plugin (`plugins/printing`) adds the pipeline's **Printing** section at the bottom of the sidebar, which checks how clear a photo will be printed at a size (**Print Quality**, `/printing`) and lists the photos waiting to be printed (**Print Queue**, `/printing/queue`). It's on unless it's switched off in Settings' Plugins card, which takes the section away and turns its pages away with Page not found.
 
-Its pages are in `plugins/printing/client-pipeline/src/routes/printing/`, with the parts both pages use in `-components/` and the math in `-utils/print-quality.ts`, and the Print Queue's own parts under `queue/`. The sidebar section is `src/components/PrintingNav.tsx`, added through the `sidebar.nav-end` slot, and the choices kept in this browser are `src/stores/printing.ts`. Its `be-pipeline` part only registers it, so it has a switch; it has no routes of its own, since its pages read the photo data the pipeline already serves ([Plugin architecture](plugin-architecture.md#plugin-pages)).
+Its pages are in `plugins/printing/client-pipeline/src/routes/printing/`, with the parts both pages use in `-components/` and the math in `-utils/print-quality.ts`, and the Print Queue's own parts under `queue/`. The sidebar section is `src/components/PrintingNav.tsx`, added through the `sidebar.nav-end` slot, and the choices kept in this browser are `src/stores/printing.ts`. Its `be-pipeline` part registers it, so it has a switch, and keeps its print sizes ([Print sizes in Settings](#print-sizes-in-settings)); its pages read the photo data the pipeline already serves ([Plugin architecture](plugin-architecture.md#plugin-pages)).
 
 ## Print size
 
-Both pages share one size picker at the top: a common size (4 × 6 in up to 24 × 36 in, Letter, and A5 to A2 in centimeters) or **Custom** once the width or height is typed, the unit (**in** or **cm**), and how the photo meets the paper:
+Both pages share one size picker at the top: one of the print sizes set on Printing's Settings page or **Custom** once the width or height is typed, the unit (**in** or **cm**), and how the photo meets the paper:
 
 - **Crop to fill**: the photo covers the whole paper, and whatever sticks out past it is cropped away. The side that runs out first sets the scale.
 - **Fit whole photo**: the whole photo is on the paper, with blank borders where their shapes differ. The side that reaches the paper's edge first sets the scale.
 
 Which way the paper is turned doesn't matter: it's turned to match the photo, so a landscape photo prints on landscape paper. The size and fit are kept in this browser's `localStorage` under `pipeline-print-choice`, so they stay set after a reload and on the other page.
+
+### Print sizes in Settings
+
+The picker's list is edited on **Settings › Printing** (`/settings/printing`, `src/components/PrintingSettings.tsx`): rename, resize or remove a size, **Add a size**, then **Save**. **Reset to the standard sizes** asks first, then puts back the standard list (4 × 6 in up to 24 × 36 in, Letter, and A5 to A2 in centimeters, `PRESET_SIZES` in `src/utils/print-quality.ts`). Each size needs a name of its own and a width and height above 0. The list is saved on the backend, so every browser sees it: `GET /api/printing/presets` answers `{ "presets": [...] }`, or `null` while the standard list is in use, and `PUT /api/printing/presets` saves a list (an empty one goes back to the standard list), kept under `pluginSettings.printing` in the settings file (`plugins/printing/be-pipeline/presets.go`). A size picked before it was removed stays picked, as Custom.
 
 ## Print Quality
 

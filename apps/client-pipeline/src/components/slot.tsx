@@ -28,10 +28,12 @@ export class PluginBoundary extends Component<
 
 /** Every switched-on plugin's components for one slot, as [plugin ID, component] pairs. */
 function useSlotParts<K extends SlotId>(id: K) {
-  return usePluginManifests().manifests.flatMap((manifest): [string, ComponentType<PropsOf<K>>][] => {
-    const parts = (manifest.slots?.[id] ?? []) as ComponentType<PropsOf<K>>[];
-    return parts.map((part) => [manifest.id, part]);
-  });
+  return usePluginManifests().manifests.flatMap(
+    (manifest): [string, ComponentType<PropsOf<K>>][] => {
+      const parts = (manifest.slots?.[id] ?? []) as ComponentType<PropsOf<K>>[];
+      return parts.map((part) => [manifest.id, part]);
+    },
+  );
 }
 
 /**

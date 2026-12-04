@@ -23,6 +23,7 @@ import { photosFixtures } from "./fixtures/photos.mjs";
 import { placesFixtures } from "./fixtures/places.mjs";
 import { pluginsFixtures } from "./fixtures/plugins.mjs";
 import { postToInstagramFixtures } from "./fixtures/post-to-instagram.mjs";
+import { printingFixtures } from "./fixtures/printing.mjs";
 import { publishFixtures } from "./fixtures/publish.mjs";
 import { routerFixtures } from "./fixtures/router.mjs";
 import { settingsFixtures } from "./fixtures/settings.mjs";
@@ -58,6 +59,7 @@ export function defaultFixtures() {
     placesFixtures(),
     pluginsFixtures(),
     postToInstagramFixtures(),
+    printingFixtures(),
     publishFixtures(),
     routerFixtures(),
     settingsFixtures(),
