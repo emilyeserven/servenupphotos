@@ -1,0 +1,70 @@
+---
+name: add-plugin
+description: Use when building a new pipeline plugin or moving a pipeline feature into one, to go through its parts, pages, slots, settings, generated lists, fixtures, docs and checks in order.
+---
+
+# Add a plugin
+
+The steps for a new plugin, or for moving a pipeline feature into one. Where files go and what they may import is in the `plugin-architecture` skill; read it first. Printing (`plugins/printing/`) is the fullest example: pages, a sidebar section, a Settings page and backend routes. Lightroom Albums (`plugins/lightroom-albums/`) is the small one: a page, one sidebar entry and a Dashboard card.
+
+## 1. Pick the ID
+
+The ID is kebab-case (`lightroom-albums`). It is the folder under `plugins/`, the Go `ID` const, the manifest's `id`, the first segment of its pages' URLs (`/lightroom-albums`) and of its backend routes (`/api/lightroom-albums/…`), and its package names (`@servenup/<id>-client-pipeline`). A feature that already has a URL keeps it as the ID, so links don't break.
+
+## 2. Make the parts
+
+- `plugins/<id>/be-pipeline/`: always, since the backend's plugin list is what Settings → All plugins switches. `go.mod` (`module github.com/emilyeserven/servenupphotos/plugins/<id>/be-pipeline`, same `go` line as the host) and `plugin.go` that calls `plugin.Register` from `init`, with `ID`, `Name`, `Description` (one sentence, shown in Settings) and `OnByDefault` (`true` for a feature moved out of the host, so nobody loses it). Copy `plugins/lightroom-albums/be-pipeline/plugin.go`. Add the folder to `go.work`'s `use` list in sorted order.
+- `plugins/<id>/client-pipeline/`: copy `package.json` and `tsconfig.json` from `plugins/printing/client-pipeline/`, rename the package, keep only the `#…` imports for folders it has, and list its dependencies with `catalog:` (npm) or `workspace:*` (the repo's own). Its `src/index.ts` default-exports the `PluginManifest`.
+- Run `pnpm plugins:gen` and `pnpm install`. `plugins_gen.go` and the pipeline's `package.json` change and are committed; `plugins.gen.ts` and `slots.gen.ts` are git-ignored (`docs/generated-files.md`).
+
+## 3. Move or write the files
+
+- `git mv` each file, so its history follows. Rename components to PascalCase as they move (`next-up-card.tsx` → `NextUpCard.tsx`, `.claude/rules/naming-component-files.md`).
+- Used by one page only: colocate under that page's route folder, in `-components/`, `-utils/`, `-hooks/` (the `-` keeps the router from reading it as a route). Used by more than one page or by the manifest: `src/components/`, `src/utils/`, `src/stores/`, `src/queries/`, `src/hooks/`.
+- Rewrite imports: the plugin's own files with `#components/…`, `#routes/<id>/-components/…`, `#utils/…`; the host's with `@servenup/client-pipeline/src/…`; shared code with `@servenup/shared/…`. A plugin never imports another plugin.
+- Code the host still uses too moves to root `shared/` (as `shared/components/Segmented.tsx` did), not into the plugin.
+- Tests move with their module and run from the plugin's `test` script, which globs `src/utils/*.test.ts` and `src/routes/**/-utils/*.test.ts`.
+
+## 4. Pages
+
+- Pages are TanStack Router file routes in `src/routes/<id>/` (`index.tsx` is `/<id>`, `queue/index.tsx` is `/<id>/queue`). `apps/client-pipeline/vite.config.ts` merges them into the host's route tree, and `__root.tsx`'s `guardPluginPage` shows Not found while the plugin is off. Nothing to register.
+- Give each page `staticData.crumbs` (`fixedCrumbs("Printing", "Print Quality")`, or a `RouteCrumbs` component when a crumb links somewhere, as `routes/lightroom-albums/import/index.tsx` does).
+- Run `pnpm build` (or any Vite run) to regenerate `routeTree.gen.ts` before typechecking; never edit it.
+
+## 5. Manifest: slots and settings
+
+- Sidebar: `sidebar.nav-end` for a section of its own (a `NavGroup`, as `PrintingNav` is) or `sidebar.pipeline` for one entry in the Pipeline group (as `LightroomAlbumsNavItem` is). Both get `onNavigate` to close the mobile sidebar. Set `exact: true` on a page whose URL is the start of another's (`/printing` vs `/printing/queue`), so only one is highlighted.
+- Other places: name an existing slot from `slots.gen.ts` (`dashboard.cards`, `instagram.tab-list`, …). For a new place, add `<Slot id="area.name" />` to the host page, and its props to `SlotProps` in `apps/client-pipeline/src/utils/slot-props.ts` when it passes any; `node scripts/plugins-gen.mjs --lists` (which every build and check runs) adds the ID.
+- Settings: `settings: { title, icon, component }` adds a page under Plugins in the Settings sidebar, at `/settings/<id>`. It saves through the plugin's own backend routes (step 6).
+- Remove the feature's host entries: its lines in `components/sidebar/nav-groups.ts`, its Dashboard card, any host import of the moved files.
+
+## 6. Backend routes (only when it needs them)
+
+- Add `Routes: func(r *plugin.Router, s plugin.Services) { … }` to the `Register` call. Paths start with `/<id>/`. `s.Settings` reads and updates the plugin's saved settings (`plugins/printing/be-pipeline/presets.go` is the example, with `presets_test.go`).
+- On the client, put the queries in `src/queries/<area>.ts` with `requestJson`, `put` and friends from `@servenup/client-pipeline/src/queries/request`.
+- Add fixtures: `scripts/fixtures/<id>.mjs`, merged in `scripts/screenshot-fixtures.mjs`.
+
+## 7. Fixtures, docs, screenshots
+
+- Add the plugin to `scripts/fixtures/plugins.mjs`: a constant as `GET /api/plugins` lists it, in that list, and its `PUT /api/plugins/<id>` answer.
+- Docs: the feature's `docs/<id>.md` says it's a plugin, where its parts are, and its Settings page if any; update the plugin list and slot list in `docs/plugin-architecture.md` when they change.
+- `pnpm shot pipeline /<id> --out <dir>`, plus one with the plugin off (a `--fixtures` file setting its `enabled: false`) to show the sidebar entry is gone and the page is Not found.
+
+## 8. Checks
+
+```sh
+pnpm plugins:gen && pnpm install && pnpm build
+pnpm check && pnpm test
+cd plugins/<id>/be-pipeline && go test ./... && golangci-lint run
+cd apps/be-pipeline && go build ./...
+```
+
+Then follow the `finish-feature-pr` skill.
+
+## Pitfalls
+
+- fallow fails a component over its CRAP or cognitive limit after a move adds a prop or two: split it into smaller components rather than raising thresholds.
+- A file only the plugin's own pages used and fallow now calls unused means an export was left behind in the host; delete it there.
+- `pnpm check plugin-layout` fails a Go part missing from `go.work`, or a `src/` in a Go part.
+- `pnpm check component-names` fails a lowercase component file in `plugins/`.
+- Stacked pull requests: when the base PR merges, retarget the next one to `main` before merging it, or it merges into the old branch and never reaches `main`.
