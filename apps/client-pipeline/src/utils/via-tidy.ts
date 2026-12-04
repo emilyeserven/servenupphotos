@@ -1,7 +1,7 @@
-import type { TripPoint, TripSegment, ViaBy } from "@/queries/trip-lines";
-import { walkOfKey } from "@/utils/station-walks";
-import type { TripPhoto } from "@/utils/trip-days";
-import type { DraftVia, GapDraft, ViaKey } from "@/utils/trip-gaps";
+import type { TripPoint, TripSegment, ViaBy } from "#queries/trip-lines";
+import { walkOfKey } from "#utils/station-walks";
+import type { TripPhoto } from "#utils/trip-days";
+import type { DraftVia, GapDraft, ViaKey } from "#utils/trip-gaps";
 
 /** A spot as [latitude, longitude]. */
 type Spot = Pick<TripPoint, "latitude" | "longitude">;

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { DayPost } from "@/utils/social-post-days";
-import { postsByTab } from "@/utils/social-post-tabs";
+import type { DayPost } from "#utils/social-post-days";
+import { postsByTab } from "#utils/social-post-tabs";
 
 function post(name: string, status: DayPost["status"]): DayPost {
   const photo = { path: `photos/${name}.json`, name, image: null, data: {}, inFlight: false };

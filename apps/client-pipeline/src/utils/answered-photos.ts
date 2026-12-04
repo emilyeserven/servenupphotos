@@ -1,4 +1,4 @@
-import type { BulkTagPhoto } from "@/queries/bulk-tags";
+import type { BulkTagPhoto } from "#queries/bulk-tags";
 
 /**
  * The pick with the photos a pasted answer names that weren't picked added after the picked ones,

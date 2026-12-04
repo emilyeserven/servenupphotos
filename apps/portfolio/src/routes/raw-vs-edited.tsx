@@ -1,17 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, SquareSplitHorizontal } from "lucide-react";
-import { SiteHomeLink } from "@/components/site-home-link";
-import { parseShownPhoto, type ShownPhotoSearch } from "@/utils/shown-photo";
+import { SiteHomeLink } from "#components/site-home-link";
+import { parseShownPhoto, type ShownPhotoSearch } from "#utils/shown-photo";
 import {
   ComparisonModePicker,
   EditComparison,
   parseComparisonMode,
   type ComparisonMode,
-} from "@shared/components/edit-comparison";
-import { EmptyNote } from "@shared/components/empty-note";
-import { photos } from "@shared/utils/all-photos";
-import type { Photo, PhotoImage } from "@shared/utils/photos";
-import { count } from "@shared/utils/words";
+} from "@servenup/shared/components/edit-comparison";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { photos } from "@servenup/shared/utils/all-photos";
+import type { Photo, PhotoImage } from "@servenup/shared/utils/photos";
+import { count } from "@servenup/shared/utils/words";
 
 interface RawVsEditedSearch extends ShownPhotoSearch {
   /** How the open photo is compared. Left out for the default, the slider. */

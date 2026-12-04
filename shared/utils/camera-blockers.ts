@@ -3,19 +3,19 @@ import {
   type EquipmentKey,
   filterByCamera,
   withoutCameraFilters,
-} from "@shared/utils/camera-filters";
-import type { FilterOption } from "@shared/utils/filter-options";
-import { ORIENTATION_KEY } from "@shared/utils/orientation";
+} from "#utils/camera-filters";
+import type { FilterOption } from "#utils/filter-options";
+import { ORIENTATION_KEY } from "#utils/orientation";
 import {
   type FilterKey,
   filterPhotos,
   LOCATION_KEYS,
   type PhotoFilters,
   withoutFilters,
-} from "@shared/utils/photo-filters";
-import type { Photo } from "@shared/utils/photos";
-import { searchPhotos } from "@shared/utils/text-search";
-import { WHEN_KEYS, type WhenKey } from "@shared/utils/when-filters";
+} from "#utils/photo-filters";
+import type { Photo } from "#utils/photos";
+import { searchPhotos } from "#utils/text-search";
+import { WHEN_KEYS, type WhenKey } from "#utils/when-filters";
 
 /**
  * One filter that's set, which can hide a camera or lens choice: its name, and the photos the

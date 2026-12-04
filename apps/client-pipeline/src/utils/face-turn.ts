@@ -1,6 +1,6 @@
-import type { Size } from "@/utils/crop";
-import { type BoxCorner, type FaceBox, type Point, type Rect, blockSide } from "@/utils/face-boxes";
-import { clamp } from "@shared/utils/values";
+import type { Size } from "#utils/crop";
+import { type BoxCorner, type FaceBox, type Point, type Rect, blockSide } from "#utils/face-boxes";
+import { clamp } from "@servenup/shared/utils/values";
 
 /** The smallest a box can shrink to while resizing it turned, in the photo's pixels. */
 const MIN_SIDE = 16;

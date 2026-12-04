@@ -1,7 +1,7 @@
 import { mutationOptions } from "@tanstack/react-query";
-import type { BulkTagPhoto } from "@/queries/bulk-tags";
-import { post } from "@/queries/request";
-import { type PendingSave, photoChanges } from "@/queries/scan-changes";
+import type { BulkTagPhoto } from "#queries/bulk-tags";
+import { post } from "#queries/request";
+import { type PendingSave, photoChanges } from "#queries/scan-changes";
 
 /** Up to the chosen number of photos without alt text, in file name order, to ask an LLM about together. */
 export interface AltTextPick {

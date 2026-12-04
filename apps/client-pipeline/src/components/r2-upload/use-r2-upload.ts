@@ -5,14 +5,14 @@ import {
   type UploadResponse,
   UploadError,
   uploadMutation,
-} from "@/queries/upload";
+} from "#queries/upload";
 import {
   type PublishedName,
   type RegenerateResult,
   regenerateVersionsMutation,
   thumbnailUrlWithCrop,
-} from "@/queries/versions";
-import { type Crop, sameCrop } from "@/utils/crop";
+} from "#queries/versions";
+import { type Crop, sameCrop } from "#utils/crop";
 
 /** The versions cut from the Square Thumbnail's square, which moving it remakes. */
 const SQUARES: PublishedName[] = ["thumbnail", "thumbnailpreview"];

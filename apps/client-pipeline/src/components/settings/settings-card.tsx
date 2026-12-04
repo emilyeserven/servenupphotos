@@ -1,13 +1,13 @@
-import { SettingsSecret } from "@/components/settings/secret-field";
-import { type SectionConfig } from "@/components/settings/sections";
-import { SettingsActions } from "@/components/settings/settings-actions";
-import { SettingsFields } from "@/components/settings/settings-fields";
+import { SettingsSecret } from "#components/settings/secret-field";
+import { type SectionConfig } from "#components/settings/sections";
+import { SettingsActions } from "#components/settings/settings-actions";
+import { SettingsFields } from "#components/settings/settings-fields";
 import {
   type StoredSection,
   secretStatusOf,
   useSettingsForm,
-} from "@/components/settings/use-settings-form";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+} from "#components/settings/use-settings-form";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 
 interface SettingsCardProps {
   config: SectionConfig;

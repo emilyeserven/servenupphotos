@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import type { GridFilters } from "@/components/gallery/grid-filters";
+import type { GridFilters } from "#components/gallery/grid-filters";
 
 /** A Describe my style prompt saved by name: its filters, how many photos, and its question. */
 export interface SavedStylePrompt {

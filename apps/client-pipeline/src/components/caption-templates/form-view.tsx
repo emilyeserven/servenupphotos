@@ -1,6 +1,6 @@
-import { type FormToken, formTokens } from "@/utils/place-form-tokens";
-import { cn } from "@/utils/utils";
-import type { CaptionValues } from "@shared/utils/caption-template";
+import { type FormToken, formTokens } from "#utils/place-form-tokens";
+import { cn } from "#utils/utils";
+import type { CaptionValues } from "@servenup/shared/utils/caption-template";
 
 /** One piece of a form as drawn: typed text as it is, a value as a pill, a dropped part struck out. */
 function Token({ token }: { token: FormToken }) {

@@ -2,8 +2,8 @@ import type {
   AlbumSuggestion,
   AlbumSuggestions,
   AlbumSuggestionsPreview,
-} from "@/queries/album-suggestions";
-import { type BulkTagChoices, photoTagKey } from "@/utils/bulk-tags";
+} from "#queries/album-suggestions";
+import { type BulkTagChoices, photoTagKey } from "#utils/bulk-tags";
 
 /**
  * What the review of an Album Suggestions answer leaves out, the same as Bulk Tagging's: albums not

@@ -1,9 +1,9 @@
-import { type CaptionLists, placeScripts } from "@shared/utils/caption-template";
-import type { GeneratedPage, IndexDepth, NameStyle } from "@shared/utils/photo-book-generated";
-import { type Place, savedPlaces } from "@shared/utils/place-entries";
-import { ancestors } from "@shared/utils/place-hierarchy";
-import { stateAbbreviation } from "@shared/utils/us-states";
-import { textOf } from "@shared/utils/values";
+import { type CaptionLists, placeScripts } from "#utils/caption-template";
+import type { GeneratedPage, IndexDepth, NameStyle } from "#utils/photo-book-generated";
+import { type Place, savedPlaces } from "#utils/place-entries";
+import { ancestors } from "#utils/place-hierarchy";
+import { stateAbbreviation } from "#utils/us-states";
+import { textOf } from "#utils/values";
 
 /** How specific an entry of a Places Index is, least specific first. */
 type IndexLevel = IndexDepth | "place";

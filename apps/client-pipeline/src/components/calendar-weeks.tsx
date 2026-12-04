@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { SELECT_CLASS } from "@shared/utils/segmented-control";
+import { SELECT_CLASS } from "@servenup/shared/utils/segmented-control";
 
 /** The numbers of weeks the Instagram calendar can show at once. */
 const WEEK_CHOICES = [2, 3, 4, 6, 8, 12];

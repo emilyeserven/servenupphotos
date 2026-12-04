@@ -1,15 +1,15 @@
 import { useMemo, useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { PhotoDrawerToggle } from "@/components/instagram-picker/photo-drawer";
-import { PhotoDrawerPanel } from "@/components/photo-drawer-panel";
-import { SET_PHOTO_DRAG_TYPE, SetPhotos } from "@/components/photo-sets/set-photos";
-import { SaveState } from "@/components/save-state";
-import { Input } from "@/components/ui/input";
-import { useDelayedDraft } from "@/hooks/use-delayed-draft";
-import { savePhotoSetMutation } from "@/queries/photo-sets";
-import type { SocialPhoto } from "@/queries/publish";
-import { addToSet, moveSetPhoto, photoIdOf, removeSetPhoto, setsByPhoto } from "@/utils/photo-sets";
-import type { PhotoSet } from "@shared/utils/photo-sets";
+import { ErrorNote } from "#components/error-note";
+import { PhotoDrawerToggle } from "#components/instagram-picker/photo-drawer";
+import { PhotoDrawerPanel } from "#components/photo-drawer-panel";
+import { SET_PHOTO_DRAG_TYPE, SetPhotos } from "#components/photo-sets/set-photos";
+import { SaveState } from "#components/save-state";
+import { Input } from "#components/ui/input";
+import { useDelayedDraft } from "#hooks/use-delayed-draft";
+import { savePhotoSetMutation } from "#queries/photo-sets";
+import type { SocialPhoto } from "#queries/publish";
+import { addToSet, moveSetPhoto, photoIdOf, removeSetPhoto, setsByPhoto } from "#utils/photo-sets";
+import type { PhotoSet } from "@servenup/shared/utils/photo-sets";
 
 /** What the photo drawer says beside the set. */
 const SET_DRAWER_WORDS = {

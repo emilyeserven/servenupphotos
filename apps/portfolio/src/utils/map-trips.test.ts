@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { dayKey, hiddenText, mapTrips, NO_TRIP, tripOf, withoutTrips } from "@/utils/map-trips";
-import type { TripLinesMap, TripMapFeature } from "@/utils/trip-lines-map";
-import type { TimelineLabel } from "@shared/utils/timeline-labels";
+import { dayKey, hiddenText, mapTrips, NO_TRIP, tripOf, withoutTrips } from "#utils/map-trips";
+import type { TripLinesMap, TripMapFeature } from "#utils/trip-lines-map";
+import type { TimelineLabel } from "@servenup/shared/utils/timeline-labels";
 
 const TRIPS: TimelineLabel[] = [
   { id: "korea", name: "Korea", start: "2026-09-12", end: "2026-10-02" },

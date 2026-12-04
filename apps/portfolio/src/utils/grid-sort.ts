@@ -1,15 +1,15 @@
 import { startOfDay } from "date-fns";
-import { byDistance } from "@/utils/distance-sort";
+import { byDistance } from "#utils/distance-sort";
 import {
   type ColorOrder,
   type ColorSort,
   sortPhotos,
   type VividMeasure,
-} from "@shared/utils/color-sort";
-import type { Point } from "@shared/utils/distance";
-import type { ColorName } from "@shared/utils/photo-colors";
-import type { Photo } from "@shared/utils/photos";
-import { minuteOfDay } from "@shared/utils/time-of-day";
+} from "@servenup/shared/utils/color-sort";
+import type { Point } from "@servenup/shared/utils/distance";
+import type { ColorName } from "@servenup/shared/utils/photo-colors";
+import type { Photo } from "@servenup/shared/utils/photos";
+import { minuteOfDay } from "@servenup/shared/utils/time-of-day";
 
 /**
  * What the Grid is sorted by: when each photo was taken, either way, when it was added to the

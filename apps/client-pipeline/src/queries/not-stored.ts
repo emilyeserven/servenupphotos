@@ -1,4 +1,4 @@
-import { settingEntries, settingMutations } from "@/queries/data-files";
+import { settingEntries, settingMutations } from "#queries/data-files";
 
 /**
  * A Not Stored post file: a day something went up on Instagram whose photo isn't in the portfolio,

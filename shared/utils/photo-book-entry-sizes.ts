@@ -1,4 +1,4 @@
-import type { GeneratedPage } from "@shared/utils/photo-book-generated";
+import type { GeneratedPage } from "#utils/photo-book-generated";
 
 /** The sizes a single Places Index entry can be set to, in percent of the list's text size, and the step between them. */
 export const ENTRY_SIZES = { min: 50, max: 100, step: 5 };

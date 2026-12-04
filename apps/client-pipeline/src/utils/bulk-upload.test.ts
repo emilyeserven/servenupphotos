@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ExifResponse } from "@/queries/exif";
-import { UploadError, type UploadResponse } from "@/queries/upload";
-import { type BulkPhoto, canRetry, failure, renamed } from "@/utils/bulk-upload";
+import type { ExifResponse } from "#queries/exif";
+import { UploadError, type UploadResponse } from "#queries/upload";
+import { type BulkPhoto, canRetry, failure, renamed } from "#utils/bulk-upload";
 
 const photo = (extra: Partial<BulkPhoto> = {}): BulkPhoto => ({
   id: "bulk-1",

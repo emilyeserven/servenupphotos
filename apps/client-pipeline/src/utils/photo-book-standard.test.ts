@@ -9,9 +9,9 @@ import {
   removeStandard,
   saveAsStandard,
   setHiddenEverywhere,
-} from "@/utils/photo-book-standard";
-import type { CustomLayout, PhotoBook } from "@shared/utils/photo-book";
-import { layoutChoices } from "@shared/utils/photo-book-layouts";
+} from "#utils/photo-book-standard";
+import type { CustomLayout, PhotoBook } from "@servenup/shared/utils/photo-book";
+import { layoutChoices } from "@servenup/shared/utils/photo-book-layouts";
 
 /** A layout of the book's own. */
 const bigPair: CustomLayout = {

@@ -1,6 +1,6 @@
 import { Slider as SliderPrimitive } from "radix-ui";
 import * as React from "react";
-import { cn } from "@shared/utils/utils";
+import { cn } from "#utils/utils";
 
 function Slider({
   className,

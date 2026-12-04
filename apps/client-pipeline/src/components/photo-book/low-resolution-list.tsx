@@ -1,11 +1,11 @@
 import { TriangleAlertIcon } from "lucide-react";
-import type { SocialPhoto } from "@/queries/publish";
-import { usePrintResolutionStore } from "@/stores/print-resolution";
-import { photoName } from "@/utils/social-schedule";
-import { pageName } from "@shared/components/photo-book/page-parts";
-import type { PhotoBook } from "@shared/utils/photo-book";
-import { PRINT_DPI, lowResolution } from "@shared/utils/photo-book-dpi";
-import { count } from "@shared/utils/words";
+import type { SocialPhoto } from "#queries/publish";
+import { usePrintResolutionStore } from "#stores/print-resolution";
+import { photoName } from "#utils/social-schedule";
+import { pageName } from "@servenup/shared/components/photo-book/page-parts";
+import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import { PRINT_DPI, lowResolution } from "@servenup/shared/utils/photo-book-dpi";
+import { count } from "@servenup/shared/utils/words";
 
 interface LowResolutionListProps {
   book: PhotoBook;

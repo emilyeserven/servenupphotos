@@ -1,4 +1,4 @@
-import type { FilterOption } from "@shared/utils/filter-options";
+import type { FilterOption } from "#utils/filter-options";
 
 /**
  * How the Groups picker orders an album, tag or genre list: as it's set (the albums' and genres'

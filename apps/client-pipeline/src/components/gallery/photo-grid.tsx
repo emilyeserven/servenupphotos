@@ -1,33 +1,33 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { GitPullRequestArrowIcon } from "lucide-react";
-import { UnselectedMark } from "@/components/compare/unselected-mark";
-import { DraftMark } from "@/components/draft-mark";
-import { CardTools } from "@/components/gallery/card-tools";
-import type { GalleryFile } from "@/components/gallery/gallery-files";
-import { EditButton, tileId } from "@/components/gallery/kind-mark";
-import { PlaceGpsMark } from "@/components/gallery/place-filter";
+import { UnselectedMark } from "#components/compare/unselected-mark";
+import { DraftMark } from "#components/draft-mark";
+import { CardTools } from "#components/gallery/card-tools";
+import type { GalleryFile } from "#components/gallery/gallery-files";
+import { EditButton, tileId } from "#components/gallery/kind-mark";
+import { PlaceGpsMark } from "#components/gallery/place-filter";
 import {
   type Selection,
   fileData,
   fileName,
   selectProblem,
-} from "@/components/gallery/published-file";
-import { SquareTile } from "@/components/gallery/square-tile";
-import { LowerTierMark } from "@/components/lower-tier";
-import { ReEditMark } from "@/components/re-edit-card";
-import { LikesMark, useLikeCounts } from "@/components/viewer-likes/likes-mark";
-import { useRevealed } from "@/hooks/use-revealed";
+} from "#components/gallery/published-file";
+import { SquareTile } from "#components/gallery/square-tile";
+import { LowerTierMark } from "#components/lower-tier";
+import { ReEditMark } from "#components/re-edit-card";
+import { LikesMark, useLikeCounts } from "#components/viewer-likes/likes-mark";
+import { useRevealed } from "#hooks/use-revealed";
 import {
   type GroupKind,
   type OrganizeResponse,
   groupLabel,
   organizeQuery,
   savedGroups,
-} from "@/queries/organize";
-import type { InFlightImages } from "@/queries/photos";
-import { cn } from "@/utils/utils";
-import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
+} from "#queries/organize";
+import type { InFlightImages } from "#queries/photos";
+import { cn } from "#utils/utils";
+import { EmptyNote, NO_PHOTOS_MATCH } from "@servenup/shared/components/empty-note";
 
 interface PhotoGridProps {
   /** The base branch the photos were read from, for when there are none. */

@@ -1,25 +1,25 @@
 import { useState } from "react";
-import { EntryEditorButtons } from "@/components/entry-buttons";
-import { DescriptionField } from "@/components/graph-presets/description-field";
-import { Field, NameAndOrder, whyNotPreset } from "@/components/graph-presets/editor-parts";
+import { EntryEditorButtons } from "#components/entry-buttons";
+import { DescriptionField } from "#components/graph-presets/description-field";
+import { Field, NameAndOrder, whyNotPreset } from "#components/graph-presets/editor-parts";
 import {
   fullGraph,
   presetGraph,
   savedGraph,
   START_GRAPH,
-} from "@/components/graph-presets/preset-graph";
-import { SectionTitle } from "@/components/section-title";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+} from "#components/graph-presets/preset-graph";
+import { SectionTitle } from "#components/section-title";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import {
   deletePresetMutation,
   lastOrder,
   newPresetId,
   savePresetMutation,
-} from "@/queries/graph-presets";
-import { GraphControls } from "@shared/components/graph-builder/graph-controls";
-import type { GraphConfig } from "@shared/utils/graph-data";
-import type { GraphPresetFile, PresetGraph } from "@shared/utils/graph-presets";
-import { SELECT_CLASS } from "@shared/utils/segmented-control";
+} from "#queries/graph-presets";
+import { GraphControls } from "@servenup/shared/components/graph-builder/graph-controls";
+import type { GraphConfig } from "@servenup/shared/utils/graph-data";
+import type { GraphPresetFile, PresetGraph } from "@servenup/shared/utils/graph-presets";
+import { SELECT_CLASS } from "@servenup/shared/utils/segmented-control";
 
 /** The preset as typed. */
 interface PresetDraft {

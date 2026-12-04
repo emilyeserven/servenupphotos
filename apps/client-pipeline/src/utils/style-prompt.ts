@@ -1,8 +1,8 @@
-import type { GridFilters } from "@/components/gallery/grid-filters";
-import type { ContactSheet, ContactSheetPhoto } from "@/queries/contact-sheets";
-import { lookAtPhotos, tileNote } from "@/utils/contact-sheets";
-import { promptImageUrl } from "@/utils/tag-prompt";
-import { textOf } from "@shared/utils/values";
+import type { GridFilters } from "#components/gallery/grid-filters";
+import type { ContactSheet, ContactSheetPhoto } from "#queries/contact-sheets";
+import { lookAtPhotos, tileNote } from "#utils/contact-sheets";
+import { promptImageUrl } from "#utils/tag-prompt";
+import { textOf } from "@servenup/shared/utils/values";
 
 /** How many photos the style prompt links until another number is chosen. */
 export const defaultStyleCount = 30;

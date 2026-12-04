@@ -1,5 +1,5 @@
-import { R2_EXIF_FIELD_LABELS, type R2ExifPhoto } from "@/queries/r2-exif";
-import { dateTimeText } from "@shared/utils/dates";
+import { R2_EXIF_FIELD_LABELS, type R2ExifPhoto } from "#queries/r2-exif";
+import { dateTimeText } from "@servenup/shared/utils/dates";
 
 /** The photo's earlier writes to its original's EXIF in R2, newest first. */
 export function EditHistory({ photo }: { photo: R2ExifPhoto }) {

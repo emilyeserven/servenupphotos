@@ -1,6 +1,6 @@
 import { ArrowUpDown, Search } from "lucide-react";
-import { PickMenu } from "@shared/components/pick-menu";
-import type { GroupSort } from "@shared/utils/group-list";
+import { PickMenu } from "#components/pick-menu";
+import type { GroupSort } from "#utils/group-list";
 
 /** The Tags, Likes and Book lists' sorts, A to Z first as it's how the tags, people and books are kept. */
 const TAG_SORTS: [GroupSort, string][] = [

@@ -5,12 +5,10 @@ import (
 	"context"
 	"net/http"
 	"path/filepath"
-	"time"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/colors"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/exif"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/github"
-	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/instagram"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/offline"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/routing"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
@@ -31,10 +29,6 @@ func NewRouter(extractor exif.Extractor, store *settings.Store) http.Handler {
 type Pipeline struct {
 	// Handler answers every be-pipeline route.
 	Handler http.Handler
-	// RunInstagram posts the Instagram queue's posts when their time comes,
-	// checking once a minute until ctx ends. It's run once at start-up, in
-	// the background.
-	RunInstagram func(ctx context.Context)
 	// WarmOffline downloads the Square Thumbnails the Gallery and Photos in
 	// Flight show that the offline copy doesn't have yet. It's run once at
 	// start-up, in the background.
@@ -53,10 +47,9 @@ func NewPipeline(extractor exif.Extractor, store *settings.Store, checkout strin
 	gh := newGitHub(store, checkout)
 	d := newRouteDeps(extractor, store, gh)
 	return &Pipeline{
-		Handler:      routes(d),
-		WarmOffline:  func(ctx context.Context) { warmOffline(ctx, d) },
-		RunInstagram: func(ctx context.Context) { d.instagram.Run(ctx, time.Minute) },
-		RunPlugins:   func(ctx context.Context) { runPlugins(ctx, d) },
+		Handler:     routes(d),
+		WarmOffline: func(ctx context.Context) { warmOffline(ctx, d) },
+		RunPlugins:  func(ctx context.Context) { runPlugins(ctx, d) },
 	}
 }
 
@@ -100,9 +93,6 @@ type routeDeps struct {
 	// transit looks up the bus, subway and train lines a hop can ride, and
 	// their tracks, from OpenStreetMap through Overpass (see transit.New).
 	transit transitFinder
-	// instagram posts the Instagram queue, kept in the settings folder, when
-	// each post's time comes.
-	instagram *instagram.Scheduler
 	// plugins is every plugin compiled into the backend (plugin.All).
 	plugins []plugin.Plugin
 }
@@ -110,10 +100,9 @@ type routeDeps struct {
 // newRouteDeps is what the routes are built from, with the offline copy in
 // the settings folder (none without a store).
 func newRouteDeps(extractor exif.Extractor, store *settings.Store, gh *github.Client) routeDeps {
-	dir, queue := "", ""
+	dir := ""
 	if store != nil {
 		dir = filepath.Join(store.Dir(), "offline")
-		queue = filepath.Join(store.Dir(), "instagram-queue.json")
 	}
 	kept := offline.New(dir, storage.GetThumbnail)
 	return routeDeps{
@@ -127,9 +116,6 @@ func newRouteDeps(extractor exif.Extractor, store *settings.Store, gh *github.Cl
 		route:      routing.New().Path,
 		transit:    transit.New(),
 		plugins:    plugin.All(),
-		instagram: &instagram.Scheduler{
-			Queue: instagram.NewQueue(queue), Tokens: store, API: instagram.NewClient(), Now: time.Now,
-		},
 	}
 }
 
@@ -161,7 +147,6 @@ func routes(d routeDeps) http.Handler {
 	registerDataRoutes(mux, d)
 	registerPublishRoutes(mux, d)
 	registerOfflineRoutes(mux, d)
-	registerInstagramRoutes(mux, d)
 	registerPluginRoutes(mux, d)
 	return mux
 }

@@ -1,40 +1,40 @@
 import { ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
-import { WeeksSelect, useCalendarWeeks } from "@/components/calendar-weeks";
-import { ErrorNote } from "@/components/error-note";
-import { AnchorOutline, GridAnchorControls, useGridAnchors } from "@/components/grid-anchor";
-import { InstagramFeedPreview } from "@/components/instagram-feed-preview";
-import { InstagramFocus } from "@/components/instagram-focus";
-import { PhotoPicker } from "@/components/instagram-photo-picker";
+import { WeeksSelect, useCalendarWeeks } from "#components/calendar-weeks";
+import { ErrorNote } from "#components/error-note";
+import { AnchorOutline, GridAnchorControls, useGridAnchors } from "#components/grid-anchor";
+import { InstagramFeedPreview } from "#components/instagram-feed-preview";
+import { InstagramFocus } from "#components/instagram-focus";
+import { PhotoPicker } from "#components/instagram-photo-picker";
 import {
   DrawerLayout,
   PhotoDrawer,
   PhotoDrawerToggle,
   usePhotoDrawer,
-} from "@/components/instagram-picker/photo-drawer";
-import { PhotoImage } from "@/components/instagram-picker/photo-image";
-import { DayPostBackdrop, DayPostMark, InstagramPosts } from "@/components/instagram-posts";
-import { ScheduleTabs } from "@/components/instagram-tabs";
+} from "#components/instagram-picker/photo-drawer";
+import { PhotoImage } from "#components/instagram-picker/photo-image";
+import { DayPostBackdrop, DayPostMark, InstagramPosts } from "#components/instagram-posts";
+import { ScheduleTabs } from "#components/instagram-tabs";
 import {
   MarkNotStoredButton,
   NotStoredDay,
   NotStoredDialog,
   useNotStored,
-} from "@/components/not-stored-post";
-import { PhotoFiles } from "@/components/photo-files";
-import { SectionTitle } from "@/components/section-title";
-import { Button } from "@/components/ui/button";
-import { useDropTarget } from "@/hooks/use-drop-target";
-import type { NotStoredPost } from "@/queries/not-stored";
-import type { SocialCalendar, SocialPhoto } from "@/queries/publish";
-import { useChangedPhotoFiles } from "@/stores/combined-data";
-import { useLocalEditsStore } from "@/stores/local-edits";
-import { calendarDays, dayFormat, longDayFormat } from "@/utils/calendar";
-import { isDraft, useUntitledDrafts } from "@/utils/drafts";
-import type { AnchorPlace } from "@/utils/grid-anchors";
-import { notStoredPath, withNotStoredDays } from "@/utils/not-stored";
-import { PUBLISH_DATE } from "@/utils/photo-fields";
-import { type DayPost, instagramPostsByDay } from "@/utils/social-post-days";
+} from "#components/not-stored-post";
+import { PhotoFiles } from "#components/photo-files";
+import { SectionTitle } from "#components/section-title";
+import { Button } from "#components/ui/button";
+import { useDropTarget } from "#hooks/use-drop-target";
+import type { NotStoredPost } from "#queries/not-stored";
+import type { SocialCalendar, SocialPhoto } from "#queries/publish";
+import { useChangedPhotoFiles } from "#stores/combined-data";
+import { useLocalEditsStore } from "#stores/local-edits";
+import { calendarDays, dayFormat, longDayFormat } from "#utils/calendar";
+import { isDraft, useUntitledDrafts } from "#utils/drafts";
+import type { AnchorPlace } from "#utils/grid-anchors";
+import { notStoredPath, withNotStoredDays } from "#utils/not-stored";
+import { PUBLISH_DATE } from "#utils/photo-fields";
+import { type DayPost, instagramPostsByDay } from "#utils/social-post-days";
 import {
   PHOTO_DRAG_TYPE,
   type Unsaved,
@@ -45,10 +45,10 @@ import {
   photosByDay,
   unsavedFromEdits,
   withoutUndecided,
-} from "@/utils/social-schedule";
-import { cn } from "@/utils/utils";
-import { isoDate, parseIsoDate } from "@shared/utils/dates";
-import { count } from "@shared/utils/words";
+} from "#utils/social-schedule";
+import { cn } from "#utils/utils";
+import { isoDate, parseIsoDate } from "@servenup/shared/utils/dates";
+import { count } from "@servenup/shared/utils/words";
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 

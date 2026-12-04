@@ -1,4 +1,4 @@
-import type { Photo } from "@shared/utils/photos";
+import type { Photo } from "#utils/photos";
 
 /** The orientations the **Orientation** filter picks between, as the URL names them. */
 export const ORIENTATIONS = ["horizontal", "vertical", "square"] as const;

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { FilterOption } from "@shared/utils/filter-options";
-import { searchAndSortGroups } from "@shared/utils/group-list";
+import type { FilterOption } from "#utils/filter-options";
+import { searchAndSortGroups } from "#utils/group-list";
 
 /** A tag choice with only its name, depth and count. */
 function tag(name: string, depth: number, count: number): FilterOption {

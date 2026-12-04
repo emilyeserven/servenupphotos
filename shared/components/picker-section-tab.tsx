@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
-import { TruncatedText } from "@shared/components/truncated-text";
-import { cn } from "@shared/utils/utils";
+import { TruncatedText } from "#components/truncated-text";
+import { cn } from "#utils/utils";
 
 /**
  * A section in a picker's left list, such as Cameras in **Gear & settings**: its name, with what

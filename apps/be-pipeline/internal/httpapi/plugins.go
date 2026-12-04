@@ -2,11 +2,16 @@ package httpapi
 
 import (
 	"context"
+	"encoding/json"
 	"log/slog"
+	"maps"
 	"net/http"
 	"path/filepath"
+	"time"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/storage"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/versions"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
@@ -88,9 +93,73 @@ func pluginServices(store *settings.Store, p plugin.Plugin) plugin.Services {
 			on, err := store.PluginOn(p.ID, p.OnByDefault)
 			return err == nil && on
 		},
-		Logger: slog.Default().With("plugin", p.ID),
-		Dir:    dir,
+		Logger:   slog.Default().With("plugin", p.ID),
+		Settings: pluginSettings{store: store, id: p.ID},
+		Photos:   pluginPhotos{store: store},
+		Dir:      dir,
 	}
+}
+
+// pluginSettings keeps one plugin's own settings in the settings file.
+type pluginSettings struct {
+	store *settings.Store
+	id    string
+}
+
+// Read fills into with the plugin's saved settings, if it has any.
+func (p pluginSettings) Read(into any) error {
+	raw, err := p.store.PluginSettings(p.id)
+	if err != nil || raw == nil {
+		return err
+	}
+	return json.Unmarshal(raw, into)
+}
+
+// Update fills into, lets edit change it, and saves it when edit says to.
+func (p pluginSettings) Update(into any, edit func() bool) error {
+	return p.store.UpdatePluginSettings(p.id, func(raw json.RawMessage) (json.RawMessage, bool, error) {
+		if raw != nil {
+			if err := json.Unmarshal(raw, into); err != nil {
+				return nil, false, err
+			}
+		}
+		if !edit() {
+			return nil, false, nil
+		}
+		next, err := json.Marshal(into)
+		return next, err == nil, err
+	})
+}
+
+// pluginPhotos is what plugins can do with the photos in R2, with the R2
+// settings from Settings.
+type pluginPhotos struct {
+	store *settings.Store
+}
+
+// CutOriginal cuts a part of a photo's original and puts it in R2 as a JPEG
+// (storage.CutOriginal).
+func (p pluginPhotos) CutOriginal(ctx context.Context, key, folder, name string, quality int, cut func(int, int) plugin.Cut) (plugin.Image, error) {
+	cfg, err := p.store.R2()
+	if err != nil {
+		return plugin.Image{}, err
+	}
+	area := func(w, h int) (versions.Part, int, int) {
+		c := cut(w, h)
+		return versions.Part{X: c.X, Y: c.Y, Width: c.Width, Height: c.Height}, c.OutWidth, c.OutHeight
+	}
+	img, err := storage.CutOriginal(ctx, cfg, key, folder, name, quality, area)
+	return plugin.Image{URL: img.URL, Key: img.Key, Width: img.Width, Height: img.Height}, err
+}
+
+// withPluginTimeouts is the backend's own relay timeouts with every plugin's
+// added, for GET /timeouts.
+func withPluginTimeouts(own map[string]time.Duration, plugins []plugin.Plugin) map[string]time.Duration {
+	all := maps.Clone(own)
+	for _, p := range plugins {
+		maps.Copy(all, p.Timeouts)
+	}
+	return all
 }
 
 // addPluginRoutes adds every plugin's own routes to mux, each answering 404

@@ -1,22 +1,22 @@
 import { ChevronRightIcon, FolderIcon } from "lucide-react";
-import { AlbumCounts } from "@/components/lightroom-albums/album-counts";
-import { AlbumTitle, StageSelect, Uncertain } from "@/components/lightroom-albums/album-parts";
-import { ParentSelect } from "@/components/lightroom-albums/parent-select";
-import { RemoveAlbumButton } from "@/components/lightroom-albums/remove-album";
-import { RemoveFolderButton } from "@/components/lightroom-albums/remove-folder";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { useLightroomAlbumsStore } from "@/stores/lightroom-albums";
+import { AlbumCounts } from "#components/lightroom-albums/album-counts";
+import { AlbumTitle, StageSelect, Uncertain } from "#components/lightroom-albums/album-parts";
+import { ParentSelect } from "#components/lightroom-albums/parent-select";
+import { RemoveAlbumButton } from "#components/lightroom-albums/remove-album";
+import { RemoveFolderButton } from "#components/lightroom-albums/remove-folder";
+import { Button } from "#components/ui/button";
+import { Textarea } from "#components/ui/textarea";
+import { useLightroomAlbumsStore } from "#stores/lightroom-albums";
 import {
   type LightroomAlbum,
   type LightroomFolder,
   type LightroomItem,
   allAlbums,
-} from "@/utils/lightroom-albums";
-import { folderPaths } from "@/utils/lightroom-tree";
-import { cn } from "@/utils/utils";
-import { EmptyNote } from "@shared/components/empty-note";
-import { count } from "@shared/utils/words";
+} from "#utils/lightroom-albums";
+import { folderPaths } from "#utils/lightroom-tree";
+import { cn } from "#utils/utils";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { count } from "@servenup/shared/utils/words";
 
 /** The path that opens and closes the No Parent group, which no real folder can have. */
 const NO_PARENT = "\u0000no-parent";

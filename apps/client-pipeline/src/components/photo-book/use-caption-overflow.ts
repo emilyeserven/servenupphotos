@@ -1,7 +1,7 @@
 import { type RefObject, useEffect, useState } from "react";
-import { useCaptionOverflowStore } from "@/stores/caption-overflow";
-import { type CaptionBox, captionOverflows, pastEdges } from "@/utils/caption-overflow";
-import { PAGE_SHEET_ATTRIBUTE } from "@shared/components/photo-book/page-sheet";
+import { useCaptionOverflowStore } from "#stores/caption-overflow";
+import { type CaptionBox, captionOverflows, pastEdges } from "#utils/caption-overflow";
+import { PAGE_SHEET_ATTRIBUTE } from "@servenup/shared/components/photo-book/page-sheet";
 
 /** The edges of the page sheet's printed area, inside its padding; none outside a sheet. */
 function printedArea(element: HTMLElement): { top: number; right: number; bottom: number } | null {

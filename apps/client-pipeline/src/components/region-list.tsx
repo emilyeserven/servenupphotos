@@ -1,15 +1,15 @@
 import { ChevronRightIcon } from "lucide-react";
 import { useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { InferredPlaceList } from "@/components/inferred-place-list";
-import { NewRegionButton } from "@/components/new-region-button";
-import { PlaceBulkBar } from "@/components/place-bulk-bar";
-import { PlacePhotoCount } from "@/components/place-gallery-link";
-import { PlaceGpsCell } from "@/components/place-gps-cell";
-import { RegionIcon, type RegionIconKind } from "@/components/region-icon";
-import { SearchBox } from "@/components/search-box";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ErrorNote } from "#components/error-note";
+import { InferredPlaceList } from "#components/inferred-place-list";
+import { NewRegionButton } from "#components/new-region-button";
+import { PlaceBulkBar } from "#components/place-bulk-bar";
+import { PlacePhotoCount } from "#components/place-gallery-link";
+import { PlaceGpsCell } from "#components/place-gps-cell";
+import { RegionIcon, type RegionIconKind } from "#components/region-icon";
+import { SearchBox } from "#components/search-box";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import {
   Table,
   TableBody,
@@ -17,20 +17,20 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { type PlacesResponse } from "@/queries/places";
-import type { CombinedPhoto } from "@/utils/group-photos";
-import type { LocationNames } from "@/utils/location-names";
+} from "#components/ui/table";
+import { type PlacesResponse } from "#queries/places";
+import type { CombinedPhoto } from "#utils/group-photos";
+import type { LocationNames } from "#utils/location-names";
 import {
   type RegionKind,
   type RegionNode,
   type RegionTreeRow,
   regionParentKeys,
   regionTreeRows,
-} from "@/utils/region-tree";
-import { cn } from "@/utils/utils";
-import { EmptyNote } from "@shared/components/empty-note";
-import { type Localization, type Place } from "@shared/utils/place-entries";
+} from "#utils/region-tree";
+import { cn } from "#utils/utils";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { type Localization, type Place } from "@servenup/shared/utils/place-entries";
 
 /** Everything the Places list shows, worked out from the place files and the photos. */
 export interface RegionListData {

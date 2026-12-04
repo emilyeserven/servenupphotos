@@ -1,10 +1,4 @@
-import {
-  type GraphConfig,
-  hasYStat,
-  type Measure,
-  SPLIT_TYPES,
-  statById,
-} from "@shared/utils/graph-data";
+import { type GraphConfig, hasYStat, type Measure, SPLIT_TYPES, statById } from "#utils/graph-data";
 
 /** The settings a graph's measure and its names are read from. */
 type MeasureGraph = Pick<GraphConfig, "type" | "x" | "y" | "split" | "measure">;

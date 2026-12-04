@@ -1,4 +1,4 @@
-import { entryId } from "@shared/utils/entry-ids";
+import { entryId } from "#utils/entry-ids";
 
 /** A place file: somewhere photos are taken, more exactly than a city, such as Gyeongbokgung Palace. */
 export interface Place {

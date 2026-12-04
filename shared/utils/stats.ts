@@ -1,5 +1,5 @@
-import { NO_STATE } from "@shared/utils/photo-filters";
-import type { Photo } from "@shared/utils/photos";
+import { NO_STATE } from "#utils/photo-filters";
+import type { Photo } from "#utils/photos";
 import {
   type Bucket,
   type GroupDef,
@@ -7,9 +7,9 @@ import {
   type StatGroup,
   tally,
   valueGroup,
-} from "@shared/utils/stat-groups";
-import { cameraOf, GEAR_GROUPS } from "@shared/utils/stats-gear";
-import { TIME_GROUPS } from "@shared/utils/stats-time";
+} from "#utils/stat-groups";
+import { cameraOf, GEAR_GROUPS } from "#utils/stats-gear";
+import { TIME_GROUPS } from "#utils/stats-time";
 
 /** A section of the Stats page, such as Gear, with how to make its groups. */
 export interface StatSection {

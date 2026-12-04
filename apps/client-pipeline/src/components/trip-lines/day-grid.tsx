@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { LinePreview } from "@/components/trip-lines/line-preview";
-import type { TripLine } from "@/queries/trip-lines";
-import type { TripDay } from "@/utils/trip-days";
-import { type DayFilter, useTripLinesSearch } from "@/utils/trip-lines-search";
-import { cn } from "@/utils/utils";
-import { EmptyNote } from "@shared/components/empty-note";
-import { weekdayDate } from "@shared/utils/dates";
-import { count } from "@shared/utils/words";
+import { LinePreview } from "#components/trip-lines/line-preview";
+import type { TripLine } from "#queries/trip-lines";
+import type { TripDay } from "#utils/trip-days";
+import { type DayFilter, useTripLinesSearch } from "#utils/trip-lines-search";
+import { cn } from "#utils/utils";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { weekdayDate } from "@servenup/shared/utils/dates";
+import { count } from "@servenup/shared/utils/words";
 
 /**
  * Whether a day's line is marked by hand, marked by hand but out of date with the day's photos,

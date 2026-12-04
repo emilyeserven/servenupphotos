@@ -6,7 +6,7 @@ import {
   definitiveAnchor,
   nameHolder,
   readAnchorFields,
-} from "@/utils/grid-anchors";
+} from "#utils/grid-anchors";
 
 /** Calendar photos a to j, one a day. */
 const byDay = new Map(

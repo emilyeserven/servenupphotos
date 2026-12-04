@@ -1,9 +1,9 @@
-import { type Overrides } from "@/queries/cameras";
-import { type CustomLens } from "@/queries/lenses";
-import { overrideChanges } from "@/utils/camera-overrides";
-import { canonicalJson } from "@/utils/combined";
-import { type LensChoice, lensChanged, withLensChoice } from "@/utils/custom-lens";
-import type { CombinedPhoto } from "@/utils/group-photos";
+import { type Overrides } from "#queries/cameras";
+import { type CustomLens } from "#queries/lenses";
+import { overrideChanges } from "#utils/camera-overrides";
+import { canonicalJson } from "#utils/combined";
+import { type LensChoice, lensChanged, withLensChoice } from "#utils/custom-lens";
+import type { CombinedPhoto } from "#utils/group-photos";
 
 /** What the Photo page's Camera overrides card and its Lens section change in a saved photo. */
 export interface LensEdit extends LensChoice {

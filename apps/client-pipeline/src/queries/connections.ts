@@ -4,9 +4,9 @@ import {
   type SettingsResponse,
   type SettingsSection,
   testSettings,
-} from "@/queries/settings";
+} from "#queries/settings";
 
-export const connectionQueryKey = (section?: SettingsSection) =>
+export const connectionQueryKey = (section?: string) =>
   section ? ["connection", section] : ["connection"];
 
 /**

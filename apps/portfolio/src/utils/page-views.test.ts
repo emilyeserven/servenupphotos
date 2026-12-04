@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { UMAMI_SCRIPT_ID } from "@/utils/page-views";
+import { UMAMI_SCRIPT_ID } from "#utils/page-views";
 
 /** The portfolio's index.html, which loads Umami's script. */
 const indexHtml = readFileSync(new URL("../../index.html", import.meta.url), "utf8");

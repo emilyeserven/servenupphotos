@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { spreadImageName, viewPageRange } from "@/utils/photo-book-spread-image";
+import { spreadImageName, viewPageRange } from "#utils/photo-book-spread-image";
 
 test("viewPageRange gives page 1 alone, then pairs, then the last page alone", () => {
   assert.deepEqual(viewPageRange(0, 12), { first: 1, last: 1 });

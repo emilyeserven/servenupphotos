@@ -6,46 +6,46 @@ import { type LngLatBounds, setWorkerUrl } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { type RefObject, useEffect, useRef, useState } from "react";
-import { FloatingHeader } from "@/components/floating-header";
+import { FloatingHeader } from "#components/floating-header";
 import {
   ClusterCloseButton,
   ClusterGrid,
   ClusterSheet,
   type OpenCluster,
-} from "@/components/map-cluster";
-import { MapControls } from "@/components/map-controls";
-import { type ClusterMarkerData, MapMarkerView } from "@/components/map-marker-view";
-import { MapPhotoSources } from "@/components/map-photo-sources";
-import { PhotoLightbox } from "@/components/photo-lightbox";
-import { PhotoLocation } from "@/components/photo-location";
-import { mapViewOf } from "@/components/view-on-map-link";
-import { isPhotoSource } from "@/utils/map-country-groups";
-import { clusterRadius, type MapDisplay, PIN_PIXELS, useMapDisplay } from "@/utils/map-display";
-import { fadeTo } from "@/utils/map-fade";
-import { photosInView } from "@/utils/map-grid-link";
-import { type MapMarker, markersInView, photosInCluster } from "@/utils/map-markers";
+} from "#components/map-cluster";
+import { MapControls } from "#components/map-controls";
+import { type ClusterMarkerData, MapMarkerView } from "#components/map-marker-view";
+import { MapPhotoSources } from "#components/map-photo-sources";
+import { PhotoLightbox } from "#components/photo-lightbox";
+import { PhotoLocation } from "#components/photo-location";
+import { mapViewOf } from "#components/view-on-map-link";
+import { isPhotoSource } from "#utils/map-country-groups";
+import { clusterRadius, type MapDisplay, PIN_PIXELS, useMapDisplay } from "#utils/map-display";
+import { fadeTo } from "#utils/map-fade";
+import { photosInView } from "#utils/map-grid-link";
+import { type MapMarker, markersInView, photosInCluster } from "#utils/map-markers";
 import {
   type MapPhotos,
   type PlacedPhoto,
   boundsOf,
   placedById,
   useMapPhotos,
-} from "@/utils/map-photos";
-import { parseMapView, type MapViewSearch, useMapViewInUrl } from "@/utils/map-view";
-import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/utils/shown-photo";
-import { useMediaQuery } from "@/utils/use-media-query";
-import { parseVisualFilters, type VisualSearch } from "@/utils/visual-filters";
-import { CoordinatesMenu } from "@shared/components/map-coordinates-menu";
-import { MAP_POPUP } from "@shared/components/map-popup";
-import { MAP_STYLES, useIsDark } from "@shared/utils/map-theme";
+} from "#utils/map-photos";
+import { parseMapView, type MapViewSearch, useMapViewInUrl } from "#utils/map-view";
+import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "#utils/shown-photo";
+import { useMediaQuery } from "#utils/use-media-query";
+import { parseVisualFilters, type VisualSearch } from "#utils/visual-filters";
+import { CoordinatesMenu } from "@servenup/shared/components/map-coordinates-menu";
+import { MAP_POPUP } from "@servenup/shared/components/map-popup";
+import { MAP_STYLES, useIsDark } from "@servenup/shared/utils/map-theme";
 import {
   LOCATION_KEYS,
   parseFilters,
   type PhotoFilters,
   withoutFilters,
-} from "@shared/utils/photo-filters";
-import type { Photo, PhotoImage } from "@shared/utils/photos";
-import { cn } from "@shared/utils/utils";
+} from "@servenup/shared/utils/photo-filters";
+import type { Photo, PhotoImage } from "@servenup/shared/utils/photos";
+import { cn } from "@servenup/shared/utils/utils";
 
 /**
  * The map's search: the shared filters, Visuals' filters, the open photo and where the map is

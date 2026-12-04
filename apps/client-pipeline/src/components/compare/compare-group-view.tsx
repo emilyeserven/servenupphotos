@@ -1,16 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeftIcon } from "lucide-react";
 import { useState } from "react";
-import { type CompareRead, ReadProblems } from "@/components/compare/compare-group-list";
-import { CompareLightbox } from "@/components/compare/compare-lightbox";
-import { ComparePhotoCard } from "@/components/compare/compare-photo-card";
-import { FinishComparing } from "@/components/compare/finish-comparing";
-import { ReadingNote } from "@/components/query-result";
-import { Button } from "@/components/ui/button";
-import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { type CompareGroup, photoNames, winnersOf } from "@/utils/compare-groups";
-import { cn } from "@/utils/utils";
-import { count } from "@shared/utils/words";
+import { type CompareRead, ReadProblems } from "#components/compare/compare-group-list";
+import { CompareLightbox } from "#components/compare/compare-lightbox";
+import { ComparePhotoCard } from "#components/compare/compare-photo-card";
+import { FinishComparing } from "#components/compare/finish-comparing";
+import { ReadingNote } from "#components/query-result";
+import { Button } from "#components/ui/button";
+import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { type CompareGroup, photoNames, winnersOf } from "#utils/compare-groups";
+import { cn } from "#utils/utils";
+import { count } from "@servenup/shared/utils/words";
 
 /** Columns for a group of two, or three for a larger one, so photos sit side by side. */
 function columns(n: number): string {

@@ -1,5 +1,5 @@
-import { exposureSeconds, type RangeKey } from "@shared/utils/camera-filters";
-import { clamp } from "@shared/utils/values";
+import { exposureSeconds, type RangeKey } from "#utils/camera-filters";
+import { clamp } from "#utils/values";
 
 /**
  * How wide a lens at the focal length sees, in degrees, across a full-frame (36mm wide) sensor:

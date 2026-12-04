@@ -1,22 +1,22 @@
 import { useState } from "react";
-import { AddAlbumButton } from "@/components/lightroom-albums/add-album";
-import { AlbumBoard } from "@/components/lightroom-albums/album-board";
-import { AlbumTree, FolderButtons } from "@/components/lightroom-albums/folder-tree";
-import { Segmented } from "@/components/lightroom-albums/segmented";
-import { SearchBox } from "@/components/search-box";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { type LightroomView, useLightroomAlbumsStore } from "@/stores/lightroom-albums";
+import { AddAlbumButton } from "#components/lightroom-albums/add-album";
+import { AlbumBoard } from "#components/lightroom-albums/album-board";
+import { AlbumTree, FolderButtons } from "#components/lightroom-albums/folder-tree";
+import { Segmented } from "#components/lightroom-albums/segmented";
+import { SearchBox } from "#components/search-box";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { type LightroomView, useLightroomAlbumsStore } from "#stores/lightroom-albums";
 import {
   LIGHTROOM_STAGES,
   type LightroomAlbum,
   type LightroomAlbumsFile,
   type LightroomStage,
   allAlbums,
-} from "@/utils/lightroom-albums";
-import { filterTree, matchesSearch } from "@/utils/lightroom-filter";
-import { cn } from "@/utils/utils";
-import { EmptyNote } from "@shared/components/empty-note";
-import { count } from "@shared/utils/words";
+} from "#utils/lightroom-albums";
+import { filterTree, matchesSearch } from "#utils/lightroom-filter";
+import { cn } from "#utils/utils";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { count } from "@servenup/shared/utils/words";
 
 /** Which albums the tree shows: every album, the ones without a stage, or the ones at one stage. */
 type StageFilter = "all" | "none" | LightroomStage;

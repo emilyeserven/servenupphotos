@@ -7,20 +7,20 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { type ReactNode, useState } from "react";
-import { QueryResult } from "@/components/query-result";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { QueryResult } from "#components/query-result";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import {
   CommitSuccess,
   FileDetails,
   invalidatePhotoReads,
   SaveButton,
   ScanPreviewBody,
-} from "@/components/update-data-shared";
-import type { FieldChange } from "@/queries/cameras";
-import type { ScannedPhotos } from "@/queries/data";
-import type { PendingSave } from "@/queries/scan-changes";
-import { count } from "@shared/utils/words";
+} from "#components/update-data-shared";
+import type { FieldChange } from "#queries/cameras";
+import type { ScannedPhotos } from "#queries/data";
+import type { PendingSave } from "#queries/scan-changes";
+import { count } from "@servenup/shared/utils/words";
 
 /** One file a field change previews, with the top-level fields it rewrites. */
 interface ChangedFile {

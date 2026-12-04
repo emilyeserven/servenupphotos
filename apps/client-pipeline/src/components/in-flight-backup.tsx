@@ -1,12 +1,12 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { DownloadIcon, HistoryIcon, UploadIcon } from "lucide-react";
 import { useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { type InFlightWork, type RestoreResult, parseWork, workCount } from "@/queries/backup";
-import { askFirst } from "@/stores/confirm";
-import { useInFlightBackupStore } from "@/stores/in-flight-backup";
-import { currentWork, downloadWork, restoreWork } from "@/utils/in-flight-work";
-import { count } from "@shared/utils/words";
+import { Button } from "#components/ui/button";
+import { type InFlightWork, type RestoreResult, parseWork, workCount } from "#queries/backup";
+import { askFirst } from "#stores/confirm";
+import { useInFlightBackupStore } from "#stores/in-flight-backup";
+import { currentWork, downloadWork, restoreWork } from "#utils/in-flight-work";
+import { count } from "@servenup/shared/utils/words";
 
 /** What a restore did, in a line. */
 function restoredLine(result: RestoreResult, edits: number): string {

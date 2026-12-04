@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
-import { TruncatedText } from "@shared/components/truncated-text";
-import { cn } from "@shared/utils/utils";
+import { TruncatedText } from "#components/truncated-text";
+import { cn } from "#utils/utils";
 
 /**
  * A row in a list of choices: a check while it's on, its

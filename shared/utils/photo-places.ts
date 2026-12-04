@@ -10,9 +10,9 @@ import {
   placeById,
   SCRIPT_DISPLAYS,
   type ScriptDisplay,
-} from "@shared/utils/localize";
-import { gpsDegreesText, photoGps } from "@shared/utils/photo-gps";
-import type { Photo, PhotoEntry } from "@shared/utils/photos";
+} from "#utils/localize";
+import { gpsDegreesText, photoGps } from "#utils/photo-gps";
+import type { Photo, PhotoEntry } from "#utils/photos";
 
 /** Where the photo was taken, written each way the menu's Script Display can choose. */
 export type LocalizedLocation = Record<ScriptDisplay, PhotoLocation>;

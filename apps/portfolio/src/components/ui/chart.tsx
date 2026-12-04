@@ -1,6 +1,6 @@
 import type * as React from "react";
 import * as RechartsPrimitive from "recharts";
-import { cn } from "@shared/utils/utils";
+import { cn } from "@servenup/shared/utils/utils";
 
 // Trimmed-down shadcn/ui chart: a responsive container that exposes each series' color as a
 // `--color-<key>` CSS variable, plus a tooltip styled like the rest of the UI.

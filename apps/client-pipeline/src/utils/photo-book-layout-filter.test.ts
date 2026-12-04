@@ -1,8 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { unitLayouts, unitsInLayout } from "@/utils/photo-book-layout-filter";
-import type { PhotoBook } from "@shared/utils/photo-book";
-import { addOtherPage, addPage, bookUnits, setLinkNext } from "@shared/utils/photo-book-order";
+import { unitLayouts, unitsInLayout } from "#utils/photo-book-layout-filter";
+import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import {
+  addOtherPage,
+  addPage,
+  bookUnits,
+  setLinkNext,
+} from "@servenup/shared/utils/photo-book-order";
 
 /** A book with a full page, a spread of a pair-left and a full page, and an other page. */
 const book = (): PhotoBook => {

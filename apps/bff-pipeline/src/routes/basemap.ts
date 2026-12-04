@@ -1,5 +1,5 @@
 import type { FastifyPluginAsync } from "fastify";
-import { env } from "../env.js";
+import { env } from "#env";
 
 /**
  * `GET /api/basemap`: the CARTO API key the pages fetch basemap tiles with, such as under the Trip

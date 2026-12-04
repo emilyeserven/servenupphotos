@@ -1,10 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { TriangleAlertIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { useTagPaste } from "@/components/pasted-tags";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Combobox, type ComboboxOption } from "@/components/ui/combobox";
+import { ErrorNote } from "#components/error-note";
+import { useTagPaste } from "#components/pasted-tags";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Combobox, type ComboboxOption } from "#components/ui/combobox";
 import {
   type Group,
   type GroupKind,
@@ -18,10 +18,10 @@ import {
   groupName,
   organizeQuery,
   withNewGroup,
-} from "@/queries/organize";
-import { photosInFlightQuery } from "@/queries/photos";
-import { validateGroupName } from "@/utils/group-name";
-import { groupId } from "@shared/utils/entry-ids";
+} from "#queries/organize";
+import { photosInFlightQuery } from "#queries/photos";
+import { validateGroupName } from "#utils/group-name";
+import { groupId } from "@servenup/shared/utils/entry-ids";
 
 /** Where an album sits, such as “In Asia › Korea”, or undefined for a top-level one. */
 function albumPlace(albums: Group[], album: Group, lead = "In"): string | undefined {

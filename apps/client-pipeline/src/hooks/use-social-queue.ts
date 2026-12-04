@@ -1,17 +1,17 @@
 import { useMemo, useState } from "react";
-import { notStoredPosts } from "@/queries/not-stored";
-import type { SocialCalendar } from "@/queries/publish";
-import { useChangedPhotoFiles, useCombinedData } from "@/stores/combined-data";
-import { useLocalEditsStore } from "@/stores/local-edits";
-import { instagramPostsByDay } from "@/utils/social-post-days";
+import { notStoredPosts } from "#queries/not-stored";
+import type { SocialCalendar } from "#queries/publish";
+import { useChangedPhotoFiles, useCombinedData } from "#stores/combined-data";
+import { useLocalEditsStore } from "#stores/local-edits";
+import { instagramPostsByDay } from "#utils/social-post-days";
 import {
   type SocialQueue,
   scheduledDaysFrom,
   socialQueue,
   withPostDays,
-} from "@/utils/social-queue";
-import { photosByDay, unsavedFromEdits, withoutUndecided } from "@/utils/social-schedule";
-import { isoDate } from "@shared/utils/dates";
+} from "#utils/social-queue";
+import { photosByDay, unsavedFromEdits, withoutUndecided } from "#utils/social-schedule";
+import { isoDate } from "@servenup/shared/utils/dates";
 
 /**
  * The Instagram queue from today as the Instagram page has it: without Undecided photos, with the

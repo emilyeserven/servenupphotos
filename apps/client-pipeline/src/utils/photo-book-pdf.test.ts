@@ -9,7 +9,7 @@ import {
   pdfFile,
   printSize,
   spreadSheets,
-} from "@/utils/photo-book-pdf";
+} from "#utils/photo-book-pdf";
 
 test("the page size is written in the book's own unit, BookWright's large landscape when none is set", () => {
   assert.deepEqual(printSize({ size: { width: 210, height: 297, unit: "mm" } }), {

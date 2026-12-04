@@ -1,12 +1,12 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { Button } from "@/components/ui/button";
-import { createGroupMutation, organizeQuery, withNewGroup } from "@/queries/organize";
-import { photosInFlightQuery } from "@/queries/photos";
-import { toggled } from "@/utils/bulk-tags";
-import { type TagDefinition, type TagToMake, tagsToMake } from "@/utils/tag-prompt";
-import { count } from "@shared/utils/words";
+import { ErrorNote } from "#components/error-note";
+import { Button } from "#components/ui/button";
+import { createGroupMutation, organizeQuery, withNewGroup } from "#queries/organize";
+import { photosInFlightQuery } from "#queries/photos";
+import { toggled } from "#utils/bulk-tags";
+import { type TagDefinition, type TagToMake, tagsToMake } from "#utils/tag-prompt";
+import { count } from "@servenup/shared/utils/words";
 
 interface NewTagsProps {
   /** The new tags' IDs, in lowercase kebab-case. */

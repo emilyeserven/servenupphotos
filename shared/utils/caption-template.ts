@@ -1,5 +1,5 @@
-import { BETWEEN, type Localization, type Place, savedPlaces } from "@shared/utils/place-entries";
-import { placePhrase } from "@shared/utils/place-joins";
+import { BETWEEN, type Localization, type Place, savedPlaces } from "#utils/place-entries";
+import { placePhrase } from "#utils/place-joins";
 
 /** The places, localizations, albums, tags and genres a caption names, from the combined lists. */
 export interface CaptionLists {

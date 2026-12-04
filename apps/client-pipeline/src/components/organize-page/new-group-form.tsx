@@ -1,22 +1,22 @@
 import { useForm } from "@tanstack/react-form";
 import { useMutation } from "@tanstack/react-query";
 import type { ReactNode } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { HideOnPortfolioCheckbox } from "@/components/hide-on-portfolio-checkbox";
-import { GroupCombobox } from "@/components/photo-groups-card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Spinner } from "@/components/ui/spinner";
+import { ErrorNote } from "#components/error-note";
+import { HideOnPortfolioCheckbox } from "#components/hide-on-portfolio-checkbox";
+import { GroupCombobox } from "#components/photo-groups-card";
+import { Button } from "#components/ui/button";
+import { Input } from "#components/ui/input";
+import { Spinner } from "#components/ui/spinner";
 import {
   GROUP_KINDS,
   type GroupKind,
   type OrganizeResponse,
   createGroupMutation,
   groupName,
-} from "@/queries/organize";
-import type { PublishResult } from "@/queries/photos";
-import { validateGroupName } from "@/utils/group-name";
-import { groupId } from "@shared/utils/entry-ids";
+} from "#queries/organize";
+import type { PublishResult } from "#queries/photos";
+import { validateGroupName } from "#utils/group-name";
+import { groupId } from "@servenup/shared/utils/entry-ids";
 
 /** The form that saves a new album, tag or genre: its name, description, parent and, for an album, whether it's hidden. */
 export function NewGroupForm({

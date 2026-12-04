@@ -1,7 +1,7 @@
-import type { ComboboxOption } from "@/components/ui/combobox";
-import type { CombinedPhoto } from "@/utils/group-photos";
-import { entryId } from "@shared/utils/entry-ids";
-import { type Place } from "@shared/utils/place-entries";
+import type { ComboboxOption } from "#components/ui/combobox";
+import type { CombinedPhoto } from "#utils/group-photos";
+import { entryId } from "@servenup/shared/utils/entry-ids";
+import { type Place } from "@servenup/shared/utils/place-entries";
 
 /**
  * A place name written on two or more photos (their old free-text place name) that isn't a saved

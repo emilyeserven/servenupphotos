@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { captionLists, captionValues } from "@shared/utils/caption-template";
+import { captionLists, captionValues } from "#utils/caption-template";
 
 /** The combined lists with these albums, and a place, at one ref. */
 function lists(albums: unknown[]) {

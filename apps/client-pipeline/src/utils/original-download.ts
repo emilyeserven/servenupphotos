@@ -1,4 +1,4 @@
-import { isObject, textOf } from "@shared/utils/values";
+import { isObject, textOf } from "@servenup/shared/utils/values";
 
 /**
  * Where a photo's original JPEG downloads from, by its photo JSON: the pipeline's own route, which

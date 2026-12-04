@@ -2,10 +2,10 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { type Plugin, runnerImport } from "vite";
-import { count } from "../../../shared/utils/words.ts";
-import { previewPage, SITE_NAME, SITE_URL } from "../photo-previews.ts";
-import type { MapPage } from "../src/utils/map-pages.ts";
-import { frameOf, IMAGE } from "../src/utils/map-preview-view.ts";
+import { previewPage, SITE_NAME, SITE_URL } from "#photo-previews";
+import type { MapPage } from "#utils/map-pages.ts";
+import { frameOf, IMAGE } from "#utils/map-preview-view.ts";
+import { count } from "@servenup/shared/utils/words.ts";
 import { markersOf, type Pin } from "./pins.ts";
 import { renderPreview, type TileSource, tileUrl } from "./render.ts";
 
@@ -111,18 +111,14 @@ function pageHtml(html: string, page: MapPage): string {
 /** The map pages, read through Vite so the app's imports work. */
 async function loadPages() {
   const src = path.join(ROOT, "src");
-  const { module } = await runnerImport<typeof import("../src/utils/map-pages.ts")>(
-    path.join(src, "lib/map-pages.ts"),
+  const { module } = await runnerImport<typeof import("#utils/map-pages.ts")>(
+    path.join(src, "utils/map-pages.ts"),
     {
       configFile: false,
       root: ROOT,
       logLevel: "error",
       resolve: {
-        alias: {
-          "@": src,
-          "@shared": path.join(ROOT, "../../shared"),
-          "@data": path.join(src, "data"),
-        },
+        alias: { "@servenup/photo-data": path.join(src, "data") },
       },
     },
   );

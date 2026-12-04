@@ -1,8 +1,8 @@
-import type { SocialPhoto } from "@/queries/publish";
-import { CREATE_DATE } from "@/utils/photo-fields";
-import { customOr } from "@/utils/social-focus";
-import { type Unsaved, currentData, dateOf } from "@/utils/social-schedule";
-import { isObject } from "@shared/utils/values";
+import type { SocialPhoto } from "#queries/publish";
+import { CREATE_DATE } from "#utils/photo-fields";
+import { customOr } from "#utils/social-focus";
+import { type Unsaved, currentData, dateOf } from "#utils/social-schedule";
+import { isObject } from "@servenup/shared/utils/values";
 
 /** How many photos taken before the last scheduled one the picker suggests. */
 const BEFORE_COUNT = 3;

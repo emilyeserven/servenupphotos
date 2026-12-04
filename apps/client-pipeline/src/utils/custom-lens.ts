@@ -1,6 +1,6 @@
-import type { CustomLens } from "@/queries/lenses";
-import type { CombinedPhoto } from "@/utils/group-photos";
-import { CUSTOM_LENS } from "@/utils/photo-fields";
+import type { CustomLens } from "#queries/lenses";
+import type { CombinedPhoto } from "#utils/group-photos";
+import { CUSTOM_LENS } from "#utils/photo-fields";
 
 /** The ID of the custom lens chosen for photo, or null when it has none. */
 export function chosenLens(photo: CombinedPhoto): string | null {

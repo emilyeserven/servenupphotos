@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CompareGroupList } from "@/components/compare/compare-group-list";
-import { CompareGroupView } from "@/components/compare/compare-group-view";
-import { Page } from "@/components/page";
-import { useCompareGroups } from "@/hooks/use-compare-groups";
+import { CompareGroupList } from "#components/compare/compare-group-list";
+import { CompareGroupView } from "#components/compare/compare-group-view";
+import { Page } from "#components/page";
+import { useCompareGroups } from "#hooks/use-compare-groups";
 
 interface CompareSearch {
   /** The compare group shown head-to-head; every group is listed when left out. */

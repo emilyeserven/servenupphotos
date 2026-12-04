@@ -1,4 +1,4 @@
-import type { Photo } from "@shared/utils/photos";
+import type { Photo } from "#utils/photos";
 
 /** The kinds of camera the Cameras list draws a little picture of. */
 export type CameraKind = "dslr" | "mirrorless" | "compact" | "phone";

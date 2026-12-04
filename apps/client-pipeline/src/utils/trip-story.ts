@@ -1,6 +1,6 @@
-import type { StoryPhoto, TripStory } from "@/queries/trip-stories";
-import { storyId } from "@/queries/trip-stories";
-import type { LoosePhoto, TripDay } from "@/utils/trip-days";
+import type { StoryPhoto, TripStory } from "#queries/trip-stories";
+import { storyId } from "#queries/trip-stories";
+import type { LoosePhoto, TripDay } from "#utils/trip-days";
 
 /** Where a photo's text goes on the Trip page. */
 export type TextSide = "caption" | "left" | "right";

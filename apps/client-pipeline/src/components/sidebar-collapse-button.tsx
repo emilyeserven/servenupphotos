@@ -4,7 +4,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@/components/ui/sidebar";
+} from "#components/ui/sidebar";
 
 /**
  * The button at the bottom of the sidebar that collapses it to a rail of icons and expands it again.

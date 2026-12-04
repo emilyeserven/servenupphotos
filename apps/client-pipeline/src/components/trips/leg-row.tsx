@@ -1,13 +1,13 @@
 import { X } from "lucide-react";
-import { LegEndField } from "@/components/trips/leg-end";
-import { LegRoute } from "@/components/trips/leg-route";
-import { Button } from "@/components/ui/button";
-import type { Spot } from "@/queries/transit";
-import type { LegMode, TripLeg } from "@/queries/trips";
-import type { TripDay } from "@/utils/trip-days";
-import { dayPhotos, endPhoto, endPosition, endSpot, withLegEnd } from "@/utils/trip-legs";
-import { distanceKm } from "@shared/utils/distance";
-import { SELECT_CLASS } from "@shared/utils/segmented-control";
+import { LegEndField } from "#components/trips/leg-end";
+import { LegRoute } from "#components/trips/leg-route";
+import { Button } from "#components/ui/button";
+import type { Spot } from "#queries/transit";
+import type { LegMode, TripLeg } from "#queries/trips";
+import type { TripDay } from "#utils/trip-days";
+import { dayPhotos, endPhoto, endPosition, endSpot, withLegEnd } from "#utils/trip-legs";
+import { distanceKm } from "@servenup/shared/utils/distance";
+import { SELECT_CLASS } from "@servenup/shared/utils/segmented-control";
 
 /** The ways a leg can be travelled, as the menu lists them. */
 const LEG_MODES: { mode: LegMode; label: string }[] = [

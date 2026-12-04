@@ -1,5 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
-import { post, put, requestJson } from "@/queries/request";
+import { post, put, requestJson } from "#queries/request";
 
 /** All the client ever learns about a stored secret. */
 export interface SecretStatus {
@@ -23,10 +23,6 @@ export interface SettingsResponse {
     /** Whether Commit puts untitled photos in ALLPHOTOS.json too; false keeps them as drafts. */
     includeUntitled: boolean;
   };
-  /** The access token the Instagram queue posts with, from the Meta App Dashboard. */
-  instagram: {
-    token: SecretStatus;
-  };
 }
 
 export type SettingsSection = keyof SettingsResponse;
@@ -41,11 +37,6 @@ export function r2IsSetUp(r2: SettingsResponse["r2"]): boolean {
 /** Whether Settings has the GitHub repository and token the photo data needs. */
 export function githubIsSetUp(settings: SettingsResponse | undefined): boolean {
   return Boolean(settings?.github.repo && settings.github.token.set);
-}
-
-/** Whether Settings has an Instagram token, so the Instagram queue can post. */
-export function instagramIsSetUp(settings: SettingsResponse | undefined): boolean {
-  return Boolean(settings?.instagram.token.set);
 }
 
 /** The data folder from Settings, as the backend cleans it, defaulting to the portfolio's. */

@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { LanguagesIcon } from "lucide-react";
 import { useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { FIELDS, type Fields, savedFields } from "@/components/localization-row";
-import { Button } from "@/components/ui/button";
+import { ErrorNote } from "#components/error-note";
+import { FIELDS, type Fields, savedFields } from "#components/localization-row";
+import { Button } from "#components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -12,11 +12,11 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Spinner } from "@/components/ui/spinner";
-import { cacheSavedEntry, saveLocalizationMutation } from "@/queries/places";
-import { localizationId, type Place } from "@shared/utils/place-entries";
+} from "#components/ui/dialog";
+import { Input } from "#components/ui/input";
+import { Spinner } from "#components/ui/spinner";
+import { cacheSavedEntry, saveLocalizationMutation } from "#queries/places";
+import { localizationId, type Place } from "@servenup/shared/utils/place-entries";
 
 /**
  * A button that opens a dialog to write how the place is written and said where it is, saved as

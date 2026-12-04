@@ -1,12 +1,12 @@
-import { BookPhoto } from "@/components/book-viewer/book-photo";
-import type { PublishedLook } from "@/utils/published-book-look";
-import { PrintedCaption } from "@shared/components/photo-book/caption-lines";
-import { PageLayout } from "@shared/components/photo-book/page-layout";
-import type { PageParts } from "@shared/components/photo-book/page-parts";
-import { PageSheet } from "@shared/components/photo-book/page-sheet";
-import { PrintedText, TextLayout } from "@shared/components/photo-book/text-layout";
-import { type BookPage, type PageSide, pageAspect } from "@shared/utils/photo-book";
-import { textOf } from "@shared/utils/values";
+import { BookPhoto } from "#components/book-viewer/book-photo";
+import type { PublishedLook } from "#utils/published-book-look";
+import { PrintedCaption } from "@servenup/shared/components/photo-book/caption-lines";
+import { PageLayout } from "@servenup/shared/components/photo-book/page-layout";
+import type { PageParts } from "@servenup/shared/components/photo-book/page-parts";
+import { PageSheet } from "@servenup/shared/components/photo-book/page-sheet";
+import { PrintedText, TextLayout } from "@servenup/shared/components/photo-book/text-layout";
+import { type BookPage, type PageSide, pageAspect } from "@servenup/shared/utils/photo-book";
+import { textOf } from "@servenup/shared/utils/values";
 
 /** The page's title as printed, bold capitals over its top photo; nothing for a page without one. */
 function PrintedTitle({ page, look }: { page: BookPage; look: PublishedLook }) {

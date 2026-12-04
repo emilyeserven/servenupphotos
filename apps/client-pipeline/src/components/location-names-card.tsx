@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { FieldChangesCard } from "@/components/field-changes-card";
-import { applyLocationNamesMutation, locationNamesPreviewQuery } from "@/queries/data";
-import { placesQuery } from "@/queries/places";
-import { count } from "@shared/utils/words";
+import { FieldChangesCard } from "#components/field-changes-card";
+import { applyLocationNamesMutation, locationNamesPreviewQuery } from "#queries/data";
+import { placesQuery } from "#queries/places";
+import { count } from "@servenup/shared/utils/words";
 
 /** Writes every country, state and city that's another name of one as the name that wins over it. */
 export function LocationNamesCard() {

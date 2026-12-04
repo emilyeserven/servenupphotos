@@ -1,7 +1,7 @@
 import { DownloadIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import type { CombinedPhoto } from "@/utils/group-photos";
-import { originalHref } from "@/utils/original-download";
+import { Button } from "#components/ui/button";
+import type { CombinedPhoto } from "#utils/group-photos";
+import { originalHref } from "#utils/original-download";
 
 /**
  * A small button that downloads the photo's original JPEG from R2, named after the photo, to send

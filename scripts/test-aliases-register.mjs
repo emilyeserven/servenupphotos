@@ -1,7 +1,7 @@
-// Lets `node --test` run the apps' TypeScript files that import with the `@/`, `@shared/` and
-// `@data/` path aliases (Vite and tsc resolve them; Node doesn't). Loaded with `--import` from each app's
-// `test` script, which runs in the app's folder. `@/` is the app's own `src`; `@shared/` is
-// shared/ and `@data/` the committed photo data, whichever package is testing.
+// Lets `node --test` run the repository's TypeScript files, whose imports leave out the file's ending
+// (`#utils/photos`, `@servenup/shared/utils/values`) and import JSON without an import attribute, as
+// Vite and tsc allow; see test-aliases-hooks.mjs. Loaded with `--import` from each package's `test`
+// script.
 import { register } from "node:module";
 
-register("./test-aliases-hooks.mjs", import.meta.url, { data: { cwd: process.cwd() } });
+register("./test-aliases-hooks.mjs", import.meta.url);

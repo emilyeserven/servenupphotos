@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { CombinedData, InFlightRead } from "@/queries/photos";
-import type { SocialCalendarRead } from "@/queries/publish";
+import type { CombinedData, InFlightRead } from "#queries/photos";
+import type { SocialCalendarRead } from "#queries/publish";
 import {
   type CombinedView,
   allPhotosCheck,
@@ -9,8 +9,8 @@ import {
   entryJson,
   withBaseAllPhotos,
   withCombined,
-} from "@/utils/combined";
-import { GROUP_KINDS, byKind } from "@/utils/data-kinds";
+} from "#utils/combined";
+import { GROUP_KINDS, byKind } from "#utils/data-kinds";
 
 test("writes equal data the same whatever its key order", () => {
   assert.equal(

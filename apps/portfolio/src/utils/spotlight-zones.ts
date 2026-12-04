@@ -1,6 +1,6 @@
-import { photos } from "@shared/utils/all-photos";
-import { albumAndSubAlbums, albums, type Group } from "@shared/utils/groups";
-import type { Photo, PhotoImage, ZoneFocus } from "@shared/utils/photos";
+import { photos } from "@servenup/shared/utils/all-photos";
+import { albumAndSubAlbums, albums, type Group } from "@servenup/shared/utils/groups";
+import type { Photo, PhotoImage, ZoneFocus } from "@servenup/shared/utils/photos";
 
 /** A photo with resized versions in R2, which is all a spotlight zone can show. */
 export type ImagePhoto = Photo & { image: PhotoImage };

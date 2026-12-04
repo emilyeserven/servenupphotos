@@ -56,10 +56,6 @@ func main() {
 	// the Undecided queue and drafts can be looked through offline.
 	go pipeline.WarmOffline(ctx)
 
-	// Post the Instagram queue's posts when their time comes, and any that
-	// came while the backend was off.
-	go pipeline.RunInstagram(ctx)
-
 	// Start each plugin's background work; each checks its own switch.
 	go pipeline.RunPlugins(ctx)
 

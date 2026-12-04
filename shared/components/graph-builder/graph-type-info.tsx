@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { type GraphType, seriesColor } from "@shared/utils/graph-data";
-import type { Fit, TypeFit } from "@shared/utils/graph-suggest";
+import { type GraphType, seriesColor } from "#utils/graph-data";
+import type { Fit, TypeFit } from "#utils/graph-suggest";
 
 /** What a graph type is for: the data it suits best. */
 interface TypeNote {

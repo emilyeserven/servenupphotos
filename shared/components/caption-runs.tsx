@@ -1,4 +1,4 @@
-import { captionLines, lineClass, runClass } from "@shared/utils/caption-styles";
+import { captionLines, lineClass, runClass } from "#utils/caption-styles";
 
 /**
  * A caption's text drawn with its style marks, line by line: `<small>` stretches at 80% of the size

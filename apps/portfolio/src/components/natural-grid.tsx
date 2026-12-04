@@ -5,11 +5,11 @@ import {
   ratioOf,
   type RowSizes,
   type Shaped,
-} from "@/utils/natural-rows";
-import { orderedRows } from "@/utils/ordered-rows";
-import type { PhotoImage } from "@shared/utils/photos";
-import { useSize } from "@shared/utils/use-size";
-import { cn } from "@shared/utils/utils";
+} from "#utils/natural-rows";
+import { orderedRows } from "#utils/ordered-rows";
+import type { PhotoImage } from "@servenup/shared/utils/photos";
+import { useSize } from "@servenup/shared/utils/use-size";
+import { cn } from "@servenup/shared/utils/utils";
 
 /** How wide the grid is taken to be before it's measured. */
 const UNMEASURED_WIDTH = 1200;

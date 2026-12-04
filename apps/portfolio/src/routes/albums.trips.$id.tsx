@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
-import { PhotoLightbox } from "@/components/photo-lightbox";
-import { SiteHomeLink } from "@/components/site-home-link";
-import { TripStory } from "@/components/trip-story";
-import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/utils/shown-photo";
-import { newestWithImages } from "@/utils/spotlight-zones";
+import { PhotoLightbox } from "#components/photo-lightbox";
+import { SiteHomeLink } from "#components/site-home-link";
+import { TripStory } from "#components/trip-story";
+import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "#utils/shown-photo";
+import { newestWithImages } from "#utils/spotlight-zones";
 import {
   pageDates,
   pageTexts,
@@ -13,9 +13,9 @@ import {
   storyDays,
   type TripPage,
   tripPages,
-} from "@/utils/trip-pages";
-import { photos } from "@shared/utils/all-photos";
-import { count } from "@shared/utils/words";
+} from "#utils/trip-pages";
+import { photos } from "@servenup/shared/utils/all-photos";
+import { count } from "@servenup/shared/utils/words";
 
 export const Route = createFileRoute("/albums/trips/$id")({
   validateSearch: (search: Record<string, unknown>): ShownPhotoSearch => parseShownPhoto(search),

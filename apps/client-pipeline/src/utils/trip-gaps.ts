@@ -8,14 +8,14 @@ import type {
   TripVisit,
   TransitLike,
   ViaBy,
-} from "@/queries/trip-lines";
-import type { TripLegRide } from "@/queries/trips";
-import { breakEndsOf, breakSpots } from "@/utils/break-ends";
-import { legLinesOf, withLegLines } from "@/utils/hop-legs";
-import { walkPathsOf, walkViasOf, withStationWalks } from "@/utils/station-walks";
-import { cutAtStopWays, cutGap } from "@/utils/stop-ways";
-import { legLikesOf, withLegLikes } from "@/utils/transit-like";
-import { groupsOf, splitAtGroups, withNames } from "@/utils/trip-groups";
+} from "#queries/trip-lines";
+import type { TripLegRide } from "#queries/trips";
+import { breakEndsOf, breakSpots } from "#utils/break-ends";
+import { legLinesOf, withLegLines } from "#utils/hop-legs";
+import { walkPathsOf, walkViasOf, withStationWalks } from "#utils/station-walks";
+import { cutAtStopWays, cutGap } from "#utils/stop-ways";
+import { legLikesOf, withLegLikes } from "#utils/transit-like";
+import { groupsOf, splitAtGroups, withNames } from "#utils/trip-groups";
 
 /**
  * What happened between two photos taken one after the other: kept walking, a break (the line

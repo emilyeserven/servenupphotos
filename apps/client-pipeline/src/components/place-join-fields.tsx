@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { FieldLabel } from "@/components/field-label";
-import { cn } from "@/utils/utils";
-import type { Place } from "@shared/utils/place-entries";
-import { JOIN_WORDS, chainPhrase, childJoin, joinLabel } from "@shared/utils/place-joins";
+import { FieldLabel } from "#components/field-label";
+import { cn } from "#utils/utils";
+import type { Place } from "@servenup/shared/utils/place-entries";
+import { JOIN_WORDS, chainPhrase, childJoin, joinLabel } from "@servenup/shared/utils/place-joins";
 
 const SELECT = cn(
   "border-input dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm shadow-xs",

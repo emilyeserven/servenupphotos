@@ -6,7 +6,7 @@ import {
   fitScale,
   tidyEntrySizes,
   withEntrySize,
-} from "@shared/utils/photo-book-entry-sizes";
+} from "#utils/photo-book-entry-sizes";
 
 test("an entry's own size is 100 until set, from 50 to 100 in steps of 5", () => {
   assert.equal(entrySize({}, "city:Hagi"), 100);

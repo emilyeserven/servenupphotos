@@ -1,5 +1,5 @@
-import { isMapLoading } from "@/queries/errors";
-import { type JsonResponse, requestJsonResponse } from "@/queries/request";
+import { isMapLoading } from "#queries/errors";
+import { type JsonResponse, requestJsonResponse } from "#queries/request";
 
 /** How many items an answer has, when it's a list, for the log. */
 function sizeOf(answer: unknown): string {

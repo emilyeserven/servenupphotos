@@ -1,9 +1,9 @@
 import { type ImgHTMLAttributes, type ReactNode } from "react";
-import { BlurPlaceholder, FadeInImage } from "@/components/blur-up-image";
-import { ColorBar } from "@/components/color-bar";
-import { NaturalGrid, NaturalRows } from "@/components/natural-grid";
-import { PhotoComment } from "@/components/photo-comment";
-import { PhotoLocation } from "@/components/photo-location";
+import { BlurPlaceholder, FadeInImage } from "#components/blur-up-image";
+import { ColorBar } from "#components/color-bar";
+import { NaturalGrid, NaturalRows } from "#components/natural-grid";
+import { PhotoComment } from "#components/photo-comment";
+import { PhotoLocation } from "#components/photo-location";
 import {
   type GridSize,
   NATURAL_ROW_SIZES,
@@ -11,10 +11,10 @@ import {
   SQUARE_COLUMNS,
   SQUARE_TILE_SIZES,
   squareSize,
-} from "@/utils/grid-size";
-import { type NaturalRow, ratioOf, rowHeightOf, type RowSizes } from "@/utils/natural-rows";
-import type { Photo, PhotoImage } from "@shared/utils/photos";
-import { cn } from "@shared/utils/utils";
+} from "#utils/grid-size";
+import { type NaturalRow, ratioOf, rowHeightOf, type RowSizes } from "#utils/natural-rows";
+import type { Photo, PhotoImage } from "@servenup/shared/utils/photos";
+import { cn } from "@servenup/shared/utils/utils";
 
 /** A photo with resized versions in R2, which is all a tile can show. */
 export type ImagePhoto = Photo & { image: PhotoImage };

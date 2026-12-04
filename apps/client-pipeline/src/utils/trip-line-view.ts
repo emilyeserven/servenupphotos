@@ -1,7 +1,7 @@
-import type { EditorView, LineMode } from "@/components/trip-lines/editor-actions";
-import type { TripLine, TripPoint, TripVisit } from "@/queries/trip-lines";
-import { draftOf, type GapDraft, walkingDraft, withStops } from "@/utils/trip-gaps";
-import { keptStops, lineStops, onlyStopsChanged } from "@/utils/trip-stops-kept";
+import type { EditorView, LineMode } from "#components/trip-lines/editor-actions";
+import type { TripLine, TripPoint, TripVisit } from "#queries/trip-lines";
+import { draftOf, type GapDraft, walkingDraft, withStops } from "#utils/trip-gaps";
+import { keptStops, lineStops, onlyStopsChanged } from "#utils/trip-stops-kept";
 
 /** What a view is switched from when the line switch picks another kind of line. */
 export interface ModeFrom {

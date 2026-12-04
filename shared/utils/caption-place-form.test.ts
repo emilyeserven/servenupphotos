@@ -10,8 +10,8 @@ import {
   filledLines,
   withCondition,
   withPlaceholder,
-} from "@shared/utils/caption-place-form";
-import { captionValues } from "@shared/utils/caption-template";
+} from "#utils/caption-place-form";
+import { captionValues } from "#utils/caption-template";
 
 const lists = {
   places: [],

@@ -9,6 +9,7 @@
 
 /* Code shared with the portfolio, such as the Grid filters the Gallery shows too. */
 @source "../../../shared";
+@source "../../../plugins";
 
 @custom-variant dark (&:is(.dark *));
 

@@ -1,10 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { QueryResult } from "@/components/query-result";
-import { ReadProgressView } from "@/components/read-progress";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ErrorNote } from "#components/error-note";
+import { QueryResult } from "#components/query-result";
+import { ReadProgressView } from "#components/read-progress";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import {
   CommitSuccess,
   FileDetails,
@@ -12,15 +12,15 @@ import {
   OptionCheckbox,
   SaveButton,
   ScanPreviewBody,
-} from "@/components/update-data-shared";
+} from "#components/update-data-shared";
 import {
   type AddedField,
   type MissingFieldsPreview,
   type MissingFieldsResult,
   addMissingFieldsMutation,
   missingFieldsQuery,
-} from "@/queries/data";
-import { count } from "@shared/utils/words";
+} from "#queries/data";
+import { count } from "@servenup/shared/utils/words";
 
 interface MissingFieldsCardProps {
   /** Whether R2 is set up, so missing EXIF fields can be read from the originals. */

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { type FeedPhoto, arrowStep, feedAsOf, feedEntries, shiftDay } from "@/utils/social-feed";
-import type { DayPost } from "@/utils/social-post-days";
+import { type FeedPhoto, arrowStep, feedAsOf, feedEntries, shiftDay } from "#utils/social-feed";
+import type { DayPost } from "#utils/social-post-days";
 
 function photo(name: string): FeedPhoto {
   return { path: `photos/${name}.json`, name, image: null };

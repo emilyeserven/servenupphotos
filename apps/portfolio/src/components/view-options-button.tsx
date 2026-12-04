@@ -1,8 +1,8 @@
 import { Eye } from "lucide-react";
 import { type ReactNode, useId } from "react";
-import { Popover, PopoverContent, PopoverTrigger } from "@shared/components/ui/popover";
-import { CONTROL_FRAME, controlButtonClass } from "@shared/utils/segmented-control";
-import { cn } from "@shared/utils/utils";
+import { Popover, PopoverContent, PopoverTrigger } from "@servenup/shared/components/ui/popover";
+import { CONTROL_FRAME, controlButtonClass } from "@servenup/shared/utils/segmented-control";
+import { cn } from "@servenup/shared/utils/utils";
 
 /**
  * The **Display Options** button that opens a view's display options in a flyout, such as the

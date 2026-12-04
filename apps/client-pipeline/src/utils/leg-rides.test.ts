@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { TripTransitLine } from "@/queries/trip-lines";
-import type { TripLeg, TripLegRide } from "@/queries/trips";
-import { separateRides, withChangeStation, withRides } from "@/utils/leg-rides";
+import type { TripTransitLine } from "#queries/trip-lines";
+import type { TripLeg, TripLegRide } from "#queries/trips";
+import { separateRides, withChangeStation, withRides } from "#utils/leg-rides";
 
 const line = { id: 1, name: "San'in Line" };
 const nagato = { label: "Nagato-shi", latitude: 34.37, longitude: 131.18 };

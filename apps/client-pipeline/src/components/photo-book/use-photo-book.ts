@@ -1,6 +1,6 @@
-import { useDelayedDraft } from "@/hooks/use-delayed-draft";
-import { savePhotoBookMutation } from "@/queries/photo-books";
-import type { PhotoBook } from "@shared/utils/photo-book";
+import { useDelayedDraft } from "#hooks/use-delayed-draft";
+import { savePhotoBookMutation } from "#queries/photo-books";
+import type { PhotoBook } from "@servenup/shared/utils/photo-book";
 
 /**
  * The book being edited and a function that changes it, each change saved as a change waiting for

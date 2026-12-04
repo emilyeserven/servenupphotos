@@ -6,7 +6,7 @@ import {
   stripLensPrefix,
   withLensPrefix,
   withStrippedLens,
-} from "@shared/utils/photo-book-lenses";
+} from "#utils/photo-book-lenses";
 
 test("a book's captions write a lens without its prefix, only when it starts with it", () => {
   const prefixes = [{ lens: "Fujinon XF35mmF2", prefix: "Fujinon" }];

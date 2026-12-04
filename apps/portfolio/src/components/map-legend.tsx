@@ -2,7 +2,7 @@ import { useMap } from "@vis.gl/react-maplibre";
 import { ChevronDown, ListTree } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { LegendHelp } from "@/components/map-legend-help";
+import { LegendHelp } from "#components/map-legend-help";
 import {
   AreaSymbol,
   GroupSymbol,
@@ -15,18 +15,18 @@ import {
   RideSymbol,
   SetSymbol,
   WalkSymbol,
-} from "@/components/map-legend-symbols";
-import type { MapDisplay } from "@/utils/map-display";
-import { type LegendItems, legendItems } from "@/utils/map-legend";
-import type { PlacedPhoto } from "@/utils/map-photos";
-import { splitSets } from "@/utils/map-sets";
-import { type ShownArea, usePlaceArea } from "@/utils/place-areas";
-import { modifierKey } from "@/utils/platform";
-import { useShownTripLines } from "@/utils/trip-lines-map";
-import { EmptyNote } from "@shared/components/empty-note";
-import { useIsDark } from "@shared/utils/map-theme";
-import { photoSets } from "@shared/utils/photo-sets";
-import { cn } from "@shared/utils/utils";
+} from "#components/map-legend-symbols";
+import type { MapDisplay } from "#utils/map-display";
+import { type LegendItems, legendItems } from "#utils/map-legend";
+import type { PlacedPhoto } from "#utils/map-photos";
+import { splitSets } from "#utils/map-sets";
+import { type ShownArea, usePlaceArea } from "#utils/place-areas";
+import { modifierKey } from "#utils/platform";
+import { useShownTripLines } from "#utils/trip-lines-map";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { useIsDark } from "@servenup/shared/utils/map-theme";
+import { photoSets } from "@servenup/shared/utils/photo-sets";
+import { cn } from "@servenup/shared/utils/utils";
 
 /** One row of the key: whether it's listed, its sample, what it means, and more help behind a (?). */
 type LegendRow = [shown: boolean, symbol: ReactNode, label: string, help?: ReactNode];

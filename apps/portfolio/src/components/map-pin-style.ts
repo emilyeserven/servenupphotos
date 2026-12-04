@@ -1,5 +1,5 @@
 import type { CSSProperties, MouseEvent } from "react";
-import { type MapDisplay, PIN_PIXELS } from "@/utils/map-display";
+import { type MapDisplay, PIN_PIXELS } from "#utils/map-display";
 
 /** Clicks on markers and in popups would otherwise reach the map too, which closes the popups. */
 export function stopAtMarker(event: MouseEvent) {

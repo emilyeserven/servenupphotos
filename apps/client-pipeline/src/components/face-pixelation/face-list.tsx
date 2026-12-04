@@ -1,7 +1,7 @@
 import { Trash2Icon } from "lucide-react";
 import { type ReactNode, useId } from "react";
-import { AreaOptions } from "@/components/face-pixelation/area-options";
-import { Button } from "@/components/ui/button";
+import { AreaOptions } from "#components/face-pixelation/area-options";
+import { Button } from "#components/ui/button";
 import {
   type FaceBox,
   MAX_BLOCKS,
@@ -10,8 +10,8 @@ import {
   blockSide,
   normalRotation,
   roundedBox,
-} from "@/utils/face-boxes";
-import { cn } from "@/utils/utils";
+} from "#utils/face-boxes";
+import { cn } from "#utils/utils";
 
 interface FaceListProps {
   faces: FaceBox[];

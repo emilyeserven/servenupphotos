@@ -1,25 +1,25 @@
 import { useForm } from "@tanstack/react-form";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { type ReactNode, useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { QueryResult } from "@/components/query-result";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { ErrorNote } from "#components/error-note";
+import { QueryResult } from "#components/query-result";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Input } from "#components/ui/input";
 import {
   CommitSuccess,
   PreviewDestination,
   SaveButton,
   Unreadable,
-} from "@/components/update-data-shared";
+} from "#components/update-data-shared";
 import {
   type BaseUrlChange,
   type BaseUrlPreview,
   type BaseUrlResult,
   baseUrlPreviewQuery,
   replaceBaseUrlMutation,
-} from "@/queries/data";
-import { count } from "@shared/utils/words";
+} from "#queries/data";
+import { count } from "@servenup/shared/utils/words";
 
 /** Trims a base URL and its trailing slashes, as the backend does. */
 function cleanBaseUrl(value: string): string {

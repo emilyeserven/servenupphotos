@@ -3,13 +3,13 @@ import {
   OptionChoices,
   OptionGroup,
   ViewOptionsButton,
-} from "@/components/view-options-button";
+} from "#components/view-options-button";
 import {
   DEFAULT_TIMELINE_DISPLAY,
   THUMB_SIZES,
   TICK_CHOICES,
   type TimelineDisplay,
-} from "@/utils/timeline-display";
+} from "#utils/timeline-display";
 
 /**
  * The **Display Options** button at the right of the Timeline's search row that opens its display

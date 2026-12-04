@@ -1,4 +1,4 @@
-import type { DayPost } from "@/utils/social-post-days";
+import type { DayPost } from "#utils/social-post-days";
 
 /** A post with the day it's on, as the Instagram posts list shows it. */
 export interface DatedPost {

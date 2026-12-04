@@ -1,10 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Textarea } from "@/components/ui/textarea";
-import { SaveButton } from "@/components/update-data-shared";
-import { organizeQuery, setTagDescriptionsMutation } from "@/queries/organize";
-import type { TagDescriptionAnswer, TagDescriptionsRead } from "@/utils/tag-description-prompt";
-import { count } from "@shared/utils/words";
+import { Textarea } from "#components/ui/textarea";
+import { SaveButton } from "#components/update-data-shared";
+import { organizeQuery, setTagDescriptionsMutation } from "#queries/organize";
+import type { TagDescriptionAnswer, TagDescriptionsRead } from "#utils/tag-description-prompt";
+import { count } from "@servenup/shared/utils/words";
 
 /** Saves the reviewed descriptions, then reads the tags again so the next batch leaves them out. */
 export function useSaveDescriptions() {

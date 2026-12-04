@@ -1,7 +1,7 @@
 import { ShuffleIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { styleCount } from "@/utils/style-prompt";
+import { Button } from "#components/ui/button";
+import { Input } from "#components/ui/input";
+import { styleCount } from "#utils/style-prompt";
 
 interface StyleOptionsProps {
   /** How many photos to link, as typed. */

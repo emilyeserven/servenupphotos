@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { marginPadding, mirrorMargins, pageMargins } from "@shared/utils/photo-book-margins";
+import { marginPadding, mirrorMargins, pageMargins } from "#utils/photo-book-margins";
 
 test("a layout's margin goes all round, with its print offsets added only when printed for Blurb", () => {
   const look = { margin: 4, printOffsetLeft: 3 };

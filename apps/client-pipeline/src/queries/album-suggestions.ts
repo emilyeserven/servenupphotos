@@ -1,7 +1,7 @@
 import { mutationOptions } from "@tanstack/react-query";
-import type { BulkTagPhoto } from "@/queries/bulk-tags";
-import { post } from "@/queries/request";
-import type { PendingSave } from "@/queries/scan-changes";
+import type { BulkTagPhoto } from "#queries/bulk-tags";
+import { post } from "#queries/request";
+import type { PendingSave } from "#queries/scan-changes";
 
 /** Up to the chosen number of related photos without an album: one, then the ones most like it. */
 export interface AlbumPick {

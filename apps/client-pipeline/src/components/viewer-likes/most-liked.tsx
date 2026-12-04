@@ -1,10 +1,10 @@
 import { HeartIcon } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { CombinedData } from "@/queries/photos";
-import { type ViewerLikes, likeCounts } from "@/queries/viewer-likes";
-import { shownPhotos } from "@/utils/place-seeds";
-import { EmptyNote } from "@shared/components/empty-note";
-import { count } from "@shared/utils/words";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import type { CombinedData } from "#queries/photos";
+import { type ViewerLikes, likeCounts } from "#queries/viewer-likes";
+import { shownPhotos } from "#utils/place-seeds";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { count } from "@servenup/shared/utils/words";
 
 /** How many of the most liked photos are listed. */
 const SHOWN = 30;

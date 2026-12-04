@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { type ClipboardEvent, useState } from "react";
-import { NewTags } from "@/components/new-tags";
-import { metaGroups } from "@/queries/metainfo";
-import { type OrganizeResponse, organizeQuery } from "@/queries/organize";
-import { useCombinedData } from "@/stores/combined-data";
+import { NewTags } from "#components/new-tags";
+import { metaGroups } from "#queries/metainfo";
+import { type OrganizeResponse, organizeQuery } from "#queries/organize";
+import { useCombinedData } from "#stores/combined-data";
 import {
   type PastedTags,
   type TagDefinition,
@@ -11,7 +11,7 @@ import {
   parseDefinitions,
   parseTagList,
   withTags,
-} from "@/utils/tag-prompt";
+} from "#utils/tag-prompt";
 
 /** "a, b and c" */
 function joined(names: string[]): string {

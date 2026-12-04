@@ -2,4 +2,7 @@
 // be-pipeline part (.claude/skills/plugin-architecture/SKILL.md).
 go 1.26.0
 
-use ./apps/be-pipeline
+use (
+	./apps/be-pipeline
+	./plugins/post-to-instagram/be-pipeline
+)

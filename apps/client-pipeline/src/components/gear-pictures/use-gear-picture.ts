@@ -1,9 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
-import { cropLimits } from "@/components/gear-pictures/crop-limits";
-import { cropGearImageMutation, type UploadedGearOriginal } from "@/queries/gear";
-import { fitCrop } from "@/utils/gear-crop";
-import type { GearBox, GearCrop, GearFile } from "@shared/utils/gear-pictures";
+import { cropLimits } from "#components/gear-pictures/crop-limits";
+import { cropGearImageMutation, type UploadedGearOriginal } from "#queries/gear";
+import { fitCrop } from "#utils/gear-crop";
+import type { GearBox, GearCrop, GearFile } from "@servenup/shared/utils/gear-pictures";
 
 /** A gear picture being edited: its crop's link, its original's, and the crop's place in it. */
 export interface GearPictureState {

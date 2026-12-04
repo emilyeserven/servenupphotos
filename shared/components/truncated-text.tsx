@@ -1,5 +1,5 @@
 import { type MouseEvent, useState } from "react";
-import { cn } from "@shared/utils/utils";
+import { cn } from "#utils/utils";
 
 /** Whether the element's text is cut off, along its line or under its last line. */
 function isCut(element: HTMLElement): boolean {

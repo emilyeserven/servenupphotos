@@ -1,6 +1,6 @@
 import { mutationOptions } from "@tanstack/react-query";
-import { post, put } from "@/queries/request";
-import { photoChanges, type PendingSave } from "@/queries/scan-changes";
+import { post, put } from "#queries/request";
+import { photoChanges, type PendingSave } from "#queries/scan-changes";
 
 /** What Find Related Photos saved: a new list of related photos on each photo whose list changed. */
 interface SimilarPhotosResult extends PendingSave {

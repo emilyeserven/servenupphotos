@@ -1,6 +1,6 @@
 import { Layer, type LayerProps, Source } from "@vis.gl/react-maplibre";
-import { type ShownArea, usePlaceArea } from "@/utils/place-areas";
-import { areaEdgePaint, areaFillPaint, useIsDark } from "@shared/utils/map-theme";
+import { type ShownArea, usePlaceArea } from "#utils/place-areas";
+import { areaEdgePaint, areaFillPaint, useIsDark } from "@servenup/shared/utils/map-theme";
 
 /** The area's fill: stronger while the place is pointed at in the Places menu. */
 function fillLayer(dark: boolean, hovered: boolean): LayerProps {

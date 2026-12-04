@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { useDragOrder } from "@/hooks/use-drag-order";
-import { useDropTarget } from "@/hooks/use-drop-target";
-import { cn } from "@/utils/utils";
+import { useDragOrder } from "#hooks/use-drag-order";
+import { useDropTarget } from "#hooks/use-drop-target";
+import { cn } from "#utils/utils";
 
 interface TileDropListProps<T> {
   /** The items, in order, one tile each. */

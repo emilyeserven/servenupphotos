@@ -1,10 +1,5 @@
-import {
-  type BookPage,
-  type BookSize,
-  DEFAULT_SIZE,
-  type PhotoBook,
-} from "@shared/utils/photo-book";
-import { bookSlots } from "@shared/utils/photo-book-order";
+import { type BookPage, type BookSize, DEFAULT_SIZE, type PhotoBook } from "#utils/photo-book";
+import { bookSlots } from "#utils/photo-book-order";
 
 /** The resolution a printed photo needs to look sharp: 300 dots (pixels) per inch. */
 export const PRINT_DPI = 300;

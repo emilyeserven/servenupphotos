@@ -1,25 +1,25 @@
 import { useQuery } from "@tanstack/react-query";
 import { useSearch } from "@tanstack/react-router";
-import { CollapsiblePanel } from "@/components/collapsible-panel";
-import { DraftSortToggle, parseDraftSort, sortDrafts } from "@/components/draft-sort";
-import { ErrorNote } from "@/components/error-note";
-import { DraftsSkeleton } from "@/components/in-flight-loading";
-import { MissingImageDrafts } from "@/components/missing-image-drafts";
-import { PhotoFilterBar, usePhotoFilters } from "@/components/photo-filter-bar";
-import { SectionTitle } from "@/components/section-title";
-import { DraftTile, UndecidedQueue } from "@/components/undecided-photos";
-import { useRevealed } from "@/hooks/use-revealed";
+import { CollapsiblePanel } from "#components/collapsible-panel";
+import { DraftSortToggle, parseDraftSort, sortDrafts } from "#components/draft-sort";
+import { ErrorNote } from "#components/error-note";
+import { DraftsSkeleton } from "#components/in-flight-loading";
+import { MissingImageDrafts } from "#components/missing-image-drafts";
+import { PhotoFilterBar, usePhotoFilters } from "#components/photo-filter-bar";
+import { SectionTitle } from "#components/section-title";
+import { DraftTile, UndecidedQueue } from "#components/undecided-photos";
+import { useRevealed } from "#hooks/use-revealed";
 import {
   type InFlightImages,
   type PublishedFile,
   publishedPhotosQuery,
   type PublishedResponse,
-} from "@/queries/photos";
-import { type LocalEdit, useLocalEditsStore } from "@/stores/local-edits";
-import { isDraft, isUnselected, useUntitledDrafts } from "@/utils/drafts";
-import { editedData, undecidedPaths } from "@/utils/undecided";
-import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
-import { count } from "@shared/utils/words";
+} from "#queries/photos";
+import { type LocalEdit, useLocalEditsStore } from "#stores/local-edits";
+import { isDraft, isUnselected, useUntitledDrafts } from "#utils/drafts";
+import { editedData, undecidedPaths } from "#utils/undecided";
+import { EmptyNote, NO_PHOTOS_MATCH } from "@servenup/shared/components/empty-note";
+import { count } from "@servenup/shared/utils/words";
 
 interface SavedDraftsProps {
   /** Whether photos are in flight too: these drafts' Undecided panel is named after the branch to tell it apart from theirs. */

@@ -2,11 +2,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { PageError } from "@/components/page-error";
-import { ThemeProvider } from "@/components/theme-provider";
-import { trackPageViews } from "@/utils/page-views";
-import { ScriptDisplayProvider } from "@shared/components/script-display-provider";
-import { pageFade } from "@shared/utils/page-fade";
+import { PageError } from "#components/page-error";
+import { ThemeProvider } from "#components/theme-provider";
+import { trackPageViews } from "#utils/page-views";
+import { ScriptDisplayProvider } from "@servenup/shared/components/script-display-provider";
+import { pageFade } from "@servenup/shared/utils/page-fade";
 import { routeTree } from "./routeTree.gen";
 import "./styles.css";
 

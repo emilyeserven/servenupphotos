@@ -6,7 +6,7 @@ import {
   titleAndRest,
   templateHasTitle,
   untitledCaption,
-} from "@shared/utils/photo-book-caption-titles";
+} from "#utils/photo-book-caption-titles";
 
 const template = {
   template: "{title}\n\n{date}\n{city}",

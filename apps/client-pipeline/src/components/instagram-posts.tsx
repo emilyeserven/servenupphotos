@@ -1,13 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { CircleCheckIcon, ClockIcon, ExternalLinkIcon, ImageIcon } from "lucide-react";
-import { SectionTitle } from "@/components/section-title";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { offlineImageUrl } from "@/utils/offline-thumbnails";
-import type { DayPost } from "@/utils/social-post-days";
-import { type DatedPost, type PostTab, postsByTab } from "@/utils/social-post-tabs";
-import { statusLabels } from "@/utils/social-posts";
-import { cn } from "@/utils/utils";
-import { parseIsoDate } from "@shared/utils/dates";
+import { SectionTitle } from "#components/section-title";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "#components/ui/tabs";
+import { offlineImageUrl } from "#utils/offline-thumbnails";
+import type { DayPost } from "#utils/social-post-days";
+import { type DatedPost, type PostTab, postsByTab } from "#utils/social-post-tabs";
+import { statusLabels } from "#utils/social-posts";
+import { cn } from "#utils/utils";
+import { parseIsoDate } from "@servenup/shared/utils/dates";
 
 const dayFormat = new Intl.DateTimeFormat(undefined, {
   weekday: "short",

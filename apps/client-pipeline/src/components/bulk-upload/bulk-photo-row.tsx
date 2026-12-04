@@ -10,20 +10,20 @@ import {
   XIcon,
 } from "lucide-react";
 import { type ReactNode, useEffect } from "react";
-import { BulkRename } from "@/components/bulk-upload/bulk-rename";
-import { NearDuplicatesNote } from "@/components/compare/near-duplicates-note";
-import { ErrorNote } from "@/components/error-note";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import { useObjectUrl } from "@/hooks/use-object-url";
-import { useBulkUploadStore } from "@/stores/bulk-upload";
+import { BulkRename } from "#components/bulk-upload/bulk-rename";
+import { NearDuplicatesNote } from "#components/compare/near-duplicates-note";
+import { ErrorNote } from "#components/error-note";
+import { Button } from "#components/ui/button";
+import { Spinner } from "#components/ui/spinner";
+import { useObjectUrl } from "#hooks/use-object-url";
+import { useBulkUploadStore } from "#stores/bulk-upload";
 import {
   BULK_STEPS,
   type BulkPhoto,
   type BulkStep,
   canRetry,
   hasSameName,
-} from "@/utils/bulk-upload";
+} from "#utils/bulk-upload";
 
 /** What each step in progress says it's doing. */
 const WORKING: Partial<Record<BulkStep, string>> = {

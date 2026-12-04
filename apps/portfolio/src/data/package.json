@@ -1,0 +1,6 @@
+{
+  "name": "@servenup/photo-data",
+  "private": true,
+  "description": "The committed photo, album and tag JSON, read by every app (docs/data-model.md).",
+  "type": "module"
+}

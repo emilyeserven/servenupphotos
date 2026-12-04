@@ -1,10 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
 import { CopyIcon } from "lucide-react";
-import { ErrorNote } from "@/components/error-note";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import { type NearDuplicatesResult, findNearDuplicatesMutation } from "@/queries/near-duplicates";
-import { count } from "@shared/utils/words";
+import { ErrorNote } from "#components/error-note";
+import { Button } from "#components/ui/button";
+import { Spinner } from "#components/ui/spinner";
+import { type NearDuplicatesResult, findNearDuplicatesMutation } from "#queries/near-duplicates";
+import { count } from "@servenup/shared/utils/words";
 
 /**
  * **Find near duplicates**: has the backend look through every saved photo and put the ones that

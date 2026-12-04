@@ -5,7 +5,7 @@ import {
   type RefObject,
   useRef,
 } from "react";
-import { type Overlay, CropOverlays } from "@/components/thumbnail-crop/crop-overlays";
+import { type Overlay, CropOverlays } from "#components/thumbnail-crop/crop-overlays";
 import {
   type Corner,
   type Crop,
@@ -14,8 +14,8 @@ import {
   keyedCrop,
   moved,
   resized,
-} from "@/utils/crop";
-import { cn } from "@/utils/utils";
+} from "#utils/crop";
+import { cn } from "#utils/utils";
 
 /** A crop on a photo whose size is known, so it can be drawn. */
 export interface Placed {

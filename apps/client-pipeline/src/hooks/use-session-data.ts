@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { combinedStatusQuery } from "@/queries/photos";
-import { useCombinedData, useCombinedDataStore } from "@/stores/combined-data";
+import { combinedStatusQuery } from "#queries/photos";
+import { useCombinedData, useCombinedDataStore } from "#stores/combined-data";
 
 /**
  * The combined lists with every change made this session, for pages that start an editor from

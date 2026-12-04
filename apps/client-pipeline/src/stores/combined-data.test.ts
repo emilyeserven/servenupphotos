@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
-import type { CombinedData } from "@/queries/photos";
-import { useCombinedDataStore } from "@/stores/combined-data";
+import type { CombinedData } from "#queries/photos";
+import { useCombinedDataStore } from "#stores/combined-data";
 
 const store = useCombinedDataStore;
 const realFetch = globalThis.fetch;

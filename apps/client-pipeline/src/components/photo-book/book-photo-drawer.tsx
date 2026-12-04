@@ -1,16 +1,16 @@
 import type { ReactNode } from "react";
 import { useMemo } from "react";
-import { useAlbumPhotos } from "@/components/photo-book/album-photos";
+import { useAlbumPhotos } from "#components/photo-book/album-photos";
 import {
   BOOK_PHOTO_DRAG_TYPE,
   FROM_PAGE_DRAG_TYPE,
   fromPlace,
-} from "@/components/photo-book/page-slot";
-import { PhotoDrawerPanel } from "@/components/photo-drawer-panel";
-import type { CombinedData } from "@/queries/photos";
-import type { SocialPhoto } from "@/queries/publish";
-import { type PhotoBook, removePhoto } from "@shared/utils/photo-book";
-import { photosInBook } from "@shared/utils/photo-book-order";
+} from "#components/photo-book/page-slot";
+import { PhotoDrawerPanel } from "#components/photo-drawer-panel";
+import type { CombinedData } from "#queries/photos";
+import type { SocialPhoto } from "#queries/publish";
+import { type PhotoBook, removePhoto } from "@servenup/shared/utils/photo-book";
+import { photosInBook } from "@servenup/shared/utils/photo-book-order";
 
 interface BookPhotoDrawerProps {
   book: PhotoBook;

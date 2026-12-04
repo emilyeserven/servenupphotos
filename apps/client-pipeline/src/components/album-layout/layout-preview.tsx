@@ -1,14 +1,14 @@
 import type { CSSProperties } from "react";
 import Markdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
-import { OfflinePreviewsButton } from "@/components/album-layout/offline-previews";
-import { MARKDOWN_CLASSES } from "@/components/photo-details";
-import { SectionTitle } from "@/components/section-title";
-import type { AlbumRow } from "@/queries/organize";
-import type { AlbumLayout } from "@/utils/album-layout-editor";
-import { photoId } from "@/utils/album-photo-order";
-import type { CombinedPhoto } from "@/utils/group-photos";
-import { offlineXSmallUrl } from "@/utils/offline-thumbnails";
+import { OfflinePreviewsButton } from "#components/album-layout/offline-previews";
+import { MARKDOWN_CLASSES } from "#components/photo-details";
+import { SectionTitle } from "#components/section-title";
+import type { AlbumRow } from "#queries/organize";
+import type { AlbumLayout } from "#utils/album-layout-editor";
+import { photoId } from "#utils/album-photo-order";
+import type { CombinedPhoto } from "#utils/group-photos";
+import { offlineXSmallUrl } from "#utils/offline-thumbnails";
 
 /** Keeps each line break written, as the portfolio shows it. */
 const MARKDOWN_PLUGINS = [remarkBreaks];

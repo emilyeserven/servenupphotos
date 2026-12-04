@@ -1,33 +1,37 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Dices } from "lucide-react";
 import { useState } from "react";
-import { GridViewOptions } from "@/components/grid-view-options";
-import { LuckyRowsSelect, ShuffleButton } from "@/components/lucky-controls";
-import { PhotoLightbox } from "@/components/photo-lightbox";
-import { GridTiles, type ImagePhoto, type TileMode } from "@/components/photo-tiles";
-import { SiteHomeLink } from "@/components/site-home-link";
-import { ViewPlaceholder } from "@/components/view-placeholder";
-import { TILE_SHAPES, ViewSwitcher } from "@/components/view-switcher";
-import { type GridSize, naturalSize, parseGridSize, squareSize } from "@/utils/grid-size";
+import { GridViewOptions } from "#components/grid-view-options";
+import { LuckyRowsSelect, ShuffleButton } from "#components/lucky-controls";
+import { PhotoLightbox } from "#components/photo-lightbox";
+import { GridTiles, type ImagePhoto, type TileMode } from "#components/photo-tiles";
+import { SiteHomeLink } from "#components/site-home-link";
+import { ViewPlaceholder } from "#components/view-placeholder";
+import { TILE_SHAPES, ViewSwitcher } from "#components/view-switcher";
+import { type GridSize, naturalSize, parseGridSize, squareSize } from "#utils/grid-size";
 import {
   DEFAULT_LUCKY_ROWS,
   type LuckyRows,
   newLuckySeed,
   parseLuckyRows,
   shuffled,
-} from "@/utils/lucky";
-import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/utils/shown-photo";
-import { type LuckyDraw, useLuckyDraw } from "@/utils/use-lucky-draw";
-import { CameraFilterBar } from "@shared/components/camera-filters";
-import { NoMatchingPhotos } from "@shared/components/photo-filters";
-import { photos } from "@shared/utils/all-photos";
+} from "#utils/lucky";
+import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "#utils/shown-photo";
+import { type LuckyDraw, useLuckyDraw } from "#utils/use-lucky-draw";
+import { CameraFilterBar } from "@servenup/shared/components/camera-filters";
+import { NoMatchingPhotos } from "@servenup/shared/components/photo-filters";
+import { photos } from "@servenup/shared/utils/all-photos";
 import {
   type CameraFilters,
   filterWithCamera,
   parseCameraFilters,
-} from "@shared/utils/camera-filters";
-import { type ColorFilters, filterByColors, parseColorFilters } from "@shared/utils/color-search";
-import { parseFilters, type PhotoFilters } from "@shared/utils/photo-filters";
+} from "@servenup/shared/utils/camera-filters";
+import {
+  type ColorFilters,
+  filterByColors,
+  parseColorFilters,
+} from "@servenup/shared/utils/color-search";
+import { parseFilters, type PhotoFilters } from "@servenup/shared/utils/photo-filters";
 
 interface LuckySearch extends ColorFilters {
   /** Set for tiles at each photo's own aspect ratio. Left out for the default, square tiles. */

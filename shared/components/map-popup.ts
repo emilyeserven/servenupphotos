@@ -1,4 +1,4 @@
-import { cn } from "@shared/utils/utils";
+import { cn } from "#utils/utils";
 
 /**
  * The classes for a popup on a map, so it matches the page in dark mode. MapLibre styles its popups

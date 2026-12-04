@@ -1,7 +1,7 @@
 import { InfoIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { CardHeader, CardTitle } from "@/components/ui/card";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { CardHeader, CardTitle } from "#components/ui/card";
+import { Tooltip, TooltipContent, TooltipTrigger } from "#components/ui/tooltip";
 
 /** A card's title, with what happens to its details when they're saved on hover beside it. */
 export function CardTitleWithHint({ title, description }: { title: string; description: string }) {

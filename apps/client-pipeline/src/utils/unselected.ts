@@ -1,6 +1,6 @@
-import type { ComparePhoto } from "@/utils/compare-groups";
-import { isUnselected } from "@/utils/drafts";
-import { UNSELECTED } from "@/utils/photo-fields";
+import type { ComparePhoto } from "#utils/compare-groups";
+import { isUnselected } from "#utils/drafts";
+import { UNSELECTED } from "#utils/photo-fields";
 
 /** What's left of an unselected photo in R2. */
 export type UnselectedImages = "kept" | "small" | "deleted";

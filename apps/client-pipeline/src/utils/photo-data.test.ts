@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { SanitizedExif } from "@/queries/exif";
-import { photoData } from "@/utils/photo-data";
+import type { SanitizedExif } from "#queries/exif";
+import { photoData } from "#utils/photo-data";
 
 const groups = { albums: ["seoul"], tags: ["night"], genres: [] };
 

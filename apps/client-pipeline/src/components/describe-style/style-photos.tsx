@@ -1,6 +1,6 @@
-import { PickedThumbnail } from "@/components/bulk-tagging/picked-photos";
-import { type StylePhoto, takenDay } from "@/utils/style-prompt";
-import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
+import { PickedThumbnail } from "#components/bulk-tagging/picked-photos";
+import { type StylePhoto, takenDay } from "#utils/style-prompt";
+import { EmptyNote, NO_PHOTOS_MATCH } from "@servenup/shared/components/empty-note";
 
 /** The photos the style prompt links, numbered as the prompt numbers them. */
 export function StylePhotos({ photos }: { photos: StylePhoto[] }) {

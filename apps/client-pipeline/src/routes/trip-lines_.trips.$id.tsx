@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { TripCrumbs } from "@/components/sidebar/route-crumbs";
-import { TripPage } from "@/components/trips/page";
+import { TripCrumbs } from "#components/sidebar/route-crumbs";
+import { TripPage } from "#components/trips/page";
 
 // Not nested in the Trip Lines route, so the Trip's page replaces the tabs rather than sitting
 // under them.

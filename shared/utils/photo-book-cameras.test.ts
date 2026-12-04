@@ -5,7 +5,7 @@ import {
   cameraNameNote,
   withBookCameraName,
   withCameraName,
-} from "@shared/utils/photo-book-cameras";
+} from "#utils/photo-book-cameras";
 
 test("a book's captions write a camera by its name in the book, or as it is", () => {
   const names = [{ camera: "Fujifilm X-T5", name: "X-T5" }];

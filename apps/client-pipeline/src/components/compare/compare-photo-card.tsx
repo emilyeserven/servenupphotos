@@ -1,24 +1,24 @@
 import { Link } from "@tanstack/react-router";
 import { ImageOffIcon, PencilIcon, TrophyIcon, XIcon } from "lucide-react";
 import { useState } from "react";
-import { LowerTierButton } from "@/components/compare/lower-tier-button";
-import { WinnerButton } from "@/components/compare/winner-button";
-import { DraftMark } from "@/components/draft-mark";
-import { FallbackImage } from "@/components/fallback-image";
-import { LowerTierMark } from "@/components/lower-tier";
-import { Button } from "@/components/ui/button";
-import { useCompareEdits } from "@/hooks/use-compare-groups";
+import { LowerTierButton } from "#components/compare/lower-tier-button";
+import { WinnerButton } from "#components/compare/winner-button";
+import { DraftMark } from "#components/draft-mark";
+import { FallbackImage } from "#components/fallback-image";
+import { LowerTierMark } from "#components/lower-tier";
+import { Button } from "#components/ui/button";
+import { useCompareEdits } from "#hooks/use-compare-groups";
 import {
   type ComparePhoto,
   compareMediumUrl,
   comparePhotoName,
   isWinner,
-} from "@/utils/compare-groups";
-import { offlineSmallUrl } from "@/utils/offline-thumbnails";
-import { readableDate } from "@/utils/photo-date";
-import { CREATE_DATE, CUSTOM_DATE } from "@/utils/photo-fields";
-import { cn } from "@/utils/utils";
-import { SETTING_FORMATS } from "@shared/utils/photo-settings";
+} from "#utils/compare-groups";
+import { offlineSmallUrl } from "#utils/offline-thumbnails";
+import { readableDate } from "#utils/photo-date";
+import { CREATE_DATE, CUSTOM_DATE } from "#utils/photo-fields";
+import { cn } from "#utils/utils";
+import { SETTING_FORMATS } from "@servenup/shared/utils/photo-settings";
 
 /**
  * One photo of a compare group: large, with what it was taken with, Pick as winner and Lower Tier.

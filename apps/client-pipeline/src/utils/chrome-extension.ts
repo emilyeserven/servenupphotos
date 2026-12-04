@@ -1,4 +1,4 @@
-import { type ZipEntry, zipFiles } from "@/utils/zip";
+import { type ZipEntry, zipFiles } from "#utils/zip";
 
 /** The folder the extension's zip unpacks to, which Chrome's Load unpacked asks for. */
 export const EXTENSION_FOLDER = "servenup-edit-in-pipeline";

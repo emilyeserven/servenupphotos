@@ -1,5 +1,5 @@
 import type { FastifyPluginAsync } from "fastify";
-import { env } from "../env.js";
+import { env } from "#env";
 
 export const healthRoutes: FastifyPluginAsync = async (app) => {
   app.get("/health", async () => {

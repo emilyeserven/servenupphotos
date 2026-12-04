@@ -1,4 +1,4 @@
-import type { TripPhoto } from "@/utils/trip-days";
+import type { TripPhoto } from "#utils/trip-days";
 
 /**
  * The day's photos in the order moved into by hand (photo IDs), or as taken when there's none.

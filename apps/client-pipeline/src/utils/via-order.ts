@@ -1,6 +1,6 @@
-import type { TripPoint, TripSegment } from "@/queries/trip-lines";
-import { walkKey, walkOfKey } from "@/utils/station-walks";
-import type { GapDraft, ViaKey } from "@/utils/trip-gaps";
+import type { TripPoint, TripSegment } from "#queries/trip-lines";
+import { walkKey, walkOfKey } from "#utils/station-walks";
+import type { GapDraft, ViaKey } from "#utils/trip-gaps";
 
 /** A via point with where it is in the draft: the list after `key`, at `index`. */
 export interface PlacedVia {

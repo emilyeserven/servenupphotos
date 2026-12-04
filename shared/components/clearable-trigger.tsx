@@ -1,7 +1,7 @@
 import { ChevronsUpDown } from "lucide-react";
 import type { ReactNode } from "react";
-import { ClearFilterButton } from "@shared/components/clear-filter-button";
-import { cn } from "@shared/utils/utils";
+import { ClearFilterButton } from "#components/clear-filter-button";
+import { cn } from "#utils/utils";
 
 /**
  * The classes that hide the end of a filter button, such as its arrows or its count, while the

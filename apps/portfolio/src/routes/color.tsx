@@ -1,22 +1,26 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { Palette } from "lucide-react";
-import { ColorDisplayOptions } from "@/components/color-display-options";
-import { type ColorLayout, ColorLayoutControl } from "@/components/color-layout-control";
-import { ColorViewFilters } from "@/components/color-view-filters";
-import { ColorWheel } from "@/components/color-wheel";
-import { FloatingHeader } from "@/components/floating-header";
-import { PhotoLightbox } from "@/components/photo-lightbox";
-import { ShadeSpectrum } from "@/components/shade-spectrum";
-import { ViewPlaceholder } from "@/components/view-placeholder";
-import { colorDisplay, type ColorDisplaySearch, parseColorDisplay } from "@/utils/color-display";
-import { lightnessExtent } from "@/utils/lightness-range";
-import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/utils/shown-photo";
-import { useRememberViewOptions } from "@/utils/view-options";
-import { photos as allPhotos } from "@shared/utils/all-photos";
-import { type ColorFilters, parseColorFilters, vividEnough } from "@shared/utils/color-search";
-import type { VividMeasure } from "@shared/utils/color-sort";
-import { isBlackAndWhite } from "@shared/utils/photo-colors";
-import type { Photo, PhotoImage } from "@shared/utils/photos";
+import { ColorDisplayOptions } from "#components/color-display-options";
+import { type ColorLayout, ColorLayoutControl } from "#components/color-layout-control";
+import { ColorViewFilters } from "#components/color-view-filters";
+import { ColorWheel } from "#components/color-wheel";
+import { FloatingHeader } from "#components/floating-header";
+import { PhotoLightbox } from "#components/photo-lightbox";
+import { ShadeSpectrum } from "#components/shade-spectrum";
+import { ViewPlaceholder } from "#components/view-placeholder";
+import { colorDisplay, type ColorDisplaySearch, parseColorDisplay } from "#utils/color-display";
+import { lightnessExtent } from "#utils/lightness-range";
+import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "#utils/shown-photo";
+import { useRememberViewOptions } from "#utils/view-options";
+import { photos as allPhotos } from "@servenup/shared/utils/all-photos";
+import {
+  type ColorFilters,
+  parseColorFilters,
+  vividEnough,
+} from "@servenup/shared/utils/color-search";
+import type { VividMeasure } from "@servenup/shared/utils/color-sort";
+import { isBlackAndWhite } from "@servenup/shared/utils/photo-colors";
+import type { Photo, PhotoImage } from "@servenup/shared/utils/photos";
 
 interface ColorSearch extends ColorFilters, ColorDisplaySearch {
   /**

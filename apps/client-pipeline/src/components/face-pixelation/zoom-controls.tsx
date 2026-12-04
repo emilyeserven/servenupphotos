@@ -1,6 +1,6 @@
 import { HandIcon, ScanIcon, ZoomInIcon, ZoomOutIcon } from "lucide-react";
-import type { PreviewZoom } from "@/components/face-pixelation/use-preview-zoom";
-import { Button } from "@/components/ui/button";
+import type { PreviewZoom } from "#components/face-pixelation/use-preview-zoom";
+import { Button } from "#components/ui/button";
 
 /** Zooms the preview in and out, back to fitting, and turns dragging to move around on and off. */
 export function ZoomControls({ zoom }: { zoom: PreviewZoom }) {

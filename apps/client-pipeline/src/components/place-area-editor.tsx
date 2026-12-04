@@ -1,16 +1,16 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Trash2 } from "lucide-react";
-import { AreaSearch } from "@/components/area-search";
-import { ErrorNote } from "@/components/error-note";
-import { SectionTitle } from "@/components/section-title";
-import { Button } from "@/components/ui/button";
-import type { Area } from "@/queries/areas";
+import { AreaSearch } from "#components/area-search";
+import { ErrorNote } from "#components/error-note";
+import { SectionTitle } from "#components/section-title";
+import { Button } from "#components/ui/button";
+import type { Area } from "#queries/areas";
 import {
   deletePlaceAreaMutation,
   type PlaceArea,
   placeAreaQuery,
   savePlaceAreaMutation,
-} from "@/queries/place-areas";
+} from "#queries/place-areas";
 
 /** How many points an outline has. */
 function pointCount(area: PlaceArea): number {

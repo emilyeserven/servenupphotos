@@ -19,6 +19,7 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"time"
 )
 
 // Plugin is one plugin's Go part, as its package registers it.
@@ -38,6 +39,10 @@ type Plugin struct {
 	// whether the plugin is on or not; r answers 404 for them while it's off.
 	// May be nil.
 	Routes func(r *Router, s Services)
+	// Timeouts is how long the BFF waits for the plugin's slow routes, by
+	// path prefix, such as "/instagram/queue/": 2 * time.Minute. Every other
+	// route gets the backend's default (GET /timeouts).
+	Timeouts map[string]time.Duration
 	// Start runs the plugin's background work, such as posting a queue on a
 	// schedule, until ctx ends. It's called once at start-up, in its own
 	// goroutine, whether the plugin is on or not, so it should check
@@ -51,6 +56,10 @@ type Services struct {
 	Enabled func() bool
 	// Logger writes the backend's log lines, tagged with the plugin's ID.
 	Logger *slog.Logger
+	// Settings keeps the plugin's own settings in the settings file.
+	Settings SettingsStore
+	// Photos cuts and stores images from the photos in R2.
+	Photos Photos
 	// Dir is a folder next to the settings file for the plugin's own files,
 	// such as a queue. It may not exist yet; "" when the backend keeps no
 	// files, as in tests.

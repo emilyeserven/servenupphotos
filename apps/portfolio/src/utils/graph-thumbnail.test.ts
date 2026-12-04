@@ -9,8 +9,8 @@ import {
   scatterShapes,
   THUMB_HEIGHT,
   type ThumbShape,
-} from "@/utils/graph-thumbnail";
-import type { GraphData, ScatterData } from "@shared/utils/graph-data";
+} from "#utils/graph-thumbnail";
+import type { GraphData, ScatterData } from "@servenup/shared/utils/graph-data";
 
 /** A graph of one series with these values, one x value each. */
 function single(...values: number[]): GraphData {

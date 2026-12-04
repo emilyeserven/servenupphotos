@@ -3,31 +3,31 @@ import { useState } from "react";
 import {
   CameraOverrideEditor,
   LensOverrideEditor,
-} from "@/components/camera-overrides/override-editors";
-import { GitHubGate } from "@/components/organize-page";
-import { Page } from "@/components/page";
-import { QueryResult } from "@/components/query-result";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+} from "#components/camera-overrides/override-editors";
+import { GitHubGate } from "#components/organize-page";
+import { Page } from "#components/page";
+import { QueryResult } from "#components/query-result";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "#components/ui/tabs";
 import {
   type CameraOverride,
   cameraOverrides,
   type LensOverride,
   lensOverrides,
-} from "@/queries/cameras";
-import type { CombinedData } from "@/queries/photos";
-import { useCombinedData } from "@/stores/combined-data";
+} from "#queries/cameras";
+import type { CombinedData } from "#queries/photos";
+import { useCombinedData } from "#stores/combined-data";
 import {
   type OverrideSubject,
   type SubjectRow,
   subjectPhotos,
   subjectRows,
-} from "@/utils/camera-overrides";
-import type { CombinedPhoto } from "@/utils/group-photos";
-import { shownPhotos } from "@/utils/place-seeds";
-import { cn } from "@/utils/utils";
-import { EmptyNote } from "@shared/components/empty-note";
-import { count } from "@shared/utils/words";
+} from "#utils/camera-overrides";
+import type { CombinedPhoto } from "#utils/group-photos";
+import { shownPhotos } from "#utils/place-seeds";
+import { cn } from "#utils/utils";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { count } from "@servenup/shared/utils/words";
 
 /** The Camera Overrides page: what to write instead of each camera's and each lens's EXIF values. */
 export function CameraOverridesPage() {

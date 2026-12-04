@@ -1,21 +1,21 @@
 import { Link, useParams } from "@tanstack/react-router";
 import { ArrowLeftIcon } from "lucide-react";
-import { GitHubGate } from "@/components/organize-page";
-import { Page } from "@/components/page";
-import { QueryResult } from "@/components/query-result";
-import { DayEditor, type EditorPart } from "@/components/trip-lines/day-editor";
-import { StoryCard } from "@/components/trip-story/story-card";
-import { Button } from "@/components/ui/button";
-import { useSessionData } from "@/hooks/use-session-data";
-import type { CombinedData } from "@/queries/photos";
-import { tripLines } from "@/queries/trip-lines";
-import { tripStories } from "@/queries/trip-stories";
-import { trips } from "@/queries/trips";
-import { lineDays } from "@/utils/stale-trip-lines";
-import { plannedDay, type TripDay } from "@/utils/trip-days";
-import { type DayPart, DAY_PARTS } from "@/utils/trip-lines-search";
-import { cn } from "@/utils/utils";
-import { weekdayDate } from "@shared/utils/dates";
+import { GitHubGate } from "#components/organize-page";
+import { Page } from "#components/page";
+import { QueryResult } from "#components/query-result";
+import { DayEditor, type EditorPart } from "#components/trip-lines/day-editor";
+import { StoryCard } from "#components/trip-story/story-card";
+import { Button } from "#components/ui/button";
+import { useSessionData } from "#hooks/use-session-data";
+import type { CombinedData } from "#queries/photos";
+import { tripLines } from "#queries/trip-lines";
+import { tripStories } from "#queries/trip-stories";
+import { trips } from "#queries/trips";
+import { lineDays } from "#utils/stale-trip-lines";
+import { plannedDay, type TripDay } from "#utils/trip-days";
+import { type DayPart, DAY_PARTS } from "#utils/trip-lines-search";
+import { cn } from "#utils/utils";
+import { weekdayDate } from "@servenup/shared/utils/dates";
 
 /** What each of a day's pages is called in its tabs. */
 export const PART_LABELS: Record<DayPart, string> = {

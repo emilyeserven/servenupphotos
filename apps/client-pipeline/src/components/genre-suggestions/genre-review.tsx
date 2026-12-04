@@ -1,18 +1,18 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { SaveReviewed, useReviewedSave } from "@/components/bulk-tagging/review-parts";
-import { NewGenreList } from "@/components/genre-suggestions/new-genre-list";
-import { type GenreOption, PhotoGenreRow } from "@/components/genre-suggestions/photo-genre-row";
-import { UnknownPhotos } from "@/components/paste-answer";
+import { SaveReviewed, useReviewedSave } from "#components/bulk-tagging/review-parts";
+import { NewGenreList } from "#components/genre-suggestions/new-genre-list";
+import { type GenreOption, PhotoGenreRow } from "#components/genre-suggestions/photo-genre-row";
+import { UnknownPhotos } from "#components/paste-answer";
 import {
   type GenrePick,
   type GenreSuggestionsPreview,
   applyGenreSuggestionsMutation,
-} from "@/queries/genre-suggestions";
-import { type Group, organizeQuery } from "@/queries/organize";
-import { withOthers } from "@/utils/answered-photos";
-import { type GenreChoices, NO_GENRE_CHOICES, genresToSave } from "@/utils/genre-suggestions";
-import { count } from "@shared/utils/words";
+} from "#queries/genre-suggestions";
+import { type Group, organizeQuery } from "#queries/organize";
+import { withOthers } from "#utils/answered-photos";
+import { type GenreChoices, NO_GENRE_CHOICES, genresToSave } from "#utils/genre-suggestions";
+import { count } from "@servenup/shared/utils/words";
 
 interface GenreReviewProps {
   preview: GenreSuggestionsPreview;

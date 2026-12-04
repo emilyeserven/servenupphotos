@@ -1,14 +1,14 @@
-import { useCaptionFor, usePartsFor } from "@/components/photo-book/book-captions";
-import type { PageLook } from "@/components/photo-book/page-actions";
-import { previewLook } from "@/components/photo-book/print-look";
-import { usePlacesIndexFor } from "@/components/photo-book/use-places-index";
-import type { SocialPhoto } from "@/queries/publish";
-import { printGuides } from "@/stores/photo-book-guides";
-import { printPreview } from "@/stores/photo-book-print-preview";
-import { pageGuides } from "@/utils/photo-book-guides";
-import type { CaptionTemplate } from "@shared/utils/caption-place-form";
-import type { PhotoBook } from "@shared/utils/photo-book";
-import { pageSides } from "@shared/utils/photo-book-order";
+import { useCaptionFor, usePartsFor } from "#components/photo-book/book-captions";
+import type { PageLook } from "#components/photo-book/page-actions";
+import { previewLook } from "#components/photo-book/print-look";
+import { usePlacesIndexFor } from "#components/photo-book/use-places-index";
+import type { SocialPhoto } from "#queries/publish";
+import { printGuides } from "#stores/photo-book-guides";
+import { printPreview } from "#stores/photo-book-print-preview";
+import { pageGuides } from "#utils/photo-book-guides";
+import type { CaptionTemplate } from "@servenup/shared/utils/caption-place-form";
+import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import { pageSides } from "@servenup/shared/utils/photo-book-order";
 
 /**
  * The look every page of the open book is drawn with: its photos, captions and sizes, Blurb's

@@ -1,9 +1,9 @@
-import type { CombinedData } from "@/queries/photos";
-import { type TripLine, tripLines } from "@/queries/trip-lines";
-import { currentLists } from "@/utils/group-photos";
-import { shownPhotos } from "@/utils/place-seeds";
-import { plannedDay, type TripDay, tripDays } from "@/utils/trip-days";
-import type { Place } from "@shared/utils/place-entries";
+import type { CombinedData } from "#queries/photos";
+import { type TripLine, tripLines } from "#queries/trip-lines";
+import { currentLists } from "#utils/group-photos";
+import { shownPhotos } from "#utils/place-seeds";
+import { plannedDay, type TripDay, tripDays } from "#utils/trip-days";
+import type { Place } from "@servenup/shared/utils/place-entries";
 
 /** A line marked by hand that no longer matches its day's photos. */
 export interface StaleTripLine {

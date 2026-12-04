@@ -1,10 +1,10 @@
-import { shownTiers } from "@shared/utils/lower-tier";
-import { type Photo, type PhotoEntry, photosFromData } from "@shared/utils/photos";
+import { shownTiers } from "#utils/lower-tier";
+import { type Photo, type PhotoEntry, photosFromData } from "#utils/photos";
 
 // ALLPHOTOS.local.json is made by `pnpm photos:local` (which `pnpm dev` runs) and git-ignored, so
 // it's only there locally. A glob, unlike an import, doesn't fail when the file is missing.
 const localData = Object.values(
-  import.meta.glob<PhotoEntry[]>("@data/photos/ALLPHOTOS.local.json", {
+  import.meta.glob<PhotoEntry[]>("@servenup/photo-data/photos/ALLPHOTOS.local.json", {
     eager: true,
     import: "default",
   }),
@@ -19,7 +19,7 @@ const localPhotos = localData ? photosFromData(localData) : [];
  * (a top-level await), so they all see the full list, as they did when it was built in.
  */
 async function committedData(): Promise<PhotoEntry[]> {
-  const data = await import("@data/photos/ALLPHOTOS.json");
+  const data = await import("@servenup/photo-data/photos/ALLPHOTOS.json");
   return data.default as PhotoEntry[];
 }
 

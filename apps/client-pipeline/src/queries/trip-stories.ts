@@ -1,5 +1,5 @@
-import { settingMutations } from "@/queries/data-files";
-import type { CombinedData } from "@/queries/photos";
+import { settingMutations } from "#queries/data-files";
+import type { CombinedData } from "#queries/photos";
 
 /** One photo of a day's story, with the words around it on the portfolio's Trip page. */
 export interface StoryPhoto {

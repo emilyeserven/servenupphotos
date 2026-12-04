@@ -1,9 +1,4 @@
-import {
-  type BlurbSizes,
-  type BookCover,
-  DEFAULT_SIZE,
-  type PhotoBook,
-} from "@shared/utils/photo-book";
+import { type BlurbSizes, type BookCover, DEFAULT_SIZE, type PhotoBook } from "#utils/photo-book";
 
 /** A cover with every field filled in. */
 export type FullCover = Required<BookCover>;

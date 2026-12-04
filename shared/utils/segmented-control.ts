@@ -1,4 +1,4 @@
-import { cn } from "@shared/utils/utils";
+import { cn } from "#utils/utils";
 
 /** The outline around a row of buttons that switch between views, such as the Grid's tile shape. */
 export const CONTROL_FRAME =

@@ -5,10 +5,10 @@ import {
   answerablePhotos,
   existingGroups,
   photoFinder,
-} from "@/utils/compare-autogroup";
-import { type ComparePhoto, compareGroupOf, comparePhotoName } from "@/utils/compare-groups";
-import { nameFinder, readPastedObject } from "@/utils/pasted-json";
-import { textOf } from "@shared/utils/values";
+} from "#utils/compare-autogroup";
+import { type ComparePhoto, compareGroupOf, comparePhotoName } from "#utils/compare-groups";
+import { nameFinder, readPastedObject } from "#utils/pasted-json";
+import { textOf } from "@servenup/shared/utils/values";
 
 /** A group the LLM suggested making, or photos it suggested adding to a group there is. */
 export interface AutogroupSuggestion {

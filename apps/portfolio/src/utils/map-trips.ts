@@ -1,6 +1,6 @@
-import type { TripLinesMap, TripMapFeature } from "@/utils/trip-lines-map";
-import { allTimelineLabels, type TimelineLabel } from "@shared/utils/timeline-labels";
-import { count } from "@shared/utils/words";
+import type { TripLinesMap, TripMapFeature } from "#utils/trip-lines-map";
+import { allTimelineLabels, type TimelineLabel } from "@servenup/shared/utils/timeline-labels";
+import { count } from "@servenup/shared/utils/words";
 
 /** The ID the map's Trip tab gives the trip lines of days in no Trip. */
 export const NO_TRIP = "no-trip";

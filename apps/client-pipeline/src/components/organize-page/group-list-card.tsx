@@ -1,14 +1,14 @@
 import type { UseQueryResult } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { CornerDownRightIcon } from "lucide-react";
-import { AlbumMoveButtons } from "@/components/album-move-buttons";
-import { HiddenMark } from "@/components/album-visibility-card";
-import { ErrorNote } from "@/components/error-note";
-import { GroupStatus } from "@/components/group-status";
-import { QueryResult } from "@/components/query-result";
-import { SmartMark } from "@/components/smart-album/smart-album-card";
-import { FavoriteTagButton } from "@/components/tag-favorites";
-import { Button } from "@/components/ui/button";
+import { AlbumMoveButtons } from "#components/album-move-buttons";
+import { HiddenMark } from "#components/album-visibility-card";
+import { ErrorNote } from "#components/error-note";
+import { GroupStatus } from "#components/group-status";
+import { QueryResult } from "#components/query-result";
+import { SmartMark } from "#components/smart-album/smart-album-card";
+import { FavoriteTagButton } from "#components/tag-favorites";
+import { Button } from "#components/ui/button";
 import {
   Card,
   CardAction,
@@ -16,8 +16,8 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
+} from "#components/ui/card";
+import { Spinner } from "#components/ui/spinner";
 import {
   Table,
   TableBody,
@@ -25,8 +25,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { usePhotoCounts } from "@/hooks/use-photo-counts";
+} from "#components/ui/table";
+import { usePhotoCounts } from "#hooks/use-photo-counts";
 import {
   GROUP_KINDS,
   type Group,
@@ -34,8 +34,8 @@ import {
   type OrganizeResponse,
   albumTree,
   groupLabel,
-} from "@/queries/organize";
-import { EmptyNote } from "@shared/components/empty-note";
+} from "#queries/organize";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 /** Every album, tag or genre on the Albums, Tags or Photographic Genres page, in a table under its parent. */
 export function GroupListCard({

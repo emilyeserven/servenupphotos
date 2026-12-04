@@ -1,5 +1,5 @@
-import type { MetaField, MetaGroup, MetaRange, MetaValue } from "@/queries/metainfo";
-import type { CombinedPhoto } from "@/utils/group-photos";
+import type { MetaField, MetaGroup, MetaRange, MetaValue } from "#queries/metainfo";
+import type { CombinedPhoto } from "#utils/group-photos";
 
 /** One value of a field, with how many photos have it (0 for a value only a group lists). */
 export interface MetaValueCount {

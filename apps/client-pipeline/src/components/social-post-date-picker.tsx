@@ -1,14 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { CalendarIcon } from "lucide-react";
 import { useMemo, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { socialCalendarQuery } from "@/queries/publish";
-import { useChangedPhotoFiles } from "@/stores/combined-data";
-import { type UsedPostDays } from "@/utils/social-post-dates";
-import { type PostedPhotoFile, postedPhotoFiles } from "@/utils/social-post-days";
-import { isoDate, parseIsoDate, weekdayDate } from "@shared/utils/dates";
+import { Button } from "#components/ui/button";
+import { Calendar } from "#components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "#components/ui/popover";
+import { socialCalendarQuery } from "#queries/publish";
+import { useChangedPhotoFiles } from "#stores/combined-data";
+import { type UsedPostDays } from "#utils/social-post-dates";
+import { type PostedPhotoFile, postedPhotoFiles } from "#utils/social-post-days";
+import { isoDate, parseIsoDate, weekdayDate } from "@servenup/shared/utils/dates";
 
 /**
  * Every photo file as the app has it now, gallery and in flight alike, with the changes waiting for

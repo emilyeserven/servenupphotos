@@ -10,9 +10,9 @@ import {
   scrollFraction,
   groupLabels,
   type TickLevel,
-} from "@/utils/timeline-scrubber";
-import { useSize } from "@shared/utils/use-size";
-import { cn } from "@shared/utils/utils";
+} from "#utils/timeline-scrubber";
+import { useSize } from "@servenup/shared/utils/use-size";
+import { cn } from "@servenup/shared/utils/utils";
 
 /**
  * A scrubber down the right edge of the window, shown once the header above the photos has scrolled

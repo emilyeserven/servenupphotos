@@ -1,9 +1,9 @@
-import type { ContactSheet, ContactSheetPhoto } from "@/queries/contact-sheets";
-import { lookAtPhotos, tileNote } from "@/utils/contact-sheets";
-import { takenDay } from "@/utils/style-prompt";
-import { promptImageUrl } from "@/utils/tag-prompt";
-import { LAYOUTS } from "@shared/utils/photo-book";
-import { textOf } from "@shared/utils/values";
+import type { ContactSheet, ContactSheetPhoto } from "#queries/contact-sheets";
+import { lookAtPhotos, tileNote } from "#utils/contact-sheets";
+import { takenDay } from "#utils/style-prompt";
+import { promptImageUrl } from "#utils/tag-prompt";
+import { LAYOUTS } from "@servenup/shared/utils/photo-book";
+import { textOf } from "@servenup/shared/utils/values";
 
 /** A website photo the Import Book prompt lists: its file's path and its JSON. */
 export interface CatalogPhoto {

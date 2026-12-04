@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { TripSegment } from "@/queries/trip-lines";
-import { ridesLine } from "@/utils/trip-hop-lines";
+import type { TripSegment } from "#queries/trip-lines";
+import { ridesLine } from "#utils/trip-hop-lines";
 
 const spot = { latitude: 1, longitude: 2 };
 

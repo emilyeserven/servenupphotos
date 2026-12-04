@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { tripColors, tripLinePaint, tripLineStroke, tripLineStyle } from "@shared/utils/map-theme";
+import { tripColors, tripLinePaint, tripLineStroke, tripLineStyle } from "#utils/map-theme";
 
 const light = tripColors(false);
 const dark = tripColors(true);

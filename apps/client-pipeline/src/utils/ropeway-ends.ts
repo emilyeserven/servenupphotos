@@ -1,7 +1,7 @@
-import type { TripPoint, TripSegment, TripTransitLine } from "@/queries/trip-lines";
-import { legKeys } from "@/utils/hop-legs";
-import type { GapDraft } from "@/utils/trip-gaps";
-import { withHopLine, withNamedLine } from "@/utils/trip-hop-lines";
+import type { TripPoint, TripSegment, TripTransitLine } from "#queries/trip-lines";
+import { legKeys } from "#utils/hop-legs";
+import type { GapDraft } from "#utils/trip-gaps";
+import { withHopLine, withNamedLine } from "#utils/trip-hop-lines";
 
 /**
  * A ropeway's start or end station being picked on the map, with the leg key (`legKeys`) of its hop,

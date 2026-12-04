@@ -1,17 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BookImage } from "lucide-react";
-import { AlbumStrip } from "@/components/album-strip";
-import { PhotoLightbox } from "@/components/photo-lightbox";
-import { SiteHomeLink } from "@/components/site-home-link";
-import { TripStrip } from "@/components/trip-strip";
-import { coverPhotos } from "@/utils/album-layout";
-import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/utils/shown-photo";
-import { albumPhotos, newestWithImages } from "@/utils/spotlight-zones";
-import type { ImagePhoto } from "@/utils/spotlight-zones";
-import { shownPhotos, storyDays, type TripPage, tripPages } from "@/utils/trip-pages";
-import { EmptyNote } from "@shared/components/empty-note";
-import { photos as allPhotos } from "@shared/utils/all-photos";
-import { albums, albumShown, albumTree } from "@shared/utils/groups";
+import { AlbumStrip } from "#components/album-strip";
+import { PhotoLightbox } from "#components/photo-lightbox";
+import { SiteHomeLink } from "#components/site-home-link";
+import { TripStrip } from "#components/trip-strip";
+import { coverPhotos } from "#utils/album-layout";
+import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "#utils/shown-photo";
+import { albumPhotos, newestWithImages } from "#utils/spotlight-zones";
+import type { ImagePhoto } from "#utils/spotlight-zones";
+import { shownPhotos, storyDays, type TripPage, tripPages } from "#utils/trip-pages";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { photos as allPhotos } from "@servenup/shared/utils/all-photos";
+import { albums, albumShown, albumTree } from "@servenup/shared/utils/groups";
 
 export const Route = createFileRoute("/albums/")({
   validateSearch: (search: Record<string, unknown>): ShownPhotoSearch => parseShownPhoto(search),

@@ -1,15 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
 import { DownloadIcon } from "lucide-react";
-import { CopyPromptButton } from "@/components/bulk-tagging/pick-controls";
-import { ErrorNote } from "@/components/error-note";
-import { QueryResult } from "@/components/query-result";
-import { LibraryAnswer, useFilteredNames } from "@/components/tag-library/library-answer";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { type TagLibraryExport, tagLibraryQuery } from "@/queries/tag-library";
-import { downloadFile } from "@/utils/album-layout-editor";
-import { tagLibraryJson, tagLibraryPrompt } from "@/utils/tag-library-prompt";
-import { count } from "@shared/utils/words";
+import { CopyPromptButton } from "#components/bulk-tagging/pick-controls";
+import { ErrorNote } from "#components/error-note";
+import { QueryResult } from "#components/query-result";
+import { LibraryAnswer, useFilteredNames } from "#components/tag-library/library-answer";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { type TagLibraryExport, tagLibraryQuery } from "#queries/tag-library";
+import { downloadFile } from "#utils/album-layout-editor";
+import { tagLibraryJson, tagLibraryPrompt } from "#utils/tag-library-prompt";
+import { count } from "@servenup/shared/utils/words";
 
 /**
  * Tag library: reads every tag and every photo with its tags, copies them into one prompt (or

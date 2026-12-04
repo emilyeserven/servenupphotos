@@ -1,15 +1,15 @@
-import type { CombinedData } from "@/queries/photos";
-import { type CombinedPhoto, currentPhotos } from "@/utils/group-photos";
-import { photoGpsSource } from "@/utils/photo-map";
-import { relationUses } from "@/utils/relation-uses";
+import type { CombinedData } from "#queries/photos";
+import { type CombinedPhoto, currentPhotos } from "#utils/group-photos";
+import { photoGpsSource } from "#utils/photo-map";
+import { relationUses } from "#utils/relation-uses";
 import {
   type Localization,
   type LocalizationType,
   localizationId,
   type Place,
   savedPlaces,
-} from "@shared/utils/place-entries";
-import { textOf } from "@shared/utils/values";
+} from "@servenup/shared/utils/place-entries";
+import { textOf } from "@servenup/shared/utils/values";
 
 /** One country, city, place or relation word to localize, with how many photos list it. */
 export interface LocalizationRow {

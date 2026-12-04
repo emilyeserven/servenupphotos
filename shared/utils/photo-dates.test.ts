@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseAddedDate, parseCreateDate } from "@shared/utils/photo-dates";
+import { parseAddedDate, parseCreateDate } from "#utils/photo-dates";
 
 test("reads exiftool's capture time as local time", () => {
   const date = parseCreateDate("2026:05:16 15:24:10");

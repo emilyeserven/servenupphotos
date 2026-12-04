@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import type { RouteSource } from "@/queries/transit";
+import type { RouteSource } from "#queries/transit";
 
 interface RouteSourceState {
   /** Where Find lines and Look up route look: OpenStreetMap's Overpass servers, or Transitland. */

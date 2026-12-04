@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { useLocalEditsStore } from "@/stores/local-edits";
+import { useLocalEditsStore } from "#stores/local-edits";
 
 const store = useLocalEditsStore;
 beforeEach(() => store.getState().discard());

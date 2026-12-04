@@ -1,4 +1,4 @@
-import type { LightroomAlbum, LightroomFolder, LightroomItem } from "@/utils/lightroom-albums";
+import type { LightroomAlbum, LightroomFolder, LightroomItem } from "#utils/lightroom-albums";
 
 /** The path of a name inside a folder, such as "Travel/Busan", or just the name at the top. */
 function join(folder: string, name: string): string {

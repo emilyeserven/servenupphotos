@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { PhotoBook } from "@shared/utils/photo-book";
+import type { PhotoBook } from "#utils/photo-book";
 import {
   DEFAULT_BLURB,
   DEFAULT_COVER,
@@ -16,7 +16,7 @@ import {
   setBlurb,
   setCover,
   validBlurb,
-} from "@shared/utils/photo-book-cover";
+} from "#utils/photo-book-cover";
 
 const book: PhotoBook = { id: "korea", name: "Korea", template: "", pages: [] };
 

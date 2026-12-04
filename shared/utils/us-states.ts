@@ -1,4 +1,4 @@
-import type { CaptionValues } from "@shared/utils/caption-template";
+import type { CaptionValues } from "#utils/caption-template";
 
 /** Each US state, and Washington, D.C., by its name, with its standard two-letter abbreviation. */
 const US_STATES: Record<string, string> = {

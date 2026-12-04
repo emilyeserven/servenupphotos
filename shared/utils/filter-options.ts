@@ -1,24 +1,16 @@
-import type { EquipmentKey } from "@shared/utils/camera-filters";
-import {
-  albums,
-  genres,
-  type Group,
-  subAlbums,
-  subGenres,
-  subTags,
-  tags,
-} from "@shared/utils/groups";
+import type { EquipmentKey } from "#utils/camera-filters";
+import { albums, genres, type Group, subAlbums, subGenres, subTags, tags } from "#utils/groups";
 import {
   localizeName,
   localizePlace,
   placeAncestry,
   placeById,
   type Localized,
-} from "@shared/utils/localize";
-import { groupTree, groupValues, type MetaGroup } from "@shared/utils/metadata-groups";
-import { type FilterKey, type LocationKey, matchesFilters } from "@shared/utils/photo-filters";
-import { distinctState } from "@shared/utils/photo-places";
-import type { Photo } from "@shared/utils/photos";
+} from "#utils/localize";
+import { groupTree, groupValues, type MetaGroup } from "#utils/metadata-groups";
+import { type FilterKey, type LocationKey, matchesFilters } from "#utils/photo-filters";
+import { distinctState } from "#utils/photo-places";
+import type { Photo } from "#utils/photos";
 
 /** One choice of a filter's dropdown. */
 export interface FilterOption {

@@ -1,18 +1,18 @@
-import { CopyPromptButton } from "@/components/bulk-tagging/pick-controls";
-import { ContactSheetsButton, useContactSheets } from "@/components/contact-sheets-button";
-import { FieldLabel } from "@/components/field-label";
-import { Segmented } from "@/components/lightroom-albums/segmented";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { CopyPromptButton } from "#components/bulk-tagging/pick-controls";
+import { ContactSheetsButton, useContactSheets } from "#components/contact-sheets-button";
+import { FieldLabel } from "#components/field-label";
+import { Segmented } from "#components/lightroom-albums/segmented";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Input } from "#components/ui/input";
 import {
   type BookSource,
   type CatalogDates,
   type CatalogPhoto,
   bookImportPrompt,
   catalogSheetPhotos,
-} from "@/utils/book-import-prompt";
-import { EmptyNote } from "@shared/components/empty-note";
-import { count } from "@shared/utils/words";
+} from "#utils/book-import-prompt";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { count } from "@servenup/shared/utils/words";
 
 const SOURCES: { value: BookSource; label: string }[] = [
   { value: "pdf", label: "PDF" },

@@ -1,11 +1,11 @@
-import { cn } from "@/utils/utils";
+import { cn } from "#utils/utils";
 import {
   CONDITION_FIELDS,
   type ConditionState,
   type PlaceForm,
   conditionState,
   withCondition,
-} from "@shared/utils/caption-place-form";
+} from "@servenup/shared/utils/caption-place-form";
 
 /** What each field is called in a form's condition. */
 const FIELD_LABELS: Record<string, string> = {

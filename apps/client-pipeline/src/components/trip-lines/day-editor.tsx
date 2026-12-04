@@ -1,41 +1,41 @@
 import { useQuery } from "@tanstack/react-query";
 import { Rows3 } from "lucide-react";
 import { useRef, useState } from "react";
-import { useDaySave, useLeaveGuard } from "@/components/trip-lines/day-save";
+import { useDaySave, useLeaveGuard } from "#components/trip-lines/day-save";
 import {
   type EditorView,
   type LineMode,
   LineSwitch,
   SaveBar,
-} from "@/components/trip-lines/editor-actions";
-import { PickHint, type SpotPick } from "@/components/trip-lines/end-spots";
-import { GroupStrip } from "@/components/trip-lines/group-strip";
-import { RouteMap } from "@/components/trip-lines/route-map";
-import { MapTools, type MapPick } from "@/components/trip-lines/route-tools";
-import { useDayPlaceAreas } from "@/components/trip-lines/use-day-place-areas";
-import { stripVias } from "@/components/trip-lines/via-list";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
+} from "#components/trip-lines/editor-actions";
+import { PickHint, type SpotPick } from "#components/trip-lines/end-spots";
+import { GroupStrip } from "#components/trip-lines/group-strip";
+import { RouteMap } from "#components/trip-lines/route-map";
+import { MapTools, type MapPick } from "#components/trip-lines/route-tools";
+import { useDayPlaceAreas } from "#components/trip-lines/use-day-place-areas";
+import { stripVias } from "#components/trip-lines/via-list";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader } from "#components/ui/card";
 import {
   autoTripLineQuery,
   type TripFence,
   type TripLine,
   type TripPoint,
   type TripSegment,
-} from "@/queries/trip-lines";
-import { isBreakPick, withBreakEnd } from "@/utils/break-ends";
-import { isRopewayPick, withRopewayEnd } from "@/utils/ropeway-ends";
-import type { TripDay, TripPhoto } from "@/utils/trip-days";
-import { draftOf, type GapDraft, segmentsOf, walkingDraft, withStops } from "@/utils/trip-gaps";
-import { placeGroups } from "@/utils/trip-groups";
-import { editedView, modeView } from "@/utils/trip-line-view";
-import { useTripDaySearch } from "@/utils/trip-lines-search";
-import { movedId, orderToSave, orderedPhotos } from "@/utils/trip-order";
-import { movedVia, withVia } from "@/utils/trip-points";
-import { keptStops, type KeptStops, withStopVias } from "@/utils/trip-stops-kept";
-import { newVisit, withVisit } from "@/utils/trip-visits";
-import { isAreaPick, withAreaEnd } from "@/utils/trip-wander";
-import { viasInRouteOrder } from "@/utils/via-order";
+} from "#queries/trip-lines";
+import { isBreakPick, withBreakEnd } from "#utils/break-ends";
+import { isRopewayPick, withRopewayEnd } from "#utils/ropeway-ends";
+import type { TripDay, TripPhoto } from "#utils/trip-days";
+import { draftOf, type GapDraft, segmentsOf, walkingDraft, withStops } from "#utils/trip-gaps";
+import { placeGroups } from "#utils/trip-groups";
+import { editedView, modeView } from "#utils/trip-line-view";
+import { useTripDaySearch } from "#utils/trip-lines-search";
+import { movedId, orderToSave, orderedPhotos } from "#utils/trip-order";
+import { movedVia, withVia } from "#utils/trip-points";
+import { keptStops, type KeptStops, withStopVias } from "#utils/trip-stops-kept";
+import { newVisit, withVisit } from "#utils/trip-visits";
+import { isAreaPick, withAreaEnd } from "#utils/trip-wander";
+import { viasInRouteOrder } from "#utils/via-order";
 
 /**
  * What the editor shows first: the saved line by hand, the automatic line, or nothing yet. A day

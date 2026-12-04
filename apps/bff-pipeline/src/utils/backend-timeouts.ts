@@ -1,6 +1,6 @@
 import { setTimeout as sleep } from "node:timers/promises";
 import type { FastifyBaseLogger } from "fastify";
-import { env } from "../env.js";
+import { env } from "#env";
 import { type RelayTimeouts, setRelayTimeouts } from "./timeouts.js";
 
 /** How much longer than the backend gives a path the BFF waits, so the backend's own error arrives first. */

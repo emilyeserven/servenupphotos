@@ -1,16 +1,16 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Route, X } from "lucide-react";
 import { useState } from "react";
-import { Busy, SaveNote } from "@/components/entry-buttons";
-import { LineBadge, LineChoices } from "@/components/trip-lines/line-choices";
-import { MapDownloads } from "@/components/trip-lines/map-downloads";
-import { SearchedNote } from "@/components/trip-lines/searched-note";
-import { Button } from "@/components/ui/button";
-import { fetchTrack, type Spot, type TransitLine, transitLinesQuery } from "@/queries/transit";
-import type { TripTransitLine } from "@/queries/trip-lines";
-import { useRouteSourceStore } from "@/stores/route-source";
-import { lookupSource } from "@/utils/lookup-source";
-import { lineOf } from "@/utils/transit-line";
+import { Busy, SaveNote } from "#components/entry-buttons";
+import { LineBadge, LineChoices } from "#components/trip-lines/line-choices";
+import { MapDownloads } from "#components/trip-lines/map-downloads";
+import { SearchedNote } from "#components/trip-lines/searched-note";
+import { Button } from "#components/ui/button";
+import { fetchTrack, type Spot, type TransitLine, transitLinesQuery } from "#queries/transit";
+import type { TripTransitLine } from "#queries/trip-lines";
+import { useRouteSourceStore } from "#stores/route-source";
+import { lookupSource } from "#utils/lookup-source";
+import { lineOf } from "#utils/transit-line";
 
 interface LineFinderProps {
   /** The kind of line, such as "train". */

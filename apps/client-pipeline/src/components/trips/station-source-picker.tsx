@@ -1,6 +1,6 @@
-import { SourceSelect } from "@/components/source-select";
-import type { StationSource } from "@/queries/transit";
-import { useStationSourceStore } from "@/stores/station-source";
+import { SourceSelect } from "#components/source-select";
+import type { StationSource } from "#queries/transit";
+import { useStationSourceStore } from "#stores/station-source";
 
 /** The services a station search can ask, as the menu names them. */
 const SOURCES: { value: StationSource; label: string }[] = [

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { SocialPhoto } from "@/queries/publish";
-import { NO_FOCUS, isFocused, matchesFocus, parseList, takenDay } from "@/utils/social-focus";
+import type { SocialPhoto } from "#queries/publish";
+import { NO_FOCUS, isFocused, matchesFocus, parseList, takenDay } from "#utils/social-focus";
 
 /** A calendar photo with this JSON, eligible for social media unless said otherwise. */
 function photo(data: Record<string, unknown>, isSocialMediaEligible = true): SocialPhoto {

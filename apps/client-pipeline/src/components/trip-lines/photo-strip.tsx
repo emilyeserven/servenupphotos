@@ -1,24 +1,24 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, Flag, Play, Plus, Scissors } from "lucide-react";
-import { photoName, squareUrl } from "@/components/group-photo-grid";
-import { END_GAPS, GapPicker, type GapPickerProps } from "@/components/trip-lines/gap-picker";
-import { type OnStopWay, StopsWithWays } from "@/components/trip-lines/stop-way-picker";
+import { photoName, squareUrl } from "#components/group-photo-grid";
+import { END_GAPS, GapPicker, type GapPickerProps } from "#components/trip-lines/gap-picker";
+import { type OnStopWay, StopsWithWays } from "#components/trip-lines/stop-way-picker";
 import {
   EndChip,
   StripEnd,
   type StripEnds,
   withoutChipStop,
-} from "@/components/trip-lines/strip-ends";
-import { type StripVia, ViaChips } from "@/components/trip-lines/via-list";
-import { VisitChips } from "@/components/trip-lines/visit-chips";
-import { VisitInsert } from "@/components/trip-lines/visit-insert";
-import { Button } from "@/components/ui/button";
-import type { TripVisit } from "@/queries/trip-lines";
-import { insertChoices } from "@/utils/stop-insert";
-import type { TripPhoto } from "@/utils/trip-days";
-import type { Gap } from "@/utils/trip-gaps";
-import { firstStops, visitsAfter } from "@/utils/trip-visits";
-import { cn } from "@/utils/utils";
+} from "#components/trip-lines/strip-ends";
+import { type StripVia, ViaChips } from "#components/trip-lines/via-list";
+import { VisitChips } from "#components/trip-lines/visit-chips";
+import { VisitInsert } from "#components/trip-lines/visit-insert";
+import { Button } from "#components/ui/button";
+import type { TripVisit } from "#queries/trip-lines";
+import { insertChoices } from "#utils/stop-insert";
+import type { TripPhoto } from "#utils/trip-days";
+import type { Gap } from "#utils/trip-gaps";
+import { firstStops, visitsAfter } from "#utils/trip-visits";
+import { cn } from "#utils/utils";
 
 interface PhotoStripProps {
   photos: TripPhoto[];

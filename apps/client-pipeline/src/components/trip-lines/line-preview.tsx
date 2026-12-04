@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
-import { lineFeatures } from "@/components/trip-lines/route-geometry";
-import { basemapQuery, type TripLine } from "@/queries/trip-lines";
-import { type PlacedTile, type PreviewBox, previewBox } from "@/utils/preview-tiles";
-import type { TripPhoto } from "@/utils/trip-days";
-import { orderedPhotos } from "@/utils/trip-order";
-import { tripLineStroke, tripLineStyle, useIsDark } from "@shared/utils/map-theme";
+import { lineFeatures } from "#components/trip-lines/route-geometry";
+import { basemapQuery, type TripLine } from "#queries/trip-lines";
+import { type PlacedTile, type PreviewBox, previewBox } from "#utils/preview-tiles";
+import type { TripPhoto } from "#utils/trip-days";
+import { orderedPhotos } from "#utils/trip-order";
+import { tripLineStroke, tripLineStyle, useIsDark } from "@servenup/shared/utils/map-theme";
 
 /** The preview's size in its own units; it stretches to its card's width. */
 const WIDTH = 240;

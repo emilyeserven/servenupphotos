@@ -1,15 +1,15 @@
 import { ChevronsUpDown, MapPin } from "lucide-react";
-import { ClearFilterButton } from "@shared/components/clear-filter-button";
-import { PlacesPanel } from "@shared/components/place-columns";
-import { useScriptDisplay } from "@shared/components/script-display-provider";
-import { TruncatedText } from "@shared/components/truncated-text";
-import { Button } from "@shared/components/ui/button";
-import { Popover, PopoverTrigger } from "@shared/components/ui/popover";
-import type { LocationOption } from "@shared/utils/filter-options";
-import type { ScriptDisplay } from "@shared/utils/localize";
-import { NO_STATE } from "@shared/utils/photo-filters";
-import { everyOption, valueOf } from "@shared/utils/place-tree";
-import { cn } from "@shared/utils/utils";
+import { ClearFilterButton } from "#components/clear-filter-button";
+import { PlacesPanel } from "#components/place-columns";
+import { useScriptDisplay } from "#components/script-display-provider";
+import { TruncatedText } from "#components/truncated-text";
+import { Button } from "#components/ui/button";
+import { Popover, PopoverTrigger } from "#components/ui/popover";
+import type { LocationOption } from "#utils/filter-options";
+import type { ScriptDisplay } from "#utils/localize";
+import { NO_STATE } from "#utils/photo-filters";
+import { everyOption, valueOf } from "#utils/place-tree";
+import { cn } from "#utils/utils";
 
 /** What the button says: "All places", the one place's name, or how many are chosen. */
 function buttonText(options: LocationOption[], selected: string[], script: ScriptDisplay): string {

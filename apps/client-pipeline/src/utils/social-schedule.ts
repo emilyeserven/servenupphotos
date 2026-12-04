@@ -1,7 +1,7 @@
-import type { SocialPhoto } from "@/queries/publish";
-import type { FieldChange, LocalEdit } from "@/stores/local-edits";
-import { isSetAside } from "@/utils/drafts";
-import { PUBLISH_DATE } from "@/utils/photo-fields";
+import type { SocialPhoto } from "#queries/publish";
+import type { FieldChange, LocalEdit } from "#stores/local-edits";
+import { isSetAside } from "#utils/drafts";
+import { PUBLISH_DATE } from "#utils/photo-fields";
 
 /** The type a photo dragged between Instagram calendar days (or Social Feed tiles) carries its file path under. */
 export const PHOTO_DRAG_TYPE = "application/x-photo-path";

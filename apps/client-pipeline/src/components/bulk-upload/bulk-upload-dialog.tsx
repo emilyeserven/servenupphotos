@@ -1,11 +1,11 @@
-import { BulkUploadPanel } from "@/components/bulk-upload/bulk-upload-panel";
+import { BulkUploadPanel } from "#components/bulk-upload/bulk-upload-panel";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "#components/ui/dialog";
 
 interface BulkUploadDialogProps {
   open: boolean;

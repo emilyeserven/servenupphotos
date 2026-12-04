@@ -6,14 +6,10 @@ import {
   pruneToSave,
   useChangeToggle,
   useTagSave,
-} from "@/components/prune-tags/change-list";
-import { CommitSuccess } from "@/components/update-data-shared";
-import {
-  type PruneTags,
-  type PruneTagsPreview,
-  applyPruneTagsMutation,
-} from "@/queries/prune-tags";
-import { count } from "@shared/utils/words";
+} from "#components/prune-tags/change-list";
+import { CommitSuccess } from "#components/update-data-shared";
+import { type PruneTags, type PruneTagsPreview, applyPruneTagsMutation } from "#queries/prune-tags";
+import { count } from "@servenup/shared/utils/words";
 
 /** How many changes save makes, notes too. */
 function changeCount(save: PruneTags & { notes: unknown[] }): number {

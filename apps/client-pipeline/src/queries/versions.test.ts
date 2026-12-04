@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { THUMBNAIL, parseVersionKey, versionKeys } from "@/queries/versions";
+import { THUMBNAIL, parseVersionKey, versionKeys } from "#queries/versions";
 
 test("a resized version's R2 key names its version and the original's key without its extension", () => {
   assert.deepEqual(parseVersionKey("photos/abc-DSCF1-medium.webp"), {

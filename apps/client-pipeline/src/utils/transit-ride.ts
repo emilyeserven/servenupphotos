@@ -1,7 +1,7 @@
-import type { HopAsk, Spot, Track, TransitStop } from "@/queries/transit";
-import type { TripPoint, TripTransitLine } from "@/queries/trip-lines";
-import type { TripLegRide } from "@/queries/trips";
-import { lineOf } from "@/utils/transit-line";
+import type { HopAsk, Spot, Track, TransitStop } from "#queries/transit";
+import type { TripPoint, TripTransitLine } from "#queries/trip-lines";
+import type { TripLegRide } from "#queries/trips";
+import { lineOf } from "#utils/transit-line";
 
 /**
  * A hop's ride: the line, its track, the stations it got on and off at, and the lines it rode in

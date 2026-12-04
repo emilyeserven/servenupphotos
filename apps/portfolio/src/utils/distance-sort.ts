@@ -1,9 +1,9 @@
-import type { ColorOrder } from "@shared/utils/color-sort";
-import { distanceKm, type Point } from "@shared/utils/distance";
-import type { LocationOption } from "@shared/utils/filter-options";
-import { placeById } from "@shared/utils/localize";
-import { filterPhotos, LOCATION_KEYS, locationFilters } from "@shared/utils/photo-filters";
-import type { Photo } from "@shared/utils/photos";
+import type { ColorOrder } from "@servenup/shared/utils/color-sort";
+import { distanceKm, type Point } from "@servenup/shared/utils/distance";
+import type { LocationOption } from "@servenup/shared/utils/filter-options";
+import { placeById } from "@servenup/shared/utils/localize";
+import { filterPhotos, LOCATION_KEYS, locationFilters } from "@servenup/shared/utils/photo-filters";
+import type { Photo } from "@servenup/shared/utils/photos";
 
 /** Where **Distance** measures from when the URL doesn't say: Stamford, CT. */
 export const DEFAULT_NEAR: Point = { latitude: 41.0534, longitude: -73.5387 };

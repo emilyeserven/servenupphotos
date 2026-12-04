@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { withStateAbbreviations } from "@shared/utils/us-states";
+import { withStateAbbreviations } from "#utils/us-states";
 
 test("a US state written out in a state placeholder becomes its abbreviation", () => {
   const values = { state: "California", stateLocalized: "New York", city: "Georgia" };

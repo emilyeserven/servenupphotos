@@ -1,23 +1,23 @@
 import { Link } from "@tanstack/react-router";
 import { ScaleIcon, XIcon } from "lucide-react";
 import { useState } from "react";
-import { IconToolButton } from "@/components/icon-tool-button";
-import { Button } from "@/components/ui/button";
+import { IconToolButton } from "#components/icon-tool-button";
+import { Button } from "#components/ui/button";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
-import { SingleCombobox } from "@/components/ui/single-combobox";
-import { useCompareEdits, useCompareGroups } from "@/hooks/use-compare-groups";
-import type { InFlightFileRead } from "@/queries/photos";
-import { useLocalEditsStore } from "@/stores/local-edits";
-import { canCompare, compareGroupOf } from "@/utils/compare-groups";
-import { editedData } from "@/utils/undecided";
-import { cn } from "@/utils/utils";
-import { count } from "@shared/utils/words";
+} from "#components/ui/dialog";
+import { SingleCombobox } from "#components/ui/single-combobox";
+import { useCompareEdits, useCompareGroups } from "#hooks/use-compare-groups";
+import type { InFlightFileRead } from "#queries/photos";
+import { useLocalEditsStore } from "#stores/local-edits";
+import { canCompare, compareGroupOf } from "#utils/compare-groups";
+import { editedData } from "#utils/undecided";
+import { cn } from "#utils/utils";
+import { count } from "@servenup/shared/utils/words";
 
 /** The compare group the file is in with its local edits made, or undefined when it's in none. */
 function useGroupOf(file: InFlightFileRead): string | undefined {

@@ -1,4 +1,4 @@
-import { ErrorNote } from "@/components/error-note";
+import { ErrorNote } from "#components/error-note";
 
 /** Whether a page's last change is saved for Commit, being saved, or failed to save and why. */
 export function SaveState({ saving, error }: { saving: boolean; error: Error | null }) {

@@ -1,10 +1,10 @@
 import type { KeyboardEvent } from "react";
-import { type GalleryFile, fullImageUrl } from "@/components/gallery/gallery-files";
-import { EditButton, KIND_MARKS } from "@/components/gallery/kind-mark";
-import { ImageLightbox } from "@/components/image-lightbox";
-import { focusLightboxPhoto, LightboxSideArrows } from "@/components/lightbox-side-arrows";
-import { steppedPath } from "@/utils/compare-keys";
-import { arrowStep } from "@/utils/social-feed";
+import { type GalleryFile, fullImageUrl } from "#components/gallery/gallery-files";
+import { EditButton, KIND_MARKS } from "#components/gallery/kind-mark";
+import { ImageLightbox } from "#components/image-lightbox";
+import { focusLightboxPhoto, LightboxSideArrows } from "#components/lightbox-side-arrows";
+import { steppedPath } from "#utils/compare-keys";
+import { arrowStep } from "#utils/social-feed";
 
 interface GalleryLightboxProps {
   /** The photos the Gallery shows, in its sort; the ones without an image in R2 are skipped. */

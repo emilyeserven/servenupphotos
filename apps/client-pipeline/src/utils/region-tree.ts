@@ -1,5 +1,5 @@
-import { type LocationNames, winningName } from "@/utils/location-names";
-import { placeChain } from "@/utils/place-chain";
+import { type LocationNames, winningName } from "#utils/location-names";
+import { placeChain } from "#utils/place-chain";
 import {
   type CityRow,
   type CountryRow,
@@ -7,8 +7,8 @@ import {
   cityOfPlace,
   regionKey,
   stateOfPlace,
-} from "@/utils/place-cities";
-import type { Place } from "@shared/utils/place-entries";
+} from "#utils/place-cities";
+import type { Place } from "@servenup/shared/utils/place-entries";
 
 /** What a row of the Places list is: a country, a city in it, or a place in a city or another place. */
 export type RegionKind = "country" | "state" | "city" | "place";

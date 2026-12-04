@@ -1,4 +1,4 @@
-import type { Group } from "@/queries/organize";
+import type { Group } from "#queries/organize";
 
 /** The ID of the album's parent among albums, or "" when it's at the top level. */
 function placedParent(albums: Group[], album: Group): string {

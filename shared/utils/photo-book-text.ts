@@ -1,9 +1,4 @@
-import {
-  type BookPage,
-  type PhotoBook,
-  TEXT_PAGE_PHOTOS,
-  type TextSide,
-} from "@shared/utils/photo-book";
+import { type BookPage, type PhotoBook, TEXT_PAGE_PHOTOS, type TextSide } from "#utils/photo-book";
 
 /** The most columns a text page's text flows into. */
 export const TEXT_PAGE_COLUMNS = 3;

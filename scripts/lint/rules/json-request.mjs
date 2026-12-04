@@ -14,10 +14,10 @@ const REQUEST_FILE = /queries[\\/]request\.ts$/;
 export default {
   meta: {
     type: "suggestion",
-    docs: { description: "Send JSON with post, put or del from @/queries/request." },
+    docs: { description: "Send JSON with post, put or del from #queries/request." },
     messages: {
       header:
-        "Send JSON with post, put or del from @/queries/request instead of writing a content-type header.",
+        "Send JSON with post, put or del from #queries/request instead of writing a content-type header.",
     },
   },
   create(context) {

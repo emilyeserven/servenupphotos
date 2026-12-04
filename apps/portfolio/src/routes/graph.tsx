@@ -1,26 +1,30 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ChartColumn } from "lucide-react";
 import { useMemo } from "react";
-import { COLUMN, GraphBuilder } from "@/components/graph-builder/graph-builder";
-import { SiteHomeLink } from "@/components/site-home-link";
+import { COLUMN, GraphBuilder } from "#components/graph-builder/graph-builder";
+import { SiteHomeLink } from "#components/site-home-link";
 import {
   GRAPH_PARAMS,
   type GraphSearch,
   graphFromSearch,
   graphToSearch,
   parseGraphSearch,
-} from "@/utils/graph-search";
-import { useGraphWide } from "@/utils/graph-wide";
-import { parseShownPhoto, type ShownPhotoSearch } from "@/utils/shown-photo";
-import { photos } from "@shared/utils/all-photos";
+} from "#utils/graph-search";
+import { useGraphWide } from "#utils/graph-wide";
+import { parseShownPhoto, type ShownPhotoSearch } from "#utils/shown-photo";
+import { photos } from "@servenup/shared/utils/all-photos";
 import {
   type CameraFilters,
   filterWithCamera,
   parseCameraFilters,
-} from "@shared/utils/camera-filters";
-import { type ColorFilters, filterByColors, parseColorFilters } from "@shared/utils/color-search";
-import type { GraphConfig } from "@shared/utils/graph-data";
-import { parseFilters, type PhotoFilters } from "@shared/utils/photo-filters";
+} from "@servenup/shared/utils/camera-filters";
+import {
+  type ColorFilters,
+  filterByColors,
+  parseColorFilters,
+} from "@servenup/shared/utils/color-search";
+import type { GraphConfig } from "@servenup/shared/utils/graph-data";
+import { parseFilters, type PhotoFilters } from "@servenup/shared/utils/photo-filters";
 
 /**
  * What the Graph page keeps in the URL: the site's usual filters, Visuals' colors, the selected

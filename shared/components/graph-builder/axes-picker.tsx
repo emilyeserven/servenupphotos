@@ -1,18 +1,10 @@
 import { Move3d } from "lucide-react";
-import { ChoiceRow } from "@shared/components/choice-row";
-import {
-  GraphPicker,
-  type GraphPickerSection,
-} from "@shared/components/graph-builder/graph-picker";
-import { StatChoices } from "@shared/components/graph-builder/stat-choices";
-import { type GraphConfig, hasYStat, statById } from "@shared/utils/graph-data";
-import {
-  measureChange,
-  measureChoices,
-  measureName,
-  shownMeasure,
-} from "@shared/utils/graph-measure";
-import { orderChoices, orderName } from "@shared/utils/graph-order";
+import { ChoiceRow } from "#components/choice-row";
+import { GraphPicker, type GraphPickerSection } from "#components/graph-builder/graph-picker";
+import { StatChoices } from "#components/graph-builder/stat-choices";
+import { type GraphConfig, hasYStat, statById } from "#utils/graph-data";
+import { measureChange, measureChoices, measureName, shownMeasure } from "#utils/graph-measure";
+import { orderChoices, orderName } from "#utils/graph-order";
 
 /** A change to some of the graph's settings. */
 type ConfigChange = (change: Partial<GraphConfig>) => void;

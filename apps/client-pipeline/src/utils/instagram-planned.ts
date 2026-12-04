@@ -1,6 +1,6 @@
-import { isSetAside } from "@/utils/drafts";
-import type { PostedPhotoFile } from "@/utils/social-post-days";
-import { type SocialPostDraft, newSocialPost, savedSocialPosts } from "@/utils/social-posts";
+import { isSetAside } from "#utils/drafts";
+import type { PostedPhotoFile } from "#utils/social-post-days";
+import { type SocialPostDraft, newSocialPost, savedSocialPosts } from "#utils/social-posts";
 
 /** A photo still to put on Instagram, as the Planned page walks through them. */
 export interface PlannedPhoto {
@@ -79,4 +79,12 @@ export function withScheduled(planned: PlannedPhoto, caption: string): SocialPos
 
 function scheduledDraft(post: SocialPostDraft, day: string, caption: string): SocialPostDraft {
   return { ...post, status: "scheduled", date: day, caption: post.caption.trim() || caption };
+}
+
+/** The caption with each hashtag it doesn't already have added on a line of its own at the end. */
+export function withHashtags(caption: string, hashtags: readonly string[]): string {
+  const has = new Set(caption.match(/#[\p{L}\p{N}_]+/gu)?.map((tag) => tag.slice(1).toLowerCase()));
+  const missing = hashtags.filter((tag) => !has.has(tag.toLowerCase()));
+  if (missing.length === 0) return caption;
+  return `${caption.trimEnd()}\n\n${missing.map((tag) => `#${tag}`).join(" ")}`;
 }

@@ -1,5 +1,5 @@
 import { mutationOptions } from "@tanstack/react-query";
-import { del, post } from "@/queries/request";
+import { del, post } from "#queries/request";
 
 /** One photo to put on a contact sheet: the name the prompt calls it by, and its image. */
 export interface ContactSheetPhoto {

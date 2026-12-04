@@ -1,11 +1,11 @@
 import { ArrowDown, ArrowUp, ListOrdered, X } from "lucide-react";
-import { ViaBySelect } from "@/components/trip-lines/via-by-select";
-import { Button } from "@/components/ui/button";
-import type { TripSegment } from "@/queries/trip-lines";
-import { type WalkEnd, walkOfKey } from "@/utils/station-walks";
-import type { TripDay } from "@/utils/trip-days";
-import type { GapDraft, ViaKey } from "@/utils/trip-gaps";
-import { movedVia } from "@/utils/trip-points";
+import { ViaBySelect } from "#components/trip-lines/via-by-select";
+import { Button } from "#components/ui/button";
+import type { TripSegment } from "#queries/trip-lines";
+import { type WalkEnd, walkOfKey } from "#utils/station-walks";
+import type { TripDay } from "#utils/trip-days";
+import type { GapDraft, ViaKey } from "#utils/trip-gaps";
+import { movedVia } from "#utils/trip-points";
 import {
   canMove,
   movedInRoute,
@@ -13,8 +13,8 @@ import {
   photoAfter,
   viasInRouteOrder,
   walkViaKeys,
-} from "@/utils/via-order";
-import { sharedBy, viaInWalkingOrder, viaOutOfOrder, withViaBy } from "@/utils/via-tidy";
+} from "#utils/via-order";
+import { sharedBy, viaInWalkingOrder, viaOutOfOrder, withViaBy } from "#utils/via-tidy";
 
 interface ViaListProps {
   day: TripDay;

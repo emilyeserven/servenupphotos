@@ -1,15 +1,15 @@
 import { Languages } from "lucide-react";
 import { useId, useState } from "react";
-import { FieldLabel } from "@/components/field-label";
-import { LOCALIZATION_HELP } from "@/components/localization-fields";
-import { FIELDS } from "@/components/localization-row";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import type { TripVisit } from "@/queries/trip-lines";
-import { useCombinedData } from "@/stores/combined-data";
-import { currentLists } from "@/utils/group-photos";
-import { hasStopNames } from "@/utils/trip-visits";
-import type { Localization } from "@shared/utils/place-entries";
+import { FieldLabel } from "#components/field-label";
+import { LOCALIZATION_HELP } from "#components/localization-fields";
+import { FIELDS } from "#components/localization-row";
+import { Button } from "#components/ui/button";
+import { Input } from "#components/ui/input";
+import type { TripVisit } from "#queries/trip-lines";
+import { useCombinedData } from "#stores/combined-data";
+import { currentLists } from "#utils/group-photos";
+import { hasStopNames } from "#utils/trip-visits";
+import type { Localization } from "@servenup/shared/utils/place-entries";
 
 /** The saved localization of the place with the ID, from the combined lists; none for no place. */
 function usePlaceLocalization(place: string | undefined): Localization | undefined {

@@ -1,17 +1,17 @@
 import { useMemo } from "react";
-import { CopyPromptButton } from "@/components/bulk-tagging/pick-controls";
-import { ContactSheetsButton, useContactSheets } from "@/components/contact-sheets-button";
-import { PasteAnswer, UnknownPhotos } from "@/components/paste-answer";
-import { type FlagItem, FlagList } from "@/components/quality-check/flag-list";
-import { SectionTitle } from "@/components/section-title";
-import { usePastedAnswer } from "@/hooks/use-pasted-answer";
-import { type AutogroupPhoto, autogroupSheetPhotos } from "@/utils/compare-autogroup";
+import { CopyPromptButton } from "#components/bulk-tagging/pick-controls";
+import { ContactSheetsButton, useContactSheets } from "#components/contact-sheets-button";
+import { PasteAnswer, UnknownPhotos } from "#components/paste-answer";
+import { type FlagItem, FlagList } from "#components/quality-check/flag-list";
+import { SectionTitle } from "#components/section-title";
+import { usePastedAnswer } from "#hooks/use-pasted-answer";
+import { type AutogroupPhoto, autogroupSheetPhotos } from "#utils/compare-autogroup";
 import {
   type PixelationAnswer,
   pixelationPrompt,
   readPixelationAnswer,
-} from "@/utils/pixelation-prompt";
-import { count } from "@shared/utils/words";
+} from "#utils/pixelation-prompt";
+import { count } from "@servenup/shared/utils/words";
 
 /**
  * The flagged photos as rows of the list to flag, each with the photo as it is now in `photos`, so

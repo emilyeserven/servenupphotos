@@ -1,6 +1,6 @@
-import { exposureSeconds, RANGE_KEYS, type RangeKey } from "@shared/utils/camera-filters";
-import { SETTING_FORMATS } from "@shared/utils/photo-settings";
-import type { StatRow } from "@shared/utils/stat-groups";
+import { exposureSeconds, RANGE_KEYS, type RangeKey } from "#utils/camera-filters";
+import { SETTING_FORMATS } from "#utils/photo-settings";
+import type { StatRow } from "#utils/stat-groups";
 
 /**
  * How a camera setting is cut into even ranges: what one step is called, the widths offered in

@@ -1,6 +1,6 @@
-import { canonicalJson } from "@/utils/combined";
-import { isoDate } from "@shared/utils/dates";
-import { isObject, stringOf } from "@shared/utils/values";
+import { canonicalJson } from "#utils/combined";
+import { isoDate } from "@servenup/shared/utils/dates";
+import { isObject, stringOf } from "@servenup/shared/utils/values";
 
 /** The photo JSON field that lists the photo's posts on social media. */
 const SOCIAL_POSTS = "socialPosts";

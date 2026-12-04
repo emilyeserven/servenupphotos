@@ -1,4 +1,4 @@
-import { type GridSize, type SizedView, sizeParam } from "@/utils/grid-size";
+import { type GridSize, type SizedView, sizeParam } from "#utils/grid-size";
 
 /** The tiles' display options as the **Display Options** flyout sets them. */
 export interface TileOptions {

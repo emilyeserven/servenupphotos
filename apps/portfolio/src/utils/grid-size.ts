@@ -1,4 +1,4 @@
-import type { RowSizes } from "@/utils/natural-rows";
+import type { RowSizes } from "#utils/natural-rows";
 
 /**
  * How big the Grid's photos are, picked in its display options. Square tiles and the Table come in

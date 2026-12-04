@@ -1,26 +1,26 @@
 import { useMemo, useRef, useState } from "react";
-import { AddPageButton } from "@/components/photo-book/add-page-button";
-import { AlternatesControl } from "@/components/photo-book/alternates-control";
-import { BookOrderControls } from "@/components/photo-book/book-order-controls";
-import { BookPage } from "@/components/photo-book/book-page";
-import { BookPhotoDrawer } from "@/components/photo-book/book-photo-drawer";
-import { FilterSelect } from "@/components/photo-book/filter-select";
-import { HidePlaces } from "@/components/photo-book/hide-places";
-import { MoveToControl } from "@/components/photo-book/move-to-control";
-import { type PageLook, pageActions } from "@/components/photo-book/page-actions";
-import { PageControls, UnitControls } from "@/components/photo-book/page-controls";
-import { unitName } from "@/components/photo-book/page-types";
-import { PagesGrid } from "@/components/photo-book/pages-grid";
-import { PagesViewToggle } from "@/components/photo-book/pages-view-toggle";
-import { ShowHiddenToggle } from "@/components/photo-book/show-hidden-toggle";
-import { TagButton, TagChips } from "@/components/photo-book/unit-tags";
-import { usePickerLayouts } from "@/components/photo-book/use-picker-layouts";
-import type { CombinedData } from "@/queries/photos";
-import type { SocialPhoto } from "@/queries/publish";
-import { isHidden, markAlternates } from "@/utils/photo-book-alternates";
-import { cn } from "@/utils/utils";
-import { ScrollButton } from "@shared/components/back-to-top-button";
-import { EmptyNote } from "@shared/components/empty-note";
+import { AddPageButton } from "#components/photo-book/add-page-button";
+import { AlternatesControl } from "#components/photo-book/alternates-control";
+import { BookOrderControls } from "#components/photo-book/book-order-controls";
+import { BookPage } from "#components/photo-book/book-page";
+import { BookPhotoDrawer } from "#components/photo-book/book-photo-drawer";
+import { FilterSelect } from "#components/photo-book/filter-select";
+import { HidePlaces } from "#components/photo-book/hide-places";
+import { MoveToControl } from "#components/photo-book/move-to-control";
+import { type PageLook, pageActions } from "#components/photo-book/page-actions";
+import { PageControls, UnitControls } from "#components/photo-book/page-controls";
+import { unitName } from "#components/photo-book/page-types";
+import { PagesGrid } from "#components/photo-book/pages-grid";
+import { PagesViewToggle } from "#components/photo-book/pages-view-toggle";
+import { ShowHiddenToggle } from "#components/photo-book/show-hidden-toggle";
+import { TagButton, TagChips } from "#components/photo-book/unit-tags";
+import { usePickerLayouts } from "#components/photo-book/use-picker-layouts";
+import type { CombinedData } from "#queries/photos";
+import type { SocialPhoto } from "#queries/publish";
+import { isHidden, markAlternates } from "#utils/photo-book-alternates";
+import { cn } from "#utils/utils";
+import { ScrollButton } from "@servenup/shared/components/back-to-top-button";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
 import {
   type PhotoBook,
   firstEmptySlot,
@@ -32,7 +32,7 @@ import {
   type PageLayout,
   renamePage,
   setLayout,
-} from "@shared/utils/photo-book";
+} from "@servenup/shared/utils/photo-book";
 import {
   type BookUnit,
   addPage,
@@ -50,7 +50,7 @@ import {
   removePage,
   repeatedPhotos,
   setLinkNext,
-} from "@shared/utils/photo-book-order";
+} from "@servenup/shared/utils/photo-book-order";
 
 /** What the photo drawer says it is for, beside the pages. */
 const DRAWER_HELP =

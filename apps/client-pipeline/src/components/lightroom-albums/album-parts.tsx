@@ -1,12 +1,12 @@
 import { HardDriveDownloadIcon, TriangleAlertIcon } from "lucide-react";
-import { useLightroomAlbumsStore } from "@/stores/lightroom-albums";
+import { useLightroomAlbumsStore } from "#stores/lightroom-albums";
 import {
   LIGHTROOM_STAGES,
   type LightroomAlbum,
   type LightroomStage,
-} from "@/utils/lightroom-albums";
-import { cn } from "@/utils/utils";
-import { count } from "@shared/utils/words";
+} from "#utils/lightroom-albums";
+import { cn } from "#utils/utils";
+import { count } from "@servenup/shared/utils/words";
 
 interface AlbumTitleProps {
   album: LightroomAlbum;

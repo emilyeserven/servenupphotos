@@ -1,7 +1,7 @@
-import { type FillableTemplate, fillTemplate } from "@shared/utils/caption-place-form";
-import { plainCaption } from "@shared/utils/caption-styles";
-import type { CaptionValues } from "@shared/utils/caption-template";
-import { withoutHiddenLines } from "@shared/utils/photo-book-hidden";
+import { type FillableTemplate, fillTemplate } from "#utils/caption-place-form";
+import { plainCaption } from "#utils/caption-styles";
+import type { CaptionValues } from "#utils/caption-template";
+import { withoutHiddenLines } from "#utils/photo-book-hidden";
 
 /** How a book photo's `hidden` names its caption's first line, the photo's title. */
 const TITLE_LINE = "line:0";

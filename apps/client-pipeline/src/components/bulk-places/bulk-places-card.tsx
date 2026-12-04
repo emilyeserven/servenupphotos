@@ -1,25 +1,25 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { BulkPlaceReview } from "@/components/bulk-places/bulk-place-review";
-import { NoPlaceFoundNote } from "@/components/bulk-places/no-place-found";
-import { CopyPromptButton, PickBar, usePhotoPick } from "@/components/bulk-tagging/pick-controls";
-import { defaultBulkTagCount } from "@/components/bulk-tagging/pick-count";
-import { PickedPhotos } from "@/components/bulk-tagging/picked-photos";
-import { ContactSheetsButton, usePickedContactSheets } from "@/components/contact-sheets-button";
-import { ErrorNote } from "@/components/error-note";
-import { PasteAnswer } from "@/components/paste-answer";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { usePastedAnswer } from "@/hooks/use-pasted-answer";
+import { BulkPlaceReview } from "#components/bulk-places/bulk-place-review";
+import { NoPlaceFoundNote } from "#components/bulk-places/no-place-found";
+import { CopyPromptButton, PickBar, usePhotoPick } from "#components/bulk-tagging/pick-controls";
+import { defaultBulkTagCount } from "#components/bulk-tagging/pick-count";
+import { PickedPhotos } from "#components/bulk-tagging/picked-photos";
+import { ContactSheetsButton, usePickedContactSheets } from "#components/contact-sheets-button";
+import { ErrorNote } from "#components/error-note";
+import { PasteAnswer } from "#components/paste-answer";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { usePastedAnswer } from "#hooks/use-pasted-answer";
 import {
   type BulkPlacePick,
   findPhotosByNameMutation,
   pickBulkPlacePhotosMutation,
-} from "@/queries/bulk-places";
-import type { BulkTagPhoto } from "@/queries/bulk-tags";
-import { placesQuery, readEntries } from "@/queries/places";
-import { useNoPlaceFoundStore } from "@/stores/no-place-found";
-import { bulkPlacePrompt, parseBulkPlaceAnswer } from "@/utils/bulk-place-prompt";
-import { noPlacePaths, reviewBulkPlaces, unpickedNames } from "@/utils/bulk-places";
-import { type Place } from "@shared/utils/place-entries";
+} from "#queries/bulk-places";
+import type { BulkTagPhoto } from "#queries/bulk-tags";
+import { placesQuery, readEntries } from "#queries/places";
+import { useNoPlaceFoundStore } from "#stores/no-place-found";
+import { bulkPlacePrompt, parseBulkPlaceAnswer } from "#utils/bulk-place-prompt";
+import { noPlacePaths, reviewBulkPlaces, unpickedNames } from "#utils/bulk-places";
+import { type Place } from "@servenup/shared/utils/place-entries";
 
 /**
  * Bulk Places: picks up to the chosen number of related photos without places, copies one prompt

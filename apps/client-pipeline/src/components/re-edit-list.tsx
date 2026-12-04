@@ -1,14 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { ReadProblems } from "@/components/compare/compare-group-list";
-import { PhotoRow } from "@/components/quality-check/photo-parts";
-import { ReadingNote } from "@/components/query-result";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { useCompareGroups } from "@/hooks/use-compare-groups";
-import { type AutogroupPhoto, autogroupPhotos } from "@/utils/compare-autogroup";
-import { type MarkedPhoto, markedPhotos } from "@/utils/re-edit";
-import { EmptyNote } from "@shared/components/empty-note";
-import { count } from "@shared/utils/words";
+import { ReadProblems } from "#components/compare/compare-group-list";
+import { PhotoRow } from "#components/quality-check/photo-parts";
+import { ReadingNote } from "#components/query-result";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { useCompareGroups } from "#hooks/use-compare-groups";
+import { type AutogroupPhoto, autogroupPhotos } from "#utils/compare-autogroup";
+import { type MarkedPhoto, markedPhotos } from "#utils/re-edit";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { count } from "@servenup/shared/utils/words";
 
 /**
  * The Re-edit page's list: every photo marked for re-editing, from the Gallery and Photos in

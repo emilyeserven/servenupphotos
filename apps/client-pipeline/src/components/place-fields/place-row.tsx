@@ -1,16 +1,21 @@
 import { XIcon } from "lucide-react";
 import { useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import type { Places } from "@/components/place-fields/use-places";
-import { PlacesJoinWord } from "@/components/place-join-fields";
-import { PlaceLocalizationDialog } from "@/components/place-localization-dialog";
-import type { PlaceMenu } from "@/components/place-scope";
-import { Button } from "@/components/ui/button";
-import { SingleCombobox } from "@/components/ui/single-combobox";
-import { inferredName } from "@/utils/inferred-places";
-import { cn } from "@/utils/utils";
-import { BETWEEN, type Place, type PhotoPlace, RELATIONS } from "@shared/utils/place-entries";
-import { isLocalized, isUnitedStates } from "@shared/utils/place-hierarchy";
+import { ErrorNote } from "#components/error-note";
+import type { Places } from "#components/place-fields/use-places";
+import { PlacesJoinWord } from "#components/place-join-fields";
+import { PlaceLocalizationDialog } from "#components/place-localization-dialog";
+import type { PlaceMenu } from "#components/place-scope";
+import { Button } from "#components/ui/button";
+import { SingleCombobox } from "#components/ui/single-combobox";
+import { inferredName } from "#utils/inferred-places";
+import { cn } from "#utils/utils";
+import {
+  BETWEEN,
+  type Place,
+  type PhotoPlace,
+  RELATIONS,
+} from "@servenup/shared/utils/place-entries";
+import { isLocalized, isUnitedStates } from "@servenup/shared/utils/place-hierarchy";
 
 interface PlaceRowProps {
   index: number;

@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
-import { type DeleteBucketImagesResult, deleteBucketImagesMutation } from "@/queries/photos";
-import { type ComparePhoto, comparePhotoName } from "@/utils/compare-groups";
-import { keysToDelete } from "@/utils/unselected";
+import { type DeleteBucketImagesResult, deleteBucketImagesMutation } from "#queries/photos";
+import { type ComparePhoto, comparePhotoName } from "#utils/compare-groups";
+import { keysToDelete } from "#utils/unselected";
 
 /** A photo whose images couldn't all be deleted from R2, and why. */
 export interface DiscardFailure {

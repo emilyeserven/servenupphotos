@@ -1,8 +1,8 @@
 import { ChevronsUpDown, type LucideIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { SectionPicker } from "@shared/components/section-picker";
-import { Button } from "@shared/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@shared/components/ui/popover";
+import { SectionPicker } from "#components/section-picker";
+import { Button } from "#components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "#components/ui/popover";
 
 /** One section of a graph settings picker: its key, its name, and what it's set to. */
 export type GraphPickerSection<K extends string> = [key: K, label: string, text: string];

@@ -10,8 +10,8 @@ import {
   placePhoto,
   removePhoto,
   setLayout,
-} from "@shared/utils/photo-book";
-import { addPage, removePage } from "@shared/utils/photo-book-order";
+} from "#utils/photo-book";
+import { addPage, removePage } from "#utils/photo-book-order";
 
 const book = (): PhotoBook =>
   addPage(addPage({ id: "b", name: "B", template: "", pages: [] }, "full"), "pair-left");

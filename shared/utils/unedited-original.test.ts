@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { isPublishedOriginal, publicOriginal } from "@shared/utils/unedited-original";
+import { isPublishedOriginal, publicOriginal } from "#utils/unedited-original";
 
 const area = { x: 1, y: 2, width: 30, height: 40, blocks: 8 };
 const original = {

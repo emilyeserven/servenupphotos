@@ -1,21 +1,21 @@
 import { useQuery } from "@tanstack/react-query";
 import { getRouteApi } from "@tanstack/react-router";
 import { useRef, useState } from "react";
-import { GitHubGate } from "@/components/organize-page";
-import { Page } from "@/components/page";
-import { PlaceEditor } from "@/components/place-editor";
-import { QueryResult } from "@/components/query-result";
-import { type AddedRegionKind, RegionAdder } from "@/components/region-adder";
-import { RegionEditor } from "@/components/region-editor";
-import { RegionList, type RegionListData } from "@/components/region-list";
-import { type PlacesResponse, placesQuery, readEntries } from "@/queries/places";
-import { useCombinedData } from "@/stores/combined-data";
-import { locationNames } from "@/utils/location-names";
-import { cityRows, countryRows, stateRows } from "@/utils/place-cities";
-import { placePhotoCounts, shownPhotos, unmappedPlacePhotos } from "@/utils/place-seeds";
-import { placeKeyForEdit } from "@/utils/quick-edit";
-import { type RegionKind, type RegionNode, regionNodes } from "@/utils/region-tree";
-import { type Localization, localizationId } from "@shared/utils/place-entries";
+import { GitHubGate } from "#components/organize-page";
+import { Page } from "#components/page";
+import { PlaceEditor } from "#components/place-editor";
+import { QueryResult } from "#components/query-result";
+import { type AddedRegionKind, RegionAdder } from "#components/region-adder";
+import { RegionEditor } from "#components/region-editor";
+import { RegionList, type RegionListData } from "#components/region-list";
+import { type PlacesResponse, placesQuery, readEntries } from "#queries/places";
+import { useCombinedData } from "#stores/combined-data";
+import { locationNames } from "#utils/location-names";
+import { cityRows, countryRows, stateRows } from "#utils/place-cities";
+import { placePhotoCounts, shownPhotos, unmappedPlacePhotos } from "#utils/place-seeds";
+import { placeKeyForEdit } from "#utils/quick-edit";
+import { type RegionKind, type RegionNode, regionNodes } from "#utils/region-tree";
+import { type Localization, localizationId } from "@servenup/shared/utils/place-entries";
 
 /** The Places page: every country, city and place as one list, and a panel beside it to edit one. */
 export function PlacesPage() {

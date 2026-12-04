@@ -1,7 +1,7 @@
 import { queryOptions, skipToken } from "@tanstack/react-query";
-import { requestJson } from "@/queries/request";
-import { transitJson, transitResponse } from "@/queries/transit-log";
-import type { TripTransitLine } from "@/queries/trip-lines";
+import { requestJson } from "#queries/request";
+import { transitJson, transitResponse } from "#queries/transit-log";
+import type { TripTransitLine } from "#queries/trip-lines";
 
 /** A spot as [longitude, latitude]. */
 export type Spot = [number, number];

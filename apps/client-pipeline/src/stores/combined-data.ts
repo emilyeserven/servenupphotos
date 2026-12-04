@@ -9,10 +9,10 @@ import {
   type InFlightPullRequest,
   type PendingFile,
   readCombinedData,
-} from "@/queries/photos";
-import { editChanges, fieldEdits, useLocalEditsStore } from "@/stores/local-edits";
-import { type FileChange, pendingText, summarizeChanges, withChanges } from "@/utils/optimistic";
-import { changedPhotoFiles } from "@/utils/social-post-days";
+} from "#queries/photos";
+import { editChanges, fieldEdits, useLocalEditsStore } from "#stores/local-edits";
+import { type FileChange, pendingText, summarizeChanges, withChanges } from "#utils/optimistic";
+import { changedPhotoFiles } from "#utils/social-post-days";
 
 /**
  * ALLPHOTOS.json, ALLALBUMS.json and ALLTAGS.json, read once and kept for every page. Saves don't

@@ -1,5 +1,5 @@
-import type { Size } from "@/utils/crop";
-import { clamp } from "@shared/utils/values";
+import type { Size } from "#utils/crop";
+import { clamp } from "@servenup/shared/utils/values";
 
 /** A box pixelates all of itself; a circle only the circle (an oval when it isn't square) that fits in it. */
 export type FaceShape = "box" | "circle";

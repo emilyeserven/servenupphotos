@@ -1,7 +1,7 @@
 import { subDays, subMonths, subYears } from "date-fns";
-import { isoDate } from "@shared/utils/dates";
-import { findTimelineLabel } from "@shared/utils/timeline-labels";
-import { currentChoice, type WhenFilters } from "@shared/utils/when-filters";
+import { isoDate } from "@servenup/shared/utils/dates";
+import { findTimelineLabel } from "@servenup/shared/utils/timeline-labels";
+import { currentChoice, type WhenFilters } from "@servenup/shared/utils/when-filters";
 
 /**
  * Where each old quick range (`?range=30d`) started, counted back from today. "All time" (`all`)

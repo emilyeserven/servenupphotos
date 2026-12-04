@@ -1,16 +1,16 @@
 import { useState } from "react";
-import { GearCropCard } from "@/components/gear-pictures/crop-card";
-import { GearEditor } from "@/components/gear-pictures/editor";
-import { GearList } from "@/components/gear-pictures/gear-list";
-import { GitHubGate } from "@/components/organize-page";
-import { Page } from "@/components/page";
-import { QueryResult } from "@/components/query-result";
-import { gearFiles, type GearRow, gearRows } from "@/queries/gear";
-import type { CombinedData } from "@/queries/photos";
-import { useCombinedData } from "@/stores/combined-data";
-import { shownPhotos } from "@/utils/place-seeds";
-import { EmptyNote } from "@shared/components/empty-note";
-import type { GearKind } from "@shared/utils/gear-pictures";
+import { GearCropCard } from "#components/gear-pictures/crop-card";
+import { GearEditor } from "#components/gear-pictures/editor";
+import { GearList } from "#components/gear-pictures/gear-list";
+import { GitHubGate } from "#components/organize-page";
+import { Page } from "#components/page";
+import { QueryResult } from "#components/query-result";
+import { gearFiles, type GearRow, gearRows } from "#queries/gear";
+import type { CombinedData } from "#queries/photos";
+import { useCombinedData } from "#stores/combined-data";
+import { shownPhotos } from "#utils/place-seeds";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import type { GearKind } from "@servenup/shared/utils/gear-pictures";
 
 /** The Gear Pictures page: a picture and a few words for each camera and lens. */
 export function GearPicturesPage() {

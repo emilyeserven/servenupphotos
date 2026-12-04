@@ -1,15 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { UploadQueueCard } from "@/components/bulk-upload/upload-queue-card";
-import { BulkUploadCard } from "@/components/dashboard/bulk-upload-card";
-import { CompareCard } from "@/components/dashboard/compare-card";
-import { DraftsCard } from "@/components/dashboard/drafts-card";
-import { InstagramCard } from "@/components/dashboard/instagram-card";
-import { NeedsAttentionCard } from "@/components/dashboard/needs-attention-card";
-import { NextUpAlbumsCard } from "@/components/dashboard/next-up-albums-card";
-import { SiteSpotlightCard } from "@/components/dashboard/site-spotlight-card";
-import { Page } from "@/components/page";
-import { fixedCrumbs } from "@/components/sidebar/route-crumbs";
-import { useCompareGroups } from "@/hooks/use-compare-groups";
+import { UploadQueueCard } from "#components/bulk-upload/upload-queue-card";
+import { BulkUploadCard } from "#components/dashboard/bulk-upload-card";
+import { CompareCard } from "#components/dashboard/compare-card";
+import { DraftsCard } from "#components/dashboard/drafts-card";
+import { InstagramCard } from "#components/dashboard/instagram-card";
+import { NeedsAttentionCard } from "#components/dashboard/needs-attention-card";
+import { NextUpAlbumsCard } from "#components/dashboard/next-up-albums-card";
+import { SiteSpotlightCard } from "#components/dashboard/site-spotlight-card";
+import { Page } from "#components/page";
+import { fixedCrumbs } from "#components/sidebar/route-crumbs";
+import { useCompareGroups } from "#hooks/use-compare-groups";
 
 export const Route = createFileRoute("/")({
   component: DashboardPage,

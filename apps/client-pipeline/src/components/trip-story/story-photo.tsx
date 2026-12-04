@@ -1,11 +1,11 @@
 import { Captions, EyeOff, PanelLeft, PanelRight } from "lucide-react";
 import type { ComponentType } from "react";
-import { photoName, squareUrl } from "@/components/group-photo-grid";
-import { StoryText } from "@/components/trip-story/story-text";
-import { Button } from "@/components/ui/button";
-import { photoText } from "@/utils/group-photos";
-import type { StoryItem, TextSide } from "@/utils/trip-story";
-import { cn } from "@/utils/utils";
+import { photoName, squareUrl } from "#components/group-photo-grid";
+import { StoryText } from "#components/trip-story/story-text";
+import { Button } from "#components/ui/button";
+import { photoText } from "#utils/group-photos";
+import type { StoryItem, TextSide } from "#utils/trip-story";
+import { cn } from "#utils/utils";
 
 interface StoryPhotoProps {
   item: StoryItem;

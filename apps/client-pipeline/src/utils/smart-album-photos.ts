@@ -1,9 +1,9 @@
-import type { CombinedFiles } from "@/queries/photos";
-import type { CombinedPhoto } from "@/utils/group-photos";
-import type { Group } from "@shared/utils/groups";
-import { type Photo, photosFromData } from "@shared/utils/photos";
-import { isSmartAlbum } from "@shared/utils/smart-albums";
-import type { TimelineLabel } from "@shared/utils/timeline-labels";
+import type { CombinedFiles } from "#queries/photos";
+import type { CombinedPhoto } from "#utils/group-photos";
+import type { Group } from "@servenup/shared/utils/groups";
+import { type Photo, photosFromData } from "@servenup/shared/utils/photos";
+import { isSmartAlbum } from "@servenup/shared/utils/smart-albums";
+import type { TimelineLabel } from "@servenup/shared/utils/timeline-labels";
 
 /** A photo JSON entry as the portfolio reads it. */
 type PhotoData = Parameters<typeof photosFromData>[0][number];

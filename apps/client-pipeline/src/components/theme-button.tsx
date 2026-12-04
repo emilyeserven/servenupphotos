@@ -1,6 +1,6 @@
 import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
-import { type ThemeMode, useThemeStore } from "@/stores/theme";
+import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "#components/ui/sidebar";
+import { type ThemeMode, useThemeStore } from "#stores/theme";
 
 /** Each mode's name, icon, and the mode a click switches to. */
 const modes = {

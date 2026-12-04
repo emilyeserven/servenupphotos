@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { likedBy, likeOptions } from "@shared/utils/liked-by";
+import { likedBy, likeOptions } from "#utils/liked-by";
 
 const JANE = { id: "jane", name: "Jane" };
 const DK = { id: "dk", name: "DK" };

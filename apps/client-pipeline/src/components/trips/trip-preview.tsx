@@ -1,16 +1,16 @@
-import { lineFeatures } from "@/components/trip-lines/route-geometry";
-import type { TripLine } from "@/queries/trip-lines";
-import type { Trip } from "@/queries/trips";
-import type { TripDay } from "@/utils/trip-days";
-import { orderedPhotos } from "@/utils/trip-order";
-import { SketchDrawing } from "@shared/components/sketch-drawing";
-import { routePlaces } from "@shared/utils/route-places";
+import { lineFeatures } from "#components/trip-lines/route-geometry";
+import type { TripLine } from "#queries/trip-lines";
+import type { Trip } from "#queries/trips";
+import type { TripDay } from "#utils/trip-days";
+import { orderedPhotos } from "#utils/trip-order";
+import { SketchDrawing } from "@servenup/shared/components/sketch-drawing";
+import { routePlaces } from "@servenup/shared/utils/route-places";
 import {
   type RouteSketch,
   type SketchFeature,
   type SketchSize,
   routeSketch,
-} from "@shared/utils/route-sketch";
+} from "@servenup/shared/utils/route-sketch";
 
 /** The size of a Trip's map when all its lines are in one place; it stretches to the card's width. */
 const ONE_PLACE: SketchSize = { width: 240, height: 120, lane: 3 };

@@ -1,9 +1,10 @@
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { Component, type ComponentType, type ReactNode } from "react";
-import type { SlotId } from "@/constants/slots.gen";
-import { pluginsQuery } from "@/queries/plugins";
-import type { PluginLoader } from "@/utils/plugin-manifest";
-import { pluginLoaders } from "@/utils/plugins.gen";
+import type { SlotId } from "#constants/slots.gen";
+import { pluginsQuery } from "#queries/plugins";
+import type { PluginLoader } from "#utils/plugin-manifest";
+import { pluginLoaders } from "#utils/plugins.gen";
+import type { PropsOf, SlotProps } from "#utils/slot-props";
 
 /** Keeps a plugin's broken component from taking the host page down with it: it shows nothing. */
 class PluginBoundary extends Component<
@@ -35,7 +36,7 @@ function useEnabledLoaders(loaders: Record<string, PluginLoader>): [string, Plug
 }
 
 /** Every switched-on plugin's components for one slot, as [plugin ID, component] pairs. */
-function useSlotParts(id: SlotId, loaders: Record<string, PluginLoader>) {
+function useSlotParts<K extends SlotId>(id: K, loaders: Record<string, PluginLoader>) {
   const enabled = useEnabledLoaders(loaders);
   const manifests = useQueries({
     queries: enabled.map(([plugin, load]) => ({
@@ -44,22 +45,33 @@ function useSlotParts(id: SlotId, loaders: Record<string, PluginLoader>) {
       staleTime: Infinity,
     })),
   });
-  return manifests.flatMap(({ data }): [string, ComponentType][] =>
-    data ? (data.slots?.[id] ?? []).map((part) => [data.id, part]) : [],
-  );
+  return manifests.flatMap(({ data }): [string, ComponentType<PropsOf<K>>][] => {
+    const parts = (data?.slots?.[id] ?? []) as ComponentType<PropsOf<K>>[];
+    return parts.map((part) => [data!.id, part]);
+  });
 }
 
 /**
  * A place in the pipeline's pages that plugins add to. It draws, in order, what every plugin
  * switched on in Settings adds to the slot with this ID, loading each plugin's code the first time
- * it's needed; with none on, it draws nothing. Each ID is used once: `pnpm plugins:gen` lists them
+ * it's needed; with none on, it draws nothing. A slot that `SlotProps` lists takes those props
+ * beside its ID and hands them on. Each ID is used once: `pnpm plugins:gen` lists them
  * in `constants/slots.gen.ts` for plugins to name (`docs/plugin-architecture.md`).
  */
-export function Slot({ id }: { id: SlotId }) {
+export function Slot<K extends SlotId>({ id, ...props }: SlotElementProps<K>) {
   const parts = useSlotParts(id, pluginLoaders);
-  return parts.map(([plugin, Part], i) => (
-    <PluginBoundary key={`${plugin}-${i}`} plugin={plugin}>
-      <Part />
-    </PluginBoundary>
-  ));
+  return parts.map(([plugin, part], i) => {
+    // Each part takes this slot's props; TypeScript can't follow K through the spread.
+    const Part = part as ComponentType<object>;
+    return (
+      <PluginBoundary key={`${plugin}-${i}`} plugin={plugin}>
+        <Part {...props} />
+      </PluginBoundary>
+    );
+  });
 }
+
+/** A slot's own props: its ID, and what it hands its components when `SlotProps` lists it. */
+type SlotElementProps<K extends SlotId> = { id: K } & (K extends keyof SlotProps
+  ? SlotProps[K]
+  : object);

@@ -1,21 +1,21 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { FieldLabel } from "@/components/field-label";
-import { FloatingSaveButton } from "@/components/floating-save-button";
+import { ErrorNote } from "#components/error-note";
+import { FieldLabel } from "#components/field-label";
+import { FloatingSaveButton } from "#components/floating-save-button";
 import {
   type LocalizationDraft,
   LocalizationFields,
   useLocalizationDraft,
-} from "@/components/localization-fields";
-import { PlaceAreaEditor } from "@/components/place-area-editor";
-import { PlaceCityField } from "@/components/place-city-field";
-import { PlaceExactLocationField } from "@/components/place-exact-location-field";
-import { PlaceGalleryButton } from "@/components/place-gallery-link";
-import { PlaceJoinFields } from "@/components/place-join-fields";
-import { RegionIcon } from "@/components/region-icon";
-import { RegionOverrideField } from "@/components/region-override-field";
-import { Button } from "@/components/ui/button";
+} from "#components/localization-fields";
+import { PlaceAreaEditor } from "#components/place-area-editor";
+import { PlaceCityField } from "#components/place-city-field";
+import { PlaceExactLocationField } from "#components/place-exact-location-field";
+import { PlaceGalleryButton } from "#components/place-gallery-link";
+import { PlaceJoinFields } from "#components/place-join-fields";
+import { RegionIcon } from "#components/region-icon";
+import { RegionOverrideField } from "#components/region-override-field";
+import { Button } from "#components/ui/button";
 import {
   Card,
   CardAction,
@@ -23,17 +23,21 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { SingleCombobox } from "@/components/ui/single-combobox";
-import { Spinner } from "@/components/ui/spinner";
-import { SavedInApp } from "@/components/waiting-for-commit";
-import { optimisticEntry, savePlaceMutation } from "@/queries/places";
-import { parentOptions } from "@/utils/place-bulk";
-import { decimalGps, gpsText, parseGps } from "@/utils/place-gps";
-import { entryId } from "@shared/utils/entry-ids";
-import { type Localization, localizationId, type Place } from "@shared/utils/place-entries";
-import { notParentsOf } from "@shared/utils/place-hierarchy";
+} from "#components/ui/card";
+import { Input } from "#components/ui/input";
+import { SingleCombobox } from "#components/ui/single-combobox";
+import { Spinner } from "#components/ui/spinner";
+import { SavedInApp } from "#components/waiting-for-commit";
+import { optimisticEntry, savePlaceMutation } from "#queries/places";
+import { parentOptions } from "#utils/place-bulk";
+import { decimalGps, gpsText, parseGps } from "#utils/place-gps";
+import { entryId } from "@servenup/shared/utils/entry-ids";
+import {
+  type Localization,
+  localizationId,
+  type Place,
+} from "@servenup/shared/utils/place-entries";
+import { notParentsOf } from "@servenup/shared/utils/place-hierarchy";
 
 interface PlaceEditorProps {
   folder: string;

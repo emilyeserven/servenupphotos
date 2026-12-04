@@ -1,15 +1,15 @@
 import { type CSSProperties, type ReactNode, useRef } from "react";
-import type { PageParts } from "@shared/components/photo-book/page-parts";
-import { usePhotoEdges } from "@shared/components/photo-book/photo-edges";
+import type { PageParts } from "#components/photo-book/page-parts";
+import { usePhotoEdges } from "#components/photo-book/photo-edges";
 import {
   type LayoutLook,
   photoShape,
   textBeside,
   textFirst,
   titlePlace,
-} from "@shared/utils/photo-book-layouts";
-import { marginPadding } from "@shared/utils/photo-book-margins";
-import { cn } from "@shared/utils/utils";
+} from "#utils/photo-book-layouts";
+import { marginPadding } from "#utils/photo-book-margins";
+import { cn } from "#utils/utils";
 
 /** How each text alignment sits in its room, as flexbox's justify-content. */
 const ALIGN: Record<LayoutLook["align"], CSSProperties["justifyContent"]> = {

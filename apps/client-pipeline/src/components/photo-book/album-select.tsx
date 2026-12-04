@@ -1,5 +1,5 @@
-import { albumTree } from "@/queries/organize";
-import type { BookAlbum } from "@/utils/photo-book-album";
+import { albumTree } from "#queries/organize";
+import type { BookAlbum } from "#utils/photo-book-album";
 
 interface AlbumSelectProps {
   albums: BookAlbum[];

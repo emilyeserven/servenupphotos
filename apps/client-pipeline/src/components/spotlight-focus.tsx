@@ -1,11 +1,11 @@
-import { HeaderPreview } from "@/components/header-preview";
-import { SpotlightPlacement } from "@/components/spotlight-placement";
-import { SpotlightPreview } from "@/components/spotlight-preview";
-import { Button } from "@/components/ui/button";
-import type { SocialPhoto } from "@/queries/publish";
-import { useLocalEditsStore } from "@/stores/local-edits";
-import { SPOTLIGHT_ZONE_FOCUS } from "@/utils/photo-fields";
-import type { SpotlightZone } from "@/utils/site-spotlight";
+import { HeaderPreview } from "#components/header-preview";
+import { SpotlightPlacement } from "#components/spotlight-placement";
+import { SpotlightPreview } from "#components/spotlight-preview";
+import { Button } from "#components/ui/button";
+import type { SocialPhoto } from "#queries/publish";
+import { useLocalEditsStore } from "#stores/local-edits";
+import { SPOTLIGHT_ZONE_FOCUS } from "#utils/photo-fields";
+import type { SpotlightZone } from "#utils/site-spotlight";
 import {
   type Focus,
   clickedFocus,
@@ -13,9 +13,9 @@ import {
   wholePhoto,
   zoneFocusChange,
   zoneFocusOf,
-} from "@/utils/spotlight-focus-edits";
-import { previewOf } from "@/utils/spotlight-preview";
-import type { ZoneFocus } from "@shared/utils/photos";
+} from "#utils/spotlight-focus-edits";
+import { previewOf } from "#utils/spotlight-preview";
+import type { ZoneFocus } from "@servenup/shared/utils/photos";
 
 /**
  * The photo's focus point in the zone: where to click on it to keep that part in view when the

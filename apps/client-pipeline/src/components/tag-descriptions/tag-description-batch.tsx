@@ -1,14 +1,14 @@
-import { CopyPromptButton } from "@/components/bulk-tagging/pick-controls";
-import { PasteAnswer } from "@/components/paste-answer";
+import { CopyPromptButton } from "#components/bulk-tagging/pick-controls";
+import { PasteAnswer } from "#components/paste-answer";
 import {
   type SaveDescriptions,
   TagDescriptionReview,
-} from "@/components/tag-descriptions/tag-description-review";
-import { usePastedAnswer } from "@/hooks/use-pasted-answer";
-import type { Group } from "@/queries/organize";
-import type { CombinedPhoto } from "@/utils/group-photos";
-import { readTagDescriptions, tagDescriptionPrompt } from "@/utils/tag-description-prompt";
-import { count } from "@shared/utils/words";
+} from "#components/tag-descriptions/tag-description-review";
+import { usePastedAnswer } from "#hooks/use-pasted-answer";
+import type { Group } from "#queries/organize";
+import type { CombinedPhoto } from "#utils/group-photos";
+import { readTagDescriptions, tagDescriptionPrompt } from "#utils/tag-description-prompt";
+import { count } from "@servenup/shared/utils/words";
 
 interface TagDescriptionBatchProps {
   /** The tags to describe this time. */

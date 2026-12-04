@@ -1,6 +1,6 @@
 import { mutationOptions } from "@tanstack/react-query";
-import { post } from "@/queries/request";
-import { type PendingSave, photoChanges } from "@/queries/scan-changes";
+import { post } from "#queries/request";
+import { type PendingSave, photoChanges } from "#queries/scan-changes";
 
 /** A compare group photos that look nearly the same were put in. */
 export interface NearDuplicates {

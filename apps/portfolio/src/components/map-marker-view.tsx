@@ -1,14 +1,14 @@
 import { Marker, useMap } from "@vis.gl/react-maplibre";
 import { type MouseEvent, useEffect, useState } from "react";
-import { MARKER_RING, pinStyle, stopAtMarker } from "@/components/map-pin-style";
-import { SetMarker } from "@/components/map-set-marker";
-import { PhotoThumbnail } from "@/components/photo-thumbnail";
-import type { GroupPhotos, MapDisplay } from "@/utils/map-display";
-import { type MapMarker, photosInCluster } from "@/utils/map-markers";
-import type { MapSet, PlacedPhoto } from "@/utils/map-photos";
-import { modifierKey } from "@/utils/platform";
-import { useTurn } from "@/utils/use-turn";
-import { cn } from "@shared/utils/utils";
+import { MARKER_RING, pinStyle, stopAtMarker } from "#components/map-pin-style";
+import { SetMarker } from "#components/map-set-marker";
+import { PhotoThumbnail } from "#components/photo-thumbnail";
+import type { GroupPhotos, MapDisplay } from "#utils/map-display";
+import { type MapMarker, photosInCluster } from "#utils/map-markers";
+import type { MapSet, PlacedPhoto } from "#utils/map-photos";
+import { modifierKey } from "#utils/platform";
+import { useTurn } from "#utils/use-turn";
+import { cn } from "@servenup/shared/utils/utils";
 
 /** A marker for a group of photos, as the map reads it from its source. */
 export type ClusterMarkerData = Extract<MapMarker, { kind: "cluster" }>;

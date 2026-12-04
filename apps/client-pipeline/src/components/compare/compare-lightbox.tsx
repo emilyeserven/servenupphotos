@@ -1,24 +1,24 @@
 import type { KeyboardEvent } from "react";
-import { LowerTierButton } from "@/components/compare/lower-tier-button";
-import { WinnerButton } from "@/components/compare/winner-button";
-import { ImageLightbox } from "@/components/image-lightbox";
-import { focusLightboxPhoto, LightboxSideArrows } from "@/components/lightbox-side-arrows";
-import { useSetLowerTier } from "@/components/lower-tier";
-import { useCompareEdits } from "@/hooks/use-compare-groups";
+import { LowerTierButton } from "#components/compare/lower-tier-button";
+import { WinnerButton } from "#components/compare/winner-button";
+import { ImageLightbox } from "#components/image-lightbox";
+import { focusLightboxPhoto, LightboxSideArrows } from "#components/lightbox-side-arrows";
+import { useSetLowerTier } from "#components/lower-tier";
+import { useCompareEdits } from "#hooks/use-compare-groups";
 import {
   type ComparePhoto,
   compareFullUrl,
   comparePhotoName,
   isWinner,
-} from "@/utils/compare-groups";
+} from "#utils/compare-groups";
 import {
   type CompareKeyAction,
   LOWER_TIER_KEY,
   WINNER_KEY,
   compareKeyAction,
   steppedPath,
-} from "@/utils/compare-keys";
-import { isLowerTier } from "@/utils/lower-tier";
+} from "#utils/compare-keys";
+import { isLowerTier } from "#utils/lower-tier";
 
 interface CompareLightboxProps {
   /** The group's photos, in the order they're shown on the page. */

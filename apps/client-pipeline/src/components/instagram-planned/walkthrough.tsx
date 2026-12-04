@@ -1,23 +1,22 @@
 import { Link } from "@tanstack/react-router";
 import { CalendarCheckIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { useMemo, useState } from "react";
-import { PlannedCaption } from "@/components/instagram-planned/planned-caption";
-import { PlannedPhotoView } from "@/components/instagram-planned/planned-photo";
-import { useMarkScheduled } from "@/components/instagram-planned/use-mark-scheduled";
-import { QueueForm } from "@/components/instagram-queue/queue-form";
-import { usePostedPhotoFiles } from "@/components/social-post-date-picker";
-import { Button } from "@/components/ui/button";
-import { captionTemplates } from "@/queries/captions";
-import { useCombinedData } from "@/stores/combined-data";
-import { type PlannedPhoto, plannedPhotos } from "@/utils/instagram-planned";
-import { withHashtags } from "@/utils/instagram-queue";
-import { parseHashtags } from "@/utils/social-posts";
-import { EmptyNote } from "@shared/components/empty-note";
-import { defaultCaptionTemplate } from "@shared/utils/caption-place-form";
-import { fillTemplate } from "@shared/utils/caption-place-form";
-import { plainCaption } from "@shared/utils/caption-styles";
-import { captionLists, captionValues } from "@shared/utils/caption-template";
-import { isoDate } from "@shared/utils/dates";
+import { PlannedCaption } from "#components/instagram-planned/planned-caption";
+import { PlannedPhotoView } from "#components/instagram-planned/planned-photo";
+import { useMarkScheduled } from "#components/instagram-planned/use-mark-scheduled";
+import { Slot } from "#components/slot";
+import { usePostedPhotoFiles } from "#components/social-post-date-picker";
+import { Button } from "#components/ui/button";
+import { captionTemplates } from "#queries/captions";
+import { useCombinedData } from "#stores/combined-data";
+import { type PlannedPhoto, plannedPhotos, withHashtags } from "#utils/instagram-planned";
+import { parseHashtags } from "#utils/social-posts";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { defaultCaptionTemplate } from "@servenup/shared/utils/caption-place-form";
+import { fillTemplate } from "@servenup/shared/utils/caption-place-form";
+import { plainCaption } from "@servenup/shared/utils/caption-styles";
+import { captionLists, captionValues } from "@servenup/shared/utils/caption-template";
+import { isoDate } from "@servenup/shared/utils/dates";
 
 /** The planned post's own caption, trimmed, or "" when it has none. */
 function writtenCaption(planned: PlannedPhoto): string {
@@ -76,8 +75,9 @@ interface PlannedStepProps {
 }
 
 /**
- * One planned photo: the photo, its caption, Mark as Scheduled, and the form that queues it to
- * post on Instagram on its own (which marks it Scheduled too).
+ * One planned photo: the photo, its caption, Mark as Scheduled, and what plugins add under it, such
+ * as Post Directly to Instagram's form that queues it to post on its own (which marks it Scheduled
+ * too).
  */
 function PlannedStep({ planned, onMark }: PlannedStepProps) {
   const [today] = useState(() => isoDate(new Date()));
@@ -90,7 +90,8 @@ function PlannedStep({ planned, onMark }: PlannedStepProps) {
         <CalendarCheckIcon />
         Mark as Scheduled and go to the next
       </Button>
-      <QueueForm
+      <Slot
+        id="instagram-planned.photo"
         planned={planned}
         caption={withHashtags(caption, plannedHashtags(planned))}
         onQueued={() => onMark(planned, caption)}

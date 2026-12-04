@@ -1,7 +1,10 @@
 import { useRef } from "react";
-import { useCopyText } from "@/components/copy-text";
-import { copyText } from "@/utils/copy-text";
-import { type CopyCoordinates, CoordinatesMenu } from "@shared/components/map-coordinates-menu";
+import { useCopyText } from "#components/copy-text";
+import { copyText } from "#utils/copy-text";
+import {
+  type CopyCoordinates,
+  CoordinatesMenu,
+} from "@servenup/shared/components/map-coordinates-menu";
 
 /**
  * The portfolio map's right-click **Copy coordinates** menu, for the pipeline's maps; it goes

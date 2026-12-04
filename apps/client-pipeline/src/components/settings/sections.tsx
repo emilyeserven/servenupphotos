@@ -1,13 +1,12 @@
 import type { ReactNode } from "react";
-import { type SwitchConfig } from "@/components/settings-switch";
-import { InstagramTokenHelp } from "@/components/settings/instagram-token-help";
-import { GitHubTokenHelp, R2TokenHelp } from "@/components/settings/token-help";
+import { type SwitchConfig } from "#components/settings-switch";
+import { GitHubTokenHelp, R2TokenHelp } from "#components/settings/token-help";
 import {
   type ConnectionTestResult,
   type SettingsBody,
   type SettingsSection,
   testSettings,
-} from "@/queries/settings";
+} from "#queries/settings";
 
 /** One text setting on a Settings card. */
 export interface FieldConfig {
@@ -16,9 +15,13 @@ export interface FieldConfig {
   placeholder?: string;
 }
 
-/** One Settings card: its fields, its write-only secret and its on-or-off settings. */
+/**
+ * One Settings card: its fields, its write-only secret and its on-or-off settings. A plugin's card
+ * (in the `settings.cards` slot) uses one too, with its own `save`.
+ */
 export interface SectionConfig {
-  section: SettingsSection;
+  /** The card's name, such as `r2`, unique on the page; a host section is a key of the settings. */
+  section: string;
   title: string;
   description: string;
   fields: FieldConfig[];
@@ -29,10 +32,20 @@ export interface SectionConfig {
   secretHelp?: (fields: Record<string, string>) => ReactNode;
   /** Checks the form's unsaved settings; when set, the card gets a Test connection button. */
   test?: (body: SettingsBody) => Promise<ConnectionTestResult>;
+  /**
+   * Saves the card's settings and answers them as saved, for a plugin's card. A host section leaves
+   * it out and saves with `PUT /api/settings/<section>`.
+   */
+  save?: (body: SettingsBody) => Promise<object>;
 }
 
-/** The Settings page's cards, in order: Cloudflare R2, GitHub, then Instagram. */
-export const SECTIONS: SectionConfig[] = [
+/** A card of the host's own settings, read from `GET /api/settings`. */
+export interface HostSectionConfig extends SectionConfig {
+  section: SettingsSection;
+}
+
+/** The Settings page's own cards, in order: Cloudflare R2, then GitHub. */
+export const SECTIONS: HostSectionConfig[] = [
   {
     section: "r2",
     title: "Cloudflare R2",
@@ -76,16 +89,5 @@ export const SECTIONS: SectionConfig[] = [
     ],
     secretHelp: (fields) => <GitHubTokenHelp repo={fields.repo ?? ""} />,
     test: (body) => testSettings("github", body),
-  },
-  {
-    section: "instagram",
-    title: "Instagram",
-    description:
-      "Access token the Instagram queue posts with. The backend refreshes it every week, so it doesn't run out after 60 days.",
-    fields: [],
-    secret: { name: "token", label: "Access token" },
-    switches: [],
-    secretHelp: () => <InstagramTokenHelp />,
-    test: (body) => testSettings("instagram", body),
   },
 ];

@@ -1,26 +1,26 @@
 import { Link } from "@tanstack/react-router";
 import { type FormEvent, useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { FloatingSaveButton } from "@/components/floating-save-button";
+import { ErrorNote } from "#components/error-note";
+import { FloatingSaveButton } from "#components/floating-save-button";
 import {
   type LocalizationDraft,
   LocalizationFields,
   useLocalizationDraft,
-} from "@/components/localization-fields";
-import { OtherNamesField } from "@/components/other-names-field";
-import { RegionIcon } from "@/components/region-icon";
-import type { RegionListData } from "@/components/region-list";
-import { NO_WHERE, type RegionWhere, RegionWhereFields } from "@/components/region-where-fields";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
-import { SavedInApp } from "@/components/waiting-for-commit";
-import { type RegionType, unrenamedCounts } from "@/utils/location-names";
-import type { CityRow, CountryRow } from "@/utils/place-cities";
-import type { RegionNode } from "@/utils/region-tree";
-import type { Localization, LocalizationType } from "@shared/utils/place-entries";
-import { localizationId } from "@shared/utils/place-entries";
-import { count } from "@shared/utils/words";
+} from "#components/localization-fields";
+import { OtherNamesField } from "#components/other-names-field";
+import { RegionIcon } from "#components/region-icon";
+import type { RegionListData } from "#components/region-list";
+import { NO_WHERE, type RegionWhere, RegionWhereFields } from "#components/region-where-fields";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Spinner } from "#components/ui/spinner";
+import { SavedInApp } from "#components/waiting-for-commit";
+import { type RegionType, unrenamedCounts } from "#utils/location-names";
+import type { CityRow, CountryRow } from "#utils/place-cities";
+import type { RegionNode } from "#utils/region-tree";
+import type { Localization, LocalizationType } from "@servenup/shared/utils/place-entries";
+import { localizationId } from "@servenup/shared/utils/place-entries";
+import { count } from "@servenup/shared/utils/words";
 
 /** What's known about a city or country: where it is, and how many cities, places and photos have it. */
 function regionSummary(node: RegionNode): string {

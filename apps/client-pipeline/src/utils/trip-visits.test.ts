@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { TripVisit } from "@/queries/trip-lines";
-import type { GapDraft } from "@/utils/trip-gaps";
+import type { TripVisit } from "#queries/trip-lines";
+import type { GapDraft } from "#utils/trip-gaps";
 import {
   againVisit,
   firstStops,
@@ -10,7 +10,7 @@ import {
   movedVisit,
   offRoute,
   visitsAfter,
-} from "@/utils/trip-visits";
+} from "#utils/trip-visits";
 
 const lunch: TripVisit = { name: "Lunch", kind: "restaurant", latitude: 1, longitude: 1, after: 1 };
 const ids = [1, 2, 3];

@@ -1,9 +1,9 @@
 import { ChevronDownIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { RegionIcon } from "@/components/region-icon";
-import { Button } from "@/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import type { RegionKind } from "@/utils/region-tree";
+import { RegionIcon } from "#components/region-icon";
+import { Button } from "#components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "#components/ui/popover";
+import type { RegionKind } from "#utils/region-tree";
 
 /** What the menu adds, in the order it lists them. */
 const CHOICES: { kind: RegionKind; label: string }[] = [

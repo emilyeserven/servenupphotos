@@ -1,4 +1,4 @@
-import type { ContactSheet } from "@/queries/contact-sheets";
+import type { ContactSheet } from "#queries/contact-sheets";
 
 /**
  * The sheet the photo listed at `index` (from 0) is on, and its tile number, or undefined without

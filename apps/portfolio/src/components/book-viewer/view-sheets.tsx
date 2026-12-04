@@ -1,14 +1,14 @@
 import type { CSSProperties, ReactNode } from "react";
-import { PrintedPage } from "@/components/book-viewer/printed-page";
-import type { ViewerView } from "@/utils/book-viewer-views";
-import type { PublishedLook } from "@/utils/published-book-look";
-import { BackCoverPage, FrontCoverPage } from "@shared/components/photo-book/book-cover";
-import { PageSheet } from "@shared/components/photo-book/page-sheet";
-import { type BookPage, pageAspect } from "@shared/utils/photo-book";
-import { PORTFOLIO_TITLE_TOP, coverOf } from "@shared/utils/photo-book-cover";
-import { pageWidthInches } from "@shared/utils/photo-book-dpi";
-import { isInsideCover, isPlaceholder } from "@shared/utils/photo-book-order";
-import { cn } from "@shared/utils/utils";
+import { PrintedPage } from "#components/book-viewer/printed-page";
+import type { ViewerView } from "#utils/book-viewer-views";
+import type { PublishedLook } from "#utils/published-book-look";
+import { BackCoverPage, FrontCoverPage } from "@servenup/shared/components/photo-book/book-cover";
+import { PageSheet } from "@servenup/shared/components/photo-book/page-sheet";
+import { type BookPage, pageAspect } from "@servenup/shared/utils/photo-book";
+import { PORTFOLIO_TITLE_TOP, coverOf } from "@servenup/shared/utils/photo-book-cover";
+import { pageWidthInches } from "@servenup/shared/utils/photo-book-dpi";
+import { isInsideCover, isPlaceholder } from "@servenup/shared/utils/photo-book-order";
+import { cn } from "@servenup/shared/utils/utils";
 
 /** The tallest a view is drawn: the screen's height, less room for the page's title, the page numbers and the controls. */
 const MAX_HEIGHT = "(100svh - 17rem)";

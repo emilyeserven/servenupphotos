@@ -5,8 +5,8 @@ import type {
   InFlightGroups,
   InFlightImages,
   InFlightResponse,
-} from "@/queries/photos";
-import { leftOffPortfolio, useUntitledDrafts } from "@/utils/drafts";
+} from "#queries/photos";
+import { leftOffPortfolio, useUntitledDrafts } from "#utils/drafts";
 
 /** The last part of a file's path, such as `night-market.json`. */
 export function fileName(path: string): string {

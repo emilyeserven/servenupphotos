@@ -1,18 +1,18 @@
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { TemplateEditor } from "@/components/caption-templates/editor";
-import { GitHubGate } from "@/components/organize-page";
-import { Page } from "@/components/page";
-import { QueryResult } from "@/components/query-result";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { captionTemplates } from "@/queries/captions";
-import type { CombinedData } from "@/queries/photos";
-import { useCombinedData } from "@/stores/combined-data";
-import { platformLabel } from "@/utils/social-posts";
-import { cn } from "@/utils/utils";
-import { EmptyNote } from "@shared/components/empty-note";
-import { type CaptionTemplate } from "@shared/utils/caption-place-form";
+import { TemplateEditor } from "#components/caption-templates/editor";
+import { GitHubGate } from "#components/organize-page";
+import { Page } from "#components/page";
+import { QueryResult } from "#components/query-result";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { captionTemplates } from "#queries/captions";
+import type { CombinedData } from "#queries/photos";
+import { useCombinedData } from "#stores/combined-data";
+import { platformLabel } from "#utils/social-posts";
+import { cn } from "#utils/utils";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { type CaptionTemplate } from "@servenup/shared/utils/caption-place-form";
 
 /** The Caption Templates page: the captions the Photo page's Generate writes for a social media post. */
 export function CaptionTemplatesPage() {

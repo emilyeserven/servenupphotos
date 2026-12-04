@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { type PhotoBook, placePhoto } from "@shared/utils/photo-book";
+import { type PhotoBook, placePhoto } from "#utils/photo-book";
 import {
   addOtherPage,
   addPage,
@@ -31,7 +31,7 @@ import {
   unitsInBook,
   unitsTagged,
   viewOf,
-} from "@shared/utils/photo-book-order";
+} from "#utils/photo-book-order";
 
 /** A book with three photo pages, none in the book yet. */
 const book = (): PhotoBook =>

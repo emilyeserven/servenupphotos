@@ -15,5 +15,5 @@ func registerSettingsRoutes(mux *http.ServeMux, d routeDeps) {
 	mux.HandleFunc("PUT /settings/github", handleUpdateSettings(d.store.UpdateGitHub))
 	mux.HandleFunc("POST /settings/github/test", handleTestSettings(d.store.ResolveGitHub, d.gh.Check))
 	mux.HandleFunc("GET /changelog", handleChangelog(d.store, d.gh))
-	mux.HandleFunc("GET /timeouts", handleTimeouts(relayTimeouts, defaultRelayTimeout))
+	mux.HandleFunc("GET /timeouts", handleTimeouts(withPluginTimeouts(relayTimeouts, d.plugins), defaultRelayTimeout))
 }

@@ -1,16 +1,23 @@
-import captionTemplateFile from "@/data/captions/CAPTIONS.json";
-import localizations from "@/data/localizations/LOCALIZATIONS.json";
-import places from "@/data/places/PLACES.json";
-import type { PublishedBookFile } from "@/utils/published-book-files";
-import { type CaptionTemplate, defaultCaptionTemplate } from "@shared/utils/caption-place-form";
-import { type CaptionLists, captionLists } from "@shared/utils/caption-template";
-import { albums, genres, tags } from "@shared/utils/groups";
-import type { BookSlot, PageSide, PhotoBook } from "@shared/utils/photo-book";
-import type { GeneratedPage } from "@shared/utils/photo-book-generated";
-import { bookSlots, pageSides } from "@shared/utils/photo-book-order";
-import { type IndexEntry, placesIndex } from "@shared/utils/photo-book-places-index";
-import { bookTemplate, slotCaption, templateCaption } from "@shared/utils/photo-book-slot-caption";
-import { isObject } from "@shared/utils/values";
+import type { PublishedBookFile } from "#utils/published-book-files";
+import captionTemplateFile from "@servenup/photo-data/captions/CAPTIONS.json";
+import localizations from "@servenup/photo-data/localizations/LOCALIZATIONS.json";
+import places from "@servenup/photo-data/places/PLACES.json";
+import {
+  type CaptionTemplate,
+  defaultCaptionTemplate,
+} from "@servenup/shared/utils/caption-place-form";
+import { type CaptionLists, captionLists } from "@servenup/shared/utils/caption-template";
+import { albums, genres, tags } from "@servenup/shared/utils/groups";
+import type { BookSlot, PageSide, PhotoBook } from "@servenup/shared/utils/photo-book";
+import type { GeneratedPage } from "@servenup/shared/utils/photo-book-generated";
+import { bookSlots, pageSides } from "@servenup/shared/utils/photo-book-order";
+import { type IndexEntry, placesIndex } from "@servenup/shared/utils/photo-book-places-index";
+import {
+  bookTemplate,
+  slotCaption,
+  templateCaption,
+} from "@servenup/shared/utils/photo-book-slot-caption";
+import { isObject } from "@servenup/shared/utils/values";
 
 /** The platform of the caption templates made for photo books, the Photo Book. */
 const PHOTO_BOOK_PLATFORM = "photobook";

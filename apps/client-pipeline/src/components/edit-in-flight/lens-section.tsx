@@ -1,7 +1,7 @@
 import { ChevronRightIcon } from "lucide-react";
-import { CustomLensFields, MetadataGroupsNote } from "@/components/custom-lens-card";
-import { type CustomLens } from "@/queries/lenses";
-import { type LensChoice } from "@/utils/custom-lens";
+import { CustomLensFields, MetadataGroupsNote } from "#components/custom-lens-card";
+import { type CustomLens } from "#queries/lenses";
+import { type LensChoice } from "#utils/custom-lens";
 
 interface LensSectionProps {
   value: LensChoice;

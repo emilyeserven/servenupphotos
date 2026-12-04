@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { type PhotoBook, newPage, setLayout } from "@shared/utils/photo-book";
+import { type PhotoBook, newPage, setLayout } from "#utils/photo-book";
 import {
   isTextPage,
   setPageText,
@@ -10,7 +10,7 @@ import {
   sidePhotoColumns,
   textColumns,
   textPlace,
-} from "@shared/utils/photo-book-text";
+} from "#utils/photo-book-text";
 
 /** A book whose only page is a full page with photo a. */
 function book(): PhotoBook {

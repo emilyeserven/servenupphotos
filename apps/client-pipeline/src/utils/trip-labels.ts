@@ -1,4 +1,4 @@
-import type { Trip, TripLabel } from "@/queries/trips";
+import type { Trip, TripLabel } from "#queries/trips";
 
 /** Whether two runs of days share a day. */
 function overlaps(a: TripLabel, b: TripLabel): boolean {

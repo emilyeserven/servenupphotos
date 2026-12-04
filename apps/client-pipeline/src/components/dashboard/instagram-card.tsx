@@ -1,14 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { PhotoImage } from "@/components/instagram-picker/photo-image";
-import { PhotoFiles } from "@/components/photo-files";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { useSocialQueue } from "@/hooks/use-social-queue";
-import type { SocialCalendar } from "@/queries/publish";
-import { dayFormat } from "@/utils/calendar";
-import type { SocialQueue } from "@/utils/social-queue";
-import { photoName } from "@/utils/social-schedule";
-import { parseIsoDate } from "@shared/utils/dates";
-import { count } from "@shared/utils/words";
+import { PhotoImage } from "#components/instagram-picker/photo-image";
+import { PhotoFiles } from "#components/photo-files";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { useSocialQueue } from "#hooks/use-social-queue";
+import type { SocialCalendar } from "#queries/publish";
+import { dayFormat } from "#utils/calendar";
+import type { SocialQueue } from "#utils/social-queue";
+import { photoName } from "#utils/social-schedule";
+import { parseIsoDate } from "@servenup/shared/utils/dates";
+import { count } from "@servenup/shared/utils/words";
 
 /** How many of the next scheduled photos the card shows. */
 const SHOWN = 3;

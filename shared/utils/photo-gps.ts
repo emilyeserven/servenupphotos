@@ -1,5 +1,5 @@
-import { type Place, placeById } from "@shared/utils/localize";
-import type { PhotoEntry } from "@shared/utils/photos";
+import { type Place, placeById } from "#utils/localize";
+import type { PhotoEntry } from "#utils/photos";
 
 /** A GPS position in decimal degrees; both parts null when there is none. */
 export interface Position {

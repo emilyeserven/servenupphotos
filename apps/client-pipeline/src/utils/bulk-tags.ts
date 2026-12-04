@@ -1,4 +1,4 @@
-import type { BulkTagNew, BulkTags, BulkTagsPreview } from "@/queries/bulk-tags";
+import type { BulkTagNew, BulkTags, BulkTagsPreview } from "#queries/bulk-tags";
 
 /** What the review of a Bulk Tagging answer leaves out; everything else is saved. */
 export interface BulkTagChoices {

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { Photo } from "@shared/utils/photos";
+import type { Photo } from "#utils/photos";
 import {
   currentChoice,
   hasDateRange,
@@ -9,7 +9,7 @@ import {
   seasonSpan,
   SEASONS,
   whenCount,
-} from "@shared/utils/when-filters";
+} from "#utils/when-filters";
 
 /** A photo taken at the local time, with only what the "when" filters read. */
 function takenAt(year: number, month: number, day: number, hour = 12): Photo {

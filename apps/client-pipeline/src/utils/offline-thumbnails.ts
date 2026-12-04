@@ -1,4 +1,4 @@
-import { squareThumbnailUrl, thumbnailPreviewUrl } from "@/queries/versions";
+import { squareThumbnailUrl, thumbnailPreviewUrl } from "#queries/versions";
 
 /**
  * The address of a Square Thumbnail, Thumbnail Preview, Small or X-Small version in the backend's offline

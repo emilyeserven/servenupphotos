@@ -1,6 +1,6 @@
-import type { TripPoint, TripVisit, VisitKind } from "@/queries/trip-lines";
-import { changedItem, withItem, type GapDraft } from "@/utils/trip-gaps";
-import type { Place } from "@shared/utils/place-entries";
+import type { TripPoint, TripVisit, VisitKind } from "#queries/trip-lines";
+import { changedItem, withItem, type GapDraft } from "#utils/trip-gaps";
+import type { Place } from "@servenup/shared/utils/place-entries";
 
 /** The sorts of place a visit can be, as the menu lists them. */
 export const VISIT_KINDS: { kind: VisitKind; label: string }[] = [

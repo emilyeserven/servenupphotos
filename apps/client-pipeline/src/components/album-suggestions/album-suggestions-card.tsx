@@ -1,22 +1,22 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { AlbumSuggestionReview } from "@/components/album-suggestions/album-suggestion-review";
-import { CopyPromptButton, PickBar, usePhotoPick } from "@/components/bulk-tagging/pick-controls";
-import { defaultBulkTagCount } from "@/components/bulk-tagging/pick-count";
-import { PickedPhotos } from "@/components/bulk-tagging/picked-photos";
-import { ErrorNote } from "@/components/error-note";
-import { PasteAnswer } from "@/components/paste-answer";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { usePastedAnswer } from "@/hooks/use-pasted-answer";
+import { AlbumSuggestionReview } from "#components/album-suggestions/album-suggestion-review";
+import { CopyPromptButton, PickBar, usePhotoPick } from "#components/bulk-tagging/pick-controls";
+import { defaultBulkTagCount } from "#components/bulk-tagging/pick-count";
+import { PickedPhotos } from "#components/bulk-tagging/picked-photos";
+import { ErrorNote } from "#components/error-note";
+import { PasteAnswer } from "#components/paste-answer";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { usePastedAnswer } from "#hooks/use-pasted-answer";
 import {
   type AlbumPick,
   pickAlbumPhotosMutation,
   previewAlbumSuggestionsMutation,
-} from "@/queries/album-suggestions";
-import { metaGroups } from "@/queries/metainfo";
-import { organizeQuery } from "@/queries/organize";
-import { placesQuery, readEntries } from "@/queries/places";
-import { useCombinedData } from "@/stores/combined-data";
-import { albumPrompt } from "@/utils/album-prompt";
+} from "#queries/album-suggestions";
+import { metaGroups } from "#queries/metainfo";
+import { organizeQuery } from "#queries/organize";
+import { placesQuery, readEntries } from "#queries/places";
+import { useCombinedData } from "#stores/combined-data";
+import { albumPrompt } from "#utils/album-prompt";
 
 /**
  * Album Suggestions: picks up to the chosen number of related photos without an album (5 at first,

@@ -1,6 +1,6 @@
-import { FieldLabel } from "@/components/field-label";
-import type { MetaFieldInfo, MetaGroup } from "@/queries/metainfo";
-import { groupTree, withDescendants } from "@/utils/meta-groups";
+import { FieldLabel } from "#components/field-label";
+import type { MetaFieldInfo, MetaGroup } from "#queries/metainfo";
+import { groupTree, withDescendants } from "#utils/meta-groups";
 
 interface MetaParentFieldProps {
   info: MetaFieldInfo;

@@ -1,53 +1,53 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { BulkGroupsCard } from "@/components/gallery/bulk-groups-card";
-import { BulkLowerTier } from "@/components/gallery/bulk-lower-tier";
-import { BulkUndecided } from "@/components/gallery/bulk-undecided";
-import { type GalleryFile, galleryFiles, mergedImages } from "@/components/gallery/gallery-files";
-import { type GalleryRead, GalleryHeader } from "@/components/gallery/gallery-header";
-import { GalleryLightbox } from "@/components/gallery/gallery-lightbox";
+import { BulkGroupsCard } from "#components/gallery/bulk-groups-card";
+import { BulkLowerTier } from "#components/gallery/bulk-lower-tier";
+import { BulkUndecided } from "#components/gallery/bulk-undecided";
+import { type GalleryFile, galleryFiles, mergedImages } from "#components/gallery/gallery-files";
+import { type GalleryRead, GalleryHeader } from "#components/gallery/gallery-header";
+import { GalleryLightbox } from "#components/gallery/gallery-lightbox";
 import {
   type GridFilters,
   GRID_FILTER_PARAMS,
   GridFilterBar,
   parseGridFilters,
   useGridFilters,
-} from "@/components/gallery/grid-filters";
-import { JumpBox } from "@/components/gallery/jump-box";
-import { scrollToTile } from "@/components/gallery/kind-mark";
-import { PhotoGrid } from "@/components/gallery/photo-grid";
-import { defaultOrder, sortEntries } from "@/components/gallery/photo-sort";
+} from "#components/gallery/grid-filters";
+import { JumpBox } from "#components/gallery/jump-box";
+import { scrollToTile } from "#components/gallery/kind-mark";
+import { PhotoGrid } from "#components/gallery/photo-grid";
+import { defaultOrder, sortEntries } from "#components/gallery/photo-sort";
 import {
   type PlaceSearch,
   PlaceFilterToggles,
   parsePlaceSearch,
   usePlaceFilter,
-} from "@/components/gallery/place-filter";
-import { type Selection, fileName } from "@/components/gallery/published-file";
-import { ShowToggles, SortToggles, useSetShowSearch } from "@/components/gallery/show-and-sort";
-import { Page } from "@/components/page";
-import { PhotoFilterBar, usePhotoFilters } from "@/components/photo-filter-bar";
-import { QueryResult } from "@/components/query-result";
-import { Card, CardContent } from "@/components/ui/card";
+} from "#components/gallery/place-filter";
+import { type Selection, fileName } from "#components/gallery/published-file";
+import { ShowToggles, SortToggles, useSetShowSearch } from "#components/gallery/show-and-sort";
+import { Page } from "#components/page";
+import { PhotoFilterBar, usePhotoFilters } from "#components/photo-filter-bar";
+import { QueryResult } from "#components/query-result";
+import { Card, CardContent } from "#components/ui/card";
 import {
   type InFlightRead,
   photosInFlightQuery,
   publishedPhotosQuery,
   type PublishedResponse,
-} from "@/queries/photos";
-import { settingsQuery } from "@/queries/settings";
-import { useLocalEditsStore } from "@/stores/local-edits";
-import { useUntitledDrafts } from "@/utils/drafts";
-import { GALLERY_FILTER_KEYS, galleryFilters } from "@/utils/gallery-filters";
+} from "#queries/photos";
+import { settingsQuery } from "#queries/settings";
+import { useLocalEditsStore } from "#stores/local-edits";
+import { useUntitledDrafts } from "#utils/drafts";
+import { GALLERY_FILTER_KEYS, galleryFilters } from "#utils/gallery-filters";
 import {
   type ShowSearch,
   SHOW_PARAMS,
   applyShow,
   parseShowSearch,
   showChanged,
-} from "@/utils/gallery-show";
-import { prefixedFilters } from "@/utils/photo-data-filters";
+} from "#utils/gallery-show";
+import { prefixedFilters } from "#utils/photo-data-filters";
 
 /**
  * The prefix of the Gallery's With and Without filters in the URL, such as `?hasTitle=without`, so

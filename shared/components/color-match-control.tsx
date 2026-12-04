@@ -1,5 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
-import { parseSliderValue, SearchSlider, type SliderRange } from "@shared/components/search-slider";
+import { parseSliderValue, SearchSlider, type SliderRange } from "#components/search-slider";
 
 /** The least a color's share can be set to, the most, and the step between, in percent. */
 const SHARE_RANGE: SliderRange = { min: 5, max: 95, step: 5 };

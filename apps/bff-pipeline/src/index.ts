@@ -2,13 +2,13 @@ import { existsSync } from "node:fs";
 import fastifyCompress from "@fastify/compress";
 import fastifyStatic from "@fastify/static";
 import Fastify from "fastify";
+import { areasRoutes } from "#routes/areas.js";
+import { basemapRoutes } from "#routes/basemap.js";
+import { healthRoutes } from "#routes/health.js";
+import { relayRoutes } from "#routes/relay.js";
+import { transitRoutes } from "#routes/transit.js";
+import { loadBackendTimeouts } from "#utils/backend-timeouts.js";
 import { env } from "./env.js";
-import { areasRoutes } from "./routes/areas.js";
-import { basemapRoutes } from "./routes/basemap.js";
-import { healthRoutes } from "./routes/health.js";
-import { relayRoutes } from "./routes/relay.js";
-import { transitRoutes } from "./routes/transit.js";
-import { loadBackendTimeouts } from "./utils/backend-timeouts.js";
 
 const app = Fastify({ logger: true });
 

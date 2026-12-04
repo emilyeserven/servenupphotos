@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { GALLERY_FILTER_KEYS, galleryFilters } from "@/utils/gallery-filters";
-import { matchesFilters, parseFilters } from "@/utils/photo-data-filters";
-import type { Place } from "@shared/utils/place-entries";
+import { GALLERY_FILTER_KEYS, galleryFilters } from "#utils/gallery-filters";
+import { matchesFilters, parseFilters } from "#utils/photo-data-filters";
+import type { Place } from "@servenup/shared/utils/place-entries";
 
 const places = [
   { id: "seoul", name: "Seoul", latitude: 37.5665, longitude: 126.978 },

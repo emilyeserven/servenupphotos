@@ -1,6 +1,6 @@
-import type { LocalEdit } from "@/stores/local-edits";
-import { LOWER_TIER } from "@/utils/photo-fields";
-import { editedData } from "@/utils/undecided";
+import type { LocalEdit } from "#stores/local-edits";
+import { LOWER_TIER } from "#utils/photo-fields";
+import { editedData } from "#utils/undecided";
 
 /** A photo file as the Lower Tier mark reads it. */
 interface PhotoFile {

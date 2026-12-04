@@ -1,15 +1,15 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
-import type { ExifResponse, SanitizedExif } from "@/queries/exif";
-import type { NearDuplicates } from "@/queries/near-duplicates";
-import { del, post, put, requestJson } from "@/queries/request";
+import type { ExifResponse, SanitizedExif } from "#queries/exif";
+import type { NearDuplicates } from "#queries/near-duplicates";
+import { del, post, put, requestJson } from "#queries/request";
 import {
   type PendingSave,
   type ScanChange,
   changesByKind,
   photoChanges,
-} from "@/queries/scan-changes";
-import type { CombinedKind, GroupKind } from "@/utils/data-kinds";
-import type { PhotoPlace } from "@shared/utils/place-entries";
+} from "#queries/scan-changes";
+import type { CombinedKind, GroupKind } from "#utils/data-kinds";
+import type { PhotoPlace } from "@servenup/shared/utils/place-entries";
 
 /** A photo's data to save as `<folder>/<name>.json` in the GitHub repository from Settings. */
 export interface PhotoData {

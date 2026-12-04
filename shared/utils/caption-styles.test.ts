@@ -8,7 +8,7 @@ import {
   runClass,
   withGap,
   withMark,
-} from "@shared/utils/caption-styles";
+} from "#utils/caption-styles";
 
 test("a caption's style marks split it into stretches, nesting for both", () => {
   assert.deepEqual(captionRuns("A <small>b <i>c</i></small></i> d<i>e"), [

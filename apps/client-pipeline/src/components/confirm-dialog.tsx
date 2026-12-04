@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Button } from "#components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -6,8 +6,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
-import { useConfirmStore } from "@/stores/confirm";
+} from "#components/ui/dialog";
+import { useConfirmStore } from "#stores/confirm";
 
 /**
  * The app's one confirm dialog, mounted once at the root: the question `askFirst` asks, with Cancel

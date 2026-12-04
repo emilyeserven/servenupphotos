@@ -1,20 +1,20 @@
 import { useMemo } from "react";
-import { bookAlbums } from "@/components/photo-book/album-photos";
-import { BlurbSizesField } from "@/components/photo-book/blurb-sizes-field";
-import { BookSettings, DeleteBookButton } from "@/components/photo-book/book-bar";
-import { BudgetFields } from "@/components/photo-book/budget-fields";
-import { CameraNamesField } from "@/components/photo-book/camera-names-field";
-import { CaptionTitlesField } from "@/components/photo-book/caption-titles-field";
-import { DriveLinkField } from "@/components/photo-book/drive-link-field";
-import { LensPrefixesField } from "@/components/photo-book/lens-prefixes-field";
-import { PortfolioField } from "@/components/photo-book/portfolio-field";
-import { RefreshCaptions } from "@/components/photo-book/refresh-captions";
-import { SizeFields } from "@/components/photo-book/size-fields";
-import { TitlesField } from "@/components/photo-book/titles-field";
-import type { CombinedData } from "@/queries/photos";
-import type { SocialPhoto } from "@/queries/publish";
-import type { CaptionTemplate } from "@shared/utils/caption-place-form";
-import type { PhotoBook } from "@shared/utils/photo-book";
+import { bookAlbums } from "#components/photo-book/album-photos";
+import { BlurbSizesField } from "#components/photo-book/blurb-sizes-field";
+import { BookSettings, DeleteBookButton } from "#components/photo-book/book-bar";
+import { BudgetFields } from "#components/photo-book/budget-fields";
+import { CameraNamesField } from "#components/photo-book/camera-names-field";
+import { CaptionTitlesField } from "#components/photo-book/caption-titles-field";
+import { DriveLinkField } from "#components/photo-book/drive-link-field";
+import { LensPrefixesField } from "#components/photo-book/lens-prefixes-field";
+import { PortfolioField } from "#components/photo-book/portfolio-field";
+import { RefreshCaptions } from "#components/photo-book/refresh-captions";
+import { SizeFields } from "#components/photo-book/size-fields";
+import { TitlesField } from "#components/photo-book/titles-field";
+import type { CombinedData } from "#queries/photos";
+import type { SocialPhoto } from "#queries/publish";
+import type { CaptionTemplate } from "@servenup/shared/utils/caption-place-form";
+import type { PhotoBook } from "@servenup/shared/utils/photo-book";
 
 interface InfoTabProps {
   book: PhotoBook;

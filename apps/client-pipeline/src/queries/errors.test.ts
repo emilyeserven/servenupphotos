@@ -6,7 +6,7 @@ import {
   githubFailureOf,
   isMapLoading,
   suggestedNameOf,
-} from "@/queries/errors";
+} from "#queries/errors";
 
 const cloudflare = { status: 403, code: "AccessDenied", error: "operation error S3: HeadObject" };
 

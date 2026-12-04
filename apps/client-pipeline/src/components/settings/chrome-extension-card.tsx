@@ -1,7 +1,7 @@
 import { DownloadIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { chromeExtensionZip, EXTENSION_FOLDER } from "@/utils/chrome-extension";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { chromeExtensionZip, EXTENSION_FOLDER } from "#utils/chrome-extension";
 
 /** Saves the extension's zip, made for the pipeline at this page's own address. */
 function downloadExtension() {

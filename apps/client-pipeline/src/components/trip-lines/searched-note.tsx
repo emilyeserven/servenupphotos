@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Search } from "lucide-react";
-import { type HopAsk, type LookupSource, transitSearchedQuery } from "@/queries/transit";
+import { type HopAsk, type LookupSource, transitSearchedQuery } from "#queries/transit";
 
 interface SearchedNoteProps {
   /** What the lines look-up asked, and where; none while it can't ask. */

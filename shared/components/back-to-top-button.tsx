@@ -1,8 +1,8 @@
 import { useLocation } from "@tanstack/react-router";
 import { ArrowDownIcon, ArrowUpIcon } from "lucide-react";
 import { useSyncExternalStore } from "react";
-import { Button } from "@shared/components/ui/button";
-import { cn } from "@shared/utils/utils";
+import { Button } from "#components/ui/button";
+import { cn } from "#utils/utils";
 
 /** The pages without the button: the Map and the Color page fill the screen and don't scroll. */
 const PAGES_WITHOUT: readonly string[] = ["/map", "/color"];

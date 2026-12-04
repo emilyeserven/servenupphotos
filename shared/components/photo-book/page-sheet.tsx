@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@shared/utils/utils";
+import { cn } from "#utils/utils";
 
 /** Marks the sheet a page is drawn on, which a photo place measures itself against. */
 export const PAGE_SHEET_ATTRIBUTE = "data-page-sheet";

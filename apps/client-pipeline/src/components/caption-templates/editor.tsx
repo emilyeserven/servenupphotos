@@ -1,23 +1,23 @@
 import { useRef, useState } from "react";
-import { NameOptions } from "@/components/caption-templates/name-options";
-import { PlaceFormBuilder } from "@/components/caption-templates/place-form-builder";
-import { PlaceholderList } from "@/components/caption-templates/placeholder-list";
-import { TemplatePreview } from "@/components/caption-templates/preview";
-import { StyleButtons } from "@/components/caption-templates/style-buttons";
-import { EntryEditorButtons } from "@/components/entry-buttons";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import { NameOptions } from "#components/caption-templates/name-options";
+import { PlaceFormBuilder } from "#components/caption-templates/place-form-builder";
+import { PlaceholderList } from "#components/caption-templates/placeholder-list";
+import { TemplatePreview } from "#components/caption-templates/preview";
+import { StyleButtons } from "#components/caption-templates/style-buttons";
+import { EntryEditorButtons } from "#components/entry-buttons";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Input } from "#components/ui/input";
+import { Textarea } from "#components/ui/textarea";
 import {
   captionTemplateId,
   deleteCaptionTemplateMutation,
   saveCaptionTemplateMutation,
-} from "@/queries/captions";
-import type { CombinedData } from "@/queries/photos";
-import { PHOTO_BOOK_PLATFORM, socialPlatforms } from "@/utils/social-posts";
-import { type CaptionTemplate } from "@shared/utils/caption-place-form";
-import { formConditions } from "@shared/utils/caption-place-form";
-import { STARTER_TEMPLATE } from "@shared/utils/caption-template";
+} from "#queries/captions";
+import type { CombinedData } from "#queries/photos";
+import { PHOTO_BOOK_PLATFORM, socialPlatforms } from "#utils/social-posts";
+import { type CaptionTemplate } from "@servenup/shared/utils/caption-place-form";
+import { formConditions } from "@servenup/shared/utils/caption-place-form";
+import { STARTER_TEMPLATE } from "@servenup/shared/utils/caption-template";
 
 const NEW: CaptionTemplate = { id: "", name: "", platform: "", template: STARTER_TEMPLATE };
 

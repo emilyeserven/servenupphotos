@@ -1,4 +1,4 @@
-import { FilterSwatch } from "@shared/components/filter-swatch";
+import { FilterSwatch } from "#components/filter-swatch";
 import {
   type ColorName,
   colorLabel,
@@ -6,7 +6,7 @@ import {
   HUE_BUCKETS,
   isShade,
   SHADES,
-} from "@shared/utils/photo-colors";
+} from "#utils/photo-colors";
 
 /**
  * A swatch for each hue bucket, six to a row, and then the shades on a row of their own below, to

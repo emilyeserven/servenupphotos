@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { relationUses } from "@/utils/relation-uses";
+import { relationUses } from "#utils/relation-uses";
 
 const photo = (country: string, ...relations: string[]) => ({
   country,

@@ -5,18 +5,18 @@ import {
   AlbumAddOutcome,
   AlbumAddPhotos,
   useAlbumAdd,
-} from "@/components/album-add-photos";
-import { AlbumPhotoReorder } from "@/components/album-photo-reorder";
-import { AlbumPhotoGrid } from "@/components/album-remove-one";
+} from "#components/album-add-photos";
+import { AlbumPhotoReorder } from "#components/album-photo-reorder";
+import { AlbumPhotoGrid } from "#components/album-remove-one";
 import {
   type AlbumRemove,
   AlbumRemoveOutcome,
   AlbumRemovePhotos,
   useAlbumRemove,
-} from "@/components/album-remove-photos";
-import { type GroupPhotos, useGroupPhotos } from "@/components/group-photo-grid";
-import { PhotoShapeFilter } from "@/components/photo-shape-filter";
-import { Button } from "@/components/ui/button";
+} from "#components/album-remove-photos";
+import { type GroupPhotos, useGroupPhotos } from "#components/group-photo-grid";
+import { PhotoShapeFilter } from "#components/photo-shape-filter";
+import { Button } from "#components/ui/button";
 import {
   Card,
   CardAction,
@@ -24,12 +24,12 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { type Group, type GroupKind, albumDescendants } from "@/queries/organize";
-import type { PhotoShape } from "@/utils/aspect-ratio";
-import { photosOfShape } from "@/utils/photo-shapes";
-import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
-import { isSmartAlbum } from "@shared/utils/smart-albums";
+} from "#components/ui/card";
+import { type Group, type GroupKind, albumDescendants } from "#queries/organize";
+import type { PhotoShape } from "#utils/aspect-ratio";
+import { photosOfShape } from "#utils/photo-shapes";
+import { EmptyNote, NO_PHOTOS_MATCH } from "@servenup/shared/components/empty-note";
+import { isSmartAlbum } from "@servenup/shared/utils/smart-albums";
 
 /** Whether the group is an album whose file could be read. */
 export function isReadableAlbum(kind: GroupKind, group: Group): boolean {

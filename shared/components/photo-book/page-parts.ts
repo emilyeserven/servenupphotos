@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import type { BookPage } from "@shared/utils/photo-book";
+import type { BookPage } from "#utils/photo-book";
 
 /** Draws the page's photo places and captions, by their place on the page, and its title. */
 export interface PageParts {

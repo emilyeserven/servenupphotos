@@ -1,5 +1,5 @@
-import type { SmartRules } from "@shared/utils/smart-albums";
-import type { TimelineLabel } from "@shared/utils/timeline-labels";
+import type { SmartRules } from "@servenup/shared/utils/smart-albums";
+import type { TimelineLabel } from "@servenup/shared/utils/timeline-labels";
 
 /** What each rule is called in the list of a Smart Album's rules. */
 const RULE_NAMES: Record<string, string> = {

@@ -6,13 +6,13 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import type { ReactNode } from "react";
-import { CommitSuccess, SaveButton, invalidatePhotoReads } from "@/components/update-data-shared";
-import type { BulkTagPhoto, BulkTagPhotoPlan } from "@/queries/bulk-tags";
-import { organizeQuery } from "@/queries/organize";
-import type { PendingSave } from "@/queries/scan-changes";
-import { photoTagKey } from "@/utils/bulk-tags";
-import { EmptyNote } from "@shared/components/empty-note";
-import { count } from "@shared/utils/words";
+import { CommitSuccess, SaveButton, invalidatePhotoReads } from "#components/update-data-shared";
+import type { BulkTagPhoto, BulkTagPhotoPlan } from "#queries/bulk-tags";
+import { organizeQuery } from "#queries/organize";
+import type { PendingSave } from "#queries/scan-changes";
+import { photoTagKey } from "#utils/bulk-tags";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { count } from "@servenup/shared/utils/words";
 
 /**
  * A save of a reviewed answer that refreshes the photo reads and `refresh` once it's done: the

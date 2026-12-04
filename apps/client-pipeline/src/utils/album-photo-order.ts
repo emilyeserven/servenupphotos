@@ -1,5 +1,5 @@
-import { type CombinedPhoto, photoText } from "@/utils/group-photos";
-import { CREATE_DATE } from "@/utils/photo-fields";
+import { type CombinedPhoto, photoText } from "#utils/group-photos";
+import { CREATE_DATE } from "#utils/photo-fields";
 
 /** The photo's ID from its JSON, or undefined for an older file without one. */
 export function photoId(photo: CombinedPhoto): number | undefined {

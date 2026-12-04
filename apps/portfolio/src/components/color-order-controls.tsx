@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp } from "lucide-react";
-import type { ColorOrder, ColorSort } from "@shared/utils/color-sort";
-import { CONTROL_FRAME, controlButtonClass } from "@shared/utils/segmented-control";
+import type { ColorOrder, ColorSort } from "@servenup/shared/utils/color-sort";
+import { CONTROL_FRAME, controlButtonClass } from "@servenup/shared/utils/segmented-control";
 
 /** Each sort's name in "Then by …". */
 const SORT_LABELS: Record<ColorSort, string> = { color: "Color", vivid: "Vividness" };

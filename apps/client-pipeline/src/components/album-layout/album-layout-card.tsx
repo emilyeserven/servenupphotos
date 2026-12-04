@@ -1,13 +1,13 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { CheckIcon, DownloadIcon } from "lucide-react";
 import { useState } from "react";
-import { AlbumImportDialog } from "@/components/album-layout/album-import-dialog";
-import { CoverPicker } from "@/components/album-layout/cover-picker";
-import { LayoutPreview } from "@/components/album-layout/layout-preview";
-import { LayoutRows } from "@/components/album-layout/layout-rows";
-import { ErrorNote } from "@/components/error-note";
-import { useGroupPhotos } from "@/components/group-photo-grid";
-import { Button } from "@/components/ui/button";
+import { AlbumImportDialog } from "#components/album-layout/album-import-dialog";
+import { CoverPicker } from "#components/album-layout/cover-picker";
+import { LayoutPreview } from "#components/album-layout/layout-preview";
+import { LayoutRows } from "#components/album-layout/layout-rows";
+import { ErrorNote } from "#components/error-note";
+import { useGroupPhotos } from "#components/group-photo-grid";
+import { Button } from "#components/ui/button";
 import {
   Card,
   CardAction,
@@ -15,15 +15,15 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
-import { WaitingForCommit } from "@/components/waiting-for-commit";
+} from "#components/ui/card";
+import { Spinner } from "#components/ui/spinner";
+import { WaitingForCommit } from "#components/waiting-for-commit";
 import {
   albumDescendants,
   type Group,
   organizeQuery,
   setAlbumLayoutMutation,
-} from "@/queries/organize";
+} from "#queries/organize";
 import {
   type AlbumLayout,
   albumExportText,
@@ -31,9 +31,9 @@ import {
   emptyRow,
   sameLayout,
   savedLayout,
-} from "@/utils/album-layout-editor";
-import { albumPhotoOrder, photoId } from "@/utils/album-photo-order";
-import type { CombinedPhoto } from "@/utils/group-photos";
+} from "#utils/album-layout-editor";
+import { albumPhotoOrder, photoId } from "#utils/album-photo-order";
+import type { CombinedPhoto } from "#utils/group-photos";
 
 /**
  * An album's cover photos and its rows of photos with Markdown text above and below each, as the

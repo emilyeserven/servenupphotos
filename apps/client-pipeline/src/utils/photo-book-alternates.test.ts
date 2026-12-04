@@ -11,15 +11,15 @@ import {
   markAlternates,
   pickAlternate,
   showAlternates,
-} from "@/utils/photo-book-alternates";
-import type { PhotoBook } from "@shared/utils/photo-book";
+} from "#utils/photo-book-alternates";
+import type { PhotoBook } from "@servenup/shared/utils/photo-book";
 import {
   addPage,
   addToBook,
   bookOrder,
   bookUnits,
   setLinkNext,
-} from "@shared/utils/photo-book-order";
+} from "@servenup/shared/utils/photo-book-order";
 
 /** A book with four full pages, page-1 and page-2 in it. */
 const book = (): PhotoBook => {

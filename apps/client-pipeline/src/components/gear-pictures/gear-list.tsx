@@ -1,9 +1,9 @@
 import { ImageIcon } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { GearRow } from "@/queries/gear";
-import { cn } from "@/utils/utils";
-import type { GearKind } from "@shared/utils/gear-pictures";
-import { count } from "@shared/utils/words";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import type { GearRow } from "#queries/gear";
+import { cn } from "#utils/utils";
+import type { GearKind } from "@servenup/shared/utils/gear-pictures";
+import { count } from "@servenup/shared/utils/words";
 
 /** The two lists, with their tab names. */
 const KINDS: [GearKind, string][] = [

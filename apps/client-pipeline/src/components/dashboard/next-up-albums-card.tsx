@@ -1,16 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { TopList } from "@/components/lightroom-albums/next-up";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { useLightroomAlbumsStore } from "@/stores/lightroom-albums";
-import { type LightroomAlbum, type LightroomStage, allAlbums } from "@/utils/lightroom-albums";
+import { TopList } from "#components/lightroom-albums/next-up";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { useLightroomAlbumsStore } from "#stores/lightroom-albums";
+import { type LightroomAlbum, type LightroomStage, allAlbums } from "#utils/lightroom-albums";
 import {
   type LightroomConnection,
   NEXT_UP_STAGES,
   topAtStage,
   topOverall,
-} from "@/utils/lightroom-next-up";
-import { EmptyNote } from "@shared/components/empty-note";
+} from "#utils/lightroom-next-up";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 /** Which Next up list the card shows: "overall", or a stage's name, or "none" for no stage. */
 type Pick = "overall" | "none" | LightroomStage;

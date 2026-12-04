@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { CaptionLists } from "@shared/utils/caption-template";
-import type { GeneratedPage } from "@shared/utils/photo-book-generated";
-import { type IndexEntry, entryCount, placesIndex } from "@shared/utils/photo-book-places-index";
-import type { Place } from "@shared/utils/place-entries";
+import type { CaptionLists } from "#utils/caption-template";
+import type { GeneratedPage } from "#utils/photo-book-generated";
+import { type IndexEntry, entryCount, placesIndex } from "#utils/photo-book-places-index";
+import type { Place } from "#utils/place-entries";
 
 const place = (id: string, name: string, parent?: string): Place => ({
   id,

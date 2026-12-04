@@ -1,17 +1,17 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { useAllPhotosRebuild } from "@/components/all-photos-rebuild";
-import { GroupListCard } from "@/components/organize-page/group-list-card";
-import { NewGroupCard } from "@/components/organize-page/new-group-card";
-import { Page } from "@/components/page";
-import { QueryResult } from "@/components/query-result";
-import { FavoriteTagsCard } from "@/components/tag-favorites";
-import { TagNamesCard } from "@/components/tag-names-card";
-import { Card, CardContent } from "@/components/ui/card";
-import { type GroupKind, organizeQuery } from "@/queries/organize";
-import { photosInFlightQuery } from "@/queries/photos";
-import { dataFolder, settingsQuery } from "@/queries/settings";
+import { useAllPhotosRebuild } from "#components/all-photos-rebuild";
+import { GroupListCard } from "#components/organize-page/group-list-card";
+import { NewGroupCard } from "#components/organize-page/new-group-card";
+import { Page } from "#components/page";
+import { QueryResult } from "#components/query-result";
+import { FavoriteTagsCard } from "#components/tag-favorites";
+import { TagNamesCard } from "#components/tag-names-card";
+import { Card, CardContent } from "#components/ui/card";
+import { type GroupKind, organizeQuery } from "#queries/organize";
+import { photosInFlightQuery } from "#queries/photos";
+import { dataFolder, settingsQuery } from "#queries/settings";
 
 const PAGES: Record<GroupKind, { title: string; description: string }> = {
   albums: {

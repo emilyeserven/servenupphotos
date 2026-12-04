@@ -1,6 +1,6 @@
 import { FileDiffIcon } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
-import { JsonCodeBlock } from "@/components/json-code-block";
+import { JsonCodeBlock } from "#components/json-code-block";
 import {
   CodeBlock,
   CodeBlockActions,
@@ -9,11 +9,11 @@ import {
   CodeBlockHeader,
   CodeBlockLine,
   CodeBlockTitle,
-} from "@/components/ui/code-block";
-import { useHighlightedCode } from "@/hooks/use-highlighted-code";
-import { type DiffRow, diffLines, foldUnchanged } from "@/utils/line-diff";
-import { cn } from "@/utils/utils";
-import { count } from "@shared/utils/words";
+} from "#components/ui/code-block";
+import { useHighlightedCode } from "#hooks/use-highlighted-code";
+import { type DiffRow, diffLines, foldUnchanged } from "#utils/line-diff";
+import { cn } from "#utils/utils";
+import { count } from "@servenup/shared/utils/words";
 
 type View = "changes" | "file";
 

@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { StripPhoto } from "@/components/album-strip";
-import type { ImagePhoto } from "@/utils/spotlight-zones";
-import { pageDates, pageTitle, type TripPage } from "@/utils/trip-pages";
-import { count } from "@shared/utils/words";
+import { StripPhoto } from "#components/album-strip";
+import type { ImagePhoto } from "#utils/spotlight-zones";
+import { pageDates, pageTitle, type TripPage } from "#utils/trip-pages";
+import { count } from "@servenup/shared/utils/words";
 
 /** How many photos stand for a Trip on the Albums page, as for an album. */
 const PREVIEW_COUNT = 5;

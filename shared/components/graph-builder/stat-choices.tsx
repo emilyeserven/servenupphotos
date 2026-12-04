@@ -1,5 +1,5 @@
-import { ChoiceRow } from "@shared/components/choice-row";
-import { statsBySection } from "@shared/components/graph-builder/graph-field";
+import { ChoiceRow } from "#components/choice-row";
+import { statsBySection } from "#components/graph-builder/graph-field";
 
 /**
  * The stats to pick from in a graph picker, under the sections they're in, such as Gear: the one

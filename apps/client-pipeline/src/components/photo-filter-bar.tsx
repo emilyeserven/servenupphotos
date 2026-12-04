@@ -1,9 +1,9 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { FilterIcon, XIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { useLocalEditsStore } from "@/stores/local-edits";
+import { Button } from "#components/ui/button";
+import { Card, CardContent } from "#components/ui/card";
+import { useLocalEditsStore } from "#stores/local-edits";
 import {
   type FilterChoice,
   type FilterKey,
@@ -14,10 +14,10 @@ import {
   filterParam,
   matchesFilters,
   parseFilters,
-} from "@/utils/photo-data-filters";
-import { editedData } from "@/utils/undecided";
-import { cn } from "@/utils/utils";
-import { count } from "@shared/utils/words";
+} from "#utils/photo-data-filters";
+import { editedData } from "#utils/undecided";
+import { cn } from "#utils/utils";
+import { count } from "@servenup/shared/utils/words";
 
 /** A photo file as the filters read it. */
 interface FilteredFile {

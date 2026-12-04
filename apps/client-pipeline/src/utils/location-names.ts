@@ -1,5 +1,5 @@
-import type { CombinedPhoto } from "@/utils/group-photos";
-import type { Localization, Place } from "@shared/utils/place-entries";
+import type { CombinedPhoto } from "#utils/group-photos";
+import type { Localization, Place } from "@servenup/shared/utils/place-entries";
 
 /** A country or city, which can have other names. */
 export type RegionType = "country" | "state" | "city";

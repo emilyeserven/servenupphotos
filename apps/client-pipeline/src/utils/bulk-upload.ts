@@ -3,9 +3,9 @@ import {
   type MutationObserverOptions,
   type QueryClient,
 } from "@tanstack/react-query";
-import { suggestedNameOf } from "@/queries/errors";
-import { type ExifResponse, exifMutation, type SanitizedExif } from "@/queries/exif";
-import { NO_GROUPS, type PhotoGroups } from "@/queries/organize";
+import { suggestedNameOf } from "#queries/errors";
+import { type ExifResponse, exifMutation, type SanitizedExif } from "#queries/exif";
+import { NO_GROUPS, type PhotoGroups } from "#queries/organize";
 import {
   type AllPhotosCheck,
   type AllPhotosMatch,
@@ -14,15 +14,15 @@ import {
   type PublishResult,
   publishPhotoMutation,
   pullRequestCheckQuery,
-} from "@/queries/photos";
-import { UploadError, type UploadResponse, renamePhoto, uploadMutation } from "@/queries/upload";
-import { useCombinedDataStore } from "@/stores/combined-data";
-import { allPhotosCheck, type CombinedView } from "@/utils/combined";
-import type { Crop } from "@/utils/crop";
-import { jsonFileName } from "@/utils/file-name";
-import { withChanges } from "@/utils/optimistic";
-import { photoData } from "@/utils/photo-data";
-import { withImages } from "@/utils/photo-images";
+} from "#queries/photos";
+import { UploadError, type UploadResponse, renamePhoto, uploadMutation } from "#queries/upload";
+import { useCombinedDataStore } from "#stores/combined-data";
+import { allPhotosCheck, type CombinedView } from "#utils/combined";
+import type { Crop } from "#utils/crop";
+import { jsonFileName } from "#utils/file-name";
+import { withChanges } from "#utils/optimistic";
+import { photoData } from "#utils/photo-data";
+import { withImages } from "#utils/photo-images";
 
 /**
  * Where a photo is in Bulk Upload: waiting its turn, one of the four steps it goes through, or

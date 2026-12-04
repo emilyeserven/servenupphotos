@@ -1,5 +1,5 @@
-import type { BookPage, BookSlot, PhotoBook } from "@shared/utils/photo-book";
-import { bookSlots } from "@shared/utils/photo-book-order";
+import type { BookPage, BookSlot, PhotoBook } from "@servenup/shared/utils/photo-book";
+import { bookSlots } from "@servenup/shared/utils/photo-book-order";
 
 /** The sizes of a caption's box that tell whether its text fits. */
 export interface CaptionBox {

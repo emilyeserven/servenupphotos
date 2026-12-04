@@ -1,7 +1,7 @@
-import type { TripPoint, TripSegment, TripVia } from "@/queries/trip-lines";
-import { type WalkEnd, walkKey } from "@/utils/station-walks";
-import type { TripPhoto } from "@/utils/trip-days";
-import type { GapDraft, ViaKey } from "@/utils/trip-gaps";
+import type { TripPoint, TripSegment, TripVia } from "#queries/trip-lines";
+import { type WalkEnd, walkKey } from "#utils/station-walks";
+import type { TripPhoto } from "#utils/trip-days";
+import type { GapDraft, ViaKey } from "#utils/trip-gaps";
 
 /** A point as [longitude, latitude], as GeoJSON writes it. */
 export type LngLat = [number, number];

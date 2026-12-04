@@ -1,5 +1,5 @@
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "#components/ui/button";
 
 interface MoveArrowsProps {
   /** What's moved, for the buttons' labels, such as a photo's title. */

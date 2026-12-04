@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { TagToolPage } from "@/components/tag-tool-page";
+import { TagToolPage } from "#components/tag-tool-page";
 
 export const Route = createFileRoute("/tag-tools/$section")({
   component: TagToolRoute,

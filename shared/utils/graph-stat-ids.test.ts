@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { GraphStat } from "@shared/utils/graph-data";
-import { uniqueStats } from "@shared/utils/graph-stat-ids";
+import type { GraphStat } from "#utils/graph-data";
+import { uniqueStats } from "#utils/graph-stat-ids";
 
 /** A stat with no rows, for the IDs. */
 function stat(id: string, label: string, section: string): GraphStat {

@@ -1,8 +1,8 @@
 import { ChevronLeft, ChevronRight, type LucideIcon, X } from "lucide-react";
-import { StopWayIcon } from "@/components/trip-lines/stop-way";
-import { VISIT_ICONS } from "@/components/trip-lines/visit-icons";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import type { TripVisit } from "@/queries/trip-lines";
+import { StopWayIcon } from "#components/trip-lines/stop-way";
+import { VISIT_ICONS } from "#components/trip-lines/visit-icons";
+import { Tooltip, TooltipContent, TooltipTrigger } from "#components/ui/tooltip";
+import type { TripVisit } from "#queries/trip-lines";
 
 interface VisitChipsProps {
   visits: TripVisit[];

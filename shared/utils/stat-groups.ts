@@ -1,4 +1,4 @@
-import type { Photo } from "@shared/utils/photos";
+import type { Photo } from "#utils/photos";
 
 /** One row of a group on the Stats page: a value, such as a camera, and how many photos have it. */
 export interface StatRow {

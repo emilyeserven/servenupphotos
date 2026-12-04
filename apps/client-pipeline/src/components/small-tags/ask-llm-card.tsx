@@ -1,9 +1,9 @@
-import { CopyPromptButton } from "@/components/bulk-tagging/pick-controls";
-import { LibraryAnswer, useFilteredNames } from "@/components/tag-library/library-answer";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { TagLibraryExport } from "@/queries/tag-library";
-import { type SmallTag, smallTagsPrompt } from "@/utils/small-tags";
-import { count } from "@shared/utils/words";
+import { CopyPromptButton } from "#components/bulk-tagging/pick-controls";
+import { LibraryAnswer, useFilteredNames } from "#components/tag-library/library-answer";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import type { TagLibraryExport } from "#queries/tag-library";
+import { type SmallTag, smallTagsPrompt } from "#utils/small-tags";
+import { count } from "@servenup/shared/utils/words";
 
 interface AskLlmCardProps {
   library: TagLibraryExport;

@@ -18,7 +18,7 @@ import {
   sameBoxes,
   touchedCells,
   withFacesMark,
-} from "@/utils/face-boxes";
+} from "#utils/face-boxes";
 
 const photo = { width: 1000, height: 600 };
 const face: FaceBox = { x: 100, y: 100, width: 200, height: 100, blocks: 8 };

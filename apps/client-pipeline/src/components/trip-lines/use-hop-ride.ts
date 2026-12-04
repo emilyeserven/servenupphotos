@@ -7,11 +7,11 @@ import {
   type TransitLine,
   transitLinesQuery,
   transitStopsQuery,
-} from "@/queries/transit";
-import type { TripPoint, TripSegment, TripTransitLine } from "@/queries/trip-lines";
-import { useRouteSourceStore } from "@/stores/route-source";
-import { lookupSource } from "@/utils/lookup-source";
-import { lineOf } from "@/utils/transit-line";
+} from "#queries/transit";
+import type { TripPoint, TripSegment, TripTransitLine } from "#queries/trip-lines";
+import { useRouteSourceStore } from "#stores/route-source";
+import { lookupSource } from "#utils/lookup-source";
+import { lineOf } from "#utils/transit-line";
 import {
   oneLine,
   type Ride,
@@ -19,7 +19,7 @@ import {
   rideSpots,
   type Stations,
   stationsFor,
-} from "@/utils/transit-ride";
+} from "#utils/transit-ride";
 
 /**
  * The ride on line between the stations chosen (the stops nearest near's spots where none was),

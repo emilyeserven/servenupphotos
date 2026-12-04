@@ -1,11 +1,16 @@
 import type { ReactNode } from "react";
-import type { SocialPhoto } from "@/queries/publish";
-import type { PageGuides } from "@/utils/photo-book-guides";
-import { pageName } from "@shared/components/photo-book/page-parts";
-import type { CustomLayout, BookPage as Page, PageSide, SlotPlace } from "@shared/utils/photo-book";
-import type { GeneratedPage } from "@shared/utils/photo-book-generated";
-import type { IndexEntry } from "@shared/utils/photo-book-places-index";
-import type { TextPlace } from "@shared/utils/photo-book-text";
+import type { SocialPhoto } from "#queries/publish";
+import type { PageGuides } from "#utils/photo-book-guides";
+import { pageName } from "@servenup/shared/components/photo-book/page-parts";
+import type {
+  CustomLayout,
+  BookPage as Page,
+  PageSide,
+  SlotPlace,
+} from "@servenup/shared/utils/photo-book";
+import type { GeneratedPage } from "@servenup/shared/utils/photo-book-generated";
+import type { IndexEntry } from "@servenup/shared/utils/photo-book-places-index";
+import type { TextPlace } from "@servenup/shared/utils/photo-book-text";
 
 /** What the page itself can do to its book: its title, photos and captions, and a text page's text. */
 export interface PageActions {

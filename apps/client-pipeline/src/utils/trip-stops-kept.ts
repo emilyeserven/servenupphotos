@@ -1,6 +1,6 @@
-import type { EditorView } from "@/components/trip-lines/editor-actions";
-import type { TripLine, TripSegment, TripVisit } from "@/queries/trip-lines";
-import type { GapDraft } from "@/utils/trip-gaps";
+import type { EditorView } from "#components/trip-lines/editor-actions";
+import type { TripLine, TripSegment, TripVisit } from "#queries/trip-lines";
+import type { GapDraft } from "#utils/trip-gaps";
 
 /** A line's trip stops and areas, as the line file lists them: each left out when there are none. */
 export type KeptStops = Pick<TripLine, "visits" | "fences">;

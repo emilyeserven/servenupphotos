@@ -1,10 +1,10 @@
 import { CircleHelpIcon } from "lucide-react";
-import { CompareButton } from "@/components/compare/compare-button";
-import type { GalleryFile } from "@/components/gallery/gallery-files";
-import { selectProblem } from "@/components/gallery/published-file";
-import { IconToolButton, IconToolGroup } from "@/components/icon-tool-button";
-import { ReEditButton } from "@/components/in-flight-page/re-edit-button";
-import { useSetUndecided } from "@/components/undecided-photos";
+import { CompareButton } from "#components/compare/compare-button";
+import type { GalleryFile } from "#components/gallery/gallery-files";
+import { selectProblem } from "#components/gallery/published-file";
+import { IconToolButton, IconToolGroup } from "#components/icon-tool-button";
+import { ReEditButton } from "#components/in-flight-page/re-edit-button";
+import { useSetUndecided } from "#components/undecided-photos";
 
 /**
  * A Gallery tile's button group, icons only with their names on hover: Compare, to put the photo in

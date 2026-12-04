@@ -1,8 +1,8 @@
-import { AddRowButton, RemoveRowButton } from "@/components/caption-templates/row-buttons";
-import { SectionTitle } from "@/components/section-title";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import type { CaptionTemplate } from "@shared/utils/caption-place-form";
+import { AddRowButton, RemoveRowButton } from "#components/caption-templates/row-buttons";
+import { SectionTitle } from "#components/section-title";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Input } from "#components/ui/input";
+import type { CaptionTemplate } from "@servenup/shared/utils/caption-place-form";
 
 type NameOptionsPart = Pick<CaptionTemplate, "noBreak" | "stateAbbreviations">;
 

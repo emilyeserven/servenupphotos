@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { currentType } from "@shared/utils/graph-data";
-import type { GraphPreset, PresetGraph } from "@shared/utils/graph-presets";
-import { moveStoredKey } from "@shared/utils/stored-value";
+import { currentType } from "@servenup/shared/utils/graph-data";
+import type { GraphPreset, PresetGraph } from "@servenup/shared/utils/graph-presets";
+import { moveStoredKey } from "@servenup/shared/utils/stored-value";
 
 /** Where the visitor's own presets are kept in their browser. */
 const STORAGE_KEY = "servenup-graph-presets";

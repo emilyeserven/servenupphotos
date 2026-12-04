@@ -14,7 +14,7 @@ import {
   scaledFaces,
   uploadedOriginal,
   withOriginal,
-} from "@/utils/unedited-original";
+} from "#utils/unedited-original";
 
 const upload = {
   key: "photos/abcdef123456-dscf4800-original.jpg",

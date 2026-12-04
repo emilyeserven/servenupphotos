@@ -1,5 +1,5 @@
-import committedLabels from "@data/timeline/TIMELINE.json";
-import { localFile } from "@shared/utils/localize";
+import { localFile } from "#utils/localize";
+import committedLabels from "@servenup/photo-data/timeline/TIMELINE.json";
 
 /** A name for a run of days, which the Timeline shows beside them. */
 interface DayName {
@@ -27,7 +27,7 @@ export interface TimelineLabel extends DayName {
 /** Every timeline label, from TIMELINE.json. */
 const timelineLabels: TimelineLabel[] =
   localFile(
-    import.meta.glob<TimelineLabel[]>("@data/timeline/TIMELINE.local.json", {
+    import.meta.glob<TimelineLabel[]>("@servenup/photo-data/timeline/TIMELINE.local.json", {
       eager: true,
       import: "default",
     }),

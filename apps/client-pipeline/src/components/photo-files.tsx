@@ -1,15 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
 import { type ReactNode, useCallback, useMemo } from "react";
-import { QueryResult, ReadingNote } from "@/components/query-result";
+import { QueryResult, ReadingNote } from "#components/query-result";
 import {
   type SocialCalendar,
   type SocialCalendarRead,
   type SocialPhoto,
   socialCalendarQuery,
-} from "@/queries/publish";
-import { useChangedPhotoFiles, useCombinedData } from "@/stores/combined-data";
-import { withBaseAllPhotos } from "@/utils/combined";
-import { withoutUndecided } from "@/utils/social-schedule";
+} from "#queries/publish";
+import { useChangedPhotoFiles, useCombinedData } from "#stores/combined-data";
+import { withBaseAllPhotos } from "#utils/combined";
+import { withoutUndecided } from "#utils/social-schedule";
 
 /**
  * Reads every photo file, as the Publish pages pick from them, and shows children with them once

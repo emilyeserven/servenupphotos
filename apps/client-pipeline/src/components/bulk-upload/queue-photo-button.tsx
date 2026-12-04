@@ -2,11 +2,11 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { CheckIcon, LayersIcon, TriangleAlertIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { BulkPhotoRow } from "@/components/bulk-upload/bulk-photo-row";
-import { FloatingFlyout } from "@/components/floating-flyout";
-import { Spinner } from "@/components/ui/spinner";
-import { type AnalyzedPhoto, useBulkUploadStore } from "@/stores/bulk-upload";
-import type { BulkPhoto, BulkStep } from "@/utils/bulk-upload";
+import { BulkPhotoRow } from "#components/bulk-upload/bulk-photo-row";
+import { FloatingFlyout } from "#components/floating-flyout";
+import { Spinner } from "#components/ui/spinner";
+import { type AnalyzedPhoto, useBulkUploadStore } from "#stores/bulk-upload";
+import type { BulkPhoto, BulkStep } from "#utils/bulk-upload";
 
 /** The photo's place in the upload queue, once the Photo page has handed it over. */
 export function useQueuedPhoto(file: File | undefined): BulkPhoto | undefined {

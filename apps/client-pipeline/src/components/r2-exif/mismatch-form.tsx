@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { ConfirmWriteButton } from "@/components/r2-exif/confirm-write";
-import { Input } from "@/components/ui/input";
+import { ConfirmWriteButton } from "#components/r2-exif/confirm-write";
+import { Input } from "#components/ui/input";
 import {
   R2_EXIF_FIELD_LABELS,
   type R2ExifFieldValue,
   type R2ExifMismatch,
   type R2ExifPhoto,
-} from "@/queries/r2-exif";
+} from "#queries/r2-exif";
 
 /** What each source of the pipeline's value says beside it. */
 const SOURCE_NOTES: Record<R2ExifMismatch["source"], string> = {

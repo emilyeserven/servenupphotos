@@ -1,4 +1,4 @@
-import type { ViaBy } from "@/queries/trip-lines";
+import type { ViaBy } from "#queries/trip-lines";
 
 /** The choices for how a walk goes to and from a via point, as the menu lists them. */
 const CHOICES: { value: ViaBy | ""; label: string }[] = [

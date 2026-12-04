@@ -1,12 +1,12 @@
 import { CheckIcon, CopyPlusIcon } from "lucide-react";
-import { OriginalCropPicker } from "@/components/edit-in-flight/original-crop-picker";
-import type { PhotoJson } from "@/components/edit-in-flight/photo-json";
-import type { UneditedOriginal } from "@/components/edit-in-flight/use-unedited-original";
-import { FaceEditor } from "@/components/face-pixelation/face-pixelation-card";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { FaceBox } from "@/utils/face-boxes";
-import { facesFromJson } from "@/utils/face-json";
+import { OriginalCropPicker } from "#components/edit-in-flight/original-crop-picker";
+import type { PhotoJson } from "#components/edit-in-flight/photo-json";
+import type { UneditedOriginal } from "#components/edit-in-flight/use-unedited-original";
+import { FaceEditor } from "#components/face-pixelation/face-pixelation-card";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import type { FaceBox } from "#utils/face-boxes";
+import { facesFromJson } from "#utils/face-json";
 import {
   type OriginalCrop,
   type OriginalEntry,
@@ -15,7 +15,7 @@ import {
   facesChecked,
   knownSize,
   scaledFaces,
-} from "@/utils/unedited-original";
+} from "#utils/unedited-original";
 
 interface OriginalPartsProps {
   original: UneditedOriginal;

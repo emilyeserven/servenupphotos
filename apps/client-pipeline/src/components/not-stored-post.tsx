@@ -1,8 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
 import { BanIcon } from "lucide-react";
 import { useMemo, useState } from "react";
-import { ErrorNote } from "@/components/error-note";
-import { Button } from "@/components/ui/button";
+import { ErrorNote } from "#components/error-note";
+import { Button } from "#components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -10,18 +10,18 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
+} from "#components/ui/dialog";
+import { Input } from "#components/ui/input";
 import {
   type NotStoredPost,
   deleteNotStoredMutation,
   notStoredPosts,
   saveNotStoredMutation,
-} from "@/queries/not-stored";
-import { useCombinedData } from "@/stores/combined-data";
-import { longDayFormat } from "@/utils/calendar";
-import { notStoredByDay } from "@/utils/not-stored";
-import { parseIsoDate } from "@shared/utils/dates";
+} from "#queries/not-stored";
+import { useCombinedData } from "#stores/combined-data";
+import { longDayFormat } from "#utils/calendar";
+import { notStoredByDay } from "#utils/not-stored";
+import { parseIsoDate } from "@servenup/shared/utils/dates";
 
 /** Each day's Not Stored post, by day, with the changes not committed yet. */
 export function useNotStored(): Map<string, NotStoredPost> {

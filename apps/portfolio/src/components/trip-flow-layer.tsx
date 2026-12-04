@@ -1,7 +1,7 @@
 import { Layer, useMap } from "@vis.gl/react-maplibre";
 import type { ExpressionSpecification, Map as MapLibreMap } from "maplibre-gl";
 import { useEffect } from "react";
-import { LANE_OFFSET } from "@shared/utils/trip-lanes";
+import { LANE_OFFSET } from "@servenup/shared/utils/trip-lanes";
 
 /** The flow layer's ID. */
 const FLOW = "trip-flow";

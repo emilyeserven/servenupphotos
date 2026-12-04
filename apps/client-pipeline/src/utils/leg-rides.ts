@@ -1,6 +1,6 @@
-import type { Spot } from "@/queries/transit";
-import type { TripPoint, TripTransitLine } from "@/queries/trip-lines";
-import type { TripLeg, TripLegRide } from "@/queries/trips";
+import type { Spot } from "#queries/transit";
+import type { TripPoint, TripTransitLine } from "#queries/trip-lines";
+import type { TripLeg, TripLegRide } from "#queries/trips";
 
 /** A track, each point [longitude, latitude]. */
 type Path = [number, number][];

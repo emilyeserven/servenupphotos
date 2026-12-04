@@ -1,26 +1,22 @@
 import { Camera } from "lucide-react";
 import { useState } from "react";
-import { CameraPickerAside, CameraPickerPart } from "@shared/components/camera-picker-parts";
-import { RANGE_LABELS, spanText } from "@shared/components/camera-ranges";
-import { useScriptDisplay } from "@shared/components/script-display-provider";
-import {
-  FilterPickerButton,
-  type PickerSection,
-  SectionPicker,
-} from "@shared/components/section-picker";
-import type { BlockerSource } from "@shared/utils/camera-blockers";
+import { CameraPickerAside, CameraPickerPart } from "#components/camera-picker-parts";
+import { RANGE_LABELS, spanText } from "#components/camera-ranges";
+import { useScriptDisplay } from "#components/script-display-provider";
+import { FilterPickerButton, type PickerSection, SectionPicker } from "#components/section-picker";
+import type { BlockerSource } from "#utils/camera-blockers";
 import {
   CAMERA_FILTER_KEYS,
   type CameraFilters,
   type EquipmentKey,
   type RangeKey,
-} from "@shared/utils/camera-filters";
-import { equipmentChoices } from "@shared/utils/camera-picker";
-import type { FilterOption } from "@shared/utils/filter-options";
-import type { ScriptDisplay } from "@shared/utils/localize";
-import { ORIENTATION_KEY } from "@shared/utils/orientation";
-import type { Photo } from "@shared/utils/photos";
-import { useGraphicsPane } from "@shared/utils/use-graphics-pane";
+} from "#utils/camera-filters";
+import { equipmentChoices } from "#utils/camera-picker";
+import type { FilterOption } from "#utils/filter-options";
+import type { ScriptDisplay } from "#utils/localize";
+import { ORIENTATION_KEY } from "#utils/orientation";
+import type { Photo } from "#utils/photos";
+import { useGraphicsPane } from "#utils/use-graphics-pane";
 
 /** One section of the Camera picker: the camera, the lens, or a camera setting. */
 export type CameraSection = EquipmentKey | RangeKey;

@@ -2,23 +2,23 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { ImagesIcon } from "lucide-react";
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import { ErrorNote } from "@/components/error-note";
-import { drawnPages, settle } from "@/components/photo-book/book-pdf";
-import { SpreadSheets, drawnSheet } from "@/components/photo-book/book-spread-image";
-import type { PageLook } from "@/components/photo-book/page-actions";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import { bookPdfProgressQuery, spreadImagesMutation } from "@/queries/photo-books";
-import { downloadBlob } from "@/utils/download-blob";
-import { pdfProgressText } from "@/utils/photo-book-pdf";
-import { SPREAD_ROOT_ID, spreadImageName } from "@/utils/photo-book-spread-image";
-import type { PhotoBook } from "@shared/utils/photo-book";
+import { ErrorNote } from "#components/error-note";
+import { drawnPages, settle } from "#components/photo-book/book-pdf";
+import { SpreadSheets, drawnSheet } from "#components/photo-book/book-spread-image";
+import type { PageLook } from "#components/photo-book/page-actions";
+import { Button } from "#components/ui/button";
+import { Spinner } from "#components/ui/spinner";
+import { bookPdfProgressQuery, spreadImagesMutation } from "#queries/photo-books";
+import { downloadBlob } from "#utils/download-blob";
+import { pdfProgressText } from "#utils/photo-book-pdf";
+import { SPREAD_ROOT_ID, spreadImageName } from "#utils/photo-book-spread-image";
+import type { PhotoBook } from "@servenup/shared/utils/photo-book";
 import {
   type BookUnit,
   type BookView,
   bookViews,
   printedPages,
-} from "@shared/utils/photo-book-order";
+} from "@servenup/shared/utils/photo-book-order";
 
 interface SpreadImagesProps {
   book: PhotoBook;

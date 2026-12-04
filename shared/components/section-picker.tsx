@@ -1,12 +1,12 @@
 import { ChevronDown, type LucideIcon, X } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { ClearableTrigger, TriggerArrows } from "@shared/components/clearable-trigger";
-import { FilterCount } from "@shared/components/filter-count";
-import { InfoButton } from "@shared/components/info-button";
-import { SectionTab } from "@shared/components/picker-section-tab";
-import { Button } from "@shared/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@shared/components/ui/popover";
-import { cn } from "@shared/utils/utils";
+import { ClearableTrigger, TriggerArrows } from "#components/clearable-trigger";
+import { FilterCount } from "#components/filter-count";
+import { InfoButton } from "#components/info-button";
+import { SectionTab } from "#components/picker-section-tab";
+import { Button } from "#components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "#components/ui/popover";
+import { cn } from "#utils/utils";
 
 /** One section in a picker's left list, such as Cameras or Seasons. */
 export interface PickerSection<K extends string = string> {

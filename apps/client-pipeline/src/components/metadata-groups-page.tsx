@@ -1,25 +1,25 @@
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { CustomLensesSection } from "@/components/custom-lenses/section";
-import { MetaGroupEditor } from "@/components/metadata-group-editor";
-import { MetaMoveButtons } from "@/components/metadata-move-buttons";
-import { MetaUncovered } from "@/components/metadata-uncovered";
-import { GitHubGate } from "@/components/organize-page";
-import { Page } from "@/components/page";
-import { QueryResult } from "@/components/query-result";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { META_FIELDS, type MetaFieldInfo, type MetaGroup, metaGroups } from "@/queries/metainfo";
-import type { CombinedData } from "@/queries/photos";
-import { useCombinedData } from "@/stores/combined-data";
-import type { CombinedPhoto } from "@/utils/group-photos";
-import { groupPhotoCount, groupTree, uncoveredValues } from "@/utils/meta-groups";
-import { fieldValues, type MetaValueCount, showRange } from "@/utils/meta-values";
-import { shownPhotos } from "@/utils/place-seeds";
-import { cn } from "@/utils/utils";
-import { EmptyNote } from "@shared/components/empty-note";
-import { count } from "@shared/utils/words";
+import { CustomLensesSection } from "#components/custom-lenses/section";
+import { MetaGroupEditor } from "#components/metadata-group-editor";
+import { MetaMoveButtons } from "#components/metadata-move-buttons";
+import { MetaUncovered } from "#components/metadata-uncovered";
+import { GitHubGate } from "#components/organize-page";
+import { Page } from "#components/page";
+import { QueryResult } from "#components/query-result";
+import { Button } from "#components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "#components/ui/tabs";
+import { META_FIELDS, type MetaFieldInfo, type MetaGroup, metaGroups } from "#queries/metainfo";
+import type { CombinedData } from "#queries/photos";
+import { useCombinedData } from "#stores/combined-data";
+import type { CombinedPhoto } from "#utils/group-photos";
+import { groupPhotoCount, groupTree, uncoveredValues } from "#utils/meta-groups";
+import { fieldValues, type MetaValueCount, showRange } from "#utils/meta-values";
+import { shownPhotos } from "#utils/place-seeds";
+import { cn } from "#utils/utils";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { count } from "@servenup/shared/utils/words";
 
 /** The Metadata Groups page: named groups of camera, lens, focal length and other EXIF values. */
 export function MetadataGroupsPage() {

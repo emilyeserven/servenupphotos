@@ -1,5 +1,5 @@
-import type { InFlightFileRead, InFlightRead } from "@/queries/photos";
-import { isUnselected, titleOf } from "@/utils/drafts";
+import type { InFlightFileRead, InFlightRead } from "#queries/photos";
+import { isUnselected, titleOf } from "#utils/drafts";
 
 /** The title saved in the photo's JSON, or undefined without one. */
 export function savedTitle(file: InFlightFileRead): string | undefined {

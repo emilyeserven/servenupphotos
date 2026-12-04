@@ -1,7 +1,7 @@
-import type { CombinedPhoto } from "@/utils/group-photos";
-import { gpsSource } from "@/utils/place-gps";
-import { photoGps } from "@shared/utils/photo-gps";
-import { type Place, savedPlaces } from "@shared/utils/place-entries";
+import type { CombinedPhoto } from "#utils/group-photos";
+import { gpsSource } from "#utils/place-gps";
+import { photoGps } from "@servenup/shared/utils/photo-gps";
+import { type Place, savedPlaces } from "@servenup/shared/utils/place-entries";
 
 /**
  * Whether the photo has its own GPS position the portfolio can read: in its EXIF, or a custom one

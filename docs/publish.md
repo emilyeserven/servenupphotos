@@ -9,6 +9,6 @@ Each part of Publish has its own file in [`publish/`](publish):
 - [The Instagram calendar, Social Feed preview, Grid Anchors and Not Stored days](publish/instagram-calendar.md)
 - [Suggested photos, the photo drawer and the Focus](publish/picking-photos.md)
 - [Planned Posts](publish/planned-posts.md)
-- [The Instagram queue, which posts on its own](publish/instagram-queue.md)
+- [The Instagram queue, which posts on its own](post-to-instagram.md)
 - [Social media posts](publish/social-media-posts.md)
 - [Site Spotlight, focus spots and header spotlights](publish/site-spotlight.md)

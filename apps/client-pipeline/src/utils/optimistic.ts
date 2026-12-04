@@ -8,17 +8,17 @@ import {
   photosInFlightQuery,
   type PublishedResponse,
   publishedPhotosQuery,
-} from "@/queries/photos";
-import { entryJson } from "@/utils/combined";
+} from "#queries/photos";
+import { entryJson } from "#utils/combined";
 import {
   type CombinedKind,
   type GroupKind,
   GROUP_KINDS,
   KIND_INFO,
   byKind,
-} from "@/utils/data-kinds";
-import { leftOffPortfolio } from "@/utils/drafts";
-import { count } from "@shared/utils/words";
+} from "#utils/data-kinds";
+import { leftOffPortfolio } from "#utils/drafts";
+import { count } from "@servenup/shared/utils/words";
 
 /**
  * One file a save changed, waiting for Commit, which the combined lists won't have until it's

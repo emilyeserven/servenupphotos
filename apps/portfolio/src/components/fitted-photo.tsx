@@ -1,4 +1,4 @@
-import type { ImagePhoto } from "@/utils/spotlight-zones";
+import type { ImagePhoto } from "#utils/spotlight-zones";
 
 /**
  * A photo as large as it fits: the full width, or the full height of the screen when that's

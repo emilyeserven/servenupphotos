@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { SocialPhoto } from "@/queries/publish";
-import { moveToDay, photosByDay } from "@/utils/social-schedule";
+import type { SocialPhoto } from "#queries/publish";
+import { moveToDay, photosByDay } from "#utils/social-schedule";
 
 /** A calendar photo at path, published on date. */
 function photo(path: string, date: string | null): SocialPhoto {

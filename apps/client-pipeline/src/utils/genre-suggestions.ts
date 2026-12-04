@@ -1,9 +1,9 @@
-import type { BulkTagPhotoPlan } from "@/queries/bulk-tags";
+import type { BulkTagPhotoPlan } from "#queries/bulk-tags";
 import type {
   GenreNew,
   GenreSuggestions,
   GenreSuggestionsPreview,
-} from "@/queries/genre-suggestions";
+} from "#queries/genre-suggestions";
 
 /** What the review of a Genre Suggestions answer changes; everything else is saved as suggested. */
 export interface GenreChoices {

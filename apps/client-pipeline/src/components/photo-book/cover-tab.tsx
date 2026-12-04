@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { BlurbPdfButton } from "@/components/photo-book/blurb-pdf";
-import type { PageLook } from "@/components/photo-book/page-actions";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { CoverSheet } from "@shared/components/photo-book/book-cover";
-import type { BookCover, PhotoBook } from "@shared/utils/photo-book";
+import { BlurbPdfButton } from "#components/photo-book/blurb-pdf";
+import type { PageLook } from "#components/photo-book/page-actions";
+import { Input } from "#components/ui/input";
+import { Textarea } from "#components/ui/textarea";
+import { CoverSheet } from "@servenup/shared/components/photo-book/book-cover";
+import type { BookCover, PhotoBook } from "@servenup/shared/utils/photo-book";
 import {
   blurbOf,
   blurbWarnings,
@@ -12,8 +12,8 @@ import {
   coverWarnings,
   inches,
   setCover,
-} from "@shared/utils/photo-book-cover";
-import { unitsInBook } from "@shared/utils/photo-book-order";
+} from "@servenup/shared/utils/photo-book-cover";
+import { unitsInBook } from "@servenup/shared/utils/photo-book-order";
 
 interface CoverTabProps {
   book: PhotoBook;

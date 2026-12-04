@@ -1,4 +1,4 @@
-import type { TagEntry, TagSection } from "@/utils/tag-list";
+import type { TagEntry, TagSection } from "#utils/tag-list";
 
 /** Whether the tag's name or description has the text in it, whatever its case. */
 function matches(entry: TagEntry, text: string): boolean {

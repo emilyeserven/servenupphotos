@@ -1,19 +1,15 @@
-import {
-  CAMERA_FILTER_KEYS,
-  filterWithCamera,
-  parseCameraFilters,
-} from "@shared/utils/camera-filters";
+import { CAMERA_FILTER_KEYS, filterWithCamera, parseCameraFilters } from "#utils/camera-filters";
 import {
   COLOR_FILTER_KEYS,
   colorFilterCount,
   filterByColors,
   parseColorFilters,
-} from "@shared/utils/color-search";
-import { isoDate } from "@shared/utils/dates";
-import { albums as builtAlbums, type Group } from "@shared/utils/groups";
-import { FILTER_KEYS, filterCount, parseFilters } from "@shared/utils/photo-filters";
-import type { Photo } from "@shared/utils/photos";
-import { findTimelineLabel, type TimelineLabel } from "@shared/utils/timeline-labels";
+} from "#utils/color-search";
+import { isoDate } from "#utils/dates";
+import { albums as builtAlbums, type Group } from "#utils/groups";
+import { FILTER_KEYS, filterCount, parseFilters } from "#utils/photo-filters";
+import type { Photo } from "#utils/photos";
+import { findTimelineLabel, type TimelineLabel } from "#utils/timeline-labels";
 
 /**
  * The rules only a Smart Album has, besides the Grid's filters: a timeline label whose days its

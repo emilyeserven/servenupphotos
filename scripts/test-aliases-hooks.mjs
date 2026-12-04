@@ -1,38 +1,32 @@
-import { existsSync, readFileSync } from "node:fs";
-import { resolve as resolvePath } from "node:path";
-import { pathToFileURL } from "node:url";
+import { readFileSync } from "node:fs";
 
-let appRoot = process.cwd();
+/** The endings Vite and tsc try on an import without one, in their order; Node tries none. */
+const ENDINGS = [".ts", ".tsx", "/index.ts"];
 
-/** Receives the folder of the app being tested. */
-export function initialize({ cwd }) {
-  appRoot = cwd;
+/**
+ * Whether the import is one of the repository's own: a relative path, a package's own `#folder/…`
+ * import or another workspace package's `@servenup/…` file (.claude/rules/package-imports.md).
+ */
+function isOwnImport(specifier) {
+  return /^(\.\.?\/|#|@servenup\/)/.test(specifier);
 }
 
-/** The repository root, two folders up from this file. */
-const repoRoot = resolvePath(import.meta.dirname, "..");
-
-/** The folder an alias stands for, or undefined when the import isn't aliased. */
-function aliasBase(specifier) {
-  if (specifier.startsWith("@shared/")) return resolvePath(repoRoot, "shared", specifier.slice(8));
-  if (specifier.startsWith("@data/"))
-    return resolvePath(repoRoot, "apps/portfolio/src/data", specifier.slice(6));
-  if (specifier.startsWith("@/")) return resolvePath(appRoot, "src", specifier.slice(2));
-  return undefined;
-}
-
-/** The file an aliased import means: the path with `.ts`, `.tsx` or `/index.ts` added if needed. */
-function aliased(specifier) {
-  const base = aliasBase(specifier);
-  if (!base) return undefined;
-  const candidates = [base, `${base}.ts`, `${base}.tsx`, resolvePath(base, "index.ts")];
-  const found = candidates.find((file) => /\.(tsx?|json)$/.test(file) && existsSync(file));
-  return found && pathToFileURL(found).href;
-}
-
-/** Resolves the aliases to files; everything else resolves as Node does. */
-export function resolve(specifier, context, nextResolve) {
-  return nextResolve(aliased(specifier) ?? specifier, context);
+/**
+ * Resolves the repository's own imports with `.ts`, `.tsx` or `/index.ts` added when they have no
+ * ending, as Vite and tsc do; everything else resolves as Node does.
+ */
+export async function resolve(specifier, context, nextResolve) {
+  if (!isOwnImport(specifier) || /\.([cm]?[jt]sx?|json)$/.test(specifier))
+    return nextResolve(specifier, context);
+  for (const ending of ENDINGS) {
+    try {
+      return await nextResolve(specifier + ending, context);
+    } catch (error) {
+      if (error?.code !== "ERR_MODULE_NOT_FOUND" && error?.code !== "ERR_UNSUPPORTED_DIR_IMPORT")
+        throw error;
+    }
+  }
+  return nextResolve(specifier, context);
 }
 
 /** Whether the file is one of the apps' own, not a dependency's. */

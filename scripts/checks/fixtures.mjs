@@ -6,8 +6,10 @@
 // and the routes that break a rule.
 //
 // The routes are read from the `mux.HandleFunc("METHOD /path", …)` lines in
-// apps/be-pipeline/internal/httpapi and the `app.get("/path", …)` lines in apps/bff-pipeline/src/routes
+// apps/be-pipeline/internal/httpapi, the `r.HandleFunc("METHOD /path", …)` lines in each plugin's Go
+// part (plugins/*/be-pipeline) and the `app.get("/path", …)` lines in apps/bff-pipeline/src/routes
 // (docs/bff-routes.md); the fixtures from scripts/fixtures (merged by scripts/screenshot-fixtures.mjs).
+import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { routeShapeProblems } from "../route-shapes.mjs";
@@ -31,7 +33,10 @@ const WITHOUT_FIXTURE = new Set([
   "POST /photos/versions/{version}",
 ]);
 
-const ROUTE_LINE = /mux\.Handle(?:Func)?\("((?:GET|POST|PUT|DELETE|PATCH) [^"]+)"/g;
+const ROUTE_LINE = /\b(?:mux|r)\.Handle(?:Func)?\("((?:GET|POST|PUT|DELETE|PATCH) [^"]+)"/g;
+
+/** The plugins' folder, whose Go parts register routes too. */
+const PLUGINS = path.join(root, "plugins");
 
 /** A Fastify route line in the BFF, such as `app.get("/areas", …)`; the catch-all relay's `app.all` isn't one. */
 const BFF_ROUTE_LINE = /app\.(get|post|put|delete|patch)\("(\/[^"]+)"/g;
@@ -62,12 +67,23 @@ function routesIn(source) {
   return [...source.matchAll(ROUTE_LINE)].map(([, route]) => route);
 }
 
-/** Every `METHOD /path` the backend's route files register. */
+/** The Go files in dir that could register routes. */
+async function routeFiles(dir) {
+  if (!existsSync(dir)) return [];
+  return (await readdir(dir)).filter(registersRoutes).map((name) => path.join(dir, name));
+}
+
+/** Every plugin's Go part, such as plugins/post-to-instagram/be-pipeline. */
+async function pluginGoParts() {
+  if (!existsSync(PLUGINS)) return [];
+  return (await readdir(PLUGINS)).map((plugin) => path.join(PLUGINS, plugin, "be-pipeline"));
+}
+
+/** Every `METHOD /path` the backend's route files and its plugins register. */
 async function backendRoutes() {
-  const names = (await readdir(HTTPAPI)).filter(registersRoutes);
-  const sources = await Promise.all(
-    names.map((name) => readFile(path.join(HTTPAPI, name), "utf8")),
-  );
+  const dirs = [HTTPAPI, ...(await pluginGoParts())];
+  const files = (await Promise.all(dirs.map(routeFiles))).flat();
+  const sources = await Promise.all(files.map((file) => readFile(file, "utf8")));
   return [...new Set(sources.flatMap(routesIn))].toSorted();
 }
 

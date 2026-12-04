@@ -1,5 +1,5 @@
-import { NOTES } from "@/utils/photo-fields";
-import { type ReEdit, savedReEdit, withReEdit } from "@/utils/re-edit";
+import { NOTES } from "#utils/photo-fields";
+import { type ReEdit, savedReEdit, withReEdit } from "#utils/re-edit";
 
 /** Why a photo failed a Quality Check: what its re-edit mark says, and the note to add. */
 export interface QualityFlag {

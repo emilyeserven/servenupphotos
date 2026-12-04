@@ -1,5 +1,5 @@
-import committedSets from "@data/sets/SETS.json";
-import { localFile } from "@shared/utils/localize";
+import { localFile } from "#utils/localize";
+import committedSets from "@servenup/photo-data/sets/SETS.json";
 
 /**
  * A Photo Set from SETS.json, which the pipeline's Photo Sets page saves: photos the map always
@@ -18,7 +18,7 @@ export interface PhotoSet {
 /** Every Photo Set. */
 export const photoSets: PhotoSet[] =
   localFile(
-    import.meta.glob<PhotoSet[]>("@data/sets/SETS.local.json", {
+    import.meta.glob<PhotoSet[]>("@servenup/photo-data/sets/SETS.local.json", {
       eager: true,
       import: "default",
     }),

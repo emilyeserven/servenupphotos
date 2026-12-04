@@ -1,12 +1,12 @@
 import { BookmarkPlusIcon, PlusIcon, Trash2Icon } from "lucide-react";
-import { LayoutGlyph } from "@/components/photo-book/layout-glyph";
-import { SaveState } from "@/components/save-state";
-import { SectionTitle } from "@/components/section-title";
-import { Button } from "@/components/ui/button";
-import { useDelayedDraft } from "@/hooks/use-delayed-draft";
-import type { CombinedData } from "@/queries/photos";
-import { saveStandardLayoutsMutation, standardLayoutsFile } from "@/queries/standard-layouts";
-import { askFirst } from "@/stores/confirm";
+import { LayoutGlyph } from "#components/photo-book/layout-glyph";
+import { SaveState } from "#components/save-state";
+import { SectionTitle } from "#components/section-title";
+import { Button } from "#components/ui/button";
+import { useDelayedDraft } from "#hooks/use-delayed-draft";
+import type { CombinedData } from "#queries/photos";
+import { saveStandardLayoutsMutation, standardLayoutsFile } from "#queries/standard-layouts";
+import { askFirst } from "#stores/confirm";
 import {
   type StandardLayouts,
   copyOf,
@@ -14,10 +14,10 @@ import {
   removeStandard,
   saveAsStandard,
   setHiddenEverywhere,
-} from "@/utils/photo-book-standard";
-import { EmptyNote } from "@shared/components/empty-note";
-import type { BuiltInLayout, CustomLayout, PhotoBook } from "@shared/utils/photo-book";
-import { describeLook } from "@shared/utils/photo-book-layouts";
+} from "#utils/photo-book-standard";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
+import type { BuiltInLayout, CustomLayout, PhotoBook } from "@servenup/shared/utils/photo-book";
+import { describeLook } from "@servenup/shared/utils/photo-book-layouts";
 
 /** What the Layouts tab selects a standard layout by, so it isn't mixed up with the book's own. */
 const STANDARD_PREFIX = "standard:";

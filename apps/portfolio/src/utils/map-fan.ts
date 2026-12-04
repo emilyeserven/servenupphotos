@@ -1,4 +1,4 @@
-import { seededRandom } from "@/utils/seeded-random";
+import { seededRandom } from "#utils/seeded-random";
 
 /** The zoom from which small groups of photos are split into photos of their own, spread apart. */
 export const FAN_MIN_ZOOM = 12;

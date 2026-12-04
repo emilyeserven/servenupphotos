@@ -1,14 +1,14 @@
-import type { RangePreset } from "@shared/components/range-presets";
+import type { RangePreset } from "#components/range-presets";
 import {
   groupRange,
   parseRange,
   RANGE_KEYS,
   type RangeKey,
   rangeValues,
-} from "@shared/utils/camera-filters";
-import { groupTree } from "@shared/utils/metadata-groups";
-import { SETTING_FORMATS } from "@shared/utils/photo-settings";
-import type { Photo } from "@shared/utils/photos";
+} from "#utils/camera-filters";
+import { groupTree } from "#utils/metadata-groups";
+import { SETTING_FORMATS } from "#utils/photo-settings";
+import type { Photo } from "#utils/photos";
 
 /** Each camera setting's name, as the Camera picker lists it. */
 export const RANGE_LABELS: Record<RangeKey, string> = {

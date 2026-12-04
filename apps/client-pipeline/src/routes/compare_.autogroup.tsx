@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AutogroupCard } from "@/components/compare/autogroup-card";
-import { Page } from "@/components/page";
+import { AutogroupCard } from "#components/compare/autogroup-card";
+import { Page } from "#components/page";
 
 export const Route = createFileRoute("/compare_/autogroup")({
   component: AutogroupPage,

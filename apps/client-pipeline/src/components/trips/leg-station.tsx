@@ -1,12 +1,12 @@
 import { PenLine, X } from "lucide-react";
 import { useState } from "react";
-import { PointFields } from "@/components/trips/point-fields";
-import { StationSearch } from "@/components/trips/station-search";
-import { Button } from "@/components/ui/button";
-import type { TripPoint } from "@/queries/trip-lines";
-import type { TripLegEnd } from "@/queries/trips";
-import type { TripPhoto } from "@/utils/trip-days";
-import { ridesLegLine } from "@/utils/trip-legs";
+import { PointFields } from "#components/trips/point-fields";
+import { StationSearch } from "#components/trips/station-search";
+import { Button } from "#components/ui/button";
+import type { TripPoint } from "#queries/trip-lines";
+import type { TripLegEnd } from "#queries/trips";
+import type { TripPhoto } from "#utils/trip-days";
+import { ridesLegLine } from "#utils/trip-legs";
 
 interface LegStationProps {
   /** What the end is, such as "Leaves". */

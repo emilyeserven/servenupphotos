@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { GitHubGate } from "@/components/organize-page";
-import { Page } from "@/components/page";
-import { PrintQueue } from "@/components/printing/print-queue-page";
+import { GitHubGate } from "#components/organize-page";
+import { Page } from "#components/page";
+import { PrintQueue } from "#components/printing/print-queue-page";
 
 export const Route = createFileRoute("/print-queue")({
   component: PrintQueueRoute,

@@ -1,5 +1,5 @@
 import { LayoutGridIcon, RectangleHorizontalIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "#components/ui/button";
 
 /**
  * Switches Photo Pages between the editing view, each page large with its controls, and the grid
