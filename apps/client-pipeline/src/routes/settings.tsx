@@ -1,36 +1,32 @@
-import { useQuery } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useParams } from "@tanstack/react-router";
 import { Page } from "#components/page";
-import { QueryResult } from "#components/query-result";
-import { ChromeExtensionCard } from "#components/settings/chrome-extension-card";
-import { PluginsCard } from "#components/settings/plugins-card";
-import { SECTIONS } from "#components/settings/sections";
-import { SettingsCard } from "#components/settings/settings-card";
-import { Slot } from "#components/slot";
-import { settingsQuery } from "#queries/settings";
+import { SectionNav } from "#components/section-nav";
+import { useSettingsPages } from "#components/settings/pages";
 
 export const Route = createFileRoute("/settings")({
-  component: SettingsPage,
+  component: SettingsLayout,
+  staticData: { wide: true },
 });
 
-function SettingsPage() {
-  const settings = useQuery(settingsQuery);
-
+/**
+ * Settings: the pipeline's connections, its plugins and each plugin's own settings, one page each,
+ * picked from a side navigation as on Update Data.
+ */
+function SettingsLayout() {
+  const { pages } = useSettingsPages();
+  const current = useParams({ strict: false, select: (params) => params.section });
   return (
     <Page
+      wide
       title="Settings"
-      description="Connections the pipeline will use. Secrets are stored on the backend and can be replaced, but never read back."
+      description="Connections the pipeline will use, its plugins, and each plugin's own settings. Secrets are stored on the backend and can be replaced, but never read back."
     >
-      <QueryResult query={settings} pendingLabel="Reading settings…">
-        {(data) =>
-          SECTIONS.map((config) => (
-            <SettingsCard key={config.section} config={config} stored={data[config.section]} />
-          ))
-        }
-      </QueryResult>
-      <Slot id="settings.cards" />
-      <PluginsCard />
-      <ChromeExtensionCard />
+      <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
+        <SectionNav name="Settings" sections={pages} to="/settings/$section" current={current} />
+        <div className="flex min-w-0 max-w-3xl flex-1 flex-col gap-6">
+          <Outlet />
+        </div>
+      </div>
     </Page>
   );
 }

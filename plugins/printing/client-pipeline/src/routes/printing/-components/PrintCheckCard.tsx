@@ -1,5 +1,6 @@
 import { DownloadOriginalButton } from "#routes/printing/-components/DownloadOriginalButton";
 import { PrintRatingBadge, usePrintCheck } from "#routes/printing/-components/PrintRatingBadge";
+import { printPhotoName } from "#routes/printing/-utils/print-queue";
 import {
   type Dimensions,
   GOOD_PPI,
@@ -9,8 +10,7 @@ import {
   type PrintChoice,
   RATING_TEXT,
   sizeText,
-} from "#routes/printing/-utils/print-quality";
-import { printPhotoName } from "#routes/printing/-utils/print-queue";
+} from "#utils/print-quality";
 import {
   Card,
   CardContent,

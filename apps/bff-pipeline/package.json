@@ -27,13 +27,13 @@
     "test": "tsx --conditions=source --test --test-reporter=dot src/utils/*.test.ts"
   },
   "dependencies": {
-    "@fastify/compress": "9.3.0",
-    "@fastify/static": "10.1.10",
-    "fastify": "5.12.8"
+    "@fastify/compress": "catalog:",
+    "@fastify/static": "catalog:",
+    "fastify": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",
-    "tsx": "4.23.15",
+    "tsx": "catalog:",
     "typescript": "catalog:"
   }
 }

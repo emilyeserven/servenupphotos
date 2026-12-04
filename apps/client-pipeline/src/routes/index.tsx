@@ -5,10 +5,10 @@ import { CompareCard } from "#components/dashboard/compare-card";
 import { DraftsCard } from "#components/dashboard/drafts-card";
 import { InstagramCard } from "#components/dashboard/instagram-card";
 import { NeedsAttentionCard } from "#components/dashboard/needs-attention-card";
-import { NextUpAlbumsCard } from "#components/dashboard/next-up-albums-card";
 import { SiteSpotlightCard } from "#components/dashboard/site-spotlight-card";
 import { Page } from "#components/page";
 import { fixedCrumbs } from "#components/sidebar/route-crumbs";
+import { Slot } from "#components/slot";
 import { useCompareGroups } from "#hooks/use-compare-groups";
 
 export const Route = createFileRoute("/")({
@@ -26,7 +26,8 @@ function DashboardPage() {
       {/* Two columns that stack on their own, so a short card doesn't leave a gap beside a tall one. */}
       <div className="grid items-start gap-6 lg:grid-cols-2">
         <div className="flex flex-col gap-6">
-          <NextUpAlbumsCard />
+          {/* Plugins' cards, such as Lightroom Albums' Next up albums, at the top of the left column. */}
+          <Slot id="dashboard.cards" />
           <DraftsCard compare={compare} />
           <InstagramCard />
         </div>

@@ -1,3 +1,4 @@
+import { SendIcon } from "lucide-react";
 import { PostToInstagramSettingsCard } from "#components/PostToInstagramSettingsCard";
 import { QueueForm } from "#components/QueueForm";
 import { QueueTabPanel, QueueTabTrigger } from "#components/QueueTab";
@@ -5,7 +6,7 @@ import type { PluginManifest } from "@servenup/client-pipeline/src/utils/plugin-
 
 /**
  * Post Directly to Instagram: the queue of posts the backend posts to Instagram at their time, the
- * form on Planned Posts that queues one, and the token in Settings (`docs/post-to-instagram.md`).
+ * form on Planned Posts that queues one, and the token on its Settings page (`docs/post-to-instagram.md`).
  */
 const manifest: PluginManifest = {
   id: "post-to-instagram",
@@ -13,7 +14,11 @@ const manifest: PluginManifest = {
     "instagram.tab-list": [QueueTabTrigger],
     "instagram.tab-panels": [QueueTabPanel],
     "instagram-planned.photo": [QueueForm],
-    "settings.cards": [PostToInstagramSettingsCard],
+  },
+  settings: {
+    title: "Post to Instagram",
+    icon: SendIcon,
+    component: PostToInstagramSettingsCard,
   },
 };
 

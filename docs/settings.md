@@ -1,12 +1,16 @@
 # Settings
 
-Open `/settings` in the pipeline UI to enter the Cloudflare R2 and GitHub settings the pipeline uses. The Go backend saves them to `SETTINGS_FILE`: `apps/be-pipeline/data/settings.json` (git-ignored) with `pnpm dev:be`, or `/data/settings.json` on the `pipeline-data` Docker volume. The file is readable only by its owner.
+Settings (`/settings`) is a page with a side navigation, like Update Data: **Connections** (`/settings/connections`, where `/settings` opens) has the Cloudflare R2 and GitHub settings the pipeline uses and **Chrome extension** the Edit in Pipeline extension; then, under a **Plugins** header, **All plugins** has the switch for each plugin, followed by one page for each switched-on plugin with settings, at `/settings/<plugin ID>`. A subpage's `heading` (`components/section-nav.tsx`) draws such a header. The pages are listed in `components/settings/pages.tsx`, and the routes are `routes/settings.tsx` (the side navigation), `settings.index.tsx` and `settings.$section.tsx`. The Go backend saves them to `SETTINGS_FILE`: `apps/be-pipeline/data/settings.json` (git-ignored) with `pnpm dev:be`, or `/data/settings.json` on the `pipeline-data` Docker volume. The file is readable only by its owner.
 
 The R2 secret access key and the GitHub token are **write-only**: `GET /settings` reports only whether each is set and its last four characters, so after saving you can replace or clear a secret but never read it back. In a `PUT /settings/{r2,github}` body, leaving the secret out keeps it, `""` clears it, and any other value replaces it.
 
 > **Frontend analogy:** it works like the "Change password" field on an account page. You can set a new password, but the site never shows you the current one. The real value exists only on the backend.
 
-Plugins add their own cards through the `settings.cards` slot, under the host's own: **Post Directly to Instagram** holds the access token the [Instagram queue](post-to-instagram.md) posts with, write-only like the others (`PUT /api/post-to-instagram/settings`); **Test connection** asks Instagram which account it's for. Saving a new token records when (`tokenSavedAt`), so the backend can refresh it a week later. A plugin's card is a `SettingsCard` with its own `save` (`components/settings/sections.tsx`).
+## Plugin pages
+
+A plugin with settings names its page in its manifest's `settings` (`title`, `icon` and the `component` that draws it, `utils/plugin-manifest.ts`), and Settings lists it after the pipeline's own pages while the plugin is switched on; switched off, its page says so. The page draws inside an error boundary, so a broken plugin can't take Settings down. **Post to Instagram** holds the access token the [Instagram queue](post-to-instagram.md) posts with, write-only like the others (`PUT /api/post-to-instagram/settings`); **Test connection** asks Instagram which account it's for. Saving a new token records when (`tokenSavedAt`), so the backend can refresh it a week later. A plugin's card can be a `SettingsCard` with its own `save` (`components/settings/sections.tsx`), as that one is, or anything else: **Printing** edits its print sizes ([Printing › Print size](printing.md#print-size)).
+
+> **Frontend analogy:** a plugin's `settings` is like a route-level `lazy()` component the host registers by name: the host owns the URL and the navigation, and only asks the plugin what to draw.
 
 The GitHub card also has **Keep untitled photos as drafts**, on by default, saved as `includeUntitled: false`; leaving `includeUntitled` out of a `PUT /settings/github` body keeps it. See [Drafts](drafts.md).
 

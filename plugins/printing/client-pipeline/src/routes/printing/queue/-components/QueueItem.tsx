@@ -1,9 +1,9 @@
 import { DownloadOriginalButton } from "#routes/printing/-components/DownloadOriginalButton";
 import { PrintPhotoTile } from "#routes/printing/-components/PrintPhotoTile";
 import { usePrintCheck } from "#routes/printing/-components/PrintRatingBadge";
-import { belowMinimum } from "#routes/printing/-utils/print-quality";
 import { PrintPickButton } from "#routes/printing/queue/-components/PrintPickButton";
 import { printMinPpi } from "#stores/printing";
+import { belowMinimum } from "#utils/print-quality";
 import type { CombinedPhoto } from "@servenup/client-pipeline/src/utils/group-photos";
 import { cn } from "@servenup/client-pipeline/src/utils/utils";
 

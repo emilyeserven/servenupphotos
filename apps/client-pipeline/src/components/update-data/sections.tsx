@@ -7,7 +7,6 @@ import {
   LibraryIcon,
   Link2Icon,
   ListPlusIcon,
-  type LucideIcon,
   PaletteIcon,
   ScissorsIcon,
   ShieldCheckIcon,
@@ -25,19 +24,14 @@ import { PruneTagsCard } from "#components/prune-tags/prune-tags-card";
 import { QualityCheckCard } from "#components/quality-check/quality-check-card";
 import { R2ExifCard } from "#components/r2-exif/r2-exif-card";
 import { ReapplyOverridesCard } from "#components/reapply-overrides";
+import type { NavSection } from "#components/section-nav";
 import { TagDescriptionsCard } from "#components/tag-descriptions/tag-descriptions-card";
 import { TagLibraryCard } from "#components/tag-library/tag-library-card";
 import { TimezoneShiftCard } from "#components/timezone-shift/timezone-shift-card";
 import { r2IsSetUp, type SettingsResponse } from "#queries/settings";
 
 /** One of Update Data's subpages or one of the tag tools: a single bulk change, shown as its card. */
-export interface UpdateDataSection {
-  /** The last part of its URL, such as `image-names` in `/update-data/image-names`. */
-  slug: string;
-  /** Its name in the side navigation, the same as its card's title. */
-  title: string;
-  /** The icon left of its name in the side navigation. */
-  icon: LucideIcon;
+export interface UpdateDataSection extends NavSection {
   /** Draws its card, given the saved settings. */
   render: (settings: SettingsResponse) => ReactNode;
 }

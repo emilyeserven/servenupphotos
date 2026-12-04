@@ -8,7 +8,6 @@ import {
   RouteIcon,
   CameraIcon,
   DatabaseIcon,
-  FolderTreeIcon,
   GalleryHorizontalIcon,
   HeartHandshakeIcon,
   HeartIcon,
@@ -94,7 +93,6 @@ export const navGroups: readonly NavGroup[] = [
         icon: ScaleIcon,
         children: [{ title: "Autogroup", url: "/compare/autogroup", icon: SparklesIcon }],
       },
-      { title: "Lightroom Albums", url: "/lightroom-albums", icon: FolderTreeIcon },
     ],
   },
   {

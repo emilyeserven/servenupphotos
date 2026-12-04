@@ -1,5 +1,5 @@
-import { readPrintChoice } from "#routes/printing/-utils/print-quality";
 import { readPicks } from "#routes/printing/queue/-utils/print-picks";
+import { readPrintChoice } from "#utils/print-quality";
 import { storedValue } from "@servenup/shared/utils/stored-value";
 
 /** The print size and fit chosen on the Printing pages, kept in this browser. */

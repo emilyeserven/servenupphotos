@@ -3,7 +3,7 @@ import { Link, Outlet, useParams } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Page } from "#components/page";
 import { QueryResult } from "#components/query-result";
-import { SectionNav, type SectionsRoute } from "#components/update-data/section-nav";
+import { SectionNav, type SectionsRoute } from "#components/section-nav";
 import type { UpdateDataSection } from "#components/update-data/sections";
 import { settingsQuery, type SettingsResponse } from "#queries/settings";
 

@@ -1,12 +1,12 @@
+import { usePrintPresets } from "#hooks/use-print-presets";
+import { printChoice } from "#stores/printing";
 import {
-  PRESET_SIZES,
   type PrintChoice,
   type PrintFit,
   type PrintSize,
   type PrintUnit,
   presetOf,
-} from "#routes/printing/-utils/print-quality";
-import { printChoice } from "#stores/printing";
+} from "#utils/print-quality";
 import { Input } from "@servenup/client-pipeline/src/components/ui/input";
 import {
   CONTROL_FRAME,
@@ -24,7 +24,7 @@ const FITS: { value: PrintFit; label: string }[] = [
 const UNITS: PrintUnit[] = ["in", "cm"];
 
 /**
- * Picks the print size to check at, a common size or a custom one in inches or centimeters, and
+ * Picks the print size to check at, one of the sizes set on Printing's Settings page or a custom one in inches or centimeters, and
  * whether the photo is cropped to fill the paper or fits on it whole. The choice is kept in this
  * browser and shared by both Printing pages.
  */
@@ -32,7 +32,8 @@ export function PrintSizePicker() {
   const choice = printChoice.use();
   const set = (change: Partial<PrintChoice>) => printChoice.set({ ...choice, ...change });
   const setSize = (change: Partial<PrintSize>) => set({ size: { ...choice.size, ...change } });
-  const preset = presetOf(choice.size);
+  const presets = usePrintPresets();
+  const preset = presetOf(choice.size, presets);
 
   return (
     <div className="flex flex-wrap items-end gap-3">
@@ -42,11 +43,11 @@ export function PrintSizePicker() {
           className={SELECT_CLASS}
           value={preset ? preset.label : CUSTOM}
           onChange={(event) => {
-            const picked = PRESET_SIZES.find((p) => p.label === event.target.value);
+            const picked = presets.find((p) => p.label === event.target.value);
             if (picked) setSize({ width: picked.width, height: picked.height, unit: picked.unit });
           }}
         >
-          {PRESET_SIZES.map((p) => (
+          {presets.map((p) => (
             <option key={p.label} value={p.label}>
               {p.label}
             </option>
