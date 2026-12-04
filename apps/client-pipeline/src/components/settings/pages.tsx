@@ -16,12 +16,19 @@ export interface SettingsPage extends NavSection {
 /** The pipeline's own Settings pages, in the order the side navigation lists them. */
 const HOST_PAGES: readonly SettingsPage[] = [
   { slug: "connections", title: "Connections", icon: CableIcon, render: () => <ConnectionCards /> },
-  { slug: "plugins", title: "Plugins", icon: PuzzleIcon, render: () => <PluginsCard /> },
   {
     slug: "chrome-extension",
     title: "Chrome extension",
     icon: AppWindowIcon,
     render: () => <ChromeExtensionCard />,
+  },
+  // Under a Plugins header, with each switched-on plugin's own page after it.
+  {
+    slug: "plugins",
+    title: "All plugins",
+    icon: PuzzleIcon,
+    heading: "Plugins",
+    render: () => <PluginsCard />,
   },
 ];
 
@@ -29,7 +36,7 @@ const HOST_PAGES: readonly SettingsPage[] = [
 export const FIRST_SETTINGS_PAGE = "connections";
 
 /**
- * Settings' pages: the pipeline's own, then one for each switched-on plugin with settings (its
+ * Settings' pages: the pipeline's own, then, under the Plugins header, All plugins and one for each switched-on plugin with settings (its
  * manifest's `settings`), at `/settings/<plugin ID>`. `pending` is true while the plugins load.
  */
 export function useSettingsPages(): { pages: SettingsPage[]; pending: boolean } {

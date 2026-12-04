@@ -13,6 +13,8 @@ export interface NavSection {
   title: string;
   /** The icon left of its name. */
   icon: LucideIcon;
+  /** A small header shown above it, starting a group such as Plugins in Settings. */
+  heading?: string;
 }
 
 interface SectionNavProps {
@@ -35,6 +37,7 @@ export function SectionNav({ name, sections, to, current }: SectionNavProps) {
         <ul className="sticky top-4 flex flex-col gap-0.5">
           {sections.map((section) => (
             <li key={section.slug}>
+              {section.heading && <SectionHeading title={section.heading} />}
               <Link
                 to={to}
                 params={{ section: section.slug }}
@@ -53,6 +56,15 @@ export function SectionNav({ name, sections, to, current }: SectionNavProps) {
         </ul>
       </nav>
     </>
+  );
+}
+
+/** A header over a group of subpages, such as Plugins. */
+function SectionHeading({ title }: { title: string }) {
+  return (
+    <p className="text-muted-foreground px-3 pt-4 pb-1 text-xs font-medium tracking-wide uppercase">
+      {title}
+    </p>
   );
 }
 
