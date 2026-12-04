@@ -13,22 +13,22 @@ Hosts keep their names (`portfolio`, `client-pipeline`, `bff-pipeline`, `be-pipe
 
 ```
 /apps
-  /portfolio            package.json, src/{utils,constants,components,routes,queries}
-  /client-pipeline      package.json, src/{utils,constants,components,routes,queries}
+  /portfolio            package.json, src/{utils,constants,components,routes,queries,hooks,stores}
+  /client-pipeline      package.json, src/{utils,constants,components,routes,queries,hooks,stores}
   /bff-pipeline         package.json, src/{utils,constants,components,routes}
   /be-pipeline          go.mod, cmd/api/, plugin/, internal/<package>/   (Go: no src/)
-/shared                 package.json, utils/, constants/, components/, queries/   (no src/)
+/shared                 package.json, utils/, constants/, components/, queries/, hooks/, stores/   (no src/)
 /plugins
   /<plugin-name>
-    /shared             package.json, src/{utils,constants,components,queries}
-    /portfolio          package.json, src/{utils,constants,components,routes,queries}
-    /client-pipeline    package.json, src/{utils,constants,components,routes,queries}
+    /shared             package.json, src/{utils,constants,components,queries,hooks,stores}
+    /portfolio          package.json, src/{utils,constants,components,routes,queries,hooks,stores}
+    /client-pipeline    package.json, src/{utils,constants,components,routes,queries,hooks,stores}
     /bff-pipeline       package.json, src/{utils,constants,components,routes}
     /be-pipeline        go.mod, plugin.go, <package>/   (Go: no src/)
 go.work                 every Go module: apps/be-pipeline and each plugins/*/be-pipeline
 ```
 
-- A TypeScript part's code goes in one of the `src/` folders listed for it, and nowhere else. `routes` holds TanStack Router file routes (client, portfolio) or Fastify routes (BFF); `queries` holds the API types plus `queryOptions` / `mutationOptions`; `utils` holds plain functions; `constants` holds fixed values; `components` holds React components.
+- A TypeScript part's code goes in one of the `src/` folders listed for it, and nowhere else. `routes` holds TanStack Router file routes (client, portfolio) or Fastify routes (BFF); `queries` holds the API types plus `queryOptions` / `mutationOptions`; `utils` holds plain functions; `constants` holds fixed values; `components` holds React components; `hooks` holds React hooks (`use-*.ts`); `stores` holds Zustand stores. Any client-side package may have `hooks` and `stores`. There is no `lib` folder: a pure function goes in `utils`.
 - A plugin has only the parts it needs. A plugin with no portfolio side has no `portfolio/` folder.
 - A plugin folder is named in kebab-case for what it does (`instagram`, `photo-book`), and its parts are named exactly `shared`, `portfolio`, `client-pipeline`, `bff-pipeline` and `be-pipeline`.
 - `plugins/<plugin-name>/shared` is that plugin's own shared code, used by its other parts. Code that more than one plugin or host uses goes in the root `shared/`.
