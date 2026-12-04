@@ -58,9 +58,11 @@ Each mockup on the Photo Book page is `photobooks/<id>.json`, combined into `pho
 
 The photo books' [standard layouts](photo-book/layouts.md#standard-layouts) are one file, `booklayouts/standard.json`, combined into `booklayouts/BOOKLAYOUTS.json`.
 
-The bio is one file, `bio/bio.json`, combined into `bio/ALLBIO.json`; see [Bio](bio.md).
+The bio is one file, `bio/bio.json`, combined into `bio/ALLBIO.json`; it's the [Bio](bio.md) plugin's own kind.
 
 Each Photo Set is `sets/<id>.json`, with its name and its photos' IDs in order, combined into `sets/SETS.json`; see [Photo Sets](photo-sets.md).
+
+Each plugin switched in **Settings → Plugins** is `plugins/<id>.json`, `{ "id": "bio", "enabled": false }`, combined into `plugins/PLUGINS.json`, which the portfolio's build reads to leave out the plugins that are off; a plugin with no file is on. See [Plugin architecture](plugin-architecture.md#the-portfolio).
 
 A photo's `reEdit` marks it to edit again, with a reason and the day it was marked, or is `null`; see [Re-editing a photo](replace-image.md).
 

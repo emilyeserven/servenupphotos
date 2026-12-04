@@ -1,12 +1,13 @@
 {
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
-  "entry": ["scripts/checks/*.mjs", "scripts/lint/rules/*.mjs"],
+  "entry": ["scripts/checks/*.mjs", "scripts/lint/rules/*.mjs", "plugins/*/portfolio/vite.ts"],
   "ignorePatterns": ["**/routeTree.gen.ts", "plugins/*/be-pipeline/**"],
   "ignoreDependencies": [
     "@fontsource/noto-sans-arabic",
     "@fontsource/noto-sans-jp",
     "@fontsource/noto-sans-kr",
-    "@servenup/*-client-pipeline"
+    "@servenup/*-client-pipeline",
+    "@servenup/*-portfolio"
   ],
   "ignoreExports": [
     {

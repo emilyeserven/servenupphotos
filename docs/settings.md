@@ -14,7 +14,7 @@ A plugin with settings names its page in its manifest's `settings` (`title`, `ic
 
 The GitHub card also has **Keep untitled photos as drafts**, on by default, saved as `includeUntitled: false`; leaving `includeUntitled` out of a `PUT /settings/github` body keeps it. See [Drafts](drafts.md).
 
-Below them, **Plugins** has a switch for each plugin the backend has (`components/settings/plugins-card.tsx`, from `GET /api/plugins`). Flipping one saves it at once with `PUT /api/plugins/{id}`, and the backend's routes for that plugin follow it from the next request, with no restart ([plugin architecture](plugin-architecture.md)). With no plugins yet, the card says so.
+Below them, **Plugins** has a switch for each plugin the backend has (`components/settings/plugins-card.tsx`, from `GET /api/plugins`). Flipping one saves it at once with `PUT /api/plugins/{id}`, and the backend's routes for that plugin follow it from the next request, with no restart ([plugin architecture](plugin-architecture.md)). Once GitHub is set up, the switch is also saved as a change waiting for Commit (`plugins/<id>.json`), so the portfolio's next build follows it too ([The portfolio](plugin-architecture.md#the-portfolio)). With no plugins yet, the card says so.
 
 Next, **Edit in Pipeline (Chrome extension)** downloads the [Chrome extension](chrome-extension.md) made for the pipeline's own address, with the steps to install it.
 

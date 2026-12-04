@@ -1,8 +1,8 @@
 import { mutationOptions } from "@tanstack/react-query";
-import { settingEntries, settingMutations } from "#queries/data-files";
-import type { CombinedData } from "#queries/photos";
-import { requestJson } from "#queries/request";
-import { type Bio, type BioPortrait, EMPTY_BIO } from "#utils/bio";
+import { type Bio, type BioPortrait, EMPTY_BIO } from "#routes/bio/-utils/bio";
+import { settingEntries, settingMutations } from "@servenup/client-pipeline/src/queries/data-files";
+import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
+import { requestJson } from "@servenup/client-pipeline/src/queries/request";
 
 function isBio(value: unknown): value is Bio {
   const bio = value as Partial<Bio> | null;

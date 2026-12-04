@@ -16,6 +16,7 @@ apps/portfolio/src/data/*/*.local.json
 # Written by scripts/plugins-gen.mjs before each dev, build, typecheck, test and check (docs/generated-files.md).
 apps/client-pipeline/src/utils/plugins.gen.ts
 apps/client-pipeline/src/constants/slots.gen.ts
+apps/portfolio/src/utils/plugins.gen.ts
 # Made by `pnpm shot`.
 screenshots/
 # Claude Code's personal settings and notes. "Yes, and don't ask again" saves the approved command

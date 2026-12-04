@@ -126,10 +126,19 @@ type InFlightResult struct {
 	PhotoBooks InFlightGroups `json:"photobooks"`
 	// BookLayouts is the standard layouts file in the pull request.
 	BookLayouts InFlightGroups `json:"booklayouts"`
-	// Bio is the bio file in the pull request.
-	Bio InFlightGroups `json:"bio"`
 	// Sets are the Photo Set files in the pull request.
 	Sets InFlightGroups `json:"sets"`
+	// PluginSwitches are the plugin switch files in the pull request.
+	PluginSwitches InFlightGroups `json:"plugins"`
+	// PluginKinds is each plugin's files in the pull request, by kind key
+	// (plugin.DataKind), written beside the host's in the answer.
+	PluginKinds map[string]InFlightGroups `json:"-"`
+}
+
+// MarshalJSON writes r with each plugin's files beside the host's.
+func (r InFlightResult) MarshalJSON() ([]byte, error) {
+	type plain InFlightResult
+	return withExtra(plain(r), r.PluginKinds)
 }
 
 // addGroups fills r's field for each kind but photos (see groupKinds) with
@@ -139,7 +148,7 @@ func (r *InFlightResult) addGroups(w *workspace) {
 	for _, k := range groupKinds() {
 		g := newInFlightGroups(w.root, k)
 		w.addGroupFiles(&g)
-		*fields[k.name] = g
+		setKind(fields, &r.PluginKinds, k.name, g)
 	}
 }
 

@@ -31,7 +31,7 @@ type snapFile struct {
 }
 
 // snapshotFolders reads the commit's tree and each data subfolder's entries,
-// one alias per kind in dataKinds, with the fields of the files fragment.
+// one alias per kind in combinedKinds, with the fields of the files fragment.
 // Each folder is an expression such as "<sha>:<folder>".
 func snapshotFolders() string {
 	var vars, fields strings.Builder
@@ -49,8 +49,12 @@ func snapshotFolders() string {
 // files. Their content is read in batches afterwards (see readBlobs): asking
 // for every file's content in one query is more than GitHub answers before its
 // own time limit once the data folder holds a few thousand files, and it
-// responds 502.
-var treeQuery = snapshotFolders() + `fragment files on Tree { entries { name type oid } }`
+// responds 502. It's built on each read rather than once at start-up, since
+// plugins register their kinds from their own init functions, which may run
+// after this package's.
+func treeQuery() string {
+	return snapshotFolders() + `fragment files on Tree { entries { name type oid } }`
+}
 
 // treeAnswer is a folder in treeQuery's answer; nil when the folder isn't
 // there.
@@ -164,7 +168,7 @@ func (c *Client) readFolders(ctx context.Context, t target, root, commit string)
 		vars[k.name] = commit + ":" + root + "/" + k.folder
 	}
 	var answer snapshotAnswer
-	if perr := c.graphql(ctx, t, treeQuery, vars, &answer, "reading the photo data"); perr != nil {
+	if perr := c.graphql(ctx, t, treeQuery(), vars, &answer, "reading the photo data"); perr != nil {
 		return answer, perr
 	}
 	if answer.Repository == nil || answer.Repository.Commit == nil {

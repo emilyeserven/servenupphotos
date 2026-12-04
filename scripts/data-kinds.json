@@ -18,6 +18,7 @@
   { "folder": "notstored", "all": "NOTSTORED.json" },
   { "folder": "photobooks", "all": "PHOTOBOOKS.json" },
   { "folder": "booklayouts", "all": "BOOKLAYOUTS.json" },
-  { "folder": "bio", "all": "ALLBIO.json" },
-  { "folder": "sets", "all": "SETS.json" }
+  { "folder": "sets", "all": "SETS.json" },
+  { "folder": "plugins", "all": "PLUGINS.json" },
+  { "folder": "bio", "all": "ALLBIO.json", "plugin": "bio" }
 ]

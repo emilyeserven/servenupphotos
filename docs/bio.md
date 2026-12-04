@@ -1,6 +1,16 @@
 # Bio
 
-`/bio`, **Bio** under **Publish** in the sidebar (with [Describe my style](describe-style.md) in its submenu), is where the bio the portfolio will show about you is written, with its photos in the order it shows them. The portfolio doesn't show the bio yet: for now the page only keeps it, so a portfolio page can read it later.
+`/bio`, **Bio** at the end of **Publish** in the sidebar, is where the bio the portfolio shows about you is written, with its photos in the order it shows them. The portfolio's own **Bio** page (`/bio`) shows it, and the site menu lists it, while the bio has any text or photos and the plugin is on.
+
+## A plugin
+
+Bio is a plugin (`plugins/bio/`, [Plugin architecture](plugin-architecture.md)), on by default, so **Settings → Plugins** can switch it off. While it's off, the pipeline's Bio page is **Page not found** and leaves the sidebar, its routes answer 404, and, once the switch is committed, the portfolio's Bio page is Not found and leaves the site menu. The bio file stays: Commit keeps combining it, and deleting a photo still takes it off the bio, so switching Bio on again brings it back as it was.
+
+- `plugins/bio/be-pipeline/`: registers the plugin with its data kind (`bio`, `bio/ALLBIO.json`) and its two routes, which check the bio (`bio.go`) and save it through `Services.Data`, and upload a self-portrait through `Services.Pictures` (`bio_routes.go`).
+- `plugins/bio/client-pipeline/`: the Bio page (`src/routes/bio/`) and its sidebar link in the `sidebar.publish` slot.
+- `plugins/bio/portfolio/`: the portfolio's Bio page (`src/routes/bio/`), its site menu entry (`src/index.ts`), and `vite.ts`, which reads the bio when the site is built (below).
+
+[Describe my style](describe-style.md), which used to sit under Bio, is a core page under [Prompts](prompts.md).
 
 ## The text
 
@@ -46,4 +56,14 @@ The bio is one file, `bio/bio.json`, and **Commit** combines it into `bio/ALLBIO
 - **`text`** is the bio in Markdown, up to 20,000 characters.
 - **`photos`** are in the order the bio shows them, up to 200. Each has either **`photo`**, a portfolio photo's file path, or **`portrait`**, a self-portrait: the links of its two versions, the large one's **`width`** and **`height`** in pixels, and its **`alt`** text (up to 1000 characters, or `""`). A photo can be on the bio once.
 
-`apps/client-pipeline/src/utils/bio.ts` makes the changes (`addPortrait`, `moveBioPhoto`, …), `apps/be-pipeline/internal/github/bio.go` checks and saves the file, and `apps/be-pipeline/internal/storage/bio.go` makes the self-portraits' versions.
+`plugins/bio/client-pipeline/src/routes/bio/-utils/bio.ts` makes the changes (`addPortrait`, `moveBioPhoto`, …), `plugins/bio/be-pipeline/bio.go` checks the file, and the host's `Services.Data` saves it; `apps/be-pipeline/internal/storage/pictures.go` makes the self-portraits' versions.
+
+## On the portfolio
+
+The portfolio's **Bio** page (`/bio`) shows the bio's text, rendered from Markdown as album text is, then its photos in order, three or four to a row: each portfolio photo opens in the lightbox, and each self-portrait is shown as a picture of its own. A portfolio photo the portfolio doesn't show (a Lower Tier one, say) is left out.
+
+The bio's photos point at photo files by path, which the portfolio's photo list doesn't keep, so `plugins/bio/portfolio/vite.ts` reads the bio when the site is built: it gives the page `virtual:bio`, the bio with each portfolio photo turned into its ID (read from its photo file), and `hasBio`, whether it has any text or photos. Locally, `bio/ALLBIO.local.json` from `pnpm photos:local` wins over the committed list, so the bio's changes waiting for Commit show.
+
+While `hasBio` is false, the site menu leaves **Bio** out and `/bio` is Not found.
+
+> **Frontend analogy:** `virtual:bio` is like a `getStaticProps` that runs once at build time: the page gets ready-made data and never fetches the bio or its photo files in the browser.

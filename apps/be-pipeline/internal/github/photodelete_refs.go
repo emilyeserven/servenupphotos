@@ -3,20 +3,40 @@ package github
 import (
 	"encoding/json"
 	"slices"
+
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
-// entriesWithoutPhotoFile is each bio and photo book file that names the
-// photo file at file by its path, with it taken out: off the bio, and out of
-// a photo book's places, which are left empty.
+// entriesWithoutPhotoFile is each photo book file that names the photo file
+// at file by its path, with it taken out of the book's places, which are left
+// empty.
 func entriesWithoutPhotoFile(w *workspace, file string) []ScanChange {
-	return slices.Concat(
-		cleanEntries(w, BioKind, func(bio *Bio) bool {
-			n := len(bio.Photos)
-			bio.Photos = slices.DeleteFunc(bio.Photos, func(p BioPhoto) bool { return p.Photo == file })
-			return len(bio.Photos) != n
-		}),
-		cleanEntries(w, PhotoBooks, func(book *PhotoBook) bool { return emptySlots(book, file) }),
-	)
+	return cleanEntries(w, PhotoBooks, func(book *PhotoBook) bool { return emptySlots(book, file) })
+}
+
+// pluginEntriesWithoutPhoto is each file of a plugin's data kinds that names
+// photo, with it taken out as the plugin's WithoutPhoto says, whether the
+// plugin is on or off.
+func pluginEntriesWithoutPhoto(w *workspace, photo plugin.DeletedPhoto) []ScanChange {
+	var changes []ScanChange
+	for _, k := range pluginKinds() {
+		if k.plugin.WithoutPhoto == nil {
+			continue
+		}
+		for _, e := range w.entries(PluginEntryKind(*k.plugin)) {
+			if e.Error != "" {
+				continue
+			}
+			cleaned, changed := k.plugin.WithoutPhoto(e.Data, photo)
+			if !changed {
+				continue
+			}
+			if b, err := json.MarshalIndent(cleaned, "", "  "); err == nil {
+				changes = append(changes, ScanChange{Path: e.Path, Before: e.Data, After: formatJSONFile(append(b, '\n'))})
+			}
+		}
+	}
+	return changes
 }
 
 // entriesWithoutPhotoID is each viewer likes and trip line file that names the

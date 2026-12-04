@@ -3,10 +3,44 @@ package github
 import (
 	"encoding/json"
 	"os"
+	"path"
+	"slices"
 	"sort"
 	"strings"
 	"testing"
+
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
+
+// testBio is the kind the test plugin registers in this package's tests: a
+// stand-in for the Bio plugin's bio file, with a photo list WithoutPhoto
+// takes a deleted photo off.
+type testBio struct {
+	ID     string `json:"id"`
+	Text   string `json:"text"`
+	Photos []struct {
+		Photo string `json:"photo"`
+	} `json:"photos"`
+}
+
+func init() {
+	plugin.Register(plugin.Plugin{ID: "test-bio", DataKinds: []plugin.DataKind{{
+		Key: "bio", Name: "bio", Folder: "bio", AllFile: "ALLBIO.json",
+		WithoutPhoto: func(entry json.RawMessage, photo plugin.DeletedPhoto) (any, bool) {
+			var bio testBio
+			if json.Unmarshal(entry, &bio) != nil {
+				return nil, false
+			}
+			n := len(bio.Photos)
+			bio.Photos = slices.DeleteFunc(bio.Photos, func(p struct {
+				Photo string `json:"photo"`
+			}) bool {
+				return p.Photo == photo.File
+			})
+			return bio, len(bio.Photos) != n
+		},
+	}}})
+}
 
 // kindNames is kinds' names, sorted and joined by spaces.
 func kindNames(kinds []combinedKind) string {
@@ -29,26 +63,28 @@ func fieldNames[T any](fields map[string]*T) string {
 }
 
 func TestEveryKindHasItsFields(t *testing.T) {
-	if got, want := fieldNames(kindFields[InFlightAllPhotos](&CombinedFiles{})), kindNames(combinedKinds()); got != want {
+	if got, want := fieldNames(kindFields[InFlightAllPhotos](&CombinedFiles{})), kindNames(dataKinds); got != want {
 		t.Errorf("CombinedFiles fields = %s, want %s", got, want)
 	}
-	if got, want := fieldNames(kindFields[InFlightGroups](&InFlightResult{})), kindNames(groupKinds()); got != want {
+	if got, want := fieldNames(kindFields[InFlightGroups](&InFlightResult{})), kindNames(dataKinds[1:]); got != want {
 		t.Errorf("InFlightResult groups = %s, want %s", got, want)
 	}
 }
 
-// TestKindsMatchTheScriptsList keeps dataKinds and scripts/data-kinds.json,
-// which the "Combine photo data" workflow and `pnpm photos:local` read, the
-// same kinds in the same order.
+// TestKindsMatchTheScriptsList keeps dataKinds and the host's kinds in
+// scripts/data-kinds.json (the ones with no plugin), which the "Combine photo
+// data" workflow and `pnpm photos:local` read, the same kinds in the same
+// order. Each plugin's Go tests check its own.
 func TestKindsMatchTheScriptsList(t *testing.T) {
 	b, err := os.ReadFile("../../../../scripts/data-kinds.json")
 	if err != nil {
 		t.Fatal(err)
 	}
-	var listed []struct{ Folder, All string }
-	if err := json.Unmarshal(b, &listed); err != nil {
+	var all []struct{ Folder, All, Plugin string }
+	if err := json.Unmarshal(b, &all); err != nil {
 		t.Fatal(err)
 	}
+	listed := slices.DeleteFunc(all, func(k struct{ Folder, All, Plugin string }) bool { return k.Plugin != "" })
 	if len(listed) != len(dataKinds) {
 		t.Fatalf("scripts/data-kinds.json has %d kinds, want %d", len(listed), len(dataKinds))
 	}
@@ -60,10 +96,48 @@ func TestKindsMatchTheScriptsList(t *testing.T) {
 }
 
 func TestTreeQueryReadsEveryKind(t *testing.T) {
+	query := treeQuery()
 	for _, k := range combinedKinds() {
 		field := "    " + k.name + ": object(expression: $" + k.name + ") { ...files }\n"
-		if !strings.Contains(treeQuery, field) || !strings.Contains(treeQuery, "$"+k.name+": String!") {
+		if !strings.Contains(query, field) || !strings.Contains(query, "$"+k.name+": String!") {
 			t.Errorf("treeQuery doesn't read %s", k.name)
 		}
+	}
+}
+
+// A plugin's kind is saved, combined by Commit and answered beside the
+// host's kinds, with no field of its own.
+func TestPluginKindSavedThenCommitted(t *testing.T) {
+	f, c := newFakeGitHub(t)
+	f.openPull(prBranch, with(emptyLists, map[string]string{}))
+	kind := EntryKind{Name: "bio", Folder: "bio", AllFile: "ALLBIO.json"}
+	first := map[string]any{"id": "bio", "text": "Hi"}
+	if _, err := c.SaveEntry(t.Context(), pullGH, kind, "bio", first); err != nil {
+		t.Fatalf("SaveEntry() error = %v", err)
+	}
+	got, err := c.SaveEntry(t.Context(), pullGH, kind, "bio", map[string]any{"id": "bio", "text": "Hello"})
+	if err != nil || !strings.Contains(string(got.Before), `"Hi"`) {
+		t.Fatalf("second SaveEntry() = %s, %v; want the first save before it", got.Before, err)
+	}
+	inFlight, err := c.InFlight(t.Context(), pullGH)
+	if err != nil || len(inFlight.PluginKinds["bio"].Files) != 1 {
+		t.Fatalf("InFlight() plugin files = %+v, %v; want the bio file", inFlight.PluginKinds, err)
+	}
+	if b, _ := json.Marshal(inFlight); !strings.Contains(string(b), `"bio":{"folder":`) {
+		t.Errorf("InFlight() as JSON = %s, want the bio kind beside the others", b)
+	}
+	if _, err := c.CommitCombined(t.Context(), pullGH, nil); err != nil {
+		t.Fatalf("CommitCombined() error = %v", err)
+	}
+	all, _ := f.file(prBranch, path.Join(dataRoot, "bio", "ALLBIO.json"))
+	if !strings.Contains(all, `"Hello"`) {
+		t.Errorf("ALLBIO.json = %s, want the saved bio", all)
+	}
+	combined, err := c.Combined(t.Context(), pullGH)
+	if err != nil || combined.Head == nil || !combined.Head.PluginKinds["bio"].Found {
+		t.Fatalf("Combined() = %+v, %v; want the bio's combined list at the head", combined.Head, err)
+	}
+	if b, _ := json.Marshal(combined); !strings.Contains(string(b), `"bio":{`) || !strings.Contains(string(b), `"branch":`) {
+		t.Errorf("Combined() as JSON = %s, want the bio kind beside the others", b)
 	}
 }

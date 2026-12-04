@@ -9,9 +9,8 @@ import (
 // registerPublishRoutes adds the Publish routes: the Instagram calendar and its
 // Not Stored posts, combined into NOTSTORED.json, the Photo Book's books,
 // combined into PHOTOBOOKS.json, their standard layouts, combined into
-// BOOKLAYOUTS.json, their PDFs and spread images, the Bio page's bio and its self-portraits,
-// combined into ALLBIO.json, and the Dashboard's Needs attention, which
-// reads the same files cut down.
+// BOOKLAYOUTS.json, their PDFs and spread images, and the Dashboard's Needs
+// attention, which reads the same files cut down.
 func registerPublishRoutes(mux *http.ServeMux, d routeDeps) {
 	mux.HandleFunc("GET /publish/instagram", handleSocialCalendar(d.store, d.gh))
 	mux.HandleFunc("PUT /publish/instagram", handleSetSocialDates(d.store, d.gh))
@@ -27,7 +26,5 @@ func registerPublishRoutes(mux *http.ServeMux, d routeDeps) {
 	images := newPdfProgress()
 	mux.HandleFunc("POST /photobooks/{id}/spread-images", handleSpreadImages(images, bookpdf.Images))
 	mux.HandleFunc("GET /photobooks/{id}/spread-images/progress", handleBookPdfProgress(images))
-	mux.HandleFunc("POST /bio/portrait", handleUploadBioPortrait(d.store.R2))
-	mux.HandleFunc("PUT /bio/{id}", handleSaveBio(d.store, d.gh))
 	mux.HandleFunc("GET /attention", handleAttention(d.store, d.gh))
 }

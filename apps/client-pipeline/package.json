@@ -80,6 +80,7 @@
     "@fontsource/noto-sans-arabic": "catalog:",
     "@fontsource/noto-sans-jp": "catalog:",
     "@fontsource/noto-sans-kr": "catalog:",
+    "@servenup/bio-client-pipeline": "workspace:*",
     "@servenup/lightroom-albums-client-pipeline": "workspace:*",
     "@servenup/photo-data": "workspace:*",
     "@servenup/post-to-instagram-client-pipeline": "workspace:*",

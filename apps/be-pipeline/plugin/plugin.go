@@ -48,6 +48,9 @@ type Plugin struct {
 	// goroutine, whether the plugin is on or not, so it should check
 	// s.Enabled before each piece of work. May be nil.
 	Start func(ctx context.Context, s Services)
+	// DataKinds are the kinds of photo data file the plugin keeps, which
+	// Commit combines like the host's own (see DataKind). May be nil.
+	DataKinds []DataKind
 }
 
 // Services is what the be-pipeline hands each plugin.
@@ -60,6 +63,11 @@ type Services struct {
 	Settings SettingsStore
 	// Photos cuts and stores images from the photos in R2.
 	Photos Photos
+	// Pictures puts pictures uploaded from the pipeline in R2.
+	Pictures Pictures
+	// Data saves the plugin's own data files (its DataKinds) as changes
+	// waiting for Commit.
+	Data Data
 	// Dir is a folder next to the settings file for the plugin's own files,
 	// such as a queue. It may not exist yet; "" when the backend keeps no
 	// files, as in tests.

@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"time"
 
@@ -27,9 +28,26 @@ type inFlightImages struct {
 	ByPath  map[string]storage.Uploaded `json:"byPath"`
 }
 
+// inFlightResponse is the answer to GET /inflight: the photo data in flight
+// and each photo's image in R2.
 type inFlightResponse struct {
 	github.InFlightResult
 	Images inFlightImages `json:"images"`
+}
+
+// MarshalJSON writes the photo data in flight, with each plugin's files beside
+// the host's (github.InFlightResult's own MarshalJSON), and the images after
+// it. Without it, the embedded MarshalJSON would leave the images out.
+func (r inFlightResponse) MarshalJSON() ([]byte, error) {
+	b, err := json.Marshal(r.InFlightResult)
+	if err != nil {
+		return nil, err
+	}
+	images, err := json.Marshal(r.Images)
+	if err != nil {
+		return nil, err
+	}
+	return append(append(append(b[:len(b)-1], `,"images":`...), images...), '}'), nil
 }
 
 // handlePhotosInFlight lists the photo JSON in flight, in the open "Add photo

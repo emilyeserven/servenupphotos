@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
 // unselectedKey is a photo file's Unselected Photos mark, and winnersKey the
@@ -31,7 +32,8 @@ type DeletedPhoto struct {
 // photo data pull request or already in the portfolio, and takes the photo out
 // of everything that points at it, all as one save in the pending changes:
 // albums' photo order, covers and layout, other photos' Unselected Photos
-// winners, the bio, viewer likes, photo book pages and trip lines. Its images
+// winners, viewer likes, photo book pages, trip lines and plugins' data files
+// that name it (such as the bio). Its images
 // in R2 are left for the caller to delete. Nothing is saved when the file
 // can't be read or one of the files pointing at it can't be changed.
 func (c *Client) DeletePhoto(ctx context.Context, gh settings.GitHub, file string) (DeletedPhoto, error) {
@@ -80,7 +82,7 @@ func photoToDelete(scan baseURLScan, file string) ([]byte, *PublishError) {
 // photo file at file, by its ID or path, with the photo taken out.
 func photoReferences(scan baseURLScan, file string, content []byte) ([]ScanChange, *PublishError) {
 	id, hasID := photoID(content)
-	paths := entriesWithoutPhotoFile(scan.w, file)
+	paths := slices.Concat(entriesWithoutPhotoFile(scan.w, file), pluginEntriesWithoutPhoto(scan.w, plugin.DeletedPhoto{File: file, ID: id}))
 	if !hasID {
 		return paths, nil
 	}

@@ -44,6 +44,16 @@ The ID is kebab-case (`lightroom-albums`). It is the folder under `plugins/`, th
 - On the client, put the queries in `src/queries/<area>.ts` with `requestJson`, `put` and friends from `@servenup/client-pipeline/src/queries/request`.
 - Add fixtures: `scripts/fixtures/<id>.mjs`, merged in `scripts/screenshot-fixtures.mjs`.
 
+## 6b. Photo data of its own (only when it needs it)
+
+- A plugin that keeps JSON in the photo data lists it in `DataKinds` (`plugin.DataKind`: `Key`, `Name`, `Folder`, `AllFile`, and `WithoutPhoto` when its files name photos), and saves through `s.Data.Save`, answering with `plugin.WriteResult`. `plugins/bio/be-pipeline/` is the example.
+- Add the kind to `scripts/data-kinds.json` with `"plugin": "<id>"`, and a Go test that checks it (`TestKindIsInTheScriptsList` in `plugins/bio/be-pipeline/bio_test.go`). Add it to the pipeline's `utils/data-kinds.ts` and the `/api/photos/combined` and `/api/inflight` fixtures.
+
+## 6c. Portfolio part (only when it needs one)
+
+- `plugins/<id>/portfolio/` (`@servenup/<id>-portfolio`): `src/index.ts` default-exports a `PortfolioPluginManifest` (`apps/portfolio/src/utils/plugin-manifest.ts`) with its site menu `views`; its pages are file routes in `src/routes/<id>/`. An optional `vite.ts` adds build-time data as a virtual module, with its types in a `.d.ts` in `src/`.
+- It's in the build only while the plugin is on in the committed `plugins/PLUGINS.json` (`docs/plugin-architecture.md#the-portfolio`). Shoot it off with a git-ignored `apps/portfolio/src/data/plugins/PLUGINS.local.json` of `[{"id":"<id>","enabled":false}]`, and delete it after.
+
 ## 7. Fixtures, docs, screenshots
 
 - Add the plugin to `scripts/fixtures/plugins.mjs`: a constant as `GET /api/plugins` lists it, in that list, and its `PUT /api/plugins/<id>` answer.

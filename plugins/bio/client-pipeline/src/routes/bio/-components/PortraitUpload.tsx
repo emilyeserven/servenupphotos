@@ -1,11 +1,11 @@
 import { useMutation } from "@tanstack/react-query";
 import { ImagePlusIcon } from "lucide-react";
 import { useRef, useState } from "react";
-import { ErrorNote } from "#components/error-note";
-import { Button } from "#components/ui/button";
-import { Spinner } from "#components/ui/spinner";
 import { uploadBioPortraitMutation } from "#queries/bio";
-import type { BioPortrait } from "#utils/bio";
+import type { BioPortrait } from "#routes/bio/-utils/bio";
+import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import { Spinner } from "@servenup/client-pipeline/src/components/ui/spinner";
 
 /**
  * The button that uploads self-portraits, one or more at once, each put in R2 right away as its two

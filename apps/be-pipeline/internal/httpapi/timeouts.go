@@ -47,7 +47,6 @@ var relayTimeouts = map[string]time.Duration{
 	"/transit/":             transitTimeout,
 	// Answers from memory while a rail or bus map downloads.
 	"/transit/downloads": 0,
-	"/bio/portrait":      photoBodyAllowance + bioUploadTimeout,
 }
 
 // defaultRelayTimeout is how long the backend may spend on every other path:

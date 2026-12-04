@@ -81,6 +81,7 @@ export function inflightFixtures() {
       booklayouts: { folder: `${FOLDER}/booklayouts`, files: added.booklayouts.map(groupFile) },
       bio: { folder: `${FOLDER}/bio`, files: added.bio.map(groupFile) },
       sets: { folder: `${FOLDER}/sets`, files: added.sets.map(groupFile) },
+      plugins: { folder: `${FOLDER}/plugins`, files: [] },
       images: imagesByPath([added.photo]),
     },
     "GET /api/photos/published": {

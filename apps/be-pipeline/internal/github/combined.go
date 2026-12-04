@@ -44,10 +44,14 @@ type CombinedFiles struct {
 	PhotoBooks InFlightAllPhotos `json:"photobooks"`
 	// BookLayouts is BOOKLAYOUTS.json, the photo books' standard layouts.
 	BookLayouts InFlightAllPhotos `json:"booklayouts"`
-	// Bio is ALLBIO.json, the Bio page's bio and its photos.
-	Bio InFlightAllPhotos `json:"bio"`
 	// Sets is SETS.json, the Photo Sets the map keeps as one marker each.
 	Sets InFlightAllPhotos `json:"sets"`
+	// PluginSwitches is PLUGINS.json, each plugin's switch from Settings,
+	// which the portfolio's build reads.
+	PluginSwitches InFlightAllPhotos `json:"plugins"`
+	// PluginKinds is each plugin's combined lists, by kind key (plugin.DataKind),
+	// written beside the host's in the answer.
+	PluginKinds map[string]InFlightAllPhotos `json:"-"`
 }
 
 // CombinedBase is CombinedFiles on the base branch: what the portfolio has.
@@ -56,11 +60,23 @@ type CombinedBase struct {
 	CombinedFiles
 }
 
+// MarshalJSON writes b with each plugin's combined list beside the host's.
+func (b CombinedBase) MarshalJSON() ([]byte, error) {
+	type plain CombinedBase
+	return withExtra(plain(b), b.PluginKinds)
+}
+
 // CombinedHead is CombinedFiles at the photo data pull request's head, as
 // they were last committed there.
 type CombinedHead struct {
 	PullRequest InFlightPullRequest `json:"pullRequest"`
 	CombinedFiles
+}
+
+// MarshalJSON writes h with each plugin's combined list beside the host's.
+func (h CombinedHead) MarshalJSON() ([]byte, error) {
+	type plain CombinedHead
+	return withExtra(plain(h), h.PluginKinds)
 }
 
 // CombinedResult is ALLPHOTOS.json, ALLALBUMS.json, ALLTAGS.json,
@@ -107,7 +123,7 @@ func combinedFiles(t target, root string, s *snapshot, branch string) CombinedFi
 		if all.Found {
 			all.FileURL = blobURL(t, branch, all.Path)
 		}
-		*fields[k.name] = all
+		setKind(fields, &files.PluginKinds, k.name, all)
 	}
 	return files
 }

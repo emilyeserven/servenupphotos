@@ -13,7 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AlbumSuggestionsRouteImport } from './routes/album-suggestions'
 import { Route as AllPhotosRouteImport } from './routes/all-photos'
 import { Route as AltTextRouteImport } from './routes/alt-text'
-import { Route as BioRouteImport } from './routes/bio'
 import { Route as BucketRouteImport } from './routes/bucket'
 import { Route as BulkPlacesRouteImport } from './routes/bulk-places'
 import { Route as BulkUploadRouteImport } from './routes/bulk-upload'
@@ -51,6 +50,7 @@ import { Route as UpdateDataRouteImport } from './routes/update-data'
 import { Route as ViewerLikesRouteImport } from './routes/viewer-likes'
 import { Route as AlbumsDotindexRouteImport } from './routes/albums.index'
 import { Route as AlbumsDotidRouteImport } from './routes/albums.$id'
+import { Route as BioIndexRouteImport } from './../../../plugins/bio/client-pipeline/src/routes/bio/index'
 import { Route as Compare_DotautogroupRouteImport } from './routes/compare_.autogroup'
 import { Route as GenresDotindexRouteImport } from './routes/genres.index'
 import { Route as GenresDotidRouteImport } from './routes/genres.$id'
@@ -58,6 +58,8 @@ import { Route as LightroomAlbumsIndexRouteImport } from './../../../plugins/lig
 import { Route as PhotoBooksDotindexRouteImport } from './routes/photo-books.index'
 import { Route as PhotoBooksDotimportRouteImport } from './routes/photo-books.import'
 import { Route as PrintingIndexRouteImport } from './../../../plugins/printing/client-pipeline/src/routes/printing/index'
+import { Route as PromptsDotindexRouteImport } from './routes/prompts.index'
+import { Route as PromptsDotdescribeStyleRouteImport } from './routes/prompts.describe-style'
 import { Route as SettingsDotindexRouteImport } from './routes/settings.index'
 import { Route as SettingsDotsectionRouteImport } from './routes/settings.$section'
 import { Route as Settings_DotstatusRouteImport } from './routes/settings_.status'
@@ -98,11 +100,6 @@ const AllPhotosRoute = AllPhotosRouteImport.update({
 const AltTextRoute = AltTextRouteImport.update({
   id: '/alt-text',
   path: '/alt-text',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BioRoute = BioRouteImport.update({
-  id: '/bio',
-  path: '/bio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BucketRoute = BucketRouteImport.update({
@@ -290,6 +287,11 @@ const AlbumsDotidRoute = AlbumsDotidRouteImport.update({
   path: '/albums/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BioIndexRoute = BioIndexRouteImport.update({
+  id: '/bio/',
+  path: '/bio/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Compare_DotautogroupRoute = Compare_DotautogroupRouteImport.update({
   id: '/compare_/autogroup',
   path: '/compare/autogroup',
@@ -323,6 +325,16 @@ const PhotoBooksDotimportRoute = PhotoBooksDotimportRouteImport.update({
 const PrintingIndexRoute = PrintingIndexRouteImport.update({
   id: '/printing/',
   path: '/printing/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PromptsDotindexRoute = PromptsDotindexRouteImport.update({
+  id: '/prompts/',
+  path: '/prompts/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PromptsDotdescribeStyleRoute = PromptsDotdescribeStyleRouteImport.update({
+  id: '/prompts/describe-style',
+  path: '/prompts/describe-style',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsDotindexRoute = SettingsDotindexRouteImport.update({
@@ -437,7 +449,6 @@ export interface FileRoutesByFullPath {
   '/album-suggestions': typeof AlbumSuggestionsRoute
   '/all-photos': typeof AllPhotosRoute
   '/alt-text': typeof AltTextRoute
-  '/bio': typeof BioRoute
   '/bucket': typeof BucketRoute
   '/bulk-places': typeof BulkPlacesRoute
   '/bulk-upload': typeof BulkUploadRoute
@@ -477,6 +488,7 @@ export interface FileRoutesByFullPath {
   '/compare/autogroup': typeof Compare_DotautogroupRoute
   '/genres/$id': typeof GenresDotidRoute
   '/photo-books/import': typeof PhotoBooksDotimportRoute
+  '/prompts/describe-style': typeof PromptsDotdescribeStyleRoute
   '/settings/$section': typeof SettingsDotsectionRoute
   '/settings/status': typeof Settings_DotstatusRoute
   '/tag-data/$section': typeof TagDataDotsectionRoute
@@ -484,10 +496,12 @@ export interface FileRoutesByFullPath {
   '/tags/$id': typeof TagsDotidRoute
   '/update-data/$section': typeof UpdateDataDotsectionRoute
   '/albums/': typeof AlbumsDotindexRoute
+  '/bio/': typeof BioIndexRoute
   '/genres/': typeof GenresDotindexRoute
   '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
   '/photo-books/': typeof PhotoBooksDotindexRoute
   '/printing/': typeof PrintingIndexRoute
+  '/prompts/': typeof PromptsDotindexRoute
   '/settings/': typeof SettingsDotindexRoute
   '/tag-data/': typeof TagDataDotindexRoute
   '/tags/': typeof TagsDotindexRoute
@@ -509,7 +523,6 @@ export interface FileRoutesByTo {
   '/album-suggestions': typeof AlbumSuggestionsRoute
   '/all-photos': typeof AllPhotosRoute
   '/alt-text': typeof AltTextRoute
-  '/bio': typeof BioRoute
   '/bucket': typeof BucketRoute
   '/bulk-places': typeof BulkPlacesRoute
   '/bulk-upload': typeof BulkUploadRoute
@@ -546,6 +559,7 @@ export interface FileRoutesByTo {
   '/compare/autogroup': typeof Compare_DotautogroupRoute
   '/genres/$id': typeof GenresDotidRoute
   '/photo-books/import': typeof PhotoBooksDotimportRoute
+  '/prompts/describe-style': typeof PromptsDotdescribeStyleRoute
   '/settings/$section': typeof SettingsDotsectionRoute
   '/settings/status': typeof Settings_DotstatusRoute
   '/tag-data/$section': typeof TagDataDotsectionRoute
@@ -553,10 +567,12 @@ export interface FileRoutesByTo {
   '/tags/$id': typeof TagsDotidRoute
   '/update-data/$section': typeof UpdateDataDotsectionRoute
   '/albums': typeof AlbumsDotindexRoute
+  '/bio': typeof BioIndexRoute
   '/genres': typeof GenresDotindexRoute
   '/lightroom-albums': typeof LightroomAlbumsIndexRoute
   '/photo-books': typeof PhotoBooksDotindexRoute
   '/printing': typeof PrintingIndexRoute
+  '/prompts': typeof PromptsDotindexRoute
   '/settings': typeof SettingsDotindexRoute
   '/tag-data': typeof TagDataDotindexRoute
   '/tags': typeof TagsDotindexRoute
@@ -579,7 +595,6 @@ export interface FileRoutesById {
   '/album-suggestions': typeof AlbumSuggestionsRoute
   '/all-photos': typeof AllPhotosRoute
   '/alt-text': typeof AltTextRoute
-  '/bio': typeof BioRoute
   '/bucket': typeof BucketRoute
   '/bulk-places': typeof BulkPlacesRoute
   '/bulk-upload': typeof BulkUploadRoute
@@ -619,6 +634,7 @@ export interface FileRoutesById {
   '/compare_/autogroup': typeof Compare_DotautogroupRoute
   '/genres/$id': typeof GenresDotidRoute
   '/photo-books/import': typeof PhotoBooksDotimportRoute
+  '/prompts/describe-style': typeof PromptsDotdescribeStyleRoute
   '/settings/$section': typeof SettingsDotsectionRoute
   '/settings_/status': typeof Settings_DotstatusRoute
   '/tag-data/$section': typeof TagDataDotsectionRoute
@@ -626,10 +642,12 @@ export interface FileRoutesById {
   '/tags/$id': typeof TagsDotidRoute
   '/update-data/$section': typeof UpdateDataDotsectionRoute
   '/albums/': typeof AlbumsDotindexRoute
+  '/bio/': typeof BioIndexRoute
   '/genres/': typeof GenresDotindexRoute
   '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
   '/photo-books/': typeof PhotoBooksDotindexRoute
   '/printing/': typeof PrintingIndexRoute
+  '/prompts/': typeof PromptsDotindexRoute
   '/settings/': typeof SettingsDotindexRoute
   '/tag-data/': typeof TagDataDotindexRoute
   '/tags/': typeof TagsDotindexRoute
@@ -653,7 +671,6 @@ export interface FileRouteTypes {
     | '/album-suggestions'
     | '/all-photos'
     | '/alt-text'
-    | '/bio'
     | '/bucket'
     | '/bulk-places'
     | '/bulk-upload'
@@ -693,6 +710,7 @@ export interface FileRouteTypes {
     | '/compare/autogroup'
     | '/genres/$id'
     | '/photo-books/import'
+    | '/prompts/describe-style'
     | '/settings/$section'
     | '/settings/status'
     | '/tag-data/$section'
@@ -700,10 +718,12 @@ export interface FileRouteTypes {
     | '/tags/$id'
     | '/update-data/$section'
     | '/albums/'
+    | '/bio/'
     | '/genres/'
     | '/lightroom-albums/'
     | '/photo-books/'
     | '/printing/'
+    | '/prompts/'
     | '/settings/'
     | '/tag-data/'
     | '/tags/'
@@ -725,7 +745,6 @@ export interface FileRouteTypes {
     | '/album-suggestions'
     | '/all-photos'
     | '/alt-text'
-    | '/bio'
     | '/bucket'
     | '/bulk-places'
     | '/bulk-upload'
@@ -762,6 +781,7 @@ export interface FileRouteTypes {
     | '/compare/autogroup'
     | '/genres/$id'
     | '/photo-books/import'
+    | '/prompts/describe-style'
     | '/settings/$section'
     | '/settings/status'
     | '/tag-data/$section'
@@ -769,10 +789,12 @@ export interface FileRouteTypes {
     | '/tags/$id'
     | '/update-data/$section'
     | '/albums'
+    | '/bio'
     | '/genres'
     | '/lightroom-albums'
     | '/photo-books'
     | '/printing'
+    | '/prompts'
     | '/settings'
     | '/tag-data'
     | '/tags'
@@ -794,7 +816,6 @@ export interface FileRouteTypes {
     | '/album-suggestions'
     | '/all-photos'
     | '/alt-text'
-    | '/bio'
     | '/bucket'
     | '/bulk-places'
     | '/bulk-upload'
@@ -834,6 +855,7 @@ export interface FileRouteTypes {
     | '/compare_/autogroup'
     | '/genres/$id'
     | '/photo-books/import'
+    | '/prompts/describe-style'
     | '/settings/$section'
     | '/settings_/status'
     | '/tag-data/$section'
@@ -841,10 +863,12 @@ export interface FileRouteTypes {
     | '/tags/$id'
     | '/update-data/$section'
     | '/albums/'
+    | '/bio/'
     | '/genres/'
     | '/lightroom-albums/'
     | '/photo-books/'
     | '/printing/'
+    | '/prompts/'
     | '/settings/'
     | '/tag-data/'
     | '/tags/'
@@ -867,7 +891,6 @@ export interface RootRouteChildren {
   AlbumSuggestionsRoute: typeof AlbumSuggestionsRoute
   AllPhotosRoute: typeof AllPhotosRoute
   AltTextRoute: typeof AltTextRoute
-  BioRoute: typeof BioRoute
   BucketRoute: typeof BucketRoute
   BulkPlacesRoute: typeof BulkPlacesRoute
   BulkUploadRoute: typeof BulkUploadRoute
@@ -907,15 +930,18 @@ export interface RootRouteChildren {
   Compare_DotautogroupRoute: typeof Compare_DotautogroupRoute
   GenresDotidRoute: typeof GenresDotidRoute
   PhotoBooksDotimportRoute: typeof PhotoBooksDotimportRoute
+  PromptsDotdescribeStyleRoute: typeof PromptsDotdescribeStyleRoute
   Settings_DotstatusRoute: typeof Settings_DotstatusRoute
   TagDataDotsectionRoute: typeof TagDataDotsectionRoute
   TagToolsDotsectionRoute: typeof TagToolsDotsectionRoute
   TagsDotidRoute: typeof TagsDotidRoute
   AlbumsDotindexRoute: typeof AlbumsDotindexRoute
+  BioIndexRoute: typeof BioIndexRoute
   GenresDotindexRoute: typeof GenresDotindexRoute
   LightroomAlbumsIndexRoute: typeof LightroomAlbumsIndexRoute
   PhotoBooksDotindexRoute: typeof PhotoBooksDotindexRoute
   PrintingIndexRoute: typeof PrintingIndexRoute
+  PromptsDotindexRoute: typeof PromptsDotindexRoute
   TagDataDotindexRoute: typeof TagDataDotindexRoute
   TagsDotindexRoute: typeof TagsDotindexRoute
   TripLinesDotindexRoute: typeof TripLinesDotindexRoute
@@ -956,13 +982,6 @@ declare module '@tanstack/react-router' {
       path: '/alt-text'
       fullPath: '/alt-text'
       preLoaderRoute: typeof AltTextRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/bio': {
-      id: '/bio'
-      path: '/bio'
-      fullPath: '/bio'
-      preLoaderRoute: typeof BioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bucket': {
@@ -1224,6 +1243,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AlbumsDotidRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bio/': {
+      id: '/bio/'
+      path: '/bio'
+      fullPath: '/bio/'
+      preLoaderRoute: typeof BioIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/compare_/autogroup': {
       id: '/compare_/autogroup'
       path: '/compare/autogroup'
@@ -1271,6 +1297,20 @@ declare module '@tanstack/react-router' {
       path: '/printing'
       fullPath: '/printing/'
       preLoaderRoute: typeof PrintingIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prompts/': {
+      id: '/prompts/'
+      path: '/prompts'
+      fullPath: '/prompts/'
+      preLoaderRoute: typeof PromptsDotindexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prompts/describe-style': {
+      id: '/prompts/describe-style'
+      path: '/prompts/describe-style'
+      fullPath: '/prompts/describe-style'
+      preLoaderRoute: typeof PromptsDotdescribeStyleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings/': {
@@ -1472,7 +1512,6 @@ const rootRouteChildren: RootRouteChildren = {
   AlbumSuggestionsRoute: AlbumSuggestionsRoute,
   AllPhotosRoute: AllPhotosRoute,
   AltTextRoute: AltTextRoute,
-  BioRoute: BioRoute,
   BucketRoute: BucketRoute,
   BulkPlacesRoute: BulkPlacesRoute,
   BulkUploadRoute: BulkUploadRoute,
@@ -1512,15 +1551,18 @@ const rootRouteChildren: RootRouteChildren = {
   Compare_DotautogroupRoute: Compare_DotautogroupRoute,
   GenresDotidRoute: GenresDotidRoute,
   PhotoBooksDotimportRoute: PhotoBooksDotimportRoute,
+  PromptsDotdescribeStyleRoute: PromptsDotdescribeStyleRoute,
   Settings_DotstatusRoute: Settings_DotstatusRoute,
   TagDataDotsectionRoute: TagDataDotsectionRoute,
   TagToolsDotsectionRoute: TagToolsDotsectionRoute,
   TagsDotidRoute: TagsDotidRoute,
   AlbumsDotindexRoute: AlbumsDotindexRoute,
+  BioIndexRoute: BioIndexRoute,
   GenresDotindexRoute: GenresDotindexRoute,
   LightroomAlbumsIndexRoute: LightroomAlbumsIndexRoute,
   PhotoBooksDotindexRoute: PhotoBooksDotindexRoute,
   PrintingIndexRoute: PrintingIndexRoute,
+  PromptsDotindexRoute: PromptsDotindexRoute,
   TagDataDotindexRoute: TagDataDotindexRoute,
   TagsDotindexRoute: TagsDotindexRoute,
   TripLinesDotindexRoute: TripLinesDotindexRoute,

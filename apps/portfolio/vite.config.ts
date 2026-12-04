@@ -1,8 +1,11 @@
-import { execFile } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
+import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
+import { physical, rootRoute } from "@tanstack/virtual-file-routes";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { mapPreviewPages } from "#map-preview/pages.ts";
@@ -11,6 +14,55 @@ import { privatePhotoNotes, shownOriginals } from "./private-notes.ts";
 import { publishedBooksPlugin } from "./published-books-plugin.ts";
 
 const root = path.resolve(import.meta.dirname, "../..");
+
+// The plugin list (src/utils/plugins.gen.ts) is git-ignored, so it's written here before Vite reads
+// it, with only the plugins switched on in the photo data (docs/generated-files.md).
+execFileSync(process.execPath, [path.join(root, "scripts/plugins-gen.mjs"), "--lists"], {
+  stdio: "inherit",
+});
+
+/** The portfolio's own pages, which the router plugin reads. */
+const ROUTES = path.resolve(import.meta.dirname, "src/routes");
+
+/** Each plugin's portfolio part (`plugins/<id>/portfolio`), for every plugin that has one. */
+function pluginParts(): string[] {
+  const plugins = path.join(root, "plugins");
+  return readdirSync(plugins, { withFileTypes: true })
+    .filter((e) => e.isDirectory())
+    .map((e) => path.join(plugins, e.name, "portfolio"))
+    .filter((dir) => existsSync(dir));
+}
+
+/**
+ * The portfolio's pages with every plugin's portfolio pages (`src/routes/`) merged in at the top
+ * level, each under `/<plugin id>`, so the route tree stays the same whichever plugins are on;
+ * `__root.tsx` turns a page away while its plugin is off (docs/plugin-architecture.md).
+ */
+const routes = rootRoute("__root.tsx", [
+  physical("", "."),
+  ...pluginParts()
+    .map((part) => path.join(part, "src/routes"))
+    .filter((dir) => existsSync(dir))
+    .map((dir) => physical("", path.relative(ROUTES, dir))),
+]);
+
+/**
+ * The Vite plugins plugins' portfolio parts add, from each one's `vite.ts` (its default export, a
+ * function returning a Vite plugin), such as the Bio plugin's `virtual:bio`, the bio read at build
+ * time.
+ */
+async function pluginVitePlugins(): Promise<Plugin[]> {
+  const files = pluginParts()
+    .map((part) => path.join(part, "vite.ts"))
+    .filter((file) => existsSync(file));
+  const loaded = await Promise.all(
+    files.map(async (file) => {
+      const mod = (await import(pathToFileURL(file).href)) as { default: (root: string) => Plugin };
+      return mod.default(root);
+    }),
+  );
+  return loaded;
+}
 /** How long after one refresh the next page load waits before refreshing again. */
 const REFRESH_EVERY_MS = 10_000;
 
@@ -47,7 +99,7 @@ function localPhotoData(): Plugin {
 export default defineConfig({
   base: "/",
   plugins: [
-    tanstackRouter({ target: "react", autoCodeSplitting: true }),
+    tanstackRouter({ target: "react", autoCodeSplitting: true, virtualRouteConfig: routes }),
     react(),
     tailwindcss(),
     localPhotoData(),
@@ -65,6 +117,7 @@ export default defineConfig({
     // Pages at /maps/<kind>/<place>/ whose link previews show a map of the place, when
     // MAP_PREVIEWS=1; see docs/map-link-previews.md.
     mapPreviewPages(),
+    ...(await pluginVitePlugins()),
   ],
   resolve: {
     alias: {

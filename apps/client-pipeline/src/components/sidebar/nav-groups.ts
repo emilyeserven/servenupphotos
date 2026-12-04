@@ -22,6 +22,7 @@ import {
   type LucideIcon,
   MapPinIcon,
   MapPinnedIcon,
+  MessageSquareQuoteIcon,
   MessageSquareTextIcon,
   PaletteIcon,
   PlaneIcon,
@@ -37,7 +38,6 @@ import {
   SparklesIcon,
   TagIcon,
   TagsIcon,
-  UserRoundIcon,
 } from "lucide-react";
 import { tagTools, updateDataSections } from "#components/update-data/sections";
 import type { FileRoutesByTo } from "#routeTree.gen";
@@ -159,10 +159,12 @@ export const navGroups: readonly NavGroup[] = [
       { title: "Captions", url: "/caption-templates", icon: MessageSquareTextIcon },
       { title: "Photo Books", url: "/photo-books", icon: BookOpenIcon },
       {
-        title: "Bio",
-        url: "/bio",
-        icon: UserRoundIcon,
-        children: [{ title: "Describe my style", url: "/describe-style", icon: PaletteIcon }],
+        title: "Prompts",
+        url: "/prompts",
+        icon: MessageSquareQuoteIcon,
+        children: [
+          { title: "Describe my style", url: "/prompts/describe-style", icon: PaletteIcon },
+        ],
       },
       { title: "Site Spotlight", url: "/site-spotlight", icon: SparklesIcon },
       { title: "User Likes", url: "/viewer-likes", icon: HeartIcon },

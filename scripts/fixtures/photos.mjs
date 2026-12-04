@@ -142,6 +142,8 @@ function combinedFiles(
     booklayouts: combinedFile("booklayouts", "BOOKLAYOUTS.json", booklayouts, branch),
     bio: combinedFile("bio", "ALLBIO.json", bio, branch),
     sets: combinedFile("sets", "SETS.json", sets, branch),
+    // No plugin has been switched off, so the switches' combined list is empty.
+    plugins: combinedFile("plugins", "PLUGINS.json", [], branch),
   };
 }
 

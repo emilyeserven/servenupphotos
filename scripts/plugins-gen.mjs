@@ -11,10 +11,15 @@
 //   package name resolves.
 // - apps/client-pipeline/src/constants/slots.gen.ts is the `SlotId` type: every `<Slot id="…" />`
 //   in the pipeline's pages, for plugins to name.
+// - apps/portfolio/src/utils/plugins.gen.ts imports the portfolio part of each plugin switched on
+//   in the pipeline (plugins/PLUGINS.json in the photo data; a plugin missing there is on), so a
+//   plugin that's off never reaches the site's bundle, and lists the plugins with portfolio pages,
+//   which the portfolio's `__root.tsx` turns away while they're off.
+// - apps/portfolio/package.json lists every portfolio part as a workspace dependency.
 //
 // plugins.gen.ts and slots.gen.ts are git-ignored and written again before anything reads them:
-// `node scripts/plugins-gen.mjs --lists` runs from the pipeline's vite.config.ts (dev, build,
-// `pnpm shot`), its typecheck and test scripts, the root typecheck, and `pnpm check`. The Go file
+// `node scripts/plugins-gen.mjs --lists` runs from the pipeline's and the portfolio's
+// vite.config.ts (dev, build, `pnpm shot`), their typecheck scripts, the pipeline's test script, the root typecheck, and `pnpm check`. The Go file
 // and package.json are committed, since `go build` and `pnpm install` need them first: run
 // `pnpm plugins:gen` after adding or removing a plugin part, and `pnpm check plugin-lists` fails
 // until they match (docs/generated-files.md).
@@ -33,6 +38,21 @@ const CLIENT_PLUGINS_FILE = "apps/client-pipeline/src/utils/plugins.gen.ts";
 
 /** The pipeline's package.json, whose dependencies list each plugin's client-pipeline part. */
 const CLIENT_PACKAGE_FILE = "apps/client-pipeline/package.json";
+
+/** Where the portfolio's plugin list is written. */
+const PORTFOLIO_PLUGINS_FILE = "apps/portfolio/src/utils/plugins.gen.ts";
+
+/** The portfolio's package.json, whose dependencies list each plugin's portfolio part. */
+const PORTFOLIO_PACKAGE_FILE = "apps/portfolio/package.json";
+
+/**
+ * The plugin switches committed with the photo data, and the local copy `pnpm photos:local` makes
+ * of them with the changes waiting for Commit, which wins when it's there.
+ */
+const SWITCHES_FILES = [
+  "apps/portfolio/src/data/plugins/PLUGINS.local.json",
+  "apps/portfolio/src/data/plugins/PLUGINS.json",
+];
 
 /** Where the pipeline's slot IDs are written. */
 const SLOTS_FILE = "apps/client-pipeline/src/constants/slots.gen.ts";
@@ -65,14 +85,33 @@ async function goPluginModules() {
   return mods.filter(Boolean);
 }
 
-/** Each plugin with a client-pipeline part, as [plugin ID, the part's package name] pairs. */
-async function clientPlugins() {
+/** Each plugin with a part for host (such as "client-pipeline"), as [plugin ID, the part's package name] pairs. */
+async function partPlugins(host) {
   const files = (await pluginIds())
-    .map((id) => [id, path.join(root, "plugins", id, "client-pipeline/package.json")])
+    .map((id) => [id, path.join(root, "plugins", id, host, "package.json")])
     .filter(([, file]) => existsSync(file));
   return Promise.all(
     files.map(async ([id, file]) => [id, JSON.parse(await readFile(file, "utf8")).name]),
   );
+}
+
+/**
+ * The IDs of the plugins switched off, from the first of SWITCHES_FILES that's there: each entry
+ * is `{ "id": "bio", "enabled": false }`. A plugin with no entry is on.
+ */
+async function switchedOff() {
+  const file = SWITCHES_FILES.map((f) => path.join(root, f)).find((f) => existsSync(f));
+  if (!file) return new Set();
+  try {
+    const entries = JSON.parse(await readFile(file, "utf8"));
+    return new Set(
+      (Array.isArray(entries) ? entries : [])
+        .filter((e) => e && e.enabled === false)
+        .map((e) => e.id),
+    );
+  } catch {
+    return new Set();
+  }
 }
 
 /** Every file under dir (from the repository root) ending in ext, from the root; none when dir is missing. */
@@ -110,11 +149,11 @@ function goSource(modules) {
   return `${head}package main\n\n// Each import runs that plugin's init function, which calls plugin.Register.\nimport (\n${imports})\n`;
 }
 
-/** The IDs of the plugins whose client-pipeline part has pages (src/routes/), sorted. */
-function pagePlugins(plugins) {
+/** The IDs of the plugins whose part for host has pages (src/routes/), sorted. */
+function pagePlugins(plugins, host = "client-pipeline") {
   return plugins
     .map(([id]) => id)
-    .filter((id) => existsSync(path.join(root, "plugins", id, "client-pipeline/src/routes")));
+    .filter((id) => existsSync(path.join(root, "plugins", id, host, "src/routes")));
 }
 
 /** The text of plugins.gen.ts for these [plugin ID, package name] pairs. */
@@ -132,14 +171,31 @@ function clientSource(plugins) {
 }
 
 /**
- * The pipeline's package.json with these plugin parts as its only `-client-pipeline` workspace
- * dependencies.
+ * The text of the portfolio's plugins.gen.ts for these [plugin ID, package name] pairs, importing
+ * only the plugins that aren't in off.
  */
-async function clientPackageSource(plugins) {
-  const pkg = JSON.parse(await readFile(path.join(root, CLIENT_PACKAGE_FILE), "utf8"));
-  const kept = Object.entries(pkg.dependencies ?? {}).filter(
-    ([name]) => !/^@servenup\/.+-client-pipeline$/.test(name),
-  );
+function portfolioSource(plugins, off) {
+  const on = plugins.filter(([id]) => !off.has(id));
+  const imports = on.map(([, name], i) => `import plugin${i} from "${name}";\n`);
+  const pages = pagePlugins(plugins, "portfolio").map((id) => `"${id}"`);
+  return [
+    "// Generated by scripts/plugins-gen.mjs (`pnpm plugins:gen`). Don't edit it by hand.\n",
+    'import type { PortfolioPluginManifest } from "#utils/plugin-manifest";\n',
+    ...imports,
+    "\n/** The portfolio part of each plugin switched on in the pipeline, which this build includes. */\n",
+    `export const portfolioPlugins: PortfolioPluginManifest[] = [${on.map((_, i) => `plugin${i}`).join(", ")}];\n\n`,
+    "/** The plugins with portfolio pages, each under `/<plugin ID>`, which `__root.tsx` turns away while it's off. */\n",
+    `export const pluginPages: readonly string[] = [${pages.join(", ")}];\n`,
+  ].join("");
+}
+
+/**
+ * The package.json at file with these plugin parts as its only `-<host>` workspace dependencies.
+ */
+async function packageSource(file, host, plugins) {
+  const pkg = JSON.parse(await readFile(path.join(root, file), "utf8"));
+  const own = new RegExp(`^@servenup/.+-${host}$`);
+  const kept = Object.entries(pkg.dependencies ?? {}).filter(([name]) => !own.test(name));
   const added = plugins.map(([, name]) => [name, "workspace:*"]);
   const sorted = [...kept, ...added].toSorted(([a], [b]) => a.localeCompare(b));
   return `${JSON.stringify({ ...pkg, dependencies: Object.fromEntries(sorted) }, null, 2)}\n`;
@@ -156,17 +212,20 @@ function slotsSource(ids) {
 }
 
 /** The generated files that are git-ignored, written again before each use. */
-export const IGNORED_FILES = [CLIENT_PLUGINS_FILE, SLOTS_FILE];
+export const IGNORED_FILES = [CLIENT_PLUGINS_FILE, SLOTS_FILE, PORTFOLIO_PLUGINS_FILE];
 
 /** Each generated file, from the repository root, with the text it should have. */
 export async function generatedFiles() {
   const slots = [...new Set((await slotUses()).map(([, id]) => id))].toSorted();
-  const plugins = await clientPlugins();
+  const plugins = await partPlugins("client-pipeline");
+  const portfolio = await partPlugins("portfolio");
   return [
     [GO_PLUGINS_FILE, goSource(await goPluginModules())],
     [CLIENT_PLUGINS_FILE, clientSource(plugins)],
-    [CLIENT_PACKAGE_FILE, await clientPackageSource(plugins)],
+    [CLIENT_PACKAGE_FILE, await packageSource(CLIENT_PACKAGE_FILE, "client-pipeline", plugins)],
     [SLOTS_FILE, slotsSource(slots)],
+    [PORTFOLIO_PLUGINS_FILE, portfolioSource(portfolio, await switchedOff())],
+    [PORTFOLIO_PACKAGE_FILE, await packageSource(PORTFOLIO_PACKAGE_FILE, "portfolio", portfolio)],
   ];
 }
 

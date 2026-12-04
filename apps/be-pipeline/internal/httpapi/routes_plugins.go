@@ -6,6 +6,6 @@ import "net/http"
 // and switching one on or off, and then every plugin's own routes.
 func registerPluginRoutes(mux *http.ServeMux, d routeDeps) {
 	mux.HandleFunc("GET /plugins", handlePlugins(d.store, d.plugins))
-	mux.HandleFunc("PUT /plugins/{id}", handleSwitchPlugin(d.store, d.plugins))
+	mux.HandleFunc("PUT /plugins/{id}", handleSwitchPlugin(d.store, d.gh, d.plugins))
 	addPluginRoutes(mux, d)
 }

@@ -1,17 +1,11 @@
 import { useMemo, useState } from "react";
-import { MarkdownField } from "#components/album-layout/markdown-field";
-import { BIO_PHOTO_DRAG_TYPE, type BioPhotoActions, BioPhotos } from "#components/bio/bio-photos";
-import { PortraitUpload } from "#components/bio/portrait-upload";
-import { PhotoDrawerToggle } from "#components/instagram-picker/photo-drawer";
-import { PhotoDrawerPanel } from "#components/photo-drawer-panel";
-import { DecidedPhotoFiles } from "#components/photo-files";
-import { QueryResult } from "#components/query-result";
-import { SaveState } from "#components/save-state";
-import { SectionTitle } from "#components/section-title";
-import { useDelayedDraft } from "#hooks/use-delayed-draft";
 import { bioFile, saveBioMutation } from "#queries/bio";
-import type { SocialPhoto } from "#queries/publish";
-import { useCombinedData } from "#stores/combined-data";
+import {
+  BIO_PHOTO_DRAG_TYPE,
+  type BioPhotoActions,
+  BioPhotos,
+} from "#routes/bio/-components/BioPhotos";
+import { PortraitUpload } from "#routes/bio/-components/PortraitUpload";
 import {
   type Bio,
   addPortrait,
@@ -21,7 +15,17 @@ import {
   setPortraitAlt,
   setText,
   sitePhotosIn,
-} from "#utils/bio";
+} from "#routes/bio/-utils/bio";
+import { MarkdownField } from "@servenup/client-pipeline/src/components/album-layout/markdown-field";
+import { PhotoDrawerToggle } from "@servenup/client-pipeline/src/components/instagram-picker/photo-drawer";
+import { PhotoDrawerPanel } from "@servenup/client-pipeline/src/components/photo-drawer-panel";
+import { DecidedPhotoFiles } from "@servenup/client-pipeline/src/components/photo-files";
+import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
+import { SaveState } from "@servenup/client-pipeline/src/components/save-state";
+import { SectionTitle } from "@servenup/client-pipeline/src/components/section-title";
+import { useDelayedDraft } from "@servenup/client-pipeline/src/hooks/use-delayed-draft";
+import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
+import { useCombinedData } from "@servenup/client-pipeline/src/stores/combined-data";
 
 /** What the photo drawer says beside the bio. */
 const BIO_DRAWER_WORDS = {
