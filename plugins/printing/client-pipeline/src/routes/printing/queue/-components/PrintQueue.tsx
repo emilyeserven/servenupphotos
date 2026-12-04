@@ -1,6 +1,6 @@
-import { PrintSizePicker } from "#routes/printing/-components/print-size-picker";
-import { MinPpiField } from "#routes/printing/queue/-components/min-ppi-field";
-import { QueueCard } from "#routes/printing/queue/-components/queue-card";
+import { PrintSizePicker } from "#routes/printing/-components/PrintSizePicker";
+import { MinPpiField } from "#routes/printing/queue/-components/MinPpiField";
+import { QueueCard } from "#routes/printing/queue/-components/QueueCard";
 import { queuePhotos } from "#routes/printing/queue/-utils/queue-photos";
 import { printQueueAlbum } from "#stores/printing";
 import { bookAlbums } from "@servenup/client-pipeline/src/components/photo-book/album-photos";

@@ -1,6 +1,6 @@
-import { QueueForm } from "#components/queue-form";
-import { QueueTabPanel, QueueTabTrigger } from "#components/queue-tab";
-import { PostToInstagramSettingsCard } from "#components/settings-card";
+import { PostToInstagramSettingsCard } from "#components/PostToInstagramSettingsCard";
+import { QueueForm } from "#components/QueueForm";
+import { QueueTabPanel, QueueTabTrigger } from "#components/QueueTab";
 import type { PluginManifest } from "@servenup/client-pipeline/src/utils/plugin-manifest";
 
 /**
