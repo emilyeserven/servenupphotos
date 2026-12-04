@@ -5,6 +5,7 @@ import { QuickEditButton } from "@/components/quick-edit-button";
 import { SidebarCollapseButton } from "@/components/sidebar-collapse-button";
 import { navGroups } from "@/components/sidebar/nav-groups";
 import { NavItem } from "@/components/sidebar/nav-item";
+import { Slot } from "@/components/slot";
 import { ThemeButton } from "@/components/theme-button";
 import {
   Sidebar,
@@ -67,6 +68,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
             </SidebarMenu>
           </SidebarGroup>
         ))}
+        <Slot id="sidebar.nav-end" />
       </SidebarContent>
       <SidebarFooter>
         <ThemeButton />
