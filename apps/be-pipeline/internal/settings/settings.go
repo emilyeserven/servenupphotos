@@ -50,6 +50,10 @@ type Settings struct {
 	R2        R2        `json:"r2"`
 	GitHub    GitHub    `json:"github"`
 	Instagram Instagram `json:"instagram"`
+	// Plugins is each plugin's switch on the Plugins settings page, by
+	// plugin ID. A plugin missing here has never been switched, so it's on
+	// only if it's on by default.
+	Plugins map[string]bool `json:"plugins,omitempty"`
 }
 
 // SecretStatus is the only view of a secret that ever leaves the store.
@@ -243,6 +247,33 @@ func (s *Store) RefreshInstagramToken(old, refreshed string, at time.Time) error
 	}
 	cur.Instagram = Instagram{Token: refreshed, TokenSavedAt: at.UTC().Format(time.RFC3339)}
 	return s.save(cur)
+}
+
+// PluginOn reports whether the plugin with this ID is switched on, or
+// byDefault when its switch has never been flipped.
+func (s *Store) PluginOn(id string, byDefault bool) (bool, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	cur, err := s.load()
+	if err != nil {
+		return false, err
+	}
+	on, ok := cur.Plugins[id]
+	if !ok {
+		return byDefault, nil
+	}
+	return on, nil
+}
+
+// SetPlugin flips the switch of the plugin with this ID.
+func (s *Store) SetPlugin(id string, on bool) error {
+	_, err := s.update(func(cur *Settings) {
+		if cur.Plugins == nil {
+			cur.Plugins = map[string]bool{}
+		}
+		cur.Plugins[id] = on
+	})
+	return err
 }
 
 func (s *Store) update(apply func(*Settings)) (Public, error) {

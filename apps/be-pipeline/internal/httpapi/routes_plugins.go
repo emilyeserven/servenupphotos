@@ -1,0 +1,11 @@
+package httpapi
+
+import "net/http"
+
+// registerPluginRoutes adds the Plugins settings routes, listing the plugins
+// and switching one on or off, and then every plugin's own routes.
+func registerPluginRoutes(mux *http.ServeMux, d routeDeps) {
+	mux.HandleFunc("GET /plugins", handlePlugins(d.store, d.plugins))
+	mux.HandleFunc("PUT /plugins/{id}", handleSwitchPlugin(d.store, d.plugins))
+	addPluginRoutes(mux, d)
+}

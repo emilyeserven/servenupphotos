@@ -60,6 +60,9 @@ func main() {
 	// came while the backend was off.
 	go pipeline.RunInstagram(ctx)
 
+	// Start each plugin's background work; each checks its own switch.
+	go pipeline.RunPlugins(ctx)
+
 	<-ctx.Done()
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
