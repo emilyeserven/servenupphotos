@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import tailwindcss from "@tailwindcss/vite";
@@ -5,6 +6,16 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import { physical, rootRoute } from "@tanstack/virtual-file-routes";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+
+// The plugin and slot lists (src/utils/plugins.gen.ts, src/constants/slots.gen.ts) are git-ignored,
+// so they're written here before Vite reads them (docs/generated-files.md).
+execFileSync(
+  process.execPath,
+  [path.resolve(import.meta.dirname, "../../scripts/plugins-gen.mjs"), "--lists"],
+  {
+    stdio: "inherit",
+  },
+);
 
 /** The pipeline's own pages, which the router plugin reads. */
 const ROUTES = path.resolve(import.meta.dirname, "src/routes");

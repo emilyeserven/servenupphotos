@@ -8,7 +8,6 @@ import {
   topOverall,
 } from "#utils/lightroom-next-up";
 import { SectionTitle } from "@servenup/client-pipeline/src/components/section-title";
-import { Segmented } from "@servenup/client-pipeline/src/components/segmented";
 import {
   Card,
   CardContent,
@@ -17,6 +16,7 @@ import {
   CardTitle,
 } from "@servenup/client-pipeline/src/components/ui/card";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { Segmented } from "@servenup/shared/components/Segmented";
 
 const CONNECTIONS: { value: LightroomConnection; label: string }[] = [
   { value: "online", label: "Online" },

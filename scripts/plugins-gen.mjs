@@ -12,8 +12,12 @@
 // - apps/client-pipeline/src/constants/slots.gen.ts is the `SlotId` type: every `<Slot id="…" />`
 //   in the pipeline's pages, for plugins to name.
 //
-// Run it with `pnpm plugins:gen` after adding or removing a plugin part or a slot;
-// `pnpm check plugin-lists` fails until the files match.
+// plugins.gen.ts and slots.gen.ts are git-ignored and written again before anything reads them:
+// `node scripts/plugins-gen.mjs --lists` runs from the pipeline's vite.config.ts (dev, build,
+// `pnpm shot`), its typecheck and test scripts, the root typecheck, and `pnpm check`. The Go file
+// and package.json are committed, since `go build` and `pnpm install` need them first: run
+// `pnpm plugins:gen` after adding or removing a plugin part, and `pnpm check plugin-lists` fails
+// until they match (docs/generated-files.md).
 import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -151,6 +155,9 @@ function slotsSource(ids) {
   ].join("");
 }
 
+/** The generated files that are git-ignored, written again before each use. */
+export const IGNORED_FILES = [CLIENT_PLUGINS_FILE, SLOTS_FILE];
+
 /** Each generated file, from the repository root, with the text it should have. */
 export async function generatedFiles() {
   const slots = [...new Set((await slotUses()).map(([, id]) => id))].toSorted();
@@ -164,10 +171,19 @@ export async function generatedFiles() {
 }
 
 // Writes the files when run, not when the check imports this module.
+// With --lists, only the git-ignored files.
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const lists = process.argv.includes("--lists");
   for (const [file, text] of await generatedFiles()) {
+    if (lists && !IGNORED_FILES.includes(file)) continue;
+    if (
+      lists &&
+      existsSync(path.join(root, file)) &&
+      (await readFile(path.join(root, file), "utf8")) === text
+    )
+      continue;
     await mkdir(path.dirname(path.join(root, file)), { recursive: true });
     await writeFile(path.join(root, file), text);
-    console.log(`Wrote ${file}.`);
+    if (!lists) console.log(`Wrote ${file}.`);
   }
 }

@@ -72,8 +72,8 @@
     "dev": "vite",
     "build": "vite build --logLevel warn",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "node --import ../../scripts/test-aliases-register.mjs --test --test-reporter=dot src/utils/*.test.ts src/queries/*.test.ts src/stores/*.test.ts"
+    "typecheck": "node ../../scripts/plugins-gen.mjs --lists && tsc --noEmit -p tsconfig.json",
+    "test": "node ../../scripts/plugins-gen.mjs --lists && node --import ../../scripts/test-aliases-register.mjs --test --test-reporter=dot src/utils/*.test.ts src/queries/*.test.ts src/stores/*.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "catalog:",
