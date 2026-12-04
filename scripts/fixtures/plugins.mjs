@@ -1,15 +1,21 @@
 // Sample answers for the routes in routes_plugins.go: the plugins compiled into the backend and
-// their switches. No plugin exists yet, so the list is empty; a plugin's own routes get their
-// fixtures from the plugin.
+// their switches.
+
+/** The Post Directly to Instagram plugin, switched on, as GET /api/plugins lists it. */
+const POST_TO_INSTAGRAM = {
+  id: "post-to-instagram",
+  name: "Post Directly to Instagram",
+  description:
+    "Queues planned posts and posts them to Instagram at their time, with the token saved here.",
+  enabled: true,
+};
 
 /** The sample answers for the plugins routes, keyed "METHOD /api/path". */
 export function pluginsFixtures() {
   return {
-    "GET /api/plugins": { plugins: [] },
-    "PUT /api/plugins/demo": ({ body }) => ({
-      id: "demo",
-      name: "Demo",
-      description: "A plugin that only exists in screenshots.",
+    "GET /api/plugins": { plugins: [POST_TO_INSTAGRAM] },
+    "PUT /api/plugins/post-to-instagram": ({ body }) => ({
+      ...POST_TO_INSTAGRAM,
       enabled: Boolean(body?.enabled),
     }),
   };

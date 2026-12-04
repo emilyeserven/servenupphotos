@@ -1,7 +1,8 @@
-package instagram
+package posttoinstagram
 
 import (
 	"errors"
+	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
@@ -9,8 +10,6 @@ import (
 	"sync"
 	"testing"
 	"time"
-
-	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 )
 
 // fakeInstagram answers the Instagram API's calls, keeping each one's path
@@ -62,15 +61,16 @@ func (f *fakeInstagram) start(t *testing.T) *Client {
 
 var now = time.Date(2026, 12, 3, 15, 0, 0, 0, time.UTC)
 
-func newScheduler(t *testing.T, f *fakeInstagram, token string) (*Scheduler, *settings.Store) {
+func newScheduler(t *testing.T, f *fakeInstagram, token string) (*Scheduler, Tokens) {
 	t.Helper()
 	dir := t.TempDir()
-	store := settings.NewStore(filepath.Join(dir, "settings.json"))
-	if _, err := store.UpdateInstagram(settings.InstagramUpdate{Token: &token}); err != nil {
+	store := Tokens{Settings: &memSettings{}}
+	if _, err := store.Set(token, time.Now()); err != nil {
 		t.Fatal(err)
 	}
 	return &Scheduler{
-		Queue:  NewQueue(filepath.Join(dir, "instagram-queue.json")),
+		Queue:  NewQueue(filepath.Join(dir, "queue.json")),
+		Log:    slog.New(slog.DiscardHandler),
 		Tokens: store,
 		API:    f.start(t),
 		Now:    func() time.Time { return now },
@@ -167,12 +167,12 @@ func TestRefreshTokenOnceItsAWeekOld(t *testing.T) {
 	s, store := newScheduler(t, f, "old-token-1234567890")
 	// Just saved: too new to refresh.
 	s.refreshToken(t.Context())
-	if cfg, _ := store.Instagram(); cfg.Token != "old-token-1234567890" {
+	if cfg, _ := store.Get(); cfg.Token != "old-token-1234567890" {
 		t.Fatalf("token = %q, want it kept while new", cfg.Token)
 	}
 	s.Now = func() time.Time { return time.Now().Add(8 * 24 * time.Hour) }
 	s.refreshToken(t.Context())
-	if cfg, _ := store.Instagram(); cfg.Token != "fresh-token" {
+	if cfg, _ := store.Get(); cfg.Token != "fresh-token" {
 		t.Errorf("token = %q, want the refreshed one", cfg.Token)
 	}
 }

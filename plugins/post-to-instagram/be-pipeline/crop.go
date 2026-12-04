@@ -1,9 +1,9 @@
-package instagram
+package posttoinstagram
 
 import (
 	"math"
 
-	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/versions"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
 // The shapes Instagram's API takes for a feed photo, width over height: from
@@ -62,10 +62,10 @@ func (c Crop) Target(w, h int) float64 {
 // Area is the part of a w×h photo c keeps, as fractions of its width and
 // height, and the size in pixels the part is scaled to: its own size, or
 // MaxWidth wide when it's wider.
-func (c Crop) Area(w, h int) (part versions.Part, outW, outH int) {
+func (c Crop) Area(w, h int) plugin.Cut {
 	target := c.Target(w, h)
 	own := float64(w) / float64(h)
-	part = versions.Part{Width: 1, Height: 1}
+	part := plugin.Cut{Width: 1, Height: 1}
 	switch {
 	case own > target:
 		part.Width = target / own
@@ -74,7 +74,7 @@ func (c Crop) Area(w, h int) (part versions.Part, outW, outH int) {
 		part.Height = own / target
 		part.Y = c.Position * (1 - part.Height)
 	}
-	outW = min(int(math.Round(part.Width*float64(w))), MaxWidth)
-	outH = int(math.Round(float64(outW) / target))
-	return part, outW, outH
+	part.OutWidth = min(int(math.Round(part.Width*float64(w))), MaxWidth)
+	part.OutHeight = int(math.Round(float64(part.OutWidth) / target))
+	return part
 }

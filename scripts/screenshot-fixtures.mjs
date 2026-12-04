@@ -16,13 +16,13 @@ import { captionsFixtures } from "./fixtures/captions.mjs";
 import { dataFixtures } from "./fixtures/data.mjs";
 import { graphsFixtures } from "./fixtures/graphs.mjs";
 import { inflightFixtures } from "./fixtures/inflight.mjs";
-import { instagramFixtures } from "./fixtures/instagram.mjs";
 import { likesFixtures } from "./fixtures/likes.mjs";
 import { metainfoFixtures } from "./fixtures/metainfo.mjs";
 import { organizeFixtures } from "./fixtures/organize.mjs";
 import { photosFixtures } from "./fixtures/photos.mjs";
 import { placesFixtures } from "./fixtures/places.mjs";
 import { pluginsFixtures } from "./fixtures/plugins.mjs";
+import { postToInstagramFixtures } from "./fixtures/post-to-instagram.mjs";
 import { publishFixtures } from "./fixtures/publish.mjs";
 import { routerFixtures } from "./fixtures/router.mjs";
 import { settingsFixtures } from "./fixtures/settings.mjs";
@@ -51,13 +51,13 @@ export function defaultFixtures() {
     dataFixtures(),
     graphsFixtures(),
     inflightFixtures(),
-    instagramFixtures(),
     likesFixtures(),
     metainfoFixtures(),
     organizeFixtures(),
     photosFixtures(),
     placesFixtures(),
     pluginsFixtures(),
+    postToInstagramFixtures(),
     publishFixtures(),
     routerFixtures(),
     settingsFixtures(),

@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
-import type { InstagramCrop } from "@/queries/instagram";
-import { cropPreview, cutSide, ratioOptions } from "@/utils/instagram-queue";
+import type { InstagramCrop } from "../queries/queue";
+import { cropPreview, cutSide, ratioOptions } from "../utils/queue";
 
 interface CropPickerProps {
   /** The photo to crop: its Medium version and its size in pixels. */

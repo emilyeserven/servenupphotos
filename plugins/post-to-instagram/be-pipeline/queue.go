@@ -1,4 +1,4 @@
-package instagram
+package posttoinstagram
 
 import (
 	"encoding/json"
@@ -10,6 +10,8 @@ import (
 	"sort"
 	"sync"
 	"time"
+
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
 // Where a queued post stands.
@@ -25,15 +27,9 @@ const (
 	StatusFailed = "failed"
 )
 
-// Image is the JPEG cut for Instagram, in R2.
-type Image struct {
-	// URL is its public link, which Instagram downloads it from.
-	URL string `json:"url"`
-	// Key is its object key in the bucket.
-	Key    string `json:"key"`
-	Width  int    `json:"width"`
-	Height int    `json:"height"`
-}
+// Image is the JPEG cut for Instagram, in R2, which Instagram downloads
+// from its URL.
+type Image = plugin.Image
 
 // Item is one post in the queue.
 type Item struct {

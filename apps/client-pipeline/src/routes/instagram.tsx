@@ -5,14 +5,17 @@ import { Page } from "@/components/page";
 import { QueryResult } from "@/components/query-result";
 import { settingsQuery } from "@/queries/settings";
 
-/** The Instagram page's search: which tab is open, left out for the Calendar. */
+/**
+ * The Instagram page's search: which tab is open, left out for the Calendar. Besides `feed`, a
+ * plugin's tab, such as `queue`, can be open.
+ */
 interface InstagramSearch {
-  tab?: "feed" | "queue";
+  tab?: string;
 }
 
 export const Route = createFileRoute("/instagram")({
   validateSearch: (search: Record<string, unknown>): InstagramSearch =>
-    search.tab === "feed" || search.tab === "queue" ? { tab: search.tab } : {},
+    typeof search.tab === "string" && search.tab !== "calendar" ? { tab: search.tab } : {},
   component: InstagramPage,
 });
 

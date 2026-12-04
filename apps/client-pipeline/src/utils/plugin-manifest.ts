@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import type { SlotId } from "@/constants/slots.gen";
+import type { PropsOf } from "@/utils/slot-props";
 
 /**
  * What a plugin's client-pipeline part adds to the pipeline, exported as the default of its
@@ -11,9 +12,9 @@ export interface PluginManifest {
   id: string;
   /**
    * The components the plugin adds to each slot, in order. A slot is a place in the pipeline's
-   * pages marked `<Slot id="…" />`; `SlotId` lists them all.
+   * pages marked `<Slot id="…" />`; `SlotId` lists them all, and `SlotProps` what each passes.
    */
-  slots?: Partial<Record<SlotId, ComponentType[]>>;
+  slots?: { [K in SlotId]?: ComponentType<PropsOf<K>>[] };
 }
 
 /** Loads one plugin's manifest, as the generated plugin list names it. */

@@ -63,21 +63,26 @@ export interface QueueInstagramPostBody {
 export const instagramQueueQuery = queryOptions({
   queryKey: ["instagram-queue"],
   queryFn: () =>
-    requestJson<{ posts: QueuedInstagramPost[] }>("/api/instagram/queue").then((r) => r.posts),
+    requestJson<{ posts: QueuedInstagramPost[] }>("/api/post-to-instagram/queue").then(
+      (r) => r.posts,
+    ),
   refetchInterval: 60_000,
 });
 
 /** Cuts the photo for Instagram and queues the post, or replaces the queued post with id. */
 export function queueInstagramPost(id: string, body: QueueInstagramPostBody) {
-  return put<QueuedInstagramPost>(`/api/instagram/queue/${encodeURIComponent(id)}`, body);
+  return put<QueuedInstagramPost>(`/api/post-to-instagram/queue/${encodeURIComponent(id)}`, body);
 }
 
 /** Takes a post off the Instagram queue. */
 export function deleteInstagramPost(id: string) {
-  return del<{ deleted: boolean }>(`/api/instagram/queue/${encodeURIComponent(id)}`);
+  return del<{ deleted: boolean }>(`/api/post-to-instagram/queue/${encodeURIComponent(id)}`);
 }
 
 /** Posts a queued post now, whatever its time; it comes back posted, or failed with its error. */
 export function publishInstagramPost(id: string) {
-  return post<QueuedInstagramPost>(`/api/instagram/queue/${encodeURIComponent(id)}/publish`, {});
+  return post<QueuedInstagramPost>(
+    `/api/post-to-instagram/queue/${encodeURIComponent(id)}/publish`,
+    {},
+  );
 }

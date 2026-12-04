@@ -3,7 +3,9 @@
 services:
   be-pipeline:
     build:
-      context: ./apps/be-pipeline
+      # The repository root, so the build sees go.work and the plugins' Go parts.
+      context: .
+      dockerfile: apps/be-pipeline/Dockerfile
     env_file:
       - path: .env
         required: false

@@ -6,7 +6,7 @@ The R2 secret access key and the GitHub token are **write-only**: `GET /settings
 
 > **Frontend analogy:** it works like the "Change password" field on an account page. You can set a new password, but the site never shows you the current one. The real value exists only on the backend.
 
-The **Instagram** card holds the access token the [Instagram queue](publish/instagram-queue.md) posts with, write-only like the others (`PUT /settings/instagram`); **Test connection** asks Instagram which account it's for. Saving a new token records when (`tokenSavedAt`), so the backend can refresh it a week later.
+Plugins add their own cards through the `settings.cards` slot, under the host's own: **Post Directly to Instagram** holds the access token the [Instagram queue](post-to-instagram.md) posts with, write-only like the others (`PUT /api/post-to-instagram/settings`); **Test connection** asks Instagram which account it's for. Saving a new token records when (`tokenSavedAt`), so the backend can refresh it a week later. A plugin's card is a `SettingsCard` with its own `save` (`components/settings/sections.tsx`).
 
 The GitHub card also has **Keep untitled photos as drafts**, on by default, saved as `includeUntitled: false`; leaving `includeUntitled` out of a `PUT /settings/github` body keeps it. See [Drafts](drafts.md).
 

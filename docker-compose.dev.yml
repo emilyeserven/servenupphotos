@@ -6,7 +6,9 @@ name: servenupphotos-dev
 services:
   be-pipeline:
     build:
-      context: ./apps/be-pipeline
+      # The repository root, so the build sees go.work and the plugins' Go parts.
+      context: .
+      dockerfile: apps/be-pipeline/Dockerfile
       target: dev
     env_file:
       - path: .env
@@ -23,12 +25,19 @@ services:
       watch:
         - action: sync+restart
           path: ./apps/be-pipeline
-          target: /src
+          target: /src/apps/be-pipeline
           ignore:
             - bin/
             - data/
+        - action: sync+restart
+          path: ./plugins
+          target: /src/plugins
+          ignore:
+            - "**/node_modules/"
         - action: rebuild
           path: ./apps/be-pipeline/go.mod
+        - action: rebuild
+          path: ./go.work
 
   bff-pipeline:
     build:

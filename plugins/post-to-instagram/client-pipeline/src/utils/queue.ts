@@ -1,7 +1,7 @@
-import type { InstagramCrop, InstagramRatio, QueuedInstagramPost } from "@/queries/instagram";
 import type { PostedPhotoFile } from "@/utils/social-post-days";
 import { type SocialPost, savedSocialPosts, socialPostsToSave } from "@/utils/social-posts";
 import { isObject, textOf } from "@shared/utils/values";
+import type { InstagramCrop, InstagramRatio, QueuedInstagramPost } from "../queries/queue";
 
 /** The tallest shape Instagram's API takes for a feed photo, width over height: 4:5. */
 const TALLEST = 4 / 5;
@@ -94,14 +94,6 @@ export function linksToSave(
     );
     return [{ path: file.path, value }];
   });
-}
-
-/** The caption with each hashtag it doesn't already have added on a line of its own at the end. */
-export function withHashtags(caption: string, hashtags: readonly string[]): string {
-  const has = new Set(caption.match(/#[\p{L}\p{N}_]+/gu)?.map((tag) => tag.slice(1).toLowerCase()));
-  const missing = hashtags.filter((tag) => !has.has(tag.toLowerCase()));
-  if (missing.length === 0) return caption;
-  return `${caption.trimEnd()}\n\n${missing.map((tag) => `#${tag}`).join(" ")}`;
 }
 
 /** What a photo needs from its JSON to be queued: its original in R2, a version to preview and its size. */

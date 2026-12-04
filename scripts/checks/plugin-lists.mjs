@@ -3,21 +3,19 @@
 // `<Slot id>` is used once, that no be-pipeline Go file but plugins_gen.go imports a plugin, and
 // that no plugin's Go part imports another plugin. Exits 1 and lists each problem.
 import { existsSync } from "node:fs";
-import { readdir, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { GO_PLUGINS_FILE, generatedFiles, root, slotUses } from "../plugins-gen.mjs";
+import {
+  GO_PLUGINS_FILE,
+  filesUnder,
+  generatedFiles,
+  matchesIn,
+  root,
+  slotUses,
+} from "../plugins-gen.mjs";
 
 /** The part of a Go import path that names a plugin, such as `/plugins/instagram/`. */
 const PLUGIN_IMPORT = /"[^"]*\/servenupphotos\/plugins\/([a-z0-9-]+)\/[^"]*"/g;
-
-/** Every .go file under dir, from the repository root. */
-async function goFiles(dir) {
-  if (!existsSync(path.join(root, dir))) return [];
-  const entries = await readdir(path.join(root, dir), { recursive: true, withFileTypes: true });
-  return entries
-    .filter((e) => e.isFile() && e.name.endsWith(".go"))
-    .map((e) => path.relative(root, path.join(e.parentPath, e.name)));
-}
 
 /** The problem with one Go file importing the plugin `id`, or "" when it may. */
 function importProblem(file, id) {
@@ -30,16 +28,12 @@ function importProblem(file, id) {
 
 /** Problems with Go files importing plugins they may not. */
 async function importProblems() {
-  const files = [...(await goFiles("apps/be-pipeline")), ...(await goFiles("plugins"))].filter(
-    (f) => f !== GO_PLUGINS_FILE,
-  );
-  const found = await Promise.all(
-    files.map(async (file) => {
-      const text = await readFile(path.join(root, file), "utf8");
-      return [...text.matchAll(PLUGIN_IMPORT)].map((m) => importProblem(file, m[1]));
-    }),
-  );
-  return found.flat().filter(Boolean);
+  const files = [
+    ...(await filesUnder("apps/be-pipeline", ".go")),
+    ...(await filesUnder("plugins", ".go")),
+  ].filter((f) => f !== GO_PLUGINS_FILE);
+  const imports = await matchesIn(files, PLUGIN_IMPORT);
+  return imports.map(([file, id]) => importProblem(file, id)).filter(Boolean);
 }
 
 /** Problems with generated files that don't match what `pnpm plugins:gen` would write. */

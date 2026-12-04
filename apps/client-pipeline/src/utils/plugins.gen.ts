@@ -2,4 +2,6 @@
 import type { PluginLoader } from "@/utils/plugin-manifest";
 
 /** Loads each plugin's client-pipeline part by plugin ID; `<Slot>` calls one only while it's switched on. */
-export const pluginLoaders: Record<string, PluginLoader> = {};
+export const pluginLoaders: Record<string, PluginLoader> = {
+  "post-to-instagram": () => import("../../../../plugins/post-to-instagram/client-pipeline/src/index"),
+};

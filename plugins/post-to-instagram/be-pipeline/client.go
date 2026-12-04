@@ -1,4 +1,4 @@
-// Package instagram posts photos to Instagram with the Instagram API with
+// Package posttoinstagram is the Post Directly to Instagram plugin. It posts photos to Instagram with the Instagram API with
 // Instagram Login, and keeps the queue of posts waiting for their time.
 //
 // Instagram's API can only post right away: it has no "post at" time. So the
@@ -8,7 +8,7 @@
 // > Frontend analogy: the queue is a to-do list in a JSON file and Run is a
 // setInterval that works through it, so posts only go out while the backend
 // runs.
-package instagram
+package posttoinstagram
 
 import (
 	"context"

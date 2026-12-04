@@ -63,6 +63,7 @@ A plugin adds to a host's UI only through slots. A slot is a place in the host's
 - A plugin's client part exports its manifest (`PluginManifest` from the host's `src/utils/plugin-manifest.ts`) as the default of `src/index.ts`, and contributes to slots by ID: `slots: { "gallery.toolbar": [InstagramButton] }`. The keys are typed `SlotId`, so `pnpm check` fails on a slot that doesn't exist.
 - `<Slot>` (`src/components/slot.tsx`) draws the components of every switched-on plugin that contributes to it, plugin by plugin in ID order and in each plugin's own order, each inside its own error boundary so a failing plugin can't break the page. A plugin's `src/index.ts` is its lazy chunk: it's loaded the first time a slot needs it while the plugin is on, so keep heavy code behind `lazy()` or in its routes. A slot with no contributions draws nothing.
 - To give plugins a new place, add a `<Slot id>` in the host; never import a plugin component into a host page.
+- A slot that hands its components something lists it in the host's `src/utils/slot-props.ts` (`SlotProps`), and the host passes those props beside the ID: `<Slot id="instagram-planned.photo" planned={planned} … />`. Keep them few and plain: data and callbacks, never the host's own state hooks.
 - `portfolio` and `client-pipeline` each have their own slots and their own `slots.gen.ts`. A plugin part imports the `SlotId` of the host it belongs to.
 
 ## Go folders
@@ -94,8 +95,8 @@ If code a host needs is in a plugin, the code belongs in `shared/` (or in the ho
 ## Adding a plugin
 
 - [ ] Create `plugins/<plugin-name>/` with only the parts the feature needs, each with the `src/` folders above (or the Go layout).
-- [ ] TypeScript parts: a `package.json` named `@servenup/<plugin-name>-<part>`. The workspace already includes `plugins/*/*`.
-- [ ] Go part: `go.mod`, `plugin.go` registering the plugin, a line in `go.work`, and `pnpm plugins:gen`.
+- [ ] TypeScript parts: a `package.json` named `@servenup/<plugin-name>-<part>` listing the packages it imports (from the `catalog:`) and a `test` script like the host's, and a `tsconfig.json` that extends the host's (`../../../apps/<part>/tsconfig.json`), so `@/` is the host's `src/`. The part's own files import each other by relative path. The client part's entry is `src/index.ts`, exporting its `PluginManifest` as default. The workspace already includes `plugins/*/*`.
+- [ ] Go part: `go.mod` (module `github.com/emilyeserven/servenupphotos/plugins/<plugin-name>/be-pipeline`, package named for the plugin without hyphens), `plugin.go` registering the plugin, a line in `go.work`, and `pnpm plugins:gen`. Its routes start with `/<plugin-name>/`, their fixtures go in `scripts/fixtures/<plugin-name>.mjs`, and settings it needs live in `Services.Settings`, not the host's settings struct.
 - [ ] Add the plugin's UI through its manifest's `slots`. If no slot fits, add a `<Slot id>` to the host in the same pull request.
 - [ ] Regenerate the hosts' plugin lists, then run `pnpm check` and `go test ./...` from `apps/be-pipeline`.
 - [ ] Add `docs/<plugin-name>.md` (`.claude/rules/docs.md`), and add the plugin's screenshot fixtures.

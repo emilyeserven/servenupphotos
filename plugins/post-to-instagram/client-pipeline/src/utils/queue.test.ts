@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { QueuedInstagramPost } from "@/queries/instagram";
+import type { PostedPhotoFile } from "@/utils/social-post-days";
+import type { QueuedInstagramPost } from "../queries/queue";
 import {
   canPublish,
   cropPreview,
@@ -11,9 +12,7 @@ import {
   queueSource,
   shownTime,
   targetRatio,
-  withHashtags,
-} from "@/utils/instagram-queue";
-import type { PostedPhotoFile } from "@/utils/social-post-days";
+} from "./queue";
 
 test("a 3:4 portrait is cut to 4:5 along its height", () => {
   const crop = { ratio: "fit" as const, position: 0.25 };
@@ -84,11 +83,6 @@ test("nothing is saved before it's posted, or when the post has its link", () =>
   assert.deepEqual(linksToSave([queued("queued")], [file([scheduled])]), []);
   const linked = { ...scheduled, url: "https://www.instagram.com/p/abc/" };
   assert.deepEqual(linksToSave([queued("posted")], [file([linked])]), []);
-});
-
-test("hashtags the caption doesn't have go on the end", () => {
-  assert.equal(withHashtags("Late light. #nyc", ["NYC", "street"]), "Late light. #nyc\n\n#street");
-  assert.equal(withHashtags("Late light.", []), "Late light.");
 });
 
 test("a photo with its original and size can be queued once there's a token and a day", () => {

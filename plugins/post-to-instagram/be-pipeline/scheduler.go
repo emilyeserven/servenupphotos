@@ -1,11 +1,9 @@
-package instagram
+package posttoinstagram
 
 import (
 	"context"
 	"log/slog"
 	"time"
-
-	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 )
 
 // tokenRefreshAge is how old a token gets before the scheduler refreshes
@@ -20,18 +18,13 @@ const postTimeout = 2 * time.Minute
 // PostTimeout is how long Post may take, for the HTTP route that calls it.
 const PostTimeout = postTimeout
 
-// Tokens is where the scheduler reads the Instagram token and saves a
-// refreshed one: the settings store.
-type Tokens interface {
-	Instagram() (settings.Instagram, error)
-	RefreshInstagramToken(old, refreshed string, at time.Time) error
-}
-
 // Scheduler posts the queue's posts when their time comes.
 type Scheduler struct {
 	Queue  *Queue
 	Tokens Tokens
 	API    *Client
+	// Log writes the scheduler's log lines.
+	Log *slog.Logger
 	// Now is the time; time.Now outside tests.
 	Now func() time.Time
 	// lastRefresh is when a token refresh was last tried, so a failing one
@@ -40,18 +33,21 @@ type Scheduler struct {
 }
 
 // Run marks posts left posting by the last run as failed, then once a minute
-// until ctx ends, refreshes the token when it's due and posts every queued
-// post whose time has come. A post that was due while the backend was off
-// goes up as soon as it starts.
-func (s *Scheduler) Run(ctx context.Context, every time.Duration) {
+// until ctx ends, while enabled says the plugin is on, refreshes the token
+// when it's due and posts every queued post whose time has come. A post that
+// was due while the backend was off, or the plugin was, goes up as soon as
+// it's back.
+func (s *Scheduler) Run(ctx context.Context, every time.Duration, enabled func() bool) {
 	if err := s.Queue.recover(); err != nil {
-		slog.Error("instagram queue: recover failed", "err", err)
+		s.Log.Error("instagram queue: recover failed", "err", err)
 	}
 	tick := time.NewTicker(every)
 	defer tick.Stop()
 	for {
-		s.refreshToken(ctx)
-		s.PostDue(ctx)
+		if enabled() {
+			s.refreshToken(ctx)
+			s.PostDue(ctx)
+		}
 		select {
 		case <-ctx.Done():
 			return
@@ -64,12 +60,12 @@ func (s *Scheduler) Run(ctx context.Context, every time.Duration) {
 func (s *Scheduler) PostDue(ctx context.Context) {
 	due, err := s.Queue.claimDue(s.Now())
 	if err != nil {
-		slog.Error("instagram queue: read failed", "err", err)
+		s.Log.Error("instagram queue: read failed", "err", err)
 		return
 	}
 	for _, it := range due {
 		if _, err := s.send(ctx, it); err != nil {
-			slog.Warn("instagram post failed", "id", it.ID, "photo", it.PhotoPath, "err", err)
+			s.Log.Warn("instagram post failed", "id", it.ID, "photo", it.PhotoPath, "err", err)
 		}
 	}
 }
@@ -98,7 +94,7 @@ func (s *Scheduler) send(ctx context.Context, it Item) (Item, error) {
 }
 
 func (s *Scheduler) publish(ctx context.Context, it Item) (Published, error) {
-	cfg, err := s.Tokens.Instagram()
+	cfg, err := s.Tokens.Get()
 	if err != nil {
 		return Published{}, &Error{Message: "Couldn't read the settings. Check that the backend can read its settings folder."}
 	}
@@ -115,7 +111,7 @@ func (s *Scheduler) refreshToken(ctx context.Context) {
 	if now.Sub(s.lastRefresh) < 24*time.Hour {
 		return
 	}
-	cfg, err := s.Tokens.Instagram()
+	cfg, err := s.Tokens.Get()
 	if err != nil || cfg.Token == "" {
 		return
 	}
@@ -126,10 +122,10 @@ func (s *Scheduler) refreshToken(ctx context.Context) {
 	s.lastRefresh = now
 	refreshed, err := s.API.Refresh(ctx, cfg.Token)
 	if err != nil {
-		slog.Warn("instagram token refresh failed", "err", err)
+		s.Log.Warn("instagram token refresh failed", "err", err)
 		return
 	}
-	if err := s.Tokens.RefreshInstagramToken(cfg.Token, refreshed, now); err != nil {
-		slog.Error("instagram token refresh: save failed", "err", err)
+	if err := s.Tokens.Refresh(cfg.Token, refreshed, now); err != nil {
+		s.Log.Error("instagram token refresh: save failed", "err", err)
 	}
 }

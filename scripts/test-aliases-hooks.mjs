@@ -4,9 +4,14 @@ import { pathToFileURL } from "node:url";
 
 let appRoot = process.cwd();
 
-/** Receives the folder of the app being tested. */
+/**
+ * Receives the folder of the package being tested. A plugin part, such as
+ * plugins/post-to-instagram/client-pipeline, imports its host's code as `@/`, so its `@/` is the
+ * host app's (apps/client-pipeline).
+ */
 export function initialize({ cwd }) {
-  appRoot = cwd;
+  const part = /[\\/]plugins[\\/][^\\/]+[\\/]([^\\/]+)$/.exec(cwd)?.[1];
+  appRoot = part ? resolvePath(cwd, "../../../apps", part) : cwd;
 }
 
 /** The repository root, two folders up from this file. */
@@ -30,9 +35,24 @@ function aliased(specifier) {
   return found && pathToFileURL(found).href;
 }
 
+/**
+ * A relative import without its extension, such as a plugin's `./queue`, from one of the repository's
+ * own files, as the file it means; Vite and tsc find those, Node doesn't.
+ */
+function relative(specifier, parentURL) {
+  if (!/^\.\.?\//.test(specifier) || !parentURL?.startsWith("file:")) return undefined;
+  if (/\.[cm]?[jt]sx?$|\.json$/.test(specifier)) return undefined;
+  const base = new URL(specifier, parentURL).pathname;
+  const found = [`${base}.ts`, `${base}.tsx`, resolvePath(base, "index.ts")].find(existsSync);
+  return found && pathToFileURL(found).href;
+}
+
 /** Resolves the aliases to files; everything else resolves as Node does. */
 export function resolve(specifier, context, nextResolve) {
-  return nextResolve(aliased(specifier) ?? specifier, context);
+  return nextResolve(
+    aliased(specifier) ?? relative(specifier, context.parentURL) ?? specifier,
+    context,
+  );
 }
 
 /** Whether the file is one of the apps' own, not a dependency's. */

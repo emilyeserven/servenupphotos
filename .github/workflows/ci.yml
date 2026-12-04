@@ -35,11 +35,13 @@ jobs:
               - '**'
               - '!apps/be-pipeline/**/*.go'
               - '!apps/be-pipeline/go.{mod,sum}'
+              - '!plugins/*/be-pipeline/**/*.go'
+              - '!plugins/*/be-pipeline/go.{mod,sum}'
             go:
               # One pattern, since a file has to match all of them. The oxfmt
               # config and lockfile are here because the Go tests check the
               # pipeline's JSON against oxfmt.
-              - '{apps/be-pipeline/**,.github/workflows/ci.yml,.oxfmtrc.json,pnpm-lock.yaml}'
+              - '{apps/be-pipeline/**,plugins/*/be-pipeline/**,go.work,go.work.sum,.github/workflows/ci.yml,.oxfmtrc.json,pnpm-lock.yaml}'
             workflows:
               - '.github/**'
 
@@ -121,6 +123,14 @@ jobs:
           # Fail, rather than skip, the oxfmt comparison if oxfmt is missing.
           REQUIRE_OXFMT: "1"
       - run: go build ./...
+      # Each plugin's Go part is its own module in go.work, so ./... above doesn't reach it.
+      - name: plugins (golangci-lint, go test)
+        working-directory: .
+        run: |
+          for mod in plugins/*/be-pipeline; do
+            [ -f "$mod/go.mod" ] || continue
+            (cd "$mod" && golangci-lint run && go test -race ./...)
+          done
 
   workflows:
     name: Workflows (actionlint)

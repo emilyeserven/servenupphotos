@@ -8,7 +8,7 @@ Each photo shows its Medium version, its name (a link to edit it), its day, and:
 - **Caption**, the default Instagram [caption template](../caption-templates.md) (the first one for Instagram, or else the first for any platform, as the Photo page's Generate starts with) filled in from the photo and its planned post's hashtags, with **Copy caption**. A caption already written on the planned post is shown instead.
 - **Mark as Scheduled and go to the next**, which sets the planned Instagram post's status to scheduled (keeping its caption, or else taking the one shown, and the calendar day when it has none), or adds a scheduled Instagram post with the caption on the calendar day when the photo had none. The photo leaves the list, so the next one shows in its place, and **Undo** above it puts its posts back. Like the calendar, it's a [local edit](../combined-data-store.md#local-edits) of the photo's `socialPosts`, so nothing goes to GitHub until **Commit**.
 
-- **Post on Instagram**, which queues the photo for the backend to post at a picked time, cropped to a shape Instagram takes, and marks it Scheduled like the button above (see [Instagram queue](instagram-queue.md)).
+- **Post on Instagram**, which queues the photo for the backend to post at a picked time, cropped to a shape Instagram takes, and marks it Scheduled like the button above (see [Post Directly to Instagram](../post-to-instagram.md), a plugin that fills this card through the `instagram-planned.photo` slot).
 
 **Previous** and **Next** move through the list without changing anything.
 

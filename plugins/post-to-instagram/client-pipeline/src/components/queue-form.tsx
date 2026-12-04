@@ -3,20 +3,20 @@ import { Link } from "@tanstack/react-router";
 import { SendIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { ErrorNote } from "@/components/error-note";
-import { CropPicker } from "@/components/instagram-queue/crop-picker";
 import { SectionTitle } from "@/components/section-title";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
+import type { PlannedPhoto } from "@/utils/instagram-planned";
+import { dateTimeText, shortDate } from "@shared/utils/dates";
 import {
   type InstagramCrop,
   type QueuedInstagramPost,
   instagramQueueQuery,
   queueInstagramPost,
-} from "@/queries/instagram";
-import { instagramIsSetUp, settingsQuery } from "@/queries/settings";
-import type { PlannedPhoto } from "@/utils/instagram-planned";
+} from "../queries/queue";
+import { postToInstagramSettingsQuery } from "../queries/settings";
 import {
   type QueueBlocker,
   type QueueSource,
@@ -25,8 +25,8 @@ import {
   queueBlocker,
   queueId,
   queueSource,
-} from "@/utils/instagram-queue";
-import { dateTimeText, shortDate } from "@shared/utils/dates";
+} from "../utils/queue";
+import { CropPicker } from "./crop-picker";
 
 /** What to do before a photo can be queued, by what stops it. */
 const BLOCKERS: Record<QueueBlocker, ReactNode> = {
@@ -36,7 +36,7 @@ const BLOCKERS: Record<QueueBlocker, ReactNode> = {
       <Link to="/settings" className="text-foreground underline underline-offset-4">
         Settings
       </Link>{" "}
-      to post from here.
+      (Post Directly to Instagram) to post from here.
     </>
   ),
   day: "Give this photo a day on the Instagram calendar to queue it.",
@@ -56,9 +56,9 @@ interface QueueFormProps {
  * shape Instagram takes, and the backend posts it when the time comes.
  */
 export function QueueForm({ planned, caption, onQueued }: QueueFormProps) {
-  const settings = useQuery(settingsQuery).data;
+  const tokenSet = Boolean(useQuery(postToInstagramSettingsQuery).data?.token.set);
   const source = queueSource(planned.file.data);
-  const blocker = queueBlocker(instagramIsSetUp(settings), planned.day, source);
+  const blocker = queueBlocker(tokenSet, planned.day, source);
   if (blocker || !source) {
     return (
       <p className="text-muted-foreground rounded-md border border-dashed p-3 text-sm">

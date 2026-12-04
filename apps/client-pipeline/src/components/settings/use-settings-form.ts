@@ -6,7 +6,6 @@ import {
   type SecretStatus,
   type SecretUpdate,
   type SettingsBody,
-  type SettingsResponse,
   type SettingsSection,
   saveSettings,
   settingsQuery,
@@ -27,7 +26,7 @@ export interface FormValues {
 }
 
 /** The settings of one section as the backend stores them. */
-export type StoredSection = SettingsResponse[SettingsSection];
+export type StoredSection = object;
 
 function toFormValues(config: SectionConfig, stored: StoredSection): FormValues {
   const values = stored as unknown as Record<string, string>;
@@ -76,13 +75,19 @@ export function useSettingsForm(config: SectionConfig, stored: StoredSection) {
   const resetCombinedData = useCombinedDataStore((s) => s.reset);
 
   const save = useMutation({
-    mutationFn: (value: FormValues) => saveSettings(config.section, toSettingsBody(config, value)),
+    mutationFn: async (value: FormValues): Promise<StoredSection> => {
+      const body = toSettingsBody(config, value);
+      if (config.save) return config.save(body);
+      const section = config.section as SettingsSection;
+      const all = await saveSettings(section, body);
+      queryClient.setQueryData(settingsQuery.queryKey, all);
+      return all[section];
+    },
     onSuccess: (data) => {
-      queryClient.setQueryData(settingsQuery.queryKey, data);
       void queryClient.invalidateQueries({ queryKey: connectionQueryKey(config.section) });
       // Another repository, branch or folder has other combined lists, and drafts change ALLPHOTOS.json.
       if (config.section === "github") resetCombinedData();
-      form.reset(toFormValues(config, data[config.section]));
+      form.reset(toFormValues(config, data));
     },
   });
 

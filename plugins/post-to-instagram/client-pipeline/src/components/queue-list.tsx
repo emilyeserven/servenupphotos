@@ -2,21 +2,21 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ExternalLinkIcon, SendIcon, Trash2Icon } from "lucide-react";
 import { ErrorNote } from "@/components/error-note";
-import { useSaveQueuedLinks } from "@/components/instagram-queue/use-save-queued-links";
 import { QueryResult } from "@/components/query-result";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { cn } from "@/utils/utils";
+import { EmptyNote } from "@shared/components/empty-note";
+import { dateTimeText } from "@shared/utils/dates";
+import { useSaveQueuedLinks } from "../hooks/use-save-queued-links";
 import {
   type InstagramPostStatus,
   type QueuedInstagramPost,
   deleteInstagramPost,
   instagramQueueQuery,
   publishInstagramPost,
-} from "@/queries/instagram";
-import { canPublish, shownTime } from "@/utils/instagram-queue";
-import { cn } from "@/utils/utils";
-import { EmptyNote } from "@shared/components/empty-note";
-import { dateTimeText } from "@shared/utils/dates";
+} from "../queries/queue";
+import { canPublish, shownTime } from "../utils/queue";
 
 /** Each status as the queue shows it, with its badge's colors. */
 const STATUS: Record<InstagramPostStatus, { label: string; className: string }> = {
