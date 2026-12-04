@@ -36,7 +36,7 @@ The ID is kebab-case (`lightroom-albums`). It is the folder under `plugins/`, th
 - Sidebar: `sidebar.nav-end` for a section of its own (a `NavGroup`, as `PrintingNav` is) or `sidebar.pipeline` for one entry in the Pipeline group (as `LightroomAlbumsNavItem` is). Both get `onNavigate` to close the mobile sidebar. Set `exact: true` on a page whose URL is the start of another's (`/printing` vs `/printing/queue`), so only one is highlighted.
 - Other places: name an existing slot from `slots.gen.ts` (`dashboard.cards`, `instagram.tab-list`, …). For a new place, add `<Slot id="area.name" />` to the host page, and its props to `SlotProps` in `apps/client-pipeline/src/utils/slot-props.ts` when it passes any; `node scripts/plugins-gen.mjs --lists` (which every build and check runs) adds the ID.
 - Settings: `settings: { title, icon, component }` adds a page under Plugins in the Settings sidebar, at `/settings/<id>`. It saves through the plugin's own backend routes (step 6).
-- Remove the feature's host entries: its lines in `components/sidebar/nav-groups.ts`, its Dashboard card, any host import of the moved files.
+- Remove the feature's host entries: its lines in `components/sidebar/nav-groups.ts`, its Dashboard card, any host import of the moved files, and on the backend its `routes_<area>.go` lines, its paths in `httpapi/timeouts.go`, its host data kind (`places.go`, `kinds.go`, `scripts/data-kinds.json`) and any mention of it in host text such as the delete-photo card's list of what a delete cleans.
 
 ## 6. Backend routes (only when it needs them)
 
@@ -46,6 +46,8 @@ The ID is kebab-case (`lightroom-albums`). It is the folder under `plugins/`, th
 
 ## 6b. Photo data of its own (only when it needs it)
 
+- Name the data for the plugin: the kind's folder is the plugin's ID (`<id>-<what>` for a second kind) and its combined file has the ID in capitals (`bio/ALLBIO.json`); the host panics on one that isn't. A feature moving out of the host whose folder doesn't match picks the ID that matches it, so committed files never move.
+- Switching the plugin off leaves its data where it is: don't add anything that deletes or rewrites it when the plugin is off (`.claude/skills/plugin-architecture/SKILL.md#plugin-data`).
 - A plugin that keeps JSON in the photo data lists it in `DataKinds` (`plugin.DataKind`: `Key`, `Name`, `Folder`, `AllFile`, and `WithoutPhoto` when its files name photos), and saves through `s.Data.Save`, answering with `plugin.WriteResult`. `plugins/bio/be-pipeline/` is the example.
 - Add the kind to `scripts/data-kinds.json` with `"plugin": "<id>"`, and a Go test that checks it (`TestKindIsInTheScriptsList` in `plugins/bio/be-pipeline/bio_test.go`). Add it to the pipeline's `utils/data-kinds.ts` and the `/api/photos/combined` and `/api/inflight` fixtures.
 
@@ -77,4 +79,7 @@ Then follow the `finish-feature-pr` skill.
 - A file only the plugin's own pages used and fallow now calls unused means an export was left behind in the host; delete it there.
 - `pnpm check plugin-layout` fails a Go part missing from `go.work`, or a `src/` in a Go part.
 - `pnpm check component-names` fails a lowercase component file in `plugins/`.
+- A portfolio part's `vite.ts` counts for fallow's CRAP score like any file: give it a `vite.test.ts` (run by the part's `test` script) and keep its functions small.
+- A `vite.ts` watches only files that exist (`this.addWatchFile` on a missing `*.local.json` makes the dev server show an error overlay).
+- `pnpm shot pipeline` and `pnpm shot portfolio` name the file by the page, so `/bio` on both overwrites the first: give each its own `--out` folder or rename between runs.
 - Stacked pull requests: when the base PR merges, retarget the next one to `main` before merging it, or it merges into the old branch and never reaches `main`.
