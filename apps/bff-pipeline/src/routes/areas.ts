@@ -1,7 +1,7 @@
 import type { FastifyPluginAsync } from "fastify";
 import { env } from "../env.js";
-import { AreaFinder } from "../lib/area-finder.js";
-import { answerAreaSearch, searchOf } from "../lib/area-search.js";
+import { AreaFinder } from "../utils/area-finder.js";
+import { answerAreaSearch, searchOf } from "../utils/area-search.js";
 
 /**
  * `GET /api/areas?q=`: the areas with an outline on OpenStreetMap matching a name or a Wikidata ID,

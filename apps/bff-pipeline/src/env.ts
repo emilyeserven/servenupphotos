@@ -1,8 +1,8 @@
 import path from "node:path";
-import { DEFAULT_NOMINATIM_URL, DEFAULT_WIKIDATA_URL, serverUrl } from "./lib/area-finder.js";
-import { overpassUrls } from "./lib/overpass.js";
-import { DEFAULT_PHOTON_URL } from "./lib/photon.js";
-import { DEFAULT_TRANSITLAND_URL } from "./lib/transitland.js";
+import { DEFAULT_NOMINATIM_URL, DEFAULT_WIKIDATA_URL, serverUrl } from "./utils/area-finder.js";
+import { overpassUrls } from "./utils/overpass.js";
+import { DEFAULT_PHOTON_URL } from "./utils/photon.js";
+import { DEFAULT_TRANSITLAND_URL } from "./utils/transitland.js";
 
 export const env = {
   host: process.env.HOST ?? "0.0.0.0",

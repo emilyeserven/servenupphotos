@@ -1,7 +1,7 @@
 import { Readable } from "node:stream";
 import type { FastifyPluginAsync, FastifyRequest } from "fastify";
-import { relayToBackend } from "../lib/backend.js";
-import { timeoutFor } from "../lib/timeouts.js";
+import { relayToBackend } from "../utils/backend.js";
+import { timeoutFor } from "../utils/timeouts.js";
 
 /**
  * Response headers passed on to the client: thumbnail caching, an upload's JPEG size and quality,
