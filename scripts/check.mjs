@@ -31,6 +31,12 @@ function passes(name, [command, args]) {
   return spawnSync(command, args, { cwd: root, stdio: "inherit" }).status === 0;
 }
 
+// The git-ignored plugin and slot lists, which typecheck, fallow and plugin-lists read.
+spawnSync(process.execPath, ["scripts/plugins-gen.mjs", "--lists"], {
+  cwd: root,
+  stdio: "inherit",
+});
+
 const checks = await allChecks();
 const asked = process.argv.slice(2);
 const unknown = asked.filter((name) => !checks.has(name));

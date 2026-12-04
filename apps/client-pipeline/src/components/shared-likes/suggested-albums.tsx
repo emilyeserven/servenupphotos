@@ -3,7 +3,6 @@ import { useState } from "react";
 import { PickedThumbnail } from "#components/bulk-tagging/picked-photos";
 import { SaveReviewed, useReviewedSave } from "#components/bulk-tagging/review-parts";
 import { HideOnPortfolioCheckbox } from "#components/hide-on-portfolio-checkbox";
-import { Segmented } from "#components/lightroom-albums/segmented";
 import type { SavedPhoto } from "#components/saved-photo-picker";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { Input } from "#components/ui/input";
@@ -22,6 +21,7 @@ import {
   oneAlbum,
   sharedAlbumsToSave,
 } from "#utils/shared-likes";
+import { Segmented } from "@servenup/shared/components/Segmented";
 import { textOf } from "@servenup/shared/utils/values";
 import { count } from "@servenup/shared/utils/words";
 

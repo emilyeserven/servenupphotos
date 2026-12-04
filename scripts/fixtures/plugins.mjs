@@ -18,12 +18,25 @@ const PRINTING = {
   enabled: true,
 };
 
+/** The Lightroom Albums plugin, switched on, as GET /api/plugins lists it. */
+const LIGHTROOM_ALBUMS = {
+  id: "lightroom-albums",
+  name: "Lightroom Albums",
+  description:
+    "Plans Lightroom albums by stage, with the next ones to work on shown on the Dashboard.",
+  enabled: true,
+};
+
 /** The sample answers for the plugins routes, keyed "METHOD /api/path". */
 export function pluginsFixtures() {
   return {
-    "GET /api/plugins": { plugins: [POST_TO_INSTAGRAM, PRINTING] },
+    "GET /api/plugins": { plugins: [LIGHTROOM_ALBUMS, POST_TO_INSTAGRAM, PRINTING] },
     "PUT /api/plugins/post-to-instagram": ({ body }) => ({
       ...POST_TO_INSTAGRAM,
+      enabled: Boolean(body?.enabled),
+    }),
+    "PUT /api/plugins/lightroom-albums": ({ body }) => ({
+      ...LIGHTROOM_ALBUMS,
       enabled: Boolean(body?.enabled),
     }),
     "PUT /api/plugins/printing": ({ body }) => ({ ...PRINTING, enabled: Boolean(body?.enabled) }),

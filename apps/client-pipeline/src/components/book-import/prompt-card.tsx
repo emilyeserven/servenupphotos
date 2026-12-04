@@ -1,7 +1,6 @@
 import { CopyPromptButton } from "#components/bulk-tagging/pick-controls";
 import { ContactSheetsButton, useContactSheets } from "#components/contact-sheets-button";
 import { FieldLabel } from "#components/field-label";
-import { Segmented } from "#components/lightroom-albums/segmented";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { Input } from "#components/ui/input";
 import {
@@ -12,6 +11,7 @@ import {
   catalogSheetPhotos,
 } from "#utils/book-import-prompt";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { Segmented } from "@servenup/shared/components/Segmented";
 import { count } from "@servenup/shared/utils/words";
 
 const SOURCES: { value: BookSource; label: string }[] = [
