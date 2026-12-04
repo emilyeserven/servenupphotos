@@ -21,9 +21,9 @@ import {
   type PickedGroup,
   pickedPhotos,
   type PickOrder,
-} from "@/lib/graph-pick";
-import { gridSearch } from "@/lib/graph-pick-grid";
-import { useShownPhoto } from "@/lib/shown-photo";
+} from "@/utils/graph-pick";
+import { gridSearch } from "@/utils/graph-pick-grid";
+import { useShownPhoto } from "@/utils/shown-photo";
 import { EmptyNote } from "@shared/components/empty-note";
 import { Button } from "@shared/components/ui/button";
 import type { GraphConfig } from "@shared/utils/graph-data";

@@ -4,14 +4,14 @@ import path from "node:path";
 import { type Plugin, runnerImport } from "vite";
 import { count } from "../../../shared/utils/words.ts";
 import { previewPage, SITE_NAME, SITE_URL } from "../photo-previews.ts";
-import type { MapPage } from "../src/lib/map-pages.ts";
-import { frameOf, IMAGE } from "../src/lib/map-preview-view.ts";
+import type { MapPage } from "../src/utils/map-pages.ts";
+import { frameOf, IMAGE } from "../src/utils/map-preview-view.ts";
 import { markersOf, type Pin } from "./pins.ts";
 import { renderPreview, type TileSource, tileUrl } from "./render.ts";
 
 /**
  * After a build, writes the map's place pages (see docs/map-link-previews.md): for each map page in
- * `src/lib/map-pages.ts`, `index.html` with its link preview tags and `preview.png`, a picture of its
+ * `src/utils/map-pages.ts`, `index.html` with its link preview tags and `preview.png`, a picture of its
  * view drawn from CARTO's tiles with the photo pins.
  *
  * Drawing takes CARTO's API key and a few seconds per new image, so it only runs when
@@ -111,7 +111,7 @@ function pageHtml(html: string, page: MapPage): string {
 /** The map pages, read through Vite so the app's imports work. */
 async function loadPages() {
   const src = path.join(ROOT, "src");
-  const { module } = await runnerImport<typeof import("../src/lib/map-pages.ts")>(
+  const { module } = await runnerImport<typeof import("../src/utils/map-pages.ts")>(
     path.join(src, "lib/map-pages.ts"),
     {
       configFile: false,

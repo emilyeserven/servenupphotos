@@ -1,7 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { ChevronsUpDown, LocateFixed, MapPin, X } from "lucide-react";
 import { useMemo, useState } from "react";
-import { DEFAULT_NEAR_LABEL, nearLabel, pointText } from "@/lib/distance-sort";
+import { DEFAULT_NEAR_LABEL, nearLabel, pointText } from "@/utils/distance-sort";
 import { PlacesPanel } from "@shared/components/place-columns";
 import { Button } from "@shared/components/ui/button";
 import { Popover, PopoverTrigger } from "@shared/components/ui/popover";

@@ -1,4 +1,4 @@
-import { type Frame, frameOf, IMAGE, type MapView } from "../src/lib/map-preview-view.ts";
+import { type Frame, frameOf, IMAGE, type MapView } from "../src/utils/map-preview-view.ts";
 /**
  * Draws a map preview image: CARTO's map tiles for the view, the photo pins over them, and the map
  * credit in the corner, like the portfolio's map in light mode.

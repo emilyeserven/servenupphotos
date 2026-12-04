@@ -27,7 +27,7 @@ interface PreviewPhoto {
 /** A photo that can have a photo page: one with an ID and a Medium version. */
 type PagePhoto = PreviewPhoto & { id: number; images: { medium: string } };
 
-/** The address of a photo's page; `photoPageUrl` in src/lib/shown-photo.ts makes the same one. */
+/** The address of a photo's page; `photoPageUrl` in src/utils/shown-photo.ts makes the same one. */
 function photoPagePath(id: number): string {
   return `/photos/${id}/`;
 }

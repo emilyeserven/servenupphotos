@@ -5,8 +5,8 @@ import {
   ratioOf,
   type RowSizes,
   type Shaped,
-} from "@/lib/natural-rows";
-import { orderedRows } from "@/lib/ordered-rows";
+} from "@/utils/natural-rows";
+import { orderedRows } from "@/utils/ordered-rows";
 import type { PhotoImage } from "@shared/utils/photos";
 import { useSize } from "@shared/utils/use-size";
 import { cn } from "@shared/utils/utils";

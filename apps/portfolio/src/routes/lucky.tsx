@@ -8,16 +8,16 @@ import { GridTiles, type ImagePhoto, type TileMode } from "@/components/photo-ti
 import { SiteHomeLink } from "@/components/site-home-link";
 import { ViewPlaceholder } from "@/components/view-placeholder";
 import { TILE_SHAPES, ViewSwitcher } from "@/components/view-switcher";
-import { type GridSize, naturalSize, parseGridSize, squareSize } from "@/lib/grid-size";
+import { type GridSize, naturalSize, parseGridSize, squareSize } from "@/utils/grid-size";
 import {
   DEFAULT_LUCKY_ROWS,
   type LuckyRows,
   newLuckySeed,
   parseLuckyRows,
   shuffled,
-} from "@/lib/lucky";
-import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/lib/shown-photo";
-import { type LuckyDraw, useLuckyDraw } from "@/lib/use-lucky-draw";
+} from "@/utils/lucky";
+import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/utils/shown-photo";
+import { type LuckyDraw, useLuckyDraw } from "@/utils/use-lucky-draw";
 import { CameraFilterBar } from "@shared/components/camera-filters";
 import { NoMatchingPhotos } from "@shared/components/photo-filters";
 import { photos } from "@shared/utils/all-photos";

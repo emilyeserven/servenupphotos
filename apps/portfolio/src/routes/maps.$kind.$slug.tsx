@@ -1,5 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { mapPages } from "@/lib/map-pages";
+import { mapPages } from "@/utils/map-pages";
 
 /**
  * A place's map page, the link the map's Copy link button copies. The build writes one for each

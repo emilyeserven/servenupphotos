@@ -1,6 +1,6 @@
 import { Image } from "lucide-react";
 import type { ReactNode } from "react";
-import { RIDE_COLOR } from "@/lib/map-legend";
+import { RIDE_COLOR } from "@/utils/map-legend";
 import { areaColors, tripColors } from "@shared/utils/map-theme";
 import { cn } from "@shared/utils/utils";
 

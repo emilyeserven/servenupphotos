@@ -6,13 +6,13 @@ import { LikedPhotos } from "@/components/liked-photos";
 import { PhotoLightbox } from "@/components/photo-lightbox";
 import type { ImagePhoto } from "@/components/photo-tiles";
 import { SiteHomeLink } from "@/components/site-home-link";
-import { useLikedIds } from "@/lib/likes";
+import { useLikedIds } from "@/utils/likes";
 import {
   parseShownPhoto,
   showablePhoto,
   type ShownPhotoSearch,
   useShownPhoto,
-} from "@/lib/shown-photo";
+} from "@/utils/shown-photo";
 import { EmptyNote } from "@shared/components/empty-note";
 import { count } from "@shared/utils/words";
 

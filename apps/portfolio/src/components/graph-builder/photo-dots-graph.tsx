@@ -1,7 +1,7 @@
 import { type KeyItem, WithKey } from "@/components/graph-builder/graph-key";
 import { pickedOpacity, useGraphPick } from "@/components/graph-builder/graph-pick-context";
 import { ColumnNames } from "@/components/graph-builder/heatmap-graph";
-import type { DotColumn, PhotoDot, PhotoDotsData } from "@/lib/graph-photo-dots";
+import type { DotColumn, PhotoDot, PhotoDotsData } from "@/utils/graph-photo-dots";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@shared/components/ui/tooltip";
 import { seriesColor } from "@shared/utils/graph-data";
 import { count } from "@shared/utils/words";

@@ -1,6 +1,6 @@
 import { type FormEvent, useState } from "react";
 import { PresetSettings } from "@/components/graph-builder/preset-settings";
-import type { SavedGraphs } from "@/lib/saved-graphs";
+import type { SavedGraphs } from "@/utils/saved-graphs";
 import { Button } from "@shared/components/ui/button";
 import type { GraphConfig } from "@shared/utils/graph-data";
 import { SELECT_CLASS } from "@shared/utils/segmented-control";

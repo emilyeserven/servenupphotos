@@ -3,7 +3,7 @@ import { Bookmark, BookmarkPlus, type LucideIcon, SlidersHorizontal, Filter } fr
 import { type ReactNode, useState } from "react";
 import { PresetPicker } from "@/components/graph-builder/preset-picker";
 import { SavePresetForm } from "@/components/graph-builder/saved-presets";
-import { type SavedGraphs, useSavedGraphs } from "@/lib/saved-graphs";
+import { type SavedGraphs, useSavedGraphs } from "@/utils/saved-graphs";
 import { CameraFilterBar } from "@shared/components/camera-filters";
 import { type ConfigChange, GraphControls } from "@shared/components/graph-builder/graph-controls";
 import { FilterCount } from "@shared/components/photo-filters";

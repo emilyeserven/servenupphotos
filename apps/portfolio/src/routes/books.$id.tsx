@@ -4,11 +4,11 @@ import { useCallback, useMemo } from "react";
 import { publishedBooks } from "virtual:published-books";
 import { BookViewer } from "@/components/book-viewer";
 import { SiteHomeLink } from "@/components/site-home-link";
-import { singlePageViews, viewAt, viewerViews } from "@/lib/book-viewer-views";
-import { type PublishedBookFile } from "@/lib/published-book-files";
-import { publishedLook } from "@/lib/published-book-look";
-import { parseShownPhoto, type ShownPhotoSearch } from "@/lib/shown-photo";
-import { useMediaQuery } from "@/lib/use-media-query";
+import { singlePageViews, viewAt, viewerViews } from "@/utils/book-viewer-views";
+import { type PublishedBookFile } from "@/utils/published-book-files";
+import { publishedLook } from "@/utils/published-book-look";
+import { parseShownPhoto, type ShownPhotoSearch } from "@/utils/shown-photo";
+import { useMediaQuery } from "@/utils/use-media-query";
 
 /**
  * The Book viewer's address: which view it shows, 0 (the front cover) when left out, and the photo

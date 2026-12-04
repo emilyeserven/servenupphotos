@@ -19,22 +19,22 @@ import { MapPhotoSources } from "@/components/map-photo-sources";
 import { PhotoLightbox } from "@/components/photo-lightbox";
 import { PhotoLocation } from "@/components/photo-location";
 import { mapViewOf } from "@/components/view-on-map-link";
-import { isPhotoSource } from "@/lib/map-country-groups";
-import { clusterRadius, type MapDisplay, PIN_PIXELS, useMapDisplay } from "@/lib/map-display";
-import { fadeTo } from "@/lib/map-fade";
-import { photosInView } from "@/lib/map-grid-link";
-import { type MapMarker, markersInView, photosInCluster } from "@/lib/map-markers";
+import { isPhotoSource } from "@/utils/map-country-groups";
+import { clusterRadius, type MapDisplay, PIN_PIXELS, useMapDisplay } from "@/utils/map-display";
+import { fadeTo } from "@/utils/map-fade";
+import { photosInView } from "@/utils/map-grid-link";
+import { type MapMarker, markersInView, photosInCluster } from "@/utils/map-markers";
 import {
   type MapPhotos,
   type PlacedPhoto,
   boundsOf,
   placedById,
   useMapPhotos,
-} from "@/lib/map-photos";
-import { parseMapView, type MapViewSearch, useMapViewInUrl } from "@/lib/map-view";
-import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/lib/shown-photo";
-import { useMediaQuery } from "@/lib/use-media-query";
-import { parseVisualFilters, type VisualSearch } from "@/lib/visual-filters";
+} from "@/utils/map-photos";
+import { parseMapView, type MapViewSearch, useMapViewInUrl } from "@/utils/map-view";
+import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/utils/shown-photo";
+import { useMediaQuery } from "@/utils/use-media-query";
+import { parseVisualFilters, type VisualSearch } from "@/utils/visual-filters";
 import { CoordinatesMenu } from "@shared/components/map-coordinates-menu";
 import { MAP_POPUP } from "@shared/components/map-popup";
 import { MAP_STYLES, useIsDark } from "@shared/utils/map-theme";

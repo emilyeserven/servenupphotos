@@ -1,6 +1,6 @@
 # Remembered view settings
 
-Each of these views remembers its own settings in this browser (`lib/view-options.ts`, saved under `servenup-view-options` in `localStorage`), so leaving it and coming back from another page opens it the same way:
+Each of these views remembers its own settings in this browser (`utils/view-options.ts`, saved under `servenup-view-options` in `localStorage`), so leaving it and coming back from another page opens it the same way:
 
 - **Grid:** square, natural or Table view, **info** under the tiles, the sort (with a color sort's order and secondary sort), and the Table's sorted column, hidden columns and Place detail.
 - **Color:** the color wheel or Black & white view, and the preview size.

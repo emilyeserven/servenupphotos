@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PresetSettings } from "@/components/graph-builder/preset-settings";
 import { PresetTiles } from "@/components/graph-builder/preset-tiles";
-import type { SavedGraphs } from "@/lib/saved-graphs";
+import type { SavedGraphs } from "@/utils/saved-graphs";
 import { EmptyNote } from "@shared/components/empty-note";
 import { InfoButton } from "@shared/components/info-button";
 import { SectionPicker } from "@shared/components/section-picker";

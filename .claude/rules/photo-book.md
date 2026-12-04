@@ -7,7 +7,7 @@ paths:
   - "shared/components/photo-book/**"
   - "shared/utils/photo-book*"
   - "shared/utils/caption*"
-  - "apps/portfolio/src/lib/caption*"
+  - "apps/portfolio/src/utils/caption*"
   - "apps/be-pipeline/internal/github/photobooks*"
   - "apps/be-pipeline/internal/github/captions*"
   - "apps/be-pipeline/internal/bookpdf/**"

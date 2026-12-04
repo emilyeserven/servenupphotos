@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { fitView, frameOf, IMAGE, pointIn } from "../src/lib/map-preview-view.ts";
+import { fitView, frameOf, IMAGE, pointIn } from "../src/utils/map-preview-view.ts";
 
 test("puts the view's center in the middle of the image", () => {
   const frame = frameOf({ lat: 37.5665, lng: 126.978, zoom: 12 });

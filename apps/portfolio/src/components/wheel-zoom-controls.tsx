@@ -1,5 +1,5 @@
 import { Maximize2, Minus, Plus } from "lucide-react";
-import { MAX_ZOOM, WHOLE_WHEEL, type WheelView, ZOOM_STEP, zoomAt } from "@/lib/use-wheel-zoom";
+import { MAX_ZOOM, WHOLE_WHEEL, type WheelView, ZOOM_STEP, zoomAt } from "@/utils/use-wheel-zoom";
 import { cn } from "@shared/utils/utils";
 
 const BUTTON_CLASS =

@@ -2,10 +2,10 @@ import { type CSSProperties, type ReactNode, useMemo } from "react";
 import { MarkerPin, type PinPhoto } from "@/components/marker-pin";
 import { WheelMinimap } from "@/components/wheel-minimap";
 import { WheelZoomControls } from "@/components/wheel-zoom-controls";
-import type { ColorDisplay } from "@/lib/color-display";
-import type { KeepInside, WheelPoint } from "@/lib/color-wheel";
-import { clusterSpan, pinMarkers } from "@/lib/pin-markers";
-import { pinFactor } from "@/lib/pin-scale";
+import type { ColorDisplay } from "@/utils/color-display";
+import type { KeepInside, WheelPoint } from "@/utils/color-wheel";
+import { clusterSpan, pinMarkers } from "@/utils/pin-markers";
+import { pinFactor } from "@/utils/pin-scale";
 import {
   centerOn,
   MAX_ZOOM,
@@ -13,8 +13,8 @@ import {
   type ViewportSize,
   type WheelView,
   zoomAt,
-} from "@/lib/use-wheel-zoom";
-import type { WheelMarker } from "@/lib/wheel-clusters";
+} from "@/utils/use-wheel-zoom";
+import type { WheelMarker } from "@/utils/wheel-clusters";
 import { useSize } from "@shared/utils/use-size";
 import { cn } from "@shared/utils/utils";
 

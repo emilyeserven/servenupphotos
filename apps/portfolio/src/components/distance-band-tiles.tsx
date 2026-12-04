@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import { GridTiles, type ImagePhoto } from "@/components/photo-tiles";
-import { distanceBands } from "@/lib/distance-bands";
+import { distanceBands } from "@/utils/distance-bands";
 import type { Point } from "@shared/utils/distance";
 import { count } from "@shared/utils/words";
 

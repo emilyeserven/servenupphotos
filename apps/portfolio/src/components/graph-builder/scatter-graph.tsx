@@ -2,7 +2,7 @@ import { CartesianGrid, Cell, Scatter, ScatterChart, XAxis, YAxis, ZAxis } from 
 import { hovered, shortLabel, TOOLTIP_CLASS } from "@/components/graph-builder/graph-parts";
 import { useGraphPick } from "@/components/graph-builder/graph-pick-context";
 import { ChartContainer, ChartTooltip } from "@/components/ui/chart";
-import type { GraphPick } from "@/lib/graph-pick";
+import type { GraphPick } from "@/utils/graph-pick";
 import {
   formatValue,
   type Measure,

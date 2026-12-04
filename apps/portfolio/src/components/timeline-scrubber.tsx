@@ -10,7 +10,7 @@ import {
   scrollFraction,
   groupLabels,
   type TickLevel,
-} from "@/lib/timeline-scrubber";
+} from "@/utils/timeline-scrubber";
 import { useSize } from "@shared/utils/use-size";
 import { cn } from "@shared/utils/utils";
 

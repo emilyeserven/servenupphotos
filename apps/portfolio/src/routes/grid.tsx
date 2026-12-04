@@ -11,18 +11,24 @@ import { GridTiles, type ImagePhoto, type TileMode } from "@/components/photo-ti
 import { SiteHomeLink } from "@/components/site-home-link";
 import { ViewPlaceholder } from "@/components/view-placeholder";
 import { TILE_SHAPES, type ViewChoice, ViewSwitcher } from "@/components/view-switcher";
-import { DEFAULT_NEAR, nearPoint, parseNear, photoDistanceText } from "@/lib/distance-sort";
-import { type GridSize, naturalSize, parseGridSize, squareSize, tableSize } from "@/lib/grid-size";
+import { DEFAULT_NEAR, nearPoint, parseNear, photoDistanceText } from "@/utils/distance-sort";
+import {
+  type GridSize,
+  naturalSize,
+  parseGridSize,
+  squareSize,
+  tableSize,
+} from "@/utils/grid-size";
 import {
   defaultOrder,
   type GridColorSpec,
   type GridSort,
   parseDateOrder,
   sortGrid,
-} from "@/lib/grid-sort";
-import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/lib/shown-photo";
-import { parseTableSearch, type TableSearch } from "@/lib/table-search";
-import { useRememberViewOptions } from "@/lib/view-options";
+} from "@/utils/grid-sort";
+import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/utils/shown-photo";
+import { parseTableSearch, type TableSearch } from "@/utils/table-search";
+import { useRememberViewOptions } from "@/utils/view-options";
 import { CameraFilterBar } from "@shared/components/camera-filters";
 import { NoMatchingPhotos } from "@shared/components/photo-filters";
 import { photos as allPhotos } from "@shared/utils/all-photos";

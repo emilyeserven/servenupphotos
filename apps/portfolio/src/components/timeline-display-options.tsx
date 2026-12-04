@@ -9,7 +9,7 @@ import {
   THUMB_SIZES,
   TICK_CHOICES,
   type TimelineDisplay,
-} from "@/lib/timeline-display";
+} from "@/utils/timeline-display";
 
 /**
  * The **Display Options** button at the right of the Timeline's search row that opens its display

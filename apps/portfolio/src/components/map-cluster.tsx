@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import type { MouseEvent } from "react";
 import { PhotoThumbnail } from "@/components/photo-thumbnail";
-import type { PlacedPhoto } from "@/lib/map-photos";
+import type { PlacedPhoto } from "@/utils/map-photos";
 import { Button } from "@shared/components/ui/button";
 import { cn } from "@shared/utils/utils";
 

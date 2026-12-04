@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { PinBoard, type BoardLook } from "@/components/pin-board";
-import type { ColorDisplay } from "@/lib/color-display";
-import type { ChartUp } from "@/lib/color-display";
-import type { KeepInside, WheelPoint } from "@/lib/color-wheel";
-import { graysOf, type LightnessRange } from "@/lib/lightness-range";
+import type { ColorDisplay } from "@/utils/color-display";
+import type { ChartUp } from "@/utils/color-display";
+import type { KeepInside, WheelPoint } from "@/utils/color-wheel";
+import { graysOf, type LightnessRange } from "@/utils/lightness-range";
 import { type VividMeasure, vividnessOf } from "@shared/utils/color-sort";
 import type { PhotoImage } from "@shared/utils/photos";
 

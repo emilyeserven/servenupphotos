@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Grid3x3 } from "lucide-react";
-import { rememberedViewOptions } from "@/lib/view-options";
+import { rememberedViewOptions } from "@/utils/view-options";
 import type { PhotoFilters } from "@shared/utils/photo-filters";
 import { cn } from "@shared/utils/utils";
 

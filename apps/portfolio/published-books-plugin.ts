@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Plugin } from "vite";
 import { withoutPrivate } from "./private-notes.ts";
-import { publishedBookFiles } from "./src/lib/published-book-files.ts";
+import { publishedBookFiles } from "./src/utils/published-book-files.ts";
 
 /** The module with every photo book on the portfolio, and the one with only how many there are. */
 const BOOKS = "virtual:published-books";

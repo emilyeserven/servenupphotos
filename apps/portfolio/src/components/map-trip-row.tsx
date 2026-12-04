@@ -1,7 +1,7 @@
 import { format, parseISO } from "date-fns";
 import { ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { dayKey, type MapTrip } from "@/lib/map-trips";
+import { dayKey, type MapTrip } from "@/utils/map-trips";
 import { cn } from "@shared/utils/utils";
 import { count } from "@shared/utils/words";
 

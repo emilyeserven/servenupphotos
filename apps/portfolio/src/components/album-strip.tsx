@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { coverPhotos } from "@/lib/album-layout";
-import { albumSpots, type ImagePhoto } from "@/lib/spotlight-zones";
+import { coverPhotos } from "@/utils/album-layout";
+import { albumSpots, type ImagePhoto } from "@/utils/spotlight-zones";
 import type { Group } from "@shared/utils/groups";
 import { count } from "@shared/utils/words";
 

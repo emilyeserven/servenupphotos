@@ -13,7 +13,7 @@ Hosts keep their names (`portfolio`, `client-pipeline`, `bff-pipeline`, `be-pipe
 
 ```
 /apps
-  /portfolio            package.json, src/{utils,constants,components,routes,queries,hooks,stores}
+  /portfolio            package.json, src/{utils,constants,components,routes,queries,hooks,stores,data}   (data: the committed photo JSON)
   /client-pipeline      package.json, src/{utils,constants,components,routes,queries,hooks,stores}
   /bff-pipeline         package.json, src/{utils,constants,components,routes}
   /be-pipeline          go.mod, cmd/api/, plugin/, internal/<package>/   (Go: no src/)

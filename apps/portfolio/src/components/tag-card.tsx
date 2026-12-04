@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { PhotoThumbnail } from "@/components/photo-thumbnail";
-import type { ImagePhoto } from "@/lib/spotlight-zones";
-import type { TagEntry, TagSection } from "@/lib/tag-list";
-import { rememberedViewOptions } from "@/lib/view-options";
+import type { ImagePhoto } from "@/utils/spotlight-zones";
+import type { TagEntry, TagSection } from "@/utils/tag-list";
+import { rememberedViewOptions } from "@/utils/view-options";
 import { count } from "@shared/utils/words";
 
 /** The Grid filtered to the tag, in the view and sort the Grid was last left with. */
