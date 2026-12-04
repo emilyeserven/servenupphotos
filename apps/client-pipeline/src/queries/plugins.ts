@@ -1,0 +1,31 @@
+import { mutationOptions, queryOptions } from "@tanstack/react-query";
+import { put, requestJson } from "@/queries/request";
+
+/** One plugin compiled into the backend, as the Plugins card in Settings lists it. */
+export interface PluginInfo {
+  /** The plugin's folder name under plugins/, such as "instagram". */
+  id: string;
+  /** What the Plugins card calls the plugin. */
+  name: string;
+  /** One sentence saying what the plugin adds. */
+  description: string;
+  /** Whether the plugin's switch is on. */
+  enabled: boolean;
+}
+
+/** The answer of GET /api/plugins: every plugin with its switch. */
+export interface PluginsResponse {
+  plugins: PluginInfo[];
+}
+
+/** Every plugin the backend has, with whether each is switched on. */
+export const pluginsQuery = queryOptions({
+  queryKey: ["plugins"],
+  queryFn: () => requestJson<PluginsResponse>("/api/plugins"),
+});
+
+/** Turns one plugin on or off; the backend follows the switch from the next request on. */
+export const switchPluginMutation = mutationOptions({
+  mutationFn: ({ id, enabled }: { id: string; enabled: boolean }) =>
+    put<PluginInfo>(`/api/plugins/${encodeURIComponent(id)}`, { enabled }),
+});

@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Page } from "@/components/page";
 import { QueryResult } from "@/components/query-result";
 import { ChromeExtensionCard } from "@/components/settings/chrome-extension-card";
+import { PluginsCard } from "@/components/settings/plugins-card";
 import { SECTIONS } from "@/components/settings/sections";
 import { SettingsCard } from "@/components/settings/settings-card";
 import { settingsQuery } from "@/queries/settings";
@@ -26,6 +27,7 @@ function SettingsPage() {
           ))
         }
       </QueryResult>
+      <PluginsCard />
       <ChromeExtensionCard />
     </Page>
   );
