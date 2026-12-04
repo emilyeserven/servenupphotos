@@ -1,9 +1,9 @@
 import { useSearch } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { Card, CardContent } from "#components/ui/card";
+import { usePhotoLikers } from "#hooks/use-photo-likers";
 import { photoBooks } from "#queries/photo-books";
 import type { InFlightFileRead } from "#queries/photos";
-import { type ViewerLikes, viewerLikes } from "#queries/viewer-likes";
 import { useCombinedData } from "#stores/combined-data";
 import { type LocalEdit, useLocalEditsStore } from "#stores/local-edits";
 import type { CombinedPhoto } from "#utils/group-photos";
@@ -69,16 +69,6 @@ interface GalleryPhotos {
   paths: Map<number, string>;
 }
 
-/** The people whose Like list has each photo, by photo ID, from User Likes as the next Commit will have them. */
-function likersByPhoto(viewers: ViewerLikes[]): Map<number, Liker[]> {
-  const byPhoto = new Map<number, Liker[]>();
-  for (const { id, name, photos } of viewers) {
-    for (const photo of new Set(photos))
-      byPhoto.set(photo, [...(byPhoto.get(photo) ?? []), { id, name }]);
-  }
-  return byPhoto;
-}
-
 /**
  * The photo books each photo file is placed in, by its path, from the photo books as the next
  * Commit will have them. Only a photo on a page that's in the book counts, not one on a page
@@ -95,7 +85,7 @@ function booksByPath(books: PhotoBook[]): Map<string, BookRef[]> {
 
 /** Who liked each photo, by its ID, and which photo books each file is in, by its path. */
 interface GalleryGroups {
-  likers: Map<number, Liker[]>;
+  likers: ReadonlyMap<number, Liker[]>;
   books: Map<string, BookRef[]>;
 }
 
@@ -133,10 +123,8 @@ export function useGridFilters<T extends GridFile>(all: T[], files: T[]) {
   const search = useSearch({ strict: false }) as Record<string, unknown>;
   const edits = useLocalEditsStore((s) => s.edits);
   const { data } = useCombinedData();
-  const groups = useMemo(
-    () => ({ likers: likersByPhoto(viewerLikes(data)), books: booksByPath(photoBooks(data)) }),
-    [data],
-  );
+  const likers = usePhotoLikers();
+  const groups = useMemo(() => ({ likers, books: booksByPath(photoBooks(data)) }), [likers, data]);
   const { photos: every, paths } = useMemo(
     () => galleryPhotos(all, edits, groups),
     [all, edits, groups],

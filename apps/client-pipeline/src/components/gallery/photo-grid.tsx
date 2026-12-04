@@ -6,6 +6,7 @@ import { DraftMark } from "#components/draft-mark";
 import { CardTools } from "#components/gallery/card-tools";
 import type { GalleryFile } from "#components/gallery/gallery-files";
 import { EditButton, tileId } from "#components/gallery/kind-mark";
+import { LikesMark } from "#components/gallery/likes-mark";
 import { PlaceGpsMark } from "#components/gallery/place-filter";
 import {
   type Selection,
@@ -16,7 +17,7 @@ import {
 import { SquareTile } from "#components/gallery/square-tile";
 import { LowerTierMark } from "#components/lower-tier";
 import { ReEditMark } from "#components/re-edit-card";
-import { LikesMark, useLikeCounts } from "#components/viewer-likes/likes-mark";
+import { usePhotoLikers } from "#hooks/use-photo-likers";
 import { useRevealed } from "#hooks/use-revealed";
 import {
   type GroupKind,
@@ -28,6 +29,7 @@ import {
 import type { InFlightImages } from "#queries/photos";
 import { cn } from "#utils/utils";
 import { EmptyNote, NO_PHOTOS_MATCH } from "@servenup/shared/components/empty-note";
+import type { Liker } from "@servenup/shared/utils/liked-by";
 
 interface PhotoGridProps {
   /** The base branch the photos were read from, for when there are none. */
@@ -51,7 +53,7 @@ interface PhotoGridProps {
  */
 export function PhotoGrid(props: PhotoGridProps) {
   const { shown, selection, onToggle } = props;
-  const likes = useLikeCounts();
+  const likers = usePhotoLikers();
   const [revealed, revealedEnd] = useRevealed(shown.length);
   // Draws at least up to the photo `?photo=` names, so it can be scrolled to.
   const revealedCount = Math.max(revealed, shown.findIndex((f) => f.path === props.highlight) + 1);
@@ -73,7 +75,7 @@ export function PhotoGrid(props: PhotoGridProps) {
             <PhotoCard
               file={file}
               images={props.images}
-              likes={likes}
+              likers={likers}
               selected={selection ? selection.has(file.path) : null}
               onToggle={() => onToggle(file.path)}
               highlighted={file.path === props.highlight}
@@ -90,8 +92,8 @@ export function PhotoGrid(props: PhotoGridProps) {
 interface PhotoCardProps {
   file: GalleryFile;
   images: InFlightImages;
-  /** How many people liked each photo on the User Likes page, by photo ID. */
-  likes: Map<number, number>;
+  /** Who liked each photo, by photo ID, from the plugins that keep likes. */
+  likers: ReadonlyMap<number, Liker[]>;
   /** Whether the photo is chosen; null when photos aren't being chosen. */
   selected: boolean | null;
   onToggle: () => void;
@@ -101,7 +103,7 @@ interface PhotoCardProps {
 }
 
 function PhotoCard(props: PhotoCardProps) {
-  const { file, images, likes, selected, onToggle } = props;
+  const { file, images, likers, selected, onToggle } = props;
   const name = file.name;
   return (
     <article className={cardClass(file, selected, props.highlighted)}>
@@ -118,7 +120,7 @@ function PhotoCard(props: PhotoCardProps) {
             <h2 className="truncate text-sm font-medium" title={name}>
               {name}
             </h2>
-            <LikesMark data={editedObject(file)} counts={likes} />
+            <LikesMark data={editedObject(file)} likers={likers} />
           </div>
           <a
             href={file.fileUrl || undefined}

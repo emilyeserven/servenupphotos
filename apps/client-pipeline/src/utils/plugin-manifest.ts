@@ -1,7 +1,9 @@
 import type { LucideIcon } from "lucide-react";
 import type { ComponentType } from "react";
 import type { SlotId } from "#constants/slots.gen";
+import type { CombinedData } from "#queries/photos";
 import type { PropsOf } from "#utils/slot-props";
+import type { Liker } from "@servenup/shared/utils/liked-by";
 
 /**
  * What a plugin's client-pipeline part adds to the pipeline, exported as the default of its
@@ -21,6 +23,12 @@ export interface PluginManifest {
    * while the plugin is on, at `/settings/<plugin ID>`. Leave it out when the plugin has no settings.
    */
   settings?: PluginSettings;
+  /**
+   * Who liked each photo, by photo ID, from the photo data as the next Commit will have it: the
+   * Gallery's heart badges count them and the Groups picker's Likes filters by them. Leave it out
+   * when the plugin doesn't keep likes; with no plugin giving it, the Gallery shows neither.
+   */
+  likedBy?: (data: CombinedData | undefined) => Map<number, Liker[]>;
 }
 
 /** A plugin's page in Settings. */

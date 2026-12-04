@@ -40,6 +40,28 @@ func init() {
 			return bio, len(bio.Photos) != n
 		},
 	}}})
+	plugin.Register(plugin.Plugin{ID: "likes", DataKinds: []plugin.DataKind{{
+		Key: "likes", Name: "viewer", Folder: "likes", AllFile: "LIKES.json",
+		WithoutPhoto: func(entry json.RawMessage, photo plugin.DeletedPhoto) (any, bool) {
+			var likes testLikes
+			if json.Unmarshal(entry, &likes) != nil {
+				return nil, false
+			}
+			n := len(likes.Photos)
+			likes.Photos = slices.DeleteFunc(likes.Photos, func(id int) bool { return id == photo.ID })
+			return likes, len(likes.Photos) != n
+		},
+	}}})
+}
+
+// testLikes is the second test plugin's kind: a stand-in for the Likes
+// plugin's files, one person's liked photo IDs, which WithoutPhoto takes a
+// deleted photo's ID out of.
+type testLikes struct {
+	ID         string `json:"id"`
+	Name       string `json:"name"`
+	Photos     []int  `json:"photos"`
+	ImportedAt string `json:"importedAt"`
 }
 
 // kindNames is kinds' names, sorted and joined by spaces.

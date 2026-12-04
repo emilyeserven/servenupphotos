@@ -26,7 +26,7 @@ const PAGES: Record<string, QuickEditTarget> = {
   "/spotlight": { href: "/albums", label: "Albums" },
   "/tags": { href: "/tags", label: "Tags" },
   "/bio": { href: "/bio", label: "Bio" },
-  "/likes": { href: "/viewer-likes", label: "User Likes" },
+  "/likes": { href: "/likes", label: "User Likes" },
   "/graph": { href: "/graph-presets", label: "Graph Presets" },
   "/maps/all": { href: "/places", label: "Places" },
 };

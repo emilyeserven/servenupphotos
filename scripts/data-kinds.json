@@ -11,7 +11,6 @@
   { "folder": "lenses", "all": "LENSES.json" },
   { "folder": "captions", "all": "CAPTIONS.json" },
   { "folder": "timeline", "all": "TIMELINE.json" },
-  { "folder": "likes", "all": "LIKES.json" },
   { "folder": "triplines", "all": "TRIPLINES.json" },
   { "folder": "graphs", "all": "GRAPHS.json" },
   { "folder": "gear", "all": "GEAR.json" },
@@ -20,5 +19,6 @@
   { "folder": "booklayouts", "all": "BOOKLAYOUTS.json" },
   { "folder": "sets", "all": "SETS.json" },
   { "folder": "plugins", "all": "PLUGINS.json" },
-  { "folder": "bio", "all": "ALLBIO.json", "plugin": "bio" }
+  { "folder": "bio", "all": "ALLBIO.json", "plugin": "bio" },
+  { "folder": "likes", "all": "LIKES.json", "plugin": "likes" }
 ]

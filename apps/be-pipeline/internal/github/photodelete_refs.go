@@ -39,17 +39,10 @@ func pluginEntriesWithoutPhoto(w *workspace, photo plugin.DeletedPhoto) []ScanCh
 	return changes
 }
 
-// entriesWithoutPhotoID is each viewer likes and trip line file that names the
-// photo with id, with it taken out.
+// entriesWithoutPhotoID is each trip line file that names the photo with id,
+// with it taken out.
 func entriesWithoutPhotoID(w *workspace, id int) []ScanChange {
-	return slices.Concat(
-		cleanEntries(w, ViewerLikesKind, func(likes *ViewerLikes) bool {
-			var changed bool
-			likes.Photos, changed = withoutID(likes.Photos, id)
-			return changed
-		}),
-		cleanEntries(w, TripLines, func(line *TripLine) bool { return tripLineWithout(line, id) }),
-	)
+	return cleanEntries(w, TripLines, func(line *TripLine) bool { return tripLineWithout(line, id) })
 }
 
 // cleanEntries is each readable file of kind that clean changes, read as a T

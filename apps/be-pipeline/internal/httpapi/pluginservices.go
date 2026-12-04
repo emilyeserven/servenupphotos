@@ -23,16 +23,38 @@ type pluginData struct {
 // Save saves entry as the plugin's file named id in folder, one of its own
 // data kinds, answering as the host's save routes do (github.SaveEntry).
 func (p pluginData) Save(ctx context.Context, folder, id string, entry any) (any, error) {
+	kind, cfg, err := p.kind(folder, "Couldn't save the file.")
+	if err != nil {
+		return nil, err
+	}
+	result, err := p.gh.SaveEntry(ctx, cfg, kind, id, entry)
+	return result, pluginFailure(err)
+}
+
+// Delete removes the plugin's file named id in folder, one of its own data
+// kinds, answering as the host's delete routes do (github.DeleteEntry).
+func (p pluginData) Delete(ctx context.Context, folder, id string) (any, error) {
+	kind, cfg, err := p.kind(folder, "Couldn't remove the file.")
+	if err != nil {
+		return nil, err
+	}
+	result, err := p.gh.DeleteEntry(ctx, cfg, kind, id)
+	return result, pluginFailure(err)
+}
+
+// kind is the plugin's data kind kept in folder and the GitHub settings to
+// change it with, or the failure to answer with: failed when folder isn't
+// one of the plugin's own kinds.
+func (p pluginData) kind(folder, failed string) (github.EntryKind, settings.GitHub, error) {
 	i := slices.IndexFunc(p.kinds, func(k plugin.DataKind) bool { return k.Folder == folder })
 	if i == -1 {
-		return nil, &plugin.Failure{Status: http.StatusInternalServerError, Message: "Couldn't save the file.", Body: errorBody("Couldn't save the file.")}
+		return github.EntryKind{}, settings.GitHub{}, &plugin.Failure{Status: http.StatusInternalServerError, Message: failed, Body: errorBody(failed)}
 	}
 	cfg, err := p.store.GitHub()
 	if err != nil {
-		return nil, pluginFailure(settingsFailed(err))
+		return github.EntryKind{}, settings.GitHub{}, pluginFailure(settingsFailed(err))
 	}
-	result, err := p.gh.SaveEntry(ctx, cfg, github.PluginEntryKind(p.kinds[i]), id, entry)
-	return result, pluginFailure(err)
+	return github.PluginEntryKind(p.kinds[i]), cfg, nil
 }
 
 // pluginPictures puts pictures uploaded from the pipeline in R2 for plugins,

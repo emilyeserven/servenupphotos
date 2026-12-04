@@ -1,7 +1,7 @@
-import type { AlbumSuggestions } from "#queries/album-suggestions";
-import { type Group } from "#queries/organize";
-import type { ViewerLikes } from "#queries/viewer-likes";
-import { groupId } from "@servenup/shared/utils/entry-ids";
+import type { ViewerLikes } from "#queries/likes";
+import type { AlbumSuggestions } from "@servenup/client-pipeline/src/queries/album-suggestions";
+import type { Group } from "@servenup/client-pipeline/src/queries/organize";
+import { albumFor } from "@servenup/client-pipeline/src/utils/album-for";
 import { clamp } from "@servenup/shared/utils/values";
 
 /** A photo liked in enough of the chosen Like lists, and who liked it. */
@@ -183,17 +183,6 @@ export function groupByTheme(
 export function idAsName(id: string): string {
   const words = id.replace(/-+/g, " ").trim();
   return words.charAt(0).toUpperCase() + words.slice(1);
-}
-
-/** The album a suggested name is: an existing one with that ID or name (ignoring case), or a new one. */
-export function albumFor(
-  name: string,
-  albums: Pick<Group, "id" | "name">[],
-): { id: string; existing: boolean } {
-  const id = groupId(name);
-  const lower = name.trim().toLowerCase();
-  const found = albums.find((a) => a.id === id || a.name.trim().toLowerCase() === lower);
-  return found ? { id: found.id, existing: true } : { id, existing: false };
 }
 
 /** A suggested album as the review left it. */

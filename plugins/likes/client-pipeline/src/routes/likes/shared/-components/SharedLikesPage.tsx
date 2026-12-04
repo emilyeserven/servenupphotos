@@ -1,18 +1,24 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, getRouteApi } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { GitHubGate } from "#components/organize-page";
-import { Page } from "#components/page";
-import { QueryResult, ReadingNote } from "#components/query-result";
-import { type SavedPhoto, useSavedPhotos } from "#components/saved-photo-picker";
-import { ListsCard } from "#components/shared-likes/lists-card";
-import { SharedPhotos } from "#components/shared-likes/shared-photos";
-import { Card, CardContent } from "#components/ui/card";
-import { type OrganizeResponse, organizeQuery } from "#queries/organize";
-import type { CombinedData } from "#queries/photos";
-import { viewerLikes } from "#queries/viewer-likes";
-import { useCombinedData } from "#stores/combined-data";
-import { sharedLikes } from "#utils/shared-likes";
+import { viewerLikes } from "#queries/likes";
+import { ListsCard } from "#routes/likes/shared/-components/ListsCard";
+import { SharedPhotos } from "#routes/likes/shared/-components/SharedPhotos";
+import { sharedLikes } from "#routes/likes/shared/-utils/shared-likes";
+import { GitHubGate } from "@servenup/client-pipeline/src/components/organize-page";
+import { Page } from "@servenup/client-pipeline/src/components/page";
+import { QueryResult, ReadingNote } from "@servenup/client-pipeline/src/components/query-result";
+import {
+  type SavedPhoto,
+  useSavedPhotos,
+} from "@servenup/client-pipeline/src/components/saved-photo-picker";
+import { Card, CardContent } from "@servenup/client-pipeline/src/components/ui/card";
+import {
+  type OrganizeResponse,
+  organizeQuery,
+} from "@servenup/client-pipeline/src/queries/organize";
+import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
+import { useCombinedData } from "@servenup/client-pipeline/src/stores/combined-data";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 /**
@@ -53,7 +59,7 @@ function Reads() {
   );
 }
 
-const route = getRouteApi("/shared-likes");
+const route = getRouteApi("/likes/shared/");
 
 interface SharedLikesProps {
   data: CombinedData;
@@ -106,7 +112,7 @@ function NoLists() {
       <CardContent>
         <EmptyNote>
           No Like lists yet. Import each person&apos;s list on{" "}
-          <Link to="/viewer-likes" className="text-foreground underline underline-offset-4">
+          <Link to="/likes" className="text-foreground underline underline-offset-4">
             User Likes
           </Link>{" "}
           first.

@@ -1,8 +1,14 @@
-import { HeartIcon } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
-import type { CombinedData } from "#queries/photos";
-import { type ViewerLikes, likeCounts } from "#queries/viewer-likes";
-import { shownPhotos } from "#utils/place-seeds";
+import { type ViewerLikes, likeCounts } from "#queries/likes";
+import { LikeCount } from "@servenup/client-pipeline/src/components/like-count";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
+import { shownPhotos } from "@servenup/client-pipeline/src/utils/place-seeds";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 import { count } from "@servenup/shared/utils/words";
 
@@ -81,18 +87,5 @@ function LikesSummary({
       {count(photos, "photo")} liked by {people}, each counted once per person.
       {note}
     </>
-  );
-}
-
-/** A heart and how many people liked the photo. */
-export function LikeCount({ count: n }: { count: number }) {
-  return (
-    <span
-      className="text-muted-foreground flex shrink-0 items-center gap-1 text-xs"
-      title={count(n, "like")}
-    >
-      <HeartIcon className="size-3.5 fill-rose-500 text-rose-500" aria-hidden />
-      {n}
-    </span>
   );
 }

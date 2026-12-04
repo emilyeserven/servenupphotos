@@ -1,6 +1,6 @@
 # User Likes
 
-`/viewer-likes`, **User Likes** under **Publish** in the sidebar, collects the photos people liked on the portfolio. A visitor likes photos on the portfolio's **My Likes** page and sends you the text **Send to photographer** makes, in one of two forms:
+`/likes`, **User Likes** under **Publish** in the sidebar, collects the photos people liked on the portfolio. It is part of the Likes plugin (`plugins/likes/`), with [Shared Likes](shared-likes.md): its backend part saves and removes the lists (`PUT` and `DELETE /api/likes/{id}`), and its pipeline part has both pages, at `src/routes/likes/`. The old `/viewer-likes` address redirects here. While the plugin is switched off in Settings, the pages are Not Found and the Gallery shows no likes, but every list stays in the photo data as it was. A visitor likes photos on the portfolio's **My Likes** page and sends you the text **Send to photographer** makes, in one of two forms:
 
 - **Discord:** a Markdown list of photo links with their titles and comments, such as `- [Castle Door](https://servenupphotos.net/photos/284/) – love the stones`.
 - **Messenger / Text:** the liked photos' IDs joined with commas, such as `281, 284, 286`.

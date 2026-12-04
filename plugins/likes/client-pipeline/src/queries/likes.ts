@@ -1,5 +1,12 @@
-import { byName, settingEntries, settingMutations, uniqueEntryId } from "#queries/data-files";
-import { parsePastedJson } from "#utils/pasted-json";
+import {
+  byName,
+  settingEntries,
+  settingMutations,
+  uniqueEntryId,
+} from "@servenup/client-pipeline/src/queries/data-files";
+import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
+import { parsePastedJson } from "@servenup/client-pipeline/src/utils/pasted-json";
+import type { Liker } from "@servenup/shared/utils/liked-by";
 
 /**
  * A viewer likes file: one person and the photos they liked on the portfolio's My Likes page and
@@ -107,6 +114,26 @@ function parseIdList(text: string): Omit<ParsedLikes, "fromLinks"> {
     ids: sortedIds(parts.filter(isId).map(Number)),
     skipped: parts.filter((part) => !isId(part)),
   };
+}
+
+/** Each photo data snapshot's likers, so every Gallery tile and filter reads the same map. */
+const likersCache = new WeakMap<CombinedData, Map<number, Liker[]>>();
+
+/**
+ * The people whose Like list has each photo, by photo ID, from User Likes as the next Commit will
+ * have them: what the Gallery's heart badges count and the Groups picker's Likes filter by. The
+ * same data gives back the same map.
+ */
+export function likersByPhoto(data: CombinedData | undefined): Map<number, Liker[]> {
+  const cached = data && likersCache.get(data);
+  if (cached) return cached;
+  const byPhoto = new Map<number, Liker[]>();
+  for (const { id, name, photos } of viewerLikes(data)) {
+    for (const photo of new Set(photos))
+      byPhoto.set(photo, [...(byPhoto.get(photo) ?? []), { id, name }]);
+  }
+  if (data) likersCache.set(data, byPhoto);
+  return byPhoto;
 }
 
 /** How many people liked each photo, by photo ID. */

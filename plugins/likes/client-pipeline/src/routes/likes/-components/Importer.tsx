@@ -1,10 +1,5 @@
 import { UploadIcon } from "lucide-react";
 import { useRef, useState } from "react";
-import { EntryEditorButtons } from "#components/entry-buttons";
-import { Button } from "#components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
-import { Input } from "#components/ui/input";
-import { Textarea } from "#components/ui/textarea";
 import {
   deleteViewerMutation,
   type ViewerLikes,
@@ -14,7 +9,18 @@ import {
   type ParsedLikes,
   parseLikes,
   saveViewerMutation,
-} from "#queries/viewer-likes";
+} from "#queries/likes";
+import { EntryEditorButtons } from "@servenup/client-pipeline/src/components/entry-buttons";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import { Input } from "@servenup/client-pipeline/src/components/ui/input";
+import { Textarea } from "@servenup/client-pipeline/src/components/ui/textarea";
 import { count } from "@servenup/shared/utils/words";
 
 interface ViewerImporterProps {

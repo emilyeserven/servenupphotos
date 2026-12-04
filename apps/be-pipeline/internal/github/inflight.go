@@ -97,9 +97,9 @@ type InFlightResult struct {
 	PullRequest *InFlightPullRequest `json:"pullRequest"`
 	Files       []InFlightFile       `json:"files"`
 	// Albums, Tags, Genres, Places, Localizations, MetaInfo, Cameras, Lenses
-	// Captions, Timeline and Likes are the album, tag, genre, place,
+	// Captions and Timeline are the album, tag, genre, place,
 	// localization, metadata group, camera override, custom lens, caption
-	// template, Trip and viewer likes files in the pull request. Each kind in
+	// template and Trip files in the pull request. Each kind in
 	// groupKinds has one field here, named by its JSON name (see addGroups).
 	Albums        InFlightGroups `json:"albums"`
 	Tags          InFlightGroups `json:"tags"`
@@ -113,7 +113,6 @@ type InFlightResult struct {
 	Lenses        InFlightGroups `json:"lenses"`
 	Captions      InFlightGroups `json:"captions"`
 	Timeline      InFlightGroups `json:"timeline"`
-	Likes         InFlightGroups `json:"likes"`
 	// TripLines are the trip line files in the pull request.
 	TripLines InFlightGroups `json:"triplines"`
 	// Graphs are the graph preset files in the pull request.

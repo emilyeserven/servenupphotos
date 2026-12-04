@@ -1,43 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { SharedLikesPage } from "#components/shared-likes/page";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 /**
- * Shared Likes' search: the people whose Like lists are left out (`skip`), the fewest lists a photo
- * has to be in (`atLeast`, every list when missing), and splitting the photos into albums by location
- * (`by=location`) or theme (`by=theme`) rather than putting them all in one album.
+ * The old Shared Likes page, `/shared-likes`, opens it where the Likes plugin has it now, with the
+ * same lists and grouping in its search.
  */
-interface SharedLikesSearch {
-  skip?: string[];
-  atLeast?: number;
-  by?: "location" | "theme";
-}
-
-/** The people to leave out, when there are any. */
-function parseSkip(value: unknown): Pick<SharedLikesSearch, "skip"> {
-  const skip = Array.isArray(value) ? value.filter((s) => typeof s === "string") : [];
-  return skip.length > 0 ? { skip } : {};
-}
-
-/** The fewest lists, when it's a whole number above 0. */
-function parseAtLeast(value: unknown): Pick<SharedLikesSearch, "atLeast"> {
-  const atLeast = Number(value);
-  return Number.isInteger(atLeast) && atLeast > 0 ? { atLeast } : {};
-}
-
-/** How to split the photos into albums, when they aren't all in one. */
-function parseBy(value: unknown): Pick<SharedLikesSearch, "by"> {
-  return value === "location" || value === "theme" ? { by: value } : {};
-}
-
-function parseSearch(search: Record<string, unknown>): SharedLikesSearch {
-  return {
-    ...parseSkip(search.skip),
-    ...parseAtLeast(search.atLeast),
-    ...parseBy(search.by),
-  };
-}
-
 export const Route = createFileRoute("/shared-likes")({
-  validateSearch: parseSearch,
-  component: SharedLikesPage,
+  beforeLoad: ({ search }) => {
+    throw redirect({ to: "/likes/shared", search, replace: true });
+  },
 });

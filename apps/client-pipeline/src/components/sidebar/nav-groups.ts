@@ -9,8 +9,6 @@ import {
   CameraIcon,
   DatabaseIcon,
   GalleryHorizontalIcon,
-  HeartHandshakeIcon,
-  HeartIcon,
   HistoryIcon,
   ImageIcon,
   LanguagesIcon,
@@ -102,10 +100,7 @@ export const navGroups: readonly NavGroup[] = [
         title: "Albums",
         url: "/albums",
         icon: BookImageIcon,
-        children: [
-          { title: "Album Suggestions", url: "/album-suggestions", icon: LightbulbIcon },
-          { title: "Shared Likes", url: "/shared-likes", icon: HeartHandshakeIcon },
-        ],
+        children: [{ title: "Album Suggestions", url: "/album-suggestions", icon: LightbulbIcon }],
       },
       {
         title: "Tags",
@@ -167,7 +162,6 @@ export const navGroups: readonly NavGroup[] = [
         ],
       },
       { title: "Site Spotlight", url: "/site-spotlight", icon: SparklesIcon },
-      { title: "User Likes", url: "/viewer-likes", icon: HeartIcon },
     ],
   },
   {
