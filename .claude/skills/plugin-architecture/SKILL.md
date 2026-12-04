@@ -71,9 +71,10 @@ Go has its own layout ([go.dev: module layout](https://go.dev/doc/modules/layout
 
 - No `src/`. A Go part is a `go.mod` plus package folders, with entry points in `cmd/<binary>/main.go`.
 - Name each package for what it does (`routes`, `queue`, `exif`), never `utils`, `constants`, `helpers` or `common`. A constant lives in the package that uses it.
-- A plugin's `be-pipeline` part has a `plugin.go` whose `init()` calls `plugin.Register(...)` from `apps/be-pipeline/plugin`. That package is the whole contract between the host and its plugins: plugins can't import `apps/be-pipeline/internal/...` (Go's `internal/` rule), so a host service a plugin needs is offered through `plugin.Services`.
+- A plugin's `be-pipeline` part has a `plugin.go` whose `init()` calls `plugin.Register(plugin.Plugin{ID, Name, Description, OnByDefault, Routes, Start})` from `apps/be-pipeline/plugin`. That package is the whole contract between the host and its plugins: plugins can't import `apps/be-pipeline/internal/...` (Go's `internal/` rule), so a host service a plugin needs is offered through `plugin.Services` (add a field there when one is missing).
+- A plugin adds its routes with `r.HandleFunc("METHOD /<plugin-id>/…", h)` on the `*plugin.Router` its `Routes` gets. Every path starts with the plugin's ID (anything else panics at start-up), and the router answers 404 while the plugin is off.
 - Every Go plugin is built into the binary and registered at startup, whether it's switched on or not. Switching a plugin on or off in the pipeline only lazy-loads its TypeScript; Go code checks whether the plugin is on at runtime (a background job skips its work while it's off). Never use Go's runtime `plugin` package.
-- Add a new Go plugin module to `go.work`.
+- Add a new Go plugin module to `go.work`, then run `pnpm plugins:gen` to rewrite `cmd/api/plugins_gen.go`.
 
 ## Portfolio builds
 
@@ -86,7 +87,7 @@ The portfolio is built in Docker, which copies only the plugins switched on in t
 - A plugin part imports from hosts, from `shared/`, from its own plugin's `shared` part and from itself. Never from another plugin.
 - The one exception: each host has a generated file that lists every plugin (`cmd/api/plugins_gen.go` in Go, a lazy-import manifest in TypeScript). Never edit it by hand, and never import a plugin anywhere else in a host.
 
-Fallow enforces these rules for TypeScript: the `boundaries` in `.fallowrc.json` give each host and each plugin its own zone, and `pnpm check` (and CI) fails on an import that crosses a boundary. Never silence one with a `fallow-ignore` comment or by adding an `allow` to the config; move the code instead. The one exception is the committed photo data in `apps/portfolio/src/data`: it's files the pipeline commits, not code, so it's a `photo-data` zone every package may read, imported as `@data/…`. Code in `shared/` imports itself as `@shared/…`, never `@/…`, which means a different folder in each app. Fallow doesn't read Go, so the Go rules come from Go itself: `internal/` and the compile-time ban on import cycles.
+Fallow enforces these rules for TypeScript: the `boundaries` in `.fallowrc.json` give each host and each plugin its own zone, and `pnpm check` (and CI) fails on an import that crosses a boundary. Never silence one with a `fallow-ignore` comment or by adding an `allow` to the config; move the code instead. The one exception is the committed photo data in `apps/portfolio/src/data`: it's files the pipeline commits, not code, so it's a `photo-data` zone every package may read, imported as `@data/…`. Code in `shared/` imports itself as `@shared/…`, never `@/…`, which means a different folder in each app. Fallow doesn't read Go, so the Go rules come from Go itself (`internal/` and the compile-time ban on import cycles) and from `pnpm check go-plugins` (`scripts/checks/go-plugins.mjs`), which fails when a Go file outside `plugins_gen.go` imports a plugin, when one plugin imports another, or when `plugins_gen.go` is out of date.
 
 If code a host needs is in a plugin, the code belongs in `shared/` (or in the host). If code in `shared/` needs something from a host, move that piece into `shared/` too.
 
@@ -94,7 +95,7 @@ If code a host needs is in a plugin, the code belongs in `shared/` (or in the ho
 
 - [ ] Create `plugins/<plugin-name>/` with only the parts the feature needs, each with the `src/` folders above (or the Go layout).
 - [ ] TypeScript parts: a `package.json` named `@servenup/<plugin-name>-<part>`. The workspace already includes `plugins/*/*`.
-- [ ] Go part: `go.mod`, `plugin.go` registering the plugin, and a line in `go.work`.
+- [ ] Go part: `go.mod`, `plugin.go` registering the plugin, a line in `go.work`, and `pnpm plugins:gen`.
 - [ ] Add the plugin's UI through its manifest's `slots`. If no slot fits, add a `<Slot id>` to the host in the same pull request.
 - [ ] Regenerate the hosts' plugin lists, then run `pnpm check` and `go test ./...` from `apps/be-pipeline`.
 - [ ] Add `docs/<plugin-name>.md` (`.claude/rules/docs.md`), and add the plugin's screenshot fixtures.

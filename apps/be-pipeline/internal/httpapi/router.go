@@ -16,6 +16,7 @@ import (
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/storage"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/transit"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
 // NewRouter returns the HTTP handler for all be-pipeline routes. extractor may be
@@ -38,6 +39,9 @@ type Pipeline struct {
 	// Flight show that the offline copy doesn't have yet. It's run once at
 	// start-up, in the background.
 	WarmOffline func(ctx context.Context)
+	// RunPlugins starts each plugin's background work until ctx ends. It's
+	// run once at start-up, in the background.
+	RunPlugins func(ctx context.Context)
 }
 
 // NewPipeline is NewRouter with the start-up work that goes with it, and the
@@ -52,6 +56,7 @@ func NewPipeline(extractor exif.Extractor, store *settings.Store, checkout strin
 		Handler:      routes(d),
 		WarmOffline:  func(ctx context.Context) { warmOffline(ctx, d) },
 		RunInstagram: func(ctx context.Context) { d.instagram.Run(ctx, time.Minute) },
+		RunPlugins:   func(ctx context.Context) { runPlugins(ctx, d) },
 	}
 }
 
@@ -98,6 +103,8 @@ type routeDeps struct {
 	// instagram posts the Instagram queue, kept in the settings folder, when
 	// each post's time comes.
 	instagram *instagram.Scheduler
+	// plugins is every plugin compiled into the backend (plugin.All).
+	plugins []plugin.Plugin
 }
 
 // newRouteDeps is what the routes are built from, with the offline copy in
@@ -119,6 +126,7 @@ func newRouteDeps(extractor exif.Extractor, store *settings.Store, gh *github.Cl
 		findPhotos: findPhotosFunc(kept.Find(storage.FindPhotos)),
 		route:      routing.New().Path,
 		transit:    transit.New(),
+		plugins:    plugin.All(),
 		instagram: &instagram.Scheduler{
 			Queue: instagram.NewQueue(queue), Tokens: store, API: instagram.NewClient(), Now: time.Now,
 		},
@@ -154,6 +162,7 @@ func routes(d routeDeps) http.Handler {
 	registerPublishRoutes(mux, d)
 	registerOfflineRoutes(mux, d)
 	registerInstagramRoutes(mux, d)
+	registerPluginRoutes(mux, d)
 	return mux
 }
 

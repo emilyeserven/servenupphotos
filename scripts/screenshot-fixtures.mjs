@@ -22,6 +22,7 @@ import { metainfoFixtures } from "./fixtures/metainfo.mjs";
 import { organizeFixtures } from "./fixtures/organize.mjs";
 import { photosFixtures } from "./fixtures/photos.mjs";
 import { placesFixtures } from "./fixtures/places.mjs";
+import { pluginsFixtures } from "./fixtures/plugins.mjs";
 import { publishFixtures } from "./fixtures/publish.mjs";
 import { routerFixtures } from "./fixtures/router.mjs";
 import { settingsFixtures } from "./fixtures/settings.mjs";
@@ -56,6 +57,7 @@ export function defaultFixtures() {
     organizeFixtures(),
     photosFixtures(),
     placesFixtures(),
+    pluginsFixtures(),
     publishFixtures(),
     routerFixtures(),
     settingsFixtures(),

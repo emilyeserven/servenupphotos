@@ -1,0 +1,128 @@
+// Package plugin is the contract between the be-pipeline and the Go part of
+// each plugin (plugins/<id>/be-pipeline). Every plugin is compiled in: its
+// package calls Register from an init function, and cmd/api's generated
+// plugins_gen.go imports each one so that init runs. Whether a plugin is on
+// is a switch in the pipeline's Plugins settings, checked on every request,
+// so turning one on or off never needs a rebuild or a restart.
+//
+// > Frontend analogy: Register is like pushing a route object onto an array
+// that the app's router reads at start-up, and the on/off check is a route
+// guard (TanStack Router's beforeLoad) that runs on every visit.
+package plugin
+
+import (
+	"context"
+	"fmt"
+	"log/slog"
+	"net/http"
+	"regexp"
+	"slices"
+	"strings"
+	"sync"
+)
+
+// Plugin is one plugin's Go part, as its package registers it.
+type Plugin struct {
+	// ID is the plugin's folder name under plugins/, in kebab-case, such as
+	// "instagram". Its routes all start with /<ID>.
+	ID string
+	// Name is what the Plugins settings page calls the plugin, such as
+	// "Instagram".
+	Name string
+	// Description is one sentence on the Plugins settings page saying what
+	// the plugin adds.
+	Description string
+	// OnByDefault turns the plugin on until its switch is first flipped.
+	OnByDefault bool
+	// Routes adds the plugin's routes to r. It's called once at start-up,
+	// whether the plugin is on or not; r answers 404 for them while it's off.
+	// May be nil.
+	Routes func(r *Router, s Services)
+	// Start runs the plugin's background work, such as posting a queue on a
+	// schedule, until ctx ends. It's called once at start-up, in its own
+	// goroutine, whether the plugin is on or not, so it should check
+	// s.Enabled before each piece of work. May be nil.
+	Start func(ctx context.Context, s Services)
+}
+
+// Services is what the be-pipeline hands each plugin.
+type Services struct {
+	// Enabled reports whether the plugin is switched on right now.
+	Enabled func() bool
+	// Logger writes the backend's log lines, tagged with the plugin's ID.
+	Logger *slog.Logger
+	// Dir is a folder next to the settings file for the plugin's own files,
+	// such as a queue. It may not exist yet; "" when the backend keeps no
+	// files, as in tests.
+	Dir string
+}
+
+// Router adds a plugin's routes to the backend, answering 404 for them while
+// the plugin is off.
+type Router struct {
+	mux     *http.ServeMux
+	id      string
+	enabled func() bool
+}
+
+// NewRouter is the Router the be-pipeline hands the plugin with this id,
+// adding its routes to mux and asking enabled before each request.
+func NewRouter(mux *http.ServeMux, id string, enabled func() bool) *Router {
+	return &Router{mux: mux, id: id, enabled: enabled}
+}
+
+// HandleFunc adds a route, such as "GET /instagram/queue". Its path must
+// start with /<ID>, so two plugins never claim the same path; anything else
+// panics at start-up.
+func (r *Router) HandleFunc(pattern string, h http.HandlerFunc) {
+	if !ownsPattern(r.id, pattern) {
+		panic(fmt.Sprintf("plugin %q: route %q must be \"METHOD /%s/…\"", r.id, pattern, r.id))
+	}
+	r.mux.HandleFunc(pattern, func(w http.ResponseWriter, req *http.Request) {
+		if !r.enabled() {
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(http.StatusNotFound)
+			_, _ = fmt.Fprintf(w, "{\"message\":%q}\n", "The "+r.id+" plugin is off. Turn it on in Settings → Plugins.")
+			return
+		}
+		h(w, req)
+	})
+}
+
+// ownsPattern reports whether pattern is "METHOD /<id>" or "METHOD /<id>/…".
+func ownsPattern(id, pattern string) bool {
+	_, path, ok := strings.Cut(pattern, " ")
+	return ok && (path == "/"+id || strings.HasPrefix(path, "/"+id+"/"))
+}
+
+// kebab is a plugin ID: lowercase words joined by hyphens.
+var kebab = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
+
+var (
+	mu         sync.Mutex
+	registered []Plugin
+)
+
+// Register adds a plugin. Call it from the plugin package's init function.
+// It panics on an ID that isn't kebab-case or is already registered, so a
+// mistake stops the backend at start-up rather than later.
+func Register(p Plugin) {
+	mu.Lock()
+	defer mu.Unlock()
+	if !kebab.MatchString(p.ID) {
+		panic(fmt.Sprintf("plugin ID %q isn't kebab-case", p.ID))
+	}
+	if slices.ContainsFunc(registered, func(q Plugin) bool { return q.ID == p.ID }) {
+		panic(fmt.Sprintf("plugin %q is registered twice", p.ID))
+	}
+	registered = append(registered, p)
+}
+
+// All is every registered plugin, sorted by ID.
+func All() []Plugin {
+	mu.Lock()
+	defer mu.Unlock()
+	out := slices.Clone(registered)
+	slices.SortFunc(out, func(a, b Plugin) int { return strings.Compare(a.ID, b.ID) })
+	return out
+}
