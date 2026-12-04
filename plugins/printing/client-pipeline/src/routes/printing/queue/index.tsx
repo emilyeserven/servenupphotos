@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PrintQueue } from "#routes/printing/queue/-components/print-queue-page";
+import { PrintQueue } from "#routes/printing/queue/-components/PrintQueue";
 import { GitHubGate } from "@servenup/client-pipeline/src/components/organize-page";
 import { Page } from "@servenup/client-pipeline/src/components/page";
 import { fixedCrumbs } from "@servenup/client-pipeline/src/components/sidebar/route-crumbs";

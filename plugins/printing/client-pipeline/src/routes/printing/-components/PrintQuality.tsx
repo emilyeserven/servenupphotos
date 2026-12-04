@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { PrintCheckCard } from "#routes/printing/-components/print-check-card";
-import { PrintPhotoTile } from "#routes/printing/-components/print-photo-tile";
-import { PrintSizePicker } from "#routes/printing/-components/print-size-picker";
+import { PrintCheckCard } from "#routes/printing/-components/PrintCheckCard";
+import { PrintPhotoTile } from "#routes/printing/-components/PrintPhotoTile";
+import { PrintSizePicker } from "#routes/printing/-components/PrintSizePicker";
 import { photoKey, printPhotoName } from "#routes/printing/-utils/print-queue";
 import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
 import { SavedPhotoSearch } from "@servenup/client-pipeline/src/components/saved-photo-picker";

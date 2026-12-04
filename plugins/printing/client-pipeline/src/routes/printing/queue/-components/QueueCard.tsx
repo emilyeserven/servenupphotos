@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { photoKey } from "#routes/printing/-utils/print-queue";
-import { QueueItem } from "#routes/printing/queue/-components/queue-item";
+import { QueueItem } from "#routes/printing/queue/-components/QueueItem";
 import { printPicks } from "#stores/printing";
 import {
   Card,

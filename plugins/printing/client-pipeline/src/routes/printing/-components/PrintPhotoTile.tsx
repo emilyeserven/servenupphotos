@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ImageOffIcon } from "lucide-react";
-import { PrintRatingBadge, usePrintCheck } from "#routes/printing/-components/print-rating";
+import { PrintRatingBadge, usePrintCheck } from "#routes/printing/-components/PrintRatingBadge";
 import { photoKey, printPhotoName } from "#routes/printing/-utils/print-queue";
 import { type CombinedPhoto, photoImage } from "@servenup/client-pipeline/src/utils/group-photos";
 import { offlineImageUrl } from "@servenup/client-pipeline/src/utils/offline-thumbnails";

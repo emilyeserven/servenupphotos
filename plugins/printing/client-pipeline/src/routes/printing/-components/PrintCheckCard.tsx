@@ -1,5 +1,5 @@
-import { DownloadOriginalButton } from "#routes/printing/-components/download-original-button";
-import { PrintRatingBadge, usePrintCheck } from "#routes/printing/-components/print-rating";
+import { DownloadOriginalButton } from "#routes/printing/-components/DownloadOriginalButton";
+import { PrintRatingBadge, usePrintCheck } from "#routes/printing/-components/PrintRatingBadge";
 import {
   type Dimensions,
   GOOD_PPI,

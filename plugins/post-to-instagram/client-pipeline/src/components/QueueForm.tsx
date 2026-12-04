@@ -26,7 +26,7 @@ import { Spinner } from "@servenup/client-pipeline/src/components/ui/spinner";
 import { Textarea } from "@servenup/client-pipeline/src/components/ui/textarea";
 import type { PlannedPhoto } from "@servenup/client-pipeline/src/utils/instagram-planned";
 import { dateTimeText, shortDate } from "@servenup/shared/utils/dates";
-import { CropPicker } from "./crop-picker";
+import { CropPicker } from "./CropPicker";
 
 /** What to do before a photo can be queued, by what stops it. */
 const BLOCKERS: Record<QueueBlocker, ReactNode> = {

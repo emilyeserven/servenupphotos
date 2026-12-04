@@ -1,4 +1,4 @@
-import { PrintingNav } from "#components/printing-nav";
+import { PrintingNav } from "#components/PrintingNav";
 import type { PluginManifest } from "@servenup/client-pipeline/src/utils/plugin-manifest";
 
 /**

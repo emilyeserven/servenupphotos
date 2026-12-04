@@ -45,11 +45,11 @@ For anything with client-side code (`portfolio`, `client-pipeline`), put a compo
 plugins/photo-book/client-pipeline/src/routes/
   photo-books/
     route.tsx
-    -components/book-cover.tsx     used by photo-books/ and the routes under it
+    -components/BookCover.tsx      used by photo-books/ and the routes under it
     -constants/page-sizes.ts
     $id/
       index.tsx
-      -components/spread-editor.tsx   used only by $id and below
+      -components/SpreadEditor.tsx    used only by $id and below
 ```
 
 Routes that hold colocated folders are written as folders (`photo-books/route.tsx`), not flat names (`photo-books.index.tsx`). When code moves up a level, move it in the same pull request that adds its new user.

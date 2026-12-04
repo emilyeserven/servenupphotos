@@ -2,7 +2,7 @@
 
 The Printing plugin (`plugins/printing`) adds the pipeline's **Printing** section at the bottom of the sidebar, which checks how clear a photo will be printed at a size (**Print Quality**, `/printing`) and lists the photos waiting to be printed (**Print Queue**, `/printing/queue`). It's on unless it's switched off in Settings' Plugins card, which takes the section away and turns its pages away with Page not found.
 
-Its pages are in `plugins/printing/client-pipeline/src/routes/printing/`, with the parts both pages use in `-components/` and the math in `-utils/print-quality.ts`, and the Print Queue's own parts under `queue/`. The sidebar section is `src/components/printing-nav.tsx`, added through the `sidebar.nav-end` slot, and the choices kept in this browser are `src/stores/printing.ts`. Its `be-pipeline` part only registers it, so it has a switch; it has no routes of its own, since its pages read the photo data the pipeline already serves ([Plugin architecture](plugin-architecture.md#plugin-pages)).
+Its pages are in `plugins/printing/client-pipeline/src/routes/printing/`, with the parts both pages use in `-components/` and the math in `-utils/print-quality.ts`, and the Print Queue's own parts under `queue/`. The sidebar section is `src/components/PrintingNav.tsx`, added through the `sidebar.nav-end` slot, and the choices kept in this browser are `src/stores/printing.ts`. Its `be-pipeline` part only registers it, so it has a switch; it has no routes of its own, since its pages read the photo data the pipeline already serves ([Plugin architecture](plugin-architecture.md#plugin-pages)).
 
 ## Print size
 
