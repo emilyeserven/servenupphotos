@@ -15,9 +15,9 @@ The BFF (`apps/bff-pipeline`) relays every `/api/*` request to the Go backend (`
 }
 ```
 
-When the BFF starts, it asks for these in the background (`src/lib/backend-timeouts.ts`), trying again every 2s for about half a minute while the backend starts, and then waits 5s longer than each, so the backend's own error, which says what timed out, arrives first. The longest matching prefix wins, and its query is left out (`timeoutFor` in `src/lib/timeouts.ts`).
+When the BFF starts, it asks for these in the background (`src/utils/backend-timeouts.ts`), trying again every 2s for about half a minute while the backend starts, and then waits 5s longer than each, so the backend's own error, which says what timed out, arrives first. The longest matching prefix wins, and its query is left out (`timeoutFor` in `src/utils/timeouts.ts`).
 
-If the backend never answers, such as an older backend without the route, the BFF logs a warning and keeps its own hand-written table in `src/lib/timeouts.ts`, the waits it used before. The BFF reads the times once: after changing them, restart the BFF (in `pnpm dev`, saving a BFF file restarts it).
+If the backend never answers, such as an older backend without the route, the BFF logs a warning and keeps its own hand-written table in `src/utils/timeouts.ts`, the waits it used before. The BFF reads the times once: after changing them, restart the BFF (in `pnpm dev`, saving a BFF file restarts it).
 
 > **Frontend analogy:** like a client reading feature flags from the server at boot instead of hard-coding them, with the bundled defaults kept for when the request fails.
 
@@ -27,6 +27,6 @@ Give the handler its own `…Timeout` constant as usual. When the work can take 
 
 ## When the backend stops part way
 
-The relay reads the backend's whole answer before sending it on. If the backend stops part way through, or the wait runs out while a large answer such as a book's PDF is still arriving, the BFF answers 502 (or 504) with its usual JSON message, after taking off the type and headers it had already copied from the backend's answer (`sendFailure` in `apps/bff-pipeline/src/lib/backend.ts`). Before, Fastify refused to send that JSON as a PDF and the page showed "Attempted to send payload of invalid type 'object'" instead.
+The relay reads the backend's whole answer before sending it on. If the backend stops part way through, or the wait runs out while a large answer such as a book's PDF is still arriving, the BFF answers 502 (or 504) with its usual JSON message, after taking off the type and headers it had already copied from the backend's answer (`sendFailure` in `apps/bff-pipeline/src/utils/backend.ts`). Before, Fastify refused to send that JSON as a PDF and the page showed "Attempted to send payload of invalid type 'object'" instead.
 
 > **Frontend analogy:** like resetting a `Response`'s `Content-Type` to JSON in an error boundary, since the success path had already set it to `application/pdf`.

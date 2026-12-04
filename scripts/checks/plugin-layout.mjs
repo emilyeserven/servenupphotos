@@ -21,13 +21,13 @@ const PARTS = {
 };
 
 /**
- * The src/ folders each TypeScript host may have, for the hosts whose folders have been reshaped so
- * far; the others join as they're moved.
+ * The src/ folders each TypeScript host may have.
  */
 const HOSTS = {
   "client-pipeline": [...CLIENT, "routes"],
   // The committed photo data stays in the portfolio (docs/plugin-architecture.md).
   portfolio: [...CLIENT, "routes", "data"],
+  "bff-pipeline": ["utils", "constants", "components", "routes"],
 };
 
 /** A plugin's Go part, a Go module rather than a package.json. */
