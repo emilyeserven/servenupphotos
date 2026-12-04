@@ -1,7 +1,6 @@
 package bio
 
 import (
-	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -10,30 +9,12 @@ import (
 	"testing"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/plugintest"
 )
 
 // portrait is a self-portrait with both links and a size.
 func portrait(image string) *Portrait {
 	return &Portrait{Image: image, Small: image + "-small", Width: 1800, Height: 1200, Alt: " Me "}
-}
-
-// fakeData keeps what Save was given.
-type fakeData struct {
-	folder, id string
-	entry      any
-}
-
-func (f *fakeData) List(context.Context, string) ([]json.RawMessage, error) {
-	return nil, nil
-}
-
-func (f *fakeData) Save(_ context.Context, folder, id string, entry any) (any, error) {
-	f.folder, f.id, f.entry = folder, id, entry
-	return map[string]bool{"changed": true}, nil
-}
-
-func (f *fakeData) Delete(context.Context, string, string) (any, error) {
-	return nil, nil
 }
 
 // put sends body to PUT /bio/<id> on a router with data, answering its
@@ -48,16 +29,16 @@ func put(t *testing.T, data plugin.Data, id, body string) *httptest.ResponseReco
 }
 
 func TestSave(t *testing.T) {
-	data := &fakeData{}
+	data := &plugintest.Data{}
 	rec := put(t, data, "bio", `{"id":"x","text":"# Hi\n\nI take photos.","photos":[`+
 		`{"portrait":{"image":"https://cdn.example/bio/a.webp","small":"https://cdn.example/bio/a-small.webp","width":1800,"height":1200,"alt":" Me "}},`+
 		`{"photo":" apps/portfolio/src/data/photos/A.json "}]}`)
-	if rec.Code != http.StatusOK || data.folder != "bio" || data.id != "bio" {
-		t.Fatalf("status %d (%s), saved %s/%s; want 200 and bio/bio", rec.Code, rec.Body, data.folder, data.id)
+	if rec.Code != http.StatusOK || data.Folder != "bio" || data.ID != "bio" {
+		t.Fatalf("status %d (%s), saved %s/%s; want 200 and bio/bio", rec.Code, rec.Body, data.Folder, data.ID)
 	}
 	// The path's ID wins, the self-portrait stays first, and its alt text and
 	// the photo's path are trimmed.
-	saved, _ := json.Marshal(data.entry)
+	saved, _ := json.Marshal(data.Entry)
 	for _, want := range []string{`"alt":"Me"`, `"photo":"apps/portfolio/src/data/photos/A.json"`} {
 		if !strings.Contains(string(saved), want) {
 			t.Errorf("saved %s, want %s in it", saved, want)
@@ -86,7 +67,7 @@ func TestSaveRefusesABadBio(t *testing.T) {
 			t.Errorf("%s: valid() problem = %q, want a sentence saying what's wrong", tt.name, problem)
 		}
 	}
-	if rec := put(t, &fakeData{}, "about", `{"id":"about","text":"","photos":[]}`); rec.Code != http.StatusBadRequest {
+	if rec := put(t, &plugintest.Data{}, "about", `{"id":"about","text":"","photos":[]}`); rec.Code != http.StatusBadRequest {
 		t.Errorf("PUT /bio/about status %d, want 400", rec.Code)
 	}
 }

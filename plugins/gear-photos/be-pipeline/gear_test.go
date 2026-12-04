@@ -10,29 +10,8 @@ import (
 	"testing"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/plugintest"
 )
-
-// fakeData keeps what Save or Delete was given and lists saved.
-type fakeData struct {
-	saved      []json.RawMessage
-	folder, id string
-	entry      any
-	deleted    bool
-}
-
-func (f *fakeData) List(context.Context, string) ([]json.RawMessage, error) {
-	return f.saved, nil
-}
-
-func (f *fakeData) Save(_ context.Context, folder, id string, entry any) (any, error) {
-	f.folder, f.id, f.entry = folder, id, entry
-	return map[string]bool{"changed": true}, nil
-}
-
-func (f *fakeData) Delete(_ context.Context, folder, id string) (any, error) {
-	f.folder, f.id, f.deleted = folder, id, true
-	return map[string]bool{"changed": true}, nil
-}
 
 // fakePictures keeps what Crop was asked for, and answers uploads with a
 // fixed original.
@@ -68,29 +47,29 @@ func send(t *testing.T, data plugin.Data, pictures plugin.Pictures, method, path
 }
 
 func TestSave(t *testing.T) {
-	data := &fakeData{}
+	data := &plugintest.Data{}
 	rec := send(t, data, nil, http.MethodPut, "/gear-photos/x-t5",
 		`{"id":"other","kind":"camera","name":" Fujifilm X-T5 ","image":"https://cdn.example/gear-photos/b.webp","original":"https://cdn.example/gear-photos/originals/a.png","crop":{"x":0,"y":0,"width":1,"height":1,"fill":"white"},"description":" My main camera "}`)
-	if rec.Code != http.StatusOK || data.folder != "gear-photos" || data.id != "x-t5" {
-		t.Fatalf("status %d (%s), saved %s/%s; want 200 and gear-photos/x-t5", rec.Code, rec.Body, data.folder, data.id)
+	if rec.Code != http.StatusOK || data.Folder != "gear-photos" || data.ID != "x-t5" {
+		t.Fatalf("status %d (%s), saved %s/%s; want 200 and gear-photos/x-t5", rec.Code, rec.Body, data.Folder, data.ID)
 	}
-	g := data.entry.(Gear)
+	g := data.Entry.(Gear)
 	if g.ID != "x-t5" || g.Name != "Fujifilm X-T5" || g.Description != "My main camera" || g.Crop.Fill != "white" {
 		t.Errorf("saved %+v, want the path's ID and the name and description trimmed", g)
 	}
 }
 
 func TestSaveRefusesAClash(t *testing.T) {
-	data := &fakeData{saved: []json.RawMessage{
+	data := &plugintest.Data{Files: []json.RawMessage{
 		json.RawMessage(`{"id":"xt5","kind":"camera","name":"fujifilm x-t5","image":"","description":"a"}`),
 		json.RawMessage(`{"id":"x-t5","kind":"camera","name":"Fujifilm X-T5","image":"","description":"its own file"}`),
 	}}
 	rec := send(t, data, nil, http.MethodPut, "/gear-photos/x-t5", `{"kind":"camera","name":"Fujifilm X-T5","description":"b"}`)
-	if rec.Code != http.StatusConflict || data.entry != nil || !strings.Contains(rec.Body.String(), "xt5") {
-		t.Errorf("status %d (%s), saved %v; want 409 naming xt5 and nothing saved", rec.Code, rec.Body, data.entry)
+	if rec.Code != http.StatusConflict || data.Entry != nil || !strings.Contains(rec.Body.String(), "xt5") {
+		t.Errorf("status %d (%s), saved %v; want 409 naming xt5 and nothing saved", rec.Code, rec.Body, data.Entry)
 	}
 	// A lens may share a camera's name, and a file never clashes with itself.
-	data.saved = data.saved[1:]
+	data.Files = data.Files[1:]
 	if rec := send(t, data, nil, http.MethodPut, "/gear-photos/x-t5", `{"kind":"camera","name":"Fujifilm X-T5","description":"b"}`); rec.Code != http.StatusOK {
 		t.Errorf("saving over its own file: status %d (%s), want 200", rec.Code, rec.Body)
 	}
@@ -119,13 +98,13 @@ func TestSaveRefusesABadFile(t *testing.T) {
 }
 
 func TestDelete(t *testing.T) {
-	data := &fakeData{}
-	if rec := send(t, data, nil, http.MethodDelete, "/gear-photos/x-t5", ""); rec.Code != http.StatusOK || !data.deleted || data.id != "x-t5" {
-		t.Errorf("DELETE: status %d, deleted %v %s; want 200 and x-t5", rec.Code, data.deleted, data.id)
+	data := &plugintest.Data{}
+	if rec := send(t, data, nil, http.MethodDelete, "/gear-photos/x-t5", ""); rec.Code != http.StatusOK || !data.Deleted || data.ID != "x-t5" {
+		t.Errorf("DELETE: status %d, deleted %v %s; want 200 and x-t5", rec.Code, data.Deleted, data.ID)
 	}
-	data = &fakeData{}
-	if rec := send(t, data, nil, http.MethodDelete, "/gear-photos/Not%20An%20ID", ""); rec.Code != http.StatusBadRequest || data.deleted {
-		t.Errorf("DELETE with a bad ID: status %d, deleted %v; want 400 and nothing removed", rec.Code, data.deleted)
+	data = &plugintest.Data{}
+	if rec := send(t, data, nil, http.MethodDelete, "/gear-photos/Not%20An%20ID", ""); rec.Code != http.StatusBadRequest || data.Deleted {
+		t.Errorf("DELETE with a bad ID: status %d, deleted %v; want 400 and nothing removed", rec.Code, data.Deleted)
 	}
 }
 
