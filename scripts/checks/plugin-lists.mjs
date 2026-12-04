@@ -1,6 +1,6 @@
 // Checks what fallow can't see of the plugin layout (.claude/skills/plugin-architecture/SKILL.md):
 // that the generated plugin and slot lists (scripts/plugins-gen.mjs) are up to date, that each
-// `<Slot id>` is used once, that no be-pipeline Go file but plugins_gen.go imports a plugin, and
+// `<Slot id>` is used once in its host, that no be-pipeline Go file but plugins_gen.go imports a plugin, and
 // that no plugin's Go part imports another plugin. Exits 1 and lists each problem.
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
@@ -48,9 +48,15 @@ async function staleProblems() {
   return found.filter(Boolean);
 }
 
-/** Problems with a slot ID used in more than one place. */
+/** Problems with a slot ID used in more than one place of one host; each host has its own slots. */
 async function slotProblems() {
-  const byId = Map.groupBy(await slotUses(), ([, id]) => id);
+  const hosts = await Promise.all([slotUses(), slotUses("apps/portfolio/src")]);
+  return hosts.flatMap(hostSlotProblems);
+}
+
+/** Problems with a slot ID used in more than one place of one host's uses. */
+function hostSlotProblems(uses) {
+  const byId = Map.groupBy(uses, ([, id]) => id);
   return [...byId]
     .filter(([, uses]) => uses.length > 1)
     .map(

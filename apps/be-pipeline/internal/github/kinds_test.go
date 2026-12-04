@@ -40,6 +40,9 @@ func init() {
 			return bio, len(bio.Photos) != n
 		},
 	}}})
+	plugin.Register(plugin.Plugin{ID: "gear-photos", DataKinds: []plugin.DataKind{{
+		Key: "gearphotos", Name: "gear picture", Folder: "gear-photos", AllFile: "GEARPHOTOS.json",
+	}}})
 	plugin.Register(plugin.Plugin{ID: "likes", DataKinds: []plugin.DataKind{{
 		Key: "likes", Name: "viewer", Folder: "likes", AllFile: "LIKES.json",
 		WithoutPhoto: func(entry json.RawMessage, photo plugin.DeletedPhoto) (any, bool) {

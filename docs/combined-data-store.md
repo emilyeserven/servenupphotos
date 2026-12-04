@@ -1,6 +1,6 @@
 # Combined data store
 
-The combined lists, one per [kind of data](#where-the-kind-list-lives) (`ALLPHOTOS.json`, `ALLALBUMS.json`, `ALLTAGS.json`, … `GEAR.json`), are read once, on the Settings branch and at the open **Add photo data** pull request's head (`GET /api/photos/combined` → `GET /photos/combined`), and kept in a Zustand store (`apps/client-pipeline/src/stores/combined-data.ts`) that every page shares: Photos in Flight, Explore Bucket, the Add Photo check and the Instagram calendar. Other endpoints don't read them anymore. They only change when you **Commit** them or the pull request is merged, so the store reads them again only:
+The combined lists, one per [kind of data](#where-the-kind-list-lives) (`ALLPHOTOS.json`, `ALLALBUMS.json`, `ALLTAGS.json`, … `GEARPHOTOS.json`), are read once, on the Settings branch and at the open **Add photo data** pull request's head (`GET /api/photos/combined` → `GET /photos/combined`), and kept in a Zustand store (`apps/client-pipeline/src/stores/combined-data.ts`) that every page shares: Photos in Flight, Explore Bucket, the Add Photo check and the Instagram calendar. Other endpoints don't read them anymore. They only change when you **Commit** them or the pull request is merged, so the store reads them again only:
 
 - once a **Commit** finishes,
 - when Photos in Flight finds another pull request than the one the store read them for, such as after a merge,
@@ -20,7 +20,7 @@ Some changes aren't even kept by the backend: they're kept in the browser until 
 
 ## Where the kind list lives
 
-There are 15 kinds of combined data: photos, albums, tags, genres, places, localizations, metainfo (metadata groups), cameras (camera overrides), lenses (custom lenses), captions (caption templates), timeline (Trips), likes (viewer likes), triplines (trip lines), graphs (graph presets) and gear (gear pictures). Each is a folder of JSON files under the data folder and one combined list in it. The list of them is written once per language:
+There are 15 kinds of combined data: photos, albums, tags, genres, places, localizations, metainfo (metadata groups), cameras (camera overrides), lenses (custom lenses), captions (caption templates), timeline (Trips), likes (viewer likes), triplines (trip lines), graphs (graph presets) and gearphotos (gear pictures, from the Gear Photos plugin, in the `gear-photos` folder). Each is a folder of JSON files under the data folder and one combined list in it. The list of them is written once per language:
 
 - **Go:** `dataKinds` in `apps/be-pipeline/internal/github/kinds.go` (name, folder, combined file). Commit, the snapshot's GraphQL query, `GET /photos/combined` and Photos in Flight all go through it. The answers keep one typed field per kind (`CombinedFiles`, `InFlightResult`), filled by their JSON names.
 - **Pipeline UI:** `COMBINED_KINDS` and `KIND_INFO` (combined file name, heading, the word the sync button counts) in `apps/client-pipeline/src/utils/data-kinds.ts`. `CombinedFiles`, `InFlightRead` and the pending summary are typed from it, and the optimistic updates and Photos in Flight go through it.

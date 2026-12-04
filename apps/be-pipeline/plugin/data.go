@@ -64,6 +64,11 @@ type Data interface {
 	// host's delete routes answer, for WriteResult; a file that isn't there is
 	// a *Failure with status 404.
 	Delete(ctx context.Context, folder, id string) (any, error)
+	// List is every readable file in folder, one of the plugin's own
+	// DataKinds, as the next Commit will have them (the pull request's files
+	// with the changes waiting for Commit over them), such as to check that a
+	// new file doesn't clash with another before Save.
+	List(ctx context.Context, folder string) ([]json.RawMessage, error)
 }
 
 // PictureSize is one WEBP version Pictures.Upload makes of a picture.
@@ -96,6 +101,67 @@ type Pictures interface {
 	// When it can't, it answers the request itself, as the host's uploads
 	// do, and returns false.
 	Upload(ctx context.Context, w http.ResponseWriter, r *http.Request, folder string, sizes []PictureSize) (Picture, bool)
+	// UploadOriginal reads the picture in the "image" part of r's multipart
+	// body and puts it in the bucket as it is, at
+	// <folder>/originals/<hash>-<name>.<ext>, for crops to be cut from with
+	// Crop. When it can't, it answers the request itself and returns false.
+	UploadOriginal(ctx context.Context, w http.ResponseWriter, r *http.Request, folder string) (Original, bool)
+	// Crop cuts crop out of the picture at original, the public link of an
+	// original UploadOriginal put in the bucket (under any folder's
+	// originals/), scales it to size and puts it in the bucket as
+	// <folder>/<hash>-<name>.webp. When it can't, it answers the request
+	// itself, as the host's uploads do, and returns false.
+	Crop(ctx context.Context, w http.ResponseWriter, original, folder string, crop Crop, size CropSize) (Cropped, bool)
+}
+
+// Box is a box in a picture, as fractions of its width and height.
+type Box struct {
+	X      float64 `json:"x"`
+	Y      float64 `json:"y"`
+	Width  float64 `json:"width"`
+	Height float64 `json:"height"`
+}
+
+// Original is where Pictures.UploadOriginal put a picture in R2, as it was
+// uploaded, for crops to be cut from.
+type Original struct {
+	// Key is its object key in the bucket, such as
+	// "gear-photos/originals/1a2b3c4d5e6f-x-t5.png".
+	Key string `json:"key"`
+	// URL is its public link.
+	URL string `json:"url"`
+	// Width and Height are its size upright, in pixels.
+	Width  int `json:"width"`
+	Height int `json:"height"`
+	// Subject is the box around what isn't plain background, such as a
+	// product on a store page's white.
+	Subject Box `json:"subject"`
+}
+
+// Crop is the part of an original that a crop shows, as fractions of the
+// original's width and height. It may reach past the original's edges, which
+// the crop fills with Fill.
+type Crop struct {
+	X      float64 `json:"x"`
+	Y      float64 `json:"y"`
+	Width  float64 `json:"width"`
+	Height float64 `json:"height"`
+	// Fill is what fills the crop around and behind the picture: "white", or
+	// "" to leave it transparent.
+	Fill string `json:"fill,omitempty"`
+}
+
+// CropSize is the size and WEBP quality Pictures.Crop saves a crop at.
+type CropSize struct {
+	Width, Height int
+	// Quality is the WEBP quality, 1 to 100.
+	Quality int
+}
+
+// Cropped is where Pictures.Crop put a crop in R2.
+type Cropped struct {
+	Key string `json:"key"`
+	URL string `json:"url"`
 }
 
 // Failure is an error a host service answers with its own status and body,

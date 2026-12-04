@@ -311,9 +311,9 @@ export const added = {
       },
     },
   ],
-  gear: [
+  gearphotos: [
     {
-      path: `${FOLDER}/gear/camera-fujifilm-x-t5.json`,
+      path: `${FOLDER}/gear-photos/camera-fujifilm-x-t5.json`,
       data: {
         id: "camera-fujifilm-x-t5",
         kind: "camera",
@@ -326,7 +326,7 @@ export const added = {
       },
     },
     {
-      path: `${FOLDER}/gear/camera-fujifilm-x100v.json`,
+      path: `${FOLDER}/gear-photos/camera-fujifilm-x100v.json`,
       data: {
         id: "camera-fujifilm-x100v",
         kind: "camera",

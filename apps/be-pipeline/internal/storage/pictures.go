@@ -39,7 +39,7 @@ func UploadPicture(ctx context.Context, cfg settings.R2, folder, name string, bo
 }
 
 func uploadPicture(ctx context.Context, cfg settings.R2, endpoint, folder, name string, body io.Reader, sizes []PictureSize) (Picture, error) {
-	base, err := gearBase(cfg)
+	base, err := pictureBase(cfg)
 	if err != nil {
 		return Picture{}, err
 	}
@@ -48,7 +48,7 @@ func uploadPicture(ctx context.Context, cfg settings.R2, endpoint, folder, name 
 		return Picture{}, &UploadError{Message: "Couldn't read the upload."}
 	}
 	img, err := versions.Decode(bytes.NewReader(data))
-	if err != nil || GearPictureType(data) == "" {
+	if err != nil || PictureType(data) == "" {
 		return Picture{}, &UploadError{Message: "Couldn't read this picture. Use a JPEG, PNG, WEBP, AVIF, GIF, BMP or TIFF.", NotAPhoto: true}
 	}
 	client := newR2Client(cfg, endpoint)
@@ -63,7 +63,7 @@ func uploadPicture(ctx context.Context, cfg settings.R2, endpoint, folder, name 
 		if err != nil {
 			return Picture{}, &UploadError{Message: "Couldn't make the picture's WEBP versions."}
 		}
-		key := gearKey(folder+"/", keyStem(name)+size.Suffix, data, ".webp")
+		key := pictureKey(folder+"/", keyStem(name)+size.Suffix, data, ".webp")
 		if err := putObject(ctx, client, cfg, key, bytes.NewReader(encoded), int64(len(encoded)), "image/webp", nil); err != nil {
 			return Picture{}, err
 		}

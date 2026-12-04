@@ -41,7 +41,7 @@ const baseTripLines = readFolder("triplines", "TRIPLINES");
 
 const baseGraphs = readFolder("graphs", "GRAPHS");
 
-const baseGear = readFolder("gear", "GEAR");
+const baseGear = readFolder("gear-photos", "GEARPHOTOS");
 
 const baseNotStored = readFolder("notstored", "NOTSTORED");
 
@@ -73,7 +73,7 @@ const headTripLines = withAdded(baseTripLines, added.triplines);
 
 const headGraphs = withAdded(baseGraphs, added.graphs);
 
-const headGear = withAdded(baseGear, added.gear);
+const headGear = withAdded(baseGear, added.gearphotos);
 
 const headNotStored = withAdded(baseNotStored, added.notstored);
 
@@ -136,7 +136,7 @@ function combinedFiles(
     likes: combinedFile("likes", "LIKES.json", likes, branch),
     triplines: combinedFile("triplines", "TRIPLINES.json", triplines, branch),
     graphs: combinedFile("graphs", "GRAPHS.json", graphs, branch),
-    gear: combinedFile("gear", "GEAR.json", gear, branch),
+    gearphotos: combinedFile("gear-photos", "GEARPHOTOS.json", gear, branch),
     notstored: combinedFile("notstored", "NOTSTORED.json", notstored, branch),
     photobooks: combinedFile("photobooks", "PHOTOBOOKS.json", photobooks, branch),
     booklayouts: combinedFile("booklayouts", "BOOKLAYOUTS.json", booklayouts, branch),

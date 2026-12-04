@@ -21,7 +21,7 @@ const COMBINED_KINDS = [
   "likes",
   "triplines",
   "graphs",
-  "gear",
+  "gearphotos",
   "notstored",
   "photobooks",
   "booklayouts",
@@ -30,7 +30,7 @@ const COMBINED_KINDS = [
   "bio",
 ] as const;
 
-/** A kind of combined data, by its name, which is also its folder in the data folder. */
+/** A kind of combined data, by its name, which is also its folder in the data folder unless `KIND_INFO` names another. */
 export type CombinedKind = (typeof COMBINED_KINDS)[number];
 
 /** Every kind but photos, whose files the photo data pull request lists as groups. */
@@ -43,6 +43,8 @@ export const GROUP_KINDS = COMBINED_KINDS.filter((kind): kind is GroupKind => ki
 interface KindInfo {
   /** The combined list Commit builds from the kind's files, in its folder. */
   file: string;
+  /** The kind's folder in the data folder, when it isn't the kind's name: a plugin's folder is named for the plugin. */
+  folder?: string;
   /** The kind's heading in Photos in Flight. */
   heading: string;
   /** One of the kind's files, as the sync button counts them: "3 albums". */
@@ -70,7 +72,12 @@ export const KIND_INFO: Record<CombinedKind, KindInfo> = {
   likes: { file: "LIKES.json", heading: "User likes", pending: "user likes list" },
   triplines: { file: "TRIPLINES.json", heading: "Trip lines", pending: "trip line" },
   graphs: { file: "GRAPHS.json", heading: "Graph presets", pending: "graph preset" },
-  gear: { file: "GEAR.json", heading: "Gear pictures", pending: "gear picture" },
+  gearphotos: {
+    file: "GEARPHOTOS.json",
+    folder: "gear-photos",
+    heading: "Gear pictures",
+    pending: "gear picture",
+  },
   notstored: { file: "NOTSTORED.json", heading: "Not Stored posts", pending: "Not Stored post" },
   photobooks: { file: "PHOTOBOOKS.json", heading: "Photo books", pending: "photo book" },
   booklayouts: {
@@ -89,4 +96,9 @@ export function byKind<K extends CombinedKind, V>(
   value: (kind: K) => V,
 ): Record<K, V> {
   return Object.fromEntries(kinds.map((kind) => [kind, value(kind)])) as Record<K, V>;
+}
+
+/** The kind of combined data whose folder is named folder, if any. */
+export function kindInFolder(folder: string): CombinedKind | undefined {
+  return COMBINED_KINDS.find((kind) => (KIND_INFO[kind].folder ?? kind) === folder);
 }

@@ -53,6 +53,7 @@
   "dependencies": {
     "@fontsource-variable/manrope": "catalog:",
     "@servenup/bio-portfolio": "workspace:*",
+    "@servenup/gear-photos-portfolio": "workspace:*",
     "@servenup/photo-data": "workspace:*",
     "@servenup/shared": "workspace:*",
     "@tanstack/react-query": "catalog:",

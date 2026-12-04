@@ -3,7 +3,7 @@ name: Combine photo data
 # Rebuilds the combined lists in apps/portfolio/src/data on the branch it's
 # started on, committed back to that branch: one per kind listed in
 # scripts/data-kinds.json (photos/ALLPHOTOS.json, albums/ALLALBUMS.json, ...,
-# gear/GEAR.json), each every other JSON file in its folder as one array sorted by file name. Photos without a title, or set aside as Undecided, are drafts and are left out
+# gear-photos/GEARPHOTOS.json), each every other JSON file in its folder as one array sorted by file name. Photos without a title, or set aside as Undecided, are drafts and are left out
 # of ALLPHOTOS.json, unless include_untitled is checked (see docs/drafts.md); unselected photos always are (see docs/compare-groups.md), and so are casual photos (see docs/trip-pages.md). The pipeline's Commit button
 # does the same itself (CommitCombined in apps/be-pipeline), and also bakes
 # triplines/TRIPLINES.geo.json and triplines/TRIPPAGES.json, which this leaves as they are, with the same

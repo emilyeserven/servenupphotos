@@ -33,8 +33,6 @@ type CombinedFiles struct {
 	TripLines InFlightAllPhotos `json:"triplines"`
 	// Graphs is GRAPHS.json, the Graph page's presets and preset groups.
 	Graphs InFlightAllPhotos `json:"graphs"`
-	// Gear is GEAR.json, the cameras' and lenses' own pictures.
-	Gear InFlightAllPhotos `json:"gear"`
 	// NotStored is NOTSTORED.json, the Instagram posts whose photo isn't in
 	// the portfolio.
 	NotStored InFlightAllPhotos `json:"notstored"`

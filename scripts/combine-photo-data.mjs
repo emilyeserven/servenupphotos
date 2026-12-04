@@ -1,5 +1,5 @@
 // Makes a local copy of each combined file in apps/portfolio/src/data, such as ALLPHOTOS.local.json,
-// PLACES.local.json and GEAR.local.json (one per kind in scripts/data-kinds.json), which the portfolio uses
+// PLACES.local.json and GEARPHOTOS.local.json (one per kind in scripts/data-kinds.json), which the portfolio uses
 // in place of the committed combined files whenever they have anything in them. It asks, in turn:
 //
 // 1. The photo pipeline, when it's running locally (PIPELINE_URL, or else http://localhost:8080

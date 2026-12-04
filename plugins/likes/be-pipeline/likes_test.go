@@ -20,6 +20,10 @@ type fakeData struct {
 	deleted    bool
 }
 
+func (f *fakeData) List(context.Context, string) ([]json.RawMessage, error) {
+	return nil, nil
+}
+
 func (f *fakeData) Save(_ context.Context, folder, id string, entry any) (any, error) {
 	f.folder, f.id, f.entry = folder, id, entry
 	return map[string]bool{"changed": true}, nil

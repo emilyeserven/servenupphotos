@@ -14,7 +14,7 @@ type SettingKind =
   | "likes"
   | "triplines"
   | "graphs"
-  | "gear"
+  | "gearphotos"
   | "notstored"
   | "photobooks"
   | "booklayouts"

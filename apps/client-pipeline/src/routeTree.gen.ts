@@ -52,6 +52,7 @@ import { Route as AlbumsDotindexRouteImport } from './routes/albums.index'
 import { Route as AlbumsDotidRouteImport } from './routes/albums.$id'
 import { Route as BioIndexRouteImport } from './../../../plugins/bio/client-pipeline/src/routes/bio/index'
 import { Route as Compare_DotautogroupRouteImport } from './routes/compare_.autogroup'
+import { Route as GearPhotosIndexRouteImport } from './../../../plugins/gear-photos/client-pipeline/src/routes/gear-photos/index'
 import { Route as GenresDotindexRouteImport } from './routes/genres.index'
 import { Route as GenresDotidRouteImport } from './routes/genres.$id'
 import { Route as LightroomAlbumsIndexRouteImport } from './../../../plugins/lightroom-albums/client-pipeline/src/routes/lightroom-albums/index'
@@ -299,6 +300,11 @@ const Compare_DotautogroupRoute = Compare_DotautogroupRouteImport.update({
   path: '/compare/autogroup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GearPhotosIndexRoute = GearPhotosIndexRouteImport.update({
+  id: '/gear-photos/',
+  path: '/gear-photos/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GenresDotindexRoute = GenresDotindexRouteImport.update({
   id: '/genres/',
   path: '/genres/',
@@ -509,6 +515,7 @@ export interface FileRoutesByFullPath {
   '/update-data/$section': typeof UpdateDataDotsectionRoute
   '/albums/': typeof AlbumsDotindexRoute
   '/bio/': typeof BioIndexRoute
+  '/gear-photos/': typeof GearPhotosIndexRoute
   '/genres/': typeof GenresDotindexRoute
   '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
   '/likes/': typeof LikesIndexRoute
@@ -582,6 +589,7 @@ export interface FileRoutesByTo {
   '/update-data/$section': typeof UpdateDataDotsectionRoute
   '/albums': typeof AlbumsDotindexRoute
   '/bio': typeof BioIndexRoute
+  '/gear-photos': typeof GearPhotosIndexRoute
   '/genres': typeof GenresDotindexRoute
   '/lightroom-albums': typeof LightroomAlbumsIndexRoute
   '/likes': typeof LikesIndexRoute
@@ -659,6 +667,7 @@ export interface FileRoutesById {
   '/update-data/$section': typeof UpdateDataDotsectionRoute
   '/albums/': typeof AlbumsDotindexRoute
   '/bio/': typeof BioIndexRoute
+  '/gear-photos/': typeof GearPhotosIndexRoute
   '/genres/': typeof GenresDotindexRoute
   '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
   '/likes/': typeof LikesIndexRoute
@@ -737,6 +746,7 @@ export interface FileRouteTypes {
     | '/update-data/$section'
     | '/albums/'
     | '/bio/'
+    | '/gear-photos/'
     | '/genres/'
     | '/lightroom-albums/'
     | '/likes/'
@@ -810,6 +820,7 @@ export interface FileRouteTypes {
     | '/update-data/$section'
     | '/albums'
     | '/bio'
+    | '/gear-photos'
     | '/genres'
     | '/lightroom-albums'
     | '/likes'
@@ -886,6 +897,7 @@ export interface FileRouteTypes {
     | '/update-data/$section'
     | '/albums/'
     | '/bio/'
+    | '/gear-photos/'
     | '/genres/'
     | '/lightroom-albums/'
     | '/likes/'
@@ -961,6 +973,7 @@ export interface RootRouteChildren {
   TagsDotidRoute: typeof TagsDotidRoute
   AlbumsDotindexRoute: typeof AlbumsDotindexRoute
   BioIndexRoute: typeof BioIndexRoute
+  GearPhotosIndexRoute: typeof GearPhotosIndexRoute
   GenresDotindexRoute: typeof GenresDotindexRoute
   LightroomAlbumsIndexRoute: typeof LightroomAlbumsIndexRoute
   LikesIndexRoute: typeof LikesIndexRoute
@@ -1283,6 +1296,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Compare_DotautogroupRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gear-photos/': {
+      id: '/gear-photos/'
+      path: '/gear-photos'
+      fullPath: '/gear-photos/'
+      preLoaderRoute: typeof GearPhotosIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/genres/': {
       id: '/genres/'
       path: '/genres'
@@ -1598,6 +1618,7 @@ const rootRouteChildren: RootRouteChildren = {
   TagsDotidRoute: TagsDotidRoute,
   AlbumsDotindexRoute: AlbumsDotindexRoute,
   BioIndexRoute: BioIndexRoute,
+  GearPhotosIndexRoute: GearPhotosIndexRoute,
   GenresDotindexRoute: GenresDotindexRoute,
   LightroomAlbumsIndexRoute: LightroomAlbumsIndexRoute,
   LikesIndexRoute: LikesIndexRoute,

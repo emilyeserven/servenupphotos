@@ -10,6 +10,15 @@ const BIO = {
   enabled: true,
 };
 
+/** The Gear Photos plugin, switched on, as GET /api/plugins lists it. */
+const GEAR_PHOTOS = {
+  id: "gear-photos",
+  name: "Gear Photos",
+  description:
+    "Gives your cameras and lenses their own pictures and a few words, shown in the Gear & settings info pane.",
+  enabled: true,
+};
+
 /** The Likes plugin, switched on, as GET /api/plugins lists it. */
 const LIKES = {
   id: "likes",
@@ -48,7 +57,9 @@ const LIGHTROOM_ALBUMS = {
 /** The sample answers for the plugins routes, keyed "METHOD /api/path". */
 export function pluginsFixtures() {
   return {
-    "GET /api/plugins": { plugins: [BIO, LIGHTROOM_ALBUMS, LIKES, POST_TO_INSTAGRAM, PRINTING] },
+    "GET /api/plugins": {
+      plugins: [BIO, GEAR_PHOTOS, LIGHTROOM_ALBUMS, LIKES, POST_TO_INSTAGRAM, PRINTING],
+    },
     "PUT /api/plugins/bio": ({ body }) => ({ ...BIO, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/post-to-instagram": ({ body }) => ({
       ...POST_TO_INSTAGRAM,
@@ -56,6 +67,10 @@ export function pluginsFixtures() {
     }),
     "PUT /api/plugins/lightroom-albums": ({ body }) => ({
       ...LIGHTROOM_ALBUMS,
+      enabled: Boolean(body?.enabled),
+    }),
+    "PUT /api/plugins/gear-photos": ({ body }) => ({
+      ...GEAR_PHOTOS,
       enabled: Boolean(body?.enabled),
     }),
     "PUT /api/plugins/likes": ({ body }) => ({ ...LIKES, enabled: Boolean(body?.enabled) }),

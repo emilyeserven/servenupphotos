@@ -32,7 +32,6 @@ import {
   SettingsIcon,
   ShapesIcon,
   SignpostIcon,
-  SlidersHorizontalIcon,
   SparklesIcon,
   TagIcon,
   TagsIcon,
@@ -192,14 +191,11 @@ export const navGroups: readonly NavGroup[] = [
         })),
       },
       {
-        // The camera and lens pages; Gear itself opens Gear Pictures.
+        // The camera and lens pages; Gear itself opens Camera Overrides.
         title: "Gear",
-        url: "/gear-pictures",
+        url: "/camera-overrides",
         icon: CameraIcon,
-        children: [
-          { title: "Camera Overrides", url: "/camera-overrides", icon: SlidersHorizontalIcon },
-          { title: "Metadata Groups", url: "/metadata-groups", icon: ApertureIcon },
-        ],
+        children: [{ title: "Metadata Groups", url: "/metadata-groups", icon: ApertureIcon }],
       },
       { title: "Graph Presets", url: "/graph-presets", icon: ChartColumnIcon },
     ],
