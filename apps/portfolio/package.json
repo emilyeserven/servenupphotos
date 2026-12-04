@@ -53,6 +53,7 @@
   "dependencies": {
     "@fontsource-variable/manrope": "catalog:",
     "@servenup/bio-portfolio": "workspace:*",
+    "@servenup/graphs-portfolio": "workspace:*",
     "@servenup/photo-data": "workspace:*",
     "@servenup/photo-sets-portfolio": "workspace:*",
     "@servenup/shared": "workspace:*",

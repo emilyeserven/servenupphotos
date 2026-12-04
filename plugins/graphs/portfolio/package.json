@@ -1,0 +1,39 @@
+{
+  "name": "@servenup/graphs-portfolio",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#routes/*": {
+      "types": [
+        "./src/routes/*.ts",
+        "./src/routes/*.tsx",
+        "./src/routes/*/index.ts",
+        "./src/routes/*"
+      ],
+      "default": "./src/routes/*"
+    }
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --import ../../../scripts/test-aliases-register.mjs --test --test-reporter=dot \"src/routes/**/-utils/*.test.ts\""
+  },
+  "dependencies": {
+    "@servenup/graphs-shared": "workspace:*",
+    "@servenup/portfolio": "workspace:*",
+    "@servenup/shared": "workspace:*",
+    "@tanstack/react-router": "catalog:",
+    "lucide-react": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "recharts": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}
