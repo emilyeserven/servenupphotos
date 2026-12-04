@@ -3,16 +3,14 @@ import { Camera } from "lucide-react";
 import type * as React from "react";
 import { QuickEditButton } from "#components/quick-edit-button";
 import { SidebarCollapseButton } from "#components/sidebar-collapse-button";
+import { NavGroup } from "#components/sidebar/nav-group";
 import { navGroups } from "#components/sidebar/nav-groups";
-import { NavItem } from "#components/sidebar/nav-item";
 import { Slot } from "#components/slot";
 import { ThemeButton } from "#components/theme-button";
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
-  SidebarGroup,
-  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
@@ -57,18 +55,9 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
       <SidebarContent>
         {navGroups.map((group) => (
-          <SidebarGroup key={group.title}>
-            <SidebarGroupLabel className="text-sm text-sidebar-foreground">
-              {group.title}
-            </SidebarGroupLabel>
-            <SidebarMenu>
-              {group.items.map((page) => (
-                <NavItem key={page.url} page={page} onNavigate={closeOnMobile} />
-              ))}
-            </SidebarMenu>
-          </SidebarGroup>
+          <NavGroup key={group.title} group={group} onNavigate={closeOnMobile} />
         ))}
-        <Slot id="sidebar.nav-end" />
+        <Slot id="sidebar.nav-end" onNavigate={closeOnMobile} />
       </SidebarContent>
       <SidebarFooter>
         <ThemeButton />

@@ -1,8 +1,5 @@
-import { DownloadOriginalButton } from "#components/printing/download-original-button";
-import { PrintRatingBadge, usePrintCheck } from "#components/printing/print-rating";
-import { Card, CardContent, CardHeader, CardTitle } from "#components/ui/card";
-import { type CombinedPhoto, photoImage } from "#utils/group-photos";
-import { offlineImageUrl } from "#utils/offline-thumbnails";
+import { DownloadOriginalButton } from "#routes/printing/-components/download-original-button";
+import { PrintRatingBadge, usePrintCheck } from "#routes/printing/-components/print-rating";
 import {
   type Dimensions,
   GOOD_PPI,
@@ -12,9 +9,17 @@ import {
   type PrintChoice,
   RATING_TEXT,
   sizeText,
-} from "#utils/print-quality";
-import { printPhotoName } from "#utils/print-queue";
-import { cn } from "#utils/utils";
+} from "#routes/printing/-utils/print-quality";
+import { printPhotoName } from "#routes/printing/-utils/print-queue";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import { type CombinedPhoto, photoImage } from "@servenup/client-pipeline/src/utils/group-photos";
+import { offlineImageUrl } from "@servenup/client-pipeline/src/utils/offline-thumbnails";
+import { cn } from "@servenup/client-pipeline/src/utils/utils";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 import { PRINT_DPI } from "@servenup/shared/utils/photo-book-dpi";
 

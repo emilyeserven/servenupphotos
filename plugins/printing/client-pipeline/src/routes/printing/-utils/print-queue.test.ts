@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { printPhotoName } from "#utils/print-queue";
+import { printPhotoName } from "#routes/printing/-utils/print-queue";
 
 const photos = [
   { id: 1, file: "a.jpg", albums: ["prints"] },

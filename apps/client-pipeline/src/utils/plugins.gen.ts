@@ -4,4 +4,8 @@ import type { PluginLoader } from "#utils/plugin-manifest";
 /** Loads each plugin's client-pipeline part by plugin ID; `<Slot>` calls one only while it's switched on. */
 export const pluginLoaders: Record<string, PluginLoader> = {
   "post-to-instagram": () => import("@servenup/post-to-instagram-client-pipeline"),
+  "printing": () => import("@servenup/printing-client-pipeline"),
 };
+
+/** The plugins with pages, each under `/<plugin ID>/`, which `__root.tsx` turns away while it's off. */
+export const pluginPages: readonly string[] = ["printing"];

@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { GitHubGate } from "#components/organize-page";
-import { Page } from "#components/page";
-import { PrintQueue } from "#components/printing/print-queue-page";
+import { PrintQueue } from "#routes/printing/queue/-components/print-queue-page";
+import { GitHubGate } from "@servenup/client-pipeline/src/components/organize-page";
+import { Page } from "@servenup/client-pipeline/src/components/page";
+import { fixedCrumbs } from "@servenup/client-pipeline/src/components/sidebar/route-crumbs";
 
-export const Route = createFileRoute("/print-queue")({
+export const Route = createFileRoute("/printing/queue/")({
   component: PrintQueueRoute,
-  staticData: { wide: true },
+  staticData: { wide: true, crumbs: fixedCrumbs("Printing", "Print Queue") },
 });
 
 /** The Print Queue page, under Printing in the sidebar: the photos in the album chosen as the queue. */

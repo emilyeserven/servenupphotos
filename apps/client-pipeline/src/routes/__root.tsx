@@ -1,10 +1,11 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { createRootRouteWithContext, Outlet } from "@tanstack/react-router";
+import { createRootRouteWithContext, Link, Outlet } from "@tanstack/react-router";
 import type * as React from "react";
 import { AppSidebar } from "#components/app-sidebar";
 import { CombinedDataSync } from "#components/combined-data-sync";
 import { ConfirmDialog } from "#components/confirm-dialog";
 import { InFlightBackupKeeper } from "#components/in-flight-backup-keeper";
+import { Page } from "#components/page";
 import { NavBreadcrumbs } from "#components/sidebar/nav-breadcrumbs";
 import type { RouteCrumbs } from "#components/sidebar/route-crumbs";
 import { SyncStatus } from "#components/sync-status";
@@ -12,6 +13,7 @@ import { Separator } from "#components/ui/separator";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "#components/ui/sidebar";
 import { TooltipProvider } from "#components/ui/tooltip";
 import { useSidebarStore } from "#stores/sidebar";
+import { guardPluginPage } from "#utils/plugin-pages";
 
 interface RouterContext {
   queryClient: QueryClient;
@@ -29,8 +31,25 @@ declare module "@tanstack/react-router" {
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({
+  // A plugin's pages are in the route tree whether it's on or not; this keeps them shut while it's off.
+  beforeLoad: ({ location, context }) => guardPluginPage(location.pathname, context.queryClient),
   component: RootLayout,
+  notFoundComponent: NotFound,
 });
+
+/** A page that isn't there, or belongs to a plugin switched off in Settings. */
+function NotFound() {
+  return (
+    <Page
+      title="Page not found"
+      description="There's no page here. If it belongs to a plugin, the plugin may be switched off in Settings."
+    >
+      <Link to="/settings" className="text-sm underline underline-offset-4">
+        Open Settings
+      </Link>
+    </Page>
+  );
+}
 
 function RootLayout() {
   const sidebarOpen = useSidebarStore((state) => state.open);

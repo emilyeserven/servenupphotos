@@ -1,13 +1,22 @@
 import { useState } from "react";
-import { PrintCheckCard } from "#components/printing/print-check-card";
-import { PrintPhotoTile } from "#components/printing/print-photo-tile";
-import { PrintSizePicker } from "#components/printing/print-size-picker";
-import { QueryResult } from "#components/query-result";
-import { SavedPhotoSearch } from "#components/saved-photo-picker";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
-import { useCombinedData } from "#stores/combined-data";
-import { type CombinedPhoto, currentPhotos } from "#utils/group-photos";
-import { photoKey, printPhotoName } from "#utils/print-queue";
+import { PrintCheckCard } from "#routes/printing/-components/print-check-card";
+import { PrintPhotoTile } from "#routes/printing/-components/print-photo-tile";
+import { PrintSizePicker } from "#routes/printing/-components/print-size-picker";
+import { photoKey, printPhotoName } from "#routes/printing/-utils/print-queue";
+import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
+import { SavedPhotoSearch } from "@servenup/client-pipeline/src/components/saved-photo-picker";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import { useCombinedData } from "@servenup/client-pipeline/src/stores/combined-data";
+import {
+  type CombinedPhoto,
+  currentPhotos,
+} from "@servenup/client-pipeline/src/utils/group-photos";
 import { EmptyNote, NO_PHOTOS_MATCH } from "@servenup/shared/components/empty-note";
 
 /**

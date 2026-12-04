@@ -5,6 +5,11 @@ import type { PlannedPhoto } from "#utils/instagram-planned";
  * missing here passes nothing. Add a slot here when its `<Slot>` gets a `props` prop.
  */
 export interface SlotProps {
+  /** Below the sidebar's page groups, for a plugin's own group of links. */
+  "sidebar.nav-end": {
+    /** Closes the sidebar's sheet on a phone after a link is followed. */
+    onNavigate: () => void;
+  };
   /** One photo on the Planned Posts page, under Mark as Scheduled. */
   "instagram-planned.photo": {
     planned: PlannedPhoto;

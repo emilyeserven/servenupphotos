@@ -26,8 +26,6 @@ import {
   MessageSquareTextIcon,
   PaletteIcon,
   PlaneIcon,
-  PrinterIcon,
-  PrinterCheckIcon,
   RefreshCwIcon,
   RotateCcwIcon,
   ScaleIcon,
@@ -54,6 +52,11 @@ export interface NavPage {
   /** The subpage a `$section` URL opens, such as `image-names` for `/update-data/$section`. */
   section?: string;
   icon: LucideIcon;
+  /**
+   * Whether only its own URL highlights it, not the pages under it, as for Print Quality
+   * (`/printing`), whose sibling Print Queue is at `/printing/queue`.
+   */
+  exact?: boolean;
   /** A small header shown above this page in its submenu, starting a group such as Tools under Tags. */
   heading?: string;
   /** Pages listed under it in its submenu, such as Small Tags under Tags. */
@@ -168,13 +171,6 @@ export const navGroups: readonly NavGroup[] = [
     ],
   },
   {
-    title: "Printing",
-    items: [
-      { title: "Print Quality", url: "/printing", icon: PrinterCheckIcon },
-      { title: "Print Queue", url: "/print-queue", icon: PrinterIcon },
-    ],
-  },
-  {
     title: "Configuration",
     items: [
       {
@@ -222,15 +218,19 @@ export function pagePath(page: NavPage): string {
 }
 
 /** Whether the open page is this sidebar page or one under it, such as an Update Data subpage. */
-export function isUnder(pathname: string, url: string) {
+function isUnder(pathname: string, url: string) {
   return pathname === url || pathname.startsWith(`${url}/`);
+}
+
+/** Whether the open page is this sidebar page, or one under it unless it's `exact`. */
+export function opens(pathname: string, page: NavPage): boolean {
+  const path = pagePath(page);
+  return page.exact ? pathname.replace(/\/$/, "") === path : isUnder(pathname, path);
 }
 
 /** Whether the open page is this sidebar page, one under it, or one in its submenu. */
 export function isWithin(pathname: string, page: NavPage): boolean {
-  return (
-    isUnder(pathname, pagePath(page)) || (page.children ?? []).some((c) => isWithin(pathname, c))
-  );
+  return opens(pathname, page) || (page.children ?? []).some((c) => isWithin(pathname, c));
 }
 
 /** Where the open page is in the sidebar: its section, and the page with the one in its submenu after it. */

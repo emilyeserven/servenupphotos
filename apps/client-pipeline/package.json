@@ -82,6 +82,7 @@
     "@fontsource/noto-sans-kr": "catalog:",
     "@servenup/photo-data": "workspace:*",
     "@servenup/post-to-instagram-client-pipeline": "workspace:*",
+    "@servenup/printing-client-pipeline": "workspace:*",
     "@servenup/shared": "workspace:*",
     "@tanstack/react-form": "1.33.5",
     "@tanstack/react-query": "catalog:",
@@ -106,6 +107,7 @@
   "devDependencies": {
     "@tailwindcss/vite": "catalog:",
     "@tanstack/router-plugin": "catalog:",
+    "@tanstack/virtual-file-routes": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",

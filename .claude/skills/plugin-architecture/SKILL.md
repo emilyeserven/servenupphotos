@@ -54,6 +54,13 @@ plugins/photo-book/client-pipeline/src/routes/
 
 Routes that hold colocated folders are written as folders (`photo-books/route.tsx`), not flat names (`photo-books.index.tsx`). When code moves up a level, move it in the same pull request that adds its new user.
 
+## Plugin pages
+
+- A plugin's pages are TanStack Router file routes in its client-pipeline part's `src/routes/<plugin-id>/`, so each path starts with `/<plugin-id>/`. The pipeline's `vite.config.ts` merges every plugin's `src/routes/` into its route tree (virtual file routes, `physical("", dir)`), so they're typed in `routeTree.gen.ts`; never add a host route file for a plugin page.
+- `__root.tsx` turns a plugin's page away with Not Found while the plugin is off (`utils/plugin-pages.ts`, from the `pluginPages` list in `plugins.gen.ts`), so a page needs no guard of its own. Run `pnpm plugins:gen` after adding a plugin's first page.
+- The switch comes from the backend, so a plugin with pages has a `be-pipeline` part that registers it, even with no routes.
+- Link to the pages from a slot (`sidebar.nav-end` for a sidebar group, drawn with the host's `NavGroup`), never from a host page.
+
 ## UI slots
 
 A plugin adds to a host's UI only through slots. A slot is a place in the host's UI with a unique ID, where plugins' components are drawn.

@@ -1,11 +1,41 @@
+import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
+import { physical, rootRoute } from "@tanstack/virtual-file-routes";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
+/** The pipeline's own pages, which the router plugin reads. */
+const ROUTES = path.resolve(import.meta.dirname, "src/routes");
+
+/**
+ * Each plugin's pages folder (`plugins/<id>/client-pipeline/src/routes`), from the pipeline's
+ * routes folder, for every plugin that has one. Their pages join the pipeline's route tree, each
+ * under `/<plugin id>/`, and `__root.tsx` turns a page away while its plugin is off
+ * (docs/plugin-architecture.md).
+ */
+function pluginPages(): string[] {
+  const plugins = path.resolve(import.meta.dirname, "../../plugins");
+  return readdirSync(plugins, { withFileTypes: true })
+    .filter((e) => e.isDirectory())
+    .map((e) => path.join(plugins, e.name, "client-pipeline/src/routes"))
+    .filter((dir) => existsSync(dir))
+    .map((dir) => path.relative(ROUTES, dir));
+}
+
+/** The pipeline's pages with every plugin's pages merged in at the top level. */
+const routes = rootRoute("__root.tsx", [
+  physical("", "."),
+  ...pluginPages().map((dir) => physical("", dir)),
+]);
+
 export default defineConfig({
-  plugins: [tanstackRouter({ target: "react", autoCodeSplitting: true }), react(), tailwindcss()],
+  plugins: [
+    tanstackRouter({ target: "react", autoCodeSplitting: true, virtualRouteConfig: routes }),
+    react(),
+    tailwindcss(),
+  ],
   resolve: {
     alias: {
       // The committed photo data, a package of its own (@servenup/photo-data). An alias too, because
