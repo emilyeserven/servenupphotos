@@ -15,7 +15,7 @@ import {
 } from "@/lib/spotlight-focus-edits";
 import { previewOf } from "@/lib/spotlight-preview";
 import { useLocalEditsStore } from "@/stores/local-edits";
-import type { ZoneFocus } from "@portfolio/lib/photos";
+import type { ZoneFocus } from "@shared/utils/photos";
 
 /**
  * The photo's focus point in the zone: where to click on it to keep that part in view when the

@@ -15,8 +15,8 @@ import {
 import { filterTree, matchesSearch } from "@/lib/lightroom-filter";
 import { cn } from "@/lib/utils";
 import { type LightroomView, useLightroomAlbumsStore } from "@/stores/lightroom-albums";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote } from "@shared/components/empty-note";
+import { count } from "@shared/utils/words";
 
 /** Which albums the tree shows: every album, the ones without a stage, or the ones at one stage. */
 type StageFilter = "all" | "none" | LightroomStage;

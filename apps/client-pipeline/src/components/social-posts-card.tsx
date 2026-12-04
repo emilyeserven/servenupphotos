@@ -20,8 +20,8 @@ import {
   statusLabels,
 } from "@/lib/social-posts";
 import { cn } from "@/lib/utils";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote } from "@shared/components/empty-note";
+import { count } from "@shared/utils/words";
 
 interface SocialPostsCardProps {
   value: SocialPostDraft[];

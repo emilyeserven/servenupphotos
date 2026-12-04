@@ -18,8 +18,8 @@ import { fieldValues, type MetaValueCount, showRange } from "@/lib/meta-values";
 import { shownPhotos } from "@/lib/place-seeds";
 import { cn } from "@/lib/utils";
 import { useCombinedData } from "@/stores/combined-data";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote } from "@shared/components/empty-note";
+import { count } from "@shared/utils/words";
 
 /** The Metadata Groups page: named groups of camera, lens, focal length and other EXIF values. */
 export function MetadataGroupsPage() {

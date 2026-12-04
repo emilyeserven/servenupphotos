@@ -4,7 +4,7 @@ import { PhotoTile, squareUrl } from "@/components/group-photo-grid";
 import { type CombinedPhoto, currentListedPhotos } from "@/lib/group-photos";
 import { cn } from "@/lib/utils";
 import { useCombinedData } from "@/stores/combined-data";
-import { EmptyNote } from "@portfolio/components/empty-note";
+import { EmptyNote } from "@shared/components/empty-note";
 
 /** The photos ALLPHOTOS.json lists, by photo ID, for their Square Thumbnails. */
 export type PhotosById = ReadonlyMap<number, CombinedPhoto>;

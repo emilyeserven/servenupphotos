@@ -1,7 +1,7 @@
 import { ImageOff } from "lucide-react";
 import { useState } from "react";
-import { type PhotoImage } from "@/lib/photos";
-import { cn } from "@/lib/utils";
+import { type PhotoImage } from "@shared/utils/photos";
+import { cn } from "@shared/utils/utils";
 
 /** The square thumbnail, or the Small version cropped square for photos saved before thumbnails. */
 export function PhotoThumbnail({ image }: { image: PhotoImage }) {

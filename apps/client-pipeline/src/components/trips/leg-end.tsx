@@ -6,8 +6,8 @@ import { PointFields } from "@/components/trips/point-fields";
 import { StationSearch } from "@/components/trips/station-search";
 import type { TripPhoto } from "@/lib/trip-days";
 import { endSpot, ridesLegLine } from "@/lib/trip-legs";
-import { weekdayDate } from "@portfolio/lib/dates";
-import { SELECT_CLASS } from "@portfolio/lib/segmented-control";
+import { weekdayDate } from "@shared/utils/dates";
+import { SELECT_CLASS } from "@shared/utils/segmented-control";
 
 interface LegEndFieldProps {
   /** What the end is, such as "Leaves". */

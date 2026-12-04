@@ -5,7 +5,7 @@ import { QueryResult } from "@/components/query-result";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { longDayFormat } from "@/lib/calendar";
 import { type SpotlightZone, spotlightZones, zoneAlbum } from "@/lib/site-spotlight";
-import { parseIsoDate } from "@portfolio/lib/dates";
+import { parseIsoDate } from "@shared/utils/dates";
 
 /** When each Site Spotlight zone was last given its album, and which album it shows. */
 export function SiteSpotlightCard() {

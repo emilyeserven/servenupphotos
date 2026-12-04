@@ -12,8 +12,8 @@ import { usePastedAnswer } from "@/hooks/use-pasted-answer";
 import { readLocalizationAnswer } from "@/lib/localization-answer";
 import { localizationPrompt, rowsToFill } from "@/lib/localization-prompt";
 import type { LocalizationRow } from "@/lib/place-seeds";
-import type { Place } from "@portfolio/lib/place-entries";
-import { count } from "@portfolio/lib/words";
+import type { Place } from "@shared/utils/place-entries";
+import { count } from "@shared/utils/words";
 
 /** How many names a prompt asks about until another number is chosen. */
 const defaultNameCount = 25;

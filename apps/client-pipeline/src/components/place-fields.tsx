@@ -8,14 +8,9 @@ import { usePlaces } from "@/components/place-fields/use-places";
 import { PlaceGpsAdders } from "@/components/place-gps-adder";
 import { PlaceScopeNote, usePlaceScope } from "@/components/place-scope";
 import { Input } from "@/components/ui/input";
-import type { Place, PhotoPlace } from "@portfolio/lib/place-entries";
-import {
-  placeCity,
-  specificFirst,
-  swappedPlaces,
-  withParent,
-} from "@portfolio/lib/place-hierarchy";
-import { rowJoin, withBetweenJoin } from "@portfolio/lib/place-joins";
+import type { Place, PhotoPlace } from "@shared/utils/place-entries";
+import { placeCity, specificFirst, swappedPlaces, withParent } from "@shared/utils/place-hierarchy";
+import { rowJoin, withBetweenJoin } from "@shared/utils/place-joins";
 
 /**
  * What PlaceFields edits: the photo's places, the place name kept with them, and its custom city

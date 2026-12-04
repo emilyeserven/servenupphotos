@@ -26,8 +26,8 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import { WaitingForCommit } from "@/components/waiting-for-commit";
 import { cn } from "@/lib/utils";
-import { EmptyNote, NO_PHOTOS_MATCH } from "@portfolio/components/empty-note";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
+import { count } from "@shared/utils/words";
 
 /** Adds saved photos to an album, then reads the saved photos again and follows CI's rebuild. */
 export function useAlbumAdd() {

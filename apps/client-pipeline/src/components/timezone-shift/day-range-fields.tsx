@@ -1,5 +1,5 @@
 import { DatePicker } from "@/components/date-picker";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** The days to list photos from, as "2016-12-23"; `to` is blank for one day. */
 interface DayRange {

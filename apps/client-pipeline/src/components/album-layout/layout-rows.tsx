@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { EMPTY_ROW, MAX_ROW_PHOTOS, emptyRow, placedIds, withRow } from "@/lib/album-layout-editor";
 import { moved, photoId } from "@/lib/album-photo-order";
 import type { CombinedPhoto } from "@/lib/group-photos";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface LayoutRowsProps {
   layout: AlbumRow[];

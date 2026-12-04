@@ -1,7 +1,7 @@
 import { Check, Star } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import type { GraphConfig } from "@/lib/graph-data";
-import { type GraphPreset, presetIsOn, spotlightPresets } from "@/lib/graph-presets";
+import { Button } from "@shared/components/ui/button";
+import type { GraphConfig } from "@shared/utils/graph-data";
+import { type GraphPreset, presetIsOn, spotlightPresets } from "@shared/utils/graph-presets";
 
 /** Picking a preset: the graph takes its settings, and the filters stay as they are. */
 type OnPick = (change: Partial<GraphConfig>) => void;

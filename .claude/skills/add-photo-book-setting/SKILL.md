@@ -15,8 +15,8 @@ A photo book is one file, `photobooks/<id>.json`, saved as a change waiting for 
 
 ## 2. Client type and logic
 
-- Add the optional field to `PhotoBook` (or `BookPage`) in `apps/portfolio/src/lib/photo-book.ts`, with a doc comment, absent meaning the old behavior so older files still read.
-- Put what it does in a new `apps/portfolio/src/lib/photo-book-<topic>.ts` (shared with the portfolio, imported as `@portfolio/lib/…`) with a `photo-book-<topic>.test.ts` next to it, not in `photo-book.ts` or a component. Run `pnpm --filter @servenup/portfolio test`.
+- Add the optional field to `PhotoBook` (or `BookPage`) in `shared/utils/photo-book.ts`, with a doc comment, absent meaning the old behavior so older files still read.
+- Put what it does in a new `shared/utils/photo-book-<topic>.ts` (shared with the portfolio, imported as `@shared/utils/…`) with a `photo-book-<topic>.test.ts` next to it, not in `photo-book.ts` or a component. Run `pnpm --filter @servenup/shared test`.
 
 ## 3. UI
 

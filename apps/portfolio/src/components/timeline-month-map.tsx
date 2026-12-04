@@ -2,14 +2,14 @@ import { Link } from "@tanstack/react-router";
 import { format, parseISO } from "date-fns";
 import { ChevronDown, Route } from "lucide-react";
 import { useId, useState } from "react";
-import { SketchDrawing } from "@/components/sketch-drawing";
 import { type DaysSketch, useDaysSketches } from "@/components/timeline-route-sketch";
-import { Button } from "@/components/ui/button";
-import { fitView } from "@/lib/fit-view";
-import type { Photo } from "@/lib/photos";
-import { MONTH_SKETCH_SIZE } from "@/lib/route-sketch";
-import { cn } from "@/lib/utils";
-import { isoDate } from "@portfolio/lib/dates";
+import { SketchDrawing } from "@shared/components/sketch-drawing";
+import { Button } from "@shared/components/ui/button";
+import { isoDate } from "@shared/utils/dates";
+import { fitView } from "@shared/utils/fit-view";
+import type { Photo } from "@shared/utils/photos";
+import { MONTH_SKETCH_SIZE } from "@shared/utils/route-sketch";
+import { cn } from "@shared/utils/utils";
 
 /** The days the photos were taken, as TRIPLINES.geo.json writes them, earliest first. */
 function daysOf(photos: Photo[]): string[] {

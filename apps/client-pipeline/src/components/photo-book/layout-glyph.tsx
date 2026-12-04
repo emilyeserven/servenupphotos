@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import type { PageLayout } from "@portfolio/lib/photo-book";
-import { type LayoutLook, textBeside, textFirst } from "@portfolio/lib/photo-book-layouts";
+import type { PageLayout } from "@shared/utils/photo-book";
+import { type LayoutLook, textBeside, textFirst } from "@shared/utils/photo-book-layouts";
 
 const PHOTO = "rounded-[1px] bg-current opacity-70";
 

@@ -4,7 +4,7 @@ import type { PublishedFile } from "@/api/photos";
 import { selectProblem } from "@/components/gallery/published-file";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** What a Gallery card that puts a mark on the chosen photos, or takes it off, says and does. */
 export interface BulkMarkCardProps {

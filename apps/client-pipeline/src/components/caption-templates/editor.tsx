@@ -15,9 +15,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { PHOTO_BOOK_PLATFORM, socialPlatforms } from "@/lib/social-posts";
-import { type CaptionTemplate } from "@portfolio/lib/caption-place-form";
-import { formConditions } from "@portfolio/lib/caption-place-form";
-import { STARTER_TEMPLATE } from "@portfolio/lib/caption-template";
+import { type CaptionTemplate } from "@shared/utils/caption-place-form";
+import { formConditions } from "@shared/utils/caption-place-form";
+import { STARTER_TEMPLATE } from "@shared/utils/caption-template";
 
 const NEW: CaptionTemplate = { id: "", name: "", platform: "", template: STARTER_TEMPLATE };
 

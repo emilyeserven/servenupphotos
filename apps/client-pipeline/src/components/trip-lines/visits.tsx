@@ -23,7 +23,7 @@ import {
   withVisit,
 } from "@/lib/trip-visits";
 import { useCombinedData } from "@/stores/combined-data";
-import type { Place } from "@portfolio/lib/place-entries";
+import type { Place } from "@shared/utils/place-entries";
 
 interface VisitsProps {
   day: TripDay;

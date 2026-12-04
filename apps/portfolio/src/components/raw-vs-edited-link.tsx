@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { SquareSplitHorizontal } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import type { Photo } from "@/lib/photos";
+import { Button } from "@shared/components/ui/button";
+import type { Photo } from "@shared/utils/photos";
 
 /**
  * The photo viewer's Raw vs Edited button, for a photo whose unedited original is shown on the

@@ -12,12 +12,12 @@ import { type PlannedPhoto, plannedPhotos } from "@/lib/instagram-planned";
 import { withHashtags } from "@/lib/instagram-queue";
 import { parseHashtags } from "@/lib/social-posts";
 import { useCombinedData } from "@/stores/combined-data";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { defaultCaptionTemplate } from "@portfolio/lib/caption-place-form";
-import { fillTemplate } from "@portfolio/lib/caption-place-form";
-import { plainCaption } from "@portfolio/lib/caption-styles";
-import { captionLists, captionValues } from "@portfolio/lib/caption-template";
-import { isoDate } from "@portfolio/lib/dates";
+import { EmptyNote } from "@shared/components/empty-note";
+import { defaultCaptionTemplate } from "@shared/utils/caption-place-form";
+import { fillTemplate } from "@shared/utils/caption-place-form";
+import { plainCaption } from "@shared/utils/caption-styles";
+import { captionLists, captionValues } from "@shared/utils/caption-template";
+import { isoDate } from "@shared/utils/dates";
 
 /** The planned post's own caption, trimmed, or "" when it has none. */
 function writtenCaption(planned: PlannedPhoto): string {

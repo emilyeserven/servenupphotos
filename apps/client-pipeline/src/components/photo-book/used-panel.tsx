@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { useDropTarget } from "@/hooks/use-drop-target";
 import { isEditablePage } from "@/lib/photo-book-page-editor";
 import { cn } from "@/lib/utils";
-import type { BookUnit } from "@portfolio/lib/photo-book-order";
+import type { BookUnit } from "@shared/utils/photo-book-order";
 
 interface UsedPanelProps {
   /** The pages and spreads in the book, in its order. */

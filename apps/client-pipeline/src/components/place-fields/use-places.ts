@@ -4,8 +4,8 @@ import { type ComboboxOption } from "@/components/ui/combobox";
 import { inferredOptions, inferredPlaces } from "@/lib/inferred-places";
 import { shownPhotos } from "@/lib/place-seeds";
 import { useCombinedData } from "@/stores/combined-data";
-import { entryId } from "@portfolio/lib/entry-ids";
-import { type Localization, localizationId, type Place } from "@portfolio/lib/place-entries";
+import { entryId } from "@shared/utils/entry-ids";
+import { type Localization, localizationId, type Place } from "@shared/utils/place-entries";
 
 /** The places as a map from ID to name, for showing them. */
 function placeNames(places: Place[]): Map<string, string> {

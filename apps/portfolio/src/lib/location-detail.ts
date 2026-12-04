@@ -1,4 +1,4 @@
-import type { PhotoLocation, PhotoLocationParts } from "@/lib/photos";
+import type { PhotoLocation, PhotoLocationParts } from "@shared/utils/photos";
 
 /**
  * How much of where a photo was taken the Table's Place column shows, as named in the URL:

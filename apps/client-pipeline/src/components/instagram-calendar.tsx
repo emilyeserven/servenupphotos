@@ -47,8 +47,8 @@ import {
 import { cn } from "@/lib/utils";
 import { useChangedPhotoFiles } from "@/stores/combined-data";
 import { useLocalEditsStore } from "@/stores/local-edits";
-import { isoDate, parseIsoDate } from "@portfolio/lib/dates";
-import { count } from "@portfolio/lib/words";
+import { isoDate, parseIsoDate } from "@shared/utils/dates";
+import { count } from "@shared/utils/words";
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 

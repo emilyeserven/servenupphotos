@@ -11,8 +11,8 @@ import { currentPhotos } from "@/lib/group-photos";
 import type { BookAlbum } from "@/lib/photo-book-album";
 import { useCombinedData } from "@/stores/combined-data";
 import { printQueueAlbum } from "@/stores/printing";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { SELECT_CLASS } from "@portfolio/lib/segmented-control";
+import { EmptyNote } from "@shared/components/empty-note";
+import { SELECT_CLASS } from "@shared/utils/segmented-control";
 
 /**
  * The Print Queue page's content: the album used as the print queue, the print size, and the

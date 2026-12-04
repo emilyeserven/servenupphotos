@@ -1,7 +1,7 @@
-import type { BookPage, PhotoBook } from "@portfolio/lib/photo-book";
-import { isGeneratedPage } from "@portfolio/lib/photo-book-generated";
-import { savedPageId } from "@portfolio/lib/photo-book-generated-pages";
-import { isTextPage } from "@portfolio/lib/photo-book-text";
+import type { BookPage, PhotoBook } from "@shared/utils/photo-book";
+import { isGeneratedPage } from "@shared/utils/photo-book-generated";
+import { savedPageId } from "@shared/utils/photo-book-generated-pages";
+import { isTextPage } from "@shared/utils/photo-book-text";
 
 /** Whether the page has words to edit in the page editor: a text page, or a generated page such as the Places Index. */
 export function isEditablePage(page: BookPage): boolean {

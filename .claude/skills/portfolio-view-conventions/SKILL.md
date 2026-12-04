@@ -9,7 +9,7 @@ Every portfolio view (`apps/portfolio/src/routes/grid.tsx`, `timeline.tsx`, `map
 
 ## Where the photos come from
 
-- Every view reads `photos` (or calls `photosFromData`) from `apps/portfolio/src/lib/photos.ts`, which turns the committed photo JSON (or `ALLPHOTOS.local.json` from `pnpm photos:local`) into the `Photo` type. A new field a view needs goes on `Photo` there, not into a view's own parsing. The fields are listed in `docs/data-model.md`.
+- Every view reads `photos` (or calls `photosFromData`) from `shared/utils/photos.ts`, which turns the committed photo JSON (or `ALLPHOTOS.local.json` from `pnpm photos:local`) into the `Photo` type. A new field a view needs goes on `Photo` there, not into a view's own parsing. The fields are listed in `docs/data-model.md`.
 - The Gallery reads its photos the same way (`photosFromData` in `apps/client-pipeline/src/lib/smart-album-photos.ts`), so a change to `Photo` reaches both apps.
 
 ## Display Options
@@ -23,7 +23,7 @@ Every view's display options use `ViewOptionsButton` in `apps/portfolio/src/comp
 
 ## Filter pickers
 
-Build a filter picker on `SectionPicker` (`apps/portfolio/src/components/section-picker.tsx`) and follow [Picker conventions](../../../docs/portfolio-filters/clearing-filters.md#picker-conventions):
+Build a filter picker on `SectionPicker` (`shared/components/section-picker.tsx`) and follow [Picker conventions](../../../docs/portfolio-filters/clearing-filters.md#picker-conventions):
 
 - [ ] More about a section goes behind `InfoButton` (`components/info-button.tsx`), the last thing in the section's top row, and what it shows goes in `SectionPicker`'s `aside` panel on the right (pass a wider `width` while it shows). Never inside the controls or in a hover.
 - [ ] **Group by** and **Sort** are small `PickMenu` icon buttons (`components/pick-menu.tsx`) left of the (i), not tab rows or segmented controls.
@@ -33,9 +33,9 @@ Build a filter picker on `SectionPicker` (`apps/portfolio/src/components/section
 
 ## Imports shared with the pipeline's Gallery
 
-The Gallery imports the Grid's filters (`CameraFilterBar`, `VisualsPicker`, … in `apps/client-pipeline/src/components/gallery/grid-filters.tsx`) through the `@portfolio/*` alias (see "The portfolio Grid's filters" in `docs/gallery.md`):
+The Gallery imports the Grid's filters (`CameraFilterBar`, `VisualsPicker`, … in `apps/client-pipeline/src/components/gallery/grid-filters.tsx`) from `shared/` through the `@shared/*` alias (see "The portfolio Grid's filters" in `docs/gallery.md`):
 
-- [ ] A file reached from those imports uses `@portfolio/` for its own imports, not `@/`, since `@/` means a different folder in each app. `view-options-button.tsx` and `section-picker.tsx` are such files.
+- [ ] A file in `shared/` uses `@shared/` for its own imports, not `@/`, since `@/` means a different folder in each app. `view-options-button.tsx` and `section-picker.tsx` are such files.
 - [ ] A package such a file imports has to be in `apps/client-pipeline/package.json` **and** in `resolve.dedupe` of its `vite.config.ts`, or the pipeline's build fails with "failed to resolve import".
 
 ## Finish

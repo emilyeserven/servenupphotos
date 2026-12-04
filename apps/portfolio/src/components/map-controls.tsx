@@ -6,17 +6,17 @@ import { MapLegend } from "@/components/map-legend";
 import { MapPlacePicker } from "@/components/map-place-picker";
 import { MapViewControls } from "@/components/map-view-controls";
 import { NearestInGridButton } from "@/components/nearest-in-grid-button";
-import { MoreFilterControls } from "@/components/photo-filters";
 import { PlaceAreaLayer } from "@/components/place-area-layer";
 import { TripLinesLayer } from "@/components/trip-lines-layer";
 import { ViewInGridButton } from "@/components/view-in-grid-button";
-import { visualsOwnFilters } from "@/components/visuals-picker";
 import type { MapDisplay } from "@/lib/map-display";
 import { gridFiltersFor } from "@/lib/map-grid-link";
 import { type PlacedPhoto, placedPhotos } from "@/lib/map-photos";
-import { filterPhotos, parseFilters, type PhotoFilters } from "@/lib/photo-filters";
 import { useShownArea } from "@/lib/place-areas";
 import { parseVisualFilters, type VisualSearch } from "@/lib/visual-filters";
+import { MoreFilterControls } from "@shared/components/photo-filters";
+import { visualsOwnFilters } from "@shared/components/visuals-picker";
+import { filterPhotos, parseFilters, type PhotoFilters } from "@shared/utils/photo-filters";
 
 /**
  * The map's controls under its title: **Places**, which moves the map to a place and shades its

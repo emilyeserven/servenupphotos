@@ -10,7 +10,7 @@ import {
   placeName,
 } from "@/components/prune-tags/change-list";
 import { tagLibraryFollowUpPrompt } from "@/lib/tag-library-prompt";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface SectionsProps {
   preview: TagLibraryPreview;

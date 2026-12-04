@@ -15,6 +15,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/bff-pipeline/package.json apps/bff-pipeline/
 COPY apps/client-pipeline/package.json apps/client-pipeline/
 COPY apps/portfolio/package.json apps/portfolio/
+COPY shared/package.json shared/
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     pnpm install --frozen-lockfile --filter @servenup/bff-pipeline... --filter @servenup/client-pipeline...
 COPY . .

@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { FieldLabel } from "@/components/field-label";
 import { cn } from "@/lib/utils";
-import type { Place } from "@portfolio/lib/place-entries";
-import { JOIN_WORDS, chainPhrase, childJoin, joinLabel } from "@portfolio/lib/place-joins";
+import type { Place } from "@shared/utils/place-entries";
+import { JOIN_WORDS, chainPhrase, childJoin, joinLabel } from "@shared/utils/place-joins";
 
 const SELECT = cn(
   "border-input dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm shadow-xs",

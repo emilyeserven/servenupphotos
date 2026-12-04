@@ -8,7 +8,7 @@ import { SectionTitle } from "@/components/section-title";
 import { GROUP_KINDS, KIND_INFO } from "@/lib/data-kinds";
 import { lineChanges } from "@/lib/json-changes";
 import { cn } from "@/lib/utils";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface GroupFilesProps {
   title: string;

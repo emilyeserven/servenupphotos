@@ -4,15 +4,10 @@ import { FormCondition } from "@/components/caption-templates/form-condition";
 import { FormView } from "@/components/caption-templates/form-view";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import {
-  type PlaceForm,
-  filledLines,
-  formLines,
-  withLine,
-} from "@portfolio/lib/caption-place-form";
-import type { CaptionValues } from "@portfolio/lib/caption-template";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote } from "@shared/components/empty-note";
+import { type PlaceForm, filledLines, formLines, withLine } from "@shared/utils/caption-place-form";
+import type { CaptionValues } from "@shared/utils/caption-template";
+import { count } from "@shared/utils/words";
 
 /** A photo that uses a form, by name, with the place name the form makes for it. */
 export interface FormExample {

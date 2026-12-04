@@ -1,6 +1,6 @@
 /**
  * `servenup/empty-note`: an empty list, grid or panel is shown with `EmptyNote`
- * (`apps/portfolio/src/components/empty-note.tsx`), never as a hand-styled muted paragraph. It
+ * (`shared/components/empty-note.tsx`), never as a hand-styled muted paragraph. It
  * flags a `<p>` with `text-muted-foreground` whose text starts "No …", "None" or "Nothing".
  */
 import { classStrings, elementName, fileOf, UI_DIR } from "../helpers.mjs";
@@ -39,7 +39,7 @@ export default {
     },
     messages: {
       paragraph:
-        "Show this empty state with <EmptyNote> from @portfolio/components/empty-note instead of a muted <p>.",
+        "Show this empty state with <EmptyNote> from @shared/components/empty-note instead of a muted <p>.",
     },
   },
   create(context) {

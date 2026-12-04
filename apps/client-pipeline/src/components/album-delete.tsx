@@ -3,7 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { type Group, deleteAlbumMutation, groupLabel, organizeQuery } from "@/api/organize";
 import { photosInFlightQuery, publishedPhotosQuery } from "@/api/photos";
 import { ConfirmDeleteCard } from "@/components/confirm-delete-card";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** Deletes an album, then reads the albums and saved photos again and goes back to the Albums list. */
 function useAlbumDelete() {

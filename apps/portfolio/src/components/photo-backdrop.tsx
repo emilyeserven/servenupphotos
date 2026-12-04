@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { BackdropCaption } from "@/components/backdrop-caption";
-import { objectPosition } from "@/lib/spotlight-focus";
 import { focusIn, HOMEPAGE_ZONE, type ImagePhoto } from "@/lib/spotlight-zones";
 import { useArrowKeys } from "@/lib/use-arrow-keys";
-import { useSize } from "@/lib/use-size";
 import { isNear, useTurn } from "@/lib/use-turn";
-import { cn } from "@/lib/utils";
+import { objectPosition } from "@shared/utils/spotlight-focus";
+import { useSize } from "@shared/utils/use-size";
+import { cn } from "@shared/utils/utils";
 
 /** How long each photo shows behind the page, in milliseconds. */
 const BACKDROP_MS = 7000;

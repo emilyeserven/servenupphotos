@@ -1,5 +1,3 @@
-import { photos } from "@/lib/all-photos";
-import type { Photo } from "@/lib/photos";
 import {
   arranged,
   HOMEPAGE_ZONE,
@@ -7,6 +5,8 @@ import {
   newestWithImages,
   spotlightPhotos,
 } from "@/lib/spotlight-zones";
+import { photos } from "@shared/utils/all-photos";
+import type { Photo } from "@shared/utils/photos";
 
 /** How many of the newest photos the homepage shows when no album is picked for it. */
 const FALLBACK_COUNT = 5;

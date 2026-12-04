@@ -1,6 +1,6 @@
 import { overrideId } from "@/api/cameras";
 import { byName, settingEntries, settingMutations } from "@/api/data-files";
-import type { CaptionTemplate } from "@portfolio/lib/caption-place-form";
+import type { CaptionTemplate } from "@shared/utils/caption-place-form";
 
 function isTemplate(value: unknown): value is CaptionTemplate {
   return typeof (value as Partial<CaptionTemplate> | null)?.template === "string";

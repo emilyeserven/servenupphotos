@@ -2,7 +2,6 @@ import { ChartColumn, Maximize2, Minimize2, Table2 } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
 import { AxisLabels } from "@/components/graph-builder/graph-axes";
 import { BarGraph, LineGraph, PieGraph } from "@/components/graph-builder/graph-chart";
-import { type ConfigChange } from "@/components/graph-builder/graph-controls";
 import {
   DEFAULT_GRAPH_DISPLAY,
   type GraphDisplay,
@@ -18,8 +17,16 @@ import { PhotoDotsGraph } from "@/components/graph-builder/photo-dots-graph";
 import { PickedPhotos } from "@/components/graph-builder/picked-photos";
 import { ScatterGraph } from "@/components/graph-builder/scatter-graph";
 import { TypeButtons } from "@/components/graph-builder/type-buttons";
-import { TypeNudge, useTypeFits, useTypeNudge } from "@/components/graph-builder/type-suggestion";
-import { Button } from "@/components/ui/button";
+import { photoDots } from "@/lib/graph-photo-dots";
+import { type GraphPick, samePick } from "@/lib/graph-pick";
+import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
+import { type ConfigChange } from "@shared/components/graph-builder/graph-controls";
+import {
+  TypeNudge,
+  useTypeFits,
+  useTypeNudge,
+} from "@shared/components/graph-builder/type-suggestion";
+import { Button } from "@shared/components/ui/button";
 import {
   type GraphConfig,
   type GraphData,
@@ -28,14 +35,11 @@ import {
   hasYStat,
   scatterData,
   statById,
-} from "@/lib/graph-data";
-import { shownMeasure } from "@/lib/graph-measure";
-import { photoDots } from "@/lib/graph-photo-dots";
-import { type GraphPick, samePick } from "@/lib/graph-pick";
-import type { Photo } from "@/lib/photos";
-import { CONTROL_FRAME, controlButtonClass } from "@/lib/segmented-control";
-import { cn } from "@/lib/utils";
-import { EmptyNote, NO_PHOTOS_MATCH } from "@portfolio/components/empty-note";
+} from "@shared/utils/graph-data";
+import { shownMeasure } from "@shared/utils/graph-measure";
+import type { Photo } from "@shared/utils/photos";
+import { CONTROL_FRAME, controlButtonClass } from "@shared/utils/segmented-control";
+import { cn } from "@shared/utils/utils";
 
 /** Whether the graph or its numbers as a table show. */
 type View = "graph" | "table";

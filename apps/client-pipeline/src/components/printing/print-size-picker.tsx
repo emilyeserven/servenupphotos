@@ -8,7 +8,7 @@ import {
   presetOf,
 } from "@/lib/print-quality";
 import { printChoice } from "@/stores/printing";
-import { CONTROL_FRAME, controlButtonClass, SELECT_CLASS } from "@portfolio/lib/segmented-control";
+import { CONTROL_FRAME, controlButtonClass, SELECT_CLASS } from "@shared/utils/segmented-control";
 
 const CUSTOM = "custom";
 

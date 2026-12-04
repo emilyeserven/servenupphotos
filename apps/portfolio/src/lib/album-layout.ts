@@ -1,6 +1,6 @@
-import type { AlbumRow, Group } from "@/lib/groups";
-import { isSmartAlbum } from "@/lib/smart-albums";
 import type { ImagePhoto } from "@/lib/spotlight-zones";
+import type { AlbumRow, Group } from "@shared/utils/groups";
+import { isSmartAlbum } from "@shared/utils/smart-albums";
 
 /** How many photos stand for an album on the Albums page. */
 const PREVIEW_COUNT = 5;

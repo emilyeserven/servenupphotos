@@ -1,5 +1,5 @@
-import type { PresetGraph, SavedGraph } from "@portfolio/lib/graph-presets";
-import { NO_RANGES } from "@portfolio/lib/graph-ranges";
+import type { PresetGraph, SavedGraph } from "@shared/utils/graph-presets";
+import { NO_RANGES } from "@shared/utils/graph-ranges";
 
 /** A new preset's graph, as the Graph page starts: photos per year, split by season. */
 export const START_GRAPH: PresetGraph = {

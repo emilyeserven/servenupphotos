@@ -6,8 +6,8 @@ import {
   budgetStatus,
 } from "@/lib/photo-book-budget";
 import { cn } from "@/lib/utils";
-import type { PhotoBook } from "@portfolio/lib/photo-book";
-import { count } from "@portfolio/lib/words";
+import type { PhotoBook } from "@shared/utils/photo-book";
+import { count } from "@shared/utils/words";
 
 /** The bar's fill for each state: under the target, at or past it, past the max. */
 const FILL: Record<BudgetStatus["state"], string> = {

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { refreshCaptions, typedCaptionCount } from "@/lib/photo-book-captions";
-import type { PhotoBook } from "@portfolio/lib/photo-book";
+import type { PhotoBook } from "@shared/utils/photo-book";
 
 /** A book with a typed caption, a template one, and a typed one on an empty place. */
 const book: PhotoBook = {

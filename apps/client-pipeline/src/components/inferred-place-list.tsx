@@ -7,7 +7,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { type InferredPlace, inferredPlaces } from "@/lib/inferred-places";
 import { shownPhotos } from "@/lib/place-seeds";
 import { useCombinedData } from "@/stores/combined-data";
-import { type Place } from "@portfolio/lib/place-entries";
+import { type Place } from "@shared/utils/place-entries";
 
 /**
  * The place names written on two or more photos that aren't saved places yet, each with a button to

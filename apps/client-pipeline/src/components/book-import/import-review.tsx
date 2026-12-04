@@ -15,8 +15,8 @@ import { SaveButton } from "@/components/update-data-shared";
 import { WaitingForCommit } from "@/components/waiting-for-commit";
 import { type BookImport, importedPhotos } from "@/lib/book-import";
 import { type ImportChoices, type ImportSaves, importSaves } from "@/lib/book-import-save";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote } from "@shared/components/empty-note";
+import { count } from "@shared/utils/words";
 
 interface ImportReviewProps {
   read: BookImport;

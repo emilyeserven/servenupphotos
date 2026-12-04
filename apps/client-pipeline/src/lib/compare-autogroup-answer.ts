@@ -8,7 +8,7 @@ import {
 } from "@/lib/compare-autogroup";
 import { type ComparePhoto, compareGroupOf, comparePhotoName } from "@/lib/compare-groups";
 import { nameFinder, readPastedObject } from "@/lib/pasted-json";
-import { textOf } from "@portfolio/lib/values";
+import { textOf } from "@shared/utils/values";
 
 /** A group the LLM suggested making, or photos it suggested adding to a group there is. */
 export interface AutogroupSuggestion {

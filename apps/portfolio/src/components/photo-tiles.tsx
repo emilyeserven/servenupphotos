@@ -13,8 +13,8 @@ import {
   squareSize,
 } from "@/lib/grid-size";
 import { type NaturalRow, ratioOf, rowHeightOf, type RowSizes } from "@/lib/natural-rows";
-import type { Photo, PhotoImage } from "@/lib/photos";
-import { cn } from "@/lib/utils";
+import type { Photo, PhotoImage } from "@shared/utils/photos";
+import { cn } from "@shared/utils/utils";
 
 /** A photo with resized versions in R2, which is all a tile can show. */
 export type ImagePhoto = Photo & { image: PhotoImage };

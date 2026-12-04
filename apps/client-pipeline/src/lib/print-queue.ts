@@ -1,5 +1,5 @@
 import type { CombinedPhoto } from "@/lib/group-photos";
-import { textOf } from "@portfolio/lib/values";
+import { textOf } from "@shared/utils/values";
 
 /** The photo's original file name, which the Printing pages know it by. */
 export function photoKey(photo: CombinedPhoto): string {

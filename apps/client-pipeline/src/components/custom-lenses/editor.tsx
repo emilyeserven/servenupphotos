@@ -4,7 +4,7 @@ import { EntryEditorButtons } from "@/components/entry-buttons";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** The lens as typed, its numbers still text. */
 interface LensDraft {

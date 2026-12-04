@@ -21,7 +21,7 @@ import {
   SaveButton,
   ScanPreviewBody,
 } from "@/components/update-data-shared";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface PhotoColorsCardProps {
   /** Whether R2 is set up, so the originals can be read. */

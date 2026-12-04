@@ -2,14 +2,14 @@ import { Link } from "@tanstack/react-router";
 import { MenuIcon, Settings } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { SiteHomeLink } from "@/components/site-home-link";
-import { Button } from "@/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { parseCameraFilters } from "@/lib/camera-filters";
-import { parseFilters } from "@/lib/photo-filters";
 import { mainViews, minorViews, type PortfolioView } from "@/lib/portfolio-views";
-import { parseTextSearch } from "@/lib/text-search";
-import { cn } from "@/lib/utils";
 import { rememberedViewOptions } from "@/lib/view-options";
+import { Button } from "@shared/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@shared/components/ui/popover";
+import { parseCameraFilters } from "@shared/utils/camera-filters";
+import { parseFilters } from "@shared/utils/photo-filters";
+import { parseTextSearch } from "@shared/utils/text-search";
+import { cn } from "@shared/utils/utils";
 
 /**
  * What a view link carries: the filters from the page it's on, and the view's own settings as it

@@ -5,10 +5,10 @@
 /* The photo book's Arabic font. */
 @import "./book-fonts.css";
 /* The fade between pages, shared with the portfolio. */
-@import "../../portfolio/src/page-fade.css";
+@import "../../../shared/utils/page-fade.css";
 
-/* The portfolio's Grid filters, which the Gallery shows too. */
-@source "../../portfolio/src/components";
+/* Code shared with the portfolio, such as the Grid filters the Gallery shows too. */
+@source "../../../shared";
 
 @custom-variant dark (&:is(.dark *));
 

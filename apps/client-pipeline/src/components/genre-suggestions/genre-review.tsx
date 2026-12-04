@@ -12,7 +12,7 @@ import { type GenreOption, PhotoGenreRow } from "@/components/genre-suggestions/
 import { UnknownPhotos } from "@/components/paste-answer";
 import { withOthers } from "@/lib/answered-photos";
 import { type GenreChoices, NO_GENRE_CHOICES, genresToSave } from "@/lib/genre-suggestions";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface GenreReviewProps {
   preview: GenreSuggestionsPreview;

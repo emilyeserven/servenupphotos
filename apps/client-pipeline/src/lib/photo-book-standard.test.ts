@@ -10,8 +10,8 @@ import {
   saveAsStandard,
   setHiddenEverywhere,
 } from "@/lib/photo-book-standard";
-import type { CustomLayout, PhotoBook } from "@portfolio/lib/photo-book";
-import { layoutChoices } from "@portfolio/lib/photo-book-layouts";
+import type { CustomLayout, PhotoBook } from "@shared/utils/photo-book";
+import { layoutChoices } from "@shared/utils/photo-book-layouts";
 
 /** A layout of the book's own. */
 const bigPair: CustomLayout = {

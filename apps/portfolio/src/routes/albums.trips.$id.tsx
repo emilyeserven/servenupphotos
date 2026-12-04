@@ -3,7 +3,6 @@ import { ArrowLeft } from "lucide-react";
 import { PhotoLightbox } from "@/components/photo-lightbox";
 import { SiteHomeLink } from "@/components/site-home-link";
 import { TripStory } from "@/components/trip-story";
-import { photos } from "@/lib/all-photos";
 import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/lib/shown-photo";
 import { newestWithImages } from "@/lib/spotlight-zones";
 import {
@@ -15,7 +14,8 @@ import {
   type TripPage,
   tripPages,
 } from "@/lib/trip-pages";
-import { count } from "@/lib/words";
+import { photos } from "@shared/utils/all-photos";
+import { count } from "@shared/utils/words";
 
 export const Route = createFileRoute("/albums/trips/$id")({
   validateSearch: (search: Record<string, unknown>): ShownPhotoSearch => parseShownPhoto(search),

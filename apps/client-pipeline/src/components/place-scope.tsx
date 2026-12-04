@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import type { ComboboxOption } from "@/components/ui/combobox";
 import { locationNames } from "@/lib/location-names";
 import { idsInScope, idsInside, optionsWith, placeScope } from "@/lib/place-scope";
-import type { Localization, PhotoPlace, Place } from "@portfolio/lib/place-entries";
+import type { Localization, PhotoPlace, Place } from "@shared/utils/place-entries";
 
 /** The places a place menu lists, and what it says when none matches. */
 export interface PlaceMenu {

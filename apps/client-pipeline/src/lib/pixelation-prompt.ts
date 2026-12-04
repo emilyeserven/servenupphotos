@@ -5,7 +5,7 @@ import { titleOf } from "@/lib/drafts";
 import { readPastedList } from "@/lib/pasted-json";
 import { FACES } from "@/lib/photo-fields";
 import type { QualityFlag } from "@/lib/quality-flags";
-import { textOf } from "@portfolio/lib/values";
+import { textOf } from "@shared/utils/values";
 
 /** Whether the photo has areas pixelated already, so its Small version shows blocks there. */
 function isPixelated(data: Record<string, unknown>): boolean {

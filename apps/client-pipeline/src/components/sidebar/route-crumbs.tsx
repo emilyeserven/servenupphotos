@@ -15,7 +15,7 @@ import { PART_LABELS } from "@/components/trip-lines/day-page";
 import { NEW_TRIP_ID } from "@/components/trips/trips-panel";
 import { isDayPart } from "@/lib/trip-lines-search";
 import { useCombinedData } from "@/stores/combined-data";
-import { weekdayDate } from "@portfolio/lib/dates";
+import { weekdayDate } from "@shared/utils/dates";
 
 /** One breadcrumb after the sidebar's pages, such as an album's name. */
 export interface Crumb {

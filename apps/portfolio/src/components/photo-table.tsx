@@ -22,9 +22,6 @@ import { PhotoLocation } from "@/components/photo-location";
 import { PhotoThumbnailButton } from "@/components/photo-thumbnail";
 import { StickyTableHeader } from "@/components/sticky-table-header";
 import { TableViewMenu } from "@/components/table-view-menu";
-import { Button } from "@/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { exposureSeconds } from "@/lib/camera-filters";
 import { type CommonSize, sizeParam, TABLE_THUMBNAILS } from "@/lib/grid-size";
 import {
   DEFAULT_LOCATION_DETAIL,
@@ -33,16 +30,19 @@ import {
   locationText,
   parseLocationDetail,
 } from "@/lib/location-detail";
-import { type CameraSettings, type SettingKey, settingText } from "@/lib/photo-settings";
-import type { Photo, PhotoImage } from "@/lib/photos";
 import {
   HIDEABLE,
   type HideableColumn,
   type SortColumn,
   type TableSearch,
 } from "@/lib/table-search";
-import { cn } from "@/lib/utils";
-import { shortDate } from "@portfolio/lib/dates";
+import { Button } from "@shared/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@shared/components/ui/popover";
+import { exposureSeconds } from "@shared/utils/camera-filters";
+import { shortDate } from "@shared/utils/dates";
+import { type CameraSettings, type SettingKey, settingText } from "@shared/utils/photo-settings";
+import type { Photo, PhotoImage } from "@shared/utils/photos";
+import { cn } from "@shared/utils/utils";
 
 /** A photo with resized versions in R2, which is all the lightbox can show. */
 type ImagePhoto = Photo & { image: PhotoImage };

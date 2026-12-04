@@ -27,7 +27,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Spinner } from "@/components/ui/spinner";
 import type { FaceBox } from "@/lib/face-boxes";
 import { facesFromJson } from "@/lib/face-json";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface FacePixelationCardProps {
   editable: Editable;

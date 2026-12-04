@@ -14,6 +14,7 @@
     "@fontsource/noto-sans-arabic": "catalog:",
     "@fontsource/noto-sans-jp": "catalog:",
     "@fontsource/noto-sans-kr": "catalog:",
+    "@servenup/shared": "workspace:*",
     "@tanstack/react-form": "1.33.5",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",

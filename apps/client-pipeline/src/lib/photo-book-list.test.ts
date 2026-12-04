@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { listedPages, photoCount } from "@/lib/photo-book-list";
-import { type PhotoBook, placePhoto } from "@portfolio/lib/photo-book";
+import { type PhotoBook, placePhoto } from "@shared/utils/photo-book";
 import {
   addOtherPage,
   addPage,
   addToBook,
   setLinkNext,
   unitsInBook,
-} from "@portfolio/lib/photo-book-order";
+} from "@shared/utils/photo-book-order";
 
 /** A book with page-1 and page-2 as a spread, then page-3 on its own, then an other page. */
 function book(): PhotoBook {

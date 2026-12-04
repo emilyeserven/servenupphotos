@@ -14,7 +14,7 @@ import {
 } from "@/lib/lightroom-albums";
 import { askFirst } from "@/stores/confirm";
 import { useLightroomAlbumsStore } from "@/stores/lightroom-albums";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** A read import: the merge to look over and the source it came from. */
 interface ImportRead {

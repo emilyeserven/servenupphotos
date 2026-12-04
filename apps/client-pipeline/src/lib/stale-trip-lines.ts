@@ -3,7 +3,7 @@ import { type TripLine, tripLines } from "@/api/trip-lines";
 import { currentLists } from "@/lib/group-photos";
 import { shownPhotos } from "@/lib/place-seeds";
 import { plannedDay, type TripDay, tripDays } from "@/lib/trip-days";
-import type { Place } from "@portfolio/lib/place-entries";
+import type { Place } from "@shared/utils/place-entries";
 
 /** A line marked by hand that no longer matches its day's photos. */
 export interface StaleTripLine {

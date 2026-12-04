@@ -6,8 +6,8 @@ import { ImageOutcome, VersionsNotice } from "@/components/remove-in-flight-file
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { WaitingForCommit } from "@/components/waiting-for-commit";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote } from "@shared/components/empty-note";
+import { count } from "@shared/utils/words";
 
 /** What deleting a photo did, shown on the Photo page in place of its editor. */
 export function PhotoDeleted({ result }: { result: DeletePhotoResult }) {

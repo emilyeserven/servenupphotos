@@ -8,7 +8,7 @@ import { locationNames } from "@/lib/location-names";
 import { type CityRow, cityRows, regionKey } from "@/lib/place-cities";
 import { shownPhotos } from "@/lib/place-seeds";
 import { useCombinedData } from "@/stores/combined-data";
-import { type Place } from "@portfolio/lib/place-entries";
+import { type Place } from "@shared/utils/place-entries";
 
 /** What an option says under the city: its country, and how many places are in it or photos show it. */
 function cityDetail(city: CityRow): string {

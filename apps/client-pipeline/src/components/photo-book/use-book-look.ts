@@ -6,9 +6,9 @@ import { usePlacesIndexFor } from "@/components/photo-book/use-places-index";
 import { pageGuides } from "@/lib/photo-book-guides";
 import { printGuides } from "@/stores/photo-book-guides";
 import { printPreview } from "@/stores/photo-book-print-preview";
-import type { CaptionTemplate } from "@portfolio/lib/caption-place-form";
-import type { PhotoBook } from "@portfolio/lib/photo-book";
-import { pageSides } from "@portfolio/lib/photo-book-order";
+import type { CaptionTemplate } from "@shared/utils/caption-place-form";
+import type { PhotoBook } from "@shared/utils/photo-book";
+import { pageSides } from "@shared/utils/photo-book-order";
 
 /**
  * The look every page of the open book is drawn with: its photos, captions and sizes, Blurb's

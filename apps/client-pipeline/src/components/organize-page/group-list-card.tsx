@@ -35,7 +35,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { usePhotoCounts } from "@/hooks/use-photo-counts";
-import { EmptyNote } from "@portfolio/components/empty-note";
+import { EmptyNote } from "@shared/components/empty-note";
 
 /** Every album, tag or genre on the Albums, Tags or Photographic Genres page, in a table under its parent. */
 export function GroupListCard({

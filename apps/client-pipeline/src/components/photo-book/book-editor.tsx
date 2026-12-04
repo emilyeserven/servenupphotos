@@ -15,7 +15,7 @@ import { useBookLook } from "@/components/photo-book/use-book-look";
 import { usePhotoBookDraft } from "@/components/photo-book/use-photo-book";
 import { SaveState } from "@/components/save-state";
 import { cn } from "@/lib/utils";
-import type { PhotoBook } from "@portfolio/lib/photo-book";
+import type { PhotoBook } from "@shared/utils/photo-book";
 
 /**
  * A book's six tabs: Info for its name, album, captions and size; Layouts for trying out page

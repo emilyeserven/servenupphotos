@@ -11,7 +11,7 @@ import {
   pixelationPrompt,
   readPixelationAnswer,
 } from "@/lib/pixelation-prompt";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /**
  * The flagged photos as rows of the list to flag, each with the photo as it is now in `photos`, so

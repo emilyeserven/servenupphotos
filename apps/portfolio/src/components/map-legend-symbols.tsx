@@ -1,8 +1,8 @@
 import { Image } from "lucide-react";
 import type { ReactNode } from "react";
 import { RIDE_COLOR } from "@/lib/map-legend";
-import { areaColors, tripColors } from "@/lib/map-theme";
-import { cn } from "@/lib/utils";
+import { areaColors, tripColors } from "@shared/utils/map-theme";
+import { cn } from "@shared/utils/utils";
 
 /**
  * A marker's sample in the map's key, on a gray tile like the map under it so a pin's white edge

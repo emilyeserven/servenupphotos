@@ -1,9 +1,9 @@
-import { photos as allPhotos } from "@/lib/all-photos";
-import { filterWithCamera } from "@/lib/camera-filters";
-import { type GraphConfig, statById } from "@/lib/graph-data";
 import { type GraphPick, isSplit, type PickedGroup } from "@/lib/graph-pick";
-import type { Photo } from "@/lib/photos";
-import { searchPhotos } from "@/lib/text-search";
+import { photos as allPhotos } from "@shared/utils/all-photos";
+import { filterWithCamera } from "@shared/utils/camera-filters";
+import { type GraphConfig, statById } from "@shared/utils/graph-data";
+import type { Photo } from "@shared/utils/photos";
+import { searchPhotos } from "@shared/utils/text-search";
 
 /** A Grid filter as the URL writes it, such as `{ country: "Japan" }`. */
 type GridFilter = Record<string, unknown>;

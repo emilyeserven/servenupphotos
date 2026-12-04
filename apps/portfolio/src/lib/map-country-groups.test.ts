@@ -7,7 +7,7 @@ import {
   groupingSources,
   isPhotoSource,
   SOURCE_ID,
-} from "@portfolio/lib/map-country-groups";
+} from "@/lib/map-country-groups";
 
 test("splits photos by country, keeping their order, with no country sharing one source", () => {
   const photos = [

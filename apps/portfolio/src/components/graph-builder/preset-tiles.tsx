@@ -1,11 +1,11 @@
 import { Check, X } from "lucide-react";
 import { settingsCaption } from "@/components/graph-builder/preset-settings";
 import { PresetThumbnail } from "@/components/graph-builder/preset-thumbnail";
-import { Button } from "@/components/ui/button";
-import type { GraphConfig } from "@/lib/graph-data";
-import { type GraphPreset, presetIsOn } from "@/lib/graph-presets";
-import type { Photo } from "@/lib/photos";
 import type { SavedGraphs } from "@/lib/saved-graphs";
+import { Button } from "@shared/components/ui/button";
+import type { GraphConfig } from "@shared/utils/graph-data";
+import { type GraphPreset, presetIsOn } from "@shared/utils/graph-presets";
+import type { Photo } from "@shared/utils/photos";
 
 interface TilesProps {
   presets: GraphPreset[];

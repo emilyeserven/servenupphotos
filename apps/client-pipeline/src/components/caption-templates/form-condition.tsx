@@ -5,7 +5,7 @@ import {
   type PlaceForm,
   conditionState,
   withCondition,
-} from "@portfolio/lib/caption-place-form";
+} from "@shared/utils/caption-place-form";
 
 /** What each field is called in a form's condition. */
 const FIELD_LABELS: Record<string, string> = {

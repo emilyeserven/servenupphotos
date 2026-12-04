@@ -2,13 +2,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen } from "lucide-react";
 import { publishedBooks } from "virtual:published-books";
 import { SiteHomeLink } from "@/components/site-home-link";
-import { count } from "@/lib/words";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { FrontCoverPage } from "@portfolio/components/photo-book/book-cover";
-import { type PhotoBook, pageAspect } from "@portfolio/lib/photo-book";
-import { PORTFOLIO_TITLE_TOP, coverOf } from "@portfolio/lib/photo-book-cover";
-import { pageWidthInches } from "@portfolio/lib/photo-book-dpi";
-import { printedPages, unitsInBook } from "@portfolio/lib/photo-book-order";
+import { EmptyNote } from "@shared/components/empty-note";
+import { FrontCoverPage } from "@shared/components/photo-book/book-cover";
+import { type PhotoBook, pageAspect } from "@shared/utils/photo-book";
+import { PORTFOLIO_TITLE_TOP, coverOf } from "@shared/utils/photo-book-cover";
+import { pageWidthInches } from "@shared/utils/photo-book-dpi";
+import { printedPages, unitsInBook } from "@shared/utils/photo-book-order";
+import { count } from "@shared/utils/words";
 
 export const Route = createFileRoute("/books/")({
   component: BooksView,

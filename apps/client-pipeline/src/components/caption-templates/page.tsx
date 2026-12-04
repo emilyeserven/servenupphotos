@@ -11,8 +11,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { platformLabel } from "@/lib/social-posts";
 import { cn } from "@/lib/utils";
 import { useCombinedData } from "@/stores/combined-data";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { type CaptionTemplate } from "@portfolio/lib/caption-place-form";
+import { EmptyNote } from "@shared/components/empty-note";
+import { type CaptionTemplate } from "@shared/utils/caption-place-form";
 
 /** The Caption Templates page: the captions the Photo page's Generate writes for a social media post. */
 export function CaptionTemplatesPage() {

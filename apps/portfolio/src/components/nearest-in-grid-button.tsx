@@ -2,9 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { Crosshair } from "lucide-react";
 import type { LngLatBounds } from "maplibre-gl";
 import { pointText } from "@/lib/distance-sort";
-import type { PhotoFilters } from "@/lib/photo-filters";
-import { cn } from "@/lib/utils";
 import { rememberedViewOptions } from "@/lib/view-options";
+import type { PhotoFilters } from "@shared/utils/photo-filters";
+import { cn } from "@shared/utils/utils";
 
 /**
  * A **Nearest here** button that opens the Grid sorted by **Distance** from the middle of the map's

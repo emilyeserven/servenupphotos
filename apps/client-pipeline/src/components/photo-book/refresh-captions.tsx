@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { refreshCaptions, typedCaptionCount } from "@/lib/photo-book-captions";
 import { askFirst } from "@/stores/confirm";
-import type { PhotoBook } from "@portfolio/lib/photo-book";
-import { count } from "@portfolio/lib/words";
+import type { PhotoBook } from "@shared/utils/photo-book";
+import { count } from "@shared/utils/words";
 
 /**
  * Asks before replacing the typed captions, then reads the changes waiting for Commit from the

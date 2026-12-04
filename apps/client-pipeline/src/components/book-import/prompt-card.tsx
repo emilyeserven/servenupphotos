@@ -11,8 +11,8 @@ import {
   bookImportPrompt,
   catalogSheetPhotos,
 } from "@/lib/book-import-prompt";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote } from "@shared/components/empty-note";
+import { count } from "@shared/utils/words";
 
 const SOURCES: { value: BookSource; label: string }[] = [
   { value: "pdf", label: "PDF" },

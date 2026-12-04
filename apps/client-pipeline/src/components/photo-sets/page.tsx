@@ -8,7 +8,7 @@ import { SetChooser } from "@/components/photo-sets/set-chooser";
 import { SetEditor } from "@/components/photo-sets/set-editor";
 import { QueryResult } from "@/components/query-result";
 import { useCombinedData } from "@/stores/combined-data";
-import type { PhotoSet } from "@portfolio/lib/photo-sets";
+import type { PhotoSet } from "@shared/utils/photo-sets";
 
 /**
  * The Photo Sets page, under Organize: photos the portfolio's map always keeps together as one

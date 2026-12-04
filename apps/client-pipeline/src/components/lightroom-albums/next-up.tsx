@@ -10,7 +10,7 @@ import {
   topOverall,
 } from "@/lib/lightroom-next-up";
 import { useLightroomAlbumsStore } from "@/stores/lightroom-albums";
-import { EmptyNote } from "@portfolio/components/empty-note";
+import { EmptyNote } from "@shared/components/empty-note";
 
 const CONNECTIONS: { value: LightroomConnection; label: string }[] = [
   { value: "online", label: "Online" },

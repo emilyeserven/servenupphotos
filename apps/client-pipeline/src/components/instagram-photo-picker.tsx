@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/dialog";
 import { longDayFormat } from "@/lib/calendar";
 import { type Unsaved, photoName } from "@/lib/social-schedule";
-import { parseIsoDate } from "@portfolio/lib/dates";
+import { parseIsoDate } from "@shared/utils/dates";
 
 interface PhotoPickerProps {
   /** The day being picked for, or null when the picker is closed. */

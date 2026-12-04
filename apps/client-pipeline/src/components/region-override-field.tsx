@@ -13,7 +13,7 @@ import {
 } from "@/lib/place-cities";
 import { shownPhotos } from "@/lib/place-seeds";
 import { useCombinedData } from "@/stores/combined-data";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** How a city, state or country is known: from places, or else inferred from photos, or else only added. */
 export function usedBy(row: { places: number; photos: number }): string {

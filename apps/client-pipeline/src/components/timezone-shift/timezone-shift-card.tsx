@@ -18,7 +18,7 @@ import {
   tripLineEffects,
 } from "@/lib/timezone-shift-plan";
 import { type FieldChange, useLocalEditsStore } from "@/stores/local-edits";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /**
  * Update Data's Times across timezones: fixes a session of photos whose camera clock was wrong

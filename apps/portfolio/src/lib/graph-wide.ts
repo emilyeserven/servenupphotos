@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { moveStoredKey } from "@/lib/stored-value";
+import { moveStoredKey } from "@shared/utils/stored-value";
 
 /** Where the Graph page keeps whether it's wide, in the visitor's browser. */
 const STORAGE_KEY = "servenup-graph-wide";

@@ -5,7 +5,7 @@ import { useCombinedDataStore } from "@/stores/combined-data";
 import { askFirst } from "@/stores/confirm";
 import { useInFlightBackupStore } from "@/stores/in-flight-backup";
 import { useLocalEditsStore } from "@/stores/local-edits";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** The question Discard asks first. */
 function question(localEdits: number, savedFiles: number): string {

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { currentWork, downloadWork, restoreWork } from "@/lib/in-flight-work";
 import { askFirst } from "@/stores/confirm";
 import { useInFlightBackupStore } from "@/stores/in-flight-backup";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** What a restore did, in a line. */
 function restoredLine(result: RestoreResult, edits: number): string {

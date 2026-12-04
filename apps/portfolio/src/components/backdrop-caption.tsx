@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { mapViewOf } from "@/components/view-on-map-link";
-import type { Photo } from "@/lib/photos";
-import { cn } from "@/lib/utils";
+import type { Photo } from "@shared/utils/photos";
+import { cn } from "@shared/utils/utils";
 
 /** The frosted glass the homepage's title, tiles and caption sit on. */
 export const FROSTED =

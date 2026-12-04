@@ -1,10 +1,10 @@
-import type { BuiltInLayout, PageLayout, PageSide, PhotoBook } from "@portfolio/lib/photo-book";
+import type { BuiltInLayout, PageLayout, PageSide, PhotoBook } from "@shared/utils/photo-book";
 import {
   BUILT_IN_LOOKS,
   customLayout,
   photoShape,
   sideLook,
-} from "@portfolio/lib/photo-book-layouts";
+} from "@shared/utils/photo-book-layouts";
 
 /** Which photos suit a frame: wider than tall, taller than wide, or any, for a square frame or one that fills its room. */
 export type FrameFit = "landscape" | "portrait" | "any";

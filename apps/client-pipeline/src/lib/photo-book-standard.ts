@@ -1,5 +1,5 @@
-import type { BuiltInLayout, CustomLayout, PhotoBook } from "@portfolio/lib/photo-book";
-import { count } from "@portfolio/lib/words";
+import type { BuiltInLayout, CustomLayout, PhotoBook } from "@shared/utils/photo-book";
+import { count } from "@shared/utils/words";
 
 /**
  * The standard layouts file: layouts saved from one book's Layouts tab for every photo book to use,

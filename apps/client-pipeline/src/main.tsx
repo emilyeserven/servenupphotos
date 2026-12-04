@@ -6,7 +6,7 @@ import { cachedFile, type FileChange } from "@/lib/optimistic";
 import { useCombinedDataStore } from "@/stores/combined-data";
 import { type FileMove, useLocalEditsStore } from "@/stores/local-edits";
 import { syncTheme } from "@/stores/theme";
-import { pageFade } from "@portfolio/lib/page-fade";
+import { pageFade } from "@shared/utils/page-fade";
 import { routeTree } from "./routeTree.gen";
 import "./styles.css";
 

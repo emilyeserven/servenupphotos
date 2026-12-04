@@ -3,7 +3,7 @@
   "printWidth": 100,
   "proseWrap": "never",
   "sortImports": {
-    "internalPattern": ["@/", "@portfolio/"],
+    "internalPattern": ["@/", "@data/", "@shared/"],
     "newlinesBetween": false
   },
   "ignorePatterns": ["**/routeTree.gen.ts", "pnpm-lock.yaml", "**/testdata/**"],

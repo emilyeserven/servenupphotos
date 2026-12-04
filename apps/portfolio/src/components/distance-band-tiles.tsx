@@ -1,8 +1,8 @@
 import type { ComponentProps } from "react";
 import { GridTiles, type ImagePhoto } from "@/components/photo-tiles";
-import type { Point } from "@/lib/distance";
 import { distanceBands } from "@/lib/distance-bands";
-import { count } from "@/lib/words";
+import type { Point } from "@shared/utils/distance";
+import { count } from "@shared/utils/words";
 
 /**
  * The Grid's tiles sorted by Distance and grouped by nearby distances (**Group by distance**):

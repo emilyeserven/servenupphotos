@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { dayFormat } from "@/lib/calendar";
 import { type SocialFocus, isFocused, knownValues, parseList } from "@/lib/social-focus";
 import { useSocialFocusStore } from "@/stores/social-focus";
-import { parseIsoDate } from "@portfolio/lib/dates";
+import { parseIsoDate } from "@shared/utils/dates";
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (

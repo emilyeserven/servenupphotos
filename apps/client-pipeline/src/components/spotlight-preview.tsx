@@ -4,7 +4,7 @@ import { FallbackImage } from "@/components/fallback-image";
 import { offlineSmallUrl } from "@/lib/offline-thumbnails";
 import type { Focus } from "@/lib/spotlight-focus-edits";
 import { cn } from "@/lib/utils";
-import { type Size, objectPosition } from "@portfolio/lib/spotlight-focus";
+import { type Size, objectPosition } from "@shared/utils/spotlight-focus";
 
 /** What a spotlight preview shows: one photo, as the portfolio's homepage would. */
 export interface PreviewPhoto {

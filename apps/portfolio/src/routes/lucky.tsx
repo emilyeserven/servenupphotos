@@ -1,18 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Dices } from "lucide-react";
 import { useState } from "react";
-import { CameraFilterBar } from "@/components/camera-filters";
 import { GridViewOptions } from "@/components/grid-view-options";
 import { LuckyRowsSelect, ShuffleButton } from "@/components/lucky-controls";
-import { NoMatchingPhotos } from "@/components/photo-filters";
 import { PhotoLightbox } from "@/components/photo-lightbox";
 import { GridTiles, type ImagePhoto, type TileMode } from "@/components/photo-tiles";
 import { SiteHomeLink } from "@/components/site-home-link";
 import { ViewPlaceholder } from "@/components/view-placeholder";
 import { TILE_SHAPES, ViewSwitcher } from "@/components/view-switcher";
-import { photos } from "@/lib/all-photos";
-import { type CameraFilters, filterWithCamera, parseCameraFilters } from "@/lib/camera-filters";
-import { type ColorFilters, filterByColors, parseColorFilters } from "@/lib/color-search";
 import { type GridSize, naturalSize, parseGridSize, squareSize } from "@/lib/grid-size";
 import {
   DEFAULT_LUCKY_ROWS,
@@ -21,9 +16,18 @@ import {
   parseLuckyRows,
   shuffled,
 } from "@/lib/lucky";
-import { parseFilters, type PhotoFilters } from "@/lib/photo-filters";
 import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/lib/shown-photo";
 import { type LuckyDraw, useLuckyDraw } from "@/lib/use-lucky-draw";
+import { CameraFilterBar } from "@shared/components/camera-filters";
+import { NoMatchingPhotos } from "@shared/components/photo-filters";
+import { photos } from "@shared/utils/all-photos";
+import {
+  type CameraFilters,
+  filterWithCamera,
+  parseCameraFilters,
+} from "@shared/utils/camera-filters";
+import { type ColorFilters, filterByColors, parseColorFilters } from "@shared/utils/color-search";
+import { parseFilters, type PhotoFilters } from "@shared/utils/photo-filters";
 
 interface LuckySearch extends ColorFilters {
   /** Set for tiles at each photo's own aspect ratio. Left out for the default, square tiles. */

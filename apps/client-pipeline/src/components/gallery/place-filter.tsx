@@ -9,7 +9,7 @@ import { type PhotoGpsSource, photoGpsSource } from "@/lib/photo-map";
 import { editedData } from "@/lib/undecided";
 import { cn } from "@/lib/utils";
 import { type LocalEdit, useLocalEditsStore } from "@/stores/local-edits";
-import { type Place, savedPlaces } from "@portfolio/lib/place-entries";
+import { type Place, savedPlaces } from "@shared/utils/place-entries";
 
 /**
  * Where the photos with the Gallery's place get their spot on the map: their own GPS position, a

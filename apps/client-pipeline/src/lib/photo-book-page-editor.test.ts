@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { editablePageIndex, isEditablePage, sidePanelShows } from "@/lib/photo-book-page-editor";
-import type { BookPage, PhotoBook } from "@portfolio/lib/photo-book";
-import { withRunOnPages } from "@portfolio/lib/photo-book-generated-pages";
+import type { BookPage, PhotoBook } from "@shared/utils/photo-book";
+import { withRunOnPages } from "@shared/utils/photo-book-generated-pages";
 
 /** A photo page, a text page, a three-page Places Index and an other page. */
 function book(): Pick<PhotoBook, "pages"> {

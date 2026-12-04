@@ -1,8 +1,8 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { parseCameraFilters } from "@/lib/camera-filters";
-import { parseFilters } from "@/lib/photo-filters";
 import { parseShownPhoto } from "@/lib/shown-photo";
 import { parseTableSearch } from "@/lib/table-search";
+import { parseCameraFilters } from "@shared/utils/camera-filters";
+import { parseFilters } from "@shared/utils/photo-filters";
 
 // The Table is a view on the Grid page now; older links go there, keeping their sort, columns,
 // filters and open photo.

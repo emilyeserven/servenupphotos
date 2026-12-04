@@ -14,9 +14,9 @@ import type { Neighbors } from "@/lib/social-neighbors";
 import { PHOTO_DRAG_TYPE, type Unsaved, dateOf, photoName } from "@/lib/social-schedule";
 import type { Suggestion } from "@/lib/social-suggestions";
 import { cn } from "@/lib/utils";
-import { NO_PHOTOS_MATCH } from "@portfolio/components/empty-note";
-import { parseIsoDate } from "@portfolio/lib/dates";
-import { count } from "@portfolio/lib/words";
+import { NO_PHOTOS_MATCH } from "@shared/components/empty-note";
+import { parseIsoDate } from "@shared/utils/dates";
+import { count } from "@shared/utils/words";
 
 /**
  * Whether the lists are in the calendar's photo drawer: 3 photos wide at every size, and each

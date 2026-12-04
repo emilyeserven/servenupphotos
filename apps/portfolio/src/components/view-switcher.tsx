@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { LayoutDashboard, type LucideIcon, Square } from "lucide-react";
-import { CONTROL_FRAME, controlButtonClass } from "@/lib/segmented-control";
+import { CONTROL_FRAME, controlButtonClass } from "@shared/utils/segmented-control";
 
 /** One of the buttons in a `ViewSwitcher`: the `?view=` it picks, its label, tooltip and icon. */
 export interface ViewChoice<T extends string> {

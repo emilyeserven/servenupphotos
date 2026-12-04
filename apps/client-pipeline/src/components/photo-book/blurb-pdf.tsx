@@ -7,10 +7,10 @@ import type { PageLook } from "@/components/photo-book/page-actions";
 import { printLook } from "@/components/photo-book/print-look";
 import { downloadBlob } from "@/lib/download-blob";
 import { PRINT_ROOT_ID, pdfProgressText, sheetCss } from "@/lib/photo-book-pdf";
-import { CoverSheet } from "@portfolio/components/photo-book/book-cover";
-import type { PhotoBook } from "@portfolio/lib/photo-book";
-import { type BlurbPdf, blurbOf, blurbPdfs, coverOf } from "@portfolio/lib/photo-book-cover";
-import { type BookUnit, printedPages } from "@portfolio/lib/photo-book-order";
+import { CoverSheet } from "@shared/components/photo-book/book-cover";
+import type { PhotoBook } from "@shared/utils/photo-book";
+import { type BlurbPdf, blurbOf, blurbPdfs, coverOf } from "@shared/utils/photo-book-cover";
+import { type BookUnit, printedPages } from "@shared/utils/photo-book-order";
 
 /** Which PDF is being drawn out of sight: the pages or the cover. */
 type Drawing = BlurbPdf["draw"] | null;

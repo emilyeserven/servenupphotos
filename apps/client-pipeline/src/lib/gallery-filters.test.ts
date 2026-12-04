@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { GALLERY_FILTER_KEYS, galleryFilters } from "@/lib/gallery-filters";
 import { matchesFilters, parseFilters } from "@/lib/photo-data-filters";
-import type { Place } from "@portfolio/lib/place-entries";
+import type { Place } from "@shared/utils/place-entries";
 
 const places = [
   { id: "seoul", name: "Seoul", latitude: 37.5665, longitude: 126.978 },

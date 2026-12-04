@@ -6,7 +6,7 @@ import type { PlannedPhoto } from "@/lib/instagram-planned";
 import { offlineSmallUrl } from "@/lib/offline-thumbnails";
 import { originalHref } from "@/lib/original-download";
 import { cn } from "@/lib/utils";
-import { parseIsoDate } from "@portfolio/lib/dates";
+import { parseIsoDate } from "@shared/utils/dates";
 
 const dayFormat = new Intl.DateTimeFormat(undefined, {
   weekday: "long",

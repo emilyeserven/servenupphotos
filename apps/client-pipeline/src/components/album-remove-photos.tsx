@@ -12,7 +12,7 @@ import { WaitingForCommit } from "@/components/waiting-for-commit";
 import { albumPhotoOrder, photoId } from "@/lib/album-photo-order";
 import { type CombinedPhoto, photoIn } from "@/lib/group-photos";
 import { cn } from "@/lib/utils";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** Takes photos out of an album, then reads the albums and the saved photos again. */
 export function useAlbumRemove() {

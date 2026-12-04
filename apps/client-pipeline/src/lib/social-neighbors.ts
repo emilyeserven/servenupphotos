@@ -2,7 +2,7 @@ import type { SocialPhoto } from "@/api/publish";
 import { CREATE_DATE } from "@/lib/photo-fields";
 import { customOr } from "@/lib/social-focus";
 import { type Unsaved, currentData, dateOf } from "@/lib/social-schedule";
-import { isObject } from "@portfolio/lib/values";
+import { isObject } from "@shared/utils/values";
 
 /** How many photos taken before the last scheduled one the picker suggests. */
 const BEFORE_COUNT = 3;

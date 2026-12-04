@@ -18,7 +18,7 @@ import {
   byKind,
 } from "@/lib/data-kinds";
 import { leftOffPortfolio } from "@/lib/drafts";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /**
  * One file a save changed, waiting for Commit, which the combined lists won't have until it's

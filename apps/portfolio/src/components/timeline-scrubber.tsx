@@ -11,8 +11,8 @@ import {
   groupLabels,
   type TickLevel,
 } from "@/lib/timeline-scrubber";
-import { useSize } from "@/lib/use-size";
-import { cn } from "@/lib/utils";
+import { useSize } from "@shared/utils/use-size";
+import { cn } from "@shared/utils/utils";
 
 /**
  * A scrubber down the right edge of the window, shown once the header above the photos has scrolled

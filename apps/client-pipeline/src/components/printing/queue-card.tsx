@@ -6,9 +6,9 @@ import type { CombinedPhoto } from "@/lib/group-photos";
 import type { BookAlbum } from "@/lib/photo-book-album";
 import { photoKey } from "@/lib/print-queue";
 import { printPicks } from "@/stores/printing";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { CONTROL_FRAME, controlButtonClass } from "@portfolio/lib/segmented-control";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote } from "@shared/components/empty-note";
+import { CONTROL_FRAME, controlButtonClass } from "@shared/utils/segmented-control";
+import { count } from "@shared/utils/words";
 
 /** Which of the queue's photos are shown: all of them, or only the hearted ones. */
 type Shown = "all" | "hearted";

@@ -1,7 +1,7 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
 import { byName, settingEntries, settingMutations, uniqueEntryId } from "@/api/data-files";
 import { postForBlob, requestJson } from "@/api/request";
-import type { PhotoBook } from "@portfolio/lib/photo-book";
+import type { PhotoBook } from "@shared/utils/photo-book";
 
 function isPhotoBook(value: unknown): value is PhotoBook {
   return Array.isArray((value as Partial<PhotoBook> | null)?.pages);

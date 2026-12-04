@@ -16,10 +16,10 @@ import {
 } from "@/components/graph-presets/preset-graph";
 import { SectionTitle } from "@/components/section-title";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { GraphControls } from "@portfolio/components/graph-builder/graph-controls";
-import type { GraphConfig } from "@portfolio/lib/graph-data";
-import type { GraphPresetFile, PresetGraph } from "@portfolio/lib/graph-presets";
-import { SELECT_CLASS } from "@portfolio/lib/segmented-control";
+import { GraphControls } from "@shared/components/graph-builder/graph-controls";
+import type { GraphConfig } from "@shared/utils/graph-data";
+import type { GraphPresetFile, PresetGraph } from "@shared/utils/graph-presets";
+import { SELECT_CLASS } from "@shared/utils/segmented-control";
 
 /** The preset as typed. */
 interface PresetDraft {

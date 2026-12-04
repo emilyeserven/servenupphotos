@@ -22,8 +22,8 @@ import {
   oneAlbum,
   sharedAlbumsToSave,
 } from "@/lib/shared-likes";
-import { textOf } from "@portfolio/lib/values";
-import { count } from "@portfolio/lib/words";
+import { textOf } from "@shared/utils/values";
+import { count } from "@shared/utils/words";
 
 const route = getRouteApi("/shared-likes");
 

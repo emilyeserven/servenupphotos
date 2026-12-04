@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { placeById } from "@/lib/localize";
-import { circleShape } from "@/lib/place-circle";
+import { placeById } from "@shared/utils/localize";
+import { circleShape } from "@shared/utils/place-circle";
 
 /** A GeoJSON MultiPolygon's coordinates: polygons of rings of [longitude, latitude]. */
 type Shape = [number, number][][][];

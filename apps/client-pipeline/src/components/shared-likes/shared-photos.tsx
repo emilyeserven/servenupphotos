@@ -8,8 +8,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { LikeCount } from "@/components/viewer-likes/most-liked";
 import { toggled } from "@/lib/bulk-tags";
 import type { SharedLike } from "@/lib/shared-likes";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote } from "@shared/components/empty-note";
+import { count } from "@shared/utils/words";
 
 interface SharedPhotosProps {
   shared: SharedLike[];

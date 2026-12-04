@@ -16,9 +16,9 @@ import { type FeedEntry, type FeedPhoto, feedAsOf, feedEntries } from "@/lib/soc
 import type { DayPost } from "@/lib/social-post-days";
 import { PHOTO_DRAG_TYPE, photoName } from "@/lib/social-schedule";
 import { cn } from "@/lib/utils";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { parseIsoDate } from "@portfolio/lib/dates";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote } from "@shared/components/empty-note";
+import { parseIsoDate } from "@shared/utils/dates";
+import { count } from "@shared/utils/words";
 
 /** How many tiles the preview shows before **Show more**: four rows of three. */
 const PAGE = 12;

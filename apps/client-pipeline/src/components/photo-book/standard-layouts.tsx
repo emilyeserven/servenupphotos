@@ -15,9 +15,9 @@ import {
   setHiddenEverywhere,
 } from "@/lib/photo-book-standard";
 import { askFirst } from "@/stores/confirm";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import type { BuiltInLayout, CustomLayout, PhotoBook } from "@portfolio/lib/photo-book";
-import { describeLook } from "@portfolio/lib/photo-book-layouts";
+import { EmptyNote } from "@shared/components/empty-note";
+import type { BuiltInLayout, CustomLayout, PhotoBook } from "@shared/utils/photo-book";
+import { describeLook } from "@shared/utils/photo-book-layouts";
 
 /** What the Layouts tab selects a standard layout by, so it isn't mixed up with the book's own. */
 const STANDARD_PREFIX = "standard:";

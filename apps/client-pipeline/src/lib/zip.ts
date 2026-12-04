@@ -1,4 +1,4 @@
-import { crc32 } from "@portfolio/lib/crc32";
+import { crc32 } from "@shared/utils/crc32";
 
 /** One file to put in a zip: its path inside the zip, such as `folder/manifest.json`, and its text. */
 export interface ZipEntry {

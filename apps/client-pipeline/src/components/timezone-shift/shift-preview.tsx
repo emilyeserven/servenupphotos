@@ -12,7 +12,7 @@ import { readableDate } from "@/lib/photo-date";
 import { dayOf, readableDay, readableShift } from "@/lib/timezone-shift";
 import { type PlannedShift, type TripLineEffect, movesDay } from "@/lib/timezone-shift-plan";
 import { cn } from "@/lib/utils";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface ShiftPreviewProps {
   plans: PlannedShift[];

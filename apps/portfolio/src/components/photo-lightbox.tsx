@@ -8,15 +8,15 @@ import { MoreLikeThis, RelatedButton, toggleMoreLikeThis } from "@/components/mo
 import { PhotoComment } from "@/components/photo-comment";
 import { PhotoLocation } from "@/components/photo-location";
 import { RawVsEditedLink } from "@/components/raw-vs-edited-link";
-import { Button } from "@/components/ui/button";
 import { viewOnMapLink } from "@/components/view-on-map-link";
 import { like, unlike } from "@/lib/likes";
-import { settingsText } from "@/lib/photo-settings";
-import type { Photo, PhotoImage } from "@/lib/photos";
 import { isForSomethingElse } from "@/lib/use-arrow-keys";
 import { useSwipe } from "@/lib/use-swipe";
 import { useTaps } from "@/lib/use-taps";
-import { cn } from "@/lib/utils";
+import { Button } from "@shared/components/ui/button";
+import { settingsText } from "@shared/utils/photo-settings";
+import type { Photo, PhotoImage } from "@shared/utils/photos";
+import { cn } from "@shared/utils/utils";
 
 /** A photo with resized versions in R2, which is all the lightbox can show. */
 type ImagePhoto = Photo & { image: PhotoImage };

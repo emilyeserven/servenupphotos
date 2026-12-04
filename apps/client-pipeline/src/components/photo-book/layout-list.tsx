@@ -5,13 +5,9 @@ import { SectionTitle } from "@/components/section-title";
 import { Button } from "@/components/ui/button";
 import { layoutRowNote } from "@/lib/photo-book-standard";
 import { cn } from "@/lib/utils";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import type { BuiltInLayout, PageLayout, PhotoBook } from "@portfolio/lib/photo-book";
-import {
-  type LayoutChoice,
-  everyLayoutChoice,
-  pagesUsing,
-} from "@portfolio/lib/photo-book-layouts";
+import { EmptyNote } from "@shared/components/empty-note";
+import type { BuiltInLayout, PageLayout, PhotoBook } from "@shared/utils/photo-book";
+import { type LayoutChoice, everyLayoutChoice, pagesUsing } from "@shared/utils/photo-book-layouts";
 
 interface LayoutListProps {
   book: PhotoBook;

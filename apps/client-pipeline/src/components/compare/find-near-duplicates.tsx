@@ -4,7 +4,7 @@ import { type NearDuplicatesResult, findNearDuplicatesMutation } from "@/api/nea
 import { ErrorNote } from "@/components/error-note";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /**
  * **Find near duplicates**: has the backend look through every saved photo and put the ones that

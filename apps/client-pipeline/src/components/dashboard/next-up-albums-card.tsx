@@ -10,7 +10,7 @@ import {
   topOverall,
 } from "@/lib/lightroom-next-up";
 import { useLightroomAlbumsStore } from "@/stores/lightroom-albums";
-import { EmptyNote } from "@portfolio/components/empty-note";
+import { EmptyNote } from "@shared/components/empty-note";
 
 /** Which Next up list the card shows: "overall", or a stage's name, or "none" for no stage. */
 type Pick = "overall" | "none" | LightroomStage;

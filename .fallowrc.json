@@ -5,25 +5,39 @@
   "ignoreDependencies": [
     "@fontsource/noto-sans-arabic",
     "@fontsource/noto-sans-jp",
-    "@fontsource/noto-sans-kr"
+    "@fontsource/noto-sans-kr",
+    "@servenup/shared"
   ],
   "ignoreExports": [
     {
       "file": "apps/*/src/components/ui/**",
       "exports": ["*"]
+    },
+    {
+      "file": "shared/components/ui/**",
+      "exports": ["*"]
     }
   ],
   "duplicates": {
-    "ignore": ["apps/*/src/components/ui/**", "apps/*/src/styles.css", "apps/*/src/main.tsx"]
+    "ignore": [
+      "apps/*/src/components/ui/**",
+      "apps/*/src/styles.css",
+      "apps/*/src/main.tsx",
+      "shared/components/ui/**"
+    ]
   },
   "health": {
-    "ignore": ["apps/*/src/components/ui/**"]
+    "ignore": ["apps/*/src/components/ui/**", "shared/components/ui/**"]
   },
   "boundaries": {
     "zones": [
       {
         "name": "plugin-lists",
         "patterns": ["apps/*/src/**/plugins.gen.ts", "apps/*/src/**/plugins.gen.tsx"]
+      },
+      {
+        "name": "photo-data",
+        "patterns": ["apps/portfolio/src/data/**"]
       },
       {
         "name": "shared",
@@ -42,23 +56,19 @@
     "rules": [
       {
         "from": "plugin-lists",
-        "allow": ["plugins", "hosts", "shared"]
+        "allow": ["plugins", "hosts", "shared", "photo-data"]
       },
       {
         "from": "shared",
-        "allow": []
+        "allow": ["photo-data"]
       },
       {
         "from": "hosts",
-        "allow": ["shared", "plugin-lists"]
-      },
-      {
-        "from": "hosts/client-pipeline",
-        "allow": ["shared", "plugin-lists", "hosts/portfolio"]
+        "allow": ["shared", "plugin-lists", "photo-data"]
       },
       {
         "from": "plugins",
-        "allow": ["hosts", "shared"]
+        "allow": ["hosts", "shared", "photo-data"]
       }
     ]
   }

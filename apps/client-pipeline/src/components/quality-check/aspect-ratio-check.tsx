@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { type AspectCheck, checkAspectRatios } from "@/lib/aspect-ratio";
 import type { AutogroupPhoto } from "@/lib/compare-autogroup";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /**
  * The aspect ratio check: measures every chosen photo's Small version on the backend and lists

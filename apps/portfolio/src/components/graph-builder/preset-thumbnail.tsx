@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { type GraphConfig, graphData, scatterData, seriesColor } from "@/lib/graph-data";
 import { photoDots } from "@/lib/graph-photo-dots";
 import {
   barShapes,
@@ -12,7 +11,8 @@ import {
   THUMB_WIDTH,
   type ThumbShape,
 } from "@/lib/graph-thumbnail";
-import type { Photo } from "@/lib/photos";
+import { type GraphConfig, graphData, scatterData, seriesColor } from "@shared/utils/graph-data";
+import type { Photo } from "@shared/utils/photos";
 
 /** How each graph type's thumbnail is drawn, from the same data its real graph is drawn from. */
 const SHAPES: Record<GraphConfig["type"], (list: Photo[], config: GraphConfig) => ThumbShape[]> = {

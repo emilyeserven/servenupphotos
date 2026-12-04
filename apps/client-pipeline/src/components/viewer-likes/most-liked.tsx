@@ -3,8 +3,8 @@ import type { CombinedData } from "@/api/photos";
 import { type ViewerLikes, likeCounts } from "@/api/viewer-likes";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { shownPhotos } from "@/lib/place-seeds";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { count } from "@portfolio/lib/words";
+import { EmptyNote } from "@shared/components/empty-note";
+import { count } from "@shared/utils/words";
 
 /** How many of the most liked photos are listed. */
 const SHOWN = 30;

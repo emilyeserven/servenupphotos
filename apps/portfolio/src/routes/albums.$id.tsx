@@ -5,10 +5,10 @@ import { FittedPhoto } from "@/components/fitted-photo";
 import { PhotoLightbox } from "@/components/photo-lightbox";
 import { SiteHomeLink } from "@/components/site-home-link";
 import { albumRows } from "@/lib/album-layout";
-import { albums, albumShown, type Group } from "@/lib/groups";
 import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/lib/shown-photo";
 import { albumPhotos } from "@/lib/spotlight-zones";
-import { count } from "@/lib/words";
+import { albums, albumShown, type Group } from "@shared/utils/groups";
+import { count } from "@shared/utils/words";
 
 export const Route = createFileRoute("/albums/$id")({
   validateSearch: (search: Record<string, unknown>): ShownPhotoSearch => parseShownPhoto(search),

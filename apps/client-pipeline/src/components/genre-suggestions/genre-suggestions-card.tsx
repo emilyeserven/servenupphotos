@@ -21,7 +21,7 @@ import { PasteAnswer } from "@/components/paste-answer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { usePastedAnswer } from "@/hooks/use-pasted-answer";
 import { genrePrompt } from "@/lib/genre-prompt";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** How many photos Genre Suggestions picks until another number is chosen: a whole batch. */
 const defaultGenreCount = 50;

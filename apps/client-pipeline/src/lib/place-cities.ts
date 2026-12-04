@@ -2,7 +2,7 @@ import type { CombinedPhoto } from "@/lib/group-photos";
 import { type LocationNames, NO_LOCATION_NAMES, winningName } from "@/lib/location-names";
 import { placeChain } from "@/lib/place-chain";
 import { shownField } from "@/lib/place-seeds";
-import type { Localization, Place } from "@portfolio/lib/place-entries";
+import type { Localization, Place } from "@shared/utils/place-entries";
 
 /** A city that photos show or places are in, with its country and how many photos and places have it. */
 export interface CityRow {

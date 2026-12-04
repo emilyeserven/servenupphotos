@@ -20,7 +20,7 @@ import {
   SaveButton,
   ScanPreviewBody,
 } from "@/components/update-data-shared";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** One file a field change previews, with the top-level fields it rewrites. */
 interface ChangedFile {

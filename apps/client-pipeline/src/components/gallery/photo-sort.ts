@@ -1,8 +1,8 @@
 // The Gallery's sorts, each either way: date taken, date added, time of day, color and vividness,
 // the last two with the portfolio's own color sort.
-import { type ColorOrder, sortPhotos } from "@portfolio/lib/color-sort";
-import type { Photo } from "@portfolio/lib/photos";
-import { minuteOfDay } from "@portfolio/lib/time-of-day";
+import { type ColorOrder, sortPhotos } from "@shared/utils/color-sort";
+import type { Photo } from "@shared/utils/photos";
+import { minuteOfDay } from "@shared/utils/time-of-day";
 
 /** What the Gallery is sorted by: when each photo was taken (the default), added, its time of day, color or vividness. */
 export type PhotoSort = "taken" | "added" | "time" | "color" | "vivid";

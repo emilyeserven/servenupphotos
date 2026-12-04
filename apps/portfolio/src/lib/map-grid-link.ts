@@ -8,7 +8,7 @@ import {
   matchesFilters,
   type PhotoFilters,
   withoutFilters,
-} from "@/lib/photo-filters";
+} from "@shared/utils/photo-filters";
 
 /** A location as the Places filter's values name it, such as "city:Seoul". */
 type LocationValue = `${LocationKey}:${string}`;

@@ -1,12 +1,12 @@
 import { type ReactNode, useMemo } from "react";
 import { BookPhotoOpener } from "@/components/book-viewer/book-photo";
 import { PhotoLightbox } from "@/components/photo-lightbox";
-import { type Photo, type PhotoEntry, photosFromData } from "@/lib/photos";
+import { bookViewerPhotos } from "@/lib/book-viewer-photos";
+import type { ViewerView } from "@/lib/book-viewer-views";
+import type { PublishedLook } from "@/lib/published-book-look";
 import { showablePhoto } from "@/lib/shown-photo";
 import type { ImagePhoto } from "@/lib/spotlight-zones";
-import { bookViewerPhotos } from "@portfolio/lib/book-viewer-photos";
-import type { ViewerView } from "@portfolio/lib/book-viewer-views";
-import type { PublishedLook } from "@portfolio/lib/published-book-look";
+import { type Photo, type PhotoEntry, photosFromData } from "@shared/utils/photos";
 
 /** A photo on the book's pages as the photo viewer shows it, with the view it's on. */
 interface PlacedPhoto {

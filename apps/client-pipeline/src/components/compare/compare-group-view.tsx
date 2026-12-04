@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { type CompareGroup, photoNames, winnersOf } from "@/lib/compare-groups";
 import { cn } from "@/lib/utils";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** Columns for a group of two, or three for a larger one, so photos sit side by side. */
 function columns(n: number): string {

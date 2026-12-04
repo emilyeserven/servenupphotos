@@ -1,5 +1,29 @@
 {
   "name": "@servenup/shared",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "test": "node --import ../scripts/test-aliases-register.mjs --test --test-reporter=dot utils/*.test.ts"
+  },
+  "dependencies": {
+    "@tanstack/react-router": "catalog:",
+    "@vis.gl/react-maplibre": "catalog:",
+    "class-variance-authority": "catalog:",
+    "clsx": "catalog:",
+    "lucide-react": "catalog:",
+    "maplibre-gl": "catalog:",
+    "radix-ui": "catalog:",
+    "react": "catalog:",
+    "react-day-picker": "catalog:",
+    "react-markdown": "10.1.0",
+    "remark-breaks": "4.0.0",
+    "tailwind-merge": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
 }

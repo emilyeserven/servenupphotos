@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { currentLists } from "@/lib/group-photos";
 import { hasStopNames } from "@/lib/trip-visits";
 import { useCombinedData } from "@/stores/combined-data";
-import type { Localization } from "@portfolio/lib/place-entries";
+import type { Localization } from "@shared/utils/place-entries";
 
 /** The saved localization of the place with the ID, from the combined lists; none for no place. */
 function usePlaceLocalization(place: string | undefined): Localization | undefined {

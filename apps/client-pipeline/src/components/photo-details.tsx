@@ -11,9 +11,9 @@ import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { useUntitledDrafts } from "@/lib/drafts";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import { type PhotoPlace, savedPlaces } from "@portfolio/lib/place-entries";
-import { stringOf } from "@portfolio/lib/values";
+import { EmptyNote } from "@shared/components/empty-note";
+import { type PhotoPlace, savedPlaces } from "@shared/utils/place-entries";
+import { stringOf } from "@shared/utils/values";
 
 /** Spacing and list, link, code and quote styles for rendered Markdown, which Tailwind's reset strips. */
 export const MARKDOWN_CLASSES = [

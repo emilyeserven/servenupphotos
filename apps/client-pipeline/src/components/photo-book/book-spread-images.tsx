@@ -12,13 +12,13 @@ import { Spinner } from "@/components/ui/spinner";
 import { downloadBlob } from "@/lib/download-blob";
 import { pdfProgressText } from "@/lib/photo-book-pdf";
 import { SPREAD_ROOT_ID, spreadImageName } from "@/lib/photo-book-spread-image";
-import type { PhotoBook } from "@portfolio/lib/photo-book";
+import type { PhotoBook } from "@shared/utils/photo-book";
 import {
   type BookUnit,
   type BookView,
   bookViews,
   printedPages,
-} from "@portfolio/lib/photo-book-order";
+} from "@shared/utils/photo-book-order";
 
 interface SpreadImagesProps {
   book: PhotoBook;

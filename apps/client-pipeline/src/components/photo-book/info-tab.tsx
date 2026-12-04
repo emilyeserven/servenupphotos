@@ -13,8 +13,8 @@ import { PortfolioField } from "@/components/photo-book/portfolio-field";
 import { RefreshCaptions } from "@/components/photo-book/refresh-captions";
 import { SizeFields } from "@/components/photo-book/size-fields";
 import { TitlesField } from "@/components/photo-book/titles-field";
-import type { CaptionTemplate } from "@portfolio/lib/caption-place-form";
-import type { PhotoBook } from "@portfolio/lib/photo-book";
+import type { CaptionTemplate } from "@shared/utils/caption-place-form";
+import type { PhotoBook } from "@shared/utils/photo-book";
 
 interface InfoTabProps {
   book: PhotoBook;

@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { GraphData, ScatterData } from "@/lib/graph-data";
 import {
   barShapes,
   heatmapShapes,
@@ -11,6 +10,7 @@ import {
   THUMB_HEIGHT,
   type ThumbShape,
 } from "@/lib/graph-thumbnail";
+import type { GraphData, ScatterData } from "@shared/utils/graph-data";
 
 /** A graph of one series with these values, one x value each. */
 function single(...values: number[]): GraphData {

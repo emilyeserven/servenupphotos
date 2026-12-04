@@ -12,14 +12,14 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import type { CaptionTemplate } from "@portfolio/lib/caption-place-form";
-import { templateValues } from "@portfolio/lib/caption-place-form";
+import type { CaptionTemplate } from "@shared/utils/caption-place-form";
+import { templateValues } from "@shared/utils/caption-place-form";
 import {
   type CaptionValues,
   PLACEHOLDERS,
   captionLists,
   captionValues,
-} from "@portfolio/lib/caption-template";
+} from "@shared/utils/caption-template";
 
 /** Another index than current, picked at random out of count; current when there's no other. */
 export function shuffled(current: number, count: number): number {

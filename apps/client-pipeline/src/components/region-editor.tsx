@@ -18,9 +18,9 @@ import { SavedInApp } from "@/components/waiting-for-commit";
 import { type RegionType, unrenamedCounts } from "@/lib/location-names";
 import type { CityRow, CountryRow } from "@/lib/place-cities";
 import type { RegionNode } from "@/lib/region-tree";
-import type { Localization, LocalizationType } from "@portfolio/lib/place-entries";
-import { localizationId } from "@portfolio/lib/place-entries";
-import { count } from "@portfolio/lib/words";
+import type { Localization, LocalizationType } from "@shared/utils/place-entries";
+import { localizationId } from "@shared/utils/place-entries";
+import { count } from "@shared/utils/words";
 
 /** What's known about a city or country: where it is, and how many cities, places and photos have it. */
 function regionSummary(node: RegionNode): string {

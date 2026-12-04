@@ -1,11 +1,11 @@
-import { type ColorFilters, filterByColors, parseColorFilters } from "@portfolio/lib/color-search";
+import { type ColorFilters, filterByColors, parseColorFilters } from "@shared/utils/color-search";
 import {
   matchesOrientation,
   ORIENTATION_KEY,
   ORIENTATIONS,
   type Orientation,
-} from "@portfolio/lib/orientation";
-import type { Photo } from "@portfolio/lib/photos";
+} from "@shared/utils/orientation";
+import type { Photo } from "@shared/utils/photos";
 
 /** The **Visuals** picker's filters: the color filters and the photo's orientation. */
 export type VisualSearch = ColorFilters & { orientation?: Orientation };

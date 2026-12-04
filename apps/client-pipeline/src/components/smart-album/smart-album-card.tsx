@@ -17,9 +17,9 @@ import { type CombinedPhoto, currentLists } from "@/lib/group-photos";
 import { labelsOf } from "@/lib/smart-album-photos";
 import { entriesMatching, type RulePhotos, rulePhotos } from "@/lib/smart-album-rules";
 import { useCombinedData } from "@/stores/combined-data";
-import { isSmartAlbum, ruleCount, type SmartRules } from "@portfolio/lib/smart-albums";
-import type { TimelineLabel } from "@portfolio/lib/timeline-labels";
-import { count } from "@portfolio/lib/words";
+import { isSmartAlbum, ruleCount, type SmartRules } from "@shared/utils/smart-albums";
+import type { TimelineLabel } from "@shared/utils/timeline-labels";
+import { count } from "@shared/utils/words";
 
 /** How many of the matching photos the editor shows. */
 const PREVIEW_PHOTOS = 12;

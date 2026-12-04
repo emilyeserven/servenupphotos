@@ -18,7 +18,7 @@ import {
   stylePrompt,
   takenDay,
 } from "@/lib/style-prompt";
-import { isoDate } from "@portfolio/lib/dates";
+import { isoDate } from "@shared/utils/dates";
 
 /** The Describe my style page's content, once the photo files are read. */
 export function DescribeStylePage() {

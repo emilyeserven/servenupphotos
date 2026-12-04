@@ -2,7 +2,7 @@ import type { SocialPhoto } from "@/api/publish";
 import { isSetAside } from "@/lib/drafts";
 import type { FileChange } from "@/lib/optimistic";
 import { type SocialPostStatus, savedSocialPosts } from "@/lib/social-posts";
-import { isObject, textOf } from "@portfolio/lib/values";
+import { isObject, textOf } from "@shared/utils/values";
 
 /** A photo file whose social media posts are shown, from the gallery or in flight. */
 export interface PostedPhotoFile {

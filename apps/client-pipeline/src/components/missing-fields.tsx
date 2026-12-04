@@ -20,7 +20,7 @@ import {
   SaveButton,
   ScanPreviewBody,
 } from "@/components/update-data-shared";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface MissingFieldsCardProps {
   /** Whether R2 is set up, so missing EXIF fields can be read from the originals. */

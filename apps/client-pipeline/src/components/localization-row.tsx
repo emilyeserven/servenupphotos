@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import type { LocalizationRow } from "@/lib/place-seeds";
-import type { Localization } from "@portfolio/lib/place-entries";
-import { count } from "@portfolio/lib/words";
+import type { Localization } from "@shared/utils/place-entries";
+import { count } from "@shared/utils/words";
 
 /** The three fields a localization notes, as the JSON names them, with their labels. */
 export const FIELDS = [

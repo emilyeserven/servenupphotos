@@ -28,8 +28,8 @@ import {
 } from "@/components/ui/card";
 import type { PhotoShape } from "@/lib/aspect-ratio";
 import { photosOfShape } from "@/lib/photo-shapes";
-import { EmptyNote, NO_PHOTOS_MATCH } from "@portfolio/components/empty-note";
-import { isSmartAlbum } from "@portfolio/lib/smart-albums";
+import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
+import { isSmartAlbum } from "@shared/utils/smart-albums";
 
 /** Whether the group is an album whose file could be read. */
 export function isReadableAlbum(kind: GroupKind, group: Group): boolean {

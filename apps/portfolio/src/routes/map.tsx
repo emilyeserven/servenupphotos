@@ -14,10 +14,8 @@ import {
   type OpenCluster,
 } from "@/components/map-cluster";
 import { MapControls } from "@/components/map-controls";
-import { CoordinatesMenu } from "@/components/map-coordinates-menu";
 import { type ClusterMarkerData, MapMarkerView } from "@/components/map-marker-view";
 import { MapPhotoSources } from "@/components/map-photo-sources";
-import { MAP_POPUP } from "@/components/map-popup";
 import { PhotoLightbox } from "@/components/photo-lightbox";
 import { PhotoLocation } from "@/components/photo-location";
 import { mapViewOf } from "@/components/view-on-map-link";
@@ -33,19 +31,21 @@ import {
   placedById,
   useMapPhotos,
 } from "@/lib/map-photos";
-import { MAP_STYLES, useIsDark } from "@/lib/map-theme";
 import { parseMapView, type MapViewSearch, useMapViewInUrl } from "@/lib/map-view";
+import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/lib/shown-photo";
+import { useMediaQuery } from "@/lib/use-media-query";
+import { parseVisualFilters, type VisualSearch } from "@/lib/visual-filters";
+import { CoordinatesMenu } from "@shared/components/map-coordinates-menu";
+import { MAP_POPUP } from "@shared/components/map-popup";
+import { MAP_STYLES, useIsDark } from "@shared/utils/map-theme";
 import {
   LOCATION_KEYS,
   parseFilters,
   type PhotoFilters,
   withoutFilters,
-} from "@/lib/photo-filters";
-import type { Photo, PhotoImage } from "@/lib/photos";
-import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "@/lib/shown-photo";
-import { useMediaQuery } from "@/lib/use-media-query";
-import { cn } from "@/lib/utils";
-import { parseVisualFilters, type VisualSearch } from "@/lib/visual-filters";
+} from "@shared/utils/photo-filters";
+import type { Photo, PhotoImage } from "@shared/utils/photos";
+import { cn } from "@shared/utils/utils";
 
 /**
  * The map's search: the shared filters, Visuals' filters, the open photo and where the map is

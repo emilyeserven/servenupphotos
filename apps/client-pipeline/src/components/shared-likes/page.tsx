@@ -13,7 +13,7 @@ import { SharedPhotos } from "@/components/shared-likes/shared-photos";
 import { Card, CardContent } from "@/components/ui/card";
 import { sharedLikes } from "@/lib/shared-likes";
 import { useCombinedData } from "@/stores/combined-data";
-import { EmptyNote } from "@portfolio/components/empty-note";
+import { EmptyNote } from "@shared/components/empty-note";
 
 /**
  * Shared Likes: the photos that are in every chosen Like list from User Likes (or in at least the

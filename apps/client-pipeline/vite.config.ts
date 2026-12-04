@@ -9,11 +9,12 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "./src"),
-      // The portfolio's Grid filters, which the Gallery shows too; see docs/gallery.md.
-      "@portfolio": path.resolve(import.meta.dirname, "../portfolio/src"),
+      // Code both apps use, such as the Grid filters the Gallery shows too (docs/gallery.md), and the
+      // committed photo data it reads, which every package may import.
+      "@shared": path.resolve(import.meta.dirname, "../../shared"),
+      "@data": path.resolve(import.meta.dirname, "../portfolio/src/data"),
     },
-    // The portfolio's files take these from this app, so there's one React and one router, and the
-    // Docker images needn't install the portfolio's packages.
+    // shared/'s files take these from this app, so there's one React and one router.
     dedupe: [
       "react",
       "react-dom",

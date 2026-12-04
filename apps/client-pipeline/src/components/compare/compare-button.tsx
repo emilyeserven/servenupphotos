@@ -17,7 +17,7 @@ import { canCompare, compareGroupOf } from "@/lib/compare-groups";
 import { editedData } from "@/lib/undecided";
 import { cn } from "@/lib/utils";
 import { useLocalEditsStore } from "@/stores/local-edits";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** The compare group the file is in with its local edits made, or undefined when it's in none. */
 function useGroupOf(file: InFlightFileRead): string | undefined {

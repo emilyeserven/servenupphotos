@@ -1,7 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "@fontsource-variable/manrope";
-@import "./page-fade.css";
+/* shared/ sits outside this app, so Tailwind is pointed at it to find its classes. */
+@source "../../../shared";
+@import "../../../shared/utils/page-fade.css";
 
 @custom-variant dark (&:is(.dark *));
 

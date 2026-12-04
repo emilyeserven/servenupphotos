@@ -2,8 +2,8 @@ import { PhotoThumbnail } from "@/components/photo-thumbnail";
 import { WheelClusterPin } from "@/components/wheel-cluster-pin";
 import type { ColorDisplay } from "@/lib/color-display";
 import type { WheelPoint } from "@/lib/color-wheel";
-import type { PhotoImage } from "@/lib/photos";
 import type { WheelMarker } from "@/lib/wheel-clusters";
+import type { PhotoImage } from "@shared/utils/photos";
 
 /** A photo a pin can show: its title and thumbnail. */
 export interface PinPhoto {

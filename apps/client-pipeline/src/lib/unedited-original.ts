@@ -5,9 +5,9 @@ import {
   type OriginalCrop,
   type OriginalEntry,
   isPublishedOriginal,
-} from "@portfolio/lib/unedited-original";
+} from "@shared/utils/unedited-original";
 
-export type { OriginalCrop, OriginalEntry } from "@portfolio/lib/unedited-original";
+export type { OriginalCrop, OriginalEntry } from "@shared/utils/unedited-original";
 
 /** A width and height in pixels. */
 export interface Size {

@@ -7,8 +7,8 @@ import { rememberSpotlightPhoto, spotlightStart } from "@/lib/last-spotlight-pho
 import { mainViews } from "@/lib/portfolio-views";
 import { HOMEPAGE_ZONE, UPRIGHT_PHONE_QUERY } from "@/lib/spotlight-zones";
 import { useMediaQuery } from "@/lib/use-media-query";
-import { cn } from "@/lib/utils";
 import { rememberedViewOptions } from "@/lib/view-options";
+import { cn } from "@shared/utils/utils";
 
 export const Route = createFileRoute("/")({
   component: Homepage,

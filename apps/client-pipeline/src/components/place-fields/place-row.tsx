@@ -9,8 +9,8 @@ import { Button } from "@/components/ui/button";
 import { SingleCombobox } from "@/components/ui/single-combobox";
 import { inferredName } from "@/lib/inferred-places";
 import { cn } from "@/lib/utils";
-import { BETWEEN, type Place, type PhotoPlace, RELATIONS } from "@portfolio/lib/place-entries";
-import { isLocalized, isUnitedStates } from "@portfolio/lib/place-hierarchy";
+import { BETWEEN, type Place, type PhotoPlace, RELATIONS } from "@shared/utils/place-entries";
+import { isLocalized, isUnitedStates } from "@shared/utils/place-hierarchy";
 
 interface PlaceRowProps {
   index: number;

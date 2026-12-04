@@ -7,8 +7,8 @@ import { useSocialQueue } from "@/hooks/use-social-queue";
 import { dayFormat } from "@/lib/calendar";
 import type { SocialQueue } from "@/lib/social-queue";
 import { photoName } from "@/lib/social-schedule";
-import { parseIsoDate } from "@portfolio/lib/dates";
-import { count } from "@portfolio/lib/words";
+import { parseIsoDate } from "@shared/utils/dates";
+import { count } from "@shared/utils/words";
 
 /** How many of the next scheduled photos the card shows. */
 const SHOWN = 3;

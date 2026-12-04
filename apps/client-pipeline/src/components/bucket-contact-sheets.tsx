@@ -15,8 +15,8 @@ import {
 } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { type ContactSheetSet, contactSheetSets } from "@/lib/contact-sheets";
-import { dateTimeText } from "@portfolio/lib/dates";
-import { count } from "@portfolio/lib/words";
+import { dateTimeText } from "@shared/utils/dates";
+import { count } from "@shared/utils/words";
 
 /** A size in bytes as KB or MB. */
 function sizeText(bytes: number): string {

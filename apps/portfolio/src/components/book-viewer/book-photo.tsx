@@ -1,11 +1,11 @@
 import { type CSSProperties, createContext, type ReactNode, useContext } from "react";
 import { BlurPlaceholder, FadeInImage } from "@/components/blur-up-image";
-import { type SlotShape, shapeStyle } from "@portfolio/components/photo-book/page-parts";
-import { PHOTO_BOX_ATTRIBUTE } from "@portfolio/components/photo-book/photo-edges";
-import { slotSources } from "@portfolio/lib/photo-book-image";
-import { parseImage } from "@portfolio/lib/photo-image";
-import { useSize } from "@portfolio/lib/use-size";
-import { cn } from "@portfolio/lib/utils";
+import { type SlotShape, shapeStyle } from "@shared/components/photo-book/page-parts";
+import { PHOTO_BOX_ATTRIBUTE } from "@shared/components/photo-book/photo-edges";
+import { slotSources } from "@shared/utils/photo-book-image";
+import { parseImage } from "@shared/utils/photo-image";
+import { useSize } from "@shared/utils/use-size";
+import { cn } from "@shared/utils/utils";
 
 interface BookPhotoProps {
   /** The photo's file; undefined for an empty place, or a photo the portfolio doesn't have. */

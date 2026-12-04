@@ -15,7 +15,7 @@ import {
 import { photoId } from "@/lib/album-photo-order";
 import type { CombinedPhoto } from "@/lib/group-photos";
 import { cn } from "@/lib/utils";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface PhotoPickDialogProps {
   /** The button's text, such as "Add photos". */

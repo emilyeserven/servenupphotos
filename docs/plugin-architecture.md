@@ -4,7 +4,7 @@ The repo is moving to a plugin monorepo: host apps in `apps/`, code every host m
 
 ## Status
 
-The empty frame exists: `shared/` is the `@servenup/shared` workspace package, `plugins/*/*` are workspace packages (each plugin's `be-pipeline` part excepted, which `go.work` at the repo root lists instead), and `pnpm check plugin-layout` (`scripts/checks/plugin-layout.mjs`) checks that `shared/` and every plugin follow the layout. No code has moved into them yet.
+The empty frame exists: `shared/` is the `@servenup/shared` workspace package, `plugins/*/*` are workspace packages (each plugin's `be-pipeline` part excepted, which `go.work` at the repo root lists instead), and `pnpm check plugin-layout` (`scripts/checks/plugin-layout.mjs`) checks that `shared/` and every plugin follow the layout. `shared/` holds the portfolio code the pipeline uses (its `lib/` files in `shared/utils/`, its components in `shared/components/`), which both apps import as `@shared/…`; no plugin exists yet.
 
 > **Frontend analogy:** `go.work` is Go's `pnpm-workspace.yaml`: it lists the Go modules in the repo so they build together from their local folders ([go.dev](https://go.dev/ref/mod#workspaces)).
 
@@ -29,4 +29,4 @@ Client-side code sits beside the routes that use it: a component, util or consta
 
 ## Import rules
 
-A host imports only `shared/`; `shared/` imports only itself; a plugin imports hosts, `shared/` and its own plugin. The generated plugin lists are the only host files that name a plugin. Fallow checks this for TypeScript as part of `pnpm check`: `.fallowrc.json` puts `shared/`, each host and each plugin in its own boundary zone, and the generated `plugins.gen.ts` files in a zone of their own that may import plugins. Until the portfolio code the pipeline uses moves to `shared/`, the pipeline may still import the portfolio.
+A host imports only `shared/`; `shared/` imports only itself; a plugin imports hosts, `shared/` and its own plugin. The generated plugin lists are the only host files that name a plugin. Fallow checks this for TypeScript as part of `pnpm check`: `.fallowrc.json` puts `shared/`, each host and each plugin in its own boundary zone, and the generated `plugins.gen.ts` files in a zone of their own that may import plugins. The committed photo data in `apps/portfolio/src/data` is its own `photo-data` zone that every package may read, imported as `@data/…`: it's files the pipeline commits, not code.

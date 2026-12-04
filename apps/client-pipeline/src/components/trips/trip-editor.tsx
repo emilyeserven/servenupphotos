@@ -20,7 +20,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import type { TripDay } from "@/lib/trip-days";
 import { labelsProblem } from "@/lib/trip-labels";
 import { datesBetween, legsInOrder } from "@/lib/trip-legs";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface TripEditorProps {
   /** The Trip as saved, or a new one with no ID yet. */

@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@shared/utils/utils";
 
 /** One of the picks in a `SettingChoices` row. */
 export interface SettingOption<T> {

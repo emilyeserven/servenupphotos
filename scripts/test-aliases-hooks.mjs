@@ -9,11 +9,14 @@ export function initialize({ cwd }) {
   appRoot = cwd;
 }
 
+/** The repository root, two folders up from this file. */
+const repoRoot = resolvePath(import.meta.dirname, "..");
+
 /** The folder an alias stands for, or undefined when the import isn't aliased. */
 function aliasBase(specifier) {
-  const portfolio = appRoot.endsWith("portfolio") ? "src" : "../portfolio/src";
-  if (specifier.startsWith("@portfolio/"))
-    return resolvePath(appRoot, portfolio, specifier.slice(11));
+  if (specifier.startsWith("@shared/")) return resolvePath(repoRoot, "shared", specifier.slice(8));
+  if (specifier.startsWith("@data/"))
+    return resolvePath(repoRoot, "apps/portfolio/src/data", specifier.slice(6));
   if (specifier.startsWith("@/")) return resolvePath(appRoot, "src", specifier.slice(2));
   return undefined;
 }

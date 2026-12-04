@@ -5,7 +5,7 @@ import type { PruneTagsPreview } from "@/api/prune-tags";
 import { SectionTitle } from "@/components/section-title";
 import { SaveButton, invalidatePhotoReads } from "@/components/update-data-shared";
 import { toggled } from "@/lib/bulk-tags";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** The key of one suggested change, such as "merge 0", for the set of unticked ones. */
 export function changeKey(kind: string, index: number): string {

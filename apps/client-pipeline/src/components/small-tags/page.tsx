@@ -17,7 +17,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { CommitSuccess } from "@/components/update-data-shared";
 import { smallTags } from "@/lib/small-tags";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** The Small Tags page: every tag or subtag with fewer than 3 photos, to clean up one by one. */
 export function SmallTagsPage() {

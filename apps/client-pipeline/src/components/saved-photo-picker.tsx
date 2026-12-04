@@ -8,7 +8,7 @@ import { photoName } from "@/components/gallery/published-file";
 import { ReadingNote } from "@/components/query-result";
 import { Input } from "@/components/ui/input";
 import { offlineImageUrl } from "@/lib/offline-thumbnails";
-import { EmptyNote, NO_PHOTOS_MATCH } from "@portfolio/components/empty-note";
+import { EmptyNote, NO_PHOTOS_MATCH } from "@shared/components/empty-note";
 
 /** A saved photo to pick: one in the photo data pull request, or one already in the portfolio. */
 export interface SavedPhoto {

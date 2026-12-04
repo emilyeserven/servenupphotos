@@ -2,9 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
 import { GridRow, NarrowRow } from "@/components/stat-row";
-import type { StatGroup, StatRow } from "@/lib/stat-groups";
-import { count } from "@/lib/words";
-import { EmptyNote } from "@portfolio/components/empty-note";
+import { EmptyNote } from "@shared/components/empty-note";
+import type { StatGroup, StatRow } from "@shared/utils/stat-groups";
+import { count } from "@shared/utils/words";
 
 /** A row chosen in a group that narrows another, and which group it narrows. */
 export interface StatFocus {

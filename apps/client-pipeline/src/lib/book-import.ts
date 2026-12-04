@@ -1,7 +1,7 @@
 import { type CatalogPhoto, catalogName } from "@/lib/book-import-prompt";
 import { nameFinder, readPastedObject } from "@/lib/pasted-json";
-import { type BookPage, LAYOUTS, type PageLayout, type PhotoBook } from "@portfolio/lib/photo-book";
-import { isObject, textOf } from "@portfolio/lib/values";
+import { type BookPage, LAYOUTS, type PageLayout, type PhotoBook } from "@shared/utils/photo-book";
+import { isObject, textOf } from "@shared/utils/values";
 
 /** One photo place of an imported page: the website photo matched to it, or a note on the one that isn't. */
 export interface ImportedSlot {

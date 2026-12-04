@@ -7,8 +7,8 @@ import { CropZoom } from "@/components/gear-pictures/crop-zoom";
 import type { BulkCrop, CropEntry } from "@/components/gear-pictures/use-bulk-crop";
 import { Button } from "@/components/ui/button";
 import { fitCrop, wholeCrop } from "@/lib/gear-crop";
-import type { GearCrop, GearFile } from "@portfolio/lib/gear-pictures";
-import { count } from "@portfolio/lib/words";
+import type { GearCrop, GearFile } from "@shared/utils/gear-pictures";
+import { count } from "@shared/utils/words";
 
 /** The crop that fits the picture's gear inside the limit lines, when its gear was found. */
 const fitted = (sizes: BulkCrop["sizes"]) => (entry: CropEntry) => {

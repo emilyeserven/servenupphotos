@@ -2,10 +2,10 @@ import { useMemo } from "react";
 import { PinBoard, type BoardLook } from "@/components/pin-board";
 import type { ColorDisplay } from "@/lib/color-display";
 import type { ChartUp } from "@/lib/color-display";
-import { type VividMeasure, vividnessOf } from "@/lib/color-sort";
 import type { KeepInside, WheelPoint } from "@/lib/color-wheel";
 import { graysOf, type LightnessRange } from "@/lib/lightness-range";
-import type { PhotoImage } from "@/lib/photos";
+import { type VividMeasure, vividnessOf } from "@shared/utils/color-sort";
+import type { PhotoImage } from "@shared/utils/photos";
 
 /** A black and white photo the chart can place: its thumbnail, how light, contrasty and vivid it is. */
 interface SpectrumPhoto {

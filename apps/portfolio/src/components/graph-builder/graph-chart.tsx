@@ -17,7 +17,7 @@ import { GraphTooltip, shortLabel } from "@/components/graph-builder/graph-parts
 import { pickedOpacity, pickOf, useGraphPick } from "@/components/graph-builder/graph-pick-context";
 import { useCursorTooltip, usePieLabels } from "@/components/graph-builder/pie-parts";
 import { ChartContainer, ChartTooltip } from "@/components/ui/chart";
-import { formatValue, type GraphData, type Measure, seriesColor } from "@/lib/graph-data";
+import { formatValue, type GraphData, type Measure, seriesColor } from "@shared/utils/graph-data";
 
 /** How tall the bar, line and pie graphs are: squarer on a phone. */
 const CHART_CLASS = "aspect-[4/3] w-full sm:aspect-[2/1]";

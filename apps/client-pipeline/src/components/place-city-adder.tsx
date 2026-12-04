@@ -7,7 +7,7 @@ import { PlaceCityField } from "@/components/place-city-field";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { cityOfPlace } from "@/lib/place-cities";
-import { type PhotoPlace, type Place } from "@portfolio/lib/place-entries";
+import { type PhotoPlace, type Place } from "@shared/utils/place-entries";
 
 /** The city and country the photo shows, offered as a place's. */
 interface PhotoRegion {

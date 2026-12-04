@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { cn } from "@/lib/utils";
+import { cn } from "@shared/utils/utils";
 
 /**
  * The site's name, "Serven Up Photos", as a small link back to the homepage, shown at the top left

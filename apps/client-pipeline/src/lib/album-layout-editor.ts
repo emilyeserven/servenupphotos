@@ -1,6 +1,6 @@
 import type { AlbumRow, Group } from "@/api/organize";
 import { readPastedObject } from "@/lib/pasted-json";
-import { isObject } from "@portfolio/lib/values";
+import { isObject } from "@shared/utils/values";
 
 /** The most cover photos an album can have. */
 export const MAX_COVERS = 5;

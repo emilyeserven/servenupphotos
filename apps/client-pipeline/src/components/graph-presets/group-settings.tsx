@@ -7,9 +7,9 @@ import { fullGraph, presetChange, savedGraph } from "@/components/graph-presets/
 import { SectionTitle } from "@/components/section-title";
 import { Button } from "@/components/ui/button";
 import { canonicalJson } from "@/lib/combined";
-import { GraphControls } from "@portfolio/components/graph-builder/graph-controls";
-import type { GraphPresetFile, PresetGraph } from "@portfolio/lib/graph-presets";
-import { count } from "@portfolio/lib/words";
+import { GraphControls } from "@shared/components/graph-builder/graph-controls";
+import type { GraphPresetFile, PresetGraph } from "@shared/utils/graph-presets";
+import { count } from "@shared/utils/words";
 
 /** The preset with the change made over its graph, keeping its other settings. */
 function changedPreset(preset: GraphPresetFile, change: Partial<PresetGraph>): GraphPresetFile {

@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { winningName } from "@/lib/location-names";
 import { regionNodeKey } from "@/lib/region-tree";
-import { type Localization, localizationId } from "@portfolio/lib/place-entries";
+import { type Localization, localizationId } from "@shared/utils/place-entries";
 
 /** A country, state or city that can be added on the Places page. */
 export type AddedRegionKind = "country" | "state" | "city";

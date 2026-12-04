@@ -2,7 +2,7 @@ import { AlbumLayoutCard } from "@/components/album-layout/album-layout-card";
 import { useAlbumPage } from "@/components/album-page/album-page";
 import { byHand } from "@/components/group-detail/photos-card";
 import { Card, CardContent } from "@/components/ui/card";
-import { EmptyNote } from "@portfolio/components/empty-note";
+import { EmptyNote } from "@shared/components/empty-note";
 
 /** An album's Layout tab: its covers and the rows the portfolio shows it in. */
 export function AlbumLayoutTab() {

@@ -18,7 +18,7 @@ import {
   PhotoSections,
 } from "@/components/tag-library/library-sections";
 import { CommitSuccess } from "@/components/update-data-shared";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 /** The ticked changes of preview, as the save takes them. */
 function libraryToSave(preview: TagLibraryPreview, unticked: ReadonlySet<string>): TagLibrary {

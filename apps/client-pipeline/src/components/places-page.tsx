@@ -15,7 +15,7 @@ import { placePhotoCounts, shownPhotos, unmappedPlacePhotos } from "@/lib/place-
 import { placeKeyForEdit } from "@/lib/quick-edit";
 import { type RegionKind, type RegionNode, regionNodes } from "@/lib/region-tree";
 import { useCombinedData } from "@/stores/combined-data";
-import { type Localization, localizationId } from "@portfolio/lib/place-entries";
+import { type Localization, localizationId } from "@shared/utils/place-entries";
 
 /** The Places page: every country, city and place as one list, and a panel beside it to edit one. */
 export function PlacesPage() {

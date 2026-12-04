@@ -9,8 +9,8 @@ import { Page } from "@/components/page";
 import { QueryResult } from "@/components/query-result";
 import { shownPhotos } from "@/lib/place-seeds";
 import { useCombinedData } from "@/stores/combined-data";
-import { EmptyNote } from "@portfolio/components/empty-note";
-import type { GearKind } from "@portfolio/lib/gear-pictures";
+import { EmptyNote } from "@shared/components/empty-note";
+import type { GearKind } from "@shared/utils/gear-pictures";
 
 /** The Gear Pictures page: a picture and a few words for each camera and lens. */
 export function GearPicturesPage() {

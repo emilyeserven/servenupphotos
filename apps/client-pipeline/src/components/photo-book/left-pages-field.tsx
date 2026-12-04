@@ -1,5 +1,5 @@
 import { Choices } from "@/components/photo-book/layout-fields";
-import type { CustomLayout, PageSide } from "@portfolio/lib/photo-book";
+import type { CustomLayout, PageSide } from "@shared/utils/photo-book";
 
 /** How a layout draws left-hand pages, by name, in the order the Layouts tab offers them. */
 const LEFT_PAGES: [NonNullable<CustomLayout["leftPages"]>, string][] = [

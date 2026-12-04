@@ -3,7 +3,7 @@ import { CopyPromptButton } from "@/components/bulk-tagging/pick-controls";
 import { LibraryAnswer, useFilteredNames } from "@/components/tag-library/library-answer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { type SmallTag, smallTagsPrompt } from "@/lib/small-tags";
-import { count } from "@portfolio/lib/words";
+import { count } from "@shared/utils/words";
 
 interface AskLlmCardProps {
   library: TagLibraryExport;

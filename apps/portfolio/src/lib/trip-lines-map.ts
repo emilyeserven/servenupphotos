@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import type { PlacedPhoto } from "@/lib/map-photos";
 import { withoutTrips } from "@/lib/map-trips";
-import { withLanes } from "@/lib/trip-lanes";
-import { isoDate } from "@portfolio/lib/dates";
+import { isoDate } from "@shared/utils/dates";
+import { withLanes } from "@shared/utils/trip-lanes";
 
 /**
  * One feature of TRIPLINES.geo.json, which the pipeline's Commit bakes: a segment of a day's trip
