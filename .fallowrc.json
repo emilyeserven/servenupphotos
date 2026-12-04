@@ -5,7 +5,8 @@
   "ignoreDependencies": [
     "@fontsource/noto-sans-arabic",
     "@fontsource/noto-sans-jp",
-    "@fontsource/noto-sans-kr"
+    "@fontsource/noto-sans-kr",
+    "@servenup/*-client-pipeline"
   ],
   "ignoreExports": [
     {

@@ -12,7 +12,6 @@ import {
   allAlbums,
 } from "#utils/lightroom-albums";
 import { SearchBox } from "@servenup/client-pipeline/src/components/search-box";
-import { Segmented } from "@servenup/client-pipeline/src/components/segmented";
 import {
   Card,
   CardContent,
@@ -22,6 +21,7 @@ import {
 } from "@servenup/client-pipeline/src/components/ui/card";
 import { cn } from "@servenup/client-pipeline/src/utils/utils";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { Segmented } from "@servenup/shared/components/Segmented";
 import { count } from "@servenup/shared/utils/words";
 
 /** Which albums the tree shows: every album, the ones without a stage, or the ones at one stage. */
