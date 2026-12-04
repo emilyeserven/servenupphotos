@@ -25,12 +25,12 @@ const COMBINED_KINDS = [
   "notstored",
   "photobooks",
   "booklayouts",
-  "sets",
   "plugins",
   "bio",
+  "photosets",
 ] as const;
 
-/** A kind of combined data, by its name, which is also its folder in the data folder. */
+/** A kind of combined data, by its name, which is also its folder in the data folder unless `KIND_INFO` names another. */
 export type CombinedKind = (typeof COMBINED_KINDS)[number];
 
 /** Every kind but photos, whose files the photo data pull request lists as groups. */
@@ -47,6 +47,8 @@ interface KindInfo {
   heading: string;
   /** One of the kind's files, as the sync button counts them: "3 albums". */
   pending: string;
+  /** Its folder in the data folder, when it isn't the kind's name, as a plugin's `photo-sets` isn't. */
+  folder?: string;
 }
 
 /** Each kind's combined list and names. */
@@ -78,9 +80,14 @@ export const KIND_INFO: Record<CombinedKind, KindInfo> = {
     heading: "Standard photo book layouts",
     pending: "standard layouts file",
   },
-  sets: { file: "SETS.json", heading: "Photo Sets", pending: "Photo Set" },
   plugins: { file: "PLUGINS.json", heading: "Plugin switches", pending: "plugin switch" },
   bio: { file: "ALLBIO.json", heading: "Bio", pending: "bio" },
+  photosets: {
+    file: "PHOTOSETS.json",
+    heading: "Photo Sets",
+    pending: "Photo Set",
+    folder: "photo-sets",
+  },
 };
 
 /** An object with value(kind) for each of kinds, by kind. */

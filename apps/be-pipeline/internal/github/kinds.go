@@ -53,7 +53,6 @@ var dataKinds = []combinedKind{
 	{name: "notstored", folder: NotStoredKind.Folder, allFile: NotStoredKind.AllFile},
 	{name: "photobooks", folder: PhotoBooks.Folder, allFile: PhotoBooks.AllFile},
 	{name: "booklayouts", folder: BookLayouts.Folder, allFile: BookLayouts.AllFile},
-	{name: "sets", folder: PhotoSets.Folder, allFile: PhotoSets.AllFile},
 	{name: "plugins", folder: PluginSwitches.Folder, allFile: PluginSwitches.AllFile},
 }
 

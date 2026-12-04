@@ -1,11 +1,6 @@
-import type { SocialPhoto } from "#queries/publish";
-import type { PhotoSet } from "@servenup/shared/utils/photo-sets";
-
-/** A photo file's ID, or undefined for one without a numeric ID yet. */
-export function photoIdOf(photo: Pick<SocialPhoto, "data">): number | undefined {
-  const id = photo.data.id;
-  return typeof id === "number" ? id : undefined;
-}
+import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
+import { photoIdOf } from "@servenup/client-pipeline/src/utils/photo-id";
+import type { PhotoSet } from "@servenup/photo-sets-shared/src/utils/photo-sets";
 
 /** Each photo in a set, by its ID, with the set it's in. */
 export function setsByPhoto(sets: PhotoSet[]): Map<number, PhotoSet> {

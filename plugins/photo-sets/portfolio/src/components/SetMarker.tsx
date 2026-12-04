@@ -1,7 +1,6 @@
-import { pinStyle, stopAtMarker } from "#components/map-pin-style";
-import { PhotoThumbnail } from "#components/photo-thumbnail";
-import type { MapDisplay } from "#utils/map-display";
-import type { MapSet } from "#utils/map-photos";
+import { pinStyle, stopAtMarker } from "@servenup/portfolio/src/components/map-pin-style";
+import { PhotoThumbnail } from "@servenup/portfolio/src/components/photo-thumbnail";
+import type { MapGroup, MapGroupMarkerProps } from "@servenup/portfolio/src/utils/map-extension";
 import { cn } from "@servenup/shared/utils/utils";
 
 /** How far the square behind a Photo Set's photo sits up and to the right, in pixels. */
@@ -19,15 +18,7 @@ const SQUARE =
  * set's next photo, and how many photos it has in a small badge (unless the display options hide
  * counts). It stays one marker at every zoom, and clicking it opens its photos in a grid.
  */
-export function SetMarker({
-  set,
-  display,
-  onOpen,
-}: {
-  set: MapSet;
-  display: MapDisplay;
-  onOpen: () => void;
-}) {
+export function SetMarker({ group: set, display, onOpen }: MapGroupMarkerProps) {
   const [front, back] = set.photos.filter((photo) => photo.image);
   const count = set.photos.length;
   return (
@@ -50,7 +41,7 @@ export function SetMarker({
 }
 
 /** A photo in a Photo Set on the map. */
-type SetPhoto = MapSet["photos"][number];
+type SetPhoto = MapGroup["photos"][number];
 
 /** A set marker's front square, with its first photo's thumbnail. */
 function FrontSquare({ photo, approximate }: { photo?: SetPhoto; approximate: boolean }) {

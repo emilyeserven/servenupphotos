@@ -56,9 +56,12 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
       <SidebarContent>
         {navGroups.map((group) => (
           <NavGroup key={group.title} group={group} onNavigate={closeOnMobile}>
-            {/* Plugins add their own pages to the Pipeline and Publish sections here. */}
+            {/* Plugins add their own pages to the Pipeline, Organize and Publish sections here. */}
             {group.title === "Pipeline" && (
               <Slot id="sidebar.pipeline" onNavigate={closeOnMobile} />
+            )}
+            {group.title === "Organize" && (
+              <Slot id="sidebar.organize" onNavigate={closeOnMobile} />
             )}
             {group.title === "Publish" && <Slot id="sidebar.publish" onNavigate={closeOnMobile} />}
           </NavGroup>

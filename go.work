@@ -6,6 +6,7 @@ use (
 	./apps/be-pipeline
 	./plugins/bio/be-pipeline
 	./plugins/likes/be-pipeline
+	./plugins/photo-sets/be-pipeline
 	./plugins/lightroom-albums/be-pipeline
 	./plugins/post-to-instagram/be-pipeline
 	./plugins/printing/be-pipeline

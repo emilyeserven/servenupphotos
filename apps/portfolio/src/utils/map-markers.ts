@@ -1,6 +1,7 @@
 import type { MapRef } from "@vis.gl/react-maplibre";
 import type { GeoJSONFeature, GeoJSONSource } from "maplibre-gl";
 import { groupingSources } from "#utils/map-country-groups";
+import type { MapGroup } from "#utils/map-extension";
 import {
   FAN_MIN_ZOOM,
   fanLimit,
@@ -10,11 +11,11 @@ import {
   type MarkerOnScreen,
   type ScreenPoint,
 } from "#utils/map-fan";
-import { type MapSet, type PhotoPoint, type PlacedPhoto, placedById } from "#utils/map-photos";
+import { type PhotoPoint, type PlacedPhoto, placedById } from "#utils/map-photos";
 
 /**
- * A marker on the map: one photo, a cluster of photos too close together to tell apart, or a Photo
- * Set, which stays one marker at every zoom.
+ * A marker on the map: one photo, a cluster of photos too close together to tell apart, or a group
+ * a plugin keeps together (such as a Photo Set), which stays one marker at every zoom.
  */
 export type MapMarker =
   | {
@@ -37,9 +38,9 @@ export type MapMarker =
       offset?: FanOffset;
     }
   | {
-      kind: "set";
+      kind: "group";
       key: string;
-      set: MapSet;
+      group: MapGroup;
       /** How far it's moved from its spot, so it doesn't cover the markers near it. */
       offset?: FanOffset;
     };
@@ -96,7 +97,7 @@ function screenPoint(map: MapRef, longitude: number, latitude: number): ScreenPo
   return [x, y];
 }
 
-/** A number made from the text, the same every time, to seed where a set's marker is moved to. */
+/** A number made from the text, the same every time, to seed where a group's marker is moved to. */
 function seedOf(text: string): number {
   let hash = 0;
   for (const char of text) hash = (hash * 31 + char.charCodeAt(0)) | 0;
@@ -105,12 +106,12 @@ function seedOf(text: string): number {
 
 /** A marker's spot on the screen, and the number that seeds where it's moved to. */
 function onScreen(map: MapRef, marker: MapMarker): MarkerOnScreen {
-  if (marker.kind === "set") {
-    const { set } = marker;
+  if (marker.kind === "group") {
+    const { group } = marker;
     return {
       key: marker.key,
-      seed: seedOf(set.id),
-      at: screenPoint(map, set.longitude, set.latitude),
+      seed: seedOf(`${group.plugin}-${group.id}`),
+      at: screenPoint(map, group.longitude, group.latitude),
     };
   }
   if (marker.kind === "cluster") {
@@ -129,9 +130,9 @@ function placedFirst(a: MapMarker, b: MapMarker): number {
   return weightOf(b) - weightOf(a) || takenOf(a) - takenOf(b);
 }
 
-/** How many photos a marker stands for, with groups and sets always ahead of a photo on its own. */
+/** How many photos a marker stands for, with clusters and kept groups always ahead of a photo on its own. */
 function weightOf(marker: MapMarker): number {
-  if (marker.kind === "set") return 1 + marker.set.photos.length;
+  if (marker.kind === "group") return 1 + marker.group.photos.length;
   return marker.kind === "cluster" ? 1 + marker.count : 1;
 }
 
@@ -150,29 +151,29 @@ function fanOut(map: MapRef, markers: MapMarker[], pin: number): MapMarker[] {
   return markers.map((marker) => ({ ...marker, offset: offsets.get(marker.key) }));
 }
 
-/** The markers of the Photo Sets whose spot is in view. */
-function setMarkers(map: MapRef, sets: MapSet[]): MapMarker[] {
+/** The markers of the kept groups whose spot is in view. */
+function groupMarkers(map: MapRef, groups: MapGroup[]): MapMarker[] {
   const bounds = map.getBounds();
-  return sets
-    .filter((set) => bounds.contains([set.longitude, set.latitude]))
-    .map((set) => ({ kind: "set", key: `set-${set.id}`, set }));
+  return groups
+    .filter((group) => bounds.contains([group.longitude, group.latitude]))
+    .map((group) => ({ kind: "group", key: `group-${group.plugin}-${group.id}`, group }));
 }
 
 /**
- * The markers in view, for pins `pin` pixels wide, with one for each of the Photo Sets in view.
+ * The markers in view, for pins `pin` pixels wide, with one for each of the kept groups in view.
  * Zoomed out below COUNTRY_MAX_ZOOM, groups come from the countries' sources (`countrySources`, their
  * IDs), so none mixes photos from two countries.
- * From FAN_MIN_ZOOM in, small groups (see fanLimit) are split into photos of their own; sets never
- * are. At every zoom, markers are moved apart just enough that none is more than half covered, and
+ * From FAN_MIN_ZOOM in, small groups (see fanLimit) are split into photos of their own; kept
+ * groups never are. At every zoom, markers are moved apart just enough that none is more than half covered, and
  * from FAN_MIN_ZOOM in that none overlap.
  */
 export async function markersInView(
   map: MapRef,
   pin: number,
-  sets: MapSet[],
+  groups: MapGroup[],
   countrySources: string[],
 ): Promise<MapMarker[]> {
-  const markers = [...setMarkers(map, sets), ...sourceMarkers(map, countrySources)];
+  const markers = [...groupMarkers(map, groups), ...sourceMarkers(map, countrySources)];
   if (map.getZoom() < FAN_MIN_ZOOM) return fanOut(map, markers, pin);
   const split = await Promise.all(markers.map((marker) => splitSmall(map, marker, pin)));
   // While zooming, tiles from the old zoom and the new one can both be loaded, so a cluster split

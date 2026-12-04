@@ -172,11 +172,11 @@ function useMapFilters() {
   return { search, mapPhotos };
 }
 
-/** The Photo Sets and the countries' sources, which the markers in view are worked out from. */
-type Grouped = Pick<MapPhotos, "sets" | "countries">;
+/** The kept groups and the countries' sources, which the markers in view are worked out from. */
+type Grouped = Pick<MapPhotos, "groups" | "countries">;
 
 /**
- * The markers in view, the Photo Sets' among them, and what the map shows, for the day filter to
+ * The markers in view, the kept groups' among them, and what the map shows, for the day filter to
  * list only the days of the photos in view, with `updateMarkers` to work them out again after the
  * map moves. Markers are spaced for pins `pin` pixels wide, or as wide as `updateMarkers` is told.
  */
@@ -190,7 +190,7 @@ function useMarkersInView(map: RefObject<MapRef | null>, pin: number, grouped: G
     const update = ++latest.current;
     setView(map.current.getBounds());
     const countrySources = grouped.countries.map((country) => country.id);
-    const next = await markersInView(map.current, width, grouped.sets, countrySources);
+    const next = await markersInView(map.current, width, grouped.groups, countrySources);
     if (update === latest.current) setMarkers(next);
   }
   return { markers, view, updateMarkers };
@@ -273,7 +273,7 @@ function MapView() {
     showGrid({ longitude: marker.longitude, latitude: marker.latitude, photos: clusterPhotos });
   }
 
-  // A group's or a Photo Set's photos in a grid. Brings it to the middle: a little low so its popup
+  // A cluster's or a kept group's photos in a grid. Brings it to the middle: a little low so its popup
   // fits above it, or on phones a little high so it stays clear of the sheet along the bottom.
   function showGrid(open: OpenCluster) {
     setSelected(null);
@@ -325,8 +325,8 @@ function MapView() {
               display={display}
               onOpenPhoto={openPhoto}
               onOpenCluster={(open, listPhotos) => void openCluster(open, listPhotos)}
-              // A Photo Set always opens its grid, as zooming in never splits it.
-              onOpenSet={({ longitude, latitude, photos, name }) =>
+              // A kept group, such as a Photo Set, always opens its grid, as zooming in never splits it.
+              onOpenGroup={({ longitude, latitude, photos, name }) =>
                 showGrid({ longitude, latitude, photos, title: name })
               }
             />
