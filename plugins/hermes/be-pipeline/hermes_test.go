@@ -21,12 +21,17 @@ type fakeHermes struct {
 	created []string
 	turns   []map[string]any
 	key     string
+	// profileKeys are the named profiles Hermes serves at /p/<name>/, with each one's own key.
+	profileKeys map[string]string
+	// profiles is the profile each turn went to, "" for the default one.
+	profiles []string
 }
 
 func (f *fakeHermes) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	if r.Header.Get("Authorization") != "Bearer "+f.key {
+	name, key := f.profileOf(r)
+	if r.Header.Get("Authorization") != "Bearer "+key {
 		w.WriteHeader(http.StatusUnauthorized)
 		return
 	}
@@ -55,16 +60,33 @@ func (f *fakeHermes) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		var body map[string]any
 		_ = json.NewDecoder(r.Body).Decode(&body)
 		f.turns = append(f.turns, body)
+		f.profiles = append(f.profiles, name)
 		_, _ = w.Write([]byte(`{"status":"completed","session_id":"` + id + `","message":{"role":"assistant","content":"{\"photos\":[]}"},"runtime":{"provider":"anthropic","model":"claude-opus-5-5"}}`))
 	default:
 		w.WriteHeader(http.StatusNotFound)
 	}
 }
 
+// profileOf takes a /p/<name> prefix off the request's path, as Hermes does with
+// gateway.multiplex_profiles on, and answers the profile and the key it takes.
+func (f *fakeHermes) profileOf(r *http.Request) (string, string) {
+	rest, ok := strings.CutPrefix(r.URL.Path, "/p/")
+	if !ok {
+		return "", f.key
+	}
+	name, tail, _ := strings.Cut(rest, "/")
+	r.URL.Path = "/" + tail
+	key, known := f.profileKeys[name]
+	if !known {
+		key = "\x00unknown profile"
+	}
+	return name, key
+}
+
 // newTest starts a fake Hermes and a server whose settings point at it.
 func newTest(t *testing.T) (*fakeHermes, *server, *http.ServeMux) {
 	t.Helper()
-	fake := &fakeHermes{known: map[string]bool{}, key: "secret-key-1234"}
+	fake := &fakeHermes{known: map[string]bool{}, key: "secret-key-1234", profileKeys: map[string]string{"photo-editor": "editor-key-5678"}}
 	hs := httptest.NewServer(fake)
 	t.Cleanup(hs.Close)
 	store := &plugintest.Settings{}
@@ -235,5 +257,73 @@ func TestSkillsReadsBothShapes(t *testing.T) {
 		if err != nil || len(skills) != 1 || skills[0].Name != pipelineSkill {
 			t.Errorf("%s: %v %v", body, skills, err)
 		}
+	}
+}
+
+func TestSaveProfilesKeepsEachKeyWhenLeftOut(t *testing.T) {
+	_, s, mux := newTest(t)
+	code, out := do(t, mux, "PUT", "/hermes/profiles", `{"profiles":[{"name":"photo-editor","key":"editor-key-5678"},{"name":"tagger","key":""}]}`)
+	if code != 200 {
+		t.Fatalf("status %d %v", code, out)
+	}
+	code, out = do(t, mux, "PUT", "/hermes/profiles", `{"profiles":[{"name":"tagger"},{"name":"photo-editor"}]}`)
+	if code != 200 {
+		t.Fatalf("status %d %v", code, out)
+	}
+	var cur saved
+	_ = s.settings.Read(&cur)
+	if len(cur.Profiles) != 2 || cur.Profiles[0].Name != "tagger" || cur.Profiles[1].Key != "editor-key-5678" {
+		t.Fatalf("saved %+v", cur.Profiles)
+	}
+	if strings.Contains(mustJSON(out), "editor-key") {
+		t.Fatal("a profile's key left the backend")
+	}
+	listed := out["profiles"].([]any)[1].(map[string]any)["key"].(map[string]any)
+	if listed["set"] != true || listed["last4"] != "5678" {
+		t.Fatalf("listed key %v", listed)
+	}
+}
+
+func TestSaveProfilesChecksTheNames(t *testing.T) {
+	_, _, mux := newTest(t)
+	for _, body := range []string{
+		`{"profiles":[{"name":"has space"}]}`,
+		`{"profiles":[{"name":"../etc"}]}`,
+		`{"profiles":[{"name":"a"},{"name":"a"}]}`,
+		`{"profiles":[{"name":"default"}]}`,
+	} {
+		if code, _ := do(t, mux, "PUT", "/hermes/profiles", body); code != 400 {
+			t.Errorf("%s: status %d", body, code)
+		}
+	}
+}
+
+func TestSendToAProfileUsesItsPathKeyAndSessions(t *testing.T) {
+	fake, _, mux := newTest(t)
+	do(t, mux, "PUT", "/hermes/profiles", `{"profiles":[{"name":"photo-editor","key":"editor-key-5678"},{"name":"tagger"}]}`)
+	do(t, mux, "POST", "/hermes/send", `{"feature":"Alt text","prompt":"Describe"}`)
+	code, out := do(t, mux, "POST", "/hermes/send", `{"feature":"Alt text","prompt":"Describe","profile":"photo-editor"}`)
+	if code != 200 {
+		t.Fatalf("status %d %v", code, out)
+	}
+	if len(fake.created) != 2 || fake.profiles[1] != "photo-editor" {
+		t.Fatalf("created %v, profiles %v", fake.created, fake.profiles)
+	}
+	if code, out := do(t, mux, "GET", "/hermes/models?profile=photo-editor", ""); code != 200 {
+		t.Fatalf("models status %d %v", code, out)
+	}
+	if code, out := do(t, mux, "POST", "/hermes/send", `{"feature":"Alt text","prompt":"x","profile":"tagger"}`); code != 400 || !strings.Contains(mustJSON(out), "profiles/tagger/.env") {
+		t.Fatalf("a profile without a key: %d %v", code, out)
+	}
+	if code, _ := do(t, mux, "GET", "/hermes/models?profile=nobody", ""); code != 400 {
+		t.Fatalf("an unknown profile: %d", code)
+	}
+}
+
+func TestSkillAnswersTheSkillFile(t *testing.T) {
+	_, _, mux := newTest(t)
+	code, out := do(t, mux, "GET", "/hermes/skill", "")
+	if code != 200 || out["name"] != pipelineSkill || !strings.HasPrefix(out["content"].(string), "---\nname: servenup-pipeline\n") {
+		t.Fatalf("status %d %v", code, out)
 	}
 }
