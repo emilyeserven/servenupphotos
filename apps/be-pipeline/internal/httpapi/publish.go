@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"context"
+	"encoding/json"
 	"log/slog"
 	"net/http"
 	"time"
@@ -9,6 +10,7 @@ import (
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/colors"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/github"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
 // maxPhotoDataBytes caps the size of a photo data body.
@@ -24,19 +26,79 @@ const publishColorsTimeout = 20 * time.Second
 // handlePublishPhoto saves a photo's sanitized EXIF as JSON in a pull request
 // on the GitHub repository from Settings, with its colors read from its
 // original in R2 by readColors and its perceptual hash from its Small version
-// by readHash when they're there. A photo that looks nearly the same as
-// others goes in a compare group with them.
-func handlePublishPhoto(store *settings.Store, gh *github.Client, readColors github.ColorReader, readHash github.HashReader) http.HandlerFunc {
+// by readHash when they're there. Then each switched-on plugin's PhotoSaved
+// runs (saved), such as the Compare plugin putting it in a compare group with
+// the photos it looks nearly the same as.
+func handlePublishPhoto(store *settings.Store, gh *github.Client, readColors github.ColorReader, readHash github.HashReader, saved photoSavedFunc) http.HandlerFunc {
 	// The colors and the hash have their own timeouts, so the publish's
-	// starts once they're read.
-	return withGitHubBody(store, publishColorsTimeout+publishHashTimeout+publishTimeout, "photo data", "Couldn't save the photo data.",
+	// starts once they're read, and the plugins' once it's done.
+	return withGitHubBody(store, relayTimeouts["/photos/github"], "photo data", "Couldn't save the photo data.",
 		func(ctx context.Context, _ *http.Request, cfg settings.GitHub, photo github.Photo) (any, error) {
 			photo.Colors = photoColors(ctx, readColors, photo.Sanitized.Images.Key)
 			photo.PerceptualHash = photoHash(ctx, readHash, photo.Sanitized.Images.Small)
-			ctx, cancel := context.WithTimeout(ctx, publishTimeout)
+			publishCtx, cancel := context.WithTimeout(ctx, publishTimeout)
 			defer cancel()
-			return gh.Publish(ctx, cfg, photo)
+			result, err := gh.Publish(publishCtx, cfg, photo)
+			if err != nil {
+				return result, err
+			}
+			pluginCtx, cancelPlugins := context.WithTimeout(ctx, publishTimeout)
+			defer cancelPlugins()
+			result.Plugins = saved(pluginCtx, result.Data)
+			return result, nil
 		})
+}
+
+// photoSavedFunc runs every switched-on plugin's PhotoSaved for a new photo's
+// file as saved, and returns what each answered, by plugin ID, or nil when
+// none answered anything.
+type photoSavedFunc func(ctx context.Context, photo json.RawMessage) map[string]any
+
+// photoSavedHook is one plugin's PhotoSaved, with the services it's run with.
+type photoSavedHook struct {
+	id  string
+	run func(context.Context, plugin.Services, json.RawMessage) (any, error)
+	s   plugin.Services
+}
+
+// answer runs the hook for photo when its plugin is on, and returns what it
+// answered, or nil when it's off, answered nothing or failed. A failure is
+// logged, since the photo is saved already.
+func (h photoSavedHook) answer(ctx context.Context, photo json.RawMessage) any {
+	if !h.s.Enabled() {
+		return nil
+	}
+	answer, err := h.run(ctx, h.s, photo)
+	if err != nil {
+		slog.Warn("a plugin couldn't finish saving the photo", "plugin", h.id, "err", err)
+		return nil
+	}
+	return answer
+}
+
+// photoSavedHooks is the photoSavedFunc for d's plugins. A plugin that fails
+// is logged and left out, since the photo is saved already.
+func photoSavedHooks(d routeDeps) photoSavedFunc {
+	var hooks []photoSavedHook
+	for _, p := range d.plugins {
+		if p.PhotoSaved != nil {
+			hooks = append(hooks, photoSavedHook{id: p.ID, run: p.PhotoSaved, s: pluginServices(d, p)})
+		}
+	}
+	return func(ctx context.Context, photo json.RawMessage) map[string]any {
+		var out map[string]any
+		for _, h := range hooks {
+			answer := h.answer(ctx, photo)
+			if answer == nil {
+				continue
+			}
+			if out == nil {
+				out = map[string]any{}
+			}
+			out[h.id] = answer
+		}
+		return out
+	}
 }
 
 // photoColors reads the colors of the original at key, or nil when there's no

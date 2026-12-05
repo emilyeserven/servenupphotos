@@ -20,6 +20,7 @@
     "all": "CAMERAOVERRIDESLENSES.json",
     "plugin": "camera-overrides"
   },
+  { "folder": "compare", "all": "COMPARE.json", "plugin": "compare" },
   { "folder": "gear-photos", "all": "GEARPHOTOS.json", "plugin": "gear-photos" },
   { "folder": "graph", "all": "GRAPH.json", "plugin": "graph" },
   { "folder": "likes", "all": "LIKES.json", "plugin": "likes" },

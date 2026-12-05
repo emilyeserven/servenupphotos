@@ -50,6 +50,8 @@ const basePhotoBooks = readFolder("books", "BOOKS");
 
 const baseBio = readFolder("bio", "BIO");
 
+const baseCompare = readFolder("compare", "COMPARE");
+
 const basePhotoSets = readFolder("photo-sets", "PHOTOSETS");
 
 const baseRelatedPhotos = readFolder("related-photos", "RELATEDPHOTOS");
@@ -122,6 +124,7 @@ function combinedFiles(
     photobooks,
     booklayouts,
     bio,
+    compare,
     photosets,
     rawvsedited,
     relatedphotos,
@@ -154,6 +157,7 @@ function combinedFiles(
     photobooks: combinedFile("books", "BOOKS.json", photobooks, branch),
     booklayouts: combinedFile("books-layouts", "BOOKSLAYOUTS.json", booklayouts, branch),
     bio: combinedFile("bio", "ALLBIO.json", bio, branch),
+    compare: combinedFile("compare", "COMPARE.json", compare, branch),
     photosets: combinedFile("photo-sets", "PHOTOSETS.json", photosets, branch),
     rawvsedited: combinedFile("raw-vs-edited", "RAWVSEDITED.json", rawvsedited, branch),
     relatedphotos: combinedFile("related-photos", "RELATEDPHOTOS.json", relatedphotos, branch),
@@ -202,6 +206,7 @@ export function photosFixtures() {
           basePhotoBooks,
           [],
           baseBio,
+          baseCompare,
           basePhotoSets,
           [],
           baseRelatedPhotos,
@@ -231,6 +236,7 @@ export function photosFixtures() {
             headPhotoBooks,
             added.booklayouts,
             headBio,
+            baseCompare,
             headPhotoSets,
             headOriginals,
             baseRelatedPhotos,

@@ -16,6 +16,7 @@ import { bucketFixtures } from "./fixtures/bucket.mjs";
 import { cameraOverridesFixtures } from "./fixtures/camera-overrides.mjs";
 import { camerasFixtures } from "./fixtures/cameras.mjs";
 import { captionsFixtures } from "./fixtures/captions.mjs";
+import { compareFixtures } from "./fixtures/compare.mjs";
 import { dataFixtures } from "./fixtures/data.mjs";
 import { gearPhotosFixtures } from "./fixtures/gear-photos.mjs";
 import { graphFixtures } from "./fixtures/graph.mjs";
@@ -60,6 +61,7 @@ export function defaultFixtures() {
     cameraOverridesFixtures(),
     camerasFixtures(),
     captionsFixtures(),
+    compareFixtures(),
     dataFixtures(),
     gearPhotosFixtures(),
     graphFixtures(),

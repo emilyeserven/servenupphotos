@@ -1,7 +1,6 @@
 package github
 
 import (
-	"bytes"
 	"encoding/json"
 	"strings"
 )
@@ -23,21 +22,6 @@ func isDraft(data json.RawMessage) bool {
 	return photo.Undecided == true || !ok || strings.TrimSpace(title) == ""
 }
 
-// isUnselected reports a photo file's JSON marked as not chosen in a compare
-// group: its "unselected" is an object. An unselected photo may have lost its
-// images in R2, so it's always left out of AllPhotosFile, whatever Settings
-// say about untitled photos.
-func isUnselected(data json.RawMessage) bool {
-	var photo struct {
-		Unselected json.RawMessage `json:"unselected"`
-	}
-	if json.Unmarshal(data, &photo) != nil {
-		return false
-	}
-	trimmed := bytes.TrimSpace(photo.Unselected)
-	return len(trimmed) > 0 && trimmed[0] == '{'
-}
-
 // leftOut reports whether a file of kind with data is left out of its
 // combined list: a photo draft, unless w includes untitled photos.
 func (w *workspace) leftOut(kind combinedKind, data json.RawMessage) bool {
@@ -45,10 +29,43 @@ func (w *workspace) leftOut(kind combinedKind, data json.RawMessage) bool {
 }
 
 // onPortfolio reports whether the photo file with data goes in AllPhotosFile:
-// it isn't unselected (see isUnselected) or casual (see isCasual), and it
-// isn't a draft or w includes untitled photos.
+// no plugin's file hides it (see hiddenPhotos), it isn't casual (see
+// isCasual), and it isn't a draft or w includes untitled photos.
 func (w *workspace) onPortfolio(data json.RawMessage) bool {
-	return !isUnselected(data) && !isCasual(data) && (w.includeUntitled || !isDraft(data))
+	return !w.hidden(data) && !isCasual(data) && (w.includeUntitled || !isDraft(data))
+}
+
+// hidden reports whether a plugin's file keeps the photo file with data off
+// the portfolio (see hiddenPhotos).
+func (w *workspace) hidden(data json.RawMessage) bool {
+	id, ok := photoID(data)
+	return ok && w.hiddenPhotos()[id]
+}
+
+// hiddenPhotos is the IDs of the photos that plugins' files keep off the
+// portfolio (plugin.DataKind's HidesPhoto), such as photos that lost in a
+// compare group, read once per workspace. Every plugin's files count, on or
+// off, since switching a plugin off leaves its files as they are.
+func (w *workspace) hiddenPhotos() map[int]bool {
+	if w.hiddenIDs != nil {
+		return w.hiddenIDs
+	}
+	hidden := map[int]bool{}
+	for _, k := range pluginKinds() {
+		if k.plugin.HidesPhoto == nil {
+			continue
+		}
+		for _, e := range w.entries(PluginEntryKind(*k.plugin)) {
+			if e.Error != "" {
+				continue
+			}
+			for _, id := range k.plugin.HidesPhoto(e.Data) {
+				hidden[id] = id > 0
+			}
+		}
+	}
+	w.hiddenIDs = hidden
+	return hidden
 }
 
 // isCasual reports a photo file's JSON marked as a casual photo of a place

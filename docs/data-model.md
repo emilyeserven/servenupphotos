@@ -16,6 +16,7 @@ The portfolio's data lives in `apps/portfolio/src/data` (the **Data folder** in 
 | Lens overrides | `camera-overrides-lenses/<ID>.json` | `camera-overrides-lenses/CAMERAOVERRIDESLENSES.json` |
 | Custom lenses | `lenses/<ID>.json` | `lenses/LENSES.json` |
 | Caption templates | `captions/<ID>.json` | `captions/CAPTIONS.json` |
+| Compare groups | `compare/<GROUP_ID>.json` | `compare/COMPARE.json` |
 | Trips | `timeline/<ID>.json` | `timeline/TIMELINE.json` |
 | Viewer likes | `likes/<ID>.json` | `likes/LIKES.json` |
 | Trip lines | `triplines/<DAY>.json` | `triplines/TRIPLINES.json` |
@@ -70,7 +71,7 @@ A photo's `lowerTier` is `true` when it's a Lower Tier photo, and left out (or `
 
 Each photo's related photos are `related-photos/<photo ID>.json`, combined into `related-photos/RELATEDPHOTOS.json`, a kind of the Related Photos plugin's own: `picked`, the IDs picked by hand, `notes`, the note shown beside each, by its ID, such as `{ "286": "Same morning, deeper in the woods" }`, and `similar`, the IDs **Find related photos** found, best first. A photo without a file has none. The photo files themselves don't name them (they used to, as `pickedSimilar`, `pickedSimilarNotes` and `similarPhotos`); see [More Like This](more-like-this.md).
 
-A photo's `compareGroup` names the [compare group](compare-groups.md) it's in, and `compareWinner: true` marks one picked to post; both are left out or `null` otherwise. A photo that wasn't chosen has `unselected` (why, the IDs of the winners, the group, the day and what's left in R2), which keeps it out of `ALLPHOTOS.json`; see [Unselected Photos](compare-groups.md#unselected-photos). Only the pipeline reads them.
+Each [compare group](compare-groups.md) is its own file, `compare/<group ID>.json` (`{ id, name, photos, winners, unselected }`), the Compare plugin's kind, naming its photos, its winners and the photos that lost in it (why, the IDs of the winners, the day and what's left in R2) by photo ID, so the photo's JSON never names its group. A photo that lost in a group is kept out of `ALLPHOTOS.json`, with the plugin on or off; see [Where it's kept](compare-groups.md#where-its-kept). Only the pipeline reads them.
 
 A photo's `altText` describes what it shows for screen readers, and the portfolio uses it as its images' `alt`, or `null` until it's written; see [Alt text](alt-text.md).
 
@@ -80,7 +81,7 @@ A photo's `faces` lists the areas pixelated on its versions, each `{ x, y, width
 
 A photo's unedited original isn't in its file: the Raw vs Edited plugin keeps it in `raw-vs-edited/<photo ID>.json`, combined into `RAWVSEDITED.json`. See [Unedited originals](unedited-originals.md#the-file).
 
-A photo's `perceptualHash` is 16 hex digits fingerprinting what it looks like, read from its Small version, so photos that look nearly the same can be put in a compare group together; see [Near duplicates](compare-groups.md#near-duplicates). New photos get it when they're saved, and older files from **Find near duplicates** on the Compare page. Like `colors`, it isn't one of the fields Missing fields adds.
+A photo's `perceptualHash` is 16 hex digits fingerprinting what it looks like, read from its Small version, so photos that look nearly the same can be put in a compare group together; see [Near duplicates](compare-groups.md#near-duplicates). New photos get it when they're saved, and older files from **Find near duplicates** on the Compare page (`POST /api/data/perceptual-hashes`). It stays a photo field, since it describes the photo itself, while the groups it leads to are the Compare plugin's. Like `colors`, it isn't one of the fields Missing fields adds.
 
 A photo's `r2ExifEdits` lists each time fields were written into its original's EXIF in R2 (after the same change was made in Lightroom), with each field's old and new value; only photos edited that way have it, and the portfolio's build leaves it out. See [EXIF in R2](r2-exif.md).
 

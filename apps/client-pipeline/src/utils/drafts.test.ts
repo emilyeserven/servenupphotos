@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   isCasual,
+  isCurrentDraft,
   isDraft,
+  isHidden,
   isSetAside,
-  isUnselected,
   leftOffPortfolio,
   titleOf,
 } from "#utils/drafts";
@@ -37,11 +38,12 @@ test("reads casual only when it's exactly true", () => {
   assert.equal(isCasual(undefined), false);
 });
 
-test("counts unselected only when it's an object", () => {
-  assert.equal(isUnselected({ unselected: { group: "a" } }), true);
-  assert.equal(isUnselected({ unselected: null }), false);
-  assert.equal(isUnselected({ unselected: ["a"] }), false);
-  assert.equal(isUnselected({ unselected: true }), false);
+test("counts a photo as hidden only when a plugin lists its ID", () => {
+  const hidden = new Set([7]);
+  assert.equal(isHidden({ id: 7 }, hidden), true);
+  assert.equal(isHidden({ id: 8 }, hidden), false);
+  assert.equal(isHidden({ id: "7" }, hidden), false);
+  assert.equal(isHidden(undefined, hidden), false);
 });
 
 test("leaves a draft off the portfolio unless untitled photos are included", () => {
@@ -50,12 +52,20 @@ test("leaves a draft off the portfolio unless untitled photos are included", () 
   assert.equal(leftOffPortfolio({ title: "Gate" }), false);
 });
 
-test("always leaves off a casual or unselected photo", () => {
+test("always leaves off a casual or hidden photo", () => {
   assert.equal(leftOffPortfolio({ title: "Lunch", casual: true }, true), true);
-  assert.equal(leftOffPortfolio({ title: "Gate", unselected: {} }, true), true);
+  assert.equal(leftOffPortfolio({ id: 7, title: "Gate" }, true, new Set([7])), true);
 });
 
 test("keeps an Undecided photo off only while drafts are kept", () => {
   assert.equal(leftOffPortfolio({ title: "Gate", undecided: true }), true);
   assert.equal(leftOffPortfolio({ title: "Gate", undecided: true }, true), false);
+});
+
+test("isCurrentDraft lists set-aside photos, and untitled ones only when they're kept as drafts", () => {
+  const none = new Set<number>();
+  assert.equal(isCurrentDraft({ id: 1, title: "A", undecided: true }, false, none), true);
+  assert.equal(isCurrentDraft({ id: 1 }, false, none), false);
+  assert.equal(isCurrentDraft({ id: 1 }, true, none), true);
+  assert.equal(isCurrentDraft({ id: 1 }, true, new Set([1])), false);
 });

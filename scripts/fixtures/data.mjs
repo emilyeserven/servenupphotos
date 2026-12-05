@@ -147,17 +147,11 @@ export function dataFixtures() {
         },
       ],
     }),
-    "POST /api/data/near-duplicates": () => ({
+    "POST /api/data/perceptual-hashes": () => ({
       ...pendingSave(),
       photos: 120,
       hashed: 118,
       hashFailed: 2,
-      groups: [
-        {
-          group: "Near duplicates of Lantern street",
-          paths: [`${FOLDER}/photos/lantern-street.json`, `${FOLDER}/photos/DSCF4801.json`],
-        },
-      ],
     }),
     // No read running: the page shows its own label until a read reports how far it has got.
     "GET /api/data/progress/colors": { running: false, step: "", done: 0, total: 0 },

@@ -35,6 +35,9 @@ type workspace struct {
 	// catchUp is set when Commit merges the base branch into the pull
 	// request, which head then has (see Client.catchUp).
 	catchUp *catchUp
+	// hiddenIDs caches hiddenPhotos; nil until it's first read, and again
+	// whenever the pending changes are swapped (see withChanges).
+	hiddenIDs map[int]bool
 }
 
 // workspace reads gh's workspace, from cached reads where they're recent

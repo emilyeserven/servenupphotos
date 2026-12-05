@@ -267,7 +267,6 @@
     "samples": 10050
   },
   "notes": "Shows a lighthouse; 'lighthouse' isn't a tag, since only 1 photo has one.",
-  "compareGroup": "Harbor Full of Moored Boats",
   "noGps": false,
   "altText": null
 }

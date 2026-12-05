@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { UploadQueueCard } from "#components/bulk-upload/upload-queue-card";
 import { BulkUploadCard } from "#components/dashboard/bulk-upload-card";
-import { CompareCard } from "#components/dashboard/compare-card";
 import { DraftsCard } from "#components/dashboard/drafts-card";
 import { InstagramCard } from "#components/dashboard/instagram-card";
 import { NeedsAttentionCard } from "#components/dashboard/needs-attention-card";
@@ -33,7 +32,6 @@ function DashboardPage() {
         </div>
         <div className="flex flex-col gap-6">
           <BulkUploadCard />
-          <CompareCard compare={compare} />
           <SiteSpotlightCard />
         </div>
       </div>

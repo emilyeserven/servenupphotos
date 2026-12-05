@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRightIcon } from "lucide-react";
 import { Button } from "#components/ui/button";
+import { useHiddenPhotos } from "#hooks/use-hidden-photos";
 import { type InFlightRead, photosInFlightQuery } from "#queries/photos";
 import { useLocalEditsStore } from "#stores/local-edits";
 import { undecidedPaths } from "#utils/undecided";
@@ -37,10 +38,11 @@ function NextUntitledLink({
   onNavigate: () => void;
 }) {
   const edits = useLocalEditsStore((s) => s.edits);
+  const hidden = useHiddenPhotos();
   const skip = undecidedPaths(data.files, edits);
-  const next = nextUntitledPath(data, current, skip);
+  const next = nextUntitledPath(data, current, skip, hidden);
   if (!next) return null;
-  const count = editableUntitled(data, skip).length;
+  const count = editableUntitled(data, skip, hidden).length;
   return (
     <Button variant="outline" size="sm" asChild>
       <Link to="/exif" search={{ edit: next }} onClick={onNavigate}>

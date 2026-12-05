@@ -17,8 +17,8 @@ const FALLBACK_PREFIXES: Record<string, number> = {
   "/upload": 150_000,
   // A resized WEBP version of an uploaded photo, as an upload would put in R2.
   "/photos/versions/": 60_000,
-  // Saving a photo may read its colors from R2, given 20s, its Small version, given 10s, then GitHub, given 30s.
-  "/photos/github": 65_000,
+  // Saving a photo may read its colors from R2, given 20s, its Small version, given 10s, then GitHub, given 30s, then let plugins save after it, given 30s.
+  "/photos/github": 95_000,
   // Removing a photo waiting for Commit gives GitHub 30s, then R2 15s.
   "/photos/in-flight": 50_000,
   // Reads every photo file; the backend gives GitHub 60s.
@@ -46,7 +46,7 @@ const FALLBACK_PREFIXES: Record<string, number> = {
   // Downloads the originals from R2 to read their EXIF, given 5 minutes; editing one gets 3 minutes.
   "/data/r2-exif": 310_000,
   // May download Small versions from R2 to read their perceptual hashes; the backend gives that 5 minutes.
-  "/data/near-duplicates": 310_000,
+  "/data/perceptual-hashes": 310_000,
   // Reads every photo file; the backend gives GitHub 60s.
   "/publish/": 65_000,
   // OpenStreetMap line look-ups; the backend gives the Overpass servers and their mirrors 100s.
