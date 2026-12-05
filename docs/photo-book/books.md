@@ -4,12 +4,12 @@
 
 On a book's page, **All photo books** goes back to the list. Under it, six tabs, each a page of its own with a line under the tabs saying what it's for:
 
-- **Info** (`/photo-books/<id>/info`): the book's name, album, caption template, Google Drive link, page size, page budget and Blurb's sizes.
-- **Layouts** (`/photo-books/<id>/layouts`): trying out page layouts at the book's page size.
-- **Photo Pages** (`/photo-books/<id>/pages`, where the book opens): making photo pages that could be used, and linking them into spreads.
-- **Book** (`/photo-books/<id>/book`): putting the pages that will be used in order, adding other pages, and paging through the book.
-- **Cover** (`/photo-books/<id>/cover`): the book's cover in the style of Serven Up Photos Vol. 3 ([The Cover tab and PDF for Blurb](cover.md)).
-- **List** (`/photo-books/<id>/list`): every photo in the book in printed order, to jump to editing one.
+- **Info** (`/books/<id>/info`): the book's name, album, caption template, Google Drive link, page size, page budget and Blurb's sizes.
+- **Layouts** (`/books/<id>/layouts`): trying out page layouts at the book's page size.
+- **Photo Pages** (`/books/<id>/pages`, where the book opens): making photo pages that could be used, and linking them into spreads.
+- **Book** (`/books/<id>/book`): putting the pages that will be used in order, adding other pages, and paging through the book.
+- **Cover** (`/books/<id>/cover`): the book's cover in the style of Serven Up Photos Vol. 3 ([The Cover tab and PDF for Blurb](cover.md)).
+- **List** (`/books/<id>/list`): every photo in the book in printed order, to jump to editing one.
 
 # Info
 
@@ -33,4 +33,4 @@ On a book's page, **All photo books** goes back to the list. Under it, six tabs,
 
 ## Google Drive link
 
-**Google Drive link** keeps where the finished book downloads from, such as its PDFs in a Drive folder shared with "Anyone with the link". Paste the link from Drive's **Share** dialog; it's saved when the box loses focus or Enter is pressed, and only once it's an `https` link on `drive.google.com`, `docs.google.com` or `drive.usercontent.google.com` (`utils/photo-book-drive.ts`, checked again by `validDriveLink` in `plugins/books/be-pipeline/photobooks_drive.go`), so a half-typed link never fails the save. Anything else says so under the box. **Open** beside it opens the saved link, and the Photo Books list links to it under the book's card. Emptying the box takes it off. The pipeline only keeps the link: it doesn't read the files in Drive or check they're shared.
+**Google Drive link** keeps where the finished book downloads from, such as its PDFs in a Drive folder shared with "Anyone with the link". Paste the link from Drive's **Share** dialog; it's saved when the box loses focus or Enter is pressed, and only once it's an `https` link on `drive.google.com`, `docs.google.com` or `drive.usercontent.google.com` (`routes/books/$id/-utils/photo-book-drive.ts`, checked again by `validDriveLink` in `plugins/books/be-pipeline/photobooks_drive.go`), so a half-typed link never fails the save. Anything else says so under the box. **Open** beside it opens the saved link, and the Photo Books list links to it under the book's card. Emptying the box takes it off. The pipeline only keeps the link: it doesn't read the files in Drive or check they're shared.

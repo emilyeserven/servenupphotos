@@ -20,12 +20,12 @@ A photo book is one file, `books/<id>.json`, saved as a change waiting for Commi
 
 ## 3. UI
 
-- An Info tab setting is a new `components/photo-book/<name>-field.tsx` taking `{ book, onChange }`, added to `info-tab.tsx`; `titles-field.tsx` is the smallest example.
-- A setting on a page goes through `page-actions.ts` and `page-types.ts`, with its control in `page-controls.tsx` or a new component beside it.
-- A setting that changes captions goes through `useCaptionFor` in `book-captions.ts`, which `book-editor.tsx` passes the book's settings to, so every page, the PDF and the lists under the Book tab agree.
+- An Info tab setting is a new `<Name>Field.tsx` in `plugins/books/client-pipeline/src/routes/books/$id/-components/` taking `{ book, onChange }`, added to `InfoTab.tsx`; `TitlesField.tsx` is the smallest example.
+- A setting on a page goes through `page-actions.ts` and `page-types.ts`, with its control in `PageControls.tsx` or a new component beside it.
+- A setting that changes captions goes through `useCaptionFor` in `book-captions.ts`, which `BookEditor.tsx` passes the book's settings to, so every page, the PDF and the lists under the Book tab agree.
 - No new endpoint is needed: the book saves with `PUT /api/books/<id>`. Its fixture in `scripts/fixtures/books.mjs` echoes the body, so only a setting the sample book should show needs it added to the fixture's data.
 
 ## 4. Doc and checks
 
 - Describe it in the file of `docs/photo-book/` for the tab it's on, and in `docs/photo-book/the-file.md` when it's saved in the file.
-- Take one screenshot with `pnpm shot pipeline /photo-books/sample-book/<tab>`, then follow the `finish-feature-pr` skill.
+- Take one screenshot with `pnpm shot pipeline /books/sample-book/<tab>`, then follow the `finish-feature-pr` skill.
