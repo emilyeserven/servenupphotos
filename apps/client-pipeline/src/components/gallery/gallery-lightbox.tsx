@@ -3,7 +3,7 @@ import { type GalleryFile, fullImageUrl } from "#components/gallery/gallery-file
 import { EditButton, KIND_MARKS } from "#components/gallery/kind-mark";
 import { ImageLightbox } from "#components/image-lightbox";
 import { focusLightboxPhoto, LightboxSideArrows } from "#components/lightbox-side-arrows";
-import { arrowStep } from "#utils/social-feed";
+import { arrowStep } from "#utils/arrow-step";
 import { steppedPath } from "#utils/stepped-path";
 
 interface GalleryLightboxProps {

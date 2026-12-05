@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -43,8 +44,8 @@ func TestPluginSwitch(t *testing.T) {
 	if err := json.NewDecoder(serve(t, h, http.MethodGet, "/plugins", "").Body).Decode(&list); err != nil {
 		t.Fatal(err)
 	}
-	want := pluginInfo{ID: "demo", Name: "Demo", Description: "Says hi."}
-	if len(list.Plugins) != 1 || list.Plugins[0] != want {
+	want := pluginInfo{ID: "demo", Name: "Demo", Description: "Says hi.", Requires: []string{}}
+	if len(list.Plugins) != 1 || !reflect.DeepEqual(list.Plugins[0], want) {
 		t.Fatalf("GET /plugins = %+v, want [%+v]", list.Plugins, want)
 	}
 	if rec := serve(t, h, http.MethodGet, "/demo/hi", ""); rec.Code != http.StatusNotFound {
@@ -53,7 +54,7 @@ func TestPluginSwitch(t *testing.T) {
 
 	rec := serve(t, h, http.MethodPut, "/plugins/demo", `{"enabled":true}`)
 	var got pluginInfo
-	if err := json.NewDecoder(rec.Body).Decode(&got); err != nil || !got.Enabled {
+	if err := json.NewDecoder(rec.Body).Decode(&got); err != nil || !got.Enabled || !got.SwitchedOn {
 		t.Fatalf("PUT /plugins/demo = %d %+v (%v), want enabled", rec.Code, got, err)
 	}
 	if rec := serve(t, h, http.MethodGet, "/demo/hi", ""); rec.Code != http.StatusOK {

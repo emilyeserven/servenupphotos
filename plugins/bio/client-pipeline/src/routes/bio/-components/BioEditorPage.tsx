@@ -17,8 +17,8 @@ import {
   sitePhotosIn,
 } from "#routes/bio/-utils/bio";
 import { MarkdownField } from "@servenup/client-pipeline/src/components/album-layout/markdown-field";
-import { PhotoDrawerToggle } from "@servenup/client-pipeline/src/components/instagram-picker/photo-drawer";
 import { PhotoDrawerPanel } from "@servenup/client-pipeline/src/components/photo-drawer-panel";
+import { PhotoDrawerToggle } from "@servenup/client-pipeline/src/components/photo-drawer-toggle";
 import { DecidedPhotoFiles } from "@servenup/client-pipeline/src/components/photo-files";
 import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
 import { SaveState } from "@servenup/client-pipeline/src/components/save-state";

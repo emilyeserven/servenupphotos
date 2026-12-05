@@ -31,8 +31,6 @@ Below them every page is listed under its section, with the pages in its submenu
   - Related Photos (from the Related Photos plugin, while it's on)
   - Photo Sets (from the Photo Sets plugin, while it's on)
 - **Publish**
-  - Instagram
-    - Planned Posts
   - Captions (the Caption Templates page)
   - Photo Books (from the Photo Books plugin, while it's on)
   - Bio
@@ -40,6 +38,8 @@ Below them every page is listed under its section, with the pages in its submenu
   - Site Spotlight
   - User Likes
   - Graph Presets (the Graph plugin)
+  - Instagram (from the Instagram plugin, while it's on)
+    - Planned Posts
 - **Printing**
   - Print Quality
   - Print Queue

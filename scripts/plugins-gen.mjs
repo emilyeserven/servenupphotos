@@ -144,11 +144,24 @@ export async function matchesIn(files, pattern) {
 }
 
 /**
- * Every `<Slot id>` in a host's .tsx files (the pipeline's by default, or the portfolio's), as
- * [file from the root, slot ID] pairs. Storybook stories are left out, since they only show a slot.
+ * The folders scanned for a host's slots: the host's own, and for the pipeline each plugin's
+ * client-pipeline part too, since a plugin's page can hold a slot another plugin fills (as the
+ * Instagram page's tabs hold Post Directly to Instagram's).
+ */
+async function slotSources(src) {
+  if (src !== CLIENT_SRC) return [src];
+  const plugins = await pluginIds();
+  return [src, ...plugins.map((id) => `plugins/${id}/client-pipeline/src`)];
+}
+
+/**
+ * Every `<Slot id>` in a host's .tsx files (the pipeline's by default, with its plugins' pages, or
+ * the portfolio's), as [file from the root, slot ID] pairs. Storybook stories are left out, since
+ * they only show a slot.
  */
 export async function slotUses(src = CLIENT_SRC) {
-  const files = await filesUnder(src, ".tsx");
+  const sources = await slotSources(src);
+  const files = (await Promise.all(sources.map((dir) => filesUnder(dir, ".tsx")))).flat();
   return matchesIn(
     files.filter((file) => !file.endsWith(".stories.tsx")),
     SLOT,

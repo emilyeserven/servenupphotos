@@ -8,12 +8,8 @@ import (
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 )
 
-type socialDatesRequest struct {
-	Dates []github.SocialDate `json:"dates"`
-}
-
-// handleSocialCalendar lists every photo JSON file with its social media
-// publish date, for the Instagram page's calendar. It only reads from GitHub.
+// handleSocialCalendar lists every photo JSON file, for the photo pickers and
+// the Instagram plugin's calendar. It only reads from GitHub.
 func handleSocialCalendar(store *settings.Store, gh *github.Client) http.HandlerFunc {
 	return withGitHub(store, baseURLTimeout, "Couldn't read the photo files.", func(ctx context.Context, _ *http.Request, cfg settings.GitHub) (any, error) {
 		return gh.SocialCalendar(ctx, cfg)
@@ -26,13 +22,4 @@ func handleAttention(store *settings.Store, gh *github.Client) http.HandlerFunc 
 	return withGitHub(store, baseURLTimeout, "Couldn't read the photo files.", func(ctx context.Context, _ *http.Request, cfg settings.GitHub) (any, error) {
 		return gh.Attention(ctx, cfg)
 	})
-}
-
-// handleSetSocialDates sets the social media publish dates in the body, as
-// one commit in the photo data pull request.
-func handleSetSocialDates(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return withGitHubBody(store, baseURLTimeout, "publish dates", "Couldn't save the publish dates.",
-		func(ctx context.Context, _ *http.Request, cfg settings.GitHub, req socialDatesRequest) (any, error) {
-			return gh.SetSocialDates(ctx, cfg, req.Dates)
-		})
 }

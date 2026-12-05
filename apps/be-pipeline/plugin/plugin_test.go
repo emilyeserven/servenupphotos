@@ -60,3 +60,36 @@ func TestRegister(t *testing.T) {
 		})
 	}
 }
+
+func TestOnNeedsEveryRequiredPlugin(t *testing.T) {
+	t.Cleanup(func() { registered = nil })
+	Register(Plugin{ID: "base"})
+	Register(Plugin{ID: "middle", Requires: []string{"base"}})
+	Register(Plugin{ID: "top", Requires: []string{"middle"}})
+	Register(Plugin{ID: "orphan", Requires: []string{"missing"}})
+	Register(Plugin{ID: "loop-a", Requires: []string{"loop-b"}})
+	Register(Plugin{ID: "loop-b", Requires: []string{"loop-a"}})
+	top, _ := find("top")
+	orphan, _ := find("orphan")
+	loop, _ := find("loop-a")
+
+	switches := map[string]bool{"base": true, "middle": true, "top": true, "orphan": true, "loop-a": true, "loop-b": true}
+	switchedOn := func(p Plugin) bool { return switches[p.ID] }
+	if !On(top, switchedOn) {
+		t.Error("top is off with every plugin it needs on")
+	}
+	if On(orphan, switchedOn) {
+		t.Error("a plugin needing one that isn't registered is on")
+	}
+	if On(loop, switchedOn) {
+		t.Error("plugins that need each other are on")
+	}
+	switches["base"] = false
+	if On(top, switchedOn) {
+		t.Error("top is on while base, which middle needs, is off")
+	}
+	switches["base"], switches["top"] = true, false
+	if On(top, switchedOn) {
+		t.Error("top is on while its own switch is off")
+	}
+}

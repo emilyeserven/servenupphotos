@@ -43,14 +43,11 @@ var (
 	// TripLines are the days' routes, drawn on the portfolio's map: one file
 	// per day, named by the day.
 	TripLines = EntryKind{Name: "trip line", Folder: "triplines", AllFile: "TRIPLINES.json"}
-	// NotStoredKind is the days something went up on Instagram whose photo
-	// isn't in the portfolio, one file per day, named by the day.
-	NotStoredKind = EntryKind{Name: "Not Stored post", Folder: "notstored", AllFile: "NOTSTORED.json"}
 	// PluginSwitches are the switches in Settings → Plugins, one file per
 	// plugin, named by its ID, which the portfolio's build reads to leave out
 	// the plugins that are off.
 	PluginSwitches = EntryKind{Name: "plugin switch", Folder: "plugins", AllFile: "PLUGINS.json"}
-	entryKinds     = []EntryKind{Places, Localizations, Lenses, Captions, Trips, TripLines, NotStoredKind, PluginSwitches}
+	entryKinds     = []EntryKind{Places, Localizations, Lenses, Captions, Trips, TripLines, PluginSwitches}
 )
 
 // EntryKindByFolder returns the entry kind whose folder is folder, such as

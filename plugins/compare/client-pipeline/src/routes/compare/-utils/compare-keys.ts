@@ -1,4 +1,4 @@
-import { arrowStep, type StepKey } from "@servenup/client-pipeline/src/utils/social-feed";
+import { arrowStep, type StepKey } from "@servenup/client-pipeline/src/utils/arrow-step";
 
 /** What a key pressed in a compare group's full-size view does. */
 export type CompareKeyAction =

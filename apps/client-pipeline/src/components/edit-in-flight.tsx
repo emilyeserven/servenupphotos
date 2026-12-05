@@ -237,7 +237,6 @@ function EditSteps({ editable, savedCrop }: EditStepsProps) {
                 value={edit.socialPosts}
                 onChange={edit.setSocialPosts}
                 path={editable.file.path}
-                calendarDate={calendarDate(edit.savedData)}
                 disabled={pending}
                 photo={edit.next ?? edit.savedData}
               />
@@ -273,12 +272,6 @@ function LensCards({ edit, disabled }: { edit: Edit; disabled: boolean }) {
       />
     </OverridesCard>
   );
-}
-
-/** The day the Instagram calendar has the photo scheduled for, when it has one. */
-function calendarDate(data: Record<string, unknown>): string | null {
-  const date = data.socialMediaPublishDate;
-  return typeof date === "string" && date ? date : null;
 }
 
 /** The file's JSON, as saving would write it when there's something to save. */

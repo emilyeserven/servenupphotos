@@ -44,7 +44,9 @@ const baseGraphs = readFolder("graph", "GRAPH");
 
 const baseGear = readFolder("gear-photos", "GEARPHOTOS");
 
-const baseNotStored = readFolder("notstored", "NOTSTORED");
+const baseInstagram = readFolder("instagram", "INSTAGRAM");
+
+const baseInstagramNotStored = readFolder("instagram-notstored", "INSTAGRAMNOTSTORED");
 
 const basePhotoBooks = readFolder("books", "BOOKS");
 
@@ -83,7 +85,7 @@ const headGraphs = withAdded(baseGraphs, added.graph);
 
 const headGear = withAdded(baseGear, added.gearphotos);
 
-const headNotStored = withAdded(baseNotStored, added.notstored);
+const headInstagramNotStored = withAdded(baseInstagramNotStored, added.instagramnotstored);
 
 const headPhotoBooks = withAdded(basePhotoBooks, added.photobooks);
 
@@ -120,7 +122,8 @@ function combinedFiles(
     triplines,
     graphs,
     gear,
-    notstored,
+    instagram,
+    instagramnotstored,
     photobooks,
     booklayouts,
     bio,
@@ -153,7 +156,13 @@ function combinedFiles(
     triplines: combinedFile("triplines", "TRIPLINES.json", triplines, branch),
     graph: combinedFile("graph", "GRAPH.json", graphs, branch),
     gearphotos: combinedFile("gear-photos", "GEARPHOTOS.json", gear, branch),
-    notstored: combinedFile("notstored", "NOTSTORED.json", notstored, branch),
+    instagram: combinedFile("instagram", "INSTAGRAM.json", instagram, branch),
+    instagramnotstored: combinedFile(
+      "instagram-notstored",
+      "INSTAGRAMNOTSTORED.json",
+      instagramnotstored,
+      branch,
+    ),
     photobooks: combinedFile("books", "BOOKS.json", photobooks, branch),
     booklayouts: combinedFile("books-layouts", "BOOKSLAYOUTS.json", booklayouts, branch),
     bio: combinedFile("bio", "ALLBIO.json", bio, branch),
@@ -202,7 +211,8 @@ export function photosFixtures() {
           baseTripLines,
           baseGraphs,
           baseGear,
-          baseNotStored,
+          baseInstagram,
+          baseInstagramNotStored,
           basePhotoBooks,
           [],
           baseBio,
@@ -232,7 +242,8 @@ export function photosFixtures() {
             headTripLines,
             headGraphs,
             headGear,
-            headNotStored,
+            baseInstagram,
+            headInstagramNotStored,
             headPhotoBooks,
             added.booklayouts,
             headBio,

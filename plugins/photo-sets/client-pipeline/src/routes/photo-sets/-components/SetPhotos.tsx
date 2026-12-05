@@ -1,7 +1,7 @@
 import { GripVerticalIcon, MapPinOffIcon, XIcon } from "lucide-react";
 import { canBeMapped } from "#routes/photo-sets/-utils/photo-sets";
-import { PhotoImage } from "@servenup/client-pipeline/src/components/instagram-picker/photo-image";
 import { MoveArrows } from "@servenup/client-pipeline/src/components/move-arrows";
+import { PhotoImage } from "@servenup/client-pipeline/src/components/photo-image";
 import { TileDropList } from "@servenup/client-pipeline/src/components/tile-drop-list";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";

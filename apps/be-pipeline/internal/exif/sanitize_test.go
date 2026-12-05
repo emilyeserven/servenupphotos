@@ -260,15 +260,11 @@ func checkPublishDefaults(t *testing.T, got map[string]any) {
 	if v, ok := got["websiteSpotlight"]; !ok || v != nil {
 		t.Errorf("websiteSpotlight = %#v, want null", v)
 	}
-	if v, ok := got["socialMediaPublishDate"]; !ok || v != nil {
-		t.Errorf("socialMediaPublishDate = %#v, want null", v)
-	}
 	delete(got, "isSocialMediaEligible")
 	delete(got, "websiteSpotlight")
 	if v, ok := got["exifOriginals"]; !ok || v != nil {
 		t.Errorf("exifOriginals = %#v, want null", v)
 	}
-	delete(got, "socialMediaPublishDate")
 	if v, ok := got["customLens"]; !ok || v != nil {
 		t.Errorf("customLens = %#v, want null", v)
 	}

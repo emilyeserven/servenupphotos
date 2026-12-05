@@ -1,8 +1,10 @@
 import type { LucideIcon } from "lucide-react";
 import type { ComponentType } from "react";
+import type { AttentionRow } from "#components/dashboard/needs-attention-table";
 import type { PhotoJson } from "#components/edit-in-flight/photo-json";
 import type { SlotId } from "#constants/slots.gen";
 import type { CombinedData } from "#queries/photos";
+import type { SocialPhoto } from "#queries/publish";
 import type { FieldRule } from "#utils/field-rules";
 import type { PropsOf } from "#utils/slot-props";
 import type { TakenName } from "#utils/taken-names";
@@ -79,6 +81,41 @@ export interface PluginManifest {
    * when the plugin keeps no images.
    */
   bucketKeys?: (data: CombinedData | undefined) => string[];
+  /**
+   * The rows the plugin adds to the Dashboard's Needs attention table, such as Instagram's fewer
+   * than a week of posts scheduled, sorted with the card's own by urgency. Leave it out when the
+   * plugin adds none.
+   */
+  attentionRows?: (input: AttentionInput) => AttentionRow[];
+  /**
+   * The day each photo is planned to post on a social media site, by photo ID, from the plugin's
+   * own files as the next Commit will have them, such as the Instagram calendar's days: the Photo
+   * page's Social media posts show the photo's day, and their date pickers gray out the days other
+   * photos have. Leave it out when the plugin plans no posts.
+   */
+  plannedPostDays?: (data: CombinedData | undefined) => PlannedPostDays;
+}
+
+/** What the Needs attention card hands a plugin's `attentionRows`. */
+export interface AttentionInput {
+  /** Every photo file, as the card read them. */
+  photos: SocialPhoto[];
+  /** The photo files changed since the last commit, by path (`useChangedPhotoFiles`). */
+  changed: Map<string, unknown>;
+  /** The combined lists with the changes since, as the next Commit will have them. */
+  data: CombinedData | undefined;
+  /** Today, as YYYY-MM-DD. */
+  today: string;
+}
+
+/** The days a plugin plans photos to post on one social media site. */
+export interface PlannedPostDays {
+  /** The site, as a post's `platform` names it, such as "instagram". */
+  platform: string;
+  /** Where the days are planned, as the Photo page names it, such as "the Instagram calendar". */
+  where: string;
+  /** Each planned photo's day, as YYYY-MM-DD, by photo ID. */
+  days: ReadonlyMap<number, string>;
 }
 
 /** One of a plugin's sections of the Photo page. */

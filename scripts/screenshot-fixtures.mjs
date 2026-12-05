@@ -22,6 +22,7 @@ import { gearPhotosFixtures } from "./fixtures/gear-photos.mjs";
 import { graphFixtures } from "./fixtures/graph.mjs";
 import { hermesFixtures } from "./fixtures/hermes.mjs";
 import { inflightFixtures } from "./fixtures/inflight.mjs";
+import { instagramFixtures } from "./fixtures/instagram.mjs";
 import { likesFixtures } from "./fixtures/likes.mjs";
 import { metadataGroupsFixtures } from "./fixtures/metadata-groups.mjs";
 import { organizeFixtures } from "./fixtures/organize.mjs";
@@ -67,6 +68,7 @@ export function defaultFixtures() {
     graphFixtures(),
     hermesFixtures(),
     inflightFixtures(),
+    instagramFixtures(),
     likesFixtures(),
     metadataGroupsFixtures(),
     organizeFixtures(),

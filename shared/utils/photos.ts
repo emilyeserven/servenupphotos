@@ -190,8 +190,6 @@ export interface PhotoEntry {
   isSocialMediaEligible?: boolean;
   /** The photo's place among the photos spotlighted on the site; null or missing when it isn't. */
   websiteSpotlight?: number | null;
-  /** The day the photo is scheduled to be posted to social media, as YYYY-MM-DD; null or missing when it isn't. */
-  socialMediaPublishDate?: string | null;
   /** The spots on the site the photo is spotlighted in, picked on Site Spotlight; older entries don't have them. */
   spotlightZones?: string[];
   /** The point kept in view when the photo is cropped to the other shape of screen; null or missing for the middle. */

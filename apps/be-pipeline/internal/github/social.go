@@ -7,17 +7,9 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"net/http"
-	"sort"
-	"strings"
-	"time"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 )
-
-// publishDateKey is the photo JSON field that holds the day a photo is
-// posted to social media, as YYYY-MM-DD.
-const publishDateKey = "socialMediaPublishDate"
 
 // SocialPhoto is a photo JSON file as the Instagram calendar shows it.
 type SocialPhoto struct {
@@ -32,11 +24,10 @@ type SocialPhoto struct {
 	Title       *string `json:"title"`
 	// Image is the photo's square thumbnail, or else its smallest resized
 	// version; nil when it has none.
-	Image                  *string `json:"image"`
-	IsSocialMediaEligible  bool    `json:"isSocialMediaEligible"`
-	SocialMediaPublishDate *string `json:"socialMediaPublishDate"`
-	// Data is the whole file, so the app can show a date change in
-	// ALLPHOTOS.json before it's committed.
+	Image                 *string `json:"image"`
+	IsSocialMediaEligible bool    `json:"isSocialMediaEligible"`
+	// Data is the whole file, so the app can show a change in ALLPHOTOS.json
+	// before it's committed.
 	Data json.RawMessage `json:"data"`
 }
 
@@ -51,29 +42,13 @@ type SocialCalendar struct {
 	Unreadable  []BaseURLUnreadable `json:"unreadable"`
 }
 
-// SocialDate sets the publish date of the photo file at Path. A nil Date
-// clears it.
-type SocialDate struct {
-	Path string  `json:"path"`
-	Date *string `json:"date"`
-}
-
-// SocialDatesResult says where publish date changes were saved: in the
-// pending changes, for the next Commit.
-type SocialDatesResult struct {
-	pendingSave
-	// Files is how many photo files changed.
-	Files int `json:"files"`
-}
-
 // socialFields are the parts of a photo JSON file SocialCalendar reads.
 type socialFields struct {
-	File                   *string `json:"file"`
-	Title                  *string `json:"title"`
-	GPSPosition            *string `json:"gpsPosition"`
-	CreateDate             *string `json:"createDate"`
-	IsSocialMediaEligible  bool    `json:"isSocialMediaEligible"`
-	SocialMediaPublishDate *string `json:"socialMediaPublishDate"`
+	File                  *string `json:"file"`
+	Title                 *string `json:"title"`
+	GPSPosition           *string `json:"gpsPosition"`
+	CreateDate            *string `json:"createDate"`
+	IsSocialMediaEligible bool    `json:"isSocialMediaEligible"`
 	// Images holds each version's URL, and also the thumbnail's crop, an
 	// object, so its values are only read as strings where they are ones.
 	Images map[string]json.RawMessage `json:"images"`
@@ -121,8 +96,8 @@ func (c *Client) socialCalendar(ctx context.Context, gh settings.GitHub, data fu
 		photo := SocialPhoto{
 			Path: f.path, FileURL: f.fileURL, GPSPosition: fields.GPSPosition, CreateDate: fields.CreateDate,
 			Title: fields.Title, Image: socialImage(fields.Images),
-			IsSocialMediaEligible: fields.IsSocialMediaEligible, SocialMediaPublishDate: fields.SocialMediaPublishDate,
-			Data: content,
+			IsSocialMediaEligible: fields.IsSocialMediaEligible,
+			Data:                  content,
 		}
 		if fields.File != nil {
 			photo.File = *fields.File
@@ -141,126 +116,6 @@ func socialImage(images map[string]json.RawMessage) *string {
 		}
 	}
 	return nil
-}
-
-// SetSocialDates sets the social media publish date of each photo file in
-// dates, in the pending changes as ReplaceBaseURL saves them. Only that field
-// of each file changes. Nothing is saved when a file can't be read, or when two
-// photos would end up on the same day.
-func (c *Client) SetSocialDates(ctx context.Context, gh settings.GitHub, dates []SocialDate) (SocialDatesResult, error) {
-	want, perr := wantedDates(dates)
-	if perr != nil {
-		return SocialDatesResult{}, perr
-	}
-	scan, perr := c.scanPhotos(ctx, gh)
-	if perr != nil {
-		return SocialDatesResult{}, perr
-	}
-
-	var entries []map[string]string
-	byDay := map[string]string{}
-	for _, f := range scan.files {
-		entry, perr := dateEntry(f, want, byDay)
-		if perr != nil {
-			return SocialDatesResult{}, perr
-		}
-		if entry != nil {
-			entries = append(entries, entry)
-		}
-	}
-	if len(want) > 0 {
-		return SocialDatesResult{}, missingPhotoFiles(want, scan.branch)
-	}
-	if len(entries) == 0 {
-		return SocialDatesResult{}, publishErr(http.StatusConflict, "Those publish dates are already saved, so there's nothing to change.")
-	}
-
-	saved, perr := c.saveScan(scan, entries)
-	if perr != nil {
-		return SocialDatesResult{}, perr
-	}
-	return SocialDatesResult{pendingSave: saved, Files: len(entries)}, nil
-}
-
-// wantedDates is each new publish date by photo file path, or an error when a
-// path is listed twice or a date isn't YYYY-MM-DD.
-func wantedDates(dates []SocialDate) (map[string]*string, *PublishError) {
-	if len(dates) == 0 {
-		return nil, publishErr(http.StatusBadRequest, "There are no publish dates to save.")
-	}
-	want := map[string]*string{}
-	for _, d := range dates {
-		if _, dup := want[d.Path]; dup {
-			return nil, publishErr(http.StatusBadRequest, "%s is listed more than once.", d.Path)
-		}
-		if d.Date != nil {
-			if _, err := time.Parse(time.DateOnly, *d.Date); err != nil {
-				return nil, publishErr(http.StatusBadRequest, "%q isn't a date like 2026-10-22.", *d.Date)
-			}
-		}
-		want[d.Path] = d.Date
-	}
-	return want, nil
-}
-
-// dateEntry checks one photo file against the dates SetSocialDates is saving.
-// It records the file's publish date, new or as saved, in byDay, failing when
-// another photo already has that day. When the file is in want it takes it out
-// and returns the file's tree entry with the new date, or nil when the date is
-// already saved.
-func dateEntry(f photoFile, want map[string]*string, byDay map[string]string) (map[string]string, *PublishError) {
-	if f.err != "" {
-		return nil, publishErr(http.StatusConflict, "%s couldn't be read (%s), so nothing was changed.", f.path, f.err)
-	}
-	date, changing := want[f.path]
-	if !changing {
-		date = savedPublishDate(f.content)
-	}
-	if date != nil {
-		if other, taken := byDay[*date]; taken {
-			return nil, publishErr(http.StatusConflict,
-				"%s and %s would both be posted on %s, so nothing was changed.", other, f.path, *date)
-		}
-		byDay[*date] = f.path
-	}
-	if !changing {
-		return nil, nil
-	}
-	delete(want, f.path)
-	value := []byte("null")
-	if date != nil {
-		value, _ = json.Marshal(*date)
-	}
-	content, err := setTopLevel(f.content, publishDateKey, value)
-	if err != nil {
-		return nil, publishErr(http.StatusConflict, "%s: %s", f.path, err)
-	}
-	if bytes.Equal(content, f.content) {
-		return nil, nil
-	}
-	return map[string]string{"path": f.path, "mode": "100644", "type": "blob", "content": string(content)}, nil
-}
-
-// savedPublishDate is the social media publish date a photo file already has,
-// or nil when it has none or can't be read.
-func savedPublishDate(content []byte) *string {
-	var fields socialFields
-	if json.Unmarshal(content, &fields) != nil {
-		return nil
-	}
-	return fields.SocialMediaPublishDate
-}
-
-// missingPhotoFiles is the error for the paths left in want, which aren't
-// photo files on branch.
-func missingPhotoFiles(want map[string]*string, branch string) *PublishError {
-	missing := make([]string, 0, len(want))
-	for p := range want {
-		missing = append(missing, p)
-	}
-	sort.Strings(missing)
-	return publishErr(http.StatusNotFound,
-		"%s isn't a photo file on %s, so nothing was changed.", strings.Join(missing, ", "), branch)
 }
 
 // valueOffset is where a value starts in span, which runs from the end of the

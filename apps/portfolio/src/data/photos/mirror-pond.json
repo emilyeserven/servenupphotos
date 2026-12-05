@@ -39,7 +39,6 @@
   },
   "isSocialMediaEligible": false,
   "websiteSpotlight": 1,
-  "socialMediaPublishDate": "2026-10-13",
   "exifOriginals": {},
   "manualAperture": false,
   "customLens": null,
@@ -278,6 +277,5 @@
     "chroma": 17.64,
     "peakChroma": 31.74,
     "samples": 9900
-  },
-  "socialGridAnchor": true
+  }
 }

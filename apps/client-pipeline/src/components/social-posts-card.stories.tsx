@@ -19,7 +19,6 @@ const meta = {
     ],
     onChange: fn(),
     path: storyFile().path,
-    calendarDate: null,
     disabled: false,
     photo: {},
   },
