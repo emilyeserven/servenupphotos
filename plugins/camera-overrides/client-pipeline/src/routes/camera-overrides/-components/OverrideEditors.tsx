@@ -1,14 +1,14 @@
-import { RulesEditor } from "#components/camera-overrides/editor";
 import {
   type CameraOverride,
   deleteLensOverrideMutation,
   deleteOverrideMutation,
   type LensOverride,
-  overrideId,
   saveLensOverrideMutation,
   saveOverrideMutation,
-} from "#queries/cameras";
-import type { CombinedPhoto } from "#utils/group-photos";
+} from "#queries/overrides";
+import { RulesEditor } from "#routes/camera-overrides/-components/RulesEditor";
+import { newEntryId } from "@servenup/client-pipeline/src/queries/data-files";
+import type { CombinedPhoto } from "@servenup/client-pipeline/src/utils/group-photos";
 
 interface OverrideEditorProps<T> {
   /** The camera or lens as its photos' EXIF names it. */
@@ -19,7 +19,7 @@ interface OverrideEditorProps<T> {
   photos: CombinedPhoto[];
 }
 
-/** Edits one camera's override, saved to the cameras folder. */
+/** Edits one camera's override, saved to the camera-overrides folder. */
 export function CameraOverrideEditor({
   name,
   override,
@@ -31,7 +31,7 @@ export function CameraOverrideEditor({
       name={name}
       saved={override}
       photos={photos}
-      make={(rules) => ({ id: override?.id ?? overrideId(name), camera: name, rules })}
+      make={(rules) => ({ id: override?.id ?? newEntryId(name), camera: name, rules })}
       alone={(next) => ({ cameras: [next], lenses: [] })}
       save={saveOverrideMutation}
       remove={deleteOverrideMutation}
@@ -39,7 +39,7 @@ export function CameraOverrideEditor({
   );
 }
 
-/** Edits one lens's override, saved to the lensoverrides folder. */
+/** Edits one lens's override, saved to the camera-overrides-lenses folder. */
 export function LensOverrideEditor({ name, override, photos }: OverrideEditorProps<LensOverride>) {
   return (
     <RulesEditor
@@ -47,7 +47,7 @@ export function LensOverrideEditor({ name, override, photos }: OverrideEditorPro
       name={name}
       saved={override}
       photos={photos}
-      make={(rules) => ({ id: override?.id ?? overrideId(name), lens: name, rules })}
+      make={(rules) => ({ id: override?.id ?? newEntryId(name), lens: name, rules })}
       alone={(next) => ({ cameras: [], lenses: [next] })}
       save={saveLensOverrideMutation}
       remove={deleteLensOverrideMutation}

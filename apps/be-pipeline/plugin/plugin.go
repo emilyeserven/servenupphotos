@@ -51,6 +51,13 @@ type Plugin struct {
 	// DataKinds are the kinds of photo data file the plugin keeps, which
 	// Commit combines like the host's own (see DataKind). May be nil.
 	DataKinds []DataKind
+	// FieldRules writes over the EXIF values of the photos' fields, such as a
+	// camera's full name, from the plugin's own data files: on new photos as
+	// their EXIF is read, and on saved ones through Update Data and the Photo
+	// page. While the plugin is off, new photos keep their EXIF values and the
+	// fields its rules already changed in saved photos keep their value. May
+	// be nil.
+	FieldRules FieldRules
 }
 
 // Services is what the be-pipeline hands each plugin.

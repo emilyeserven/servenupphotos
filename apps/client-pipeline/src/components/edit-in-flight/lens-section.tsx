@@ -14,7 +14,7 @@ interface LensSectionProps {
 
 /**
  * The saved photo's custom lens and manual aperture, under a Lens heading that collapses them,
- * inside the Camera overrides card.
+ * inside the Lens and overrides card.
  */
 export function LensSection({ value, onChange, lenses, defaultOpen, disabled }: LensSectionProps) {
   return (
@@ -28,7 +28,7 @@ export function LensSection({ value, onChange, lenses, defaultOpen, disabled }: 
       </summary>
       <div className="mt-3 flex flex-col gap-3">
         <p className="text-muted-foreground text-sm">
-          Saving changes writes it, with the camera overrides, over the JSON. <MetadataGroupsNote />
+          Saving changes writes it, with the overrides, over the JSON. <MetadataGroupsNote />
         </p>
         <CustomLensFields value={value} onChange={onChange} lenses={lenses} disabled={disabled} />
       </div>

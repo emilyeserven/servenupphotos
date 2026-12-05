@@ -16,7 +16,6 @@ import { Route as AltTextRouteImport } from './routes/alt-text'
 import { Route as BucketRouteImport } from './routes/bucket'
 import { Route as BulkPlacesRouteImport } from './routes/bulk-places'
 import { Route as BulkUploadRouteImport } from './routes/bulk-upload'
-import { Route as CameraOverridesRouteImport } from './routes/camera-overrides'
 import { Route as CaptionTemplatesRouteImport } from './routes/caption-templates'
 import { Route as ChangelogRouteImport } from './routes/changelog'
 import { Route as CompareRouteImport } from './routes/compare'
@@ -48,6 +47,7 @@ import { Route as ViewerLikesRouteImport } from './routes/viewer-likes'
 import { Route as AlbumsDotindexRouteImport } from './routes/albums.index'
 import { Route as AlbumsDotidRouteImport } from './routes/albums.$id'
 import { Route as BioIndexRouteImport } from './../../../plugins/bio/client-pipeline/src/routes/bio/index'
+import { Route as CameraOverridesIndexRouteImport } from './../../../plugins/camera-overrides/client-pipeline/src/routes/camera-overrides/index'
 import { Route as Compare_DotautogroupRouteImport } from './routes/compare_.autogroup'
 import { Route as GearPhotosIndexRouteImport } from './../../../plugins/gear-photos/client-pipeline/src/routes/gear-photos/index'
 import { Route as GenresDotindexRouteImport } from './routes/genres.index'
@@ -118,11 +118,6 @@ const BulkPlacesRoute = BulkPlacesRouteImport.update({
 const BulkUploadRoute = BulkUploadRouteImport.update({
   id: '/bulk-upload',
   path: '/bulk-upload',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CameraOverridesRoute = CameraOverridesRouteImport.update({
-  id: '/camera-overrides',
-  path: '/camera-overrides',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CaptionTemplatesRoute = CaptionTemplatesRouteImport.update({
@@ -278,6 +273,11 @@ const AlbumsDotidRoute = AlbumsDotidRouteImport.update({
 const BioIndexRoute = BioIndexRouteImport.update({
   id: '/bio/',
   path: '/bio/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CameraOverridesIndexRoute = CameraOverridesIndexRouteImport.update({
+  id: '/camera-overrides/',
+  path: '/camera-overrides/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Compare_DotautogroupRoute = Compare_DotautogroupRouteImport.update({
@@ -470,7 +470,6 @@ export interface FileRoutesByFullPath {
   '/bucket': typeof BucketRoute
   '/bulk-places': typeof BulkPlacesRoute
   '/bulk-upload': typeof BulkUploadRoute
-  '/camera-overrides': typeof CameraOverridesRoute
   '/caption-templates': typeof CaptionTemplatesRoute
   '/changelog': typeof ChangelogRoute
   '/compare': typeof CompareRoute
@@ -512,6 +511,7 @@ export interface FileRoutesByFullPath {
   '/update-data/$section': typeof UpdateDataDotsectionRoute
   '/albums/': typeof AlbumsDotindexRoute
   '/bio/': typeof BioIndexRoute
+  '/camera-overrides/': typeof CameraOverridesIndexRoute
   '/gear-photos/': typeof GearPhotosIndexRoute
   '/genres/': typeof GenresDotindexRoute
   '/graph/': typeof GraphIndexRoute
@@ -547,7 +547,6 @@ export interface FileRoutesByTo {
   '/bucket': typeof BucketRoute
   '/bulk-places': typeof BulkPlacesRoute
   '/bulk-upload': typeof BulkUploadRoute
-  '/camera-overrides': typeof CameraOverridesRoute
   '/caption-templates': typeof CaptionTemplatesRoute
   '/changelog': typeof ChangelogRoute
   '/compare': typeof CompareRoute
@@ -586,6 +585,7 @@ export interface FileRoutesByTo {
   '/update-data/$section': typeof UpdateDataDotsectionRoute
   '/albums': typeof AlbumsDotindexRoute
   '/bio': typeof BioIndexRoute
+  '/camera-overrides': typeof CameraOverridesIndexRoute
   '/gear-photos': typeof GearPhotosIndexRoute
   '/genres': typeof GenresDotindexRoute
   '/graph': typeof GraphIndexRoute
@@ -622,7 +622,6 @@ export interface FileRoutesById {
   '/bucket': typeof BucketRoute
   '/bulk-places': typeof BulkPlacesRoute
   '/bulk-upload': typeof BulkUploadRoute
-  '/camera-overrides': typeof CameraOverridesRoute
   '/caption-templates': typeof CaptionTemplatesRoute
   '/changelog': typeof ChangelogRoute
   '/compare': typeof CompareRoute
@@ -664,6 +663,7 @@ export interface FileRoutesById {
   '/update-data/$section': typeof UpdateDataDotsectionRoute
   '/albums/': typeof AlbumsDotindexRoute
   '/bio/': typeof BioIndexRoute
+  '/camera-overrides/': typeof CameraOverridesIndexRoute
   '/gear-photos/': typeof GearPhotosIndexRoute
   '/genres/': typeof GenresDotindexRoute
   '/graph/': typeof GraphIndexRoute
@@ -701,7 +701,6 @@ export interface FileRouteTypes {
     | '/bucket'
     | '/bulk-places'
     | '/bulk-upload'
-    | '/camera-overrides'
     | '/caption-templates'
     | '/changelog'
     | '/compare'
@@ -743,6 +742,7 @@ export interface FileRouteTypes {
     | '/update-data/$section'
     | '/albums/'
     | '/bio/'
+    | '/camera-overrides/'
     | '/gear-photos/'
     | '/genres/'
     | '/graph/'
@@ -778,7 +778,6 @@ export interface FileRouteTypes {
     | '/bucket'
     | '/bulk-places'
     | '/bulk-upload'
-    | '/camera-overrides'
     | '/caption-templates'
     | '/changelog'
     | '/compare'
@@ -817,6 +816,7 @@ export interface FileRouteTypes {
     | '/update-data/$section'
     | '/albums'
     | '/bio'
+    | '/camera-overrides'
     | '/gear-photos'
     | '/genres'
     | '/graph'
@@ -852,7 +852,6 @@ export interface FileRouteTypes {
     | '/bucket'
     | '/bulk-places'
     | '/bulk-upload'
-    | '/camera-overrides'
     | '/caption-templates'
     | '/changelog'
     | '/compare'
@@ -894,6 +893,7 @@ export interface FileRouteTypes {
     | '/update-data/$section'
     | '/albums/'
     | '/bio/'
+    | '/camera-overrides/'
     | '/gear-photos/'
     | '/genres/'
     | '/graph/'
@@ -930,7 +930,6 @@ export interface RootRouteChildren {
   BucketRoute: typeof BucketRoute
   BulkPlacesRoute: typeof BulkPlacesRoute
   BulkUploadRoute: typeof BulkUploadRoute
-  CameraOverridesRoute: typeof CameraOverridesRoute
   CaptionTemplatesRoute: typeof CaptionTemplatesRoute
   ChangelogRoute: typeof ChangelogRoute
   CompareRoute: typeof CompareRoute
@@ -970,6 +969,7 @@ export interface RootRouteChildren {
   TagsDotidRoute: typeof TagsDotidRoute
   AlbumsDotindexRoute: typeof AlbumsDotindexRoute
   BioIndexRoute: typeof BioIndexRoute
+  CameraOverridesIndexRoute: typeof CameraOverridesIndexRoute
   GearPhotosIndexRoute: typeof GearPhotosIndexRoute
   GenresDotindexRoute: typeof GenresDotindexRoute
   GraphIndexRoute: typeof GraphIndexRoute
@@ -1042,13 +1042,6 @@ declare module '@tanstack/react-router' {
       path: '/bulk-upload'
       fullPath: '/bulk-upload'
       preLoaderRoute: typeof BulkUploadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/camera-overrides': {
-      id: '/camera-overrides'
-      path: '/camera-overrides'
-      fullPath: '/camera-overrides'
-      preLoaderRoute: typeof CameraOverridesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/caption-templates': {
@@ -1266,6 +1259,13 @@ declare module '@tanstack/react-router' {
       path: '/bio'
       fullPath: '/bio/'
       preLoaderRoute: typeof BioIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/camera-overrides/': {
+      id: '/camera-overrides/'
+      path: '/camera-overrides'
+      fullPath: '/camera-overrides/'
+      preLoaderRoute: typeof CameraOverridesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/compare_/autogroup': {
@@ -1575,7 +1575,6 @@ const rootRouteChildren: RootRouteChildren = {
   BucketRoute: BucketRoute,
   BulkPlacesRoute: BulkPlacesRoute,
   BulkUploadRoute: BulkUploadRoute,
-  CameraOverridesRoute: CameraOverridesRoute,
   CaptionTemplatesRoute: CaptionTemplatesRoute,
   ChangelogRoute: ChangelogRoute,
   CompareRoute: CompareRoute,
@@ -1615,6 +1614,7 @@ const rootRouteChildren: RootRouteChildren = {
   TagsDotidRoute: TagsDotidRoute,
   AlbumsDotindexRoute: AlbumsDotindexRoute,
   BioIndexRoute: BioIndexRoute,
+  CameraOverridesIndexRoute: CameraOverridesIndexRoute,
   GearPhotosIndexRoute: GearPhotosIndexRoute,
   GenresDotindexRoute: GenresDotindexRoute,
   GraphIndexRoute: GraphIndexRoute,

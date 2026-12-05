@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import type { ComponentType } from "react";
 import type { SlotId } from "#constants/slots.gen";
 import type { CombinedData } from "#queries/photos";
+import type { FieldRule } from "#utils/field-rules";
 import type { PropsOf } from "#utils/slot-props";
 import type { Liker } from "@servenup/shared/utils/liked-by";
 
@@ -29,6 +30,13 @@ export interface PluginManifest {
    * when the plugin doesn't keep likes; with no plugin giving it, the Gallery shows neither.
    */
   likedBy?: (data: CombinedData | undefined) => Map<number, Liker[]>;
+  /**
+   * The fields the plugin writes over a photo's EXIF values, such as a camera's full name, from its
+   * own data files as the next Commit will have them, as its backend's `FieldRules` writes them: the
+   * Photo page shows and applies them, and photo book captions use them. Leave it out when the
+   * plugin writes none; while no plugin gives them, what earlier rules wrote stays.
+   */
+  fieldRules?: (data: CombinedData | undefined) => FieldRule;
 }
 
 /** A plugin's page in Settings. */

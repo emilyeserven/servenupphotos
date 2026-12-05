@@ -1,5 +1,4 @@
-import { overrideId } from "#queries/cameras";
-import { byName, settingEntries, settingMutations } from "#queries/data-files";
+import { byName, newEntryId, settingEntries, settingMutations } from "#queries/data-files";
 import type { CaptionTemplate } from "@servenup/shared/utils/caption-place-form";
 
 function isTemplate(value: unknown): value is CaptionTemplate {
@@ -10,7 +9,7 @@ function isTemplate(value: unknown): value is CaptionTemplate {
 export const captionTemplates = settingEntries("captions", isTemplate, byName);
 
 /** The ID a new template gets, such as `instagram-travel`. */
-export const captionTemplateId = overrideId;
+export const captionTemplateId = newEntryId;
 
 const templateMutations = settingMutations<CaptionTemplate>("captions");
 

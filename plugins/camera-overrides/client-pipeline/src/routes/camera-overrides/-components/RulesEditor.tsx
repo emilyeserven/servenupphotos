@@ -1,16 +1,23 @@
 import type { UseMutationOptions } from "@tanstack/react-query";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { OriginalExif } from "#components/camera-overrides/original-exif";
-import { RuleCard } from "#components/camera-overrides/rule-card";
-import { EntryEditorButtons } from "#components/entry-buttons";
-import { Button } from "#components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
-import { type OverrideRule, type Overrides } from "#queries/cameras";
-import { customLenses } from "#queries/lenses";
-import { useCombinedData } from "#stores/combined-data";
-import { overrideChanges, type OverrideSubject } from "#utils/camera-overrides";
-import type { CombinedPhoto } from "#utils/group-photos";
+import { type OverrideRule, type Overrides } from "#queries/overrides";
+import { OriginalExif } from "#routes/camera-overrides/-components/OriginalExif";
+import { RuleCard } from "#routes/camera-overrides/-components/RuleCard";
+import { onlyThese, type OverrideSubject } from "#utils/overrides";
+import { EntryEditorButtons } from "@servenup/client-pipeline/src/components/entry-buttons";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import { customLenses } from "@servenup/client-pipeline/src/queries/lenses";
+import { useCombinedData } from "@servenup/client-pipeline/src/stores/combined-data";
+import { overrideChanges } from "@servenup/client-pipeline/src/utils/field-rules";
+import type { CombinedPhoto } from "@servenup/client-pipeline/src/utils/group-photos";
 
 /** A camera or lens override file: its ID and its rules, with the camera or lens it's for. */
 interface RulesEntry {
@@ -122,7 +129,9 @@ interface EffectProps {
 /** How many of the camera's or lens's photos the rules, as written, would change. */
 function Effect({ overrides, subject, photos }: EffectProps) {
   const lenses = customLenses(useCombinedData().data);
-  const changed = photos.filter((p) => Object.keys(overrideChanges(overrides, lenses, p)).length);
+  const changed = photos.filter(
+    (p) => Object.keys(overrideChanges(onlyThese(overrides), lenses, p)).length,
+  );
   return (
     <p className="text-muted-foreground text-sm">
       As written, these rules change {changed.length} of {photos.length} photos already saved

@@ -14,7 +14,7 @@ import (
 )
 
 // EntryKind is a kind of data file the pipeline saves whole, by ID: places,
-// localizations, metadata groups, camera overrides, custom lenses, timeline labels, trip lines, Not Stored posts, photo books and plugin switches, and each plugin's own kinds (plugin.DataKind). Each is one JSON file in its kind's folder, and Commit
+// localizations, metadata groups, custom lenses, timeline labels, trip lines, Not Stored posts, photo books and plugin switches, and each plugin's own kinds (plugin.DataKind). Each is one JSON file in its kind's folder, and Commit
 // combines them into the kind's AllFile.
 type EntryKind struct {
 	// Name is the kind's singular name, as shown: "place" or "localization".
@@ -28,8 +28,7 @@ type EntryKind struct {
 // The entry kinds. A photo lists its places by ID in its "places" key; a
 // localization notes how a country, city or place is written and said; a
 // metadata group names a set of values of one EXIF field, such as wide-angle
-// focal lengths; a camera override renames one camera's EXIF values, such as
-// its lens, in the photos taken with it; a custom lens is one EXIF doesn't
+// focal lengths; a custom lens is one EXIF doesn't
 // name, such as a manual lens, which a photo can be given on the Photo page; a
 // caption template is a social media caption with placeholders for a photo's
 // fields, which the Photo page fills in.
@@ -37,11 +36,7 @@ var (
 	Places        = EntryKind{Name: "place", Folder: "places", AllFile: "PLACES.json"}
 	Localizations = EntryKind{Name: "localization", Folder: "localizations", AllFile: "LOCALIZATIONS.json"}
 	MetaInfo      = EntryKind{Name: "metadata group", Folder: "metainfo", AllFile: "METAINFO.json"}
-	Cameras       = EntryKind{Name: "camera override", Folder: "cameras", AllFile: "CAMERAS.json"}
 	Lenses        = EntryKind{Name: "custom lens", Folder: "lenses", AllFile: "LENSES.json"}
-	// LensOverrides rename one lens's EXIF values, such as its name, in the
-	// photos taken with it, whatever the camera.
-	LensOverrides = EntryKind{Name: "lens override", Folder: "lensoverrides", AllFile: "LENSOVERRIDES.json"}
 	Captions      = EntryKind{Name: "caption template", Folder: "captions", AllFile: "CAPTIONS.json"}
 	// Trips name runs of days, such as "Japan", which the portfolio's
 	// Timeline shows beside those days, with the legs travelled between them.
@@ -63,7 +58,7 @@ var (
 	// plugin, named by its ID, which the portfolio's build reads to leave out
 	// the plugins that are off.
 	PluginSwitches = EntryKind{Name: "plugin switch", Folder: "plugins", AllFile: "PLUGINS.json"}
-	entryKinds     = []EntryKind{Places, Localizations, MetaInfo, Cameras, LensOverrides, Lenses, Captions, Trips, TripLines, NotStoredKind, PhotoBooks, BookLayouts, PluginSwitches}
+	entryKinds     = []EntryKind{Places, Localizations, MetaInfo, Lenses, Captions, Trips, TripLines, NotStoredKind, PhotoBooks, BookLayouts, PluginSwitches}
 )
 
 // EntryKindByFolder returns the entry kind whose folder is folder, such as

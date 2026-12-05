@@ -19,10 +19,6 @@ type CombinedFiles struct {
 	Localizations InFlightAllPhotos `json:"localizations"`
 	// MetaInfo is METAINFO.json, the metadata groups.
 	MetaInfo InFlightAllPhotos `json:"metainfo"`
-	// Cameras is CAMERAS.json, the camera overrides.
-	Cameras InFlightAllPhotos `json:"cameras"`
-	// LensOverrides is LENSOVERRIDES.json, the lens overrides.
-	LensOverrides InFlightAllPhotos `json:"lensoverrides"`
 	// Lenses is LENSES.json, the custom lenses.
 	Lenses InFlightAllPhotos `json:"lenses"`
 	// Captions is CAPTIONS.json, the caption templates.

@@ -25,6 +25,13 @@ type testBio struct {
 	} `json:"photos"`
 }
 
+// testRename is a file of the stand-in Camera Overrides plugin registered in
+// this package's tests: the photos from Camera get Name as their camera.
+type testRename struct {
+	Camera string `json:"camera"`
+	Name   string `json:"name"`
+}
+
 func init() {
 	plugin.Register(plugin.Plugin{ID: "bio", DataKinds: []plugin.DataKind{{
 		Key: "bio", Name: "bio", Folder: "bio", AllFile: "ALLBIO.json",
@@ -42,6 +49,28 @@ func init() {
 			return bio, len(bio.Photos) != n
 		},
 	}}})
+	plugin.Register(plugin.Plugin{
+		ID: "camera-overrides",
+		DataKinds: []plugin.DataKind{{
+			Key: "cameras", Name: "camera override", Folder: "camera-overrides", AllFile: "CAMERAOVERRIDES.json",
+		}},
+		FieldRules: func(files map[string][]json.RawMessage) func(map[string]json.RawMessage) map[string]json.RawMessage {
+			names := map[string]json.RawMessage{}
+			for _, f := range files["camera-overrides"] {
+				var r testRename
+				if json.Unmarshal(f, &r) == nil {
+					camera, _ := json.Marshal(r.Camera)
+					names[string(camera)], _ = json.Marshal(r.Name)
+				}
+			}
+			return func(exif map[string]json.RawMessage) map[string]json.RawMessage {
+				if name, ok := names[string(exif["camera"])]; ok {
+					return map[string]json.RawMessage{"camera": name}
+				}
+				return nil
+			}
+		},
+	})
 	plugin.Register(plugin.Plugin{ID: "gear-photos", DataKinds: []plugin.DataKind{{
 		Key: "gearphotos", Name: "gear picture", Folder: "gear-photos", AllFile: "GEARPHOTOS.json",
 	}}})

@@ -104,6 +104,11 @@ export function settingEntries<T>(
   };
 }
 
+/** The ID a new entry named name gets, such as `x-t5` for a camera override or `7artisans-21mm` for a custom lens. */
+export function newEntryId(name: string): string {
+  return entryId(name).slice(0, 100).replace(/-+$/, "");
+}
+
 /**
  * The ID a new entry named name gets, such as `korea-2026`, or `fallback` for a name with no
  * letters, with -2, -3 and so on after it while one of taken has it already.

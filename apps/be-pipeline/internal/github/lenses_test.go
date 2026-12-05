@@ -46,7 +46,7 @@ func TestReapplyCustomLens(t *testing.T) {
 		dataRoot + "/lenses/ttartisan-50.json": `{"id":"ttartisan-50","name":"TTArtisan 50mm","focalLength":50,"aperture":null,"manualAperture":true}`,
 		photos + "a.json":                      "{\n  \"camera\": \"X-T5\",\n  \"lens\": null,\n  \"aperture\": null,\n  \"focalLength\": null,\n  \"manualAperture\": false,\n  \"customLens\": \"ttartisan-50\"\n}\n",
 	})
-	if _, err := c.ReapplyOverrides(t.Context(), placesGH); err != nil {
+	if _, err := c.ReapplyOverrides(t.Context(), placesGH, allOn); err != nil {
 		t.Fatalf("ReapplyOverrides() error = %v", err)
 	}
 	a := staged(t, c, photos+"a.json")

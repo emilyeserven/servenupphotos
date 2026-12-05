@@ -12,6 +12,7 @@
 // shared.mjs for the portfolio data and pull request they are built from. This file merges them.
 import { bioFixtures } from "./fixtures/bio.mjs";
 import { bucketFixtures } from "./fixtures/bucket.mjs";
+import { cameraOverridesFixtures } from "./fixtures/camera-overrides.mjs";
 import { camerasFixtures } from "./fixtures/cameras.mjs";
 import { captionsFixtures } from "./fixtures/captions.mjs";
 import { dataFixtures } from "./fixtures/data.mjs";
@@ -53,6 +54,7 @@ export function defaultFixtures() {
   return merge([
     bioFixtures(),
     bucketFixtures(),
+    cameraOverridesFixtures(),
     camerasFixtures(),
     captionsFixtures(),
     dataFixtures(),

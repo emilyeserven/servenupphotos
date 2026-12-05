@@ -155,7 +155,7 @@ export const added = {
   ],
   cameras: [
     {
-      path: `${FOLDER}/cameras/x-t5.json`,
+      path: `${FOLDER}/camera-overrides/x-t5.json`,
       data: {
         id: "x-t5",
         camera: "X-T5",
@@ -196,7 +196,7 @@ export const added = {
   ],
   lensoverrides: [
     {
-      path: `${FOLDER}/lensoverrides/xf35mmf2-r-wr.json`,
+      path: `${FOLDER}/camera-overrides-lenses/xf35mmf2-r-wr.json`,
       data: {
         id: "xf35mmf2-r-wr",
         lens: "XF35mmF2 R WR",

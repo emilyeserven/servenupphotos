@@ -25,9 +25,9 @@ import {
 
 const baseMetaInfo = readFolder("metainfo", "METAINFO");
 
-const baseCameras = readFolder("cameras", "CAMERAS");
+const baseCameras = readFolder("camera-overrides", "CAMERAOVERRIDES");
 
-const baseLensOverrides = readFolder("lensoverrides", "LENSOVERRIDES");
+const baseLensOverrides = readFolder("camera-overrides-lenses", "CAMERAOVERRIDESLENSES");
 
 const baseLenses = readFolder("lenses", "LENSES");
 
@@ -131,8 +131,13 @@ function combinedFiles(
     places: combinedFile("places", "PLACES.json", places, branch),
     localizations: combinedFile("localizations", "LOCALIZATIONS.json", localizations, branch),
     metainfo: combinedFile("metainfo", "METAINFO.json", metainfo, branch),
-    cameras: combinedFile("cameras", "CAMERAS.json", cameras, branch),
-    lensoverrides: combinedFile("lensoverrides", "LENSOVERRIDES.json", lensoverrides, branch),
+    cameras: combinedFile("camera-overrides", "CAMERAOVERRIDES.json", cameras, branch),
+    lensoverrides: combinedFile(
+      "camera-overrides-lenses",
+      "CAMERAOVERRIDESLENSES.json",
+      lensoverrides,
+      branch,
+    ),
     lenses: combinedFile("lenses", "LENSES.json", lenses, branch),
     captions: combinedFile("captions", "CAPTIONS.json", captions, branch),
     timeline: combinedFile("timeline", "TIMELINE.json", timeline, branch),

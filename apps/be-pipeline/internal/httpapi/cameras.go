@@ -9,60 +9,26 @@ import (
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 )
 
-// reapplyTimeout bounds applying the camera overrides again, which only
-// reads the photo files as the next Commit will have them.
+// reapplyTimeout bounds applying the field rules and custom lenses (or the
+// location names) again, which only reads the photo files as the next Commit
+// will have them.
 const reapplyTimeout = time.Minute
 
-// handleSaveCameraOverride saves the body as the path's camera override, new
-// or replacing the one there, as a change waiting for Commit.
-func handleSaveCameraOverride(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return withGitHubBody(store, publishTimeout, "camera override", "Couldn't save the camera override.",
-		func(ctx context.Context, r *http.Request, cfg settings.GitHub, override github.CameraOverride) (any, error) {
-			override.ID = r.PathValue("id")
-			return gh.SaveCameraOverride(ctx, cfg, override)
-		})
-}
-
-// handleDeleteCameraOverride removes the path's camera override as a change
-// waiting for Commit.
-func handleDeleteCameraOverride(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return withGitHub(store, publishTimeout, "Couldn't remove the camera override.", func(ctx context.Context, r *http.Request, cfg settings.GitHub) (any, error) {
-		return gh.DeleteCameraOverride(ctx, cfg, r.PathValue("id"))
-	})
-}
-
-// handleSaveLensOverride saves the body as the path's lens override, new or
-// replacing the one there, as a change waiting for Commit.
-func handleSaveLensOverride(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return withGitHubBody(store, publishTimeout, "lens override", "Couldn't save the lens override.",
-		func(ctx context.Context, r *http.Request, cfg settings.GitHub, override github.LensOverride) (any, error) {
-			override.ID = r.PathValue("id")
-			return gh.SaveLensOverride(ctx, cfg, override)
-		})
-}
-
-// handleDeleteLensOverride removes the path's lens override as a change
-// waiting for Commit.
-func handleDeleteLensOverride(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return withGitHub(store, publishTimeout, "Couldn't remove the lens override.", func(ctx context.Context, r *http.Request, cfg settings.GitHub) (any, error) {
-		return gh.DeleteLensOverride(ctx, cfg, r.PathValue("id"))
-	})
-}
-
-// handlePreviewReapplyOverrides lists what applying the camera and lens
-// overrides again would change in each photo JSON file, as the Update Data page
+// handlePreviewReapplyOverrides lists what applying the switched-on plugins'
+// field rules (such as Camera Overrides') and the custom lenses again would
+// change in each photo JSON file, as the Update Data page
 // previews it.
 func handlePreviewReapplyOverrides(store *settings.Store, gh *github.Client) http.HandlerFunc {
 	return withGitHub(store, reapplyTimeout, "Couldn't read the photo files.", func(ctx context.Context, _ *http.Request, cfg settings.GitHub) (any, error) {
-		return gh.PreviewReapplyOverrides(ctx, cfg)
+		return gh.PreviewReapplyOverrides(ctx, cfg, pluginOn(store))
 	})
 }
 
-// handleReapplyOverrides applies the camera overrides again to every photo
-// JSON file, as changes waiting for Commit.
+// handleReapplyOverrides applies the field rules and custom lenses again to
+// every photo JSON file, as changes waiting for Commit.
 func handleReapplyOverrides(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return withGitHub(store, reapplyTimeout, "Couldn't apply the camera overrides.", func(ctx context.Context, _ *http.Request, cfg settings.GitHub) (any, error) {
-		return gh.ReapplyOverrides(ctx, cfg)
+	return withGitHub(store, reapplyTimeout, "Couldn't apply the overrides.", func(ctx context.Context, _ *http.Request, cfg settings.GitHub) (any, error) {
+		return gh.ReapplyOverrides(ctx, cfg, pluginOn(store))
 	})
 }
 

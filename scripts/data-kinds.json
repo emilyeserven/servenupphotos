@@ -6,8 +6,6 @@
   { "folder": "places", "all": "PLACES.json" },
   { "folder": "localizations", "all": "LOCALIZATIONS.json" },
   { "folder": "metainfo", "all": "METAINFO.json" },
-  { "folder": "cameras", "all": "CAMERAS.json" },
-  { "folder": "lensoverrides", "all": "LENSOVERRIDES.json" },
   { "folder": "lenses", "all": "LENSES.json" },
   { "folder": "captions", "all": "CAPTIONS.json" },
   { "folder": "timeline", "all": "TIMELINE.json" },
@@ -17,6 +15,12 @@
   { "folder": "booklayouts", "all": "BOOKLAYOUTS.json" },
   { "folder": "plugins", "all": "PLUGINS.json" },
   { "folder": "bio", "all": "ALLBIO.json", "plugin": "bio" },
+  { "folder": "camera-overrides", "all": "CAMERAOVERRIDES.json", "plugin": "camera-overrides" },
+  {
+    "folder": "camera-overrides-lenses",
+    "all": "CAMERAOVERRIDESLENSES.json",
+    "plugin": "camera-overrides"
+  },
   { "folder": "gear-photos", "all": "GEARPHOTOS.json", "plugin": "gear-photos" },
   { "folder": "graph", "all": "GRAPH.json", "plugin": "graph" },
   { "folder": "likes", "all": "LIKES.json", "plugin": "likes" },

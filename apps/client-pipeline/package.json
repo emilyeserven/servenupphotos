@@ -82,6 +82,7 @@
     "@fontsource/noto-sans-jp": "catalog:",
     "@fontsource/noto-sans-kr": "catalog:",
     "@servenup/bio-client-pipeline": "workspace:*",
+    "@servenup/camera-overrides-client-pipeline": "workspace:*",
     "@servenup/gear-photos-client-pipeline": "workspace:*",
     "@servenup/graph-client-pipeline": "workspace:*",
     "@servenup/hermes-client-pipeline": "workspace:*",

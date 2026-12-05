@@ -113,10 +113,7 @@ func pluginServices(d routeDeps, p plugin.Plugin) plugin.Services {
 		dir = filepath.Join(store.Dir(), "plugins", p.ID)
 	}
 	return plugin.Services{
-		Enabled: func() bool {
-			on, err := store.PluginOn(p.ID, p.OnByDefault)
-			return err == nil && on
-		},
+		Enabled:  func() bool { return pluginOn(store)(p) },
 		Logger:   slog.Default().With("plugin", p.ID),
 		Settings: pluginSettings{store: store, id: p.ID},
 		Photos:   pluginPhotos{store: store},
@@ -208,5 +205,18 @@ func runPlugins(ctx context.Context, d routeDeps) {
 			continue
 		}
 		go p.Start(ctx, pluginServices(d, p))
+	}
+}
+
+// pluginOn reports whether a plugin is switched on in store's settings, for
+// the host's own code that asks a plugin for something, such as its field
+// rules. With no store, every plugin is off.
+func pluginOn(store *settings.Store) github.PluginOn {
+	return func(p plugin.Plugin) bool {
+		if store == nil {
+			return false
+		}
+		on, err := store.PluginOn(p.ID, p.OnByDefault)
+		return err == nil && on
 	}
 }

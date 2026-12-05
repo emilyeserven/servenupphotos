@@ -1,20 +1,27 @@
 import { useMutation } from "@tanstack/react-query";
 import { useId, useState } from "react";
-import { showValue } from "#components/camera-overrides/rule-card";
-import { ErrorNote } from "#components/error-note";
-import { Button } from "#components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
-import { Spinner } from "#components/ui/spinner";
+import type { OverrideRule } from "#queries/overrides";
+import { showValue } from "#routes/camera-overrides/-components/RuleCard";
+import type { OverrideSubject } from "#utils/overrides";
+import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import { Spinner } from "@servenup/client-pipeline/src/components/ui/spinner";
 import {
   fieldLabel,
   OVERRIDE_FIELDS,
   type OverrideField,
-  type OverrideRule,
   type OverrideValue,
-} from "#queries/cameras";
-import { bucketExifMutation } from "#queries/photos";
-import { exifValue, type OverrideSubject } from "#utils/camera-overrides";
-import type { CombinedPhoto } from "#utils/group-photos";
+} from "@servenup/client-pipeline/src/queries/field-rules";
+import { bucketExifMutation } from "@servenup/client-pipeline/src/queries/photos";
+import { exifValue } from "@servenup/client-pipeline/src/utils/field-rules";
+import type { CombinedPhoto } from "@servenup/client-pipeline/src/utils/group-photos";
 
 /** EXIF tags about the camera, lens and settings, which the list shows unless asked for all. */
 const CAMERA_TAG = /make|model|lens|focal|camera|aperture|fnumber|serial|mount|adapter/i;

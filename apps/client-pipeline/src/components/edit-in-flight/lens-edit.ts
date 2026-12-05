@@ -1,8 +1,7 @@
-import { type Overrides } from "#queries/cameras";
 import { type CustomLens } from "#queries/lenses";
-import { overrideChanges } from "#utils/camera-overrides";
 import { canonicalJson } from "#utils/combined";
 import { type LensChoice, lensChanged, withLensChoice } from "#utils/custom-lens";
+import { type FieldRules, overrideChanges } from "#utils/field-rules";
 import type { CombinedPhoto } from "#utils/group-photos";
 
 /** What the Photo page's Camera overrides card and its Lens section change in a saved photo. */
@@ -11,13 +10,13 @@ export interface LensEdit extends LensChoice {
   apply: boolean;
 }
 
-/** The camera and lens overrides and custom lenses the fields are worked out with. */
+/** The switched-on plugins' field rules (such as Camera Overrides') and custom lenses the fields are worked out with. */
 export interface LensSettings {
-  overrides: Overrides;
+  rules: FieldRules;
   lenses: CustomLens[];
 }
 
-/** Whether the camera overrides are applied: by the button, or by picking another lens. */
+/** Whether the overrides are applied: by the button, or by picking another lens. */
 export function overridesApplied(saved: CombinedPhoto, edit: LensEdit): boolean {
   return edit.apply || lensChanged(saved, edit);
 }
@@ -32,7 +31,7 @@ function changedFrom(saved: CombinedPhoto, photo: CombinedPhoto): Record<string,
 
 /** The fields the overrides change in photo, when they're applied; none when they aren't. */
 function appliedChanges(photo: CombinedPhoto, applied: boolean, settings: LensSettings) {
-  return applied ? overrideChanges(settings.overrides, settings.lenses, photo) : {};
+  return applied ? overrideChanges(settings.rules, settings.lenses, photo) : {};
 }
 
 /** The fields edit changes in saved, with their new values, or null when it changes none. */

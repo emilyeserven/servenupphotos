@@ -10,6 +10,15 @@ const BIO = {
   enabled: true,
 };
 
+/** The Camera Overrides plugin, switched on, as GET /api/plugins lists it. */
+const CAMERA_OVERRIDES = {
+  id: "camera-overrides",
+  name: "Camera Overrides",
+  description:
+    "Writes better names and values over what a camera's or a lens's EXIF says, such as a lens's real name for an adapted manual lens.",
+  enabled: true,
+};
+
 /** The Gear Photos plugin, switched on, as GET /api/plugins lists it. */
 const GEAR_PHOTOS = {
   id: "gear-photos",
@@ -114,6 +123,7 @@ export function pluginsFixtures() {
     "GET /api/plugins": {
       plugins: [
         BIO,
+        CAMERA_OVERRIDES,
         GEAR_PHOTOS,
         GRAPH,
         HERMES,
@@ -128,6 +138,10 @@ export function pluginsFixtures() {
       ],
     },
     "PUT /api/plugins/bio": ({ body }) => ({ ...BIO, enabled: Boolean(body?.enabled) }),
+    "PUT /api/plugins/camera-overrides": ({ body }) => ({
+      ...CAMERA_OVERRIDES,
+      enabled: Boolean(body?.enabled),
+    }),
     "PUT /api/plugins/graph": ({ body }) => ({ ...GRAPH, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/hermes": ({ body }) => ({ ...HERMES, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/post-to-instagram": ({ body }) => ({

@@ -28,7 +28,7 @@ import {
 import { useDropLocalLowerTier, useLocalFields } from "#components/lower-tier";
 import { savedDetails } from "#components/photo-details";
 import { useLeaveUndecided } from "#components/undecided-photos";
-import { allOverrides } from "#queries/cameras";
+import { useFieldRules } from "#hooks/use-field-rules";
 import { customLenses } from "#queries/lenses";
 import { savedGroups } from "#queries/organize";
 import {
@@ -50,10 +50,10 @@ function startingLensEdit(data: PhotoJson): LensEdit {
   return { ...savedLensChoice(data), apply: false };
 }
 
-/** The camera and lens overrides and custom lenses as the next Commit will have them. */
+/** The switched-on plugins' field rules and the custom lenses as the next Commit will have them. */
 export function useLensSettings(): LensSettings {
   const { data } = useCombinedData();
-  return { overrides: allOverrides(data), lenses: customLenses(data) };
+  return { rules: useFieldRules(), lenses: customLenses(data) };
 }
 
 /** The crop, title, place name, comment, albums, tags, social media posts, re-edit mark, Lower Tier mark, custom lens and camera overrides being edited, against the last ones saved, and the JSON saving them would write. */

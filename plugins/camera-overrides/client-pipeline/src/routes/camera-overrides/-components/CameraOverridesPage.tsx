@@ -1,31 +1,42 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useState } from "react";
 import {
-  CameraOverrideEditor,
-  LensOverrideEditor,
-} from "#components/camera-overrides/override-editors";
-import { GitHubGate } from "#components/organize-page";
-import { Page } from "#components/page";
-import { QueryResult } from "#components/query-result";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "#components/ui/tabs";
-import {
   type CameraOverride,
   cameraOverrides,
   type LensOverride,
   lensOverrides,
-} from "#queries/cameras";
-import type { CombinedData } from "#queries/photos";
-import { useCombinedData } from "#stores/combined-data";
+} from "#queries/overrides";
+import {
+  CameraOverrideEditor,
+  LensOverrideEditor,
+} from "#routes/camera-overrides/-components/OverrideEditors";
 import {
   type OverrideSubject,
   type SubjectRow,
   subjectPhotos,
   subjectRows,
-} from "#utils/camera-overrides";
-import type { CombinedPhoto } from "#utils/group-photos";
-import { shownPhotos } from "#utils/place-seeds";
-import { cn } from "#utils/utils";
+} from "#utils/overrides";
+import { GitHubGate } from "@servenup/client-pipeline/src/components/organize-page";
+import { Page } from "@servenup/client-pipeline/src/components/page";
+import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@servenup/client-pipeline/src/components/ui/tabs";
+import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
+import { useCombinedData } from "@servenup/client-pipeline/src/stores/combined-data";
+import type { CombinedPhoto } from "@servenup/client-pipeline/src/utils/group-photos";
+import { shownPhotos } from "@servenup/client-pipeline/src/utils/place-seeds";
+import { cn } from "@servenup/client-pipeline/src/utils/utils";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 import { count } from "@servenup/shared/utils/words";
 
@@ -35,7 +46,7 @@ export function CameraOverridesPage() {
     <Page
       wide
       title="Camera Overrides"
-      description="What to write instead of a camera's or a lens's EXIF values, such as “Fujifilm X-T5” for “X-T5”, or a lens's name for “XF23mmF1.4 R”. Each camera's rules are one JSON file, combined into CAMERAS.json, and each lens's are one combined into LENSOVERRIDES.json. New photos get them when their EXIF is read; Update Data and the Photo page apply them to photos already saved."
+      description="What to write instead of a camera's or a lens's EXIF values, such as “Fujifilm X-T5” for “X-T5”, or a lens's name for “XF23mmF1.4 R”. Each camera's rules are one JSON file, combined into CAMERAOVERRIDES.json, and each lens's are one combined into CAMERAOVERRIDESLENSES.json. New photos get them when their EXIF is read; Update Data and the Photo page apply them to photos already saved."
     >
       <GitHubGate>{() => <Overrides />}</GitHubGate>
     </Page>
