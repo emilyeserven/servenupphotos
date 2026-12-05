@@ -41,9 +41,11 @@
     "remark-breaks": "catalog:"
   },
   "devDependencies": {
+    "@servenup/photo-data": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
+    "storybook": "catalog:",
     "typescript": "catalog:"
   }
 }
