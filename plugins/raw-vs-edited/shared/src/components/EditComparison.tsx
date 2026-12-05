@@ -1,9 +1,9 @@
 import { Columns2, type LucideIcon, Repeat2, SquareSplitHorizontal } from "lucide-react";
 import { type CSSProperties, type KeyboardEvent, type PointerEvent, useRef, useState } from "react";
-import type { PhotoImage } from "#utils/photo-image";
-import { CONTROL_FRAME, controlButtonClass } from "#utils/segmented-control";
 import type { OriginalCrop } from "#utils/unedited-original";
-import { cn } from "#utils/utils";
+import type { PhotoImage } from "@servenup/shared/utils/photo-image";
+import { CONTROL_FRAME, controlButtonClass } from "@servenup/shared/utils/segmented-control";
+import { cn } from "@servenup/shared/utils/utils";
 
 // Shared with the pipeline's Photo page, so it lives in shared/ (docs/gallery.md).
 

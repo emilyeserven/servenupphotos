@@ -1,12 +1,6 @@
 import { CheckIcon, CopyPlusIcon } from "lucide-react";
-import { OriginalCropPicker } from "#components/edit-in-flight/original-crop-picker";
-import type { PhotoJson } from "#components/edit-in-flight/photo-json";
-import type { UneditedOriginal } from "#components/edit-in-flight/use-unedited-original";
-import { FaceEditor } from "#components/face-pixelation/face-pixelation-card";
-import { Button } from "#components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
-import type { FaceBox } from "#utils/face-boxes";
-import { facesFromJson } from "#utils/face-json";
+import { OriginalCropPicker } from "#components/OriginalCropPicker";
+import type { UneditedOriginal } from "#hooks/use-unedited-original";
 import {
   type OriginalCrop,
   type OriginalEntry,
@@ -16,6 +10,18 @@ import {
   knownSize,
   scaledFaces,
 } from "#utils/unedited-original";
+import type { PhotoJson } from "@servenup/client-pipeline/src/components/edit-in-flight/photo-json";
+import { FaceEditor } from "@servenup/client-pipeline/src/components/face-pixelation/face-pixelation-card";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import type { FaceBox } from "@servenup/client-pipeline/src/utils/face-boxes";
+import { facesFromJson } from "@servenup/client-pipeline/src/utils/face-json";
 
 interface OriginalPartsProps {
   original: UneditedOriginal;
@@ -30,7 +36,7 @@ function drawnVersion({ images }: OriginalEntry): string {
   return urls.find((url): url is string => Boolean(url)) ?? "";
 }
 
-/** The original's own pixelated areas, as its JSON saves them, or undefined before any are. */
+/** The original's own pixelated areas, as its file saves them, or undefined before any are. */
 function ownFaces(entry: OriginalEntry): FaceBox[] | undefined {
   return facesFromJson(entry as unknown as Record<string, unknown>);
 }

@@ -6,14 +6,14 @@ import {
   knownSize,
   middleCrop,
   movedCrop,
-  originalFromJson,
+  isOriginalFile,
+  originalOfFile,
   originalShown,
   originalUploadName,
   pixelatedOriginal,
   resizedCrop,
   scaledFaces,
   uploadedOriginal,
-  withOriginal,
 } from "#utils/unedited-original";
 
 const upload = {
@@ -35,11 +35,13 @@ test("an upload saves the original's JPEG, key, versions and size, and nothing e
   assert.equal(originalUploadName(""), "photo-original");
 });
 
-test("the original is set on the photo's JSON, read back, and taken off", () => {
-  const data = withOriginal({ id: 3 }, original);
-  assert.deepEqual(originalFromJson(data), original);
-  assert.deepEqual(withOriginal(data, null), { id: 3 });
-  assert.equal(originalFromJson({ original: "no" }), null);
+test("an original's file is told by its photo ID and versions, and read back without the ID", () => {
+  const file = { id: 3, ...original };
+  assert.equal(isOriginalFile(file), true);
+  assert.equal(isOriginalFile({ id: 3, images: "no" }), false);
+  assert.equal(isOriginalFile({ ...original }), false);
+  assert.deepEqual(originalOfFile(file), original);
+  assert.equal(originalOfFile(undefined), null);
 });
 
 test("a size is known only when both sides are positive numbers", () => {
@@ -79,14 +81,14 @@ test("the photo's areas are scaled from the edit into the original's crop", () =
 
 test("the portfolio shows the original once its areas are saved against the photo's", () => {
   const shown = { ...original, showOnPortfolio: true };
-  assert.equal(originalShown({ original: shown }), true);
-  const photo = { faces: [area], original: shown };
+  assert.equal(originalShown({}, shown), true);
+  const photo = { faces: [area] };
   assert.equal(facesChecked(photo, shown), false);
-  assert.equal(originalShown(photo), false);
+  assert.equal(originalShown(photo, shown), false);
   const pixelated = pixelatedOriginal(shown, [area], [area], "k1");
-  assert.equal(originalShown({ ...photo, original: pixelated }), true);
+  assert.equal(originalShown(photo, pixelated), true);
   assert.equal(pixelated.images.large, "https://cdn/l.webp?faces=k1");
   assert.deepEqual(pixelated.faces, [area]);
-  assert.equal(originalShown({ faces: [{ ...area, x: 1 }], original: pixelated }), false);
-  assert.equal(originalShown({ original: { ...shown, showOnPortfolio: false } }), false);
+  assert.equal(originalShown({ faces: [{ ...area, x: 1 }] }, pixelated), false);
+  assert.equal(originalShown({}, { ...shown, showOnPortfolio: false }), false);
 });

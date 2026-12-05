@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"net/http"
 	"slices"
-	"strings"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
@@ -23,8 +22,8 @@ const (
 type DeletedPhoto struct {
 	pendingSave
 	RemovedFile
-	// OriginalKey is the R2 key of the photo's unedited original, or "" when
-	// it has none.
+	// OriginalKey is the R2 key of the photo's unedited original, kept in a
+	// plugin's data file (DataKind.OriginalImage), or "" when it has none.
 	OriginalKey string `json:"originalKey,omitempty"`
 }
 
@@ -52,6 +51,8 @@ func (c *Client) DeletePhoto(ctx context.Context, gh settings.GitHub, file strin
 	if perr != nil {
 		return DeletedPhoto{}, perr
 	}
+	id, _ := photoID(content)
+	originalKey := pluginOriginalKey(scan.w, plugin.DeletedPhoto{File: file, ID: id})
 	gone := ScanChange{Path: file, Before: content}
 	saved, perr := c.saveFiles(scan.w, slices.Concat([]ScanChange{gone}, refs))
 	if perr != nil {
@@ -59,7 +60,7 @@ func (c *Client) DeletePhoto(ctx context.Context, gh settings.GitHub, file strin
 	}
 	removed := RemovedFile{Path: file, Before: json.RawMessage(content)}
 	removed.PhotoName, removed.ImageURL, removed.ImageKey = photoRef(file, content)
-	return DeletedPhoto{pendingSave: saved, RemovedFile: removed, OriginalKey: uneditedOriginalKey(content)}, nil
+	return DeletedPhoto{pendingSave: saved, RemovedFile: removed, OriginalKey: originalKey}, nil
 }
 
 // photoToDelete is the content of the photo file at file in scan, or why it
@@ -151,20 +152,4 @@ func withoutWinner(content []byte, id int) ([]byte, bool, error) {
 	}
 	after, err := setTopLevelList(content, unselectedKey, unselected)
 	return after, err == nil, err
-}
-
-// uneditedOriginalKey is the R2 key of content's unedited original ("original" →
-// "images" → "key"), or "" when it has none.
-func uneditedOriginalKey(content []byte) string {
-	var photo struct {
-		Original *struct {
-			Images struct {
-				Key string `json:"key"`
-			} `json:"images"`
-		} `json:"original"`
-	}
-	if json.Unmarshal(content, &photo) != nil || photo.Original == nil {
-		return ""
-	}
-	return strings.TrimSpace(photo.Original.Images.Key)
 }

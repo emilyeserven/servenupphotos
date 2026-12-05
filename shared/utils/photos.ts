@@ -25,7 +25,6 @@ import {
 import { type CameraSettings, cameraSettings } from "#utils/photo-settings";
 import { withSmartAlbums } from "#utils/smart-albums";
 import type { TimelineLabel } from "#utils/timeline-labels";
-import { type OriginalCrop, type OriginalEntry, publicOriginal } from "#utils/unedited-original";
 
 export type { PhotoImage } from "#utils/photo-image";
 export type { LocalizedLocation, PhotoLocation, PhotoLocationParts } from "#utils/photo-places";
@@ -75,11 +74,6 @@ export interface Photo {
   approximatePosition: boolean;
   /** The photo's resized versions in R2; null for photos not uploaded yet. */
   image: PhotoImage | null;
-  /**
-   * The resized versions of its unedited original, for the Raw vs Edited page; null unless one was
-   * uploaded in the pipeline and marked to show on the portfolio.
-   */
-  original: OriginalImage | null;
   /**
    * The country, state and city it was taken in, in English, as the location filter matches them:
    * the custom ones, or else the EXIF ones, or else the first of its places (or a place it's in)
@@ -138,9 +132,6 @@ export interface Photo {
    */
   contrast: number | null;
 }
-
-/** A photo's unedited original as a view draws it: its resized versions, and the part the edit shows. */
-export type OriginalImage = PhotoImage & { crop: OriginalCrop | null };
 
 /** A point of a photo, in percent across from the left and down from the top. */
 export interface SpotlightFocus {
@@ -220,9 +211,7 @@ export interface PhotoEntry {
   genres?: string[];
   /** The photo's color summary, saved by the pipeline; older entries don't have it. */
   colors?: PhotoColorData | null;
-  /** Its unedited original, uploaded on the pipeline's Photo page; most entries don't have one. */
-  original?: OriginalEntry | null;
-  /** The areas pixelated on its versions, which a shown original's must match; left out when none are. */
+  /** The areas pixelated on its versions; left out when none are. */
   faces?: unknown[];
   /** True when the photo is marked Lower Tier in the pipeline; left out or null otherwise. */
   lowerTier?: boolean | null;
@@ -236,13 +225,6 @@ function photoTitle(photo: PhotoEntry): string {
 /** The alt text written in the pipeline, or else the photo's title. */
 function photoAlt(photo: PhotoEntry): string {
   return photo.altText?.trim() || photoTitle(photo);
-}
-
-/** The resized versions of its unedited original, when it's shown on the portfolio. */
-function originalImage(photo: PhotoEntry): OriginalImage | null {
-  const original = publicOriginal(photo);
-  const image = original && parseImage(original);
-  return image ? { ...image, crop: original.crop ?? null } : null;
 }
 
 /** The Markdown comment written on the Photo page, or null without one. */
@@ -310,7 +292,6 @@ function fromPhotoData(data: PhotoEntry[]): Photo[] {
       location: photoLocation(photo),
       ...photoPosition(photo),
       image: parseImage(photo),
-      original: originalImage(photo),
       ...locationFields(photo),
       ...groupFields(photo),
       palette: photoColors(photo.colors),

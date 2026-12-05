@@ -30,6 +30,7 @@ import { pluginsFixtures } from "./fixtures/plugins.mjs";
 import { postToInstagramFixtures } from "./fixtures/post-to-instagram.mjs";
 import { printingFixtures } from "./fixtures/printing.mjs";
 import { publishFixtures } from "./fixtures/publish.mjs";
+import { rawVsEditedFixtures } from "./fixtures/raw-vs-edited.mjs";
 import { relatedPhotosFixtures } from "./fixtures/related-photos.mjs";
 import { routerFixtures } from "./fixtures/router.mjs";
 import { settingsFixtures } from "./fixtures/settings.mjs";
@@ -72,6 +73,7 @@ export function defaultFixtures() {
     postToInstagramFixtures(),
     printingFixtures(),
     publishFixtures(),
+    rawVsEditedFixtures(),
     relatedPhotosFixtures(),
     routerFixtures(),
     settingsFixtures(),
