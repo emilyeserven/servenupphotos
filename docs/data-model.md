@@ -54,9 +54,9 @@ The photo that is the Grid Anchor on the Instagram calendar has `socialGridAncho
 
 A day posted to Instagram with a photo that isn't in the portfolio is a Not Stored post, `notstored/<day>.json`, combined into `notstored/NOTSTORED.json`; see [Publish](publish/instagram-calendar.md#not-stored-days).
 
-Each mockup on the Photo Book page is `photobooks/<id>.json`, combined into `photobooks/PHOTOBOOKS.json`; see [Photo Book](photo-book.md).
+Each mockup on the Photo Book page is `books/<id>.json`, combined into `books/BOOKS.json`, a kind of the Photo Books plugin's own; see [Photo Book](photo-book.md).
 
-The photo books' [standard layouts](photo-book/layouts.md#standard-layouts) are one file, `booklayouts/standard.json`, combined into `booklayouts/BOOKLAYOUTS.json`.
+The photo books' [standard layouts](photo-book/layouts.md#standard-layouts) are one file, `books-layouts/standard.json`, combined into `books-layouts/BOOKSLAYOUTS.json`.
 
 The bio is one file, `bio/bio.json`, combined into `bio/ALLBIO.json`; it's the [Bio](bio.md) plugin's own kind.
 

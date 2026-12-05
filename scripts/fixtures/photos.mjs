@@ -45,7 +45,7 @@ const baseGear = readFolder("gear-photos", "GEARPHOTOS");
 
 const baseNotStored = readFolder("notstored", "NOTSTORED");
 
-const basePhotoBooks = readFolder("photobooks", "PHOTOBOOKS");
+const basePhotoBooks = readFolder("books", "BOOKS");
 
 const baseBio = readFolder("bio", "BIO");
 
@@ -141,8 +141,8 @@ function combinedFiles(
     graph: combinedFile("graph", "GRAPH.json", graphs, branch),
     gearphotos: combinedFile("gear-photos", "GEARPHOTOS.json", gear, branch),
     notstored: combinedFile("notstored", "NOTSTORED.json", notstored, branch),
-    photobooks: combinedFile("photobooks", "PHOTOBOOKS.json", photobooks, branch),
-    booklayouts: combinedFile("booklayouts", "BOOKLAYOUTS.json", booklayouts, branch),
+    photobooks: combinedFile("books", "BOOKS.json", photobooks, branch),
+    booklayouts: combinedFile("books-layouts", "BOOKSLAYOUTS.json", booklayouts, branch),
     bio: combinedFile("bio", "ALLBIO.json", bio, branch),
     photosets: combinedFile("photo-sets", "PHOTOSETS.json", photosets, branch),
     relatedphotos: combinedFile("related-photos", "RELATEDPHOTOS.json", relatedphotos, branch),

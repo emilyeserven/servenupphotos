@@ -14,7 +14,7 @@ import (
 )
 
 // EntryKind is a kind of data file the pipeline saves whole, by ID: places,
-// localizations, metadata groups, camera overrides, custom lenses, timeline labels, trip lines, Not Stored posts, photo books and plugin switches, and each plugin's own kinds (plugin.DataKind). Each is one JSON file in its kind's folder, and Commit
+// localizations, metadata groups, camera overrides, custom lenses, timeline labels, trip lines, Not Stored posts and plugin switches, and each plugin's own kinds (plugin.DataKind). Each is one JSON file in its kind's folder, and Commit
 // combines them into the kind's AllFile.
 type EntryKind struct {
 	// Name is the kind's singular name, as shown: "place" or "localization".
@@ -53,17 +53,11 @@ var (
 	// NotStoredKind is the days something went up on Instagram whose photo
 	// isn't in the portfolio, one file per day, named by the day.
 	NotStoredKind = EntryKind{Name: "Not Stored post", Folder: "notstored", AllFile: "NOTSTORED.json"}
-	// PhotoBooks is the Photo Book page's rough mockups of photo books, one
-	// file per book.
-	PhotoBooks = EntryKind{Name: "photo book", Folder: "photobooks", AllFile: "PHOTOBOOKS.json"}
-	// BookLayouts is the standard layouts every photo book can use, and the
-	// built-in layouts hidden in every book, one file, standard.json.
-	BookLayouts = EntryKind{Name: "standard layouts file", Folder: "booklayouts", AllFile: "BOOKLAYOUTS.json"}
 	// PluginSwitches are the switches in Settings → Plugins, one file per
 	// plugin, named by its ID, which the portfolio's build reads to leave out
 	// the plugins that are off.
 	PluginSwitches = EntryKind{Name: "plugin switch", Folder: "plugins", AllFile: "PLUGINS.json"}
-	entryKinds     = []EntryKind{Places, Localizations, MetaInfo, Cameras, LensOverrides, Lenses, Captions, Trips, TripLines, NotStoredKind, PhotoBooks, BookLayouts, PluginSwitches}
+	entryKinds     = []EntryKind{Places, Localizations, MetaInfo, Cameras, LensOverrides, Lenses, Captions, Trips, TripLines, NotStoredKind, PluginSwitches}
 )
 
 // EntryKindByFolder returns the entry kind whose folder is folder, such as
@@ -78,6 +72,11 @@ func EntryKindByFolder(folder string) (EntryKind, bool) {
 }
 
 const maxEntryTextLength = 200
+
+// tooLongEntryText reports whether s is longer than an entry's text can be.
+func tooLongEntryText(s string) bool {
+	return utf8.RuneCountInString(s) > maxEntryTextLength
+}
 
 // Place is a place file: somewhere a photo was taken, more exactly than its
 // city, such as Gyeongbokgung Palace.

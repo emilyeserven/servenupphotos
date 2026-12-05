@@ -10,6 +10,15 @@ const BIO = {
   enabled: true,
 };
 
+/** The Photo Books plugin, switched on, as GET /api/plugins lists it. */
+const BOOKS = {
+  id: "books",
+  name: "Photo Books",
+  description:
+    "Lays out photo books page by page, with their covers, layouts and Places Index, saves them as a PDF for printing or Blurb, and shows the chosen ones on the portfolio's Books page.",
+  enabled: true,
+};
+
 /** The Gear Photos plugin, switched on, as GET /api/plugins lists it. */
 const GEAR_PHOTOS = {
   id: "gear-photos",
@@ -114,6 +123,7 @@ export function pluginsFixtures() {
     "GET /api/plugins": {
       plugins: [
         BIO,
+        BOOKS,
         GEAR_PHOTOS,
         GRAPH,
         HERMES,
@@ -128,6 +138,7 @@ export function pluginsFixtures() {
       ],
     },
     "PUT /api/plugins/bio": ({ body }) => ({ ...BIO, enabled: Boolean(body?.enabled) }),
+    "PUT /api/plugins/books": ({ body }) => ({ ...BOOKS, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/graph": ({ body }) => ({ ...GRAPH, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/hermes": ({ body }) => ({ ...HERMES, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/post-to-instagram": ({ body }) => ({

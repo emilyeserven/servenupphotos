@@ -7,13 +7,6 @@ import (
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
-// entriesWithoutPhotoFile is each photo book file that names the photo file
-// at file by its path, with it taken out of the book's places, which are left
-// empty.
-func entriesWithoutPhotoFile(w *workspace, file string) []ScanChange {
-	return cleanEntries(w, PhotoBooks, func(book *PhotoBook) bool { return emptySlots(book, file) })
-}
-
 // pluginEntriesWithoutPhoto is each file of a plugin's data kinds that names
 // photo, with it taken out as the plugin's WithoutPhoto says, whether the
 // plugin is on or off.
@@ -61,21 +54,6 @@ func cleanEntries[T any](w *workspace, kind EntryKind, clean func(*T) bool) []Sc
 		changes = append(changes, ScanChange{Path: e.Path, Before: e.Data, After: formatJSONFile(append(b, '\n'))})
 	}
 	return changes
-}
-
-// emptySlots empties each of book's places that holds the photo file at file,
-// with its caption, and reports whether any did.
-func emptySlots(book *PhotoBook, file string) bool {
-	changed := false
-	for _, page := range book.Pages {
-		for i := range page.Slots {
-			if page.Slots[i].Photo == file {
-				page.Slots[i] = PhotoBookSlot{}
-				changed = true
-			}
-		}
-	}
-	return changed
 }
 
 // withoutID is ids without id, and whether it was there.

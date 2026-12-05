@@ -42,6 +42,10 @@ func init() {
 			return bio, len(bio.Photos) != n
 		},
 	}}})
+	plugin.Register(plugin.Plugin{ID: "books", DataKinds: []plugin.DataKind{
+		{Key: "photobooks", Name: "photo book", Folder: "books", AllFile: "BOOKS.json"},
+		{Key: "booklayouts", Name: "standard layouts file", Folder: "books-layouts", AllFile: "BOOKSLAYOUTS.json"},
+	}})
 	plugin.Register(plugin.Plugin{ID: "gear-photos", DataKinds: []plugin.DataKind{{
 		Key: "gearphotos", Name: "gear picture", Folder: "gear-photos", AllFile: "GEARPHOTOS.json",
 	}}})

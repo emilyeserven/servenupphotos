@@ -24,8 +24,6 @@ func deletePhotoRepo(t *testing.T) (*fakeGitHub, *Client) {
 			"  \"photoOrder\": [2, 1],\n  \"covers\": [1],\n  \"layout\": [{\"textAbove\":\"\",\"photos\":[1],\"textBelow\":\"\"}]\n}\n",
 		dataRoot + "/bio/bio.json":   "{\n  \"id\": \"bio\",\n  \"text\": \"\",\n  \"photos\": [{ \"photo\": \"" + photosDir + "a.json\" }, { \"photo\": \"" + photosDir + "b.json\" }]\n}\n",
 		dataRoot + "/likes/sam.json": "{\n  \"id\": \"sam\",\n  \"name\": \"Sam\",\n  \"photos\": [1, 2],\n  \"importedAt\": \"\"\n}\n",
-		dataRoot + "/photobooks/2026.json": "{\n  \"id\": \"2026\",\n  \"name\": \"2026\",\n  \"template\": \"\",\n" +
-			"  \"pages\": [{ \"id\": \"p1\", \"layout\": \"one\", \"title\": null, \"slots\": [{ \"photo\": \"" + photosDir + "a.json\", \"caption\": \"Hi\" }] }]\n}\n",
 		dataRoot + "/triplines/2025-01-19.json": "{\n  \"id\": \"2025-01-19\",\n  \"day\": \"2025-01-19\",\n  \"auto\": false,\n" +
 			"  \"segments\": [{ \"mode\": \"walk\", \"photos\": [2, 1, 3], \"via\": [{ \"after\": 1, \"latitude\": 1, \"longitude\": 2 }] }," +
 			" { \"mode\": \"walk\", \"photos\": [1] }],\n" +
@@ -44,8 +42,8 @@ func TestDeletePhoto(t *testing.T) {
 	if got.ImageKey != "photos/x-a.jpg" || got.OriginalKey != "photos/x-a-original.jpg" || got.PhotoName != "a.jpg" {
 		t.Errorf("DeletePhoto() = %+v, want its image and original keys", got)
 	}
-	if len(got.Changes) != 7 {
-		t.Errorf("DeletePhoto() changed %d files, want 7: %+v", len(got.Changes), got.Changes)
+	if len(got.Changes) != 6 {
+		t.Errorf("DeletePhoto() changed %d files, want 6: %+v", len(got.Changes), got.Changes)
 	}
 	if w := f.writes(); len(w) != 0 {
 		t.Errorf("DeletePhoto() wrote to GitHub: %v", w)
@@ -61,7 +59,6 @@ func TestDeletePhoto(t *testing.T) {
 		dataRoot + "/albums/korea.json":         {`"photoOrder": [2]`, `"covers": []`, `"layout": []`},
 		dataRoot + "/bio/bio.json":              {photosDir + "b.json"},
 		dataRoot + "/likes/sam.json":            {`"photos": [2]`},
-		dataRoot + "/photobooks/2026.json":      {`"photo": ""`, `"caption": null`},
 		dataRoot + "/triplines/2025-01-19.json": {`"photos": [2, 3]`, `"after": 2`, `"order": [2, 3]`},
 	}
 	for path, parts := range want {

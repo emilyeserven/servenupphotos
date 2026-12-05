@@ -37,7 +37,7 @@ function isShown(book: unknown): book is PublishedBookFile["book"] {
 }
 
 /**
- * The books in the combined photo book list (PHOTOBOOKS.json) set to **Show on portfolio**, by
+ * The books in the combined photo book list (BOOKS.json) set to **Show on portfolio**, by
  * name, each with the photo files its pages place, read with readPhoto (null for one that can't be
  * read, which the book then draws as an empty place).
  */
