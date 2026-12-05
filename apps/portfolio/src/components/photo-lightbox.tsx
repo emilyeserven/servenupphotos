@@ -3,13 +3,14 @@ import { ChevronLeftIcon, ChevronRightIcon, EyeOffIcon, XIcon } from "lucide-rea
 import { Dialog } from "radix-ui";
 import { type KeyboardEvent, type ReactNode, useRef, useState } from "react";
 import { CopyPhotoLinkButton } from "#components/copy-photo-link-button";
-import { LikeBurst, LikeButton } from "#components/like-button";
 import { PhotoComment } from "#components/photo-comment";
 import { PhotoLocation } from "#components/photo-location";
+import { PhotoPop } from "#components/photo-pop";
 import { RawVsEditedLink } from "#components/raw-vs-edited-link";
 import { Slot } from "#components/slot";
 import { viewOnMapLink } from "#components/view-on-map-link";
-import { like, unlike } from "#utils/likes";
+import { pluginDoubleTap, pluginViewerKeys } from "#utils/photo-viewer-actions";
+import type { PhotoViewerPop } from "#utils/photo-viewer-extension";
 import { isForSomethingElse } from "#utils/use-arrow-keys";
 import { useSwipe } from "#utils/use-swipe";
 import { useTaps } from "#utils/use-taps";
@@ -53,7 +54,7 @@ export function PhotoLightbox({
   const opener = useRef<HTMLElement | null>(null);
   const content = useRef<HTMLDivElement>(null);
   const steps = useSteps(photos, photo, onShow);
-  const burst = useLikeBurst();
+  const burst = usePhotoPop();
   // Set when the details and buttons are hidden, leaving only the photo, as large as the window.
   const [bare, setBare] = useState(false);
   function toggleBare() {
@@ -83,7 +84,7 @@ export function PhotoLightbox({
           onKeyDown={(event) =>
             runKey(event, {
               ...steps.keys,
-              ...pickKeys(photo, burst.pop),
+              ...pluginViewerKeys(photo, burst.pop),
               h: toggleBare,
               H: toggleBare,
             })
@@ -107,26 +108,6 @@ export function PhotoLightbox({
 }
 
 /**
- * Lightroom's pick keys: Z likes the photo and X unlikes it, each popping a heart (or a crossed out
- * one) over the photo, so it shows even while the details are hidden.
- */
-function pickKeys(
-  photo: ImagePhoto | null,
-  pop: (kind: BurstKind) => void,
-): Record<string, () => void> {
-  if (!photo) return {};
-  const pick = () => {
-    like(photo.id);
-    pop("like");
-  };
-  const unpick = () => {
-    unlike(photo.id);
-    pop("unlike");
-  };
-  return { z: pick, Z: pick, x: unpick, X: unpick };
-}
-
-/**
  * Runs the step for the key pressed, if there is one, instead of what the key would do. A press
  * with Ctrl, Alt or Cmd held, or while typing in a field, is left alone.
  */
@@ -142,8 +123,8 @@ interface LightboxBodyProps {
   steps: Steps;
   /** Set when only the photo is shown, without the details and buttons. */
   bare: boolean;
-  /** The heart popping over the photo after it's liked or unliked. */
-  burst: LikeBurstState;
+  /** The icon popping over the photo after a plugin's double tap or key, such as the Likes heart. */
+  burst: PhotoPopState;
   /** Hides the details and buttons from the hide button, or shows them again from a tap on the photo. */
   onToggleBare: () => void;
   /** Shows another photo, such as one from the More like this drawer, which is left out without it. */
@@ -183,12 +164,15 @@ function LightboxBody({ photo, steps, bare, burst, onToggleBare, onShow }: Light
 /**
  * The photo, with the previous and next buttons over its sides while it's hovered, or on its own,
  * filling the window, when bare. Swiping left or right on it moves to the next or previous photo,
- * and double tapping (or double clicking) it likes it. A single tap does nothing while the
- * details show, and shows them again when bare.
+ * and double tapping (or double clicking) it runs the plugins' double tap, such as a like. A single
+ * tap does nothing while the details show, and shows them again when bare.
  */
 function LightboxPhotoRow({ photo, steps, bare, burst, onToggleBare }: LightboxBodyProps) {
   const swipe = useSwipe((by) => (by < 0 ? steps.previous : steps.next)?.());
-  const onTap = useDoubleTapLike(photo.id, burst.pop, bare ? onToggleBare : undefined);
+  const onTap = useTaps({
+    onSingle: bare ? onToggleBare : undefined,
+    onDouble: pluginDoubleTap(photo, burst.pop),
+  });
   return (
     <div
       {...swipe}
@@ -205,11 +189,7 @@ function LightboxPhotoRow({ photo, steps, bare, burst, onToggleBare }: LightboxB
       >
         <LightboxImage key={photo.id} image={photo.image} alt={photo.alt}>
           {burst.shown && (
-            <LikeBurst
-              key={burst.shown.count}
-              unliked={burst.shown.kind === "unlike"}
-              onDone={burst.onDone}
-            />
+            <PhotoPop key={burst.shown.count} pop={burst.shown.pop} onDone={burst.onDone} />
           )}
           <StepButtons steps={steps} bare={bare} />
         </LightboxImage>
@@ -229,46 +209,25 @@ function StepButtons({ steps, bare }: { steps: Steps; bare: boolean }) {
   );
 }
 
-/** Whether the heart popping over the photo is for a like or an unlike. */
-type BurstKind = "like" | "unlike";
-
-/** The heart popping over the photo, and how to pop another or clear it once it has faded. */
-interface LikeBurstState {
-  /** The heart showing: a count that's new for each one, so each pops afresh, and its kind. */
-  shown: { count: number; kind: BurstKind } | null;
-  pop: (kind: BurstKind) => void;
+/** The icon popping over the photo, and how to pop another or clear it once it has faded. */
+interface PhotoPopState {
+  /** The icon showing: a count that's new for each one, so each pops afresh, and what it is. */
+  shown: { count: number; pop: PhotoViewerPop } | null;
+  pop: (pop: PhotoViewerPop) => void;
   onDone: () => void;
 }
 
-/** Keeps the heart that pops over the photo after a double tap, Z or X, null once it has faded. */
-function useLikeBurst(): LikeBurstState {
-  const [shown, setShown] = useState<LikeBurstState["shown"]>(null);
+/** Keeps the icon that pops over the photo after a plugin's double tap or key, null once it has faded. */
+function usePhotoPop(): PhotoPopState {
+  const [shown, setShown] = useState<PhotoPopState["shown"]>(null);
   return {
     shown,
-    pop: (kind) => setShown((last) => ({ count: (last?.count ?? 0) + 1, kind })),
+    pop: (pop) => setShown((last) => ({ count: (last?.count ?? 0) + 1, pop })),
     onDone: () => setShown(null),
   };
 }
 
-/**
- * The photo's tap handler: a double tap likes the photo and pops a heart over it, and a single tap
- * runs onSingle, if there is one, once it's clear it isn't a double tap.
- */
-function useDoubleTapLike(
-  id: number,
-  pop: (kind: BurstKind) => void,
-  onSingle: (() => void) | undefined,
-) {
-  return useTaps({
-    onSingle,
-    onDouble: () => {
-      like(id);
-      pop("like");
-    },
-  });
-}
-
-/** The photo's caption, where it is among the photos, and the related, link, like, hide and close buttons. */
+/** The photo's caption, where it is among the photos, and the plugins', link, hide and close buttons. */
 function LightboxHeader({
   photo,
   position,
@@ -289,7 +248,7 @@ function LightboxHeader({
         {related}
         <RawVsEditedLink photo={photo} />
         <CopyPhotoLinkButton id={photo.id} />
-        <LikeButton id={photo.id} />
+        <Slot id="photo-viewer.end-buttons" photo={photo} />
         <Button
           variant="ghost"
           size="icon"

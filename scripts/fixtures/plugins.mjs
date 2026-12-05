@@ -42,7 +42,7 @@ const LIKES = {
   id: "likes",
   name: "Likes",
   description:
-    "Imports the photos people liked on the portfolio's My Likes page, and finds the ones several of them liked.",
+    "Lets visitors like photos on the portfolio and list them on My Likes, imports the lists they send, and finds the photos several of them liked.",
   enabled: true,
 };
 
