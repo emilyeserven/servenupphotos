@@ -4,7 +4,7 @@ import { CopyPromptButton, PickBar, usePhotoPick } from "#components/bulk-taggin
 import { defaultBulkTagCount } from "#components/bulk-tagging/pick-count";
 import { PickedPhotos } from "#components/bulk-tagging/picked-photos";
 import { ErrorNote } from "#components/error-note";
-import { PasteAnswer } from "#components/paste-answer";
+import { PasteAnswer, type PromptToSend } from "#components/paste-answer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { usePastedAnswer } from "#hooks/use-pasted-answer";
 import {
@@ -51,14 +51,19 @@ function PickedAlbums({ pick }: { pick: AlbumPick }) {
   const paths = pick.photos.map((photo) => photo.path);
   const preview = useMutation(previewAlbumSuggestionsMutation);
   const pasted = usePastedAnswer((answer) => preview.mutateAsync({ paths, answer }));
+  const prompt = useAlbumPrompt(pick);
   return (
     <div className="flex flex-col gap-4">
       <p className="text-muted-foreground text-sm">
         {pick.withoutAlbum} of {pick.photoFiles} photos aren&apos;t in an album yet.
       </p>
       <PickedPhotos photos={pick.photos} />
-      <CopyAlbumPromptButton pick={pick} />
-      <PasteAnswer pasted={pasted} label="Review the albums" />
+      <CopyPromptButton
+        label={`Copy the album prompt for ${pick.photos.length} photos`}
+        disabled={prompt.disabled}
+        prompt={prompt.prompt}
+      />
+      <PasteAnswer pasted={pasted} label="Review the albums" send={prompt} />
       {pasted.answer && (
         <AlbumSuggestionReview key={pasted.reviews} preview={pasted.answer} pick={pick} />
       )}
@@ -66,8 +71,8 @@ function PickedAlbums({ pick }: { pick: AlbumPick }) {
   );
 }
 
-/** Copies the prompt for every picked photo, with the albums to reuse and the names that are taken. */
-function CopyAlbumPromptButton({ pick }: { pick: AlbumPick }) {
+/** The album prompt for every picked photo, with the albums to reuse and the names that are taken. */
+function useAlbumPrompt(pick: AlbumPick): PromptToSend {
   const organize = useQuery(organizeQuery);
   const places = useQuery(placesQuery);
   const combined = useCombinedData();
@@ -80,11 +85,5 @@ function CopyAlbumPromptButton({ pick }: { pick: AlbumPick }) {
           readEntries(places.data?.places),
         )
       : "";
-  return (
-    <CopyPromptButton
-      label={`Copy the album prompt for ${pick.photos.length} photos`}
-      disabled={!data}
-      prompt={prompt}
-    />
-  );
+  return { feature: "Album suggestions", prompt, disabled: !data };
 }

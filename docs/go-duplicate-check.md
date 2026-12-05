@@ -22,7 +22,7 @@ A group is named by its files, without line numbers, so moving the code around d
 
 Share the code instead of copying it:
 
-- A test stand-in for a host service goes in `apps/be-pipeline/plugin/plugintest`, as `plugintest.Data` does for `plugin.Data`.
+- A test stand-in for a host service goes in `apps/be-pipeline/plugin/plugintest`, as `plugintest.Data` does for `plugin.Data` and `plugintest.Settings` for `plugin.SettingsStore`. A secret saved in a plugin's settings is shown with `plugin.StatusOf`.
 - Other code a plugin and the host both need goes in `apps/be-pipeline/plugin`, the one package plugins import.
 
 Only when a pull request deliberately keeps a copy, run `node scripts/checks/go-dupes.mjs --update` and commit the changed baseline.

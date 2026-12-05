@@ -210,6 +210,9 @@ importers:
       '@servenup/graph-client-pipeline':
         specifier: workspace:*
         version: link:../../plugins/graph/client-pipeline
+      '@servenup/hermes-client-pipeline':
+        specifier: workspace:*
+        version: link:../../plugins/hermes/client-pipeline
       '@servenup/lightroom-albums-client-pipeline':
         specifier: workspace:*
         version: link:../../plugins/lightroom-albums/client-pipeline
@@ -674,6 +677,37 @@ importers:
       react:
         specifier: 'catalog:'
         version: 19.3.1
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.0
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  plugins/hermes/client-pipeline:
+    dependencies:
+      '@servenup/client-pipeline':
+        specifier: workspace:*
+        version: link:../../../apps/client-pipeline
+      '@servenup/shared':
+        specifier: workspace:*
+        version: link:../../../shared
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.106.1(@types/react@19.3.0)(react@19.3.1)
+      lucide-react:
+        specifier: 'catalog:'
+        version: 1.69.0(@types/react@19.3.0)(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      zustand:
+        specifier: 'catalog:'
+        version: 5.0.16(@types/react@19.3.0)(immer@11.1.21)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
     devDependencies:
       '@types/node':
         specifier: 'catalog:'

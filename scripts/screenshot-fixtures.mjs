@@ -17,6 +17,7 @@ import { captionsFixtures } from "./fixtures/captions.mjs";
 import { dataFixtures } from "./fixtures/data.mjs";
 import { gearPhotosFixtures } from "./fixtures/gear-photos.mjs";
 import { graphFixtures } from "./fixtures/graph.mjs";
+import { hermesFixtures } from "./fixtures/hermes.mjs";
 import { inflightFixtures } from "./fixtures/inflight.mjs";
 import { likesFixtures } from "./fixtures/likes.mjs";
 import { metainfoFixtures } from "./fixtures/metainfo.mjs";
@@ -56,6 +57,7 @@ export function defaultFixtures() {
     dataFixtures(),
     gearPhotosFixtures(),
     graphFixtures(),
+    hermesFixtures(),
     inflightFixtures(),
     likesFixtures(),
     metainfoFixtures(),

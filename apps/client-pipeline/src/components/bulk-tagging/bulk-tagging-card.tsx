@@ -7,7 +7,7 @@ import { PickedPhotos } from "#components/bulk-tagging/picked-photos";
 import { UntaggedCount } from "#components/bulk-tagging/untagged-count";
 import { ContactSheetsButton, usePickedContactSheets } from "#components/contact-sheets-button";
 import { ErrorNote } from "#components/error-note";
-import { PasteAnswer } from "#components/paste-answer";
+import { PasteAnswer, type PromptToSend } from "#components/paste-answer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { OptionCheckbox } from "#components/update-data-shared";
 import { usePastedAnswer } from "#hooks/use-pasted-answer";
@@ -73,40 +73,42 @@ function PickedTagging({ pick }: { pick: BulkTagPick }) {
   const paths = pick.photos.map((photo) => photo.path);
   const preview = useMutation(previewBulkTagsMutation);
   const pasted = usePastedAnswer((answer) => preview.mutateAsync({ paths, answer }));
+  const prompt = useTagPrompt(pick);
   return (
     <div className="flex flex-col gap-4">
       <PickedPhotos photos={pick.photos} />
-      <CopyTagPromptButton pick={pick} />
-      <PasteAnswer pasted={pasted} label="Review the tags" />
+      <ContactSheetsButton state={prompt.contact} />
+      <CopyPromptButton
+        label={`Copy the tag prompt for ${pick.photos.length} photos`}
+        disabled={prompt.disabled}
+        prompt={prompt.prompt}
+      />
+      <PasteAnswer pasted={pasted} label="Review the tags" send={prompt} />
       {pasted.answer && <BulkTagReview key={pasted.reviews} preview={pasted.answer} pick={pick} />}
     </div>
   );
 }
 
-/** Copies the prompt for every picked photo, with the tags to reuse and the names to leave out. */
-function CopyTagPromptButton({ pick }: { pick: BulkTagPick }) {
+/** The tag prompt for every picked photo, with the tags to reuse and the names to leave out. */
+function useTagPrompt(pick: BulkTagPick) {
   const organize = useQuery(organizeQuery);
   const places = useQuery(placesQuery);
   const combined = useCombinedData();
   const data = organize.data;
   const contact = usePickedContactSheets(pick.photos);
-  return (
-    <>
-      <ContactSheetsButton state={contact} />
-      <CopyPromptButton
-        label={`Copy the tag prompt for ${pick.photos.length} photos`}
-        disabled={!data || contact.pending}
-        prompt={() =>
-          data
-            ? bulkTagPrompt(
-                pick.photos,
-                { ...data, metaGroups: metaGroups(combined.data) },
-                readEntries(places.data?.places),
-                contact.sheets,
-              )
-            : ""
-        }
-      />
-    </>
-  );
+  const prompt = () =>
+    data
+      ? bulkTagPrompt(
+          pick.photos,
+          { ...data, metaGroups: metaGroups(combined.data) },
+          readEntries(places.data?.places),
+          contact.sheets,
+        )
+      : "";
+  return {
+    feature: "Bulk tagging",
+    prompt,
+    disabled: !data || contact.pending,
+    contact,
+  } satisfies PromptToSend & { contact: unknown };
 }

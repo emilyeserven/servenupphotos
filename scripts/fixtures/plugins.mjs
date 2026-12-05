@@ -28,6 +28,15 @@ const GRAPH = {
   enabled: true,
 };
 
+/** The Hermes plugin, switched on, as GET /api/plugins lists it. */
+const HERMES = {
+  id: "hermes",
+  name: "Hermes",
+  description:
+    "Sends the pipeline's prompts to Hermes Agent and puts its answer in the answer box, with the model you pick.",
+  enabled: true,
+};
+
 /** The Likes plugin, switched on, as GET /api/plugins lists it. */
 const LIKES = {
   id: "likes",
@@ -89,6 +98,7 @@ export function pluginsFixtures() {
         BIO,
         GEAR_PHOTOS,
         GRAPH,
+        HERMES,
         LIGHTROOM_ALBUMS,
         LIKES,
         PHOTO_SETS,
@@ -99,6 +109,7 @@ export function pluginsFixtures() {
     },
     "PUT /api/plugins/bio": ({ body }) => ({ ...BIO, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/graph": ({ body }) => ({ ...GRAPH, enabled: Boolean(body?.enabled) }),
+    "PUT /api/plugins/hermes": ({ body }) => ({ ...HERMES, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/post-to-instagram": ({ body }) => ({
       ...POST_TO_INSTAGRAM,
       enabled: Boolean(body?.enabled),
