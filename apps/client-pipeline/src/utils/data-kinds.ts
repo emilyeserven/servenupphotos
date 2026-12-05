@@ -20,7 +20,7 @@ const COMBINED_KINDS = [
   "timeline",
   "likes",
   "triplines",
-  "graphs",
+  "graph",
   "gearphotos",
   "notstored",
   "photobooks",
@@ -71,7 +71,7 @@ export const KIND_INFO: Record<CombinedKind, KindInfo> = {
   timeline: { file: "TIMELINE.json", heading: "Trips", pending: "Trip" },
   likes: { file: "LIKES.json", heading: "User likes", pending: "user likes list" },
   triplines: { file: "TRIPLINES.json", heading: "Trip lines", pending: "trip line" },
-  graphs: { file: "GRAPHS.json", heading: "Graph presets", pending: "graph preset" },
+  graph: { file: "GRAPH.json", heading: "Graph presets", pending: "graph preset" },
   gearphotos: {
     file: "GEARPHOTOS.json",
     folder: "gear-photos",

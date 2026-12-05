@@ -115,8 +115,6 @@ type InFlightResult struct {
 	Timeline      InFlightGroups `json:"timeline"`
 	// TripLines are the trip line files in the pull request.
 	TripLines InFlightGroups `json:"triplines"`
-	// Graphs are the graph preset files in the pull request.
-	Graphs InFlightGroups `json:"graphs"`
 	// NotStored are the Not Stored post files in the pull request.
 	NotStored InFlightGroups `json:"notstored"`
 	// PhotoBooks are the photo book files in the pull request.

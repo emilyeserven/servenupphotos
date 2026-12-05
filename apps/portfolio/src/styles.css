@@ -1,8 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "@fontsource-variable/manrope";
-/* shared/ sits outside this app, so Tailwind is pointed at it to find its classes. */
+/* shared/ and the plugins sit outside this app, so Tailwind is pointed at them to find their classes. */
 @source "../../../shared";
+@source "../../../plugins";
 @import "../../../shared/utils/page-fade.css";
 
 @custom-variant dark (&:is(.dark *));

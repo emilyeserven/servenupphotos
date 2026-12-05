@@ -19,6 +19,15 @@ const GEAR_PHOTOS = {
   enabled: true,
 };
 
+/** The Graph plugin, switched on, as GET /api/plugins lists it. */
+const GRAPH = {
+  id: "graph",
+  name: "Graph",
+  description:
+    "Adds the portfolio's Graph page, where visitors graph your photos' counts, and the Graph Presets page for its ready-made graphs.",
+  enabled: true,
+};
+
 /** The Likes plugin, switched on, as GET /api/plugins lists it. */
 const LIKES = {
   id: "likes",
@@ -67,9 +76,19 @@ const LIGHTROOM_ALBUMS = {
 export function pluginsFixtures() {
   return {
     "GET /api/plugins": {
-      plugins: [BIO, GEAR_PHOTOS, LIGHTROOM_ALBUMS, LIKES, PHOTO_SETS, POST_TO_INSTAGRAM, PRINTING],
+      plugins: [
+        BIO,
+        GEAR_PHOTOS,
+        GRAPH,
+        LIGHTROOM_ALBUMS,
+        LIKES,
+        PHOTO_SETS,
+        POST_TO_INSTAGRAM,
+        PRINTING,
+      ],
     },
     "PUT /api/plugins/bio": ({ body }) => ({ ...BIO, enabled: Boolean(body?.enabled) }),
+    "PUT /api/plugins/graph": ({ body }) => ({ ...GRAPH, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/post-to-instagram": ({ body }) => ({
       ...POST_TO_INSTAGRAM,
       enabled: Boolean(body?.enabled),
