@@ -120,11 +120,24 @@ type Skill struct {
 	Name string `json:"name"`
 }
 
-// skills lists the skills Hermes can load.
+// skills lists the skills Hermes can load. Hermes answers OpenAI's list shape,
+// {"object": "list", "data": [...]}; a bare array, as its docs show, works too.
 func (c conn) skills(ctx context.Context) ([]Skill, error) {
-	var out []Skill
-	err := c.call(ctx, http.MethodGet, "/v1/skills", nil, &out)
-	return out, err
+	var raw json.RawMessage
+	if err := c.call(ctx, http.MethodGet, "/v1/skills", nil, &raw); err != nil {
+		return nil, err
+	}
+	var list struct {
+		Data []Skill `json:"data"`
+	}
+	if json.Unmarshal(raw, &list) == nil {
+		return list.Data, nil
+	}
+	var bare []Skill
+	if json.Unmarshal(raw, &bare) == nil {
+		return bare, nil
+	}
+	return nil, &Error{Message: "Hermes's skills list wasn't in the shape the pipeline reads."}
 }
 
 // modelOptions is the part of Hermes's GET /api/model/options that the model picker reads: the
