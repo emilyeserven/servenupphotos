@@ -42,6 +42,16 @@ func init() {
 			return bio, len(bio.Photos) != n
 		},
 	}}})
+	plugin.Register(plugin.Plugin{ID: "compare", DataKinds: []plugin.DataKind{{
+		Key: "compare", Name: "compare mark", Folder: "compare", AllFile: "COMPARE.json",
+		HidesPhoto: func(entry json.RawMessage) int {
+			var mark testCompareMark
+			if json.Unmarshal(entry, &mark) != nil || mark.Unselected == nil {
+				return 0
+			}
+			return mark.ID
+		},
+	}}})
 	plugin.Register(plugin.Plugin{ID: "gear-photos", DataKinds: []plugin.DataKind{{
 		Key: "gearphotos", Name: "gear picture", Folder: "gear-photos", AllFile: "GEARPHOTOS.json",
 	}}})
@@ -57,6 +67,13 @@ func init() {
 			return likes, len(likes.Photos) != n
 		},
 	}}})
+}
+
+// testCompareMark is a stand-in for the Compare plugin's files: one photo's
+// compare group mark, whose Unselected hides the photo from the portfolio.
+type testCompareMark struct {
+	ID         int             `json:"id"`
+	Unselected json.RawMessage `json:"unselected"`
 }
 
 // testLikes is the second test plugin's kind: a stand-in for the Likes

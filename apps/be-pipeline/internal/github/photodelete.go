@@ -11,13 +11,6 @@ import (
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
-// unselectedKey is a photo file's Unselected Photos mark, and winnersKey the
-// IDs of the photos chosen over it inside that mark.
-const (
-	unselectedKey = "unselected"
-	winnersKey    = "winners"
-)
-
 // DeletedPhoto says what deleting a photo saved, in the pending changes for
 // the next Commit, and which images it named, so they can be deleted from R2.
 type DeletedPhoto struct {
@@ -31,10 +24,9 @@ type DeletedPhoto struct {
 // DeletePhoto deletes the photo JSON file at file, which may be new in the
 // photo data pull request or already in the portfolio, and takes the photo out
 // of everything that points at it, all as one save in the pending changes:
-// albums' photo order, covers and layout, other photos' Unselected Photos
-// winners, viewer likes, photo book pages, trip lines and plugins' data files
-// that name it (such as the bio). Its images
-// in R2 are left for the caller to delete. Nothing is saved when the file
+// albums' photo order, covers and layout, photo book pages, trip lines and
+// plugins' data files that name it (such as the bio, viewer likes and compare
+// marks). Its images in R2 are left for the caller to delete. Nothing is saved when the file
 // can't be read or one of the files pointing at it can't be changed.
 func (c *Client) DeletePhoto(ctx context.Context, gh settings.GitHub, file string) (DeletedPhoto, error) {
 	if perr := setUp(gh); perr != nil {
@@ -90,11 +82,7 @@ func photoReferences(scan baseURLScan, file string, content []byte) ([]ScanChang
 	if perr != nil {
 		return nil, perr
 	}
-	winners, perr := winnersWithoutPhoto(scan, file, id)
-	if perr != nil {
-		return nil, perr
-	}
-	return slices.Concat(albums, winners, paths, entriesWithoutPhotoID(scan.w, id)), nil
+	return slices.Concat(albums, paths, entriesWithoutPhotoID(scan.w, id)), nil
 }
 
 // albumsWithoutPhoto is each album file the next Commit will have with the
@@ -109,48 +97,6 @@ func albumsWithoutPhoto(w *workspace, id int) ([]ScanChange, *PublishError) {
 		edits = append(edits, albumWithout(album, gone)...)
 	}
 	return albumChanges(w, edits)
-}
-
-// winnersWithoutPhoto is each other readable photo file in scan whose
-// Unselected Photos mark names the photo with id as a winner, with it taken
-// out of the winners. Every other byte of the file stays as it was.
-func winnersWithoutPhoto(scan baseURLScan, file string, id int) ([]ScanChange, *PublishError) {
-	var changes []ScanChange
-	for _, f := range scan.files {
-		if f.path == file || f.err != "" {
-			continue
-		}
-		after, changed, err := withoutWinner(f.content, id)
-		if err != nil {
-			return nil, publishErr(http.StatusConflict, "%s: %s, so the photo wasn't deleted.", f.path, err)
-		}
-		if changed {
-			changes = append(changes, ScanChange{Path: f.path, Before: f.content, After: after})
-		}
-	}
-	return changes, nil
-}
-
-// withoutWinner is content with id taken out of its "unselected" mark's
-// "winners", and whether it was there.
-func withoutWinner(content []byte, id int) ([]byte, bool, error) {
-	var photo struct {
-		Unselected json.RawMessage `json:"unselected"`
-	}
-	_ = json.Unmarshal(content, &photo)
-	var mark struct {
-		Winners []int `json:"winners"`
-	}
-	if json.Unmarshal(photo.Unselected, &mark) != nil || !slices.Contains(mark.Winners, id) {
-		return content, false, nil
-	}
-	winners, _ := json.Marshal(withoutPhotos(mark.Winners, map[int]bool{id: true}))
-	unselected, err := setTopLevelList(photo.Unselected, winnersKey, winners)
-	if err != nil {
-		return nil, false, err
-	}
-	after, err := setTopLevelList(content, unselectedKey, unselected)
-	return after, err == nil, err
 }
 
 // uneditedOriginalKey is the R2 key of content's unedited original ("original" →

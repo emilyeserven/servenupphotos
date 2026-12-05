@@ -192,12 +192,11 @@ type PublishResult struct {
 	// Data is the JSON saved, so pages can show it before Commit rebuilds the
 	// combined lists with it.
 	Data json.RawMessage `json:"data"`
-	// NearDuplicates is the compare group the photo was put in with the
-	// photos it looks nearly the same as; nil when there are none.
-	NearDuplicates *NearDuplicates `json:"nearDuplicates,omitempty"`
-	// Changes are the other photo files the save changed, putting them in
-	// that compare group.
-	Changes []ScanChange `json:"changes"`
+	// Plugins is what each switched-on plugin's PhotoSaved returned for the
+	// photo, by plugin ID, such as the compare group the Compare plugin put
+	// it in with the photos it looks like; left out when none returned
+	// anything.
+	Plugins map[string]any `json:"plugins,omitempty"`
 }
 
 // PublishError is a failed publish, with a message fit to show and the HTTP
@@ -275,30 +274,18 @@ func (c *Client) Publish(ctx context.Context, gh settings.GitHub, photo Photo) (
 	if err != nil {
 		return PublishResult{}, publishErr(http.StatusInternalServerError, "Couldn't encode the photo data.")
 	}
-	content, others, near, perr := w.withNearDuplicates(folder, path, w.stampAdded(append(content, '\n'), c.now()))
-	if perr != nil {
-		return PublishResult{}, perr
-	}
-	result, err := c.saveNewFile(w, path, content, others)
-	result.NearDuplicates = near
-	return result, err
+	return c.saveNewFile(w, path, w.stampAdded(append(content, '\n'), c.now()))
 }
 
-// saveNewFile saves content as path, a new file, in the pending changes,
-// with the other changes. It fails when path is already on the base branch,
-// the pull request's branch or in the pending changes.
-func (c *Client) saveNewFile(w *workspace, path string, content []byte, others ...[]ScanChange) (PublishResult, error) {
+// saveNewFile saves content as path, a new file, in the pending changes. It
+// fails when path is already on the base branch, the pull request's branch or
+// in the pending changes.
+func (c *Client) saveNewFile(w *workspace, path string, content []byte) (PublishResult, error) {
 	if perr := w.ensureAbsent(path); perr != nil {
 		return PublishResult{}, perr
 	}
 	files := map[string][]byte{path: content}
-	result := PublishResult{Path: path, Data: json.RawMessage(content), Changes: []ScanChange{}}
-	for _, changes := range others {
-		for _, ch := range changes {
-			files[ch.Path] = ch.After
-			result.Changes = append(result.Changes, ch)
-		}
-	}
+	result := PublishResult{Path: path, Data: json.RawMessage(content)}
 	if perr := c.save(w, files); perr != nil {
 		return PublishResult{}, perr
 	}

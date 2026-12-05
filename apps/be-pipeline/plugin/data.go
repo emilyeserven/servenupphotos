@@ -51,6 +51,13 @@ type DataKind struct {
 	// and is checked in the same step as the removal. May be nil when any
 	// file may be removed.
 	InUse func(id string, others []json.RawMessage) string
+	// HidesPhoto is the ID of the photo one of the kind's files keeps off
+	// the portfolio, or 0 when it keeps none, such as a photo that lost in a
+	// compare group, whose images may be gone from R2. Commit leaves every
+	// photo a file hides out of ALLPHOTOS.json whether the plugin is on or
+	// not, since switching it off leaves its files as they are. It's given
+	// the file as JSON. May be nil when the kind hides no photo.
+	HidesPhoto func(entry json.RawMessage) int
 }
 
 // DeletedPhoto is a photo being deleted, as a DataKind's files may name it.

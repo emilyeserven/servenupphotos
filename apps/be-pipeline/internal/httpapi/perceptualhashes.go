@@ -14,9 +14,9 @@ import (
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 )
 
-// nearDuplicatesTimeout bounds finding near duplicates, which may download
-// the Small version of every photo without a perceptual hash from R2.
-const nearDuplicatesTimeout = 5 * time.Minute
+// perceptualHashesTimeout bounds giving every photo a perceptual hash, which
+// may download the Small version of every photo without one from R2.
+const perceptualHashesTimeout = 5 * time.Minute
 
 // publishHashTimeout bounds reading a photo's perceptual hash before a
 // publish, which downloads its Small version from R2 when the offline copy
@@ -72,7 +72,8 @@ func hashFile(path string) (string, error) {
 
 // photoHash reads the perceptual hash of the Small version at small, or nil
 // when there's none or it can't be read, so the photo is saved without one
-// and isn't checked for near duplicates; Find near duplicates adds it later.
+// and isn't checked for near duplicates; Find near duplicates adds it later
+// (handleFillPerceptualHashes).
 func photoHash(ctx context.Context, read github.HashReader, small *string) *string {
 	if small == nil || *small == "" {
 		return nil
@@ -87,11 +88,11 @@ func photoHash(ctx context.Context, read github.HashReader, small *string) *stri
 	return &h
 }
 
-// handleFindNearDuplicates gives every photo without a perceptual hash one
-// and puts each set of photos that look nearly the same in a compare group,
-// as changes waiting for Commit.
-func handleFindNearDuplicates(store *settings.Store, gh *github.Client, read github.HashReader) http.HandlerFunc {
-	return withGitHub(store, nearDuplicatesTimeout, "Couldn't look for near duplicates.", func(ctx context.Context, _ *http.Request, cfg settings.GitHub) (any, error) {
-		return gh.FindNearDuplicates(ctx, cfg, read)
+// handleFillPerceptualHashes gives every photo without a perceptual hash one,
+// as changes waiting for Commit, which the Compare plugin's Find near
+// duplicates asks for before it compares them.
+func handleFillPerceptualHashes(store *settings.Store, gh *github.Client, read github.HashReader) http.HandlerFunc {
+	return withGitHub(store, perceptualHashesTimeout, "Couldn't read the photos' perceptual hashes.", func(ctx context.Context, _ *http.Request, cfg settings.GitHub) (any, error) {
+		return gh.FillPerceptualHashes(ctx, cfg, read)
 	})
 }

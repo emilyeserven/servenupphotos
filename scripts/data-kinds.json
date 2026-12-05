@@ -17,6 +17,7 @@
   { "folder": "booklayouts", "all": "BOOKLAYOUTS.json" },
   { "folder": "plugins", "all": "PLUGINS.json" },
   { "folder": "bio", "all": "ALLBIO.json", "plugin": "bio" },
+  { "folder": "compare", "all": "COMPARE.json", "plugin": "compare" },
   { "folder": "gear-photos", "all": "GEARPHOTOS.json", "plugin": "gear-photos" },
   { "folder": "graph", "all": "GRAPH.json", "plugin": "graph" },
   { "folder": "likes", "all": "LIKES.json", "plugin": "likes" },

@@ -113,6 +113,9 @@ func TestBaseURLPair(t *testing.T) {
 type baseURLRepo struct {
 	pull  bool
 	files map[string]string // name → content
+	// other is files outside the photos folder, by path under the data
+	// folder, such as "compare/9.json".
+	other map[string]string
 	f     *fakeGitHub
 	c     *Client
 }
@@ -127,6 +130,9 @@ func (r *baseURLRepo) start(t *testing.T) *Client {
 	}
 	for name, content := range r.files {
 		files[photosDir+name] = content
+	}
+	for name, content := range r.other {
+		files[dataRoot+"/"+name] = content
 	}
 	if r.pull {
 		r.f.openPull(prBranch, files)

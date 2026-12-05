@@ -11,8 +11,8 @@ import (
 
 	"github.com/gen2brain/webp"
 
-	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/phash"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
 // writeWebp saves a small striped WEBP in dir and returns its path.
@@ -49,7 +49,7 @@ func TestHashReaderReadsTheSmallVersionOnce(t *testing.T) {
 	if msg != "" {
 		t.Fatalf("read failed: %s", msg)
 	}
-	if _, ok := phash.Parse(first); !ok {
+	if _, ok := plugin.ParsePerceptualHash(first); !ok {
 		t.Errorf("hash = %q, want 16 hex digits", first)
 	}
 	again, _ := read(t.Context(), "https://cdn.example.com/photos/a-small.webp")

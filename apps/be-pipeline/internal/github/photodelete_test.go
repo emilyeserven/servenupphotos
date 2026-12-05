@@ -9,7 +9,7 @@ import (
 
 // deletePhotoRepo starts a fake repo whose photo data pull request has photo
 // 1 (a.json, with an unedited original), photos 2 and 3, and files that point
-// at photo 1: an album, photo 3's Unselected Photos winners, the bio, viewer
+// at photo 1: an album, the bio, viewer
 // likes, a photo book and a trip line.
 func deletePhotoRepo(t *testing.T) (*fakeGitHub, *Client) {
 	t.Helper()
@@ -19,7 +19,7 @@ func deletePhotoRepo(t *testing.T) (*fakeGitHub, *Client) {
 		photosDir + "a.json": "{\n  \"id\": 1,\n  \"file\": \"a.jpg\",\n  \"images\": { \"key\": \"photos/x-a.jpg\" },\n" +
 			"  \"original\": { \"images\": { \"key\": \"photos/x-a-original.jpg\" } }\n}\n",
 		photosDir + "b.json": "{\n  \"id\": 2\n}\n",
-		photosDir + "c.json": "{\n  \"id\": 3,\n  \"unselected\": { \"reason\": \"soft\", \"winners\": [1, 2], \"group\": \"g\" }\n}\n",
+		photosDir + "c.json": "{\n  \"id\": 3\n}\n",
 		dataRoot + "/albums/korea.json": "{\n  \"id\": \"korea\",\n  \"name\": \"Korea\",\n  \"parent\": null,\n" +
 			"  \"photoOrder\": [2, 1],\n  \"covers\": [1],\n  \"layout\": [{\"textAbove\":\"\",\"photos\":[1],\"textBelow\":\"\"}]\n}\n",
 		dataRoot + "/bio/bio.json":   "{\n  \"id\": \"bio\",\n  \"text\": \"\",\n  \"photos\": [{ \"photo\": \"" + photosDir + "a.json\" }, { \"photo\": \"" + photosDir + "b.json\" }]\n}\n",
@@ -44,8 +44,8 @@ func TestDeletePhoto(t *testing.T) {
 	if got.ImageKey != "photos/x-a.jpg" || got.OriginalKey != "photos/x-a-original.jpg" || got.PhotoName != "a.jpg" {
 		t.Errorf("DeletePhoto() = %+v, want its image and original keys", got)
 	}
-	if len(got.Changes) != 7 {
-		t.Errorf("DeletePhoto() changed %d files, want 7: %+v", len(got.Changes), got.Changes)
+	if len(got.Changes) != 6 {
+		t.Errorf("DeletePhoto() changed %d files, want 6: %+v", len(got.Changes), got.Changes)
 	}
 	if w := f.writes(); len(w) != 0 {
 		t.Errorf("DeletePhoto() wrote to GitHub: %v", w)
@@ -57,7 +57,6 @@ func TestDeletePhoto(t *testing.T) {
 		t.Error("b.json changed, want it left as it was")
 	}
 	want := map[string][]string{
-		photosDir + "c.json":                    {`"winners": [2]`, `"reason": "soft"`},
 		dataRoot + "/albums/korea.json":         {`"photoOrder": [2]`, `"covers": []`, `"layout": []`},
 		dataRoot + "/bio/bio.json":              {photosDir + "b.json"},
 		dataRoot + "/likes/sam.json":            {`"photos": [2]`},

@@ -12,6 +12,7 @@ package plugin
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"log/slog"
 	"net/http"
@@ -51,6 +52,14 @@ type Plugin struct {
 	// DataKinds are the kinds of photo data file the plugin keeps, which
 	// Commit combines like the host's own (see DataKind). May be nil.
 	DataKinds []DataKind
+	// PhotoSaved runs after a new photo's file is saved on the Photo page or
+	// in Bulk Upload, while the plugin is on, given the file as saved, such
+	// as to put it in a compare group with the photos it looks like. What it
+	// returns goes in the save's answer under "plugins" → <ID>, for the
+	// plugin's own part of the page to show; nil leaves it out. An error is
+	// logged and leaves it out too, since the photo is saved already. May be
+	// nil.
+	PhotoSaved func(ctx context.Context, s Services, photo json.RawMessage) (any, error)
 }
 
 // Services is what the be-pipeline hands each plugin.
