@@ -3,12 +3,6 @@ import { pathToFileURL } from "node:url";
 import type { StorybookConfig } from "@storybook/react-vite";
 
 /**
- * The pipeline's Storybook: the stories of the pipeline's components, of every plugin's
- * client-pipeline part, and of the shared components (`shared/` and each plugin's `shared` part),
- * drawn with the pipeline's styles. It builds with the pipeline's own `vite.config.ts`
- * (docs/storybook.md).
- */
-/**
  * The Vite plugin that answers the stories' /api requests from `pnpm shot`'s sample answers. It's
  * loaded by path because scripts/ isn't a package this one can import by name.
  */
@@ -18,6 +12,12 @@ async function apiPlugin() {
   return storybookApi();
 }
 
+/**
+ * The pipeline's Storybook: the stories of the pipeline's components, of every plugin's
+ * client-pipeline part, and of the shared components (`shared/` and each plugin's `shared` part),
+ * drawn with the pipeline's styles. It builds with the pipeline's own `vite.config.ts`
+ * (docs/storybook.md).
+ */
 const config: StorybookConfig = {
   framework: "@storybook/react-vite",
   core: { disableTelemetry: true },
