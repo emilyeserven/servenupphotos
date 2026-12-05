@@ -42,20 +42,28 @@ func readFieldRules(w *workspace, on PluginOn) FieldRules {
 			out.frozen = true
 			continue
 		}
-		files := map[string][]json.RawMessage{}
-		for _, k := range p.DataKinds {
-			for _, e := range w.entries(PluginEntryKind(k)) {
-				if e.Error == "" {
-					files[k.Folder] = append(files[k.Folder], e.Data)
-					out.files++
-				}
-			}
-		}
+		files, n := pluginFiles(w, p)
+		out.files += n
 		if rules := p.FieldRules(files); rules != nil {
 			out.rules = append(out.rules, rules)
 		}
 	}
 	return out
+}
+
+// pluginFiles is every readable file of p's data kinds in w, by folder, and
+// how many there are.
+func pluginFiles(w *workspace, p plugin.Plugin) (map[string][]json.RawMessage, int) {
+	files, n := map[string][]json.RawMessage{}, 0
+	for _, k := range p.DataKinds {
+		for _, e := range w.entries(PluginEntryKind(k)) {
+			if e.Error == "" {
+				files[k.Folder] = append(files[k.Folder], e.Data)
+				n++
+			}
+		}
+	}
+	return files, n
 }
 
 // ApplyFieldRules is s with the field rules made over its EXIF values, as a
