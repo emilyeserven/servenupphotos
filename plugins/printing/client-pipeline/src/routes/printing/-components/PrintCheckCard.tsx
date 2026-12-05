@@ -21,7 +21,7 @@ import { type CombinedPhoto, photoImage } from "@servenup/client-pipeline/src/ut
 import { offlineImageUrl } from "@servenup/client-pipeline/src/utils/offline-thumbnails";
 import { cn } from "@servenup/client-pipeline/src/utils/utils";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
-import { PRINT_DPI } from "@servenup/shared/utils/photo-book-dpi";
+import { PRINT_DPI } from "@servenup/shared/utils/print-dpi";
 
 /**
  * How clear the photo will be printed at the chosen size: its pixels per inch with a rating, a

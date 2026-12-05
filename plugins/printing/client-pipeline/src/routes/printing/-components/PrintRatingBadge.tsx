@@ -2,7 +2,7 @@ import { printChoice } from "#stores/printing";
 import { checkPrint, type PrintCheck, type PrintRating, RATING_TEXT } from "#utils/print-quality";
 import type { CombinedPhoto } from "@servenup/client-pipeline/src/utils/group-photos";
 import { cn } from "@servenup/client-pipeline/src/utils/utils";
-import { photoPixels } from "@servenup/shared/utils/photo-book-dpi";
+import { photoPixels } from "@servenup/shared/utils/print-dpi";
 
 /** The colors of each rating's badge: green for excellent through red for poor. */
 const RATING_CLASS: Record<PrintRating, string> = {

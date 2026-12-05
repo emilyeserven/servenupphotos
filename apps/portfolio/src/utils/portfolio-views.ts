@@ -1,18 +1,17 @@
 import type { LucideIcon } from "lucide-react";
-import { BookImage, BookOpen, CalendarClock, Grid3x3, MapPin, Palette, Tags } from "lucide-react";
-import { publishedBookCount } from "virtual:published-book-count";
+import { BookImage, CalendarClock, Grid3x3, MapPin, Palette, Tags } from "lucide-react";
 import type { PluginView } from "#utils/plugin-manifest";
 import { portfolioPlugins } from "#utils/plugins.gen";
 
 export interface PortfolioView {
-  to: "/timeline" | "/map" | "/albums" | "/books" | "/tags" | "/grid" | "/color";
+  to: "/timeline" | "/map" | "/albums" | "/tags" | "/grid" | "/color";
   label: string;
   description: string;
   icon: LucideIcon;
   /** False for a view that's linked but not ready to visit yet. */
   enabled: boolean;
   /**
-   * True for a lesser view (Albums, Books, Tags): the site menu lists it in small text under the
+   * True for a lesser view (Albums, Tags): the site menu lists it in small text under the
    * big icon tiles, and the homepage leaves it out.
    */
   minor?: boolean;
@@ -57,14 +56,6 @@ const portfolioViews: PortfolioView[] = [
     minor: true,
   },
   {
-    to: "/books",
-    label: "Books",
-    description: "The photo books, leafed through cover to cover, two pages at a time.",
-    icon: BookOpen,
-    enabled: true,
-    minor: true,
-  },
-  {
     to: "/tags",
     label: "Tags",
     description: "Every tag with a few of its photos, each tag under its parent tag.",
@@ -76,11 +67,6 @@ const portfolioViews: PortfolioView[] = [
 
 /** The main views, shown as big icon tiles in the site menu and on the homepage. */
 export const mainViews = portfolioViews.filter((view) => !view.minor);
-
-/** Whether a view has anything to show: Books only once a book is on the portfolio. */
-function hasContent(view: PortfolioView): boolean {
-  return view.to !== "/books" || publishedBookCount > 0;
-}
 
 /** A plugin's page as the site menu lists it: a lesser view, which carries no filters to it. */
 export type MenuView = PortfolioView | (PluginView & { enabled: true; minor: true; plugin: true });
@@ -99,7 +85,7 @@ const pluginViews: MenuView[] = portfolioPlugins.flatMap((p) =>
 
 /** The lesser views, listed in small text under the site menu's tiles, with the plugins' pages after them. */
 export const minorViews: MenuView[] = [
-  ...portfolioViews.filter((view) => view.minor && hasContent(view)),
+  ...portfolioViews.filter((view) => view.minor),
   ...pluginViews,
 ];
 

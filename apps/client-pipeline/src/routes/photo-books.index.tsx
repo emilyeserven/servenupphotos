@@ -1,20 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { GitHubGate } from "#components/organize-page";
-import { Page } from "#components/page";
-import { PhotoBooksList } from "#components/photo-book/books-list";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+/** The old Photo Books page, `/photo-books`, opens it where the Photo Books plugin has it now. */
 export const Route = createFileRoute("/photo-books/")({
-  component: PhotoBooksRoute,
+  beforeLoad: () => {
+    throw redirect({ to: "/books", replace: true });
+  },
 });
-
-/** Every photo book, each a rough mockup of a book's pages, linking to its own page. */
-function PhotoBooksRoute() {
-  return (
-    <Page
-      title="Photo Books"
-      description="Rough mockups of photo books, to plan which photos and captions go on which page before laying a book out for real. Each book takes its photos from an album. Each book is one JSON file, combined into BOOKS.json."
-    >
-      <GitHubGate>{() => <PhotoBooksList />}</GitHubGate>
-    </Page>
-  );
-}
