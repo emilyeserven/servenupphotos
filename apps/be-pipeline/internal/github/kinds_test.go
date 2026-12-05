@@ -42,6 +42,10 @@ func init() {
 			return bio, len(bio.Photos) != n
 		},
 	}}})
+	plugin.Register(plugin.Plugin{ID: "books", DataKinds: []plugin.DataKind{
+		{Key: "photobooks", Name: "photo book", Folder: "books", AllFile: "BOOKS.json"},
+		{Key: "booklayouts", Name: "standard layouts file", Folder: "books-layouts", AllFile: "BOOKSLAYOUTS.json"},
+	}})
 	plugin.Register(plugin.Plugin{ID: "compare", DataKinds: []plugin.DataKind{{
 		Key: "compare", Name: "compare mark", Folder: "compare", AllFile: "COMPARE.json",
 		HidesPhoto: func(entry json.RawMessage) int {
@@ -67,6 +71,28 @@ func init() {
 			return likes, len(likes.Photos) != n
 		},
 	}}})
+	plugin.Register(plugin.Plugin{ID: "raw-vs-edited", DataKinds: []plugin.DataKind{{
+		Key: "rawvsedited", Name: "unedited original", Folder: "raw-vs-edited", AllFile: "RAWVSEDITED.json",
+		WithoutPhoto: func(entry json.RawMessage, photo plugin.DeletedPhoto) (any, bool) {
+			return nil, testOriginalOf(entry, photo) != ""
+		},
+		OriginalImage: testOriginalOf,
+	}}})
+}
+
+// testOriginalOf is the third test plugin's kind's original: a stand-in for the Raw vs Edited
+// plugin's files, one photo's unedited original by its ID, whose R2 key goes with the photo.
+func testOriginalOf(entry json.RawMessage, photo plugin.DeletedPhoto) string {
+	var original struct {
+		ID     int `json:"id"`
+		Images struct {
+			Key string `json:"key"`
+		} `json:"images"`
+	}
+	if json.Unmarshal(entry, &original) != nil || original.ID != photo.ID {
+		return ""
+	}
+	return original.Images.Key
 }
 
 // testCompareMark is a stand-in for the Compare plugin's files: one photo's

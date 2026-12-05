@@ -25,7 +25,7 @@ function readPhoto(root: string, file: string): unknown {
 
 /**
  * Gives the app `virtual:published-books`, the photo books in the combined list at file
- * (PHOTOBOOKS.json) set to **Show on portfolio**, each with the photo files its pages place, so the
+ * (BOOKS.json) set to **Show on portfolio**, each with the photo files its pages place, so the
  * books the pipeline keeps to itself never reach the portfolio, and `virtual:published-book-count`,
  * how many there are, so the site menu can leave out Books without loading them. root is the
  * repository's, which the books' photo paths start from. See docs/portfolio-books.md.

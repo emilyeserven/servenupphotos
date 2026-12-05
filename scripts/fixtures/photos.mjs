@@ -1,4 +1,5 @@
 // Sample answers for the routes in routes_photos.go.
+import { sampleOriginal } from "./raw-vs-edited.mjs";
 import {
   BASE_BRANCH,
   CDN,
@@ -45,7 +46,7 @@ const baseGear = readFolder("gear-photos", "GEARPHOTOS");
 
 const baseNotStored = readFolder("notstored", "NOTSTORED");
 
-const basePhotoBooks = readFolder("photobooks", "PHOTOBOOKS");
+const basePhotoBooks = readFolder("books", "BOOKS");
 
 const baseBio = readFolder("bio", "BIO");
 
@@ -54,6 +55,9 @@ const baseCompare = readFolder("compare", "COMPARE");
 const basePhotoSets = readFolder("photo-sets", "PHOTOSETS");
 
 const baseRelatedPhotos = readFolder("related-photos", "RELATEDPHOTOS");
+
+// No committed photo has an unedited original yet; the open pull request adds one.
+const headOriginals = [sampleOriginal];
 
 const headAlbums = [...baseAlbums, added.album];
 
@@ -122,6 +126,7 @@ function combinedFiles(
     bio,
     compare,
     photosets,
+    rawvsedited,
     relatedphotos,
   ],
   branch,
@@ -144,11 +149,12 @@ function combinedFiles(
     graph: combinedFile("graph", "GRAPH.json", graphs, branch),
     gearphotos: combinedFile("gear-photos", "GEARPHOTOS.json", gear, branch),
     notstored: combinedFile("notstored", "NOTSTORED.json", notstored, branch),
-    photobooks: combinedFile("photobooks", "PHOTOBOOKS.json", photobooks, branch),
-    booklayouts: combinedFile("booklayouts", "BOOKLAYOUTS.json", booklayouts, branch),
+    photobooks: combinedFile("books", "BOOKS.json", photobooks, branch),
+    booklayouts: combinedFile("books-layouts", "BOOKSLAYOUTS.json", booklayouts, branch),
     bio: combinedFile("bio", "ALLBIO.json", bio, branch),
     compare: combinedFile("compare", "COMPARE.json", compare, branch),
     photosets: combinedFile("photo-sets", "PHOTOSETS.json", photosets, branch),
+    rawvsedited: combinedFile("raw-vs-edited", "RAWVSEDITED.json", rawvsedited, branch),
     relatedphotos: combinedFile("related-photos", "RELATEDPHOTOS.json", relatedphotos, branch),
     // No plugin has been switched off, so the switches' combined list is empty.
     plugins: combinedFile("plugins", "PLUGINS.json", [], branch),
@@ -197,6 +203,7 @@ export function photosFixtures() {
           baseBio,
           baseCompare,
           basePhotoSets,
+          [],
           baseRelatedPhotos,
         ]),
         branch: BASE_BRANCH,
@@ -226,6 +233,7 @@ export function photosFixtures() {
             headBio,
             baseCompare,
             headPhotoSets,
+            headOriginals,
             baseRelatedPhotos,
           ],
           PULL_REQUEST.branch,

@@ -12,7 +12,7 @@ function PhotoBooksRoute() {
   return (
     <Page
       title="Photo Books"
-      description="Rough mockups of photo books, to plan which photos and captions go on which page before laying a book out for real. Each book takes its photos from an album. Each book is one JSON file, combined into PHOTOBOOKS.json."
+      description="Rough mockups of photo books, to plan which photos and captions go on which page before laying a book out for real. Each book takes its photos from an album. Each book is one JSON file, combined into BOOKS.json."
     >
       <GitHubGate>{() => <PhotoBooksList />}</GitHubGate>
     </Page>

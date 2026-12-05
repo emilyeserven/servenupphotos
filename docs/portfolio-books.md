@@ -4,7 +4,7 @@ The portfolio's Books page (`/books`, `apps/portfolio/src/routes/books.index.tsx
 
 ## Which books
 
-A book reaches the portfolio only once **Show on portfolio** is on and committed: the build reads `PHOTOBOOKS.json` and keeps the books whose file has `"portfolio": true` ([The book file](photo-book/the-file.md)), with the photo files their pages place, read from each slot's path without their pipeline-only fields (`published-books-plugin.ts`, `src/utils/published-book-files.ts`). Every other book, and every photo not on a shown book's pages, stays out of the site. The **Books** entry in the site menu shows only when at least one book is on the portfolio.
+A book reaches the portfolio only once **Show on portfolio** is on and committed: the build reads `BOOKS.json` and keeps the books whose file has `"portfolio": true` ([The book file](photo-book/the-file.md)), with the photo files their pages place, read from each slot's path without their pipeline-only fields (`published-books-plugin.ts`, `src/utils/published-book-files.ts`). Every other book, and every photo not on a shown book's pages, stays out of the site. The **Books** entry in the site menu shows only when at least one book is on the portfolio.
 
 > **Frontend analogy:** the plugin is a virtual module, like an `import.meta.glob` whose result is computed at build time: the app imports `virtual:published-books` as if it were a JSON file, but Vite writes it from the book list on each build, so nothing extra is committed.
 

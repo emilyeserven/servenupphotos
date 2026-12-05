@@ -133,7 +133,7 @@ const BODIES: Record<BuiltInLayout, (parts: PageParts) => ReactNode> = {
 };
 
 /** A photo page's photos and captions, laid out as its layout, built in or the book's own, says. */
-function PhotosBody(props: PageLayoutProps) {
+function PhotosBody(props: Omit<PageLayoutProps, "placesIndexFor" | "textBody">) {
   const { parts } = props;
   const custom = customPageLook(props.layouts, props.page, props.sides, props.side);
   if (custom) return <CustomBody parts={parts} look={custom} print={props.printOffsets === true} />;

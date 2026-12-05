@@ -13,14 +13,15 @@
   { "folder": "timeline", "all": "TIMELINE.json" },
   { "folder": "triplines", "all": "TRIPLINES.json" },
   { "folder": "notstored", "all": "NOTSTORED.json" },
-  { "folder": "photobooks", "all": "PHOTOBOOKS.json" },
-  { "folder": "booklayouts", "all": "BOOKLAYOUTS.json" },
   { "folder": "plugins", "all": "PLUGINS.json" },
   { "folder": "bio", "all": "ALLBIO.json", "plugin": "bio" },
+  { "folder": "books", "all": "BOOKS.json", "plugin": "books" },
+  { "folder": "books-layouts", "all": "BOOKSLAYOUTS.json", "plugin": "books" },
   { "folder": "compare", "all": "COMPARE.json", "plugin": "compare" },
   { "folder": "gear-photos", "all": "GEARPHOTOS.json", "plugin": "gear-photos" },
   { "folder": "graph", "all": "GRAPH.json", "plugin": "graph" },
   { "folder": "likes", "all": "LIKES.json", "plugin": "likes" },
   { "folder": "photo-sets", "all": "PHOTOSETS.json", "plugin": "photo-sets" },
+  { "folder": "raw-vs-edited", "all": "RAWVSEDITED.json", "plugin": "raw-vs-edited" },
   { "folder": "related-photos", "all": "RELATEDPHOTOS.json", "plugin": "related-photos" }
 ]

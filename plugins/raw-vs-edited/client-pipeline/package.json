@@ -1,0 +1,63 @@
+{
+  "name": "@servenup/raw-vs-edited-client-pipeline",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#components/*": {
+      "types": [
+        "./src/components/*.ts",
+        "./src/components/*.tsx",
+        "./src/components/*/index.ts",
+        "./src/components/*"
+      ],
+      "default": "./src/components/*"
+    },
+    "#hooks/*": {
+      "types": [
+        "./src/hooks/*.ts",
+        "./src/hooks/*.tsx",
+        "./src/hooks/*/index.ts",
+        "./src/hooks/*"
+      ],
+      "default": "./src/hooks/*"
+    },
+    "#queries/*": {
+      "types": [
+        "./src/queries/*.ts",
+        "./src/queries/*.tsx",
+        "./src/queries/*/index.ts",
+        "./src/queries/*"
+      ],
+      "default": "./src/queries/*"
+    },
+    "#utils/*": {
+      "types": [
+        "./src/utils/*.ts",
+        "./src/utils/*.tsx",
+        "./src/utils/*/index.ts",
+        "./src/utils/*"
+      ],
+      "default": "./src/utils/*"
+    }
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --import ../../../scripts/test-aliases-register.mjs --test --test-reporter=dot \"src/utils/*.test.ts\""
+  },
+  "dependencies": {
+    "@servenup/client-pipeline": "workspace:*",
+    "@servenup/raw-vs-edited-shared": "workspace:*",
+    "@servenup/shared": "workspace:*",
+    "@tanstack/react-query": "catalog:",
+    "@tanstack/react-router": "catalog:",
+    "lucide-react": "catalog:",
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "typescript": "catalog:"
+  }
+}
