@@ -1,7 +1,9 @@
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { LensEditor } from "#components/custom-lenses/editor";
-import { SectionTitle } from "#components/section-title";
+import { GitHubGate } from "#components/organize-page";
+import { Page } from "#components/page";
+import { QueryResult } from "#components/query-result";
 import { Button } from "#components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { type CustomLens, customLenses } from "#queries/lenses";
@@ -14,27 +16,28 @@ import { cn } from "#utils/utils";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 /**
- * The Lenses tab's custom lenses: lenses the EXIF doesn't name well, such as manual ones, to pick on
- * the Photo page, listed on the left and the chosen one, or a new one, edited on the right.
+ * The Custom Lenses page: lenses the EXIF doesn't name well, such as manual ones, to pick on the
+ * Photo page, listed on the left and the chosen one, or a new one, edited on the right. Gear in the
+ * sidebar opens it.
  */
-export function CustomLensesSection() {
-  const { data } = useCombinedData();
-  if (!data) return null;
+export function CustomLensesPage() {
   return (
-    <section aria-label="Custom lenses" className="mt-6 flex flex-col gap-3">
-      <div>
-        <SectionTitle as="h2" size="lg">
-          Custom lenses
-        </SectionTitle>
-        <p className="text-muted-foreground text-sm">
-          Lenses the EXIF doesn&apos;t name well, such as manual lenses adapted to the camera. Pick
-          one on the Photo page and the photo gets its name as its lens, and its focal length and
-          aperture, so it shows up among the lens values above. Each is one JSON file, combined into
-          LENSES.json.
-        </p>
-      </div>
-      <LensChooser data={data} />
-    </section>
+    <Page
+      wide
+      title="Custom Lenses"
+      description="Lenses the EXIF doesn't name well, such as manual lenses adapted to the camera. Pick one on the Photo page and the photo gets its name as its lens, and its focal length and aperture. Each is one JSON file, combined into LENSES.json."
+    >
+      <GitHubGate>{() => <CustomLenses />}</GitHubGate>
+    </Page>
+  );
+}
+
+function CustomLenses() {
+  const combined = useCombinedData();
+  return (
+    <QueryResult query={combined} pendingLabel="Reading the photos and custom lenses…">
+      {(data) => <LensChooser data={data} />}
+    </QueryResult>
   );
 }
 

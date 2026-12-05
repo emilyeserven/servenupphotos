@@ -4,7 +4,9 @@ import type { SlotId } from "#constants/slots.gen";
 import type { CombinedData } from "#queries/photos";
 import type { FieldRule } from "#utils/field-rules";
 import type { PropsOf } from "#utils/slot-props";
+import type { TakenName } from "#utils/taken-names";
 import type { Liker } from "@servenup/shared/utils/liked-by";
+import type { MetaGroup } from "@servenup/shared/utils/metadata-groups";
 
 /**
  * What a plugin's client-pipeline part adds to the pipeline, exported as the default of its
@@ -37,6 +39,18 @@ export interface PluginManifest {
    * plugin writes none; while no plugin gives them, what earlier rules wrote stays.
    */
   fieldRules?: (data: CombinedData | undefined) => FieldRule;
+  /**
+   * The metadata groups the Gallery's Grid filters list, from the plugin's own data files as the
+   * next Commit will have them. Leave it out when the plugin keeps none; with no plugin giving them,
+   * the filters list no groups.
+   */
+  metaGroups?: (data: CombinedData | undefined) => MetaGroup[];
+  /**
+   * The names the plugin keeps that no new tag or album can have, such as its metadata groups', as
+   * the next Commit will have them: the tag and album prompts list them as taken, and a pasted tag
+   * with one is skipped. Leave it out when the plugin keeps none.
+   */
+  takenNames?: (data: CombinedData | undefined) => TakenName[];
 }
 
 /** A plugin's page in Settings. */

@@ -1,5 +1,5 @@
-import { META_FIELDS, type MetaGroup } from "#queries/metainfo";
 import { type Group, type OrganizeResponse, groupLabel } from "#queries/organize";
+import type { TakenName } from "#utils/taken-names";
 import { groupId } from "@servenup/shared/utils/entry-ids";
 
 /**
@@ -23,14 +23,10 @@ export interface TagPromptLists {
   albums: Group[];
   /** The photographic genres, which the portfolio filters by too. */
   genres: Group[];
-  metaGroups: MetaGroup[];
+  /** The names plugins keep, such as the metadata groups', which no tag can have. */
+  taken: TakenName[];
   /** What's known of where the photo was taken, one "- Label: value" line per fact. */
   known: string[];
-}
-
-/** The field a metadata group is of, as the prompt names it, such as "focal length". */
-function metaFieldName(group: MetaGroup): string {
-  return META_FIELDS.find((info) => info.field === group.field)?.one ?? group.field;
 }
 
 /** names as the prompt lists them, or `none` when there are none. */
@@ -39,15 +35,11 @@ function listed(names: string[], none: string): string {
 }
 
 /** The names the site already filters photos by, which the prompt asks the LLM not to suggest. */
-export function filteredNames({
-  albums,
-  genres,
-  metaGroups,
-}: Omit<TagPromptLists, "known">): string[] {
+export function filteredNames({ albums, genres, taken }: Omit<TagPromptLists, "known">): string[] {
   return [
     ...albums.filter((album) => !album.error).map((album) => `${groupLabel(album)} (album)`),
     ...genres.filter((genre) => !genre.error).map((genre) => `${groupLabel(genre)} (genre)`),
-    ...metaGroups.map((group) => `${group.name} (${metaFieldName(group)})`),
+    ...taken.map(({ name, label }) => `${name} (${label})`),
   ];
 }
 
@@ -223,15 +215,12 @@ function namedGroupReason(name: string, organize: OrganizeResponse): string | un
 }
 
 /** Why a name that isn't an existing tag can't be made into one, if it can't. */
-function skipReason(name: string, organize: OrganizeResponse, metaGroups: MetaGroup[]) {
+function skipReason(name: string, organize: OrganizeResponse, taken: TakenName[]) {
   if (!groupId(name)) return "it has no letter or number from a to z or 0 to 9 to make an ID from";
   const named = namedGroupReason(name, organize);
   if (named) return named;
   const lower = name.toLowerCase();
-  if (metaGroups.some((group) => group.name.toLowerCase() === lower)) {
-    return "a metadata group has that name";
-  }
-  return undefined;
+  return taken.find((entry) => entry.name.toLowerCase() === lower)?.reason;
 }
 
 /** Puts one pasted name into result: an existing tag's ID, a skipped name or a new one. */
@@ -239,11 +228,11 @@ function sortName(
   result: PastedTags,
   name: string,
   organize: OrganizeResponse,
-  metaGroups: MetaGroup[],
+  taken: TakenName[],
 ) {
   const tag = organize.tags.find((t) => !t.error && isNamed(t, name));
   if (tag) return result.existing.push(tag.id);
-  const reason = skipReason(name, organize, metaGroups);
+  const reason = skipReason(name, organize, taken);
   return reason ? result.skipped.push({ name, reason }) : result.fresh.push(groupId(name));
 }
 
@@ -251,10 +240,10 @@ function sortName(
 export function matchTags(
   pasted: string[],
   organize: OrganizeResponse,
-  metaGroups: MetaGroup[],
+  taken: TakenName[],
 ): PastedTags {
   const result: PastedTags = { existing: [], fresh: [], skipped: [] };
-  for (const name of pasted) sortName(result, name, organize, metaGroups);
+  for (const name of pasted) sortName(result, name, organize, taken);
   return { ...result, existing: [...new Set(result.existing)], fresh: [...new Set(result.fresh)] };
 }
 

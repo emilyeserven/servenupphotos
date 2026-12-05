@@ -5,6 +5,7 @@ import type { MapExtension } from "#utils/map-extension";
 import type { PhotoViewerExtension } from "#utils/photo-viewer-extension";
 import type { PropsOf } from "#utils/slot-props";
 import type { SlotId } from "#utils/slots.gen";
+import type { MetaGroup } from "@servenup/shared/utils/metadata-groups";
 
 /**
  * A page a plugin adds to the site menu, listed with the lesser views (Albums, Tags, …) under the
@@ -37,6 +38,8 @@ export interface PortfolioPluginManifest {
    * pages marked `<Slot id="…" />`; `SlotId` lists them all, and `SlotProps` what each passes.
    */
   slots?: { [K in SlotId]?: ComponentType<PropsOf<K>>[] };
+  /** The metadata groups the Grid's filters and Numbers list, such as Metadata Groups' own. */
+  metaGroups?: MetaGroup[];
   /** The groups of photos it keeps together on the map, with their marker and key row. */
   map?: MapExtension;
   /** What a double tap on the photo and its keys do in the photo viewer, such as a like. */

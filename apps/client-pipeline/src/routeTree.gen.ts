@@ -19,6 +19,7 @@ import { Route as BulkUploadRouteImport } from './routes/bulk-upload'
 import { Route as CaptionTemplatesRouteImport } from './routes/caption-templates'
 import { Route as ChangelogRouteImport } from './routes/changelog'
 import { Route as CompareRouteImport } from './routes/compare'
+import { Route as CustomLensesRouteImport } from './routes/custom-lenses'
 import { Route as DescribeStyleRouteImport } from './routes/describe-style'
 import { Route as ExifRouteImport } from './routes/exif'
 import { Route as GalleryRouteImport } from './routes/gallery'
@@ -29,7 +30,6 @@ import { Route as InstagramRouteImport } from './routes/instagram'
 import { Route as InstagramPlannedRouteImport } from './routes/instagram-planned'
 import { Route as LocalizationsRouteImport } from './routes/localizations'
 import { Route as LocationNamesRouteImport } from './routes/location-names'
-import { Route as MetadataGroupsRouteImport } from './routes/metadata-groups'
 import { Route as PhotoBookRouteImport } from './routes/photo-book'
 import { Route as PlacesRouteImport } from './routes/places'
 import { Route as QuickEditRouteImport } from './routes/quick-edit'
@@ -55,6 +55,7 @@ import { Route as GenresDotidRouteImport } from './routes/genres.$id'
 import { Route as GraphIndexRouteImport } from './../../../plugins/graph/client-pipeline/src/routes/graph/index'
 import { Route as LightroomAlbumsIndexRouteImport } from './../../../plugins/lightroom-albums/client-pipeline/src/routes/lightroom-albums/index'
 import { Route as LikesIndexRouteImport } from './../../../plugins/likes/client-pipeline/src/routes/likes/index'
+import { Route as MetadataGroupsIndexRouteImport } from './../../../plugins/metadata-groups/client-pipeline/src/routes/metadata-groups/index'
 import { Route as PhotoBooksDotindexRouteImport } from './routes/photo-books.index'
 import { Route as PhotoBooksDotimportRouteImport } from './routes/photo-books.import'
 import { Route as PhotoSetsIndexRouteImport } from './../../../plugins/photo-sets/client-pipeline/src/routes/photo-sets/index'
@@ -135,6 +136,11 @@ const CompareRoute = CompareRouteImport.update({
   path: '/compare',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CustomLensesRoute = CustomLensesRouteImport.update({
+  id: '/custom-lenses',
+  path: '/custom-lenses',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DescribeStyleRoute = DescribeStyleRouteImport.update({
   id: '/describe-style',
   path: '/describe-style',
@@ -183,11 +189,6 @@ const LocalizationsRoute = LocalizationsRouteImport.update({
 const LocationNamesRoute = LocationNamesRouteImport.update({
   id: '/location-names',
   path: '/location-names',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MetadataGroupsRoute = MetadataGroupsRouteImport.update({
-  id: '/metadata-groups',
-  path: '/metadata-groups',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PhotoBookRoute = PhotoBookRouteImport.update({
@@ -313,6 +314,11 @@ const LightroomAlbumsIndexRoute = LightroomAlbumsIndexRouteImport.update({
 const LikesIndexRoute = LikesIndexRouteImport.update({
   id: '/likes/',
   path: '/likes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MetadataGroupsIndexRoute = MetadataGroupsIndexRouteImport.update({
+  id: '/metadata-groups/',
+  path: '/metadata-groups/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PhotoBooksDotindexRoute = PhotoBooksDotindexRouteImport.update({
@@ -473,6 +479,7 @@ export interface FileRoutesByFullPath {
   '/caption-templates': typeof CaptionTemplatesRoute
   '/changelog': typeof ChangelogRoute
   '/compare': typeof CompareRoute
+  '/custom-lenses': typeof CustomLensesRoute
   '/describe-style': typeof DescribeStyleRoute
   '/exif': typeof ExifRoute
   '/gallery': typeof GalleryRoute
@@ -483,7 +490,6 @@ export interface FileRoutesByFullPath {
   '/instagram-planned': typeof InstagramPlannedRoute
   '/localizations': typeof LocalizationsRoute
   '/location-names': typeof LocationNamesRoute
-  '/metadata-groups': typeof MetadataGroupsRoute
   '/photo-book': typeof PhotoBookRoute
   '/places': typeof PlacesRoute
   '/quick-edit': typeof QuickEditRoute
@@ -517,6 +523,7 @@ export interface FileRoutesByFullPath {
   '/graph/': typeof GraphIndexRoute
   '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
   '/likes/': typeof LikesIndexRoute
+  '/metadata-groups/': typeof MetadataGroupsIndexRoute
   '/photo-books/': typeof PhotoBooksDotindexRoute
   '/photo-sets/': typeof PhotoSetsIndexRoute
   '/printing/': typeof PrintingIndexRoute
@@ -550,6 +557,7 @@ export interface FileRoutesByTo {
   '/caption-templates': typeof CaptionTemplatesRoute
   '/changelog': typeof ChangelogRoute
   '/compare': typeof CompareRoute
+  '/custom-lenses': typeof CustomLensesRoute
   '/describe-style': typeof DescribeStyleRoute
   '/exif': typeof ExifRoute
   '/gallery': typeof GalleryRoute
@@ -560,7 +568,6 @@ export interface FileRoutesByTo {
   '/instagram-planned': typeof InstagramPlannedRoute
   '/localizations': typeof LocalizationsRoute
   '/location-names': typeof LocationNamesRoute
-  '/metadata-groups': typeof MetadataGroupsRoute
   '/photo-book': typeof PhotoBookRoute
   '/places': typeof PlacesRoute
   '/quick-edit': typeof QuickEditRoute
@@ -591,6 +598,7 @@ export interface FileRoutesByTo {
   '/graph': typeof GraphIndexRoute
   '/lightroom-albums': typeof LightroomAlbumsIndexRoute
   '/likes': typeof LikesIndexRoute
+  '/metadata-groups': typeof MetadataGroupsIndexRoute
   '/photo-books': typeof PhotoBooksDotindexRoute
   '/photo-sets': typeof PhotoSetsIndexRoute
   '/printing': typeof PrintingIndexRoute
@@ -625,6 +633,7 @@ export interface FileRoutesById {
   '/caption-templates': typeof CaptionTemplatesRoute
   '/changelog': typeof ChangelogRoute
   '/compare': typeof CompareRoute
+  '/custom-lenses': typeof CustomLensesRoute
   '/describe-style': typeof DescribeStyleRoute
   '/exif': typeof ExifRoute
   '/gallery': typeof GalleryRoute
@@ -635,7 +644,6 @@ export interface FileRoutesById {
   '/instagram-planned': typeof InstagramPlannedRoute
   '/localizations': typeof LocalizationsRoute
   '/location-names': typeof LocationNamesRoute
-  '/metadata-groups': typeof MetadataGroupsRoute
   '/photo-book': typeof PhotoBookRoute
   '/places': typeof PlacesRoute
   '/quick-edit': typeof QuickEditRoute
@@ -669,6 +677,7 @@ export interface FileRoutesById {
   '/graph/': typeof GraphIndexRoute
   '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
   '/likes/': typeof LikesIndexRoute
+  '/metadata-groups/': typeof MetadataGroupsIndexRoute
   '/photo-books/': typeof PhotoBooksDotindexRoute
   '/photo-sets/': typeof PhotoSetsIndexRoute
   '/printing/': typeof PrintingIndexRoute
@@ -704,6 +713,7 @@ export interface FileRouteTypes {
     | '/caption-templates'
     | '/changelog'
     | '/compare'
+    | '/custom-lenses'
     | '/describe-style'
     | '/exif'
     | '/gallery'
@@ -714,7 +724,6 @@ export interface FileRouteTypes {
     | '/instagram-planned'
     | '/localizations'
     | '/location-names'
-    | '/metadata-groups'
     | '/photo-book'
     | '/places'
     | '/quick-edit'
@@ -748,6 +757,7 @@ export interface FileRouteTypes {
     | '/graph/'
     | '/lightroom-albums/'
     | '/likes/'
+    | '/metadata-groups/'
     | '/photo-books/'
     | '/photo-sets/'
     | '/printing/'
@@ -781,6 +791,7 @@ export interface FileRouteTypes {
     | '/caption-templates'
     | '/changelog'
     | '/compare'
+    | '/custom-lenses'
     | '/describe-style'
     | '/exif'
     | '/gallery'
@@ -791,7 +802,6 @@ export interface FileRouteTypes {
     | '/instagram-planned'
     | '/localizations'
     | '/location-names'
-    | '/metadata-groups'
     | '/photo-book'
     | '/places'
     | '/quick-edit'
@@ -822,6 +832,7 @@ export interface FileRouteTypes {
     | '/graph'
     | '/lightroom-albums'
     | '/likes'
+    | '/metadata-groups'
     | '/photo-books'
     | '/photo-sets'
     | '/printing'
@@ -855,6 +866,7 @@ export interface FileRouteTypes {
     | '/caption-templates'
     | '/changelog'
     | '/compare'
+    | '/custom-lenses'
     | '/describe-style'
     | '/exif'
     | '/gallery'
@@ -865,7 +877,6 @@ export interface FileRouteTypes {
     | '/instagram-planned'
     | '/localizations'
     | '/location-names'
-    | '/metadata-groups'
     | '/photo-book'
     | '/places'
     | '/quick-edit'
@@ -899,6 +910,7 @@ export interface FileRouteTypes {
     | '/graph/'
     | '/lightroom-albums/'
     | '/likes/'
+    | '/metadata-groups/'
     | '/photo-books/'
     | '/photo-sets/'
     | '/printing/'
@@ -933,6 +945,7 @@ export interface RootRouteChildren {
   CaptionTemplatesRoute: typeof CaptionTemplatesRoute
   ChangelogRoute: typeof ChangelogRoute
   CompareRoute: typeof CompareRoute
+  CustomLensesRoute: typeof CustomLensesRoute
   DescribeStyleRoute: typeof DescribeStyleRoute
   ExifRoute: typeof ExifRoute
   GalleryRoute: typeof GalleryRoute
@@ -943,7 +956,6 @@ export interface RootRouteChildren {
   InstagramPlannedRoute: typeof InstagramPlannedRoute
   LocalizationsRoute: typeof LocalizationsRoute
   LocationNamesRoute: typeof LocationNamesRoute
-  MetadataGroupsRoute: typeof MetadataGroupsRoute
   PhotoBookRoute: typeof PhotoBookRoute
   PlacesRoute: typeof PlacesRoute
   QuickEditRoute: typeof QuickEditRoute
@@ -975,6 +987,7 @@ export interface RootRouteChildren {
   GraphIndexRoute: typeof GraphIndexRoute
   LightroomAlbumsIndexRoute: typeof LightroomAlbumsIndexRoute
   LikesIndexRoute: typeof LikesIndexRoute
+  MetadataGroupsIndexRoute: typeof MetadataGroupsIndexRoute
   PhotoBooksDotindexRoute: typeof PhotoBooksDotindexRoute
   PhotoSetsIndexRoute: typeof PhotoSetsIndexRoute
   PrintingIndexRoute: typeof PrintingIndexRoute
@@ -1065,6 +1078,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompareRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/custom-lenses': {
+      id: '/custom-lenses'
+      path: '/custom-lenses'
+      fullPath: '/custom-lenses'
+      preLoaderRoute: typeof CustomLensesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/describe-style': {
       id: '/describe-style'
       path: '/describe-style'
@@ -1133,13 +1153,6 @@ declare module '@tanstack/react-router' {
       path: '/location-names'
       fullPath: '/location-names'
       preLoaderRoute: typeof LocationNamesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/metadata-groups': {
-      id: '/metadata-groups'
-      path: '/metadata-groups'
-      fullPath: '/metadata-groups'
-      preLoaderRoute: typeof MetadataGroupsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/photo-book': {
@@ -1315,6 +1328,13 @@ declare module '@tanstack/react-router' {
       path: '/likes'
       fullPath: '/likes/'
       preLoaderRoute: typeof LikesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/metadata-groups/': {
+      id: '/metadata-groups/'
+      path: '/metadata-groups'
+      fullPath: '/metadata-groups/'
+      preLoaderRoute: typeof MetadataGroupsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/photo-books/': {
@@ -1578,6 +1598,7 @@ const rootRouteChildren: RootRouteChildren = {
   CaptionTemplatesRoute: CaptionTemplatesRoute,
   ChangelogRoute: ChangelogRoute,
   CompareRoute: CompareRoute,
+  CustomLensesRoute: CustomLensesRoute,
   DescribeStyleRoute: DescribeStyleRoute,
   ExifRoute: ExifRoute,
   GalleryRoute: GalleryRoute,
@@ -1588,7 +1609,6 @@ const rootRouteChildren: RootRouteChildren = {
   InstagramPlannedRoute: InstagramPlannedRoute,
   LocalizationsRoute: LocalizationsRoute,
   LocationNamesRoute: LocationNamesRoute,
-  MetadataGroupsRoute: MetadataGroupsRoute,
   PhotoBookRoute: PhotoBookRoute,
   PlacesRoute: PlacesRoute,
   QuickEditRoute: QuickEditRoute,
@@ -1620,6 +1640,7 @@ const rootRouteChildren: RootRouteChildren = {
   GraphIndexRoute: GraphIndexRoute,
   LightroomAlbumsIndexRoute: LightroomAlbumsIndexRoute,
   LikesIndexRoute: LikesIndexRoute,
+  MetadataGroupsIndexRoute: MetadataGroupsIndexRoute,
   PhotoBooksDotindexRoute: PhotoBooksDotindexRoute,
   PhotoSetsIndexRoute: PhotoSetsIndexRoute,
   PrintingIndexRoute: PrintingIndexRoute,

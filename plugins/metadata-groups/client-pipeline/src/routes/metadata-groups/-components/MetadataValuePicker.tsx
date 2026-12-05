@@ -1,10 +1,15 @@
 import { useState } from "react";
-import { FieldLabel } from "#components/field-label";
-import { Button } from "#components/ui/button";
-import { Input } from "#components/ui/input";
-import type { MetaFieldInfo, MetaGroup, MetaValue } from "#queries/metainfo";
-import { otherGroupNames } from "#utils/meta-groups";
-import { type MetaValueCount, showValue, typedValue, valueKey } from "#utils/meta-values";
+import type { MetaFieldInfo, MetaGroupFile, MetaValue } from "#queries/groups";
+import { otherGroupNames } from "#routes/metadata-groups/-utils/meta-groups";
+import {
+  type MetaValueCount,
+  showValue,
+  typedValue,
+  valueKey,
+} from "#routes/metadata-groups/-utils/meta-values";
+import { FieldLabel } from "@servenup/client-pipeline/src/components/field-label";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import { Input } from "@servenup/client-pipeline/src/components/ui/input";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 interface MetaValuePickerProps {
@@ -14,7 +19,7 @@ interface MetaValuePickerProps {
   /** The group's values. */
   chosen: MetaValue[];
   /** The field's groups, to note which already have each value. */
-  groups: MetaGroup[];
+  groups: MetaGroupFile[];
   /** The group being edited; undefined for a new one. */
   groupId?: string;
   /** The ID of the group it's in, or "" at the top level, where no value is noted. */

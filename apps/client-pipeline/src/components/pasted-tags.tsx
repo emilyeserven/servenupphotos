@@ -1,9 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { type ClipboardEvent, useState } from "react";
 import { NewTags } from "#components/new-tags";
-import { metaGroups } from "#queries/metainfo";
+import { useTakenNames } from "#hooks/use-taken-names";
 import { type OrganizeResponse, organizeQuery } from "#queries/organize";
-import { useCombinedData } from "#stores/combined-data";
 import {
   type PastedTags,
   type TagDefinition,
@@ -44,14 +43,13 @@ export function useTagPaste(
   disabled = false,
 ) {
   const organize = useQuery(organizeQuery);
-  const combined = useCombinedData();
-  const groups = metaGroups(combined.data);
+  const taken = useTakenNames();
   const [pasted, setPasted] = useState<Pasted | null>(null);
   const onPaste = (event: ClipboardEvent) => {
     const text = event.clipboardData.getData("text");
     if (!organize.data || !/[,\n]/.test(text)) return;
     event.preventDefault();
-    const found = matchTags(parseTagList(text), organize.data, groups);
+    const found = matchTags(parseTagList(text), organize.data, taken);
     onTagsChange(withTags(tags, found.existing));
     setPasted({ ...found, before: tags, definitions: parseDefinitions(text) });
   };

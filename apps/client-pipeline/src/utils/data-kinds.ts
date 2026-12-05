@@ -48,7 +48,7 @@ interface KindInfo {
   heading: string;
   /** One of the kind's files, as the sync button counts them: "3 albums". */
   pending: string;
-  /** Its folder in the data folder, when it isn't the kind's name, as a plugin's `photo-sets`, `gear-photos` and `camera-overrides` aren't. */
+  /** Its folder in the data folder, when it isn't the kind's name, as a plugin's `photo-sets`, `gear-photos`, `camera-overrides` and `metadata-groups` aren't. */
   folder?: string;
 }
 
@@ -60,7 +60,12 @@ export const KIND_INFO: Record<CombinedKind, KindInfo> = {
   genres: { file: "ALLGENRES.json", heading: "Photographic genres", pending: "genre" },
   places: { file: "PLACES.json", heading: "Places", pending: "place" },
   localizations: { file: "LOCALIZATIONS.json", heading: "Localizations", pending: "localization" },
-  metainfo: { file: "METAINFO.json", heading: "Metadata groups", pending: "metadata group" },
+  metainfo: {
+    file: "METADATAGROUPS.json",
+    heading: "Metadata groups",
+    pending: "metadata group",
+    folder: "metadata-groups",
+  },
   cameras: {
     file: "CAMERAOVERRIDES.json",
     heading: "Camera overrides",

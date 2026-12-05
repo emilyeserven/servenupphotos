@@ -1,15 +1,15 @@
 import { useState } from "react";
-import { FieldLabel } from "#components/field-label";
-import { Input } from "#components/ui/input";
-import type { MetaFieldInfo, MetaRange } from "#queries/metainfo";
-import { STANDARD_STOPS } from "#utils/meta-stops";
+import type { MetaFieldInfo, MetaRange } from "#queries/groups";
+import { STANDARD_STOPS } from "#routes/metadata-groups/-utils/meta-stops";
 import {
   type MetaValueCount,
   metaNumber,
   showRange,
   showValue,
   valuesIn,
-} from "#utils/meta-values";
+} from "#routes/metadata-groups/-utils/meta-values";
+import { FieldLabel } from "@servenup/client-pipeline/src/components/field-label";
+import { Input } from "@servenup/client-pipeline/src/components/ui/input";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 import { count } from "@servenup/shared/utils/words";
 

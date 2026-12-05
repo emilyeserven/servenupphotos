@@ -1,5 +1,5 @@
-import type { MetaFieldInfo } from "#queries/metainfo";
-import { type MetaValueCount, showValue } from "#utils/meta-values";
+import type { MetaFieldInfo } from "#queries/groups";
+import { type MetaValueCount, showValue } from "#routes/metadata-groups/-utils/meta-values";
 
 interface MetaUncoveredProps {
   info: MetaFieldInfo;

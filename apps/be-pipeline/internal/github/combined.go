@@ -17,8 +17,6 @@ type CombinedFiles struct {
 	// Places and Localizations are PLACES.json and LOCALIZATIONS.json.
 	Places        InFlightAllPhotos `json:"places"`
 	Localizations InFlightAllPhotos `json:"localizations"`
-	// MetaInfo is METAINFO.json, the metadata groups.
-	MetaInfo InFlightAllPhotos `json:"metainfo"`
 	// Lenses is LENSES.json, the custom lenses.
 	Lenses InFlightAllPhotos `json:"lenses"`
 	// Captions is CAPTIONS.json, the caption templates.

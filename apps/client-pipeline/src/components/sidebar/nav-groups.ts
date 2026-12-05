@@ -185,10 +185,10 @@ export const navGroups: readonly NavGroup[] = [
         })),
       },
       {
-        // The camera and lens pages; Gear opens Metadata Groups. Camera Overrides is its plugin's
-        // own entry in this section.
+        // The camera and lens pages; Gear opens Custom Lenses. Camera Overrides and Metadata Groups
+        // are their plugins' own entries in this section.
         title: "Gear",
-        url: "/metadata-groups",
+        url: "/custom-lenses",
         icon: CameraIcon,
       },
     ],

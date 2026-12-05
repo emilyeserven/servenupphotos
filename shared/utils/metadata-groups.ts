@@ -1,11 +1,10 @@
-import { localFile } from "#utils/localize";
-import committedGroups from "@servenup/photo-data/metainfo/METAINFO.json";
+import { useSyncExternalStore } from "react";
 
 /** The photo fields a metadata group can be of, as the photo files name them. */
 export type MetaField = "camera" | "lens" | "focalLength" | "aperture" | "exposure" | "iso";
 
 /**
- * A metadata group from METAINFO.json: a named set of one field's values, such as every EXIF
+ * A metadata group, from the Metadata Groups plugin's METADATAGROUPS.json: a named set of one field's values, such as every EXIF
  * spelling of one lens, or a range, such as **Wide angle** for focal lengths 10 to 24 mm.
  */
 export interface MetaGroup {
@@ -26,15 +25,41 @@ export interface MetaGroup {
   range?: { min?: number; max?: number };
 }
 
-// Like ALLPHOTOS.local.json, METAINFO.local.json is git-ignored and only there locally.
-/** Every metadata group, from METAINFO.json. */
-const metaGroups: MetaGroup[] =
-  localFile(
-    import.meta.glob<MetaGroup[]>("@servenup/photo-data/metainfo/METAINFO.local.json", {
-      eager: true,
-      import: "default",
-    }),
-  ) ?? (committedGroups as MetaGroup[]);
+/**
+ * Every metadata group, as the Metadata Groups plugin gave them through `setMetaGroups`; none while
+ * no plugin gives any, so the Grid's filters and Numbers show no groups.
+ */
+let metaGroups: MetaGroup[] = [];
+
+/** What `useMetaGroups` calls back when the groups change. */
+const listeners = new Set<() => void>();
+
+/**
+ * Sets every metadata group the Grid's filters, Numbers and the Gallery read: the portfolio does it
+ * once at load from its plugins, the pipeline each time the groups change.
+ */
+export function setMetaGroups(groups: MetaGroup[]): void {
+  if (groups === metaGroups) return;
+  metaGroups = groups;
+  for (const listener of listeners) listener();
+}
+
+function subscribe(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+/**
+ * Every metadata group, re-rendering the component when `setMetaGroups` changes them, for a part of
+ * the page that reads them through the functions here.
+ */
+export function useMetaGroups(): MetaGroup[] {
+  return useSyncExternalStore(
+    subscribe,
+    () => metaGroups,
+    () => metaGroups,
+  );
+}
 
 /** Sorts groups by their order, lowest first, then by name. */
 function byOrder(a: MetaGroup, b: MetaGroup): number {

@@ -64,6 +64,15 @@ const LUCKY = {
   enabled: true,
 };
 
+/** The Metadata Groups plugin, switched on, as GET /api/plugins lists it. */
+const METADATA_GROUPS = {
+  id: "metadata-groups",
+  name: "Metadata Groups",
+  description:
+    "Names groups of the photos' cameras, lenses and settings, such as wide-angle focal lengths, for the portfolio's filters and Numbers page.",
+  enabled: true,
+};
+
 /** The Photo Sets plugin, switched on, as GET /api/plugins lists it. */
 const PHOTO_SETS = {
   id: "photo-sets",
@@ -130,6 +139,7 @@ export function pluginsFixtures() {
         LIGHTROOM_ALBUMS,
         LIKES,
         LUCKY,
+        METADATA_GROUPS,
         PHOTO_SETS,
         POST_TO_INSTAGRAM,
         PRINTING,
@@ -158,6 +168,10 @@ export function pluginsFixtures() {
     }),
     "PUT /api/plugins/likes": ({ body }) => ({ ...LIKES, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/lucky": ({ body }) => ({ ...LUCKY, enabled: Boolean(body?.enabled) }),
+    "PUT /api/plugins/metadata-groups": ({ body }) => ({
+      ...METADATA_GROUPS,
+      enabled: Boolean(body?.enabled),
+    }),
     "PUT /api/plugins/photo-sets": ({ body }) => ({
       ...PHOTO_SETS,
       enabled: Boolean(body?.enabled),

@@ -1,7 +1,7 @@
 import type { BulkTagPhoto } from "#queries/bulk-tags";
-import type { MetaGroup } from "#queries/metainfo";
 import { type Group, albumTree, groupLabel } from "#queries/organize";
 import { photoBasics, savedTags } from "#utils/bulk-tag-prompt";
+import type { TakenName } from "#utils/taken-names";
 import type { Place } from "@servenup/shared/utils/place-entries";
 
 /** What the album prompt tells the LLM about: the albums to reuse, and the names that are taken. */
@@ -9,7 +9,8 @@ export interface AlbumPromptLists {
   albums: Group[];
   tags: Group[];
   genres: Group[];
-  metaGroups: MetaGroup[];
+  /** The names plugins keep, such as the metadata groups', which no album can have. */
+  taken: TakenName[];
 }
 
 /** When the photo was taken, the hand-written date over the EXIF one, or "" when neither is set. */
@@ -50,12 +51,12 @@ function albumLines(albums: Group[]): string {
   return rows.length > 0 ? rows.join("\n") : "- None yet.";
 }
 
-/** The tag, genre and metadata group names, which an album can't be named. */
-function takenNames({ tags, genres, metaGroups }: AlbumPromptLists): string {
+/** The tag and genre names and those plugins keep, which an album can't be named. */
+function takenNames({ tags, genres, taken }: AlbumPromptLists): string {
   const names = [
     ...tags.filter((tag) => !tag.error).map(groupLabel),
     ...genres.filter((genre) => !genre.error).map(groupLabel),
-    ...metaGroups.map((group) => group.name),
+    ...taken.map(({ name }) => name),
   ];
   return listed(names);
 }

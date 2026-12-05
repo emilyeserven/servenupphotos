@@ -1,5 +1,6 @@
-import type { MetaField, MetaGroup, MetaRange, MetaValue } from "#queries/metainfo";
-import type { CombinedPhoto } from "#utils/group-photos";
+import type { MetaGroupFile, MetaRange, MetaValue } from "#queries/groups";
+import type { CombinedPhoto } from "@servenup/client-pipeline/src/utils/group-photos";
+import type { MetaField } from "@servenup/shared/utils/metadata-groups";
 
 /** One value of a field, with how many photos have it (0 for a value only a group lists). */
 export interface MetaValueCount {
@@ -52,7 +53,7 @@ function countIn(counts: Map<string, MetaValueCount>, value: MetaValue, by: numb
  */
 export function fieldValues(
   photos: CombinedPhoto[],
-  groups: MetaGroup[],
+  groups: MetaGroupFile[],
   field: MetaField,
 ): MetaValueCount[] {
   const counts = new Map<string, MetaValueCount>();
@@ -122,7 +123,7 @@ function inRange(value: MetaValue, range: MetaRange): boolean {
 }
 
 /** Whether the group has value: in its range, or one of its values. */
-export function hasValue(group: MetaGroup, value: MetaValue): boolean {
+export function hasValue(group: MetaGroupFile, value: MetaValue): boolean {
   if (group.range) return inRange(value, group.range);
   return group.values.some((v) => valueKey(v) === valueKey(value));
 }

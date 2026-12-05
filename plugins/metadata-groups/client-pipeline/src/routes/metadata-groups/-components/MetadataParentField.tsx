@@ -1,11 +1,11 @@
-import { FieldLabel } from "#components/field-label";
-import type { MetaFieldInfo, MetaGroup } from "#queries/metainfo";
-import { groupTree, withDescendants } from "#utils/meta-groups";
+import type { MetaFieldInfo, MetaGroupFile } from "#queries/groups";
+import { groupTree, withDescendants } from "#routes/metadata-groups/-utils/meta-groups";
+import { FieldLabel } from "@servenup/client-pipeline/src/components/field-label";
 
 interface MetaParentFieldProps {
   info: MetaFieldInfo;
   /** The field's groups. */
-  groups: MetaGroup[];
+  groups: MetaGroupFile[];
   /** The group being edited; undefined for a new one. */
   groupId?: string;
   /** The chosen parent's ID, or "" for none. */
