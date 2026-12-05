@@ -7,8 +7,8 @@ import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "../..");
 
-/** A component file's name: PascalCase words. */
-const PASCAL = /^[A-Z][A-Za-z0-9]*\.tsx$/;
+/** A component file's name: PascalCase words, or its Storybook stories beside it (`PrintCheckCard.stories.tsx`). */
+const PASCAL = /^[A-Z][A-Za-z0-9]*(\.stories)?\.tsx$/;
 
 /** Whether a file, from its package's src/, is a route file rather than a component. */
 function isRoute(fromSrc) {

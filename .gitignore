@@ -24,3 +24,5 @@ screenshots/
 # here, so it can hold tokens or keys typed into a command.
 .claude/settings.local.json
 CLAUDE.local.md
+# Made by `pnpm build-storybook`.
+storybook-static/

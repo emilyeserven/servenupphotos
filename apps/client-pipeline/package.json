@@ -74,7 +74,9 @@
     "build": "vite build --logLevel warn",
     "preview": "vite preview",
     "typecheck": "node ../../scripts/plugins-gen.mjs --lists && tsc --noEmit -p tsconfig.json",
-    "test": "node ../../scripts/plugins-gen.mjs --lists && node --import ../../scripts/test-aliases-register.mjs --test --test-reporter=dot src/utils/*.test.ts src/queries/*.test.ts src/stores/*.test.ts"
+    "test": "node ../../scripts/plugins-gen.mjs --lists && node --import ../../scripts/test-aliases-register.mjs --test --test-reporter=dot src/utils/*.test.ts src/queries/*.test.ts src/stores/*.test.ts",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build --quiet"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "catalog:",
@@ -119,6 +121,7 @@
     "zustand": "catalog:"
   },
   "devDependencies": {
+    "@storybook/react-vite": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@tanstack/router-plugin": "catalog:",
     "@tanstack/virtual-file-routes": "catalog:",
@@ -126,7 +129,9 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
+    "react-docgen": "catalog:",
     "shadcn": "catalog:",
+    "storybook": "catalog:",
     "tailwindcss": "catalog:",
     "tw-animate-css": "catalog:",
     "typescript": "catalog:",
