@@ -35,7 +35,7 @@ test("pasted names are sorted into existing tags, new ones, and ones that can't 
   const result = matchTags(
     ["sunset", "Sunset", "Night Market", "night market", "japan", "STREET", "Cameras", "!!!"],
     organize,
-    [{ name: "cameras" }] as never,
+    [{ name: "cameras", label: "camera", reason: "a metadata group has that name" }],
   );
   assert.deepEqual(result.existing, ["sunset"]);
   assert.deepEqual(result.fresh, ["night-market"]);

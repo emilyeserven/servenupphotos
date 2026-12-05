@@ -64,7 +64,7 @@ export const updateDataSections: readonly UpdateDataSection[] = [
   },
   {
     slug: "camera-overrides",
-    title: "Camera overrides",
+    title: "Overrides and custom lenses",
     icon: CameraIcon,
     render: () => <ReapplyOverridesCard />,
   },

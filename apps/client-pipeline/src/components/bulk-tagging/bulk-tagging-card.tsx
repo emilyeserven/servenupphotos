@@ -11,15 +11,14 @@ import { PasteAnswer, type PromptToSend } from "#components/paste-answer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { OptionCheckbox } from "#components/update-data-shared";
 import { usePastedAnswer } from "#hooks/use-pasted-answer";
+import { useTakenNames } from "#hooks/use-taken-names";
 import {
   type BulkTagPick,
   pickBulkTagPhotosMutation,
   previewBulkTagsMutation,
 } from "#queries/bulk-tags";
-import { metaGroups } from "#queries/metainfo";
 import { organizeQuery } from "#queries/organize";
 import { placesQuery, readEntries } from "#queries/places";
-import { useCombinedData } from "#stores/combined-data";
 import { bulkTagPrompt } from "#utils/bulk-tag-prompt";
 
 /**
@@ -93,14 +92,14 @@ function PickedTagging({ pick }: { pick: BulkTagPick }) {
 function useTagPrompt(pick: BulkTagPick) {
   const organize = useQuery(organizeQuery);
   const places = useQuery(placesQuery);
-  const combined = useCombinedData();
+  const taken = useTakenNames();
   const data = organize.data;
   const contact = usePickedContactSheets(pick.photos);
   const prompt = () =>
     data
       ? bulkTagPrompt(
           pick.photos,
-          { ...data, metaGroups: metaGroups(combined.data) },
+          { ...data, taken },
           readEntries(places.data?.places),
           contact.sheets,
         )

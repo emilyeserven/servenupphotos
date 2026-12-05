@@ -50,7 +50,7 @@ interface KindInfo {
   heading: string;
   /** One of the kind's files, as the sync button counts them: "3 albums". */
   pending: string;
-  /** Its folder in the data folder, when it isn't the kind's name, as a plugin's `photo-sets`, `gear-photos` and `books` aren't. */
+  /** Its folder in the data folder, when it isn't the kind's name, as a plugin's `photo-sets`, `gear-photos`, `books`, `camera-overrides` and `metadata-groups` aren't. */
   folder?: string;
 }
 
@@ -62,12 +62,23 @@ export const KIND_INFO: Record<CombinedKind, KindInfo> = {
   genres: { file: "ALLGENRES.json", heading: "Photographic genres", pending: "genre" },
   places: { file: "PLACES.json", heading: "Places", pending: "place" },
   localizations: { file: "LOCALIZATIONS.json", heading: "Localizations", pending: "localization" },
-  metainfo: { file: "METAINFO.json", heading: "Metadata groups", pending: "metadata group" },
-  cameras: { file: "CAMERAS.json", heading: "Camera overrides", pending: "camera override" },
+  metainfo: {
+    file: "METADATAGROUPS.json",
+    heading: "Metadata groups",
+    pending: "metadata group",
+    folder: "metadata-groups",
+  },
+  cameras: {
+    file: "CAMERAOVERRIDES.json",
+    heading: "Camera overrides",
+    pending: "camera override",
+    folder: "camera-overrides",
+  },
   lensoverrides: {
-    file: "LENSOVERRIDES.json",
+    file: "CAMERAOVERRIDESLENSES.json",
     heading: "Lens overrides",
     pending: "lens override",
+    folder: "camera-overrides-lenses",
   },
   lenses: { file: "LENSES.json", heading: "Custom lenses", pending: "custom lens file" },
   captions: { file: "CAPTIONS.json", heading: "Caption templates", pending: "caption template" },

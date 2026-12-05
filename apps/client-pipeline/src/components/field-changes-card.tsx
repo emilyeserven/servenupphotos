@@ -17,8 +17,8 @@ import {
   SaveButton,
   ScanPreviewBody,
 } from "#components/update-data-shared";
-import type { FieldChange } from "#queries/cameras";
 import type { ScannedPhotos } from "#queries/data";
+import type { FieldChange } from "#queries/field-rules";
 import type { PendingSave } from "#queries/scan-changes";
 import { count } from "@servenup/shared/utils/words";
 

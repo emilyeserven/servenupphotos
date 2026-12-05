@@ -6,6 +6,7 @@ import { CombinedDataSync } from "#components/combined-data-sync";
 import { ConfirmDialog } from "#components/confirm-dialog";
 import { renderGearInfoSlot } from "#components/gear-info-slots";
 import { InFlightBackupKeeper } from "#components/in-flight-backup-keeper";
+import { MetaGroupsSync } from "#components/meta-groups-sync";
 import { Page } from "#components/page";
 import { NavBreadcrumbs } from "#components/sidebar/nav-breadcrumbs";
 import type { RouteCrumbs } from "#components/sidebar/route-crumbs";
@@ -69,6 +70,7 @@ function RootLayout() {
           style={{ "--sidebar-width": "13rem" } as React.CSSProperties}
         >
           <CombinedDataSync />
+          <MetaGroupsSync />
           <InFlightBackupKeeper />
           <SyncStatus />
           <ConfirmDialog />

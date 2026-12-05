@@ -9,7 +9,7 @@ The Photo page, editing a saved photo (`/exif?edit=<path>`, or `/exif?photo=<id>
 | **Albums & tags** | Albums, tags and genres |
 | **Image** | Square Thumbnail, [Pixelate faces](face-pixelation.md), [Replace image](replace-image.md) |
 | **Original** | [Unedited original](unedited-originals.md) (from the Raw vs Edited plugin): comparison, the edit's crop, its pixelation and upload |
-| **Camera & lens** | [Camera overrides](camera-overrides.md), with the [custom lens](custom-lenses.md) |
+| **Camera & lens** | Lens and overrides: the [custom lens](custom-lenses.md) and the [camera overrides](camera-overrides.md) |
 | **Posts & related** | Social media posts ([Publish](publish.md)), [More like this](more-like-this.md) (from the Related Photos plugin) |
 | **JSON** | JSON to Upload: the file as saving would write it |
 

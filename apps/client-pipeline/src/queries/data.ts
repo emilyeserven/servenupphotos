@@ -1,6 +1,6 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
-import type { FieldChange } from "#queries/cameras";
 import type { ColorSummary } from "#queries/exif";
+import type { FieldChange } from "#queries/field-rules";
 import { post, requestJson } from "#queries/request";
 import { type PendingSave, changesByFolder, photoChanges } from "#queries/scan-changes";
 

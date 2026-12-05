@@ -19,6 +19,15 @@ const BOOKS = {
   enabled: true,
 };
 
+/** The Camera Overrides plugin, switched on, as GET /api/plugins lists it. */
+const CAMERA_OVERRIDES = {
+  id: "camera-overrides",
+  name: "Camera Overrides",
+  description:
+    "Writes better names and values over what a camera's or a lens's EXIF says, such as a lens's real name for an adapted manual lens.",
+  enabled: true,
+};
+
 /** The Compare plugin, switched on, as GET /api/plugins lists it. */
 const COMPARE = {
   id: "compare",
@@ -70,6 +79,15 @@ const LUCKY = {
   name: "Lucky",
   description:
     "Adds the portfolio's Lucky page, which shows a few rows of photos picked at random.",
+  enabled: true,
+};
+
+/** The Metadata Groups plugin, switched on, as GET /api/plugins lists it. */
+const METADATA_GROUPS = {
+  id: "metadata-groups",
+  name: "Metadata Groups",
+  description:
+    "Names groups of the photos' cameras, lenses and settings, such as wide-angle focal lengths, for the portfolio's filters and Numbers page.",
   enabled: true,
 };
 
@@ -142,6 +160,7 @@ export function pluginsFixtures() {
       plugins: [
         BIO,
         BOOKS,
+        CAMERA_OVERRIDES,
         COMPARE,
         GEAR_PHOTOS,
         GRAPH,
@@ -149,6 +168,7 @@ export function pluginsFixtures() {
         LIGHTROOM_ALBUMS,
         LIKES,
         LUCKY,
+        METADATA_GROUPS,
         PHOTO_SETS,
         POST_TO_INSTAGRAM,
         PRINTING,
@@ -159,6 +179,10 @@ export function pluginsFixtures() {
     },
     "PUT /api/plugins/bio": ({ body }) => ({ ...BIO, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/books": ({ body }) => ({ ...BOOKS, enabled: Boolean(body?.enabled) }),
+    "PUT /api/plugins/camera-overrides": ({ body }) => ({
+      ...CAMERA_OVERRIDES,
+      enabled: Boolean(body?.enabled),
+    }),
     "PUT /api/plugins/compare": ({ body }) => ({ ...COMPARE, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/graph": ({ body }) => ({ ...GRAPH, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/hermes": ({ body }) => ({ ...HERMES, enabled: Boolean(body?.enabled) }),
@@ -176,6 +200,10 @@ export function pluginsFixtures() {
     }),
     "PUT /api/plugins/likes": ({ body }) => ({ ...LIKES, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/lucky": ({ body }) => ({ ...LUCKY, enabled: Boolean(body?.enabled) }),
+    "PUT /api/plugins/metadata-groups": ({ body }) => ({
+      ...METADATA_GROUPS,
+      enabled: Boolean(body?.enabled),
+    }),
     "PUT /api/plugins/photo-sets": ({ body }) => ({
       ...PHOTO_SETS,
       enabled: Boolean(body?.enabled),

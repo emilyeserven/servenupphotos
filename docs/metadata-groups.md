@@ -1,10 +1,10 @@
 # Metadata Groups
 
-`/metadata-groups`, under **Configuration › Gear** in the sidebar, names groups of the photos' metadata values: cameras, lenses, focal lengths, apertures, exposures and ISO. A group can gather a range, such as **Wide angle** for focal lengths 10 to 24 mm, or every way EXIF spells one thing, such as the two names Canon's 18-135mm kit lens shows up under, and groups can sit inside other groups. The portfolio Grid's [filters](portfolio-filters/camera-filters.md#metadata-groups) list them. The **Lenses** tab also holds the [custom lenses](custom-lenses.md), under the lens groups.
+`/metadata-groups`, **Metadata Groups** in the sidebar's Configuration section, names groups of the photos' metadata values: cameras, lenses, focal lengths, apertures, exposures and ISO. A group can gather a range, such as **Wide angle** for focal lengths 10 to 24 mm, or every way EXIF spells one thing, such as the two names Canon's 18-135mm kit lens shows up under, and groups can sit inside other groups. The portfolio Grid's [filters](portfolio-filters/camera-filters.md#metadata-groups), the pipeline Gallery's copy of them, and the portfolio's [Numbers](portfolio-stats.md) list them. It's a plugin, on by default ([below](#the-plugin)). The [custom lenses](custom-lenses.md) it used to hold on its Lenses tab have their own page now, which **Gear** opens.
 
 ## The file
 
-Each group is one file, `metainfo/<id>.json`, and **Commit** combines them into `metainfo/METAINFO.json` the way it combines places into `PLACES.json`. A camera or lens group lists its values; a focal length, aperture, exposure or ISO group is a range:
+Each group is one file, `metadata-groups/<id>.json`, and **Commit** combines them into `metadata-groups/METADATAGROUPS.json` the way it combines places into `PLACES.json`. A camera or lens group lists its values; a focal length, aperture, exposure or ISO group is a range:
 
 ```json
 {
@@ -57,4 +57,18 @@ Each tab's list ends with the values the photos have that **no group** covers, a
 
 **Cameras and lenses** get **Values**, a checkbox for every value the photos have, sorted by name, each with how many photos have it. In a group that's inside another, a value one of its sibling groups (the other groups in the same parent) already lists says **Also in …** under it, and can still be checked here; so **Canon** and **Fujifilm** under **Brands** flag a shared lens, but **Canon** and **Zoom**, in separate trees, don't. A top-level group shows no such notes. A value only a group lists, with 0 photos, stays in the list so it can be unchecked. **Add** puts in a value no photo has yet, typed as EXIF writes it.
 
-**Save group** or **Save changes** (`PUT /api/metainfo/<id>` → `PUT /metainfo/{id}`) and **Remove group** (`DELETE /api/metainfo/<id>` → `DELETE /metainfo/{id}`) keep the file as a [change waiting for Commit](pending-changes.md), counted by the sync button as a metadata group. The page reads the groups from the combined data store's `METAINFO.json` with those changes made over it, so a saved group shows at once. Photos in Flight lists the group files with the others.
+**Save group** or **Save changes** (`PUT /api/metadata-groups/<id>` → `PUT /metadata-groups/{id}`) and **Remove group** (`DELETE /api/metadata-groups/<id>` → `DELETE /metadata-groups/{id}`) keep the file as a [change waiting for Commit](pending-changes.md), counted by the sync button as a metadata group. The page reads the groups from the combined data store's `METADATAGROUPS.json` with those changes made over it, so a saved group shows at once. Photos in Flight lists the group files with the others.
+
+A save is refused with a 409 when another group of its field has its name, or its parent isn't another group of its field or is inside it, and a removal with a 409 while groups are in it. A bad parent answered 400 before the plugin.
+
+## The plugin
+
+Metadata Groups is a plugin (`plugins/metadata-groups`, [Plugin architecture](plugin-architecture.md)), on by default, switched in Settings → Plugins.
+
+- **be-pipeline:** the group kind (key `metainfo`, kept so the API's answers don't change), its save and remove routes, and the checks above as the kind's `Clash` and `InUse`. Its `TakenNames` gives every group's name, so the [album](update-data/album-suggestions.md), [genre](update-data/genre-suggestions.md) and [bulk tag](update-data/bulk-tagging.md) answers don't make a new group with a metadata group's name.
+- **client-pipeline:** the page (`src/routes/metadata-groups/`), its sidebar entry, and two manifest fields the host reads from every switched-on plugin: `metaGroups`, the groups the Gallery's Grid filters list (the host's `MetaGroupsSync` hands them to the shared filters), and `takenNames`, the names the tag and album prompts list as taken and a pasted tag skips (`useTakenNames`).
+- **portfolio:** its manifest's `metaGroups`, read from `METADATAGROUPS.json` (or its `.local.json`), which the portfolio hands to the shared filters and Numbers at load.
+
+The shared filters keep the groups they were given (`setMetaGroups` in `shared/utils/metadata-groups.ts`) rather than reading the plugin's file, so with the plugin off they list no groups, the portfolio's build leaves the file out, and the prompts no longer list the names. Its files stay in the photo data. A smart album filtering by a camera or lens group finds no photos while it's off. The folder was `metainfo/` (`METAINFO.json`) before the plugin.
+
+> **Frontend analogy:** the shared filters are like a component reading a context with an empty default: the plugin is the provider, and without it the component still renders, just with nothing to list.

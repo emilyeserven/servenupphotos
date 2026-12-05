@@ -50,6 +50,10 @@ type Client struct {
 	// Local is the local copy of what was last read from GitHub; nil keeps
 	// none.
 	Local *LocalCopy
+	// PluginOn says which plugins are switched on, for the host code that
+	// asks them for something, such as the names they keep taken (see
+	// takenNames); nil counts every plugin as off.
+	PluginOn PluginOn
 }
 
 // New returns a Client for GitHub's public API that keeps pending changes in

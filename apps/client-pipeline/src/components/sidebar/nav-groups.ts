@@ -1,6 +1,5 @@
 import {
   ActivityIcon,
-  ApertureIcon,
   BookImageIcon,
   CalendarDaysIcon,
   RouteIcon,
@@ -175,11 +174,11 @@ export const navGroups: readonly NavGroup[] = [
         })),
       },
       {
-        // The camera and lens pages; Gear itself opens Camera Overrides.
+        // The camera and lens pages; Gear opens Custom Lenses. Camera Overrides and Metadata Groups
+        // are their plugins' own entries in this section.
         title: "Gear",
-        url: "/camera-overrides",
+        url: "/custom-lenses",
         icon: CameraIcon,
-        children: [{ title: "Metadata Groups", url: "/metadata-groups", icon: ApertureIcon }],
       },
     ],
   },
