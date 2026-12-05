@@ -24,7 +24,7 @@ function withSaved(old: PluginsResponse | undefined, saved: PluginInfo) {
 function NeedsNote({ on, needsOff }: { on: boolean; needsOff: string[] }) {
   if (!on || needsOff.length === 0) return null;
   return (
-    <p className="text-muted-foreground text-sm">
+    <p className="pl-7 text-sm text-amber-700 dark:text-amber-400">
       Stays off until {needsOff.join(" and ")} is turned on, since it needs{" "}
       {needsOff.length === 1 ? "it" : "them"}.
     </p>
