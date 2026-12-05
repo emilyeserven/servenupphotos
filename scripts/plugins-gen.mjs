@@ -14,7 +14,8 @@
 // - apps/portfolio/src/utils/plugins.gen.ts imports the portfolio part of each plugin switched on
 //   in the pipeline (plugins/PLUGINS.json in the photo data; a plugin missing there is on), so a
 //   plugin that's off never reaches the site's bundle, and lists the plugins with portfolio pages,
-//   which the portfolio's `__root.tsx` turns away while they're off.
+//   which the portfolio's `__root.tsx` turns away while they're off. `--switched-off` prints those
+//   plugins' IDs, so the portfolio's production build leaves their pages out too.
 // - apps/portfolio/package.json lists every portfolio part as a workspace dependency.
 // - apps/portfolio/src/utils/slots.gen.ts is the portfolio's `SlotId` type, from every
 //   `<Slot id="…" />` in its own files.
@@ -251,8 +252,11 @@ export async function generatedFiles() {
 }
 
 // Writes the files when run, not when the check imports this module.
-// With --lists, only the git-ignored files.
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// With --lists, only the git-ignored files. With --switched-off, it writes nothing and prints the IDs
+// of the plugins switched off as a JSON array, for the portfolio's build to leave them out.
+if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv.includes("--switched-off")) {
+  console.log(JSON.stringify([...(await switchedOff())].toSorted()));
+} else if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const lists = process.argv.includes("--lists");
   for (const [file, text] of await generatedFiles()) {
     if (lists && !IGNORED_FILES.includes(file)) continue;
