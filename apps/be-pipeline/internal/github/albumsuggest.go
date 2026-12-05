@@ -125,7 +125,7 @@ func (c *Client) PreviewAlbumSuggestions(ctx context.Context, gh settings.GitHub
 		return AlbumSuggestionsPreview{}, perr
 	}
 	photos, unknown := answeredPhotos(scan, pickedPhotos, parsed.names())
-	n := newGroupNamer(Albums, scan.w.groups(), scan.w.entries(MetaInfo))
+	n := newGroupNamer(Albums, scan.w.groups(), c.takenNames(scan.w))
 	preview := AlbumSuggestionsPreview{Albums: []AlbumSuggestion{}, Unknown: unknown, Others: answeredExtra(photos, len(pickedPhotos))}
 	for _, a := range parsed.Albums {
 		s := n.suggestion(a.Album, a.Description, a.Parent)

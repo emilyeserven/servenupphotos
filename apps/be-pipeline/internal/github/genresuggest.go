@@ -207,7 +207,7 @@ func (c *Client) PreviewGenreSuggestions(ctx context.Context, gh settings.GitHub
 	}
 	photos, unknown := answeredPhotos(scan, pickedPhotos, parsed.names())
 	groups := scan.w.groups()
-	g := genrePlanner{n: newGroupNamer(Genres, groups, scan.w.entries(MetaInfo)), descriptions: genreDescriptions(parsed), reassign: reassign}
+	g := genrePlanner{n: newGroupNamer(Genres, groups, c.takenNames(scan.w)), descriptions: genreDescriptions(parsed), reassign: reassign}
 	preview := GenreSuggestionsPreview{Photos: []BulkTagPhotoPlan{}, NewGenres: []GenreNew{}, Unknown: unknown, Others: answeredExtra(photos, len(pickedPhotos))}
 	for _, p := range photos {
 		preview.Photos = append(preview.Photos, g.plan(p, parsed))

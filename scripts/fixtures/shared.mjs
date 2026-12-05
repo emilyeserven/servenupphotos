@@ -463,7 +463,7 @@ export const added = {
 
 function metaGroupFile(id, name, field, { parent = "", order = 0, values = [], range } = {}) {
   return {
-    path: `${FOLDER}/metainfo/${id}.json`,
+    path: `${FOLDER}/metadata-groups/${id}.json`,
     data: { id, name, description: "", field, parent, order, values, ...(range && { range }) },
   };
 }

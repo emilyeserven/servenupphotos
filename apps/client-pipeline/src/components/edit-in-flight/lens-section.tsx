@@ -1,5 +1,5 @@
 import { ChevronRightIcon } from "lucide-react";
-import { CustomLensFields, MetadataGroupsNote } from "#components/custom-lens-card";
+import { CustomLensFields, CustomLensesNote } from "#components/custom-lens-card";
 import { type CustomLens } from "#queries/lenses";
 import { type LensChoice } from "#utils/custom-lens";
 
@@ -28,7 +28,7 @@ export function LensSection({ value, onChange, lenses, defaultOpen, disabled }: 
       </summary>
       <div className="mt-3 flex flex-col gap-3">
         <p className="text-muted-foreground text-sm">
-          Saving changes writes it, with the overrides, over the JSON. <MetadataGroupsNote />
+          Saving changes writes it, with the overrides, over the JSON. <CustomLensesNote />
         </p>
         <CustomLensFields value={value} onChange={onChange} lenses={lenses} disabled={disabled} />
       </div>

@@ -1,20 +1,24 @@
-import type { MetaGroup } from "#queries/metainfo";
-import { hasValue, type MetaValueCount, valueKey } from "#utils/meta-values";
+import type { MetaGroupFile } from "#queries/groups";
+import {
+  hasValue,
+  type MetaValueCount,
+  valueKey,
+} from "#routes/metadata-groups/-utils/meta-values";
 
 /** A group in the list, with how far it's nested. */
 export interface MetaGroupRow {
-  group: MetaGroup;
+  group: MetaGroupFile;
   /** 0 for a group not in another. */
   depth: number;
 }
 
 /** Sorts groups by their saved order, then by name. */
-function byOrder(a: MetaGroup, b: MetaGroup): number {
+function byOrder(a: MetaGroupFile, b: MetaGroupFile): number {
   return (a.order ?? 0) - (b.order ?? 0) || a.name.localeCompare(b.name, "en");
 }
 
 /** The groups directly in parent ("" for the top level), in order. */
-export function childrenOf(groups: MetaGroup[], parent: string): MetaGroup[] {
+export function childrenOf(groups: MetaGroupFile[], parent: string): MetaGroupFile[] {
   return groups.filter((group) => (group.parent ?? "") === parent).toSorted(byOrder);
 }
 
@@ -22,7 +26,7 @@ export function childrenOf(groups: MetaGroup[], parent: string): MetaGroup[] {
  * The groups to save to move the group with id one place up (-1) or down (1) among siblings, in
  * order: every sibling numbered by its new place, keeping only the ones whose order changes.
  */
-export function movedGroups(siblings: MetaGroup[], id: string, by: -1 | 1): MetaGroup[] {
+export function movedGroups(siblings: MetaGroupFile[], id: string, by: -1 | 1): MetaGroupFile[] {
   const from = siblings.findIndex((group) => group.id === id);
   const to = from + by;
   if (from === -1 || to < 0 || to >= siblings.length) return [];
@@ -33,17 +37,22 @@ export function movedGroups(siblings: MetaGroup[], id: string, by: -1 | 1): Meta
 }
 
 /** Whether group's parent is one of groups; one whose parent is gone is listed at the top. */
-function hasKnownParent(groups: MetaGroup[], group: MetaGroup): boolean {
+function hasKnownParent(groups: MetaGroupFile[], group: MetaGroupFile): boolean {
   return Boolean(group.parent) && groups.some((g) => g.id === group.parent);
 }
 
-function addRows(groups: MetaGroup[], group: MetaGroup, depth: number, rows: MetaGroupRow[]) {
+function addRows(
+  groups: MetaGroupFile[],
+  group: MetaGroupFile,
+  depth: number,
+  rows: MetaGroupRow[],
+) {
   rows.push({ group, depth });
   for (const child of childrenOf(groups, group.id)) addRows(groups, child, depth + 1, rows);
 }
 
 /** The groups as a tree: each top-level group in order, with the groups in it under it. */
-export function groupTree(groups: MetaGroup[]): MetaGroupRow[] {
+export function groupTree(groups: MetaGroupFile[]): MetaGroupRow[] {
   const rows: MetaGroupRow[] = [];
   const top = groups.filter((group) => !hasKnownParent(groups, group)).toSorted(byOrder);
   for (const group of top) addRows(groups, group, 0, rows);
@@ -51,7 +60,7 @@ export function groupTree(groups: MetaGroup[]): MetaGroupRow[] {
 }
 
 /** The IDs of the group and every group in it, however deep. */
-export function withDescendants(groups: MetaGroup[], id: string): Set<string> {
+export function withDescendants(groups: MetaGroupFile[], id: string): Set<string> {
   const ids = new Set([id]);
   for (const row of groupTree(groups)) {
     if (row.group.parent && ids.has(row.group.parent)) ids.add(row.group.id);
@@ -62,8 +71,8 @@ export function withDescendants(groups: MetaGroup[], id: string): Set<string> {
 /** How many photos have a value of the group or of a group in it. */
 export function groupPhotoCount(
   values: MetaValueCount[],
-  groups: MetaGroup[],
-  group: MetaGroup,
+  groups: MetaGroupFile[],
+  group: MetaGroupFile,
 ): number {
   const ids = withDescendants(groups, group.id);
   const inside = groups.filter((g) => ids.has(g.id));
@@ -78,7 +87,7 @@ export function groupPhotoCount(
  * meant to overlap.
  */
 export function otherGroupNames(
-  groups: MetaGroup[],
+  groups: MetaGroupFile[],
   id: string | undefined,
   parent: string,
   key: string,
@@ -91,18 +100,18 @@ export function otherGroupNames(
 }
 
 /** Whether the group says which values it has, with a range or a list, rather than only holding groups. */
-function hasOwnValues(group: MetaGroup): boolean {
+function hasOwnValues(group: MetaGroupFile): boolean {
   return Boolean(group.range) || group.values.length > 0;
 }
 
 /** The values the photos have that parent covers: its own, or every one when it only holds groups. */
-function scopeOf(values: MetaValueCount[], parent: MetaGroup | undefined): MetaValueCount[] {
+function scopeOf(values: MetaValueCount[], parent: MetaGroupFile | undefined): MetaValueCount[] {
   const had = values.filter((v) => v.count > 0);
   return parent && hasOwnValues(parent) ? had.filter((v) => hasValue(parent, v.value)) : had;
 }
 
 /** The groups under parent at any depth, or every group when there's no parent. */
-function groupsUnder(groups: MetaGroup[], parent: MetaGroup | undefined): MetaGroup[] {
+function groupsUnder(groups: MetaGroupFile[], parent: MetaGroupFile | undefined): MetaGroupFile[] {
   if (!parent) return groups;
   const ids = withDescendants(groups, parent.id);
   return groups.filter((g) => g.id !== parent.id && ids.has(g.id));
@@ -114,8 +123,8 @@ function groupsUnder(groups: MetaGroup[], parent: MetaGroup | undefined): MetaGr
  */
 export function uncoveredValues(
   values: MetaValueCount[],
-  groups: MetaGroup[],
-  parent?: MetaGroup,
+  groups: MetaGroupFile[],
+  parent?: MetaGroupFile,
 ): MetaValueCount[] {
   const under = groupsUnder(groups, parent);
   return scopeOf(values, parent).filter((v) => !under.some((g) => hasValue(g, v.value)));

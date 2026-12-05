@@ -1,10 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { PromptCopyButton } from "#components/edit-in-flight/prompt-copy-button";
 import type { ExifPlace, PhotoDetails } from "#components/photo-details";
-import { metaGroups } from "#queries/metainfo";
+import { useTakenNames } from "#hooks/use-taken-names";
 import { organizeQuery } from "#queries/organize";
 import { placesQuery, readEntries } from "#queries/places";
-import { useCombinedData } from "#stores/combined-data";
 import { knownLines } from "#utils/location-prompt";
 import { tagPrompt } from "#utils/tag-prompt";
 
@@ -25,14 +24,13 @@ export function TagPromptButton({ imageUrl, details, exif }: TagPromptButtonProp
   const organize = useQuery(organizeQuery);
   const places = useQuery(placesQuery);
   const known = knownLines({ details, exif, places: readEntries(places.data?.places) });
-  const combined = useCombinedData();
-  const groups = metaGroups(combined.data);
+  const taken = useTakenNames();
   const data = organize.data;
   return (
     <PromptCopyButton
       label="Copy a tag prompt for an LLM"
       disabled={!data}
-      prompt={() => (data ? tagPrompt(imageUrl, { ...data, metaGroups: groups, known }) : "")}
+      prompt={() => (data ? tagPrompt(imageUrl, { ...data, taken, known }) : "")}
     />
   );
 }

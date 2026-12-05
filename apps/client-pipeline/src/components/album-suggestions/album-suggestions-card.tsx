@@ -7,15 +7,14 @@ import { ErrorNote } from "#components/error-note";
 import { PasteAnswer, type PromptToSend } from "#components/paste-answer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { usePastedAnswer } from "#hooks/use-pasted-answer";
+import { useTakenNames } from "#hooks/use-taken-names";
 import {
   type AlbumPick,
   pickAlbumPhotosMutation,
   previewAlbumSuggestionsMutation,
 } from "#queries/album-suggestions";
-import { metaGroups } from "#queries/metainfo";
 import { organizeQuery } from "#queries/organize";
 import { placesQuery, readEntries } from "#queries/places";
-import { useCombinedData } from "#stores/combined-data";
 import { albumPrompt } from "#utils/album-prompt";
 
 /**
@@ -75,15 +74,9 @@ function PickedAlbums({ pick }: { pick: AlbumPick }) {
 function useAlbumPrompt(pick: AlbumPick): PromptToSend {
   const organize = useQuery(organizeQuery);
   const places = useQuery(placesQuery);
-  const combined = useCombinedData();
+  const taken = useTakenNames();
   const data = organize.data;
   const prompt = () =>
-    data
-      ? albumPrompt(
-          pick.photos,
-          { ...data, metaGroups: metaGroups(combined.data) },
-          readEntries(places.data?.places),
-        )
-      : "";
+    data ? albumPrompt(pick.photos, { ...data, taken }, readEntries(places.data?.places)) : "";
   return { feature: "Album suggestions", prompt, disabled: !data };
 }

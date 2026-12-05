@@ -4,7 +4,7 @@ import { PasteAnswer, type PromptToSend } from "#components/paste-answer";
 import { PruneTagReview } from "#components/prune-tags/prune-tag-review";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { usePastedAnswer } from "#hooks/use-pasted-answer";
-import { metaGroups } from "#queries/metainfo";
+import { useTakenNames } from "#hooks/use-taken-names";
 import { organizeQuery } from "#queries/organize";
 import { previewPruneTagsMutation } from "#queries/prune-tags";
 import { tagLibraryQuery } from "#queries/tag-library";
@@ -58,16 +58,11 @@ function useTagCounts(): Map<string, number> | undefined {
 function usePrunePrompt(): (() => string) | undefined {
   const organize = useQuery(organizeQuery);
   const library = useQuery(tagLibraryQuery);
-  const combined = useCombinedData();
+  const taken = useTakenNames();
   const counts = useTagCounts();
   const [data, few] = [organize.data, library.data];
   if (!data || !counts || !few) return undefined;
-  return () =>
-    pruneTagPrompt(
-      { ...data, metaGroups: metaGroups(combined.data) },
-      counts,
-      fewPhotoTagLines(few),
-    );
+  return () => pruneTagPrompt({ ...data, taken }, counts, fewPhotoTagLines(few));
 }
 
 /**

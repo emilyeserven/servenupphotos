@@ -75,6 +75,22 @@ func init() {
 			}
 		},
 	})
+	plugin.Register(plugin.Plugin{
+		ID: "metadata-groups",
+		DataKinds: []plugin.DataKind{{
+			Key: "metainfo", Name: "metadata group", Folder: "metadata-groups", AllFile: "METADATAGROUPS.json",
+		}},
+		TakenNames: func(files map[string][]json.RawMessage) map[string]string {
+			names := map[string]string{}
+			for _, f := range files["metadata-groups"] {
+				var g struct{ Name string }
+				if json.Unmarshal(f, &g) == nil {
+					names[g.Name] = "a metadata group has that name"
+				}
+			}
+			return names
+		},
+	})
 	plugin.Register(plugin.Plugin{ID: "gear-photos", DataKinds: []plugin.DataKind{{
 		Key: "gearphotos", Name: "gear picture", Folder: "gear-photos", AllFile: "GEARPHOTOS.json",
 	}}})

@@ -24,7 +24,7 @@ import {
   withAdded,
 } from "./shared.mjs";
 
-const baseMetaInfo = readFolder("metainfo", "METAINFO");
+const baseMetaInfo = readFolder("metadata-groups", "METADATAGROUPS");
 
 const baseCameras = readFolder("camera-overrides", "CAMERAOVERRIDES");
 
@@ -135,7 +135,7 @@ function combinedFiles(
     genres: combinedFile("genres", "ALLGENRES.json", genres, branch),
     places: combinedFile("places", "PLACES.json", places, branch),
     localizations: combinedFile("localizations", "LOCALIZATIONS.json", localizations, branch),
-    metainfo: combinedFile("metainfo", "METAINFO.json", metainfo, branch),
+    metainfo: combinedFile("metadata-groups", "METADATAGROUPS.json", metainfo, branch),
     cameras: combinedFile("camera-overrides", "CAMERAOVERRIDES.json", cameras, branch),
     lensoverrides: combinedFile(
       "camera-overrides-lenses",

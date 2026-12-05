@@ -26,6 +26,7 @@ import {
 } from "@servenup/shared/utils/color-search";
 import type { BookRef } from "@servenup/shared/utils/in-book";
 import type { Liker } from "@servenup/shared/utils/liked-by";
+import { useMetaGroups } from "@servenup/shared/utils/metadata-groups";
 import type { PhotoBook } from "@servenup/shared/utils/photo-book";
 import { photosInBook } from "@servenup/shared/utils/photo-book-order";
 import {
@@ -124,6 +125,8 @@ export function useGridFilters<T extends GridFile>(all: T[], files: T[]) {
   const edits = useLocalEditsStore((s) => s.edits);
   const { data } = useCombinedData();
   const likers = usePhotoLikers();
+  // Filters again when the metadata groups change, as a group filter reads them.
+  useMetaGroups();
   const groups = useMemo(() => ({ likers, books: booksByPath(photoBooks(data)) }), [likers, data]);
   const { photos: every, paths } = useMemo(
     () => galleryPhotos(all, edits, groups),

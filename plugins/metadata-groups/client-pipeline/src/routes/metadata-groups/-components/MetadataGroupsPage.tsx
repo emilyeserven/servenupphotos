@@ -1,23 +1,41 @@
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { CustomLensesSection } from "#components/custom-lenses/section";
-import { MetaGroupEditor } from "#components/metadata-group-editor";
-import { MetaMoveButtons } from "#components/metadata-move-buttons";
-import { MetaUncovered } from "#components/metadata-uncovered";
-import { GitHubGate } from "#components/organize-page";
-import { Page } from "#components/page";
-import { QueryResult } from "#components/query-result";
-import { Button } from "#components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "#components/ui/tabs";
-import { META_FIELDS, type MetaFieldInfo, type MetaGroup, metaGroups } from "#queries/metainfo";
-import type { CombinedData } from "#queries/photos";
-import { useCombinedData } from "#stores/combined-data";
-import type { CombinedPhoto } from "#utils/group-photos";
-import { groupPhotoCount, groupTree, uncoveredValues } from "#utils/meta-groups";
-import { fieldValues, type MetaValueCount, showRange } from "#utils/meta-values";
-import { shownPhotos } from "#utils/place-seeds";
-import { cn } from "#utils/utils";
+import { META_FIELDS, type MetaFieldInfo, type MetaGroupFile, metaGroups } from "#queries/groups";
+import { MetaGroupEditor } from "#routes/metadata-groups/-components/MetadataGroupEditor";
+import { MetaMoveButtons } from "#routes/metadata-groups/-components/MetadataMoveButtons";
+import { MetaUncovered } from "#routes/metadata-groups/-components/MetadataUncovered";
+import {
+  groupPhotoCount,
+  groupTree,
+  uncoveredValues,
+} from "#routes/metadata-groups/-utils/meta-groups";
+import {
+  fieldValues,
+  type MetaValueCount,
+  showRange,
+} from "#routes/metadata-groups/-utils/meta-values";
+import { GitHubGate } from "@servenup/client-pipeline/src/components/organize-page";
+import { Page } from "@servenup/client-pipeline/src/components/page";
+import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@servenup/client-pipeline/src/components/ui/tabs";
+import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
+import { useCombinedData } from "@servenup/client-pipeline/src/stores/combined-data";
+import type { CombinedPhoto } from "@servenup/client-pipeline/src/utils/group-photos";
+import { shownPhotos } from "@servenup/client-pipeline/src/utils/place-seeds";
+import { cn } from "@servenup/client-pipeline/src/utils/utils";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 import { count } from "@servenup/shared/utils/words";
 
@@ -27,7 +45,7 @@ export function MetadataGroupsPage() {
     <Page
       wide
       title="Metadata Groups"
-      description="Named groups of the photos' metadata values, such as the wide-angle focal lengths, or every way EXIF spells one lens, and custom lenses to pick on the Photo page. Each group is its own JSON file, combined into METAINFO.json. The portfolio doesn't use them yet."
+      description="Named groups of the photos' metadata values, such as the wide-angle focal lengths, or every way EXIF spells one lens, which the portfolio's Grid filters and Numbers list. Each group is its own JSON file, combined into METADATAGROUPS.json."
     >
       <GitHubGate>{() => <MetaGroupTabs />}</GitHubGate>
     </Page>
@@ -59,23 +77,17 @@ function FieldTabs({ data }: { data: CombinedData }) {
       {META_FIELDS.map((info) => (
         <TabsContent key={info.field} value={info.field}>
           <FieldGroups info={info} photos={photos} groups={groups} />
-          <FieldExtras field={info.field} />
         </TabsContent>
       ))}
     </Tabs>
   );
 }
 
-/** What a tab has besides its groups: the Lenses tab's custom lenses. */
-function FieldExtras({ field }: { field: MetaFieldInfo["field"] }) {
-  return field === "lens" ? <CustomLensesSection /> : null;
-}
-
 interface FieldGroupsProps {
   info: MetaFieldInfo;
   photos: CombinedPhoto[];
   /** Every field's groups. */
-  groups: MetaGroup[];
+  groups: MetaGroupFile[];
 }
 
 /** One field's groups listed on the left, and the chosen one, or a new one, edited on the right. */
@@ -102,7 +114,7 @@ function FieldGroups({ info, photos, groups }: FieldGroupsProps) {
 
 interface GroupListProps {
   info: MetaFieldInfo;
-  groups: MetaGroup[];
+  groups: MetaGroupFile[];
   values: MetaValueCount[];
   chosen?: string;
   /** Chooses a group by ID, or null for a new one. */
@@ -153,9 +165,9 @@ function GroupList({ info, groups, values, chosen, onChoose }: GroupListProps) {
 
 interface GroupRowProps {
   info: MetaFieldInfo;
-  group: MetaGroup;
+  group: MetaGroupFile;
   /** The field's groups, to move the group among its siblings. */
-  groups: MetaGroup[];
+  groups: MetaGroupFile[];
   /** How far it's nested, to indent it. */
   depth: number;
   /** How many groups are directly in it. */
@@ -168,13 +180,13 @@ interface GroupRowProps {
 }
 
 /** How many values the group lists, or how many groups are in it when it lists none. */
-function listed(group: MetaGroup, subgroups: number): string {
+function listed(group: MetaGroupFile, subgroups: number): string {
   const values = group.values.length;
   return values === 0 && subgroups > 0 ? count(subgroups, "group") : count(values, "value");
 }
 
 /** What the group covers: its range, such as "10–24 mm", or how many values or groups it has. */
-function coverage(info: MetaFieldInfo, group: MetaGroup, subgroups: number): string {
+function coverage(info: MetaFieldInfo, group: MetaGroupFile, subgroups: number): string {
   return group.range ? showRange(info.field, group.range) : listed(group, subgroups);
 }
 

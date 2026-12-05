@@ -1,13 +1,13 @@
 import { useMutation } from "@tanstack/react-query";
 import { ArrowDownIcon, ArrowUpIcon } from "lucide-react";
-import { Button } from "#components/ui/button";
-import { type MetaGroup, saveMetaGroupMutation } from "#queries/metainfo";
-import { childrenOf, movedGroups } from "#utils/meta-groups";
+import { type MetaGroupFile, saveMetaGroupMutation } from "#queries/groups";
+import { childrenOf, movedGroups } from "#routes/metadata-groups/-utils/meta-groups";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 
 interface MetaMoveButtonsProps {
-  group: MetaGroup;
+  group: MetaGroupFile;
   /** The field's groups. */
-  groups: MetaGroup[];
+  groups: MetaGroupFile[];
 }
 
 /**

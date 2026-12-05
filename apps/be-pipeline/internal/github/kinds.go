@@ -41,7 +41,6 @@ var dataKinds = []combinedKind{
 	{name: "genres", folder: Genres.Folder, allFile: Genres.AllFile},
 	{name: "places", folder: Places.Folder, allFile: Places.AllFile},
 	{name: "localizations", folder: Localizations.Folder, allFile: Localizations.AllFile},
-	{name: "metainfo", folder: MetaInfo.Folder, allFile: MetaInfo.AllFile},
 	{name: "lenses", folder: Lenses.Folder, allFile: Lenses.AllFile},
 	{name: "captions", folder: Captions.Folder, allFile: Captions.AllFile},
 	{name: "timeline", folder: Trips.Folder, allFile: Trips.AllFile},

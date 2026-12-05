@@ -60,6 +60,7 @@
     "@servenup/graph-portfolio": "workspace:*",
     "@servenup/likes-portfolio": "workspace:*",
     "@servenup/lucky-portfolio": "workspace:*",
+    "@servenup/metadata-groups-portfolio": "workspace:*",
     "@servenup/photo-data": "workspace:*",
     "@servenup/photo-sets-portfolio": "workspace:*",
     "@servenup/raw-vs-edited-portfolio": "workspace:*",

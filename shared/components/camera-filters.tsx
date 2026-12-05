@@ -11,6 +11,7 @@ import {
   parseCameraFilters,
 } from "#utils/camera-filters";
 import { COLOR_FILTER_KEYS, colorFilterCount, parseColorFilters } from "#utils/color-search";
+import { useMetaGroups } from "#utils/metadata-groups";
 import { filterPhotos, parseFilters } from "#utils/photo-filters";
 import type { Photo } from "#utils/photos";
 import { parseTextSearch, searchPhotos } from "#utils/text-search";
@@ -84,6 +85,8 @@ export function CameraFilterBar({
   end?: ReactNode;
 }) {
   const search = useSearch({ strict: false });
+  // Draws again when the pipeline's metadata groups change, so the filters list them.
+  useMetaGroups();
   const own = parseCameraFilters(search);
   const query = searchable ? parseTextSearch(search).q : undefined;
   const shared = parseFilters(search);

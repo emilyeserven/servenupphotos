@@ -12,7 +12,7 @@ While it's off, the files stay where they are, the page is Not found and its sid
 
 ## The file
 
-Each camera's rules are one file, `camera-overrides/<id>.json`, and **Commit** combines them into `camera-overrides/CAMERAOVERRIDES.json` the way it combines metadata groups into `METAINFO.json`. Saving or removing one (`PUT` or `DELETE /api/camera-overrides/cameras/<id>`) is a [change waiting for Commit](pending-changes.md), counted by the sync button as a camera override. A save for a camera another override is already for is refused with a 409. The folder was `cameras/` (`CAMERAS.json`) before the plugin.
+Each camera's rules are one file, `camera-overrides/<id>.json`, and **Commit** combines them into `camera-overrides/CAMERAOVERRIDES.json` the way it combines metadata groups into `METADATAGROUPS.json`. Saving or removing one (`PUT` or `DELETE /api/camera-overrides/cameras/<id>`) is a [change waiting for Commit](pending-changes.md), counted by the sync button as a camera override. A save for a camera another override is already for is refused with a 409. The folder was `cameras/` (`CAMERAS.json`) before the plugin.
 
 ```json
 {

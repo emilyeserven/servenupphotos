@@ -1,33 +1,41 @@
 import { useState } from "react";
-import { EntryEditorButtons } from "#components/entry-buttons";
-import { FieldLabel } from "#components/field-label";
-import { MetaParentField } from "#components/metadata-parent-field";
-import { MetaRangePicker, rangeStops } from "#components/metadata-range-picker";
-import { MetaUncovered } from "#components/metadata-uncovered";
-import { MetaValuePicker } from "#components/metadata-value-picker";
-import { Card, CardContent, CardHeader, CardTitle } from "#components/ui/card";
-import { Input } from "#components/ui/input";
-import { Textarea } from "#components/ui/textarea";
 import {
   deleteMetaGroupMutation,
   type MetaFieldInfo,
-  type MetaGroup,
+  type MetaGroupFile,
   metaGroupId,
   type MetaRange,
   type MetaValue,
   saveMetaGroupMutation,
-} from "#queries/metainfo";
-import { uncoveredValues } from "#utils/meta-groups";
-import type { MetaValueCount } from "#utils/meta-values";
+} from "#queries/groups";
+import { MetaParentField } from "#routes/metadata-groups/-components/MetadataParentField";
+import {
+  MetaRangePicker,
+  rangeStops,
+} from "#routes/metadata-groups/-components/MetadataRangePicker";
+import { MetaUncovered } from "#routes/metadata-groups/-components/MetadataUncovered";
+import { MetaValuePicker } from "#routes/metadata-groups/-components/MetadataValuePicker";
+import { uncoveredValues } from "#routes/metadata-groups/-utils/meta-groups";
+import type { MetaValueCount } from "#routes/metadata-groups/-utils/meta-values";
+import { EntryEditorButtons } from "@servenup/client-pipeline/src/components/entry-buttons";
+import { FieldLabel } from "@servenup/client-pipeline/src/components/field-label";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import { Input } from "@servenup/client-pipeline/src/components/ui/input";
+import { Textarea } from "@servenup/client-pipeline/src/components/ui/textarea";
 
 interface MetaGroupEditorProps {
   info: MetaFieldInfo;
   /** The group to edit; undefined for a new one. */
-  group?: MetaGroup;
+  group?: MetaGroupFile;
   /** Every value of the field, to choose from. */
   values: MetaValueCount[];
   /** The field's groups, to keep two from sharing a name and to put this one in. */
-  groups: MetaGroup[];
+  groups: MetaGroupFile[];
   /** After a save, with the group's ID. */
   onSaved: (id: string) => void;
   onRemoved: () => void;
@@ -37,7 +45,7 @@ interface MetaGroupEditorProps {
  * Where the group goes among its siblings: its saved place while it stays in the same parent, else
  * after the groups already in the new one.
  */
-function orderFor(group: MetaGroup | undefined, parent: string, groups: MetaGroup[]) {
+function orderFor(group: MetaGroupFile | undefined, parent: string, groups: MetaGroupFile[]) {
   if (group && (group.parent ?? "") === parent) return group.order;
   const siblings = groups.filter((g) => (g.parent ?? "") === parent && g.id !== group?.id);
   return Math.max(-1, ...siblings.map((g) => g.order ?? 0)) + 1;
@@ -46,10 +54,10 @@ function orderFor(group: MetaGroup | undefined, parent: string, groups: MetaGrou
 /** The group as typed, as it would be saved: a range for a ranged field, else its values. */
 function drafted(
   info: MetaFieldInfo,
-  group: MetaGroup | undefined,
+  group: MetaGroupFile | undefined,
   draft: Draft,
-  groups: MetaGroup[],
-): MetaGroup {
+  groups: MetaGroupFile[],
+): MetaGroupFile {
   const name = draft.name.trim();
   const base = {
     id: group?.id ?? metaGroupId(info.field, name),
@@ -78,7 +86,7 @@ function wholeRange(values: MetaValueCount[]): MetaRange {
   return { min: stops[0] ?? 0, max: stops.at(-1) ?? 0 };
 }
 
-function startingDraft(group: MetaGroup | undefined, values: MetaValueCount[]): Draft {
+function startingDraft(group: MetaGroupFile | undefined, values: MetaValueCount[]): Draft {
   if (!group)
     return { name: "", description: "", parent: "", values: [], range: wholeRange(values) };
   return { ...group, parent: group.parent ?? "", range: group.range ?? wholeRange(values) };
@@ -100,7 +108,7 @@ function backwards({ min = -Infinity, max = Infinity }: MetaRange): string {
 }
 
 /** Why the group can't be saved as typed, or "" when it can. */
-function problem(next: MetaGroup, groups: MetaGroup[]): string {
+function problem(next: MetaGroupFile, groups: MetaGroupFile[]): string {
   if (!next.name) return "Give the group a name.";
   const taken = groups.find(
     (g) => g.id !== next.id && g.name.toLowerCase() === next.name.toLowerCase(),

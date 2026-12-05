@@ -64,7 +64,7 @@ export function inflightFixtures() {
         folder: `${FOLDER}/localizations`,
         files: added.localizations.map(groupFile),
       },
-      metainfo: { folder: `${FOLDER}/metainfo`, files: added.metainfo.map(groupFile) },
+      metainfo: { folder: `${FOLDER}/metadata-groups`, files: added.metainfo.map(groupFile) },
       cameras: { folder: `${FOLDER}/camera-overrides`, files: added.cameras.map(groupFile) },
       lensoverrides: {
         folder: `${FOLDER}/camera-overrides-lenses`,
