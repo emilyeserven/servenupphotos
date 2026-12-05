@@ -1,15 +1,18 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import type { ModelChoice } from "#utils/model-choice";
+import type { HermesPick } from "#utils/hermes-pick";
 
 interface ModelPicksState {
-  /** The model last picked on each page, by the page's name, such as "Bulk tagging". */
-  picks: Record<string, ModelChoice>;
-  /** Remembers the model picked on a page. */
-  pick: (feature: string, choice: ModelChoice) => void;
+  /**
+   * The profile and model last picked on each page, by the page's name, such as "Bulk tagging".
+   * Picks saved before profiles could be picked have no profile; read them with `pickOf`.
+   */
+  picks: Record<string, Partial<HermesPick>>;
+  /** Remembers the profile and model picked on a page. */
+  pick: (feature: string, choice: HermesPick) => void;
 }
 
-/** The model last picked beside each page's Send to Hermes button, kept in this browser. */
+/** The profile and model last picked beside each page's Send to Hermes button, kept in this browser. */
 export const useModelPicksStore = create<ModelPicksState>()(
   persist(
     (set) => ({

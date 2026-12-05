@@ -35,7 +35,10 @@ type saved struct {
 	URL string `json:"url,omitempty"`
 	// Key is API_SERVER_KEY from ~/.hermes/.env. It's a secret, so it never leaves the backend.
 	Key string `json:"key,omitempty"`
-	// Sessions is the Hermes session each pipeline page sends to, by the page's name.
+	// Profiles are the Hermes profiles (Bots in Hermes Desktop) the picker offers besides the
+	// default one, in the order it shows them.
+	Profiles []profile `json:"profiles,omitempty"`
+	// Sessions is the Hermes session each pipeline page sends to, by sessionKey.
 	Sessions map[string]session `json:"sessions,omitempty"`
 }
 
@@ -52,6 +55,8 @@ func (s saved) conn(client *http.Client) conn {
 type publicSettings struct {
 	URL string              `json:"url"`
 	Key plugin.SecretStatus `json:"key"`
+	// Profiles are the saved Hermes profiles, each with whether its key is saved.
+	Profiles []publicProfile `json:"profiles"`
 }
 
 // settingsBody is the body of PUT /hermes/settings and its test: a nil Key keeps the saved one,
@@ -76,16 +81,23 @@ type server struct {
 
 // addRoutes adds every route of the plugin to r.
 func (s *server) addRoutes(r *plugin.Router) {
-	r.HandleFunc("GET /hermes/settings", s.handleSettings)
-	r.HandleFunc("PUT /hermes/settings", s.handleSaveSettings)
-	r.HandleFunc("POST /hermes/settings/test", s.handleTestSettings)
-	r.HandleFunc("GET /hermes/models", s.handleModels)
-	r.HandleFunc("POST /hermes/send", s.handleSend)
+	routes := map[string]http.HandlerFunc{
+		"GET /hermes/settings":       s.handleSettings,
+		"PUT /hermes/settings":       s.handleSaveSettings,
+		"POST /hermes/settings/test": s.handleTestSettings,
+		"PUT /hermes/profiles":       s.handleSaveProfiles,
+		"GET /hermes/skill":          s.handleSkill,
+		"GET /hermes/models":         s.handleModels,
+		"POST /hermes/send":          s.handleSend,
+	}
+	for pattern, handle := range routes {
+		r.HandleFunc(pattern, handle)
+	}
 }
 
 // public is what the page may learn about cur.
 func public(cur saved) publicSettings {
-	return publicSettings{URL: cur.URL, Key: plugin.StatusOf(cur.Key)}
+	return publicSettings{URL: cur.URL, Key: plugin.StatusOf(cur.Key), Profiles: publicProfiles(cur.Profiles)}
 }
 
 // read is the saved settings, answering a 500 itself when they can't be read.
@@ -181,7 +193,7 @@ func check(ctx context.Context, c conn) checkResult {
 	}
 	found := slices.ContainsFunc(skills, func(s Skill) bool { return s.Name == pipelineSkill })
 	if !found {
-		return checkResult{OK: true, Message: fmt.Sprintf("Connected to Hermes at %s, but it doesn't have the %s skill yet. Add this repo's plugins/hermes/be-pipeline/skills folder to skills.external_dirs in ~/.hermes/config.yaml.", c.base, pipelineSkill)}
+		return checkResult{OK: true, Message: fmt.Sprintf("Connected to Hermes at %s, but it doesn't have the %s skill yet. Copy it into Hermes from the skill card below.", c.base, pipelineSkill)}
 	}
 	return checkResult{OK: true, Message: fmt.Sprintf("Connected to Hermes at %s, with the %s skill.", c.base, pipelineSkill)}
 }

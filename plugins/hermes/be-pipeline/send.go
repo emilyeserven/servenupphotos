@@ -50,15 +50,21 @@ type modelList struct {
 	Default Model `json:"default"`
 }
 
-// handleModels lists the models Hermes can send a prompt to, for the picker beside Send.
+// handleModels lists the models Hermes can send a prompt to, for the picker beside Send: the
+// default profile's, or the ?profile= one's.
 func (s *server) handleModels(w http.ResponseWriter, r *http.Request) {
 	cur, ok := s.read(w)
 	if !ok {
 		return
 	}
+	c, err := cur.connFor(s.http, r.URL.Query().Get("profile"))
+	if err != nil {
+		plugin.WriteError(w, http.StatusBadRequest, err.Error())
+		return
+	}
 	ctx, cancel := context.WithTimeout(r.Context(), testTimeout)
 	defer cancel()
-	opts, err := cur.conn(s.http).models(ctx)
+	opts, err := c.models(ctx)
 	if err != nil {
 		plugin.WriteError(w, http.StatusBadGateway, err.Error())
 		return
@@ -111,6 +117,8 @@ type sendBody struct {
 	// Hermes session.
 	Feature string `json:"feature"`
 	Prompt  string `json:"prompt"`
+	// Profile is the Hermes profile (Bot) to send to, by name; "" is the default one.
+	Profile string `json:"profile"`
 	// Provider and Model pick the model; both empty leaves it to Hermes.
 	Provider string `json:"provider"`
 	Model    string `json:"model"`
@@ -159,13 +167,14 @@ func (s *server) handleSend(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	if cur.Key == "" {
-		plugin.WriteError(w, http.StatusBadRequest, "Save Hermes's API key in Settings → Hermes first.")
+	c, err := cur.connFor(s.http, body.Profile)
+	if err != nil {
+		plugin.WriteError(w, http.StatusBadRequest, err.Error())
 		return
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), sendTimeout)
 	defer cancel()
-	result, err := s.send(ctx, cur, body)
+	result, err := s.send(ctx, c, cur, body)
 	if err != nil {
 		plugin.WriteError(w, http.StatusBadGateway, err.Error())
 		return
@@ -173,18 +182,17 @@ func (s *server) handleSend(w http.ResponseWriter, r *http.Request) {
 	plugin.WriteJSON(w, http.StatusOK, result)
 }
 
-// send runs the prompt in the page's session, once more in a fresh session when Hermes says the
-// saved one is gone.
-func (s *server) send(ctx context.Context, cur saved, body sendBody) (sendResult, error) {
-	c := cur.conn(s.http)
-	feature := strings.TrimSpace(body.Feature)
+// send runs the prompt in the page's session on c, once more in a fresh session when Hermes says
+// the saved one is gone.
+func (s *server) send(ctx context.Context, c conn, cur saved, body sendBody) (sendResult, error) {
+	key := sessionKey(body.Profile, strings.TrimSpace(body.Feature))
 	t := turn{Message: body.Prompt, SystemMessage: answerInstructions, Provider: body.Provider, Model: body.Model}
-	ses := cur.Sessions[feature]
+	ses := cur.Sessions[key]
 	fresh := body.NewSession || ses.ID == ""
 	for {
 		if fresh {
 			var err error
-			if ses, err = s.startSession(ctx, c, feature); err != nil {
+			if ses, err = s.startSession(ctx, c, body, key); err != nil {
 				return sendResult{}, err
 			}
 		}
@@ -206,10 +214,10 @@ func (s *server) send(ctx context.Context, cur saved, body sendBody) (sendResult
 	}
 }
 
-// startSession starts a Hermes session for the page and saves it as the page's session.
-func (s *server) startSession(ctx context.Context, c conn, feature string) (session, error) {
+// startSession starts a Hermes session for the page and saves it under key as the page's session.
+func (s *server) startSession(ctx context.Context, c conn, body sendBody, key string) (session, error) {
 	// Hermes keeps session titles unique, so each one says when it started.
-	ses, err := c.createSession(ctx, sessionTitle(feature, s.now()))
+	ses, err := c.createSession(ctx, sessionTitle(strings.TrimSpace(body.Feature), s.now()))
 	if err != nil {
 		return ses, err
 	}
@@ -218,7 +226,7 @@ func (s *server) startSession(ctx context.Context, c conn, feature string) (sess
 		if cur.Sessions == nil {
 			cur.Sessions = map[string]session{}
 		}
-		cur.Sessions[feature] = ses
+		cur.Sessions[key] = ses
 		return true
 	})
 	if err != nil {
