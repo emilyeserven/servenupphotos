@@ -220,3 +220,30 @@ func TestPluginKindClash(t *testing.T) {
 		t.Errorf("SaveEntry() with no clash error = %v", err)
 	}
 }
+
+// A plugin kind's in-use check sees the ID being removed and the kind's other
+// files, and a message from it refuses the removal with a 409.
+func TestPluginKindInUse(t *testing.T) {
+	f, c := newFakeGitHub(t)
+	f.openPull(prBranch, with(emptyLists, map[string]string{
+		dataRoot + "/bio/group.json":  `{"id":"group"}`,
+		dataRoot + "/bio/member.json": `{"id":"member","group":"group"}`,
+	}))
+	kind := EntryKind{Name: "bio", Folder: "bio", AllFile: "ALLBIO.json"}
+	inUse := func(id string, others []json.RawMessage) string {
+		for _, o := range others {
+			if strings.Contains(string(o), `"group":"`+id+`"`) {
+				return "It's still in use."
+			}
+		}
+		return ""
+	}
+	_, err := c.DeleteEntry(t.Context(), pullGH, kind, "group", inUse)
+	var perr *PublishError
+	if !errors.As(err, &perr) || perr.Status != http.StatusConflict || perr.Message != "It's still in use." {
+		t.Fatalf("DeleteEntry(group in use) error = %v, want the check's message as a 409", err)
+	}
+	if _, err := c.DeleteEntry(t.Context(), pullGH, kind, "member", inUse); err != nil {
+		t.Errorf("DeleteEntry(member) error = %v", err)
+	}
+}

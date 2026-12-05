@@ -105,7 +105,7 @@ function graphPresetFile(id, name, order, groupId, graph, description) {
     group: groupId,
   };
   return {
-    path: `${FOLDER}/graphs/${id}.json`,
+    path: `${FOLDER}/graph/${id}.json`,
     data: { ...data, graph: { ...settings, ...graph } },
   };
 }
@@ -349,9 +349,9 @@ export const added = {
       data: { id: "2026-11-11", day: "2026-11-11", note: "" },
     },
   ],
-  graphs: [
+  graph: [
     {
-      path: `${FOLDER}/graphs/when.json`,
+      path: `${FOLDER}/graph/when.json`,
       data: { id: "when", kind: "group", name: "When", order: 5 },
     },
     graphPresetFile("seasons-by-year", "Seasons by year", 1, "when", {
