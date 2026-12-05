@@ -59,7 +59,7 @@ func (c conn) call(ctx context.Context, method, path string, body, out any) erro
 	if err != nil {
 		return &Error{Message: unreachable(c.base, err)}
 	}
-	defer res.Body.Close()
+	defer func() { _ = res.Body.Close() }()
 	raw, err := io.ReadAll(io.LimitReader(res.Body, maxAnswer))
 	if err != nil {
 		return &Error{Message: "Hermes stopped answering partway through. Try again."}
