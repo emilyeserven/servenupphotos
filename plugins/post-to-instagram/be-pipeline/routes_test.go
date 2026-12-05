@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/plugintest"
 )
 
 const queueBody = `{"photoPath":"data/photos/lantern.json","photoName":"Lantern","originalKey":"photos/0123456789ab-lantern.jpg",
@@ -31,7 +32,7 @@ func (f *fakePhotos) CutOriginal(_ context.Context, key, _, _ string, _ int, cut
 func testRoutes(t *testing.T, photos plugin.Photos) http.Handler {
 	t.Helper()
 	queue := NewQueue(filepath.Join(t.TempDir(), "queue.json"))
-	tokens := Tokens{Settings: &memSettings{}}
+	tokens := Tokens{Settings: &plugintest.Settings{}}
 	s := &server{
 		queue:     queue,
 		scheduler: &Scheduler{Queue: queue, Tokens: tokens, API: NewClient(), Log: slog.New(slog.DiscardHandler), Now: time.Now},
@@ -94,7 +95,7 @@ func TestQueuePostRefusesABadPost(t *testing.T) {
 
 func TestSettingsKeepReplaceAndClearTheToken(t *testing.T) {
 	h := testRoutes(t, nil)
-	status := func(rec *httptest.ResponseRecorder) secretStatus {
+	status := func(rec *httptest.ResponseRecorder) plugin.SecretStatus {
 		t.Helper()
 		var got publicSettings
 		if err := json.Unmarshal(rec.Body.Bytes(), &got); err != nil {

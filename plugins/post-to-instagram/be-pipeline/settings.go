@@ -11,16 +11,9 @@ import (
 // connectionTestTimeout bounds Settings' Test connection.
 const connectionTestTimeout = 10 * time.Second
 
-// secretStatus is all the page ever learns about the token: whether one is
-// saved, and for a long one, its last four characters.
-type secretStatus struct {
-	Set   bool   `json:"set"`
-	Last4 string `json:"last4,omitempty"`
-}
-
 // publicSettings is the answer of GET /post-to-instagram/settings.
 type publicSettings struct {
-	Token secretStatus `json:"token"`
+	Token plugin.SecretStatus `json:"token"`
 }
 
 // settingsBody is the body of PUT /post-to-instagram/settings and its test:
@@ -36,17 +29,6 @@ type checkResult struct {
 	Message string `json:"message"`
 }
 
-// status is what the page may learn about token.
-func status(token string) secretStatus {
-	switch {
-	case token == "":
-		return secretStatus{}
-	case len(token) < 12:
-		return secretStatus{Set: true}
-	}
-	return secretStatus{Set: true, Last4: token[len(token)-4:]}
-}
-
 // handleSettings answers whether a token is saved.
 func (s *server) handleSettings(w http.ResponseWriter, _ *http.Request) {
 	cur, err := s.tokens.Get()
@@ -54,7 +36,7 @@ func (s *server) handleSettings(w http.ResponseWriter, _ *http.Request) {
 		plugin.WriteError(w, http.StatusInternalServerError, "Couldn't read the settings. Check that the backend can read its settings folder.")
 		return
 	}
-	plugin.WriteJSON(w, http.StatusOK, publicSettings{Token: status(cur.Token)})
+	plugin.WriteJSON(w, http.StatusOK, publicSettings{Token: plugin.StatusOf(cur.Token)})
 }
 
 // handleSaveSettings saves, replaces or clears the token. A new token counts
@@ -72,7 +54,7 @@ func (s *server) handleSaveSettings(w http.ResponseWriter, r *http.Request) {
 		plugin.WriteError(w, http.StatusInternalServerError, "Couldn't save the settings. Check that the backend can write to its settings folder.")
 		return
 	}
-	plugin.WriteJSON(w, http.StatusOK, publicSettings{Token: status(cur.Token)})
+	plugin.WriteJSON(w, http.StatusOK, publicSettings{Token: plugin.StatusOf(cur.Token)})
 }
 
 // handleTestSettings checks the token the body would save (the saved one

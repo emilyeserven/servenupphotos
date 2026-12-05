@@ -7,6 +7,5 @@
   "plugins/graph/be-pipeline/graph_routes.go + plugins/photo-sets/be-pipeline/sets_routes.go",
   "plugins/graph/be-pipeline/graph_test.go + plugins/photo-sets/be-pipeline/sets_test.go",
   "plugins/graph/be-pipeline/plugin.go + plugins/photo-sets/be-pipeline/plugin.go",
-  "plugins/likes/be-pipeline/likes.go + plugins/photo-sets/be-pipeline/sets.go",
-  "plugins/post-to-instagram/be-pipeline/settings_fake_test.go + plugins/printing/be-pipeline/presets_test.go"
+  "plugins/likes/be-pipeline/likes.go + plugins/photo-sets/be-pipeline/sets.go"
 ]

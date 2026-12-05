@@ -10,6 +10,8 @@ import (
 	"sync"
 	"testing"
 	"time"
+
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/plugintest"
 )
 
 // fakeInstagram answers the Instagram API's calls, keeping each one's path
@@ -64,7 +66,7 @@ var now = time.Date(2026, 12, 3, 15, 0, 0, 0, time.UTC)
 func newScheduler(t *testing.T, f *fakeInstagram, token string) (*Scheduler, Tokens) {
 	t.Helper()
 	dir := t.TempDir()
-	store := Tokens{Settings: &memSettings{}}
+	store := Tokens{Settings: &plugintest.Settings{}}
 	if _, err := store.Set(token, time.Now()); err != nil {
 		t.Fatal(err)
 	}

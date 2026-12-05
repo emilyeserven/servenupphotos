@@ -9,7 +9,7 @@ import {
   NO_GENRES_PICK,
 } from "#components/genre-suggestions/genre-pick-which";
 import { GenreReview } from "#components/genre-suggestions/genre-review";
-import { PasteAnswer } from "#components/paste-answer";
+import { PasteAnswer, type PromptToSend } from "#components/paste-answer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { usePastedAnswer } from "#hooks/use-pasted-answer";
 import {
@@ -86,12 +86,18 @@ function PickedGenres({ pick, which }: PickedGenresProps) {
   const pasted = usePastedAnswer((answer) =>
     preview.mutateAsync({ paths, answer, reassign: which.reassign }),
   );
+  const prompt = useGenrePrompt(pick, which);
   return (
     <div className="flex flex-col gap-4">
       <p className="text-muted-foreground text-sm">{pickedFrom(pick, which)}</p>
       <PickedPhotos photos={pick.photos} />
-      <CopyGenrePromptButton pick={pick} which={which} />
-      <PasteAnswer pasted={pasted} label="Review the genres" />
+      <ContactSheetsButton state={prompt.contact} />
+      <CopyPromptButton
+        label={`Copy the genre prompt for ${pick.photos.length} photos`}
+        disabled={prompt.disabled}
+        prompt={prompt.prompt}
+      />
+      <PasteAnswer pasted={pasted} label="Review the genres" send={prompt} />
       {pasted.answer && (
         <GenreReview
           key={pasted.reviews}
@@ -104,27 +110,23 @@ function PickedGenres({ pick, which }: PickedGenresProps) {
   );
 }
 
-/** Copies the prompt for every picked photo, with the genres there are to choose from. */
-function CopyGenrePromptButton({ pick, which }: PickedGenresProps) {
+/** The genre prompt for every picked photo, with the genres there are to choose from. */
+function useGenrePrompt(pick: GenrePick, which: GenrePickWhich) {
   const organize = useQuery(organizeQuery);
   const places = useQuery(placesQuery);
   const genres = organize.data?.genres;
   const contact = usePickedContactSheets(pick.photos);
-  return (
-    <>
-      <ContactSheetsButton state={contact} />
-      <CopyPromptButton
-        label={`Copy the genre prompt for ${pick.photos.length} photos`}
-        disabled={!genres || contact.pending}
-        prompt={() =>
-          genrePrompt(pick.photos, {
-            genres: genres ?? [],
-            places: readEntries(places.data?.places),
-            sheets: contact.sheets,
-            reassign: which.reassign,
-          })
-        }
-      />
-    </>
-  );
+  const prompt = () =>
+    genrePrompt(pick.photos, {
+      genres: genres ?? [],
+      places: readEntries(places.data?.places),
+      sheets: contact.sheets,
+      reassign: which.reassign,
+    });
+  return {
+    feature: "Genre suggestions",
+    prompt,
+    disabled: !genres || contact.pending,
+    contact,
+  } satisfies PromptToSend & { contact: unknown };
 }

@@ -50,6 +50,7 @@ function PickedAltText({ pick }: { pick: AltTextPick }) {
   const preview = useMutation(previewAltTextMutation);
   const paths = pick.photos.map((photo) => photo.path);
   const pasted = usePastedAnswer((answer) => preview.mutateAsync({ paths, answer }));
+  const prompt = () => altTextPrompt(pick.photos, readEntries(places.data?.places));
   return (
     <div className="flex flex-col gap-4">
       <p className="text-muted-foreground text-sm">
@@ -59,9 +60,13 @@ function PickedAltText({ pick }: { pick: AltTextPick }) {
       <CopyPromptButton
         label={`Copy the alt text prompt for ${pick.photos.length} photos`}
         disabled={false}
-        prompt={() => altTextPrompt(pick.photos, readEntries(places.data?.places))}
+        prompt={prompt}
       />
-      <PasteAnswer pasted={pasted} label="Review the alt text" />
+      <PasteAnswer
+        pasted={pasted}
+        label="Review the alt text"
+        send={{ feature: "Alt text", prompt, disabled: false }}
+      />
       {pasted.answer && <AltTextReview key={pasted.reviews} preview={pasted.answer} pick={pick} />}
     </div>
   );

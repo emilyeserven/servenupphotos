@@ -43,6 +43,17 @@ export interface SlotProps {
     /** The camera or lens as the photos name it, such as "Fujifilm X-T5". */
     name: string;
   };
+  /** Above an answer box that has its prompt, for a plugin that sends the prompt to an LLM. */
+  "paste-answer.send": {
+    /** The page sending it, such as "Bulk tagging". */
+    feature: string;
+    /** Makes the prompt. */
+    prompt: () => string;
+    /** True while the prompt can't be made yet. */
+    disabled: boolean;
+    /** Puts the LLM's answer in the box, ready to review. */
+    onAnswer: (answer: string) => void;
+  };
   /** In the Photo page's Posts & related section, under the social media posts. */
   "photo-page.sharing": {
     /** The photo's JSON as last saved. */
