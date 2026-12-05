@@ -44,6 +44,13 @@ type DataKind struct {
 	// JSON, and is checked in the same step as the save, so two saves can't
 	// both pass it. May be nil when the kind's files never clash.
 	Clash func(entry json.RawMessage, others []json.RawMessage) string
+	// InUse checks a file being removed against the kind's other files, as
+	// they'll be at the next Commit, such as a graph preset group that still
+	// has presets in it. It returns "" when the file may be removed, or the
+	// message Data.Delete answers with as a 409. It's given the file's ID,
+	// and is checked in the same step as the removal. May be nil when any
+	// file may be removed.
+	InUse func(id string, others []json.RawMessage) string
 }
 
 // DeletedPhoto is a photo being deleted, as a DataKind's files may name it.

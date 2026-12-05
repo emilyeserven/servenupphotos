@@ -204,6 +204,9 @@ importers:
       '@servenup/bio-client-pipeline':
         specifier: workspace:*
         version: link:../../plugins/bio/client-pipeline
+      '@servenup/graph-client-pipeline':
+        specifier: workspace:*
+        version: link:../../plugins/graph/client-pipeline
       '@servenup/lightroom-albums-client-pipeline':
         specifier: workspace:*
         version: link:../../plugins/lightroom-albums/client-pipeline
@@ -328,6 +331,9 @@ importers:
       '@servenup/bio-portfolio':
         specifier: workspace:*
         version: link:../../plugins/bio/portfolio
+      '@servenup/graph-portfolio':
+        specifier: workspace:*
+        version: link:../../plugins/graph/portfolio
       '@servenup/photo-data':
         specifier: workspace:*
         version: link:src/data
@@ -483,6 +489,108 @@ importers:
       vite:
         specifier: 'catalog:'
         version: 8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
+
+  plugins/graph/client-pipeline:
+    dependencies:
+      '@servenup/client-pipeline':
+        specifier: workspace:*
+        version: link:../../../apps/client-pipeline
+      '@servenup/graph-shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@servenup/shared':
+        specifier: workspace:*
+        version: link:../../../shared
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.106.1(@types/react@19.3.0)(react@19.3.1)
+      '@tanstack/react-router':
+        specifier: 'catalog:'
+        version: 1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      lucide-react:
+        specifier: 'catalog:'
+        version: 1.69.0(@types/react@19.3.0)(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.0
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  plugins/graph/portfolio:
+    dependencies:
+      '@servenup/graph-shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@servenup/portfolio':
+        specifier: workspace:*
+        version: link:../../../apps/portfolio
+      '@servenup/shared':
+        specifier: workspace:*
+        version: link:../../../shared
+      '@tanstack/react-router':
+        specifier: 'catalog:'
+        version: 1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      lucide-react:
+        specifier: 'catalog:'
+        version: 1.69.0(@types/react@19.3.0)(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+      recharts:
+        specifier: 'catalog:'
+        version: 3.10.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react@19.3.1)(redux@5.0.1)
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 19.3.0(@types/react@19.3.0)
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: 'catalog:'
+        version: 8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
+
+  plugins/graph/shared:
+    dependencies:
+      '@servenup/photo-data':
+        specifier: workspace:*
+        version: link:../../../apps/portfolio/src/data
+      '@servenup/shared':
+        specifier: workspace:*
+        version: link:../../../shared
+      lucide-react:
+        specifier: 'catalog:'
+        version: 1.69.0(@types/react@19.3.0)(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.0
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
 
   plugins/lightroom-albums/client-pipeline:
     dependencies:
@@ -3697,8 +3805,8 @@ packages:
     resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
     engines: {node: 18 || 20 || >=22}
 
-  minimatch@11.0.9:
-    resolution: {integrity: sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==}
+  minimatch@11.0.10:
+    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
     engines: {node: 20 || >=22}
 
   minimist@1.2.8:
@@ -6896,7 +7004,7 @@ snapshots:
 
   glob@14.0.7:
     dependencies:
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       minipass: 7.1.3
       path-scurry: 3.0.0
 
@@ -7449,7 +7557,7 @@ snapshots:
     dependencies:
       brace-expansion: 5.0.12
 
-  minimatch@11.0.9:
+  minimatch@11.0.10:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.0.12

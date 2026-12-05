@@ -2,7 +2,6 @@ package httpapi
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"net/http"
 	"slices"
@@ -28,7 +27,7 @@ func (p pluginData) Save(ctx context.Context, folder, id string, entry any) (any
 	if err != nil {
 		return nil, err
 	}
-	result, err := p.gh.SaveEntry(ctx, cfg, kind, id, entry, p.clash(folder))
+	result, err := p.gh.SaveEntry(ctx, cfg, kind, id, entry, p.own(folder).Clash)
 	return result, pluginFailure(err)
 }
 
@@ -39,7 +38,7 @@ func (p pluginData) Delete(ctx context.Context, folder, id string) (any, error) 
 	if err != nil {
 		return nil, err
 	}
-	result, err := p.gh.DeleteEntry(ctx, cfg, kind, id)
+	result, err := p.gh.DeleteEntry(ctx, cfg, kind, id, p.own(folder).InUse)
 	return result, pluginFailure(err)
 }
 
@@ -58,13 +57,14 @@ func (p pluginData) kind(folder, failed string) (github.EntryKind, settings.GitH
 	return github.PluginEntryKind(p.kinds[i]), cfg, nil
 }
 
-// clash is the Clash check of the plugin's kind kept in folder, or nil.
-func (p pluginData) clash(folder string) func(json.RawMessage, []json.RawMessage) string {
+// own is the plugin's kind kept in folder, for its Clash and InUse checks,
+// or an empty kind with neither when folder isn't one of its own.
+func (p pluginData) own(folder string) plugin.DataKind {
 	i := slices.IndexFunc(p.kinds, func(k plugin.DataKind) bool { return k.Folder == folder })
 	if i == -1 {
-		return nil
+		return plugin.DataKind{}
 	}
-	return p.kinds[i].Clash
+	return p.kinds[i]
 }
 
 // pluginPictures puts pictures uploaded from the pipeline in R2 for plugins,

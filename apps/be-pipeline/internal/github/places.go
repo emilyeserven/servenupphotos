@@ -14,7 +14,7 @@ import (
 )
 
 // EntryKind is a kind of data file the pipeline saves whole, by ID: places,
-// localizations, metadata groups, camera overrides, custom lenses, timeline labels, trip lines, graph presets, gear pictures, Not Stored posts, photo books and plugin switches, and each plugin's own kinds (plugin.DataKind). Each is one JSON file in its kind's folder, and Commit
+// localizations, metadata groups, camera overrides, custom lenses, timeline labels, trip lines, gear pictures, Not Stored posts, photo books and plugin switches, and each plugin's own kinds (plugin.DataKind). Each is one JSON file in its kind's folder, and Commit
 // combines them into the kind's AllFile.
 type EntryKind struct {
 	// Name is the kind's singular name, as shown: "place" or "localization".
@@ -50,9 +50,6 @@ var (
 	// TripLines are the days' routes, drawn on the portfolio's map: one file
 	// per day, named by the day.
 	TripLines = EntryKind{Name: "trip line", Folder: "triplines", AllFile: "TRIPLINES.json"}
-	// GraphPresets are the ready-made graphs and preset groups on the
-	// portfolio's Graph page, one file each.
-	GraphPresets = EntryKind{Name: "graph preset", Folder: "graphs", AllFile: "GRAPHS.json"}
 	// GearKind is the cameras' and lenses' own pictures, shown in place of
 	// the portfolio's drawings of them, one file each.
 	GearKind = EntryKind{Name: "gear picture", Folder: "gear", AllFile: "GEAR.json"}
@@ -69,7 +66,7 @@ var (
 	// plugin, named by its ID, which the portfolio's build reads to leave out
 	// the plugins that are off.
 	PluginSwitches = EntryKind{Name: "plugin switch", Folder: "plugins", AllFile: "PLUGINS.json"}
-	entryKinds     = []EntryKind{Places, Localizations, MetaInfo, Cameras, LensOverrides, Lenses, Captions, Trips, TripLines, GraphPresets, GearKind, NotStoredKind, PhotoBooks, BookLayouts, PluginSwitches}
+	entryKinds     = []EntryKind{Places, Localizations, MetaInfo, Cameras, LensOverrides, Lenses, Captions, Trips, TripLines, GearKind, NotStoredKind, PhotoBooks, BookLayouts, PluginSwitches}
 )
 
 // EntryKindByFolder returns the entry kind whose folder is folder, such as
@@ -280,23 +277,39 @@ func entryClash(content any, others []Entry, clash func(entry json.RawMessage, o
 	if err != nil {
 		return publishErr(http.StatusInternalServerError, "Couldn't read the file being saved.")
 	}
-	var raw []json.RawMessage
-	for _, o := range others {
-		if o.Data != nil {
-			raw = append(raw, o.Data)
-		}
-	}
-	if message := clash(b, raw); message != "" {
-		return publishErr(http.StatusConflict, "%s", message)
-	}
-	return nil
+	return conflictWith(clash(b, entryData(others)))
 }
 
-// DeleteEntry removes kind's file named id in the pending changes, with no
-// check on the kind's other files: for a plugin's own data kinds
-// (plugin.Data). It fails when there's no such file.
-func (c *Client) DeleteEntry(ctx context.Context, gh settings.GitHub, kind EntryKind, id string) (EntryResult, error) {
-	return c.deleteEntry(ctx, gh, kind, id, func([]Entry) *PublishError { return nil })
+// DeleteEntry removes kind's file named id in the pending changes: for a
+// plugin's own data kinds (plugin.Data). It fails when there's no such file.
+// inUse, when not nil, is given id and the kind's other files as JSON, and a
+// message it returns refuses the removal with a 409.
+func (c *Client) DeleteEntry(ctx context.Context, gh settings.GitHub, kind EntryKind, id string, inUse func(id string, others []json.RawMessage) string) (EntryResult, error) {
+	return c.deleteEntry(ctx, gh, kind, id, func(others []Entry) *PublishError {
+		if inUse == nil {
+			return nil
+		}
+		return conflictWith(inUse(id, entryData(others)))
+	})
+}
+
+// entryData is the JSON of each of entries that could be read.
+func entryData(entries []Entry) []json.RawMessage {
+	var raw []json.RawMessage
+	for _, e := range entries {
+		if e.Data != nil {
+			raw = append(raw, e.Data)
+		}
+	}
+	return raw
+}
+
+// conflictWith is message as a 409, or nil when it's "".
+func conflictWith(message string) *PublishError {
+	if message == "" {
+		return nil
+	}
+	return publishErr(http.StatusConflict, "%s", message)
 }
 
 // saveEntry saves content as kind's file named id in the pending changes,

@@ -39,6 +39,7 @@ Below them every page is listed under its section, with the pages in its submenu
     - Describe my style
   - Site Spotlight
   - User Likes
+  - Graph Presets (the Graph plugin)
 - **Printing**
   - Print Quality
   - Print Queue
@@ -51,7 +52,6 @@ Below them every page is listed under its section, with the pages in its submenu
   - Gear (the Gear Pictures page)
     - Camera Overrides
     - Metadata Groups
-  - Graph Presets
 
 ## Submenus
 

@@ -4,7 +4,6 @@ import {
   BookImageIcon,
   BookOpenIcon,
   CalendarDaysIcon,
-  ChartColumnIcon,
   RouteIcon,
   CameraIcon,
   DatabaseIcon,
@@ -199,7 +198,6 @@ export const navGroups: readonly NavGroup[] = [
           { title: "Metadata Groups", url: "/metadata-groups", icon: ApertureIcon },
         ],
       },
-      { title: "Graph Presets", url: "/graph-presets", icon: ChartColumnIcon },
     ],
   },
 ];
