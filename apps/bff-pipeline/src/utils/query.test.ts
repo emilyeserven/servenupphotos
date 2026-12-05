@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { firstParam, goFixed, pathEscape, queryEscape, sortedQuery } from "./query.js";
+import { firstParam, goFixed, pathEscape, queryEscape, sortedQuery } from "#utils/query.js";
 
 test("writes decimals as Go's %f does, a tie to the even digit", () => {
   assert.equal(goFixed(-0.125, 2), "-0.12");

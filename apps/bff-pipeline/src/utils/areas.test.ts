@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { areasOf, isWikidataId, MAX_POINTS, pointCount, relationOf, shapeOf } from "./areas.js";
+import {
+  areasOf,
+  isWikidataId,
+  MAX_POINTS,
+  pointCount,
+  relationOf,
+  shapeOf,
+} from "#utils/areas.js";
 
 const ring: [number, number][] = [
   [135.52, 34.68],

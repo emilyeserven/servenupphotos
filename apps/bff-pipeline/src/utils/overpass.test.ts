@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { Gate } from "./gate.js";
-import { BusyError, OverpassClient, overpassUrls, SlowError, StatusError } from "./overpass.js";
+import { Gate } from "#utils/gate.js";
+import {
+  BusyError,
+  OverpassClient,
+  overpassUrls,
+  SlowError,
+  StatusError,
+} from "#utils/overpass.js";
 
 /** An Overpass client whose servers answer with answer(url), recording each server asked. */
 function servers(

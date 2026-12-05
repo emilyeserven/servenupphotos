@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { Spot } from "./transit-types.js";
+import type { Spot } from "#utils/transit-types.js";
 import {
   NoTransitlandKeyError,
   TransitlandClient,
   TransitlandError,
   tlKind,
   type TlRoute,
-} from "./transitland.js";
+} from "#utils/transitland.js";
 
 /** A Transitland client whose server answers routes(url), recording each URL and API key. */
 function transitland(routes: (url: string) => TlRoute[], key = "k", status = 200) {

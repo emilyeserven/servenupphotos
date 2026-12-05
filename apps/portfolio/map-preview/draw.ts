@@ -6,7 +6,7 @@
  * > **Frontend analogy:** the same idea as CSS `border-radius` and anti-aliasing, done by hand per
  * > pixel because Node has no canvas, and this keeps the build free of native packages.
  */
-import type { Rgba } from "./png.ts";
+import type { Rgba } from "#map-preview/png.ts";
 
 /** The image being drawn: RGB, three bytes per pixel, row by row. */
 export interface Canvas {

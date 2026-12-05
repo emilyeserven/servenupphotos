@@ -2,12 +2,12 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { type Plugin, runnerImport } from "vite";
+import { markersOf, type Pin } from "#map-preview/pins.ts";
+import { renderPreview, type TileSource, tileUrl } from "#map-preview/render.ts";
 import { previewPage, SITE_NAME, SITE_URL } from "#photo-previews";
 import type { MapPage } from "#utils/map-pages.ts";
 import { frameOf, IMAGE } from "#utils/map-preview-view.ts";
 import { count } from "@servenup/shared/utils/words.ts";
-import { markersOf, type Pin } from "./pins.ts";
-import { renderPreview, type TileSource, tileUrl } from "./render.ts";
 
 /**
  * After a build, writes the map's place pages (see docs/map-link-previews.md): for each map page in

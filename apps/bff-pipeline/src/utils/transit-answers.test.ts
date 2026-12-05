@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { BusyError, SlowError, StatusError } from "./overpass.js";
+import { BusyError, SlowError, StatusError } from "#utils/overpass.js";
 import {
   asksMap,
   failedLookup,
@@ -11,9 +11,9 @@ import {
   spotsOf,
   stationsAnswer,
   trackAnswer,
-} from "./transit-answers.js";
-import { NoKindError, NoNameError, NoTrackError } from "./transit-types.js";
-import { NoTransitlandKeyError } from "./transitland.js";
+} from "#utils/transit-answers.js";
+import { NoKindError, NoNameError, NoTrackError } from "#utils/transit-types.js";
+import { NoTransitlandKeyError } from "#utils/transitland.js";
 
 test("relays the rail and bus maps to Go and answers the rest here", () => {
   assert.ok(

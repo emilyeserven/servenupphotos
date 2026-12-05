@@ -7,7 +7,7 @@ import {
   choiceFromValue,
   choiceValue,
   hasChoice,
-} from "./model-choice";
+} from "#utils/model-choice";
 
 const sonnet = { provider: "anthropic", model: "claude-sonnet-5-5", providerName: "Anthropic" };
 const opus = { provider: "anthropic", model: "claude-opus-5-5", providerName: "Anthropic" };

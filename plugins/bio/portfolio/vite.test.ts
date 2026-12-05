@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { readBio } from "./vite.ts";
+import { readBio } from "#vite";
 
 /** A repository folder with these files, by their path from its root. */
 function repo(files: Record<string, unknown>): string {

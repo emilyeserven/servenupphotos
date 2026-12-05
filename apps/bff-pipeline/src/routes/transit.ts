@@ -1,5 +1,6 @@
 import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from "fastify";
 import { env } from "#env";
+import { RELAY_HEADERS } from "#routes/relay.js";
 import { relayToBackend } from "#utils/backend.js";
 import {
   overpassLines,
@@ -28,7 +29,6 @@ import {
   trackAnswer,
 } from "#utils/transit-answers.js";
 import { TransitlandClient } from "#utils/transitland.js";
-import { RELAY_HEADERS } from "./relay.js";
 
 /** The request's path parameters on a line's routes. */
 interface LineParams {

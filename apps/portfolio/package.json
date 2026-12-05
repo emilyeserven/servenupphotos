@@ -40,7 +40,10 @@
       "default": "./map-preview/*"
     },
     "#photo-previews": "./photo-previews.ts",
-    "#routeTree.gen": "./src/routeTree.gen.ts"
+    "#private-notes": "./private-notes.ts",
+    "#published-books-plugin": "./published-books-plugin.ts",
+    "#routeTree.gen": "./src/routeTree.gen.ts",
+    "#styles.css": "./src/styles.css"
   },
   "scripts": {
     "dev": "vite",

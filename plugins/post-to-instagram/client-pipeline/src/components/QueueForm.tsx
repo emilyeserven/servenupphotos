@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { SendIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
+import { CropPicker } from "#components/CropPicker";
 import {
   type InstagramCrop,
   type QueuedInstagramPost,
@@ -26,7 +27,6 @@ import { Spinner } from "@servenup/client-pipeline/src/components/ui/spinner";
 import { Textarea } from "@servenup/client-pipeline/src/components/ui/textarea";
 import type { PlannedPhoto } from "@servenup/client-pipeline/src/utils/instagram-planned";
 import { dateTimeText, shortDate } from "@servenup/shared/utils/dates";
-import { CropPicker } from "./CropPicker";
 
 /** What to do before a photo can be queued, by what stops it. */
 const BLOCKERS: Record<QueueBlocker, ReactNode> = {

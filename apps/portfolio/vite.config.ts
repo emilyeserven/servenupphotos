@@ -9,9 +9,9 @@ import { physical, rootRoute } from "@tanstack/virtual-file-routes";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { mapPreviewPages } from "#map-preview/pages.ts";
-import { photoPreviewPages } from "./photo-previews.ts";
-import { privatePhotoNotes, shownOriginals } from "./private-notes.ts";
-import { publishedBooksPlugin } from "./published-books-plugin.ts";
+import { photoPreviewPages } from "#photo-previews";
+import { privatePhotoNotes, shownOriginals } from "#private-notes";
+import { publishedBooksPlugin } from "#published-books-plugin";
 
 const root = path.resolve(import.meta.dirname, "../..");
 

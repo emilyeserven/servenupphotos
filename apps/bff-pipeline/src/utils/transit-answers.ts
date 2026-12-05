@@ -1,8 +1,8 @@
-import { BusyError, SlowError, StatusError } from "./overpass.js";
-import { PhotonError } from "./photon.js";
-import { firstParam } from "./query.js";
-import { NoKindError, NoNameError, NoTrackError, type Spot } from "./transit-types.js";
-import { NoTransitlandKeyError, SOURCE_TRANSITLAND, TransitlandError } from "./transitland.js";
+import { BusyError, SlowError, StatusError } from "#utils/overpass.js";
+import { PhotonError } from "#utils/photon.js";
+import { firstParam } from "#utils/query.js";
+import { NoKindError, NoNameError, NoTrackError, type Spot } from "#utils/transit-types.js";
+import { NoTransitlandKeyError, SOURCE_TRANSITLAND, TransitlandError } from "#utils/transitland.js";
 
 /**
  * What the transit routes answer: reading their query, and turning a look-up's result or failure

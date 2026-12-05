@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { Gate } from "./gate.js";
+import { Gate } from "#utils/gate.js";
 import {
   bestStations,
   linesQuery,
@@ -8,9 +8,9 @@ import {
   overpassStops,
   overpassTrack,
   stationsQuery,
-} from "./overpass-lookups.js";
-import { OverpassClient } from "./overpass.js";
-import { NoKindError, NoTrackError, type Spot } from "./transit-types.js";
+} from "#utils/overpass-lookups.js";
+import { OverpassClient } from "#utils/overpass.js";
+import { NoKindError, NoTrackError, type Spot } from "#utils/transit-types.js";
 
 const a: Spot = [135.5023, 34.6937];
 const b: Spot = [-0.125, 51.5];

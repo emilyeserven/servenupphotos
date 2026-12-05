@@ -1,7 +1,7 @@
-import { Gate } from "./gate.js";
-import { MemoCache } from "./memo.js";
-import { anySignal, type Log, queryEscape, quietLog, statusLine, timedOut } from "./query.js";
-import { USER_AGENT } from "./transit-types.js";
+import { Gate } from "#utils/gate.js";
+import { MemoCache } from "#utils/memo.js";
+import { anySignal, type Log, queryEscape, quietLog, statusLine, timedOut } from "#utils/query.js";
+import { USER_AGENT } from "#utils/transit-types.js";
 
 /**
  * Asks OpenStreetMap's Overpass API servers (https://wiki.openstreetmap.org/wiki/Overpass_API),

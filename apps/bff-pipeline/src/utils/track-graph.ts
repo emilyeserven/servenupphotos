@@ -1,4 +1,4 @@
-import type { Spot } from "./transit-types.js";
+import type { Spot } from "#utils/transit-types.js";
 
 /**
  * A line's ways as a graph, each mapped point a node joined to the points next to it along a way,

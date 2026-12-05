@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { QueuedInstagramPost } from "#queries/queue";
-import type { PostedPhotoFile } from "@servenup/client-pipeline/src/utils/social-post-days";
 import {
   canPublish,
   cropPreview,
@@ -12,7 +11,8 @@ import {
   queueSource,
   shownTime,
   targetRatio,
-} from "./queue";
+} from "#utils/queue";
+import type { PostedPhotoFile } from "@servenup/client-pipeline/src/utils/social-post-days";
 
 test("a 3:4 portrait is cut to 4:5 along its height", () => {
   const crop = { ratio: "fit" as const, position: 0.25 };

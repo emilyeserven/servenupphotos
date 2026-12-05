@@ -29,7 +29,8 @@
         "./src/utils/*"
       ],
       "default": "./src/utils/*"
-    }
+    },
+    "#vite": "./vite.ts"
   },
   "exports": {
     ".": "./src/index.ts"

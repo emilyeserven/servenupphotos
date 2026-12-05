@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { Gate } from "./gate.js";
+import { Gate } from "#utils/gate.js";
 
 test("spaces requests out by the gap", async () => {
   const gate = new Gate(40);

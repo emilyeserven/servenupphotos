@@ -1,6 +1,6 @@
-import { NoRelationError } from "./area-finder.js";
-import type { Area } from "./areas.js";
-import { firstParam } from "./query.js";
+import { NoRelationError } from "#utils/area-finder.js";
+import type { Area } from "#utils/areas.js";
+import { firstParam } from "#utils/query.js";
 
 /** How long one look-up may take, waiting its turn included. */
 const AREA_SEARCH_TIMEOUT_MS = 28_000;

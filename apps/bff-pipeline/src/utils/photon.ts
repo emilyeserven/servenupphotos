@@ -1,4 +1,4 @@
-import { anySignal, type Log, quietLog, sixPlaces, sortedQuery, statusLine } from "./query.js";
+import { anySignal, type Log, quietLog, sixPlaces, sortedQuery, statusLine } from "#utils/query.js";
 import {
   kmBetween,
   MAX_STATIONS,
@@ -7,7 +7,7 @@ import {
   type Spot,
   type Station,
   USER_AGENT,
-} from "./transit-types.js";
+} from "#utils/transit-types.js";
 
 /**
  * Station search on Photon (https://photon.komoot.io), a search-as-you-type service over
