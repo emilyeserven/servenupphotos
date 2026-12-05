@@ -188,3 +188,11 @@ export const storyExifResponse: ExifResponse = {
   sanitized: storySanitized,
   colors: storyColors,
 };
+
+/** Every committed photo by its ID, as the album layout editor looks them up. */
+export const storyPhotosById: ReadonlyMap<number, CombinedPhoto> = new Map(
+  storyCombinedPhotos.map((photo) => [photo.id, photo]),
+);
+
+/** The IDs of the first few committed photos, for a sample album layout. */
+export const storyPhotoIds = storyCombinedPhotos.slice(0, 6).map((photo) => photo.id);
