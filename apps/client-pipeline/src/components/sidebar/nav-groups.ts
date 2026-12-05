@@ -24,7 +24,6 @@ import {
   RefreshCwIcon,
   RotateCcwIcon,
   ScaleIcon,
-  ScalingIcon,
   ScanTextIcon,
   SettingsIcon,
   ShapesIcon,
@@ -168,9 +167,8 @@ export const navGroups: readonly NavGroup[] = [
         children: [
           { title: "Status", url: "/settings/status", icon: ActivityIcon },
           { title: "Changelog", url: "/changelog", icon: HistoryIcon },
-          // The pages about the R2 bucket, under a Storage header.
+          // The page about the R2 bucket, under a Storage header.
           { title: "Explore Bucket", url: "/bucket", icon: DatabaseIcon, heading: "Storage" },
-          { title: "Manage Sizes", url: "/sizes", icon: ScalingIcon },
         ],
       },
       {

@@ -90,6 +90,15 @@ const RELATED_PHOTOS = {
   enabled: true,
 };
 
+/** The Manage Sizes plugin, switched on, as GET /api/plugins lists it. */
+const SIZES = {
+  id: "sizes",
+  name: "Manage Sizes",
+  description:
+    "Lists which resized versions each uploaded photo has in the bucket, and makes or remakes them.",
+  enabled: true,
+};
+
 /** The Stats plugin (the portfolio's Numbers page), switched on, as GET /api/plugins lists it. */
 const STATS = {
   id: "stats",
@@ -124,6 +133,7 @@ export function pluginsFixtures() {
         POST_TO_INSTAGRAM,
         PRINTING,
         RELATED_PHOTOS,
+        SIZES,
         STATS,
       ],
     },
@@ -153,6 +163,7 @@ export function pluginsFixtures() {
       ...RELATED_PHOTOS,
       enabled: Boolean(body?.enabled),
     }),
+    "PUT /api/plugins/sizes": ({ body }) => ({ ...SIZES, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/stats": ({ body }) => ({ ...STATS, enabled: Boolean(body?.enabled) }),
   };
 }

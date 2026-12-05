@@ -237,6 +237,9 @@ importers:
       '@servenup/shared':
         specifier: workspace:*
         version: link:../../shared
+      '@servenup/sizes-client-pipeline':
+        specifier: workspace:*
+        version: link:../../plugins/sizes/client-pipeline
       '@tanstack/react-form':
         specifier: 'catalog:'
         version: 1.33.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1058,6 +1061,37 @@ importers:
       vite:
         specifier: 'catalog:'
         version: 8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
+
+  plugins/sizes/client-pipeline:
+    dependencies:
+      '@servenup/client-pipeline':
+        specifier: workspace:*
+        version: link:../../../apps/client-pipeline
+      '@servenup/shared':
+        specifier: workspace:*
+        version: link:../../../shared
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.106.1(@types/react@19.3.0)(react@19.3.1)
+      '@tanstack/react-router':
+        specifier: 'catalog:'
+        version: 1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      lucide-react:
+        specifier: 'catalog:'
+        version: 1.69.0(@types/react@19.3.0)(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.0
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
 
   plugins/stats/portfolio:
     dependencies:

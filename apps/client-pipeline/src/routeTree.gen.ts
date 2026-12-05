@@ -39,7 +39,6 @@ import { Route as ReorganizeGenresRouteImport } from './routes/reorganize-genres
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SharedLikesRouteImport } from './routes/shared-likes'
 import { Route as SiteSpotlightRouteImport } from './routes/site-spotlight'
-import { Route as SizesRouteImport } from './routes/sizes'
 import { Route as SmallTagsRouteImport } from './routes/small-tags'
 import { Route as TimelineLabelsRouteImport } from './routes/timeline-labels'
 import { Route as TripsRouteImport } from './routes/trips'
@@ -65,6 +64,7 @@ import { Route as RelatedPhotosIndexRouteImport } from './../../../plugins/relat
 import { Route as SettingsDotindexRouteImport } from './routes/settings.index'
 import { Route as SettingsDotsectionRouteImport } from './routes/settings.$section'
 import { Route as Settings_DotstatusRouteImport } from './routes/settings_.status'
+import { Route as SizesIndexRouteImport } from './../../../plugins/sizes/client-pipeline/src/routes/sizes/index'
 import { Route as TagDataDotindexRouteImport } from './routes/tag-data.index'
 import { Route as TagDataDotsectionRouteImport } from './routes/tag-data.$section'
 import { Route as TagToolsDotsectionRouteImport } from './routes/tag-tools.$section'
@@ -235,11 +235,6 @@ const SiteSpotlightRoute = SiteSpotlightRouteImport.update({
   path: '/site-spotlight',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SizesRoute = SizesRouteImport.update({
-  id: '/sizes',
-  path: '/sizes',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SmallTagsRoute = SmallTagsRouteImport.update({
   id: '/small-tags',
   path: '/small-tags',
@@ -363,6 +358,11 @@ const SettingsDotsectionRoute = SettingsDotsectionRouteImport.update({
 const Settings_DotstatusRoute = Settings_DotstatusRouteImport.update({
   id: '/settings_/status',
   path: '/settings/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SizesIndexRoute = SizesIndexRouteImport.update({
+  id: '/sizes/',
+  path: '/sizes/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TagDataDotindexRoute = TagDataDotindexRouteImport.update({
@@ -493,7 +493,6 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRouteWithChildren
   '/shared-likes': typeof SharedLikesRoute
   '/site-spotlight': typeof SiteSpotlightRoute
-  '/sizes': typeof SizesRoute
   '/small-tags': typeof SmallTagsRoute
   '/timeline-labels': typeof TimelineLabelsRoute
   '/trips': typeof TripsRoute
@@ -523,6 +522,7 @@ export interface FileRoutesByFullPath {
   '/prompts/': typeof PromptsDotindexRoute
   '/related-photos/': typeof RelatedPhotosIndexRoute
   '/settings/': typeof SettingsDotindexRoute
+  '/sizes/': typeof SizesIndexRoute
   '/tag-data/': typeof TagDataDotindexRoute
   '/tags/': typeof TagsDotindexRoute
   '/trip-lines/': typeof TripLinesDotindexRoute
@@ -569,7 +569,6 @@ export interface FileRoutesByTo {
   '/reorganize-genres': typeof ReorganizeGenresRoute
   '/shared-likes': typeof SharedLikesRoute
   '/site-spotlight': typeof SiteSpotlightRoute
-  '/sizes': typeof SizesRoute
   '/small-tags': typeof SmallTagsRoute
   '/timeline-labels': typeof TimelineLabelsRoute
   '/trips': typeof TripsRoute
@@ -597,6 +596,7 @@ export interface FileRoutesByTo {
   '/prompts': typeof PromptsDotindexRoute
   '/related-photos': typeof RelatedPhotosIndexRoute
   '/settings': typeof SettingsDotindexRoute
+  '/sizes': typeof SizesIndexRoute
   '/tag-data': typeof TagDataDotindexRoute
   '/tags': typeof TagsDotindexRoute
   '/trip-lines': typeof TripLinesDotindexRoute
@@ -645,7 +645,6 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRouteWithChildren
   '/shared-likes': typeof SharedLikesRoute
   '/site-spotlight': typeof SiteSpotlightRoute
-  '/sizes': typeof SizesRoute
   '/small-tags': typeof SmallTagsRoute
   '/timeline-labels': typeof TimelineLabelsRoute
   '/trips': typeof TripsRoute
@@ -675,6 +674,7 @@ export interface FileRoutesById {
   '/prompts/': typeof PromptsDotindexRoute
   '/related-photos/': typeof RelatedPhotosIndexRoute
   '/settings/': typeof SettingsDotindexRoute
+  '/sizes/': typeof SizesIndexRoute
   '/tag-data/': typeof TagDataDotindexRoute
   '/tags/': typeof TagsDotindexRoute
   '/trip-lines/': typeof TripLinesDotindexRoute
@@ -724,7 +724,6 @@ export interface FileRouteTypes {
     | '/settings'
     | '/shared-likes'
     | '/site-spotlight'
-    | '/sizes'
     | '/small-tags'
     | '/timeline-labels'
     | '/trips'
@@ -754,6 +753,7 @@ export interface FileRouteTypes {
     | '/prompts/'
     | '/related-photos/'
     | '/settings/'
+    | '/sizes/'
     | '/tag-data/'
     | '/tags/'
     | '/trip-lines/'
@@ -800,7 +800,6 @@ export interface FileRouteTypes {
     | '/reorganize-genres'
     | '/shared-likes'
     | '/site-spotlight'
-    | '/sizes'
     | '/small-tags'
     | '/timeline-labels'
     | '/trips'
@@ -828,6 +827,7 @@ export interface FileRouteTypes {
     | '/prompts'
     | '/related-photos'
     | '/settings'
+    | '/sizes'
     | '/tag-data'
     | '/tags'
     | '/trip-lines'
@@ -875,7 +875,6 @@ export interface FileRouteTypes {
     | '/settings'
     | '/shared-likes'
     | '/site-spotlight'
-    | '/sizes'
     | '/small-tags'
     | '/timeline-labels'
     | '/trips'
@@ -905,6 +904,7 @@ export interface FileRouteTypes {
     | '/prompts/'
     | '/related-photos/'
     | '/settings/'
+    | '/sizes/'
     | '/tag-data/'
     | '/tags/'
     | '/trip-lines/'
@@ -953,7 +953,6 @@ export interface RootRouteChildren {
   SettingsRoute: typeof SettingsRouteWithChildren
   SharedLikesRoute: typeof SharedLikesRoute
   SiteSpotlightRoute: typeof SiteSpotlightRoute
-  SizesRoute: typeof SizesRoute
   SmallTagsRoute: typeof SmallTagsRoute
   TimelineLabelsRoute: typeof TimelineLabelsRoute
   TripsRoute: typeof TripsRoute
@@ -980,6 +979,7 @@ export interface RootRouteChildren {
   PrintingIndexRoute: typeof PrintingIndexRoute
   PromptsDotindexRoute: typeof PromptsDotindexRoute
   RelatedPhotosIndexRoute: typeof RelatedPhotosIndexRoute
+  SizesIndexRoute: typeof SizesIndexRoute
   TagDataDotindexRoute: typeof TagDataDotindexRoute
   TagsDotindexRoute: typeof TagsDotindexRoute
   TripLinesDotindexRoute: typeof TripLinesDotindexRoute
@@ -1205,13 +1205,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteSpotlightRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sizes': {
-      id: '/sizes'
-      path: '/sizes'
-      fullPath: '/sizes'
-      preLoaderRoute: typeof SizesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/small-tags': {
       id: '/small-tags'
       path: '/small-tags'
@@ -1385,6 +1378,13 @@ declare module '@tanstack/react-router' {
       path: '/settings/status'
       fullPath: '/settings/status'
       preLoaderRoute: typeof Settings_DotstatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sizes/': {
+      id: '/sizes/'
+      path: '/sizes'
+      fullPath: '/sizes/'
+      preLoaderRoute: typeof SizesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tag-data/': {
@@ -1598,7 +1598,6 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsRoute: SettingsRouteWithChildren,
   SharedLikesRoute: SharedLikesRoute,
   SiteSpotlightRoute: SiteSpotlightRoute,
-  SizesRoute: SizesRoute,
   SmallTagsRoute: SmallTagsRoute,
   TimelineLabelsRoute: TimelineLabelsRoute,
   TripsRoute: TripsRoute,
@@ -1625,6 +1624,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrintingIndexRoute: PrintingIndexRoute,
   PromptsDotindexRoute: PromptsDotindexRoute,
   RelatedPhotosIndexRoute: RelatedPhotosIndexRoute,
+  SizesIndexRoute: SizesIndexRoute,
   TagDataDotindexRoute: TagDataDotindexRoute,
   TagsDotindexRoute: TagsDotindexRoute,
   TripLinesDotindexRoute: TripLinesDotindexRoute,

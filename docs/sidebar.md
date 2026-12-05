@@ -47,11 +47,12 @@ Below them every page is listed under its section, with the pages in its submenu
   - Settings
     - Status
     - Changelog
-    - Storage: Explore Bucket, Manage Sizes
+    - Storage: Explore Bucket
   - Update Data (each of its subpages)
   - Gear (the Camera Overrides page)
     - Metadata Groups
   - Gear Pictures (from the Gear Photos plugin)
+  - Manage Sizes (from the Manage Sizes plugin)
 
 ## Submenus
 

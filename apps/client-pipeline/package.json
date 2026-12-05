@@ -93,6 +93,7 @@
     "@servenup/printing-client-pipeline": "workspace:*",
     "@servenup/related-photos-client-pipeline": "workspace:*",
     "@servenup/shared": "workspace:*",
+    "@servenup/sizes-client-pipeline": "workspace:*",
     "@tanstack/react-form": "catalog:",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",

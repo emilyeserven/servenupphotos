@@ -15,5 +15,6 @@ use (
 	./plugins/post-to-instagram/be-pipeline
 	./plugins/printing/be-pipeline
 	./plugins/related-photos/be-pipeline
+	./plugins/sizes/be-pipeline
 	./plugins/stats/be-pipeline
 )

@@ -2,10 +2,11 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ImageOffIcon, RefreshCwIcon, TriangleAlertIcon, ZapIcon } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
-import { ImageLightbox } from "#components/image-lightbox";
-import { Page } from "#components/page";
-import { QueryResult } from "#components/query-result";
-import { Button } from "#components/ui/button";
+import { ImageLightbox } from "@servenup/client-pipeline/src/components/image-lightbox";
+import { Page } from "@servenup/client-pipeline/src/components/page";
+import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
+import { fixedCrumbs } from "@servenup/client-pipeline/src/components/sidebar/route-crumbs";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import {
   Card,
   CardAction,
@@ -13,23 +14,23 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "#components/ui/card";
-import { Spinner } from "#components/ui/spinner";
-import { type BucketImage, bucketImagesQuery } from "#queries/photos";
-import { r2IsSetUp, settingsQuery } from "#queries/settings";
+} from "@servenup/client-pipeline/src/components/ui/card";
+import { Spinner } from "@servenup/client-pipeline/src/components/ui/spinner";
+import { type BucketImage, bucketImagesQuery } from "@servenup/client-pipeline/src/queries/photos";
+import { r2IsSetUp, settingsQuery } from "@servenup/client-pipeline/src/queries/settings";
 import {
   PUBLISHED,
   type PublishedName,
   isSquare,
   regenerateVersionsMutation,
-} from "#queries/versions";
-import { cn } from "#utils/utils";
+} from "@servenup/client-pipeline/src/queries/versions";
+import { cn } from "@servenup/client-pipeline/src/utils/utils";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 import { count } from "@servenup/shared/utils/words";
 
-export const Route = createFileRoute("/sizes")({
+export const Route = createFileRoute("/sizes/")({
   component: SizesPage,
-  staticData: { wide: true },
+  staticData: { wide: true, crumbs: fixedCrumbs("Configuration", "Manage Sizes") },
 });
 
 function SizesPage() {
