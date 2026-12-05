@@ -75,14 +75,7 @@ type Range struct {
 
 // parse is the groups in files that can be read.
 func parse(files []json.RawMessage) []Group {
-	var out []Group
-	for _, f := range files {
-		var g Group
-		if json.Unmarshal(f, &g) == nil && g.ID != "" {
-			out = append(out, g)
-		}
-	}
-	return out
+	return plugin.ParseEntries(files, func(g Group) bool { return g.ID != "" })
 }
 
 // takenNames is the plugin's plugin.Plugin.TakenNames: every group's name, which a new album,

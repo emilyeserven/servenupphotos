@@ -11,7 +11,7 @@ The portfolio's data lives in `apps/portfolio/src/data` (the **Data folder** in 
 | Places | `places/<PLACE_ID>.json` | `places/PLACES.json` |
 | Place areas | `places/<PLACE_ID>.geo.json` | Not combined: loaded one by one |
 | Localizations | `localizations/<ID>.json` | `localizations/LOCALIZATIONS.json` |
-| Metadata groups | `metainfo/<ID>.json` | `metainfo/METAINFO.json` |
+| Metadata groups | `metadata-groups/<ID>.json` | `metadata-groups/METADATAGROUPS.json` |
 | Camera overrides | `camera-overrides/<ID>.json` | `camera-overrides/CAMERAOVERRIDES.json` |
 | Lens overrides | `camera-overrides-lenses/<ID>.json` | `camera-overrides-lenses/CAMERAOVERRIDESLENSES.json` |
 | Custom lenses | `lenses/<ID>.json` | `lenses/LENSES.json` |
@@ -44,7 +44,7 @@ A photo's `addedDate` is when it went on the portfolio, as a UTC time such as `"
 
 ## Places, spotlights and posts
 
-A photo's `places` list where it was taken, each a place ID and how the photo relates to it, and `LOCALIZATIONS.json` notes how countries, cities and places are written and said; see [Places and Localizations](places-and-localizations.md). `METAINFO.json` names groups of the photos' camera, lens, focal length, aperture, exposure and ISO values; see [Metadata Groups](metadata-groups.md). The Camera Overrides plugin's `CAMERAOVERRIDES.json` and `CAMERAOVERRIDESLENSES.json` hold per-camera and per-lens rules that write other values over a photo's EXIF, and a photo's `exifOriginals` keeps the EXIF values they (or its custom lens) replaced; see [Camera Overrides](camera-overrides.md). `LENSES.json` holds the custom lenses a photo's `customLens` can name, and `manualAperture` marks a photo whose aperture is manual or unknown; see [Custom Lenses](custom-lenses.md). `CAPTIONS.json` holds the templates the Photo page's **Generate** fills in to write a social media post's caption; see [Caption Templates](caption-templates.md).
+A photo's `places` list where it was taken, each a place ID and how the photo relates to it, and `LOCALIZATIONS.json` notes how countries, cities and places are written and said; see [Places and Localizations](places-and-localizations.md). The Metadata Groups plugin's `METADATAGROUPS.json` names groups of the photos' camera, lens, focal length, aperture, exposure and ISO values; see [Metadata Groups](metadata-groups.md). The Camera Overrides plugin's `CAMERAOVERRIDES.json` and `CAMERAOVERRIDESLENSES.json` hold per-camera and per-lens rules that write other values over a photo's EXIF, and a photo's `exifOriginals` keeps the EXIF values they (or its custom lens) replaced; see [Camera Overrides](camera-overrides.md). `LENSES.json` holds the custom lenses a photo's `customLens` can name, and `manualAperture` marks a photo whose aperture is manual or unknown; see [Custom Lenses](custom-lenses.md). `CAPTIONS.json` holds the templates the Photo page's **Generate** fills in to write a social media post's caption; see [Caption Templates](caption-templates.md).
 
 A photo's `spotlightZones` and `websiteSpotlight` are left from when spotlight zones listed photos. The zones list albums instead (see [Publish](publish/site-spotlight.md)), and the photos that were on the homepage were moved into the **Homepage Spotlight** album, which the Homepage zone shows. `websiteSpotlight` still puts those photos first in an album without a [photo order](albums-and-tags.md#photo-order), in their old order; `spotlightZones` isn't read.
 
@@ -54,9 +54,9 @@ The photo that is the Grid Anchor on the Instagram calendar has `socialGridAncho
 
 A day posted to Instagram with a photo that isn't in the portfolio is a Not Stored post, `notstored/<day>.json`, combined into `notstored/NOTSTORED.json`; see [Publish](publish/instagram-calendar.md#not-stored-days).
 
-Each mockup on the Photo Book page is `photobooks/<id>.json`, combined into `photobooks/PHOTOBOOKS.json`; see [Photo Book](photo-book.md).
+Each mockup on the Photo Book page is `books/<id>.json`, combined into `books/BOOKS.json`, a kind of the Photo Books plugin's own; see [Photo Book](photo-book.md).
 
-The photo books' [standard layouts](photo-book/layouts.md#standard-layouts) are one file, `booklayouts/standard.json`, combined into `booklayouts/BOOKLAYOUTS.json`.
+The photo books' [standard layouts](photo-book/layouts.md#standard-layouts) are one file, `books-layouts/standard.json`, combined into `books-layouts/BOOKSLAYOUTS.json`.
 
 The bio is one file, `bio/bio.json`, combined into `bio/ALLBIO.json`; it's the [Bio](bio.md) plugin's own kind.
 
@@ -78,7 +78,7 @@ A photo's `colors` is its color summary, as the EXIF page's Colors tab shows it:
 
 A photo's `faces` lists the areas pixelated on its versions, each `{ x, y, width, height, blocks }` with `shape`, `edge`, `rotation` and `keep` when set, so the Photo page's **Pixelate faces** card can edit them again; it's left out when none are. See [Pixelating faces](face-pixelation.md#saving).
 
-A photo's `original` is its unedited original, uploaded on the Photo page's **Original** section: its file name, size, images, `showOnPortfolio`, and once saved its `crop` (the part the edit shows), `faces` and `matchedFaces`. Only photos with one have it, and the portfolio's build leaves it out unless it's shown. See [Unedited originals](unedited-originals.md#the-field).
+A photo's unedited original isn't in its file: the Raw vs Edited plugin keeps it in `raw-vs-edited/<photo ID>.json`, combined into `RAWVSEDITED.json`. See [Unedited originals](unedited-originals.md#the-file).
 
 A photo's `perceptualHash` is 16 hex digits fingerprinting what it looks like, read from its Small version, so photos that look nearly the same can be put in a compare group together; see [Near duplicates](compare-groups.md#near-duplicates). New photos get it when they're saved, and older files from **Find near duplicates** on the Compare page. Like `colors`, it isn't one of the fields Missing fields adds.
 

@@ -35,7 +35,7 @@ function rangeText(key: RangeKey, { range = {} }: MetaGroup): string {
 }
 
 /**
- * A setting's range group from METAINFO.json as a row, with the Grid's range filter for it: from
+ * A setting's range group from the Metadata Groups plugin as a row, with the Grid's range filter for it: from
  * the lowest to the highest value any portfolio photo has in it, so the count matches the Grid.
  */
 function settingBucket(key: RangeKey, group: MetaGroup, values: string[]): Bucket {

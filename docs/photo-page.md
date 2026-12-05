@@ -8,12 +8,12 @@ The Photo page, editing a saved photo (`/exif?edit=<path>`, or `/exif?photo=<id>
 | **Location** | Location: a map whose pin [can be dragged](places-and-localizations/a-photos-places.md#moving-the-pin) to a custom GPS position, then places, and custom city, state and country |
 | **Albums & tags** | Albums, tags and genres |
 | **Image** | Square Thumbnail, [Pixelate faces](face-pixelation.md), [Replace image](replace-image.md) |
-| **Original** | [Unedited original](unedited-originals.md): comparison, the edit's crop, its pixelation and upload |
+| **Original** | [Unedited original](unedited-originals.md) (from the Raw vs Edited plugin): comparison, the edit's crop, its pixelation and upload |
 | **Camera & lens** | Lens and overrides: the [custom lens](custom-lenses.md) and the [camera overrides](camera-overrides.md) |
 | **Posts & related** | Social media posts ([Publish](publish.md)), [More like this](more-like-this.md) (from the Related Photos plugin) |
 | **JSON** | JSON to Upload: the file as saving would write it |
 
-- The section shown is kept in the URL as `?section=` (`location`, `groups`, `image`, `original`, `camera`, `sharing` or `json`; Details without it), so a link or a reload opens the same one. Saving a new title, which renames the file, keeps it.
+- The section shown is kept in the URL as `?section=` (`location`, `groups`, `image`, `camera`, `sharing`, `json`, or a plugin's section such as `original`; Details without it), so a link or a reload opens the same one. A plugin's sections come after **Image**, from its manifest's `photoSections`, while it's switched on; a `?section=` naming none shows Details. Saving a new title, which renames the file, keeps it.
 - A dot beside a section marks unsaved changes there: a field changed from the saved JSON (the GPS position, places, city, state and country count for **Location**, the other details for **Details**), or the Square Thumbnail's square moved (**Image**). **JSON** has one whenever there's anything to save. Pixelate faces saves on its own, so it doesn't mark **Image**.
 - **Details** shows the photo's Small version at the right of Title and Date taken (above them on a phone), so the photo being described stays in view. It comes from the JSON's `images.small`, or else the Small version next to the image in R2, through the backend's offline copy.
 - **Save changes** at the top right saves every section at once, wherever the change was made.

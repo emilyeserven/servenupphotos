@@ -63,6 +63,7 @@
     "@servenup/metadata-groups-portfolio": "workspace:*",
     "@servenup/photo-data": "workspace:*",
     "@servenup/photo-sets-portfolio": "workspace:*",
+    "@servenup/raw-vs-edited-portfolio": "workspace:*",
     "@servenup/related-photos-portfolio": "workspace:*",
     "@servenup/shared": "workspace:*",
     "@servenup/stats-portfolio": "workspace:*",

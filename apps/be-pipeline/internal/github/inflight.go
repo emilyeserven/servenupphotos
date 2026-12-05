@@ -113,10 +113,6 @@ type InFlightResult struct {
 	TripLines InFlightGroups `json:"triplines"`
 	// NotStored are the Not Stored post files in the pull request.
 	NotStored InFlightGroups `json:"notstored"`
-	// PhotoBooks are the photo book files in the pull request.
-	PhotoBooks InFlightGroups `json:"photobooks"`
-	// BookLayouts is the standard layouts file in the pull request.
-	BookLayouts InFlightGroups `json:"booklayouts"`
 	// PluginSwitches are the plugin switch files in the pull request.
 	PluginSwitches InFlightGroups `json:"plugins"`
 	// PluginKinds is each plugin's files in the pull request, by kind key

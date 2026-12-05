@@ -1,6 +1,6 @@
 # Custom Lenses
 
-Custom lenses are lenses the photos' EXIF doesn't name well, such as a manual lens adapted to the camera, whose EXIF only says `"21.0 mm"` or nothing at all. They're added on the **Lenses** tab of [Metadata Groups](metadata-groups.md), under the lens groups, and picked for a photo on the Photo page. A photo given one gets its name as its `lens`, and its focal length and aperture.
+Custom lenses are lenses the photos' EXIF doesn't name well, such as a manual lens adapted to the camera, whose EXIF only says `"21.0 mm"` or nothing at all. They're added on the **Custom Lenses** page (`/custom-lenses`), which **Gear** in the sidebar's Configuration section opens, and picked for a photo on the Photo page, whose Lens card links there. They're part of the pipeline itself, not of the [Metadata Groups](metadata-groups.md) plugin whose Lenses tab they used to sit on. A photo given one gets its name as its `lens`, and its focal length and aperture.
 
 ## The file
 

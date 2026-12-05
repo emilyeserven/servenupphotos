@@ -3,8 +3,6 @@ package cameraoverrides
 import (
 	"encoding/json"
 	"net/http"
-	"net/http/httptest"
-	"os"
 	"strings"
 	"testing"
 
@@ -12,10 +10,9 @@ import (
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/plugintest"
 )
 
-// request sends body to method path on the plugin's routes with data, answering its recorder.
-func request(t *testing.T, data plugin.Data, method, path, body string) *httptest.ResponseRecorder {
-	t.Helper()
-	return plugintest.Serve(t, ID, (&server{data: data}).addRoutes, method, path, body)
+// routes are the plugin's routes, saving to data.
+func routes(data plugin.Data) func(*plugin.Router) {
+	return (&server{data: data}).addRoutes
 }
 
 const xt5 = `{"id":"x-t5","camera":"X-T5","rules":[
@@ -80,18 +77,18 @@ func TestLensRulesComeBeforeTheCamera(t *testing.T) {
 func TestSave(t *testing.T) {
 	data := &plugintest.Data{}
 	body := strings.Replace(xt5, `"X-T5"`, `" X-T5 "`, 1)
-	rec := request(t, data, http.MethodPut, "/camera-overrides/cameras/x-t5", body)
+	rec := plugintest.Send(t, ID, routes(data), http.MethodPut, "/camera-overrides/cameras/x-t5", body)
 	if rec.Code != http.StatusOK || data.Folder != "camera-overrides" || data.ID != "x-t5" {
 		t.Fatalf("status %d (%s), saved %s/%s; want 200 and camera-overrides/x-t5", rec.Code, rec.Body, data.Folder, data.ID)
 	}
 	if saved := mustJSON(data.Entry); !strings.Contains(saved, `"camera":"X-T5"`) || strings.Contains(saved, `"lens":"XF`) {
 		t.Errorf("saved %s, want the camera trimmed", saved)
 	}
-	rec = request(t, data, http.MethodPut, "/camera-overrides/lenses/xf23mmf1-4-r", xf23)
+	rec = plugintest.Send(t, ID, routes(data), http.MethodPut, "/camera-overrides/lenses/xf23mmf1-4-r", xf23)
 	if rec.Code != http.StatusOK || data.Folder != "camera-overrides-lenses" {
 		t.Errorf("lens: status %d (%s), saved in %s", rec.Code, rec.Body, data.Folder)
 	}
-	if rec := request(t, data, http.MethodDelete, "/camera-overrides/lenses/xf23mmf1-4-r", ""); rec.Code != http.StatusOK || !data.Deleted {
+	if rec := plugintest.Send(t, ID, routes(data), http.MethodDelete, "/camera-overrides/lenses/xf23mmf1-4-r", ""); rec.Code != http.StatusOK || !data.Deleted {
 		t.Errorf("DELETE: status %d, deleted %v", rec.Code, data.Deleted)
 	}
 }
@@ -118,7 +115,7 @@ func TestSaveRefusesABadOverride(t *testing.T) {
 			t.Errorf("%s: valid() problem = %q, want a sentence saying what's wrong", tt.name, problem)
 		}
 	}
-	if rec := request(t, &plugintest.Data{}, http.MethodPut, "/camera-overrides/lenses/a", `{"camera":"X-T5"}`); rec.Code != http.StatusBadRequest {
+	if rec := plugintest.Send(t, ID, routes(&plugintest.Data{}), http.MethodPut, "/camera-overrides/lenses/a", `{"camera":"X-T5"}`); rec.Code != http.StatusBadRequest {
 		t.Errorf("a lens override with no lens: status %d, want 400", rec.Code)
 	}
 }
@@ -139,21 +136,5 @@ func TestClash(t *testing.T) {
 // TestKindsAreInTheScriptsList checks that scripts/data-kinds.json lists both of the plugin's
 // kinds, for the "Combine photo data" workflow and `pnpm photos:local`.
 func TestKindsAreInTheScriptsList(t *testing.T) {
-	b, err := os.ReadFile("../../../scripts/data-kinds.json")
-	if err != nil {
-		t.Fatal(err)
-	}
-	var all []struct{ Folder, All, Plugin string }
-	if err := json.Unmarshal(b, &all); err != nil {
-		t.Fatal(err)
-	}
-	for _, kind := range []plugin.DataKind{CameraKind, LensKind} {
-		found := false
-		for _, k := range all {
-			found = found || (k.Folder == kind.Folder && k.All == kind.AllFile && k.Plugin == ID)
-		}
-		if !found {
-			t.Errorf("scripts/data-kinds.json doesn't list %s/%s for the plugin %q", kind.Folder, kind.AllFile, ID)
-		}
-	}
+	plugintest.CheckKindsListed(t, ID, CameraKind, LensKind)
 }

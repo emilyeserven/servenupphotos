@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
-	"os"
 	"strings"
 	"testing"
 
@@ -16,7 +15,7 @@ import (
 // answering its recorder.
 func request(t *testing.T, data plugin.Data, method, id, body string) *httptest.ResponseRecorder {
 	t.Helper()
-	return plugintest.Serve(t, ID, (&server{data: data}).addRoutes, method, "/metadata-groups/"+id, body)
+	return plugintest.Send(t, ID, (&server{data: data}).addRoutes, method, "/metadata-groups/"+id, body)
 }
 
 func ref(f float64) *float64 { return &f }
@@ -115,18 +114,5 @@ func TestTakenNames(t *testing.T) {
 // TestKindIsInTheScriptsList checks that scripts/data-kinds.json lists the plugin's kind, for
 // the "Combine photo data" workflow and `pnpm photos:local`.
 func TestKindIsInTheScriptsList(t *testing.T) {
-	b, err := os.ReadFile("../../../scripts/data-kinds.json")
-	if err != nil {
-		t.Fatal(err)
-	}
-	var all []struct{ Folder, All, Plugin string }
-	if err := json.Unmarshal(b, &all); err != nil {
-		t.Fatal(err)
-	}
-	for _, k := range all {
-		if k.Folder == Kind.Folder && k.All == Kind.AllFile && k.Plugin == ID {
-			return
-		}
-	}
-	t.Errorf("scripts/data-kinds.json doesn't list %s/%s for the plugin %q", Kind.Folder, Kind.AllFile, ID)
+	plugintest.CheckKindsListed(t, ID, Kind)
 }

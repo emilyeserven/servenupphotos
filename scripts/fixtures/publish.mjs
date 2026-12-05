@@ -29,20 +29,6 @@ function socialPhoto({ path: filePath, data }, i) {
     isSocialMediaEligible: i % 2 === 0,
     socialMediaPublishDate,
     data: { ...data, socialMediaPublishDate },
-    "PUT /api/photobooks/sample-book": ({ body }) => ({
-      ...pendingSave(),
-      path: `${FOLDER}/photobooks/sample-book.json`,
-      data: { ...body, id: "sample-book" },
-      before: added.photobooks[0].data,
-      changed: true,
-    }),
-    "DELETE /api/photobooks/sample-book": () => ({
-      ...pendingSave(),
-      path: `${FOLDER}/photobooks/sample-book.json`,
-      data: null,
-      before: added.photobooks[0].data,
-      changed: true,
-    }),
   };
 }
 
@@ -88,43 +74,5 @@ export function publishFixtures() {
       id: "2026-11-11",
       day: "2026-11-11",
     })),
-    ...entryFixtures("photobooks", "sample-book", added.photobooks[0].data, (body) => ({
-      ...body,
-      id: "sample-book",
-    })),
-    // Save as image: a moment of drawing the spread, then a stand-in answer.
-    "POST /api/photobooks/sample-book/spread-image": async () => {
-      await new Promise((done) => setTimeout(done, 1000));
-      return { status: 200, body: { image: "A screenshot doesn't draw a real image." } };
-    },
-    // Save all as images: a few seconds of drawing the spreads, then a stand-in answer.
-    "POST /api/photobooks/sample-book/spread-images": async () => {
-      await new Promise((done) => setTimeout(done, 3000));
-      return { status: 200, body: { zip: "A screenshot doesn't draw real images." } };
-    },
-    "GET /api/photobooks/sample-book/spread-images/progress": {
-      running: true,
-      step: "drawing",
-      done: 2,
-      total: 4,
-    },
-    // Save as PDF: a few seconds of making the PDF, to see its progress, then a stand-in answer.
-    "POST /api/photobooks/sample-book/pdf": async () => {
-      await new Promise((done) => setTimeout(done, 3000));
-      return { status: 200, body: { pdf: "A screenshot doesn't make a real PDF." } };
-    },
-    "GET /api/photobooks/sample-book/pdf/progress": {
-      running: true,
-      step: "photos",
-      done: 38,
-      total: 90,
-    },
-    "PUT /api/booklayouts/standard": ({ body }) => ({
-      ...pendingSave(),
-      path: `${FOLDER}/booklayouts/standard.json`,
-      data: { ...body, id: "standard" },
-      before: added.booklayouts[0].data,
-      changed: true,
-    }),
   };
 }

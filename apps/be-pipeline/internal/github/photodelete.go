@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"net/http"
 	"slices"
-	"strings"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
@@ -23,8 +22,8 @@ const (
 type DeletedPhoto struct {
 	pendingSave
 	RemovedFile
-	// OriginalKey is the R2 key of the photo's unedited original, or "" when
-	// it has none.
+	// OriginalKey is the R2 key of the photo's unedited original, kept in a
+	// plugin's data file (DataKind.OriginalImage), or "" when it has none.
 	OriginalKey string `json:"originalKey,omitempty"`
 }
 
@@ -32,8 +31,8 @@ type DeletedPhoto struct {
 // photo data pull request or already in the portfolio, and takes the photo out
 // of everything that points at it, all as one save in the pending changes:
 // albums' photo order, covers and layout, other photos' Unselected Photos
-// winners, viewer likes, photo book pages, trip lines and plugins' data files
-// that name it (such as the bio). Its images
+// winners, trip lines and plugins' data files
+// that name it (such as the bio, viewer likes and photo book pages). Its images
 // in R2 are left for the caller to delete. Nothing is saved when the file
 // can't be read or one of the files pointing at it can't be changed.
 func (c *Client) DeletePhoto(ctx context.Context, gh settings.GitHub, file string) (DeletedPhoto, error) {
@@ -52,6 +51,8 @@ func (c *Client) DeletePhoto(ctx context.Context, gh settings.GitHub, file strin
 	if perr != nil {
 		return DeletedPhoto{}, perr
 	}
+	id, _ := photoID(content)
+	originalKey := pluginOriginalKey(scan.w, plugin.DeletedPhoto{File: file, ID: id})
 	gone := ScanChange{Path: file, Before: content}
 	saved, perr := c.saveFiles(scan.w, slices.Concat([]ScanChange{gone}, refs))
 	if perr != nil {
@@ -59,7 +60,7 @@ func (c *Client) DeletePhoto(ctx context.Context, gh settings.GitHub, file strin
 	}
 	removed := RemovedFile{Path: file, Before: json.RawMessage(content)}
 	removed.PhotoName, removed.ImageURL, removed.ImageKey = photoRef(file, content)
-	return DeletedPhoto{pendingSave: saved, RemovedFile: removed, OriginalKey: uneditedOriginalKey(content)}, nil
+	return DeletedPhoto{pendingSave: saved, RemovedFile: removed, OriginalKey: originalKey}, nil
 }
 
 // photoToDelete is the content of the photo file at file in scan, or why it
@@ -82,7 +83,7 @@ func photoToDelete(scan baseURLScan, file string) ([]byte, *PublishError) {
 // photo file at file, by its ID or path, with the photo taken out.
 func photoReferences(scan baseURLScan, file string, content []byte) ([]ScanChange, *PublishError) {
 	id, hasID := photoID(content)
-	paths := slices.Concat(entriesWithoutPhotoFile(scan.w, file), pluginEntriesWithoutPhoto(scan.w, plugin.DeletedPhoto{File: file, ID: id}))
+	paths := pluginEntriesWithoutPhoto(scan.w, plugin.DeletedPhoto{File: file, ID: id})
 	if !hasID {
 		return paths, nil
 	}
@@ -151,20 +152,4 @@ func withoutWinner(content []byte, id int) ([]byte, bool, error) {
 	}
 	after, err := setTopLevelList(content, unselectedKey, unselected)
 	return after, err == nil, err
-}
-
-// uneditedOriginalKey is the R2 key of content's unedited original ("original" →
-// "images" → "key"), or "" when it has none.
-func uneditedOriginalKey(content []byte) string {
-	var photo struct {
-		Original *struct {
-			Images struct {
-				Key string `json:"key"`
-			} `json:"images"`
-		} `json:"original"`
-	}
-	if json.Unmarshal(content, &photo) != nil || photo.Original == nil {
-		return ""
-	}
-	return strings.TrimSpace(photo.Original.Images.Key)
 }

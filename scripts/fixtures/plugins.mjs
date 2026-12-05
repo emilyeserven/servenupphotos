@@ -10,6 +10,15 @@ const BIO = {
   enabled: true,
 };
 
+/** The Photo Books plugin, switched on, as GET /api/plugins lists it. */
+const BOOKS = {
+  id: "books",
+  name: "Photo Books",
+  description:
+    "Lays out photo books page by page, with their covers, layouts and Places Index, saves them as a PDF for printing or Blurb, and shows the chosen ones on the portfolio's Books page.",
+  enabled: true,
+};
+
 /** The Camera Overrides plugin, switched on, as GET /api/plugins lists it. */
 const CAMERA_OVERRIDES = {
   id: "camera-overrides",
@@ -99,6 +108,15 @@ const PRINTING = {
   enabled: true,
 };
 
+/** The Raw vs Edited plugin, switched on, as GET /api/plugins lists it. */
+const RAW_VS_EDITED = {
+  id: "raw-vs-edited",
+  name: "Raw vs Edited",
+  description:
+    "Keeps each photo's unedited original to compare with the edit, and shows the ones you pick on the portfolio's Raw vs Edited page.",
+  enabled: true,
+};
+
 /** The Related Photos plugin, switched on, as GET /api/plugins lists it. */
 const RELATED_PHOTOS = {
   id: "related-photos",
@@ -132,6 +150,7 @@ export function pluginsFixtures() {
     "GET /api/plugins": {
       plugins: [
         BIO,
+        BOOKS,
         CAMERA_OVERRIDES,
         GEAR_PHOTOS,
         GRAPH,
@@ -143,11 +162,13 @@ export function pluginsFixtures() {
         PHOTO_SETS,
         POST_TO_INSTAGRAM,
         PRINTING,
+        RAW_VS_EDITED,
         RELATED_PHOTOS,
         STATS,
       ],
     },
     "PUT /api/plugins/bio": ({ body }) => ({ ...BIO, enabled: Boolean(body?.enabled) }),
+    "PUT /api/plugins/books": ({ body }) => ({ ...BOOKS, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/camera-overrides": ({ body }) => ({
       ...CAMERA_OVERRIDES,
       enabled: Boolean(body?.enabled),
@@ -177,6 +198,10 @@ export function pluginsFixtures() {
       enabled: Boolean(body?.enabled),
     }),
     "PUT /api/plugins/printing": ({ body }) => ({ ...PRINTING, enabled: Boolean(body?.enabled) }),
+    "PUT /api/plugins/raw-vs-edited": ({ body }) => ({
+      ...RAW_VS_EDITED,
+      enabled: Boolean(body?.enabled),
+    }),
     "PUT /api/plugins/related-photos": ({ body }) => ({
       ...RELATED_PHOTOS,
       enabled: Boolean(body?.enabled),

@@ -144,7 +144,7 @@ export interface BookPage {
 
 /**
  * A photo book file: a rough mockup of a photo book's pages, made on the Photo Book page to plan one
- * before laying it out for real. Commit combines them into PHOTOBOOKS.json.
+ * before laying it out for real. Commit combines them into BOOKS.json.
  */
 export interface PhotoBook {
   /** Made from the name when the book is made, and kept after that. */
