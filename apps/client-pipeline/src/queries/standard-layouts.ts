@@ -15,4 +15,7 @@ export function standardLayoutsFile(data: CombinedData | undefined): StandardLay
 }
 
 /** Saves the standard layouts and the built-in layouts hidden in every book, as a change waiting for Commit. */
-export const saveStandardLayoutsMutation = settingMutations<StandardLayouts>("booklayouts").save;
+export const saveStandardLayoutsMutation = settingMutations<StandardLayouts>(
+  "booklayouts",
+  "books/layouts",
+).save;

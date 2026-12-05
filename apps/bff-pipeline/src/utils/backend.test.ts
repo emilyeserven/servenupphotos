@@ -27,7 +27,7 @@ test("a backend that drops a PDF part way says so as JSON, not a PDF", async () 
   env.apiUrl = `http://127.0.0.1:${port}`;
   const app = Fastify();
   app.post("/pdf", (_request, reply) =>
-    relayToBackend(reply, app.log, "/photobooks/korea/pdf", {
+    relayToBackend(reply, app.log, "/books/korea/pdf", {
       method: "POST",
       timeoutMs: 5000,
       relayHeaders: ["content-disposition"],
@@ -38,7 +38,7 @@ test("a backend that drops a PDF part way says so as JSON, not a PDF", async () 
     assert.equal(res.statusCode, 502);
     assert.match(res.headers["content-type"] ?? "", /^application\/json/);
     assert.equal(res.headers["content-disposition"], undefined);
-    assert.match(res.json().message, /^The backend stopped answering \/photobooks\/korea\/pdf/);
+    assert.match(res.json().message, /^The backend stopped answering \/books\/korea\/pdf/);
   } finally {
     env.apiUrl = apiUrl;
     await app.close();
@@ -67,7 +67,7 @@ test("a PDF too big to hold streams through whole", async () => {
   env.apiUrl = `http://127.0.0.1:${port}`;
   const app = Fastify();
   app.post("/pdf", (_request, reply) =>
-    relayToBackend(reply, app.log, "/photobooks/korea/pdf", { method: "POST", timeoutMs: 5000 }),
+    relayToBackend(reply, app.log, "/books/korea/pdf", { method: "POST", timeoutMs: 5000 }),
   );
   try {
     const res = await app.inject({ method: "POST", url: "/pdf" });

@@ -141,10 +141,7 @@ export default defineConfig(async ({ command }) => {
       // Photographer-only notes stay in the pipeline; see docs/photo-notes.md.
       privatePhotoNotes(),
       // The photo books on the portfolio's Books page; see docs/portfolio-books.md.
-      publishedBooksPlugin(
-        path.join(import.meta.dirname, "src/data/photobooks/PHOTOBOOKS.json"),
-        root,
-      ),
+      publishedBooksPlugin(path.join(import.meta.dirname, "src/data/books/BOOKS.json"), root),
       // Pages at /photos/<id>/ whose link previews show the photo; see docs/photo-viewer.md.
       photoPreviewPages(path.join(import.meta.dirname, "src/data/photos/ALLPHOTOS.json")),
       // Pages at /maps/<kind>/<place>/ whose link previews show a map of the place, when

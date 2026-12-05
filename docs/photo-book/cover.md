@@ -43,11 +43,11 @@ Blurb's bleed, margins and safe boundary are only warned about under the preview
 - `<id>-blurb-pages.pdf`: every page of the book in its order, each sheet Blurb's page PDF size (12.625 × 10.875 in to start). Each page is drawn at that size, so its background runs to the edge where Blurb trims the bleed, instead of being drawn at the book's page size with a bleed around it. The page count is even, as Blurb asks, since the book adds a blank last page when it's odd ([The book](the-book.md)).
 - `<id>-blurb-cover.pdf`: the cover, one sheet Blurb's cover PDF size.
 
-Each PDF measures exactly Blurb's size, to the thousandth of an inch. Chrome rounds a PDF's paper size a little (11.625 in comes out 11.623 in), so the button sends the size it wants with the pages (`width` and `height`, in inches, on `POST /api/photobooks/<id>/pdf`) and the backend sets each page's size back to it (`bookpdf.SetPageSize`).
+Each PDF measures exactly Blurb's size, to the thousandth of an inch. Chrome rounds a PDF's paper size a little (11.625 in comes out 11.623 in), so the button sends the size it wants with the pages (`width` and `height`, in inches, on `POST /api/books/<id>/pdf`) and the backend sets each page's size back to it (`bookpdf.SetPageSize`).
 
 > **Frontend analogy:** the size is a number in the PDF's text, like a value in a minified bundle; the backend rewrites it in place, padded to the same length, so every offset the file keeps to find its parts still lines up.
 
-If the backend stops part way through sending a PDF (it crashed, restarted, or ran out of time), the button says so, such as "The backend stopped answering /photobooks/korea/pdf", and the backend's terminal says why.
+If the backend stops part way through sending a PDF (it crashed, restarted, or ran out of time), the button says so, such as "The backend stopped answering /books/korea/pdf", and the backend's terminal says why.
 
 **Save cover PDF for Blurb**, on the Cover tab, makes only the cover's. The browser may ask once to allow the two downloads.
 

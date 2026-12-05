@@ -34,10 +34,6 @@ type CombinedFiles struct {
 	// NotStored is NOTSTORED.json, the Instagram posts whose photo isn't in
 	// the portfolio.
 	NotStored InFlightAllPhotos `json:"notstored"`
-	// PhotoBooks is PHOTOBOOKS.json, the Photo Book page's mockups.
-	PhotoBooks InFlightAllPhotos `json:"photobooks"`
-	// BookLayouts is BOOKLAYOUTS.json, the photo books' standard layouts.
-	BookLayouts InFlightAllPhotos `json:"booklayouts"`
 	// PluginSwitches is PLUGINS.json, each plugin's switch from Settings,
 	// which the portfolio's build reads.
 	PluginSwitches InFlightAllPhotos `json:"plugins"`
