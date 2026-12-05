@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { SetChooser } from "#routes/photo-sets/-components/SetChooser";
-import { StoryPhotoSetsData } from "#routes/photo-sets/-utils/story-photo-sets";
+import { StoryPhotoSetsData } from "#routes/photo-sets/-utils/StoryPhotoSetsData";
 
 /** The list of Photo Sets, the first chosen. */
 function Chooser() {

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { BackCoverPage, CoverSheet, FrontCoverPage } from "#components/CoverSheet";
 import { blurbOf, coverOf } from "#utils/photo-book-cover";
-import { storyBook } from "#utils/story-book";
+import { storyBook } from "#utils/StoryBook";
 
 const cover = coverOf(storyBook);
 

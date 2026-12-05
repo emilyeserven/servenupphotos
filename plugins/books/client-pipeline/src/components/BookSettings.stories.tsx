@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { BookSettings, DeleteBookButton, NewBookForm } from "#components/BookSettings";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 import { bookAlbums } from "@servenup/client-pipeline/src/utils/book-album-photos";
 
 /** The sample book's settings. */

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { PageEditorPanel } from "#routes/books/$id/-components/PageEditorPanel";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 
 /** The side panel editing a page of the sample book. */
 function Panel() {

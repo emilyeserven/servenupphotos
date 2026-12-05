@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { BookPhotoDrawer } from "#routes/books/$id/-components/BookPhotoDrawer";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 
 /** The photo drawer of the sample book's album. */
 function Drawer() {

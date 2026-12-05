@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { StripEnds } from "#components/trip-lines/strip-ends";
+import type { CombinedData } from "#queries/photos";
 import { type TripLine, type TripSegment, type TripVisit, tripLines } from "#queries/trip-lines";
 import { useCombinedData } from "#stores/combined-data";
 import { lineDays } from "#utils/stale-trip-lines";
@@ -41,20 +42,32 @@ function storyDay(days: TripDay[], lines: Map<string, TripLine>): TripDay | unde
 /** Draws `children` with a saved trip line day, once the combined lists are read. */
 export function StoryTripLineDay({ children }: { children: (day: StoryLineDay) => ReactNode }) {
   const { data } = useCombinedData();
-  if (!data) return null;
+  const parts = data ? storyLineDay(data) : undefined;
+  return parts ? children(parts) : null;
+}
+
+/** The trip line editor's parts for the story day, if the combined lists have a day. */
+function storyLineDay(data: CombinedData): StoryLineDay | undefined {
   const lines = tripLines(data);
   const day = storyDay(lineDays(data), lines);
-  if (!day) return null;
-  const line = lines.get(day.day);
+  return day ? lineDayParts(day, lines.get(day.day)) : undefined;
+}
+
+/** The line as the editor holds it: the saved one, or else walking between every photo. */
+function draftFor(ids: number[], line: TripLine | undefined): GapDraft {
+  return line ? draftOf(ids, line.segments) : walkingDraft(ids);
+}
+
+/** The trip line editor's parts for a day and its saved line, if it has one. */
+function lineDayParts(day: TripDay, line: TripLine | undefined): StoryLineDay {
   const photos = orderedPhotos(day.photos, line?.order);
   const ids = photos.map((photo) => photo.id);
-  const draft = line ? draftOf(ids, line.segments) : walkingDraft(ids);
-  return children({
-    day,
-    line,
-    photos,
-    draft,
-    segments: segmentsOf(ids, draft),
-    visits: line?.visits ?? [],
-  });
+  const draft = draftFor(ids, line);
+  return { day, line, photos, draft, segments: segmentsOf(ids, draft), visits: line?.visits ?? [] };
+}
+
+/** The IDs of a day's first two photos, 0 for one that's missing, for parts around a break. */
+export function storyAround(photos: TripPhoto[]): [number, number] {
+  const ids = photos.map((photo) => photo.id);
+  return [ids[0] ?? 0, ids[1] ?? 0];
 }

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { QueueCard } from "#routes/printing/queue/-components/QueueCard";
-import { StoryPrintingData } from "#utils/story-printing";
+import { StoryPrintingData } from "#utils/StoryPrintingData";
 
 /** The first album as the print queue, with six of its photos. */
 function Queue() {

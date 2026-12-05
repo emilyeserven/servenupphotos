@@ -5,7 +5,7 @@ import {
   StandardList,
   useStandardLayouts,
 } from "#routes/books/$id/-components/StandardList";
-import { type StoryBookParts, StoryBook } from "#routes/books/$id/-utils/story-book";
+import { type StoryBookParts, StoryBook } from "#routes/books/$id/-utils/StoryBook";
 
 /** The standard layouts saved from any book. */
 function Standard({ b }: { b: StoryBookParts }) {

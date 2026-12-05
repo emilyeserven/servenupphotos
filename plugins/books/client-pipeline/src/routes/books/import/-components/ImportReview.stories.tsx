@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 import { ImportReview } from "#routes/books/import/-components/ImportReview";
 
 /** The review of a book read with one page. */

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { LeftPagesField } from "#routes/books/$id/-components/LeftPagesField";
-import { storyLayout } from "@servenup/books-shared/src/utils/story-book";
+import { storyLayout } from "@servenup/books-shared/src/utils/StoryBook";
 
 const meta = {
   component: LeftPagesField,

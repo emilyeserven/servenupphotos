@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 import { AnswerCard } from "#routes/books/import/-components/AnswerCard";
 
 /** The answer box, with the photo files to match. */

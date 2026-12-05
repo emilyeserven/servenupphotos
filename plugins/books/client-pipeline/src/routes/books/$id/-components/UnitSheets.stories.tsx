@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { UnitSheets } from "#routes/books/$id/-components/UnitSheets";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 
 /** The sample book's first spread in the book. */
 function Sheets({ editing }: { editing: boolean }) {

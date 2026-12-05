@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CoverTab } from "#routes/books/$id/-components/CoverTab";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 
 /** The sample book's Cover tab. */
 function Cover() {

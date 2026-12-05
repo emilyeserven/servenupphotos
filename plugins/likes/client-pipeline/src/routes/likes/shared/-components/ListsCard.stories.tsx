@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ListsCard } from "#routes/likes/shared/-components/ListsCard";
-import { StorySharedLikesData } from "#routes/likes/shared/-utils/story-shared-likes";
+import { StorySharedLikesData } from "#routes/likes/shared/-utils/StorySharedLikesData";
 
 /** The card of Like lists, every one chosen. */
 function Lists() {

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { BookPreview } from "#routes/books/$id/-components/BookPreview";
 import { insertPoints } from "#routes/books/$id/-utils/photo-book-edit";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 import { printedPages } from "@servenup/books-shared/src/utils/photo-book-order";
 
 /** The Book tab's preview of the sample book, at its first pages. */

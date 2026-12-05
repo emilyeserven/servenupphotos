@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PageLayout } from "#components/PageLayout";
 import { PageSheet } from "#components/PageSheet";
 import { pageSides } from "#utils/photo-book-order";
-import { storyBook, storyCustomPage, storyParts } from "#utils/story-book";
+import { storyBook, storyCustomPage, storyParts } from "#utils/StoryBook";
 
 const meta = {
   component: PageLayout,

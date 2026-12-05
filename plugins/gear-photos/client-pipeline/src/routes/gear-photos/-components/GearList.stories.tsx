@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { GearList } from "#routes/gear-photos/-components/GearList";
-import { StoryGearData } from "#utils/story-gear";
+import { StoryGearData } from "#utils/StoryGearData";
 
 /** The cameras the sample photos name, the first chosen. */
 function List() {

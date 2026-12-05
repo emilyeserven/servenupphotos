@@ -5,6 +5,7 @@ import { renderGearInfoSlot } from "#components/gear-info-slots";
 import { TooltipProvider } from "#components/ui/tooltip";
 import { GearInfoSlotProvider } from "@servenup/shared/components/gear-info-slot";
 import { StoryFrame, type StoryRoute } from "@servenup/shared/components/story-frame";
+import { storyThemeGlobals } from "@servenup/shared/utils/story-preview";
 import "#styles.css";
 
 /** The providers the pipeline's `main.tsx` and `__root.tsx` put around every page, with a fresh query cache per story. */
@@ -22,14 +23,7 @@ function PipelineProviders({ children }: { children: React.ReactNode }) {
 }
 
 const preview: Preview = {
-  globalTypes: {
-    theme: {
-      description: "Light or dark theme",
-      toolbar: { icon: "mirror", items: ["light", "dark"], dynamicTitle: true },
-    },
-  },
-  initialGlobals: { theme: "light" },
-  parameters: { layout: "padded" },
+  ...storyThemeGlobals,
   decorators: [
     (Story, { globals, parameters }) => (
       <PipelineProviders>

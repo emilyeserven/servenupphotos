@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { SharedPhotos } from "#routes/likes/shared/-components/SharedPhotos";
-import { StorySharedLikesData } from "#routes/likes/shared/-utils/story-shared-likes";
+import { StorySharedLikesData } from "#routes/likes/shared/-utils/StorySharedLikesData";
 
 /** The photos the Like lists share, with their suggested albums. */
 function Photos() {

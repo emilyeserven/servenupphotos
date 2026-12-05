@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { type BookPart, BookEditor } from "#routes/books/$id/-components/BookEditor";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 
 /** The editor open at one of its tabs. */
 function Editor({ part }: { part: BookPart }) {

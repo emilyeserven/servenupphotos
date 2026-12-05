@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { MetaValuePicker } from "#routes/metadata-groups/-components/MetadataValuePicker";
-import { StoryMetaFieldData } from "#routes/metadata-groups/-utils/story-meta-groups";
+import { StoryMetaFieldData } from "#routes/metadata-groups/-utils/StoryMetaFieldData";
 
 /** The lens picker for the Canon lenses group, inside Lenses by brand. */
 function Picker() {

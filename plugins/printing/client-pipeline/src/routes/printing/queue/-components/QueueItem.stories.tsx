@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { QueueItem } from "#routes/printing/queue/-components/QueueItem";
-import { StoryPrintPhoto } from "#utils/story-printing";
+import { StoryPrintPhoto } from "#utils/StoryPrintingData";
 
 /** The first photo in the queue. */
 function Item() {

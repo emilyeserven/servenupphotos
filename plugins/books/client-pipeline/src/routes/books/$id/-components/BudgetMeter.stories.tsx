@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { BudgetMeter } from "#routes/books/$id/-components/BudgetMeter";
-import { storyBook } from "@servenup/books-shared/src/utils/story-book";
+import { storyBook } from "@servenup/books-shared/src/utils/StoryBook";
 
 const meta = { component: BudgetMeter, args: { book: storyBook } } satisfies Meta<
   typeof BudgetMeter

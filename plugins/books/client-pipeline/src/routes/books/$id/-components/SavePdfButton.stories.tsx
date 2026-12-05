@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { PdfButton, SavePdfButton } from "#routes/books/$id/-components/SavePdfButton";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 
 /** Save as PDF, for the sample book. */
 function Save() {

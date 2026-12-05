@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PageBody } from "#routes/books/$id/-components/PageBody";
 import { NO_ACTIONS } from "#routes/books/$id/-utils/page-actions";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 import { PageSheet } from "@servenup/books-shared/src/components/PageSheet";
 import { repeatedPhotos } from "@servenup/books-shared/src/utils/photo-book-order";
 

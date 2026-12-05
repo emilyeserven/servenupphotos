@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { CropActions, SaveCrops } from "#routes/gear-photos/-components/CropActions";
-import { StoryBulkCrop } from "#utils/story-gear";
+import { StoryBulkCrop } from "#utils/StoryGearData";
 
 /** The actions for the camera pictures, none chosen. */
 function Actions({ overlay }: { overlay: number }) {

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { PageEditTargets } from "#routes/books/$id/-components/PageEditTargets";
-import { storyBook } from "@servenup/books-shared/src/utils/story-book";
+import { storyBook } from "@servenup/books-shared/src/utils/StoryBook";
 
 const meta = {
   component: PageEditTargets,

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PageSheet } from "#components/PageSheet";
 import { PrintedText, TextLayout } from "#components/TextLayout";
-import { storyParts, storyTextPage } from "#utils/story-book";
+import { storyParts, storyTextPage } from "#utils/StoryBook";
 
 const meta = {
   component: TextLayout,

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PrintPhotoTile } from "#routes/printing/-components/PrintPhotoTile";
-import { StoryPrintPhoto } from "#utils/story-printing";
+import { StoryPrintPhoto } from "#utils/StoryPrintingData";
 
 /** The first photo's tile, with its rating at the print size. */
 function Tile({ chosen }: { chosen: boolean }) {

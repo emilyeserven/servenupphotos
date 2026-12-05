@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { PickedRow } from "#components/PickedRow";
-import { StoryRelatedData } from "#utils/story-related";
+import { StoryRelatedData } from "#utils/StoryRelatedData";
 
 /** Three saved photos picked, with a note on the first. */
 function Row() {

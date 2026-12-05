@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CropZoom } from "#routes/gear-photos/-components/CropZoom";
-import { StoryBulkCrop } from "#utils/story-gear";
+import { StoryBulkCrop } from "#utils/StoryGearData";
 
 /** The zoom slider for the camera pictures. */
 function Zoom() {

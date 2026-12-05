@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { DownloadOriginalButton } from "#routes/printing/-components/DownloadOriginalButton";
-import { StoryPrintPhoto } from "#utils/story-printing";
+import { StoryPrintPhoto } from "#utils/StoryPrintingData";
 
 /** The download button for the first photo's original. */
 function Download() {

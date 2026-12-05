@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { PagesGrid } from "#routes/books/$id/-components/PagesGrid";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 import { photoUnitPositions } from "@servenup/books-shared/src/utils/photo-book-order";
 
 /** The sample book's photo pages as a grid. */

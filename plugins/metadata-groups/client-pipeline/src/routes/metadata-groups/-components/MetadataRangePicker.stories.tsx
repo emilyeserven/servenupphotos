@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { MetaRangePicker } from "#routes/metadata-groups/-components/MetadataRangePicker";
-import { StoryMetaFieldData } from "#routes/metadata-groups/-utils/story-meta-groups";
+import { StoryMetaFieldData } from "#routes/metadata-groups/-utils/StoryMetaFieldData";
 import type { MetaField } from "@servenup/shared/utils/metadata-groups";
 
 /** The range picker for a field's first group. */

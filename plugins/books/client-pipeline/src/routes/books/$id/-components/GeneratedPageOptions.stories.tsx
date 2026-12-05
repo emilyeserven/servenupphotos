@@ -6,7 +6,7 @@ import {
   GeneratedPageOptions,
   Stepper,
 } from "#routes/books/$id/-components/GeneratedPageOptions";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 import { isGeneratedPage } from "@servenup/books-shared/src/utils/photo-book-generated";
 
 /** The options of the sample book's generated pages. */

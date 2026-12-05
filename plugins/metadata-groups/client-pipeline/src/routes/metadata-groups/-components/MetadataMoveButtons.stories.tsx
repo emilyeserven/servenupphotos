@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MetaMoveButtons } from "#routes/metadata-groups/-components/MetadataMoveButtons";
-import { StoryMetaFieldData } from "#routes/metadata-groups/-utils/story-meta-groups";
+import { StoryMetaFieldData } from "#routes/metadata-groups/-utils/StoryMetaFieldData";
 
 /** The move buttons of the Canon lenses group. */
 function Move() {

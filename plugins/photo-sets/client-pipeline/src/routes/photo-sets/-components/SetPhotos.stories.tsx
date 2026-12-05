@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { SetPhotos } from "#routes/photo-sets/-components/SetPhotos";
-import { StoryPhotoSetsData } from "#routes/photo-sets/-utils/story-photo-sets";
+import { StoryPhotoSetsData } from "#routes/photo-sets/-utils/StoryPhotoSetsData";
 
 /** The first four decided photos as a set's photos. */
 function Photos({ empty }: { empty: boolean }) {

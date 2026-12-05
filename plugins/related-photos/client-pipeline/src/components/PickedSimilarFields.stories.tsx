@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { PickedSimilarFields } from "#components/PickedSimilarFields";
 import { foundIds, savedPhotoId, savedPicks } from "#utils/picks";
-import { StoryRelatedData } from "#utils/story-related";
+import { StoryRelatedData } from "#utils/StoryRelatedData";
 
 /** The picks of the first saved photo with related photos. */
 function Fields() {

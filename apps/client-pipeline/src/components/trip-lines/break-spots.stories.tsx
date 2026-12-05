@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { BreakSpots } from "#components/trip-lines/break-spots";
-import { StoryTripLineDay, storyStripEnds } from "#utils/story-trip-line";
+import { StoryTripLineDay, storyAround, storyStripEnds } from "#utils/story-trip-line";
 
 /** Where a break in the day's line ends and starts again. */
 function Spots() {
@@ -11,7 +11,7 @@ function Spots() {
         <BreakSpots
           draft={draft}
           onChange={fn()}
-          around={[photos[0]?.id ?? 0, photos[1]?.id ?? 0]}
+          around={storyAround(photos)}
           spots={storyStripEnds}
         />
       )}

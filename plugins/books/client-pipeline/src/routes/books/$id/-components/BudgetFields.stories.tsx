@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { BudgetFields } from "#routes/books/$id/-components/BudgetFields";
 import { BudgetMeter } from "#routes/books/$id/-components/BudgetMeter";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 
 /** The sample book's budget. */
 function Budget() {

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { OriginalSection } from "#components/OriginalSection";
-import { storyOriginalPhoto } from "#utils/story-original";
+import { storyOriginalPhoto } from "#utils/StoryOriginal";
 
 const meta = {
   component: OriginalSection,

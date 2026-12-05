@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MetaUncovered } from "#routes/metadata-groups/-components/MetadataUncovered";
 import { uncoveredValues } from "#routes/metadata-groups/-utils/meta-groups";
-import { StoryMetaFieldData } from "#routes/metadata-groups/-utils/story-meta-groups";
+import { StoryMetaFieldData } from "#routes/metadata-groups/-utils/StoryMetaFieldData";
 
 /** The lenses no group has, or none left out. */
 function Uncovered({ covered }: { covered: boolean }) {

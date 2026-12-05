@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AlternatesControl } from "#routes/books/$id/-components/AlternatesControl";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 
 /** The alternates of the sample book's first page. */
 function Alternates() {

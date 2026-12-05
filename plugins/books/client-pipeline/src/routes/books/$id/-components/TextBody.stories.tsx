@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { TextBody } from "#routes/books/$id/-components/TextBody";
 import { NO_ACTIONS } from "#routes/books/$id/-utils/page-actions";
 import { PageSheet } from "@servenup/books-shared/src/components/PageSheet";
-import { storyParts, storyTextPage } from "@servenup/books-shared/src/utils/story-book";
+import { storyParts, storyTextPage } from "@servenup/books-shared/src/utils/StoryBook";
 
 const meta = {
   component: TextBody,

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PrintCheckCard } from "#routes/printing/-components/PrintCheckCard";
-import { StoryPrintPhoto } from "#utils/story-printing";
+import { StoryPrintPhoto } from "#utils/StoryPrintingData";
 
 /** The check of the first photo. */
 function Check() {

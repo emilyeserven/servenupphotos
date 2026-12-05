@@ -5,6 +5,7 @@ import {
   type SavedPhoto,
   useSavedPhotos,
 } from "@servenup/client-pipeline/src/components/saved-photo-picker";
+import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
 import { useCombinedData } from "@servenup/client-pipeline/src/stores/combined-data";
 
 // The saved photos and their related photos for the Related Photos plugin's Storybook stories
@@ -22,10 +23,14 @@ interface StoryRelated {
 export function StoryRelatedData({ children }: { children: (related: StoryRelated) => ReactNode }) {
   const saved = useSavedPhotos();
   const { data } = useCombinedData();
-  if (saved.pending || !data) return null;
-  const photos = saved.photos.filter((p) => savedPhotoId(p) !== undefined);
+  const related = saved.pending || !data ? undefined : storyRelated(data, saved.photos);
+  return related ? children(related) : null;
+}
+
+/** The saved photos with IDs and the first that has related photos, or else the first one. */
+function storyRelated(data: CombinedData, saved: SavedPhoto[]): StoryRelated | undefined {
+  const photos = saved.filter((p) => savedPhotoId(p) !== undefined);
   const fileOf = (p: SavedPhoto) => relatedFileFor(data, savedPhotoId(p));
   const photo = photos.find((p) => fileOf(p)) ?? photos[0];
-  if (!photo) return null;
-  return children({ photos, byId: photosById(photos), photo, file: fileOf(photo) });
+  return photo && { photos, byId: photosById(photos), photo, file: fileOf(photo) };
 }

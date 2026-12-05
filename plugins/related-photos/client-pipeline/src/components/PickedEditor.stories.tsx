@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PickedEditor } from "#components/PickedEditor";
-import { StoryRelatedData } from "#utils/story-related";
+import { StoryRelatedData } from "#utils/StoryRelatedData";
 
 /** The editor for the first saved photo with related photos. */
 function Editor() {

@@ -6,7 +6,7 @@ import {
 } from "#routes/books/$id/-components/PrintGuidesToggle";
 import { pageGuides } from "#routes/books/$id/-utils/photo-book-guides";
 import { PageSheet } from "@servenup/books-shared/src/components/PageSheet";
-import { storyBook } from "@servenup/books-shared/src/utils/story-book";
+import { storyBook } from "@servenup/books-shared/src/utils/StoryBook";
 
 const meta = { component: PrintGuidesToggle } satisfies Meta<typeof PrintGuidesToggle>;
 

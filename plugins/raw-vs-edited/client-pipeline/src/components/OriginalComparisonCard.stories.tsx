@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { OriginalComparisonCard } from "#components/OriginalComparisonCard";
-import { StoryOriginal, storyOriginalPhoto } from "#utils/story-original";
+import { StoryOriginal, storyOriginalPhoto } from "#utils/StoryOriginal";
 
 /** The comparison card for photo 281's original. */
 function Comparison({ blocked }: { blocked: boolean }) {

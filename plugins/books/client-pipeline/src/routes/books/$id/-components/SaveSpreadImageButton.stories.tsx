@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { SaveSpreadImageButton } from "#routes/books/$id/-components/SaveSpreadImageButton";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 import { printedPages } from "@servenup/books-shared/src/utils/photo-book-order";
 
 /** Save as image, for the sample book's first pages. */

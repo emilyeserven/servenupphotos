@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { RefreshCaptions } from "#routes/books/$id/-components/RefreshCaptions";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 
 /** Refreshing the sample book's captions. */
 function Refresh() {

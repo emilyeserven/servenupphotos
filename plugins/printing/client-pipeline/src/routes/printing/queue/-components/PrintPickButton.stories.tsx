@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PrintPickButton } from "#routes/printing/queue/-components/PrintPickButton";
-import { StoryPrintPhoto } from "#utils/story-printing";
+import { StoryPrintPhoto } from "#utils/StoryPrintingData";
 
 /** The pick button of the first photo. */
 function Pick() {

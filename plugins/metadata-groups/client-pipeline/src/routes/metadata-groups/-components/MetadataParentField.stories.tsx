@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { MetaParentField } from "#routes/metadata-groups/-components/MetadataParentField";
-import { StoryMetaFieldData } from "#routes/metadata-groups/-utils/story-meta-groups";
+import { StoryMetaFieldData } from "#routes/metadata-groups/-utils/StoryMetaFieldData";
 
 /** The parent picker of the Canon lenses group. */
 function Parent() {

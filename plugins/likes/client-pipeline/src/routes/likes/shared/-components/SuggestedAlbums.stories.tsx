@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { SuggestedAlbums } from "#routes/likes/shared/-components/SuggestedAlbums";
-import { StorySharedLikesData } from "#routes/likes/shared/-utils/story-shared-likes";
+import { StorySharedLikesData } from "#routes/likes/shared/-utils/StorySharedLikesData";
 
 /** The albums suggested for the shared photos, grouped as the URL says. */
 function Albums() {

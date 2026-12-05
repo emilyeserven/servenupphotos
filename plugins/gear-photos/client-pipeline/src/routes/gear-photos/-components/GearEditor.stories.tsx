@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { GearEditor } from "#routes/gear-photos/-components/GearEditor";
-import { StoryGearData } from "#utils/story-gear";
+import { StoryGearData } from "#utils/StoryGearData";
 
 /** The editor for the camera on the most photos, or for one with no picture yet. */
 function Editor({ which }: { which: "pictured" | "bare" }) {

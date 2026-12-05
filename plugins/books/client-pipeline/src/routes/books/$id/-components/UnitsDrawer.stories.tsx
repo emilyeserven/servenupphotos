@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { UnitsDrawer } from "#routes/books/$id/-components/UnitsDrawer";
 import { unitLayouts } from "#routes/books/$id/-utils/photo-book-layout-filter";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 import { bookTags } from "@servenup/books-shared/src/utils/photo-book-order";
 
 /** The drawer of every page and spread made for the sample book. */

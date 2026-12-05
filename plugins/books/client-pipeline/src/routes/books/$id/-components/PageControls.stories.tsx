@@ -5,7 +5,7 @@ import {
   PageControls,
   UnitControls,
 } from "#routes/books/$id/-components/PageControls";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 
 /** The controls above the sample book's first page. */
 function Controls() {

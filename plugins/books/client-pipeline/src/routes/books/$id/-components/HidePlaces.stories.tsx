@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { HidePlaces } from "#routes/books/$id/-components/HidePlaces";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 
 /** The place parts to hide on the sample book's first page. */
 function Hide() {

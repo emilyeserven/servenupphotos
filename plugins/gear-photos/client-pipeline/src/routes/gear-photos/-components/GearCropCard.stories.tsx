@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { GearCropCard } from "#routes/gear-photos/-components/GearCropCard";
-import { StoryGearData } from "#utils/story-gear";
+import { StoryGearData } from "#utils/StoryGearData";
 
 /** The sizing card for the camera pictures. */
 function Card() {

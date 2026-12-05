@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PagesTab } from "#routes/books/$id/-components/PagesTab";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 
 /** The sample book's Photo Pages tab, its photo drawer closed. */
 function Pages() {

@@ -10,7 +10,8 @@ function Sections() {
     <PhotoSections
       edit={edit}
       plugin={{ saved: storyEditable.data, unsaved: false, disabled: false }}
-      children={{
+    >
+      {{
         details: note("details"),
         location: note("location"),
         groups: note("groups"),
@@ -19,7 +20,7 @@ function Sections() {
         sharing: note("sharing"),
         json: note("JSON"),
       }}
-    />
+    </PhotoSections>
   );
 }
 

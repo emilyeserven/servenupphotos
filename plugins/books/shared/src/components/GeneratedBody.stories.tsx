@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { GeneratedBody } from "#components/GeneratedBody";
 import { PageSheet } from "#components/PageSheet";
-import { storyGeneratedPage } from "#utils/story-book";
+import { storyGeneratedPage } from "#utils/StoryBook";
 
 const meta = {
   component: GeneratedBody,

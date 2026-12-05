@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { BookPage } from "#routes/books/$id/-components/BookPage";
 import { NO_ACTIONS } from "#routes/books/$id/-utils/page-actions";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 import { repeatedPhotos } from "@servenup/books-shared/src/utils/photo-book-order";
 
 /** The sample book's first page, as Photo Pages draws it. */

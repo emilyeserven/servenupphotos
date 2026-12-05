@@ -1,19 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { graphPresetFiles } from "#queries/graph-presets";
 import { GroupEditor } from "#routes/graph/-components/GroupEditor";
-import { StoryCombinedData } from "@servenup/client-pipeline/src/utils/story-combined";
+import { StoryGraphFiles } from "#routes/graph/-utils/StoryGraphFiles";
 
 /** The editor for the first sample group, or for a new one. */
 function Editor({ isNew }: { isNew: boolean }) {
   return (
-    <StoryCombinedData>
-      {(data) => {
-        const files = graphPresetFiles(data);
-        const group = isNew ? undefined : files.find((file) => file.kind === "group");
-        return <GroupEditor group={group} files={files} onSaved={fn()} />;
-      }}
-    </StoryCombinedData>
+    <StoryGraphFiles kind="group" isNew={isNew}>
+      {(file, files) => <GroupEditor group={file} files={files} onSaved={fn()} />}
+    </StoryGraphFiles>
   );
 }
 

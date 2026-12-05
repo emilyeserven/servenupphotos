@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { SetEditor } from "#routes/photo-sets/-components/SetEditor";
-import { StoryPhotoSetsData } from "#routes/photo-sets/-utils/story-photo-sets";
+import { StoryPhotoSetsData } from "#routes/photo-sets/-utils/StoryPhotoSetsData";
 
 /** The editor for the first Photo Set, or a new one when there are none. */
 function Editor() {

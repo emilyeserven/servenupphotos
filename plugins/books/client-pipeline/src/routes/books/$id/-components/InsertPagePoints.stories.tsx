@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { InsertPagePoints } from "#routes/books/$id/-components/InsertPagePoints";
 import { insertPoints } from "#routes/books/$id/-utils/photo-book-edit";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 
 /** The insert buttons over the sample book's first pages. */
 function Points() {

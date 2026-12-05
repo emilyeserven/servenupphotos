@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { PhotoSlot } from "#routes/books/$id/-components/PhotoSlot";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 
 /** The first place on the sample book's first page. */
 function Slot({ empty }: { empty: boolean }) {

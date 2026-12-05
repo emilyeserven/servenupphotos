@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { OriginalFacesCards } from "#components/OriginalFacesCards";
-import { StoryOriginal, storyOriginalPhoto } from "#utils/story-original";
+import { StoryOriginal, storyOriginalPhoto } from "#utils/StoryOriginal";
 
 /** The crop and faces cards for photo 281's original. */
 function Faces() {

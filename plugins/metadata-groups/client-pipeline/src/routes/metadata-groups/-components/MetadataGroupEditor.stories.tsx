@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { MetaGroupEditor } from "#routes/metadata-groups/-components/MetadataGroupEditor";
-import { StoryMetaFieldData } from "#routes/metadata-groups/-utils/story-meta-groups";
+import { StoryMetaFieldData } from "#routes/metadata-groups/-utils/StoryMetaFieldData";
 import type { MetaField } from "@servenup/shared/utils/metadata-groups";
 
 /** The editor for a saved group, or for a new one when no ID is given. */

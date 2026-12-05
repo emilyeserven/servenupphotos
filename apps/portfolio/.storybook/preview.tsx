@@ -6,6 +6,7 @@ import { ThemeProvider } from "#components/theme-provider";
 import { GearInfoSlotProvider } from "@servenup/shared/components/gear-info-slot";
 import { ScriptDisplayProvider } from "@servenup/shared/components/script-display-provider";
 import { StoryFrame, type StoryRoute } from "@servenup/shared/components/story-frame";
+import { storyThemeGlobals } from "@servenup/shared/utils/story-preview";
 import "#styles.css";
 
 /** The providers the portfolio's `main.tsx` and `__root.tsx` put around every page, with a fresh query cache per story. */
@@ -25,14 +26,7 @@ function PortfolioProviders({ children }: { children: React.ReactNode }) {
 }
 
 const preview: Preview = {
-  globalTypes: {
-    theme: {
-      description: "Light or dark theme",
-      toolbar: { icon: "mirror", items: ["light", "dark"], dynamicTitle: true },
-    },
-  },
-  initialGlobals: { theme: "light" },
-  parameters: { layout: "padded" },
+  ...storyThemeGlobals,
   decorators: [
     (Story, { globals, parameters }) => (
       <StoryFrame

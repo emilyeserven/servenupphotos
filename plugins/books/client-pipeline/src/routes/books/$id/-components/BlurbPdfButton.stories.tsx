@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { BlurbPdfButton } from "#routes/books/$id/-components/BlurbPdfButton";
-import { StoryBook } from "#routes/books/$id/-utils/story-book";
+import { StoryBook } from "#routes/books/$id/-utils/StoryBook";
 
 /** PDF for Blurb, for the sample book. */
 function Pdf({ coverOnly }: { coverOnly: boolean }) {

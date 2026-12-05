@@ -1,19 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { graphPresetFiles } from "#queries/graph-presets";
 import { PresetEditor } from "#routes/graph/-components/PresetEditor";
-import { StoryCombinedData } from "@servenup/client-pipeline/src/utils/story-combined";
+import { StoryGraphFiles } from "#routes/graph/-utils/StoryGraphFiles";
 
 /** The editor for the first sample preset, or for a new one. */
 function Editor({ isNew }: { isNew: boolean }) {
   return (
-    <StoryCombinedData>
-      {(data) => {
-        const files = graphPresetFiles(data);
-        const preset = isNew ? undefined : files.find((file) => file.kind === "preset");
-        return <PresetEditor preset={preset} files={files} onSaved={fn()} />;
-      }}
-    </StoryCombinedData>
+    <StoryGraphFiles kind="preset" isNew={isNew}>
+      {(file, files) => <PresetEditor preset={file} files={files} onSaved={fn()} />}
+    </StoryGraphFiles>
   );
 }
 
