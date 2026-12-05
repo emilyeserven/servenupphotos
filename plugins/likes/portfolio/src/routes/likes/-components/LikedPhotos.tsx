@@ -1,9 +1,9 @@
 import { format } from "date-fns";
 import { HeartIcon } from "lucide-react";
 import { useState } from "react";
-import { PhotoThumbnailButton } from "#components/photo-thumbnail";
-import type { ImagePhoto } from "#components/photo-tiles";
 import { setLikeComment, unlike, useLikeComments } from "#utils/likes";
+import { PhotoThumbnailButton } from "@servenup/portfolio/src/components/photo-thumbnail";
+import type { ImagePhoto } from "@servenup/portfolio/src/components/photo-tiles";
 import { Button } from "@servenup/shared/components/ui/button";
 
 /** My Likes' photos, one row each, with the visitor's own comment on it. */

@@ -5,7 +5,6 @@ import {
   CalendarClock,
   Dices,
   Grid3x3,
-  Heart,
   MapPin,
   Palette,
   SquareSplitHorizontal,
@@ -26,7 +25,6 @@ export interface PortfolioView {
     | "/grid"
     | "/color"
     | "/lucky"
-    | "/likes"
     | "/raw-vs-edited";
   label: string;
   description: string;
@@ -34,7 +32,7 @@ export interface PortfolioView {
   /** False for a view that's linked but not ready to visit yet. */
   enabled: boolean;
   /**
-   * True for a lesser view (Albums, Books, Tags, Lucky, My Likes, Raw vs Edited): the site menu lists it in small text under the
+   * True for a lesser view (Albums, Books, Tags, Lucky, Raw vs Edited): the site menu lists it in small text under the
    * big icon tiles, and the homepage leaves it out.
    */
   minor?: boolean;
@@ -100,14 +98,6 @@ const portfolioViews: PortfolioView[] = [
     description:
       "A few rows of photos picked at random, from all of them or the ones the filters leave.",
     icon: Dices,
-    enabled: true,
-    minor: true,
-  },
-  {
-    to: "/likes",
-    label: "My Likes",
-    description: "The photos liked in this browser, with a list of their titles to copy.",
-    icon: Heart,
     enabled: true,
     minor: true,
   },

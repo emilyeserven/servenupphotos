@@ -58,6 +58,7 @@
     "@servenup/bio-portfolio": "workspace:*",
     "@servenup/gear-photos-portfolio": "workspace:*",
     "@servenup/graph-portfolio": "workspace:*",
+    "@servenup/likes-portfolio": "workspace:*",
     "@servenup/photo-data": "workspace:*",
     "@servenup/photo-sets-portfolio": "workspace:*",
     "@servenup/related-photos-portfolio": "workspace:*",
