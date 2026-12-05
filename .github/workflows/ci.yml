@@ -82,9 +82,10 @@ jobs:
       - name: docker build
         run: docker build --file apps/bff-pipeline/Dockerfile --target build .
 
-  # Builds the backend's Docker image the way Coolify does on the Raspberry Pi: from the repository
-  # root, so the build sees go.work and every plugin's Go part. Stops after the build stage, which
-  # compiles the binary with every plugin in it.
+  # Builds the backend's whole Docker image the way Coolify does on the Raspberry Pi: from the
+  # repository root, so the build sees go.work and every plugin's Go part, and through the runtime
+  # stage, so a base image bump that drops one of its Alpine packages (Chromium, the fonts,
+  # exiftool) fails here instead of on the Pi.
   docker-backend:
     name: Docker (backend image)
     needs: changes
@@ -93,7 +94,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: docker build
-        run: docker build --file apps/be-pipeline/Dockerfile --target build .
+        run: docker build --file apps/be-pipeline/Dockerfile .
 
   go:
     name: Go (be-pipeline)
