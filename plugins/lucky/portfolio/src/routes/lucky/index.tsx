@@ -1,23 +1,37 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Dices } from "lucide-react";
 import { useState } from "react";
-import { GridViewOptions } from "#components/grid-view-options";
-import { LuckyRowsSelect, ShuffleButton } from "#components/lucky-controls";
-import { PhotoLightbox } from "#components/photo-lightbox";
-import { GridTiles, type ImagePhoto, type TileMode } from "#components/photo-tiles";
-import { SiteHomeLink } from "#components/site-home-link";
-import { ViewPlaceholder } from "#components/view-placeholder";
-import { TILE_SHAPES, ViewSwitcher } from "#components/view-switcher";
-import { type GridSize, naturalSize, parseGridSize, squareSize } from "#utils/grid-size";
+import { LuckyRowsSelect, ShuffleButton } from "#routes/lucky/-components/LuckyControls";
+import { type LuckyDraw, useLuckyDraw } from "#routes/lucky/-hooks/use-lucky-draw";
 import {
   DEFAULT_LUCKY_ROWS,
   type LuckyRows,
   newLuckySeed,
   parseLuckyRows,
   shuffled,
-} from "#utils/lucky";
-import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "#utils/shown-photo";
-import { type LuckyDraw, useLuckyDraw } from "#utils/use-lucky-draw";
+} from "#routes/lucky/-utils/lucky";
+import { luckyView } from "#utils/lucky-view";
+import { GridViewOptions } from "@servenup/portfolio/src/components/grid-view-options";
+import { PhotoLightbox } from "@servenup/portfolio/src/components/photo-lightbox";
+import {
+  GridTiles,
+  type ImagePhoto,
+  type TileMode,
+} from "@servenup/portfolio/src/components/photo-tiles";
+import { SiteHomeLink } from "@servenup/portfolio/src/components/site-home-link";
+import { ViewPlaceholderCard } from "@servenup/portfolio/src/components/view-placeholder";
+import { TILE_SHAPES, ViewSwitcher } from "@servenup/portfolio/src/components/view-switcher";
+import {
+  type GridSize,
+  naturalSize,
+  parseGridSize,
+  squareSize,
+} from "@servenup/portfolio/src/utils/grid-size";
+import {
+  parseShownPhoto,
+  type ShownPhotoSearch,
+  useShownPhoto,
+} from "@servenup/portfolio/src/utils/shown-photo";
 import { CameraFilterBar } from "@servenup/shared/components/camera-filters";
 import { NoMatchingPhotos } from "@servenup/shared/components/photo-filters";
 import { photos } from "@servenup/shared/utils/all-photos";
@@ -60,7 +74,7 @@ function validateLuckySearch(
   };
 }
 
-export const Route = createFileRoute("/lucky")({
+export const Route = createFileRoute("/lucky/")({
   validateSearch: validateLuckySearch,
   component: LuckyPage,
 });
@@ -69,7 +83,7 @@ export const Route = createFileRoute("/lucky")({
 const withImages = photos.filter((photo): photo is ImagePhoto => photo.image !== null);
 
 function LuckyPage() {
-  if (withImages.length === 0) return <ViewPlaceholder to="/lucky" />;
+  if (withImages.length === 0) return <ViewPlaceholderCard view={luckyView} />;
   return <LuckyView />;
 }
 

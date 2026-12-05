@@ -1,6 +1,11 @@
 import { useNavigate } from "@tanstack/react-router";
 import { Shuffle } from "lucide-react";
-import { DEFAULT_LUCKY_ROWS, type LuckyChoice, LUCKY_ROWS, type LuckyRows } from "#utils/lucky";
+import {
+  DEFAULT_LUCKY_ROWS,
+  type LuckyChoice,
+  LUCKY_ROWS,
+  type LuckyRows,
+} from "#routes/lucky/-utils/lucky";
 import { SELECT_CLASS } from "@servenup/shared/utils/segmented-control";
 import { count } from "@servenup/shared/utils/words";
 
@@ -20,7 +25,7 @@ function choiceLabel({ rows, photos }: LuckyChoice): string {
  * full, kept in the URL as `?rows=` (left out for the default, 3 rows).
  */
 export function LuckyRowsSelect({ rows, choices }: { rows: LuckyRows; choices: LuckyChoice[] }) {
-  const navigate = useNavigate({ from: "/lucky" });
+  const navigate = useNavigate({ from: "/lucky/" });
   return (
     <label className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
       <span className="sr-only">How many photos</span>

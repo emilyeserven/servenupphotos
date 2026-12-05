@@ -9,6 +9,7 @@ use (
 	./plugins/graph/be-pipeline
 	./plugins/hermes/be-pipeline
 	./plugins/likes/be-pipeline
+	./plugins/lucky/be-pipeline
 	./plugins/photo-sets/be-pipeline
 	./plugins/lightroom-albums/be-pipeline
 	./plugins/post-to-instagram/be-pipeline

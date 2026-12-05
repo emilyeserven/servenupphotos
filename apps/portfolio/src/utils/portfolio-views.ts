@@ -3,7 +3,6 @@ import {
   BookImage,
   BookOpen,
   CalendarClock,
-  Dices,
   Grid3x3,
   MapPin,
   Palette,
@@ -16,23 +15,14 @@ import type { PluginView } from "#utils/plugin-manifest";
 import { portfolioPlugins } from "#utils/plugins.gen";
 
 export interface PortfolioView {
-  to:
-    | "/timeline"
-    | "/map"
-    | "/albums"
-    | "/books"
-    | "/tags"
-    | "/grid"
-    | "/color"
-    | "/lucky"
-    | "/raw-vs-edited";
+  to: "/timeline" | "/map" | "/albums" | "/books" | "/tags" | "/grid" | "/color" | "/raw-vs-edited";
   label: string;
   description: string;
   icon: LucideIcon;
   /** False for a view that's linked but not ready to visit yet. */
   enabled: boolean;
   /**
-   * True for a lesser view (Albums, Books, Tags, Lucky, Raw vs Edited): the site menu lists it in small text under the
+   * True for a lesser view (Albums, Books, Tags, Raw vs Edited): the site menu lists it in small text under the
    * big icon tiles, and the homepage leaves it out.
    */
   minor?: boolean;
@@ -89,15 +79,6 @@ const portfolioViews: PortfolioView[] = [
     label: "Tags",
     description: "Every tag with a few of its photos, each tag under its parent tag.",
     icon: Tags,
-    enabled: true,
-    minor: true,
-  },
-  {
-    to: "/lucky",
-    label: "Lucky",
-    description:
-      "A few rows of photos picked at random, from all of them or the ones the filters leave.",
-    icon: Dices,
     enabled: true,
     minor: true,
   },

@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ColorRouteImport } from './routes/color'
 import { Route as GridRouteImport } from './routes/grid'
-import { Route as LuckyRouteImport } from './routes/lucky'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as RawVsEditedRouteImport } from './routes/raw-vs-edited'
 import { Route as SettingsRouteImport } from './routes/settings'
@@ -27,6 +26,7 @@ import { Route as BooksDotindexRouteImport } from './routes/books.index'
 import { Route as BooksDotidRouteImport } from './routes/books.$id'
 import { Route as GraphIndexRouteImport } from './../../../plugins/graph/portfolio/src/routes/graph/index'
 import { Route as LikesIndexRouteImport } from './../../../plugins/likes/portfolio/src/routes/likes/index'
+import { Route as LuckyIndexRouteImport } from './../../../plugins/lucky/portfolio/src/routes/lucky/index'
 import { Route as MapsDotallRouteImport } from './routes/maps.all'
 import { Route as PhotosDotidRouteImport } from './routes/photos.$id'
 import { Route as StatsIndexRouteImport } from './../../../plugins/stats/portfolio/src/routes/stats/index'
@@ -46,11 +46,6 @@ const ColorRoute = ColorRouteImport.update({
 const GridRoute = GridRouteImport.update({
   id: '/grid',
   path: '/grid',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LuckyRoute = LuckyRouteImport.update({
-  id: '/lucky',
-  path: '/lucky',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MapRoute = MapRouteImport.update({
@@ -123,6 +118,11 @@ const LikesIndexRoute = LikesIndexRouteImport.update({
   path: '/likes/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LuckyIndexRoute = LuckyIndexRouteImport.update({
+  id: '/lucky/',
+  path: '/lucky/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MapsDotallRoute = MapsDotallRouteImport.update({
   id: '/maps/all',
   path: '/maps/all',
@@ -153,7 +153,6 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/color': typeof ColorRoute
   '/grid': typeof GridRoute
-  '/lucky': typeof LuckyRoute
   '/map': typeof MapRoute
   '/raw-vs-edited': typeof RawVsEditedRoute
   '/settings': typeof SettingsRoute
@@ -170,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/books/': typeof BooksDotindexRoute
   '/graph/': typeof GraphIndexRoute
   '/likes/': typeof LikesIndexRoute
+  '/lucky/': typeof LuckyIndexRoute
   '/stats/': typeof StatsIndexRoute
   '/albums/trips/$id': typeof AlbumsDottripsDotidRoute
   '/maps/$kind/$slug': typeof MapsDotkindDotslugRoute
@@ -178,7 +178,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/color': typeof ColorRoute
   '/grid': typeof GridRoute
-  '/lucky': typeof LuckyRoute
   '/map': typeof MapRoute
   '/raw-vs-edited': typeof RawVsEditedRoute
   '/settings': typeof SettingsRoute
@@ -195,6 +194,7 @@ export interface FileRoutesByTo {
   '/books': typeof BooksDotindexRoute
   '/graph': typeof GraphIndexRoute
   '/likes': typeof LikesIndexRoute
+  '/lucky': typeof LuckyIndexRoute
   '/stats': typeof StatsIndexRoute
   '/albums/trips/$id': typeof AlbumsDottripsDotidRoute
   '/maps/$kind/$slug': typeof MapsDotkindDotslugRoute
@@ -204,7 +204,6 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/color': typeof ColorRoute
   '/grid': typeof GridRoute
-  '/lucky': typeof LuckyRoute
   '/map': typeof MapRoute
   '/raw-vs-edited': typeof RawVsEditedRoute
   '/settings': typeof SettingsRoute
@@ -221,6 +220,7 @@ export interface FileRoutesById {
   '/books/': typeof BooksDotindexRoute
   '/graph/': typeof GraphIndexRoute
   '/likes/': typeof LikesIndexRoute
+  '/lucky/': typeof LuckyIndexRoute
   '/stats/': typeof StatsIndexRoute
   '/albums/trips/$id': typeof AlbumsDottripsDotidRoute
   '/maps/$kind/$slug': typeof MapsDotkindDotslugRoute
@@ -231,7 +231,6 @@ export interface FileRouteTypes {
     | '/'
     | '/color'
     | '/grid'
-    | '/lucky'
     | '/map'
     | '/raw-vs-edited'
     | '/settings'
@@ -248,6 +247,7 @@ export interface FileRouteTypes {
     | '/books/'
     | '/graph/'
     | '/likes/'
+    | '/lucky/'
     | '/stats/'
     | '/albums/trips/$id'
     | '/maps/$kind/$slug'
@@ -256,7 +256,6 @@ export interface FileRouteTypes {
     | '/'
     | '/color'
     | '/grid'
-    | '/lucky'
     | '/map'
     | '/raw-vs-edited'
     | '/settings'
@@ -273,6 +272,7 @@ export interface FileRouteTypes {
     | '/books'
     | '/graph'
     | '/likes'
+    | '/lucky'
     | '/stats'
     | '/albums/trips/$id'
     | '/maps/$kind/$slug'
@@ -281,7 +281,6 @@ export interface FileRouteTypes {
     | '/'
     | '/color'
     | '/grid'
-    | '/lucky'
     | '/map'
     | '/raw-vs-edited'
     | '/settings'
@@ -298,6 +297,7 @@ export interface FileRouteTypes {
     | '/books/'
     | '/graph/'
     | '/likes/'
+    | '/lucky/'
     | '/stats/'
     | '/albums/trips/$id'
     | '/maps/$kind/$slug'
@@ -307,7 +307,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ColorRoute: typeof ColorRoute
   GridRoute: typeof GridRoute
-  LuckyRoute: typeof LuckyRoute
   MapRoute: typeof MapRoute
   RawVsEditedRoute: typeof RawVsEditedRoute
   SettingsRoute: typeof SettingsRoute
@@ -324,6 +323,7 @@ export interface RootRouteChildren {
   BooksDotindexRoute: typeof BooksDotindexRoute
   GraphIndexRoute: typeof GraphIndexRoute
   LikesIndexRoute: typeof LikesIndexRoute
+  LuckyIndexRoute: typeof LuckyIndexRoute
   StatsIndexRoute: typeof StatsIndexRoute
   AlbumsDottripsDotidRoute: typeof AlbumsDottripsDotidRoute
   MapsDotkindDotslugRoute: typeof MapsDotkindDotslugRoute
@@ -350,13 +350,6 @@ declare module '@tanstack/react-router' {
       path: '/grid'
       fullPath: '/grid'
       preLoaderRoute: typeof GridRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/lucky': {
-      id: '/lucky'
-      path: '/lucky'
-      fullPath: '/lucky'
-      preLoaderRoute: typeof LuckyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/map': {
@@ -457,6 +450,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LikesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lucky/': {
+      id: '/lucky/'
+      path: '/lucky'
+      fullPath: '/lucky/'
+      preLoaderRoute: typeof LuckyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/maps/all': {
       id: '/maps/all'
       path: '/maps/all'
@@ -499,7 +499,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ColorRoute: ColorRoute,
   GridRoute: GridRoute,
-  LuckyRoute: LuckyRoute,
   MapRoute: MapRoute,
   RawVsEditedRoute: RawVsEditedRoute,
   SettingsRoute: SettingsRoute,
@@ -516,6 +515,7 @@ const rootRouteChildren: RootRouteChildren = {
   BooksDotindexRoute: BooksDotindexRoute,
   GraphIndexRoute: GraphIndexRoute,
   LikesIndexRoute: LikesIndexRoute,
+  LuckyIndexRoute: LuckyIndexRoute,
   StatsIndexRoute: StatsIndexRoute,
   AlbumsDottripsDotidRoute: AlbumsDottripsDotidRoute,
   MapsDotkindDotslugRoute: MapsDotkindDotslugRoute,
