@@ -9,7 +9,7 @@ The steps for a new plugin, or for moving a pipeline feature into one. Where fil
 
 ## 1. Pick the ID
 
-The ID is kebab-case (`lightroom-albums`). It is the folder under `plugins/`, the Go `ID` const, the manifest's `id`, the first segment of its pages' URLs (`/lightroom-albums`) and of its backend routes (`/api/lightroom-albums/…`), and its package names (`@servenup/<id>-client-pipeline`). A feature that already has a URL keeps it as the ID, so links don't break.
+The ID is kebab-case (`lightroom-albums`). It is the folder under `plugins/`, the Go `ID` const, the manifest's `id`, the first segment of its pages' URLs (`/lightroom-albums`) and of its backend routes (`/api/lightroom-albums/…`), and its package names (`@servenup/<id>-client-pipeline`). A feature that already has a URL keeps it as the ID, unless it keeps photo data in a folder with another name: then the ID is the folder's name (step 6b), as `likes` is for User Likes' `likes/` folder. Keep each old URL working with a redirect route in the host, as `apps/client-pipeline/src/routes/viewer-likes.tsx` is (`redirect` in `beforeLoad`, passing `search` on when the page has any).
 
 ## 2. Make the parts
 
@@ -22,9 +22,9 @@ The ID is kebab-case (`lightroom-albums`). It is the folder under `plugins/`, th
 - `git mv` each file, so its history follows. Rename components to PascalCase as they move (`next-up-card.tsx` → `NextUpCard.tsx`, `.claude/rules/naming-component-files.md`).
 - Used by one page only: colocate under that page's route folder, in `-components/`, `-utils/`, `-hooks/` (the `-` keeps the router from reading it as a route). Used by more than one page or by the manifest: `src/components/`, `src/utils/`, `src/stores/`, `src/queries/`, `src/hooks/`.
 - Rewrite imports: the plugin's own files with `#components/…`, `#routes/<id>/-components/…`, `#utils/…`; the host's with `@servenup/client-pipeline/src/…`; shared code with `@servenup/shared/…`. A plugin never imports another plugin.
-- Code the host still uses too moves to root `shared/` (as `shared/components/Segmented.tsx` did), not into the plugin.
+- Code the host still uses too stays out of the plugin: in root `shared/` when it needs nothing from a host (as `shared/components/Segmented.tsx` did), or in the host's own `src/` when it imports host code (as `utils/album-for.ts` and `components/like-count.tsx` did when Likes moved). Before moving a file, grep the host for its exports, not only for the file.
 - Code two parts of the plugin both use (its `client-pipeline` and `portfolio` parts) goes in the plugin's own `shared` part (`plugins/<id>/shared`, `@servenup/<id>-shared`, imported as `@servenup/<id>-shared/src/…`), as Gear Photos' `GearGraphics.tsx` and `gear-files.ts` did.
-- Tests move with their module and run from the plugin's `test` script, which globs `src/utils/*.test.ts` and `src/routes/**/-utils/*.test.ts`.
+- Tests move with their module and run from the plugin's `test` script, which globs `src/utils/*.test.ts` and `src/routes/**/-utils/*.test.ts`; add a glob for any other folder its tests sit in (Likes adds `src/queries/*.test.ts`). A test of something that stays in the host stays there too.
 
 ## 4. Pages
 
@@ -34,8 +34,9 @@ The ID is kebab-case (`lightroom-albums`). It is the folder under `plugins/`, th
 
 ## 5. Manifest: slots and settings
 
-- Sidebar: `sidebar.nav-end` for a section of its own (a `NavGroup`, as `PrintingNav` is), or `sidebar.pipeline`, `sidebar.publish` or `sidebar.configuration` for one entry in that group (as `LightroomAlbumsNavItem`, `LikesNavItem` and `GearPhotosNavItem` are). A host nav entry that opened the moved page now opens another (as Gear opens Camera Overrides), and the old path redirects to the new one (`routes/gear-pictures.tsx`). Both get `onNavigate` to close the mobile sidebar. Set `exact: true` on a page whose URL is the start of another's (`/printing` vs `/printing/queue`), so only one is highlighted.
+- Sidebar: `sidebar.nav-end` for a section of its own (a `NavGroup`, as `PrintingNav` is), or `sidebar.pipeline`, `sidebar.publish` or `sidebar.configuration` for one entry in that group (as `LightroomAlbumsNavItem`, `BioNavItem` and `GearPhotosNavItem` are). A page with subpages gives its `NavItem` `children`, as `LikesNavItem` does with Shared Likes; there's no slot inside another host entry's submenu, so a subpage that sat under one (Shared Likes under Albums) moves under the plugin's own entry. A host nav entry that opened the moved page now opens another (as Gear opens Camera Overrides), and the old path redirects to the new one (`routes/gear-pictures.tsx`). Both get `onNavigate` to close the mobile sidebar. Set `exact: true` on a page whose URL is the start of another's (`/printing` vs `/printing/queue`), so only one is highlighted.
 - Other places: name an existing slot from `slots.gen.ts` (`dashboard.cards`, `instagram.tab-list`, …). For a new place, add `<Slot id="area.name" />` to the host page, and its props to `SlotProps` in `apps/client-pipeline/src/utils/slot-props.ts` when it passes any; `node scripts/plugins-gen.mjs --lists` (which every build and check runs) adds the ID. When the place is in a root `shared/` component, both hosts provide their slot through context (`.claude/skills/plugin-architecture/SKILL.md#ui-slots`, `GearInfoSlotProvider`). When the plugin is off the place must be empty, so the slot holds everything the feature drew there, fallbacks included.
+- Data a host page reads from the plugin: when a host page shows something the plugin keeps (the Gallery's heart badges and Likes filter read User Likes), add an optional field to `PluginManifest` that gives the data, and a host hook that reads it from every switched-on plugin's manifest (`likedBy` and `hooks/use-photo-likers.ts`). Off, no manifest gives it, so the host page shows nothing; the host never reads the plugin's data kind itself. Return the same object for the same data (Likes caches by data in a `WeakMap`), since the hook runs in every render.
 - Settings: `settings: { title, icon, component }` adds a page under Plugins in the Settings sidebar, at `/settings/<id>`. It saves through the plugin's own backend routes (step 6).
 - Remove the feature's host entries: its lines in `components/sidebar/nav-groups.ts`, its Dashboard card, any host import of the moved files, and on the backend its `routes_<area>.go` lines, its paths in `httpapi/timeouts.go`, its host data kind (`places.go`, `kinds.go`, `scripts/data-kinds.json`) and any mention of it in host text such as the delete-photo card's list of what a delete cleans.
 
@@ -50,9 +51,10 @@ The ID is kebab-case (`lightroom-albums`). It is the folder under `plugins/`, th
 - Name the data for the plugin: the kind's folder is the plugin's ID (`<id>-<what>` for a second kind) and its combined file has the ID in capitals (`bio/ALLBIO.json`); the host panics on one that isn't. A feature moving out of the host whose folder doesn't match picks the ID that matches it when it can, so committed files never move.
 - Switching the plugin off leaves its data where it is: don't add anything that deletes or rewrites it when the plugin is off (`.claude/skills/plugin-architecture/SKILL.md#plugin-data`).
 - In its tests, hand the routes `&plugintest.Data{}` (`apps/be-pipeline/plugin/plugintest`), which keeps what was saved or deleted and lists `Files`, rather than writing a fake of its own; a stand-in a second plugin needs goes there too.
-- A plugin that keeps JSON in the photo data lists it in `DataKinds` (`plugin.DataKind`: `Key`, `Name`, `Folder`, `AllFile`, and `WithoutPhoto` when its files name photos), and saves through `s.Data.Save`, answering with `plugin.WriteResult`. `plugins/bio/be-pipeline/` is the example.
+- A plugin that keeps JSON in the photo data lists it in `DataKinds` (`plugin.DataKind`: `Key`, `Name`, `Folder`, `AllFile`, and `WithoutPhoto` when its files name photos), and saves through `s.Data.Save` (and removes an entry the user deletes through `s.Data.Delete`), answering with `plugin.WriteResult`. `plugins/bio/be-pipeline/` and `plugins/likes/be-pipeline/` are the examples. `Save` doesn't check the file's ID, so check it in the plugin as the host's saves do (`validID` in `plugins/likes/be-pipeline/likes.go`), and stamp any time itself.
 - Add the kind to `scripts/data-kinds.json` with `"plugin": "<id>"`, and a Go test that checks it (`TestKindIsInTheScriptsList` in `plugins/bio/be-pipeline/bio_test.go`). Add it to the pipeline's `utils/data-kinds.ts` (with `folder` when the folder isn't the key, as `gear-photos` for `gearphotos`, since a key is lowercase letters only) and the `/api/photos/combined` and `/api/inflight` fixtures.
 - When the ID can't match (Gear Photos kept `gear/`), ask whether to move the data. Moving it into the plugin's folder is a `git mv` of the folder and its combined file, plus every path naming it: fixtures, `scripts/combine-photo-data.mjs` comments, `docs/data-model.md`. Say in the pull request that changes waiting for Commit in the old folder should be committed first.
+- Moving a host kind out: the github package's tests (photo delete, Commit) still expect its files, so register a stand-in plugin with the same kind in `kinds_test.go`'s `init`, as `bio` and `likes` are, and move the kind's own save tests to the plugin.
 - A plugin that needs a host service the contract lacks adds it to `plugin.Services` (as `Data.List`, `Pictures.UploadOriginal` and `Pictures.Crop` were for Gear Photos) rather than reaching into `internal/`.
 
 ## 6c. Portfolio part (only when it needs one)
@@ -64,7 +66,7 @@ The ID is kebab-case (`lightroom-albums`). It is the folder under `plugins/`, th
 
 - Add the plugin to `scripts/fixtures/plugins.mjs`: a constant as `GET /api/plugins` lists it, in that list, and its `PUT /api/plugins/<id>` answer.
 - Docs: the feature's `docs/<id>.md` says it's a plugin, where its parts are, and its Settings page if any; update the plugin list and slot list in `docs/plugin-architecture.md` when they change.
-- `pnpm shot pipeline /<id> --out <dir>`, plus one with the plugin off (a `--fixtures` file setting its `enabled: false`) to show the sidebar entry is gone and the page is Not found.
+- `pnpm shot pipeline /<id> --out <dir>`, plus one with the plugin off to show the sidebar entry is gone and the page is Not found, with a `--fixtures` file such as `export default (f) => ({ ...f, "GET /api/plugins": { plugins: f["GET /api/plugins"].plugins.map((p) => (p.id === "<id>" ? { ...p, enabled: false } : p)) } })`. When a host page reads the plugin's data (step 5), shoot that page on and off too, scrolled with a `--script` to where it shows.
 
 ## 8. Checks
 
@@ -80,6 +82,8 @@ Then follow the `finish-feature-pr` skill.
 ## Pitfalls
 
 - fallow fails a component over its CRAP or cognitive limit after a move adds a prop or two: split it into smaller components rather than raising thresholds.
+- A small helper left in a host component after a move (a `typeof` check or a `?? 0`) can push its CRAP score over 30 because nothing tests it: move it into a tested `utils/` file.
+- A plugin link to its own page is typed by the route tree's `to` paths, which have no trailing slash (`to="/likes"`), while `createFileRoute` and `getRouteApi` take the file route's ID, which does (`"/likes/"`).
 - A file only the plugin's own pages used and fallow now calls unused means an export was left behind in the host; delete it there.
 - `pnpm check plugin-layout` fails a Go part missing from `go.work`, or a `src/` in a Go part.
 - `pnpm check component-names` fails a lowercase component file in `plugins/`.
