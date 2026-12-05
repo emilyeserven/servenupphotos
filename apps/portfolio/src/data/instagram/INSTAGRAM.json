@@ -1,0 +1,164 @@
+[
+  {
+    "id": 1,
+    "day": "2026-10-13",
+    "gridAnchor": true,
+    "gridGroupName": null
+  },
+  {
+    "id": 10,
+    "day": "2026-10-22",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 12,
+    "day": "2026-10-19",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 128,
+    "day": "2026-10-17",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 129,
+    "day": "2026-10-21",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 2,
+    "day": "2026-10-14",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 212,
+    "day": "2026-11-17",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 251,
+    "day": "2026-11-10",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 252,
+    "day": "2026-11-15",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 260,
+    "day": "2026-11-13",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 262,
+    "day": "2026-11-25",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 263,
+    "day": "2026-11-18",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 265,
+    "day": "2026-11-24",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 266,
+    "day": "2026-11-23",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 267,
+    "day": "2026-11-16",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 268,
+    "day": "2026-11-20",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 270,
+    "day": "2026-11-22",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 3,
+    "day": "2026-10-15",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 308,
+    "day": "2026-11-26",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 328,
+    "day": "2026-11-27",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 4,
+    "day": "2026-10-18",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 452,
+    "day": "2026-11-14",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 454,
+    "day": "2026-11-11",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 456,
+    "day": "2026-11-19",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 457,
+    "day": "2026-11-21",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 459,
+    "day": "2026-11-12",
+    "gridAnchor": false,
+    "gridGroupName": null
+  },
+  {
+    "id": 5,
+    "day": "2026-10-16",
+    "gridAnchor": false,
+    "gridGroupName": null
+  }
+]

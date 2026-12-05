@@ -39,7 +39,6 @@
   },
   "isSocialMediaEligible": false,
   "websiteSpotlight": 1,
-  "socialMediaPublishDate": "2026-10-13",
   "exifOriginals": {},
   "manualAperture": false,
   "customLens": null,
@@ -279,6 +278,5 @@
     "peakChroma": 31.74,
     "samples": 9900
   },
-  "socialGridAnchor": true,
   "compareGroup": "Dancheong Ceilings from Below"
 }
