@@ -49,7 +49,7 @@ function nodeLocalizationId(node: RegionNode): string {
 }
 
 /** Everything the list and the edit panel show, from the place files and the photos. */
-function useRegionList(data: PlacesResponse): RegionListData {
+export function useRegionList(data: PlacesResponse): RegionListData {
   const photos = shownPhotos(useCombinedData().data);
   const places = readEntries(data.places);
   const savedLocalizations = readEntries(data.localizations);

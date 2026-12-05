@@ -1,6 +1,11 @@
 {
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
-  "entry": ["scripts/checks/*.mjs", "scripts/lint/rules/*.mjs", "plugins/*/portfolio/vite.ts"],
+  "entry": [
+    "scripts/checks/*.mjs",
+    "scripts/lint/rules/*.mjs",
+    "plugins/*/portfolio/vite.ts",
+    "scripts/storybook-api.mjs"
+  ],
   "ignorePatterns": ["**/routeTree.gen.ts", "plugins/*/be-pipeline/**"],
   "ignoreDependencies": [
     "@fontsource/noto-sans-arabic",

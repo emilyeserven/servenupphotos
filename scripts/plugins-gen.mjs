@@ -145,10 +145,14 @@ export async function matchesIn(files, pattern) {
 
 /**
  * Every `<Slot id>` in a host's .tsx files (the pipeline's by default, or the portfolio's), as
- * [file from the root, slot ID] pairs.
+ * [file from the root, slot ID] pairs. Storybook stories are left out, since they only show a slot.
  */
 export async function slotUses(src = CLIENT_SRC) {
-  return matchesIn(await filesUnder(src, ".tsx"), SLOT);
+  const files = await filesUnder(src, ".tsx");
+  return matchesIn(
+    files.filter((file) => !file.endsWith(".stories.tsx")),
+    SLOT,
+  );
 }
 
 /** Every slot ID in a host's .tsx files, once each, sorted. */

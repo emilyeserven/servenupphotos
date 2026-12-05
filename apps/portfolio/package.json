@@ -50,7 +50,9 @@
     "preview": "vite preview",
     "typecheck": "node ../../scripts/plugins-gen.mjs --lists && tsc --noEmit -p tsconfig.json",
     "test": "node --import ../../scripts/test-aliases-register.mjs --test --test-reporter=dot map-preview/*.test.ts src/utils/*.test.ts",
-    "map-attribution": "node map-preview/make-attribution.mjs"
+    "map-attribution": "node map-preview/make-attribution.mjs",
+    "storybook": "storybook dev -p 6007",
+    "build-storybook": "storybook build --quiet"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "catalog:",
@@ -86,6 +88,7 @@
     "tailwind-merge": "catalog:"
   },
   "devDependencies": {
+    "@storybook/react-vite": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@tanstack/router-plugin": "catalog:",
     "@tanstack/virtual-file-routes": "catalog:",
@@ -93,6 +96,8 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
+    "react-docgen": "catalog:",
+    "storybook": "catalog:",
     "tailwindcss": "catalog:",
     "tw-animate-css": "catalog:",
     "typescript": "catalog:",
