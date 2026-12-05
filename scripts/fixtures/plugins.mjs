@@ -10,6 +10,15 @@ const BIO = {
   enabled: true,
 };
 
+/** The Gear Photos plugin, switched on, as GET /api/plugins lists it. */
+const GEAR_PHOTOS = {
+  id: "gear-photos",
+  name: "Gear Photos",
+  description:
+    "Gives your cameras and lenses their own pictures and a few words, shown in the Gear & settings info pane.",
+  enabled: true,
+};
+
 /** The Graph plugin, switched on, as GET /api/plugins lists it. */
 const GRAPH = {
   id: "graph",
@@ -63,6 +72,15 @@ const PRINTING = {
   enabled: true,
 };
 
+/** The Stats plugin (the portfolio's Numbers page), switched on, as GET /api/plugins lists it. */
+const STATS = {
+  id: "stats",
+  name: "Numbers",
+  description:
+    "Adds the portfolio's Numbers page, which counts your photos by gear, place and time.",
+  enabled: true,
+};
+
 /** The Lightroom Albums plugin, switched on, as GET /api/plugins lists it. */
 const LIGHTROOM_ALBUMS = {
   id: "lightroom-albums",
@@ -78,6 +96,7 @@ export function pluginsFixtures() {
     "GET /api/plugins": {
       plugins: [
         BIO,
+        GEAR_PHOTOS,
         GRAPH,
         HERMES,
         LIGHTROOM_ALBUMS,
@@ -85,6 +104,7 @@ export function pluginsFixtures() {
         PHOTO_SETS,
         POST_TO_INSTAGRAM,
         PRINTING,
+        STATS,
       ],
     },
     "PUT /api/plugins/bio": ({ body }) => ({ ...BIO, enabled: Boolean(body?.enabled) }),
@@ -98,11 +118,16 @@ export function pluginsFixtures() {
       ...LIGHTROOM_ALBUMS,
       enabled: Boolean(body?.enabled),
     }),
+    "PUT /api/plugins/gear-photos": ({ body }) => ({
+      ...GEAR_PHOTOS,
+      enabled: Boolean(body?.enabled),
+    }),
     "PUT /api/plugins/likes": ({ body }) => ({ ...LIKES, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/photo-sets": ({ body }) => ({
       ...PHOTO_SETS,
       enabled: Boolean(body?.enabled),
     }),
     "PUT /api/plugins/printing": ({ body }) => ({ ...PRINTING, enabled: Boolean(body?.enabled) }),
+    "PUT /api/plugins/stats": ({ body }) => ({ ...STATS, enabled: Boolean(body?.enabled) }),
   };
 }

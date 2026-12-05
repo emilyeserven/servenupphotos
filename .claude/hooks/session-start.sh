@@ -42,3 +42,7 @@ fi
 # Downloads the Go modules and compiles the backend and its tests once, so the first `go test`
 # takes seconds instead of about 40.
 (cd apps/be-pipeline && go mod download && go build ./... && go test -count=1 -run '^$' ./...)
+
+# Fetches and builds dupl once, the version scripts/checks/go-dupes.mjs runs, so `pnpm check` doesn't wait on it.
+dupl_module="$(sed -n 's/^const DUPL = "\(.*\)";$/\1/p' scripts/checks/go-dupes.mjs)"
+go run "$dupl_module" -h >/dev/null 2>&1 || true

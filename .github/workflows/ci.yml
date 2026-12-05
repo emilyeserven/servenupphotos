@@ -82,6 +82,20 @@ jobs:
       - name: docker build
         run: docker build --file apps/bff-pipeline/Dockerfile --target build .
 
+  # Builds the backend's whole Docker image the way Coolify does on the Raspberry Pi: from the
+  # repository root, so the build sees go.work and every plugin's Go part, and through the runtime
+  # stage, so a base image bump that drops one of its Alpine packages (Chromium, the fonts,
+  # exiftool) fails here instead of on the Pi.
+  docker-backend:
+    name: Docker (backend image)
+    needs: changes
+    if: github.event_name == 'push' || needs.changes.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: docker build
+        run: docker build --file apps/be-pipeline/Dockerfile .
+
   go:
     name: Go (be-pipeline)
     needs: changes
@@ -131,6 +145,13 @@ jobs:
             [ -f "$mod/go.mod" ] || continue
             (cd "$mod" && golangci-lint run && go test -race ./...)
           done
+      # golangci-lint's dupl sees one module at a time, so this compares every module at once
+      # (docs/go-duplicate-check.md). pnpm check runs it too; here it fails if Go can't run it.
+      - name: Go code copied between modules
+        working-directory: .
+        run: node scripts/checks/go-dupes.mjs
+        env:
+          REQUIRE_GO: "1"
 
   workflows:
     name: Workflows (actionlint)

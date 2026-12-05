@@ -15,6 +15,7 @@ import { bucketFixtures } from "./fixtures/bucket.mjs";
 import { camerasFixtures } from "./fixtures/cameras.mjs";
 import { captionsFixtures } from "./fixtures/captions.mjs";
 import { dataFixtures } from "./fixtures/data.mjs";
+import { gearPhotosFixtures } from "./fixtures/gear-photos.mjs";
 import { graphFixtures } from "./fixtures/graph.mjs";
 import { hermesFixtures } from "./fixtures/hermes.mjs";
 import { inflightFixtures } from "./fixtures/inflight.mjs";
@@ -54,6 +55,7 @@ export function defaultFixtures() {
     camerasFixtures(),
     captionsFixtures(),
     dataFixtures(),
+    gearPhotosFixtures(),
     graphFixtures(),
     hermesFixtures(),
     inflightFixtures(),

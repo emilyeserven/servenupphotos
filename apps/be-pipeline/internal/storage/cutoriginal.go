@@ -32,7 +32,7 @@ func CutOriginal(ctx context.Context, cfg settings.R2, key, folder, name string,
 }
 
 func cutOriginal(ctx context.Context, cfg settings.R2, endpoint, key, folder, name string, quality int, area CutArea) (CutImage, error) {
-	base, err := gearBase(cfg)
+	base, err := pictureBase(cfg)
 	if err != nil {
 		return CutImage{}, err
 	}
@@ -40,7 +40,7 @@ func cutOriginal(ctx context.Context, cfg settings.R2, endpoint, key, folder, na
 	if err != nil {
 		return CutImage{}, err
 	}
-	out := gearKey(folder+"/", name, data, ".jpg")
+	out := pictureKey(folder+"/", name, data, ".jpg")
 	if err := putObject(ctx, newR2Client(cfg, endpoint), cfg, out, bytes.NewReader(data), int64(len(data)), "image/jpeg", nil); err != nil {
 		return CutImage{}, err
 	}

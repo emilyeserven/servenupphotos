@@ -7,7 +7,7 @@ It's on unless it's switched off in Settings → Plugins. Off, the portfolio's n
 ## Its parts
 
 - **be-pipeline** (`plugins/graph/be-pipeline/`): registers the plugin, its `PUT` and `DELETE /graph/{id}` routes, and the `graph` data kind, `graph/<id>.json` combined into `graph/GRAPH.json`. The kind's `Clash` check refuses a preset in a group that isn't saved, and its `InUse` check refuses removing a group that still has presets in it.
-- **shared** (`@servenup/graph-shared`): what both pages use: the stats a graph can show and how it counts them (`src/utils/graph-*.ts`) and the Adjust Graph pickers (`src/components/`). It builds on the Numbers page's stat groups in root `shared/utils/stats*.ts`, which stay in `shared/` because the Numbers page uses them too.
+- **shared** (`@servenup/graph-shared`): what both pages use: the stats a graph can show and how it counts them (`src/utils/graph-*.ts`) and the Adjust Graph pickers (`src/components/`). It builds on the Numbers page's stat groups in root `shared/utils/stats*.ts`, which stay in `shared/` because the [Stats plugin](portfolio-stats.md#the-stats-plugin)'s Numbers page uses them too, so Graph works with that plugin on or off.
 - **portfolio** (`@servenup/graph-portfolio`): the Graph page at `/graph`, where it always was, and its entry in the site menu.
 - **client-pipeline** (`@servenup/graph-client-pipeline`): the Graph Presets page at `/graph`, linked from the sidebar's Publish section through `sidebar.publish`.
 

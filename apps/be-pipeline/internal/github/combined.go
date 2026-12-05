@@ -31,8 +31,6 @@ type CombinedFiles struct {
 	Timeline InFlightAllPhotos `json:"timeline"`
 	// TripLines is TRIPLINES.json, the days' trip lines as marked.
 	TripLines InFlightAllPhotos `json:"triplines"`
-	// Gear is GEAR.json, the cameras' and lenses' own pictures.
-	Gear InFlightAllPhotos `json:"gear"`
 	// NotStored is NOTSTORED.json, the Instagram posts whose photo isn't in
 	// the portfolio.
 	NotStored InFlightAllPhotos `json:"notstored"`

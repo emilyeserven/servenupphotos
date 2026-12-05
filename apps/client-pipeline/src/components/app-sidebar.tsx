@@ -25,6 +25,17 @@ import { UploadButtons } from "#components/upload-buttons";
  * (`components/sidebar/`). Its buttons at the bottom switch
  * the color theme and collapse it to a rail of icons, each naming its page in a tooltip.
  */
+/**
+ * The slot at the end of each sidebar section that plugins add their own pages to, by the
+ * section's title: Pipeline, Organize, Publish and Configuration.
+ */
+const sectionSlots: Partial<Record<string, (onNavigate: () => void) => React.ReactNode>> = {
+  Pipeline: (onNavigate) => <Slot id="sidebar.pipeline" onNavigate={onNavigate} />,
+  Organize: (onNavigate) => <Slot id="sidebar.organize" onNavigate={onNavigate} />,
+  Publish: (onNavigate) => <Slot id="sidebar.publish" onNavigate={onNavigate} />,
+  Configuration: (onNavigate) => <Slot id="sidebar.configuration" onNavigate={onNavigate} />,
+};
+
 export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
   const { isMobile, setOpenMobile } = useSidebar();
   // On mobile the sidebar is a sheet over the page, so close it after navigating.
@@ -56,14 +67,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
       <SidebarContent>
         {navGroups.map((group) => (
           <NavGroup key={group.title} group={group} onNavigate={closeOnMobile}>
-            {/* Plugins add their own pages to the Pipeline, Organize and Publish sections here. */}
-            {group.title === "Pipeline" && (
-              <Slot id="sidebar.pipeline" onNavigate={closeOnMobile} />
-            )}
-            {group.title === "Organize" && (
-              <Slot id="sidebar.organize" onNavigate={closeOnMobile} />
-            )}
-            {group.title === "Publish" && <Slot id="sidebar.publish" onNavigate={closeOnMobile} />}
+            {sectionSlots[group.title]?.(closeOnMobile)}
           </NavGroup>
         ))}
         <Slot id="sidebar.nav-end" onNavigate={closeOnMobile} />

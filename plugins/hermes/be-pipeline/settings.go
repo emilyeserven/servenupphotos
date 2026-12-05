@@ -48,28 +48,10 @@ func (s saved) conn(client *http.Client) conn {
 	return conn{http: client, base: strings.TrimRight(base, "/"), key: s.Key}
 }
 
-// secretStatus is all the page ever learns about the key: whether one is saved, and for a long
-// one, its last four characters.
-type secretStatus struct {
-	Set   bool   `json:"set"`
-	Last4 string `json:"last4,omitempty"`
-}
-
-// keyStatus is what the page may learn about key.
-func keyStatus(key string) secretStatus {
-	switch {
-	case key == "":
-		return secretStatus{}
-	case len(key) < 12:
-		return secretStatus{Set: true}
-	}
-	return secretStatus{Set: true, Last4: key[len(key)-4:]}
-}
-
 // publicSettings is the answer of GET /hermes/settings.
 type publicSettings struct {
-	URL string       `json:"url"`
-	Key secretStatus `json:"key"`
+	URL string              `json:"url"`
+	Key plugin.SecretStatus `json:"key"`
 }
 
 // settingsBody is the body of PUT /hermes/settings and its test: a nil Key keeps the saved one,
@@ -103,7 +85,7 @@ func (s *server) addRoutes(r *plugin.Router) {
 
 // public is what the page may learn about cur.
 func public(cur saved) publicSettings {
-	return publicSettings{URL: cur.URL, Key: keyStatus(cur.Key)}
+	return publicSettings{URL: cur.URL, Key: plugin.StatusOf(cur.Key)}
 }
 
 // read is the saved settings, answering a 500 itself when they can't be read.

@@ -10,38 +10,8 @@ import (
 	"time"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/plugintest"
 )
-
-// memSettings is a plugin.SettingsStore kept in memory, for tests.
-type memSettings struct {
-	mu  sync.Mutex
-	raw []byte
-}
-
-func (m *memSettings) Read(into any) error {
-	m.mu.Lock()
-	defer m.mu.Unlock()
-	if m.raw == nil {
-		return nil
-	}
-	return json.Unmarshal(m.raw, into)
-}
-
-func (m *memSettings) Update(into any, edit func() bool) error {
-	m.mu.Lock()
-	defer m.mu.Unlock()
-	if m.raw != nil {
-		if err := json.Unmarshal(m.raw, into); err != nil {
-			return err
-		}
-	}
-	if !edit() {
-		return nil
-	}
-	b, err := json.Marshal(into)
-	m.raw = b
-	return err
-}
 
 // fakeHermes is a Hermes API server for tests: it knows the sessions in known, and records the
 // turns it's sent.
@@ -97,12 +67,11 @@ func newTest(t *testing.T) (*fakeHermes, *server, *http.ServeMux) {
 	fake := &fakeHermes{known: map[string]bool{}, key: "secret-key-1234"}
 	hs := httptest.NewServer(fake)
 	t.Cleanup(hs.Close)
-	store := &memSettings{}
-	_ = store.Update(&saved{}, func() bool { return false })
+	store := &plugintest.Settings{}
 	s := &server{settings: store, http: hs.Client(), now: func() time.Time { return time.Date(2026, 12, 5, 21, 30, 12, 0, time.UTC) }}
 	cur := saved{URL: hs.URL, Key: fake.key}
 	b, _ := json.Marshal(cur)
-	store.raw = b
+	store.Raw = b
 	mux := http.NewServeMux()
 	s.addRoutes(plugin.NewRouter(mux, ID, func() bool { return true }))
 	return fake, s, mux

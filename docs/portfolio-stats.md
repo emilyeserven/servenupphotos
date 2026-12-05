@@ -1,6 +1,6 @@
 # Portfolio Numbers
 
-The portfolio's Numbers page (`/stats`, `apps/portfolio/src/routes/stats.tsx`), once called Stats, counts the photos by gear, place and time. It's in the site menu after Tags, with the other small views, and just before [Graph](portfolio-graph.md), which draws its counts as a graph of your own; like them, the homepage doesn't link to it. The page still lives at `/stats`, and its spotlight zone is still called **Stats Header**.
+The portfolio's Numbers page (`/stats`, `plugins/stats/portfolio/src/routes/stats/index.tsx`), once called Stats, counts the photos by gear, place and time. It's the [Stats plugin](#the-stats-plugin), so it's in the site menu after the other small views while the plugin is on, and like them the homepage doesn't link to it. [Graph](portfolio-graph.md) draws its counts as a graph of your own. The page still lives at `/stats`, and its spotlight zone is still called **Stats Header**.
 
 When an album is picked for the **Stats Header** zone on the pipeline's [Site Spotlight](publish/site-spotlight.md) page, its photos fade in and out across the top of the page, up to 30% of the screen's height, with the title under them (see [Header spotlights](publish/site-spotlight.md#header-spotlights)). There's no Jump to Cover Image button here, since the page lists no photos to jump to.
 
@@ -52,3 +52,13 @@ Regions are the photos' states, provinces and prefectures, as the pipeline reads
 A row with no photos is left out, except on the linked cards. Every row is shown, a long group scrolling within the card (at most 24rem tall), and a group says how many photos it couldn't count, such as photos without a lens in their EXIF ("10 photos don't say"). A focal length row counts the photos within the range the Grid's slider would set for it, so the count matches the Grid.
 
 > **Frontend analogy:** each card is a `groupBy` + `count` over the photo array (`utils/stats.ts`). A card that narrows another is like a master–detail list: its click sets a bit of `useState` in the page, and the detail card runs the same `filterWithCamera` the Grid uses on the chosen row's filter before counting.
+
+## The Stats plugin
+
+The page is the Stats plugin (`plugins/stats/`), named **Numbers** in Settings → Plugins. It's on unless it's switched off there. Off, the portfolio's next build leaves Numbers out of the site menu and answers Not Found at `/stats`. It has no photo data of its own, and nothing is deleted: an album picked for the **Stats Header** zone on Site Spotlight stays picked, and shows again once the plugin is back on.
+
+- **be-pipeline** (`plugins/stats/be-pipeline/`): only registers the plugin, so its switch shows in Settings. It has no routes.
+- **portfolio** (`@servenup/stats-portfolio`): the page, its cards (`-components/StatGroupCard.tsx`, `StatRow.tsx`), the headline numbers (`-utils/stat-totals.ts`) and its site menu entry.
+- **What stays in root `shared/`:** the sections and groups the page counts by (`STAT_SECTIONS` in `shared/utils/stats.ts`, with `stats-gear.ts`, `stats-settings.ts` and `stats-time.ts`) and the counting underneath them (`stat-groups.ts`). The [Graph plugin](graph.md) builds its axes from them too, so neither plugin owns them, and Graph keeps every stat while Numbers is off.
+
+> **Frontend analogy:** the stat definitions are like a shared design-token package two apps both read. Turning one app off doesn't remove the tokens, so the other keeps working.

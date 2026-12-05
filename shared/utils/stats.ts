@@ -5,10 +5,9 @@ import {
   type GroupDef,
   type KeyOf,
   type StatGroup,
-  tally,
   valueGroup,
 } from "#utils/stat-groups";
-import { cameraOf, GEAR_GROUPS } from "#utils/stats-gear";
+import { GEAR_GROUPS } from "#utils/stats-gear";
 import { TIME_GROUPS } from "#utils/stats-time";
 
 /** A section of the Stats page, such as Gear, with how to make its groups. */
@@ -17,16 +16,6 @@ export interface StatSection {
   title: string;
   description: string;
   groups: GroupDef[];
-}
-
-/** The headline numbers at the top of the Stats page. */
-export interface StatTotals {
-  photos: number;
-  cameras: number;
-  countries: number;
-  regions: number;
-  cities: number;
-  years: number;
 }
 
 /** A country as a row, filtering to it. */
@@ -117,15 +106,3 @@ export const STAT_SECTIONS: StatSection[] = [
     groups: TIME_GROUPS,
   },
 ];
-
-/** The headline numbers for the top of the Stats page. */
-export function statTotals(list: Photo[]): StatTotals {
-  return {
-    photos: list.length,
-    cameras: tally(list, cameraOf).size,
-    countries: tally(list, (photo) => photo.country).size,
-    regions: tally(list, stateOf).size,
-    cities: tally(list, (photo) => photo.city).size,
-    years: tally(list, (photo) => String(photo.takenAt.getFullYear())).size,
-  };
-}

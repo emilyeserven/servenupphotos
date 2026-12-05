@@ -1,0 +1,11 @@
+[
+  "apps/be-pipeline/internal/httpapi/plugins_test.go + plugins/post-to-instagram/be-pipeline/routes_test.go",
+  "apps/be-pipeline/internal/settings/settings.go + plugins/post-to-instagram/be-pipeline/queue.go",
+  "plugins/bio/be-pipeline/bio_routes.go + plugins/graph/be-pipeline/graph_routes.go + plugins/photo-sets/be-pipeline/sets_routes.go",
+  "plugins/bio/be-pipeline/bio_test.go + plugins/gear-photos/be-pipeline/gear_test.go + plugins/graph/be-pipeline/graph_test.go + plugins/likes/be-pipeline/likes_test.go + plugins/photo-sets/be-pipeline/sets_test.go",
+  "plugins/gear-photos/be-pipeline/gear_routes.go + plugins/likes/be-pipeline/likes_routes.go",
+  "plugins/graph/be-pipeline/graph_routes.go + plugins/photo-sets/be-pipeline/sets_routes.go",
+  "plugins/graph/be-pipeline/graph_test.go + plugins/photo-sets/be-pipeline/sets_test.go",
+  "plugins/graph/be-pipeline/plugin.go + plugins/photo-sets/be-pipeline/plugin.go",
+  "plugins/likes/be-pipeline/likes.go + plugins/photo-sets/be-pipeline/sets.go"
+]

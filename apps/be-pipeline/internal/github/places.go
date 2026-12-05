@@ -14,7 +14,7 @@ import (
 )
 
 // EntryKind is a kind of data file the pipeline saves whole, by ID: places,
-// localizations, metadata groups, camera overrides, custom lenses, timeline labels, trip lines, gear pictures, Not Stored posts, photo books and plugin switches, and each plugin's own kinds (plugin.DataKind). Each is one JSON file in its kind's folder, and Commit
+// localizations, metadata groups, camera overrides, custom lenses, timeline labels, trip lines, Not Stored posts, photo books and plugin switches, and each plugin's own kinds (plugin.DataKind). Each is one JSON file in its kind's folder, and Commit
 // combines them into the kind's AllFile.
 type EntryKind struct {
 	// Name is the kind's singular name, as shown: "place" or "localization".
@@ -50,9 +50,6 @@ var (
 	// TripLines are the days' routes, drawn on the portfolio's map: one file
 	// per day, named by the day.
 	TripLines = EntryKind{Name: "trip line", Folder: "triplines", AllFile: "TRIPLINES.json"}
-	// GearKind is the cameras' and lenses' own pictures, shown in place of
-	// the portfolio's drawings of them, one file each.
-	GearKind = EntryKind{Name: "gear picture", Folder: "gear", AllFile: "GEAR.json"}
 	// NotStoredKind is the days something went up on Instagram whose photo
 	// isn't in the portfolio, one file per day, named by the day.
 	NotStoredKind = EntryKind{Name: "Not Stored post", Folder: "notstored", AllFile: "NOTSTORED.json"}
@@ -66,7 +63,7 @@ var (
 	// plugin, named by its ID, which the portfolio's build reads to leave out
 	// the plugins that are off.
 	PluginSwitches = EntryKind{Name: "plugin switch", Folder: "plugins", AllFile: "PLUGINS.json"}
-	entryKinds     = []EntryKind{Places, Localizations, MetaInfo, Cameras, LensOverrides, Lenses, Captions, Trips, TripLines, GearKind, NotStoredKind, PhotoBooks, BookLayouts, PluginSwitches}
+	entryKinds     = []EntryKind{Places, Localizations, MetaInfo, Cameras, LensOverrides, Lenses, Captions, Trips, TripLines, NotStoredKind, PhotoBooks, BookLayouts, PluginSwitches}
 )
 
 // EntryKindByFolder returns the entry kind whose folder is folder, such as
@@ -278,6 +275,22 @@ func entryClash(content any, others []Entry, clash func(entry json.RawMessage, o
 		return publishErr(http.StatusInternalServerError, "Couldn't read the file being saved.")
 	}
 	return conflictWith(clash(b, entryData(others)))
+}
+
+// EntriesOf is every readable file of kind as the next Commit will have
+// them, for a plugin's own data kinds (plugin.Data's List).
+func (c *Client) EntriesOf(ctx context.Context, gh settings.GitHub, kind EntryKind) ([]json.RawMessage, error) {
+	w, perr := c.workspace(ctx, gh)
+	if perr != nil {
+		return nil, perr
+	}
+	var out []json.RawMessage
+	for _, e := range w.entries(kind) {
+		if e.Error == "" {
+			out = append(out, e.Data)
+		}
+	}
+	return out, nil
 }
 
 // DeleteEntry removes kind's file named id in the pending changes: for a

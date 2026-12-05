@@ -46,30 +46,5 @@ export function camerasFixtures() {
       before: added.lenses[0].data,
       changed: true,
     }),
-    "POST /api/gear/image": {
-      key: "gear/originals/6f7e8d9c0b1a-lens.jpg",
-      url: "https://cdn.servenupphotos.net/gear/originals/6f7e8d9c0b1a-lens.jpg",
-      width: 1200,
-      height: 800,
-      subject: { x: 0.55, y: 0.15, width: 0.3, height: 0.4 },
-    },
-    "POST /api/gear/crop": {
-      key: "gear/7a8b9c0d1e2f-lens.webp",
-      url: "https://cdn.servenupphotos.net/gear/7a8b9c0d1e2f-lens.webp",
-    },
-    "DELETE /api/gear/camera-fujifilm-x-t5": () => ({
-      ...pendingSave(),
-      path: `${FOLDER}/gear/camera-fujifilm-x-t5.json`,
-      data: null,
-      before: added.gear[0].data,
-      changed: true,
-    }),
-    "PUT /api/gear/camera-fujifilm-x-t5": ({ body }) => ({
-      ...pendingSave(),
-      path: `${FOLDER}/gear/camera-fujifilm-x-t5.json`,
-      data: body,
-      before: added.gear[0].data,
-      changed: true,
-    }),
   };
 }
