@@ -75,7 +75,7 @@ export function inflightFixtures() {
       likes: { folder: `${FOLDER}/likes`, files: added.likes.map(groupFile) },
       triplines: { folder: `${FOLDER}/triplines`, files: added.triplines.map(groupFile) },
       graph: { folder: `${FOLDER}/graph`, files: added.graph.map(groupFile) },
-      gear: { folder: `${FOLDER}/gear`, files: added.gear.map(groupFile) },
+      gearphotos: { folder: `${FOLDER}/gear-photos`, files: added.gearphotos.map(groupFile) },
       notstored: { folder: `${FOLDER}/notstored`, files: added.notstored.map(groupFile) },
       photobooks: { folder: `${FOLDER}/photobooks`, files: added.photobooks.map(groupFile) },
       booklayouts: { folder: `${FOLDER}/booklayouts`, files: added.booklayouts.map(groupFile) },

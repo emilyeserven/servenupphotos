@@ -1,30 +1,8 @@
-import { Component, type ComponentType, type ReactNode } from "react";
+import type { ComponentType } from "react";
 import type { SlotId } from "#constants/slots.gen";
 import { usePluginManifests } from "#hooks/use-plugin-manifests";
 import type { PropsOf, SlotProps } from "#utils/slot-props";
-
-/**
- * Keeps a plugin's broken component, in a slot or on its Settings page, from taking the host page
- * down with it: it shows nothing.
- */
-export class PluginBoundary extends Component<
-  { plugin: string; children: ReactNode },
-  { failed: boolean }
-> {
-  state = { failed: false };
-
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-
-  componentDidCatch(error: unknown) {
-    console.error(`The ${this.props.plugin} plugin failed to draw.`, error);
-  }
-
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
-}
+import { PluginBoundary } from "@servenup/shared/components/plugin-boundary";
 
 /** Every switched-on plugin's components for one slot, as [plugin ID, component] pairs. */
 function useSlotParts<K extends SlotId>(id: K) {

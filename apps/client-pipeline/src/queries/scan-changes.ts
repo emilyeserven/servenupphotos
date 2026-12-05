@@ -1,4 +1,4 @@
-import { type CombinedKind, KIND_INFO } from "#utils/data-kinds";
+import { type CombinedKind, kindInFolder } from "#utils/data-kinds";
 
 /**
  * Where a save went: into the changes waiting for Commit, which adds them to the open photo data
@@ -49,6 +49,5 @@ export function changesByKind(result: PendingSave) {
 
 /** The kind of combined data whose folder holds path, or "photos" when it isn't one of theirs. */
 function kindOfPath(path: string): CombinedKind {
-  const folder = path.split("/").at(-2) ?? "";
-  return Object.hasOwn(KIND_INFO, folder) ? (folder as CombinedKind) : "photos";
+  return kindInFolder(path.split("/").at(-2) ?? "") ?? "photos";
 }

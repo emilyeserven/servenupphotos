@@ -1,6 +1,5 @@
-import { GearPicture } from "#components/gear-graphics";
+import { type GearKind, GearInfoSlot } from "#components/gear-info-slot";
 import { type CameraKind, cameraKind, cameraUse, lensSpecs, lensUse } from "#utils/gear-kinds";
-import { type GearKind, gearFile } from "#utils/gear-pictures";
 import type { Photo } from "#utils/photos";
 
 /** A range as "low–high", or the one value when the ends are the same. */
@@ -80,9 +79,9 @@ function cameraRows(name: string, photos: Photo[]): Detail[] {
 }
 
 /**
- * A camera's or lens's details, for the Gear & settings info panel: its picture (its own from the
- * Gear Pictures page, or a drawing of it), its name and description, what its name says about it,
- * and how `photos`, the view's photos before any filter, used it.
+ * A camera's or lens's details, for the Gear & settings info panel: what plugins add above its name
+ * and under it (the Gear Photos plugin's picture and description, `GearInfoSlot`), its name, what
+ * its name says about it, and how `photos`, the view's photos before any filter, used it.
  */
 export function GearInfo({
   kind,
@@ -93,13 +92,12 @@ export function GearInfo({
   name: string;
   photos: Photo[];
 }) {
-  const description = gearFile(kind, name)?.description;
   const rows = kind === "lens" ? lensRows(name, photos) : cameraRows(name, photos);
   return (
     <div className="flex flex-col gap-2 text-xs">
-      <GearPicture kind={kind} name={name} />
+      <GearInfoSlot place="picture" kind={kind} name={name} />
       <span className="text-sm font-medium break-words">{name}</span>
-      {description && <p className="text-muted-foreground">{description}</p>}
+      <GearInfoSlot place="description" kind={kind} name={name} />
       <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5">
         {withValues(rows).map(([label, value]) => (
           <div key={label} className="contents">

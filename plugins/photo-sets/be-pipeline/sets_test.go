@@ -1,7 +1,6 @@
 package photosets
 
 import (
-	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -10,24 +9,8 @@ import (
 	"testing"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/plugintest"
 )
-
-// fakeData keeps what Save or Delete was given.
-type fakeData struct {
-	folder, id string
-	entry      any
-	deleted    bool
-}
-
-func (f *fakeData) Save(_ context.Context, folder, id string, entry any) (any, error) {
-	f.folder, f.id, f.entry = folder, id, entry
-	return map[string]bool{"changed": true}, nil
-}
-
-func (f *fakeData) Delete(_ context.Context, folder, id string) (any, error) {
-	f.folder, f.id, f.deleted = folder, id, true
-	return map[string]bool{"changed": true}, nil
-}
 
 // send sends body to method /photo-sets/<id> on a router with data,
 // answering its recorder.
@@ -41,13 +24,13 @@ func send(t *testing.T, data plugin.Data, method, id, body string) *httptest.Res
 }
 
 func TestSave(t *testing.T) {
-	data := &fakeData{}
+	data := &plugintest.Data{}
 	rec := send(t, data, http.MethodPut, "market", `{"id":"x","name":" Night market ","photos":[3,4,3]}`)
-	if rec.Code != http.StatusOK || data.folder != "photo-sets" || data.id != "market" {
-		t.Fatalf("status %d (%s), saved %s/%s; want 200 and photo-sets/market", rec.Code, rec.Body, data.folder, data.id)
+	if rec.Code != http.StatusOK || data.Folder != "photo-sets" || data.ID != "market" {
+		t.Fatalf("status %d (%s), saved %s/%s; want 200 and photo-sets/market", rec.Code, rec.Body, data.Folder, data.ID)
 	}
 	// The path's ID wins, the name is trimmed and each photo is listed once.
-	saved, _ := json.Marshal(data.entry)
+	saved, _ := json.Marshal(data.Entry)
 	if want := `{"id":"market","name":"Night market","photos":[3,4]}`; string(saved) != want {
 		t.Errorf("saved %s, want %s", saved, want)
 	}
@@ -69,7 +52,7 @@ func TestSaveRefusesABadSet(t *testing.T) {
 			t.Errorf("%s: valid() problem = %q, want a sentence saying what's wrong", tt.name, problem)
 		}
 	}
-	if rec := send(t, &fakeData{}, http.MethodPut, "market", `{"name":""}`); rec.Code != http.StatusBadRequest {
+	if rec := send(t, &plugintest.Data{}, http.MethodPut, "market", `{"name":""}`); rec.Code != http.StatusBadRequest {
 		t.Errorf("PUT /photo-sets/market with no name: status %d, want 400", rec.Code)
 	}
 }
@@ -84,10 +67,10 @@ func manyPhotos(n int) []int {
 }
 
 func TestDelete(t *testing.T) {
-	data := &fakeData{}
+	data := &plugintest.Data{}
 	rec := send(t, data, http.MethodDelete, "market", "")
-	if rec.Code != http.StatusOK || !data.deleted || data.folder != "photo-sets" || data.id != "market" {
-		t.Errorf("status %d, deleted %v %s/%s; want photo-sets/market removed", rec.Code, data.deleted, data.folder, data.id)
+	if rec.Code != http.StatusOK || !data.Deleted || data.Folder != "photo-sets" || data.ID != "market" {
+		t.Errorf("status %d, deleted %v %s/%s; want photo-sets/market removed", rec.Code, data.Deleted, data.Folder, data.ID)
 	}
 }
 

@@ -1,7 +1,6 @@
 package likes
 
 import (
-	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -11,24 +10,8 @@ import (
 	"time"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/plugintest"
 )
-
-// fakeData keeps what Save or Delete was given.
-type fakeData struct {
-	folder, id string
-	entry      any
-	deleted    bool
-}
-
-func (f *fakeData) Save(_ context.Context, folder, id string, entry any) (any, error) {
-	f.folder, f.id, f.entry = folder, id, entry
-	return map[string]bool{"changed": true}, nil
-}
-
-func (f *fakeData) Delete(_ context.Context, folder, id string) (any, error) {
-	f.folder, f.id, f.deleted = folder, id, true
-	return map[string]bool{"changed": true}, nil
-}
 
 // send sends body to method /likes/<id> on a router with data, answering
 // its recorder.
@@ -43,20 +26,20 @@ func send(t *testing.T, data plugin.Data, method, id, body string) *httptest.Res
 }
 
 func TestSave(t *testing.T) {
-	data := &fakeData{}
+	data := &plugintest.Data{}
 	rec := send(t, data, http.MethodPut, "jane", `{"id":"x","name":" Jane ","photos":[40,3,12,3]}`)
-	if rec.Code != http.StatusOK || data.folder != "likes" || data.id != "jane" {
-		t.Fatalf("status %d (%s), saved %s/%s; want 200 and likes/jane", rec.Code, rec.Body, data.folder, data.id)
+	if rec.Code != http.StatusOK || data.Folder != "likes" || data.ID != "jane" {
+		t.Fatalf("status %d (%s), saved %s/%s; want 200 and likes/jane", rec.Code, rec.Body, data.Folder, data.ID)
 	}
 	// The path's ID wins, the name is trimmed, the photos are sorted once
 	// each, and it's stamped in UTC.
-	saved, _ := json.Marshal(data.entry)
+	saved, _ := json.Marshal(data.Entry)
 	want := `{"id":"jane","name":"Jane","photos":[3,12,40],"importedAt":"2026-11-03T08:32:11Z"}`
 	if string(saved) != want {
 		t.Errorf("saved %s, want %s", saved, want)
 	}
-	if send(t, data, http.MethodPut, "sam", `{"name":"Sam"}`); !strings.Contains(mustJSON(data.entry), `"photos":[]`) {
-		t.Errorf("an empty list saved %s, want an empty photo list", mustJSON(data.entry))
+	if send(t, data, http.MethodPut, "sam", `{"name":"Sam"}`); !strings.Contains(mustJSON(data.Entry), `"photos":[]`) {
+		t.Errorf("an empty list saved %s, want an empty photo list", mustJSON(data.Entry))
 	}
 }
 
@@ -82,7 +65,7 @@ func TestSaveRefusesABadList(t *testing.T) {
 			t.Errorf("%s: valid() problem = %q, want a sentence saying what's wrong", tt.name, problem)
 		}
 	}
-	if rec := send(t, &fakeData{}, http.MethodPut, "a", `{"name":""}`); rec.Code != http.StatusBadRequest {
+	if rec := send(t, &plugintest.Data{}, http.MethodPut, "a", `{"name":""}`); rec.Code != http.StatusBadRequest {
 		t.Errorf("PUT /likes/a with no name: status %d, want 400", rec.Code)
 	}
 }
@@ -97,13 +80,13 @@ func manyPhotos(n int) []int {
 }
 
 func TestDelete(t *testing.T) {
-	data := &fakeData{}
-	if rec := send(t, data, http.MethodDelete, "jane", ""); rec.Code != http.StatusOK || !data.deleted || data.folder != "likes" || data.id != "jane" {
-		t.Errorf("DELETE /likes/jane: status %d, deleted %v %s/%s; want 200 and likes/jane", rec.Code, data.deleted, data.folder, data.id)
+	data := &plugintest.Data{}
+	if rec := send(t, data, http.MethodDelete, "jane", ""); rec.Code != http.StatusOK || !data.Deleted || data.Folder != "likes" || data.ID != "jane" {
+		t.Errorf("DELETE /likes/jane: status %d, deleted %v %s/%s; want 200 and likes/jane", rec.Code, data.Deleted, data.Folder, data.ID)
 	}
-	data = &fakeData{}
-	if rec := send(t, data, http.MethodDelete, "Not%20An%20ID", ""); rec.Code != http.StatusBadRequest || data.deleted {
-		t.Errorf("DELETE with a bad ID: status %d, deleted %v; want 400 and nothing removed", rec.Code, data.deleted)
+	data = &plugintest.Data{}
+	if rec := send(t, data, http.MethodDelete, "Not%20An%20ID", ""); rec.Code != http.StatusBadRequest || data.Deleted {
+		t.Errorf("DELETE with a bad ID: status %d, deleted %v; want 400 and nothing removed", rec.Code, data.Deleted)
 	}
 }
 
