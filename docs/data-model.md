@@ -68,7 +68,7 @@ A photo's `reEdit` marks it to edit again, with a reason and the day it was mark
 
 A photo's `lowerTier` is `true` when it's a Lower Tier photo, and left out (or `null`) otherwise; see [Lower Tier photos](lower-tier.md).
 
-A photo's `pickedSimilar` and `similarPhotos` are the IDs its portfolio **More like this** drawer shows: the ones picked by hand first, then the ones **Find related photos** found, best first. `pickedSimilarNotes` holds the note shown beside each picked photo, by its ID, such as `{ "286": "Same morning, deeper in the woods" }`; see [More Like This](more-like-this.md). Older files may be missing them, which means none.
+Each photo's related photos are `related-photos/<photo ID>.json`, combined into `related-photos/RELATEDPHOTOS.json`, a kind of the Related Photos plugin's own: `picked`, the IDs picked by hand, `notes`, the note shown beside each, by its ID, such as `{ "286": "Same morning, deeper in the woods" }`, and `similar`, the IDs **Find related photos** found, best first. A photo without a file has none. The photo files themselves don't name them (they used to, as `pickedSimilar`, `pickedSimilarNotes` and `similarPhotos`); see [More Like This](more-like-this.md).
 
 A photo's `compareGroup` names the [compare group](compare-groups.md) it's in, and `compareWinner: true` marks one picked to post; both are left out or `null` otherwise. A photo that wasn't chosen has `unselected` (why, the IDs of the winners, the group, the day and what's left in R2), which keeps it out of `ALLPHOTOS.json`; see [Unselected Photos](compare-groups.md#unselected-photos). Only the pipeline reads them.
 

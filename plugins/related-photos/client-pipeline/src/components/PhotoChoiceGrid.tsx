@@ -4,8 +4,8 @@ import {
   type SavedPhoto,
   SavedPhotoSearch,
   SavedPhotoSquare,
-} from "#components/saved-photo-picker";
-import { cn } from "#utils/utils";
+} from "@servenup/client-pipeline/src/components/saved-photo-picker";
+import { cn } from "@servenup/client-pipeline/src/utils/utils";
 import { EmptyNote, NO_PHOTOS_MATCH } from "@servenup/shared/components/empty-note";
 
 interface PhotoChoiceGridProps {

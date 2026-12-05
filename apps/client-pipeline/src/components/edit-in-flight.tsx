@@ -32,7 +32,7 @@ import { PhotoGroupsCard } from "#components/photo-groups-card";
 import { PhotoLocationCard } from "#components/photo-location-card";
 import { QueryResult, ReadingNote } from "#components/query-result";
 import { ReEditCard } from "#components/re-edit-card";
-import { PickedSimilarCard } from "#components/related-photos/picked-similar-card";
+import { Slot } from "#components/slot";
 import { SocialPostsCard } from "#components/social-posts-card";
 import { ThumbnailCrop } from "#components/thumbnail-crop";
 import { Button } from "#components/ui/button";
@@ -247,12 +247,7 @@ function EditSteps({ editable, savedCrop }: EditStepsProps) {
                 disabled={pending}
                 photo={edit.next ?? edit.savedData}
               />
-              <PickedSimilarCard
-                saved={edit.savedData}
-                value={edit.pickedSimilar}
-                onChange={edit.setPickedSimilar}
-                disabled={pending}
-              />
+              <Slot id="photo-page.sharing" saved={edit.savedData} />
             </>
           ),
           json: <JsonPreview file={editable.file} edit={edit} />,

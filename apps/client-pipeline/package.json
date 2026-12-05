@@ -89,6 +89,7 @@
     "@servenup/photo-sets-client-pipeline": "workspace:*",
     "@servenup/post-to-instagram-client-pipeline": "workspace:*",
     "@servenup/printing-client-pipeline": "workspace:*",
+    "@servenup/related-photos-client-pipeline": "workspace:*",
     "@servenup/shared": "workspace:*",
     "@tanstack/react-form": "catalog:",
     "@tanstack/react-query": "catalog:",

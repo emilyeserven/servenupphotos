@@ -6,12 +6,6 @@ import {
   savedDetails,
   withDetails,
 } from "#components/photo-details";
-import {
-  picksChanged,
-  type Pick,
-  savedPicks,
-  withPickedSimilar,
-} from "#components/related-photos/picks";
 import { type PhotoGroups, sameGroups, savedGroups, withGroups } from "#queries/organize";
 import {
   type InFlightFileRead,
@@ -234,7 +228,7 @@ function placesChanged(data: PhotoJson, details: PhotoDetails): boolean {
 
 /**
  * What the Photo page edits besides the crop: the details, albums and tags, social media posts, the
- * re-edit mark, the Lower Tier mark, the hand-picked related photos, and the fields the camera overrides change once they're applied (null until they are).
+ * re-edit mark, the Lower Tier mark, and the fields the camera overrides change once they're applied (null until they are).
  */
 export interface EditedFields {
   details: PhotoDetails;
@@ -243,8 +237,6 @@ export interface EditedFields {
   reEdit: ReEditDraft;
   /** Whether the photo is marked Lower Tier, saved as its `lowerTier`. */
   lowerTier: boolean;
-  /** The photos picked by hand for its More like this drawer, in order, with their notes. */
-  pickedSimilar: Pick[];
   overrides: Record<string, unknown> | null;
 }
 
@@ -257,7 +249,6 @@ export function changedFields(data: PhotoJson, fields: EditedFields): (keyof Edi
     socialPosts: () => socialPostsChanged(data, fields.socialPosts),
     reEdit: () => reEditChanged(data, fields.reEdit),
     lowerTier: () => fields.lowerTier !== isLowerTier(data),
-    pickedSimilar: () => picksChanged(savedPicks(data), fields.pickedSimilar),
   };
   return (Object.keys(checks) as (keyof EditedFields)[]).filter((name) => checks[name]());
 }
@@ -303,15 +294,15 @@ export function photoFile(saved: PhotoJson): string {
  */
 export function saveRequest(
   saved: PhotoJson,
-  { details, groups, socialPosts, reEdit, lowerTier, pickedSimilar, overrides }: EditedFields,
+  { details, groups, socialPosts, reEdit, lowerTier, overrides }: EditedFields,
   crop: Crop | null,
   baseline: Crop | null,
   remakeSquares: boolean,
 ): SaveRequest {
   const grouped = withGroups(withDetails(saved, details), groups);
-  const edited = withPickedSimilar(
-    withLowerTier(withReEdit(withSocialPosts(grouped, socialPosts), reEdit), lowerTier),
-    pickedSimilar,
+  const edited = withLowerTier(
+    withReEdit(withSocialPosts(grouped, socialPosts), reEdit),
+    lowerTier,
   );
   const data = withNamed(saved, details.title, { ...edited, ...overrides });
   return remakeSquares ? { crop, data } : { crop: null, data: withCropField(data, baseline) };

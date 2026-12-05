@@ -4,10 +4,10 @@ import { Dialog } from "radix-ui";
 import { type KeyboardEvent, type ReactNode, useRef, useState } from "react";
 import { CopyPhotoLinkButton } from "#components/copy-photo-link-button";
 import { LikeBurst, LikeButton } from "#components/like-button";
-import { MoreLikeThis, RelatedButton, toggleMoreLikeThis } from "#components/more-like-this";
 import { PhotoComment } from "#components/photo-comment";
 import { PhotoLocation } from "#components/photo-location";
 import { RawVsEditedLink } from "#components/raw-vs-edited-link";
+import { Slot } from "#components/slot";
 import { viewOnMapLink } from "#components/view-on-map-link";
 import { like, unlike } from "#utils/likes";
 import { isForSomethingElse } from "#utils/use-arrow-keys";
@@ -83,7 +83,6 @@ export function PhotoLightbox({
           onKeyDown={(event) =>
             runKey(event, {
               ...steps.keys,
-              ...drawerKeys(bare),
               ...pickKeys(photo, burst.pop),
               h: toggleBare,
               H: toggleBare,
@@ -105,11 +104,6 @@ export function PhotoLightbox({
       </Dialog.Portal>
     </Dialog.Root>
   );
-}
-
-/** The M key, which opens or closes the More like this drawer, while it's shown (not bare). */
-function drawerKeys(bare: boolean): Record<string, () => void> {
-  return bare ? {} : { m: toggleMoreLikeThis, M: toggleMoreLikeThis };
 }
 
 /**
@@ -169,7 +163,7 @@ function LightboxBody({ photo, steps, bare, burst, onToggleBare, onShow }: Light
           photo={photo}
           position={steps.position}
           onHide={onToggleBare}
-          related={<RelatedButton photo={photo} onShow={onShow} />}
+          related={<Slot id="photo-viewer.buttons" photo={photo} onShow={onShow} />}
         />
       )}
       <div className="relative flex min-h-0 flex-1 flex-col">
@@ -180,7 +174,7 @@ function LightboxBody({ photo, steps, bare, burst, onToggleBare, onShow }: Light
           burst={burst}
           onToggleBare={onToggleBare}
         />
-        {showDetails && <MoreLikeThis photo={photo} onShow={onShow} />}
+        {showDetails && <Slot id="photo-viewer.drawer" photo={photo} onShow={onShow} />}
       </div>
     </>
   );

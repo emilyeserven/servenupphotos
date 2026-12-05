@@ -1,12 +1,12 @@
 import { PlusIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { PhotoChoiceGrid } from "#components/related-photos/photo-choice-grid";
-import { PickedRow } from "#components/related-photos/picked-row";
-import { MAX_PICKS, type Pick, savedPhotoId } from "#components/related-photos/picks";
-import { SimilarTile } from "#components/related-photos/similar-tile";
-import type { SavedPhoto } from "#components/saved-photo-picker";
-import { SectionTitle } from "#components/section-title";
-import { Button } from "#components/ui/button";
+import { PhotoChoiceGrid } from "#components/PhotoChoiceGrid";
+import { PickedRow } from "#components/PickedRow";
+import { SimilarTile } from "#components/SimilarTile";
+import { MAX_PICKS, type Pick, savedPhotoId } from "#utils/picks";
+import type { SavedPhoto } from "@servenup/client-pipeline/src/components/saved-photo-picker";
+import { SectionTitle } from "@servenup/client-pipeline/src/components/section-title";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 interface PickedSimilarFieldsProps {

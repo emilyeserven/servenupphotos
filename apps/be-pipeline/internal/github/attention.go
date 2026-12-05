@@ -12,7 +12,6 @@ import (
 // cut down to its peakChroma instead (see attentionColors).
 var attentionDropped = []string{
 	"images", "exifOriginals", "notes", "comment", "altText",
-	"pickedSimilar", "pickedSimilarNotes", "similarPhotos",
 }
 
 // Attention reads every photo JSON file as SocialCalendar does, but with

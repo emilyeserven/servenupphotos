@@ -1,0 +1,44 @@
+{
+  "name": "@servenup/related-photos-portfolio",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#components/*": {
+      "types": [
+        "./src/components/*.ts",
+        "./src/components/*.tsx",
+        "./src/components/*/index.ts",
+        "./src/components/*"
+      ],
+      "default": "./src/components/*"
+    },
+    "#utils/*": {
+      "types": [
+        "./src/utils/*.ts",
+        "./src/utils/*.tsx",
+        "./src/utils/*/index.ts",
+        "./src/utils/*"
+      ],
+      "default": "./src/utils/*"
+    }
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --import ../../../scripts/test-aliases-register.mjs --test --test-reporter=dot \"src/utils/*.test.ts\""
+  },
+  "dependencies": {
+    "@servenup/photo-data": "workspace:*",
+    "@servenup/portfolio": "workspace:*",
+    "@servenup/shared": "workspace:*",
+    "lucide-react": "catalog:",
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

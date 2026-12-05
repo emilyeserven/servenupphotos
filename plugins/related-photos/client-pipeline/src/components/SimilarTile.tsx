@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
-import { type SavedPhoto, SavedPhotoSquare } from "#components/saved-photo-picker";
+import {
+  type SavedPhoto,
+  SavedPhotoSquare,
+} from "@servenup/client-pipeline/src/components/saved-photo-picker";
 
 /** A similar photo's thumbnail and title, with its buttons, such as Remove, under it. */
 export function SimilarTile({ photo, children }: { photo: SavedPhoto; children?: ReactNode }) {

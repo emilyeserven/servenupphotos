@@ -27,7 +27,6 @@ import {
 } from "#components/edit-in-flight/photo-json";
 import { useDropLocalLowerTier, useLocalFields } from "#components/lower-tier";
 import { savedDetails } from "#components/photo-details";
-import { savedPicks } from "#components/related-photos/picks";
 import { useLeaveUndecided } from "#components/undecided-photos";
 import { allOverrides } from "#queries/cameras";
 import { customLenses } from "#queries/lenses";
@@ -57,7 +56,7 @@ export function useLensSettings(): LensSettings {
   return { overrides: allOverrides(data), lenses: customLenses(data) };
 }
 
-/** The crop, title, place name, comment, albums, tags, social media posts, re-edit mark, Lower Tier mark, hand-picked related photos, custom lens and camera overrides being edited, against the last ones saved, and the JSON saving them would write. */
+/** The crop, title, place name, comment, albums, tags, social media posts, re-edit mark, Lower Tier mark, custom lens and camera overrides being edited, against the last ones saved, and the JSON saving them would write. */
 export function useEdit({ file, data, image }: Editable, savedCrop: Crop | null) {
   const [crop, setCrop] = useState<Crop | null>(savedCrop);
   // The editor reports the middle first when no crop was saved, which then counts as saved.
@@ -70,11 +69,10 @@ export function useEdit({ file, data, image }: Editable, savedCrop: Crop | null)
   // A Lower Tier mark set elsewhere and waiting for Commit counts as saved, so the switch starts from it.
   const saved = withLocalLowerTier(savedData, useLocalFields(file.path));
   const [lowerTier, setLowerTier] = useState(() => isLowerTier(saved));
-  const [pickedSimilar, setPickedSimilar] = useState(() => savedPicks(data));
   const [lensEdit, setLensEdit] = useState<LensEdit>(() => startingLensEdit(data));
   const settings = useLensSettings();
   const overrides = lensEditFields(savedData, lensEdit, settings);
-  const fields = { details, groups, socialPosts, reEdit, lowerTier, pickedSimilar, overrides };
+  const fields = { details, groups, socialPosts, reEdit, lowerTier, overrides };
   const remakeSquares = cropChanged(crop, baseline, savedData);
   const changedNames = changedFields(saved, fields);
   const changed = remakeSquares || changedNames.length > 0;
@@ -99,9 +97,6 @@ export function useEdit({ file, data, image }: Editable, savedCrop: Crop | null)
     /** Whether the photo is marked Lower Tier. */
     lowerTier,
     setLowerTier,
-    /** The photos picked by hand for its More like this drawer, in order, with their notes. */
-    pickedSimilar,
-    setPickedSimilar,
     /** The custom lens, manual aperture and camera overrides being applied. */
     lensEdit,
     setLensEdit,

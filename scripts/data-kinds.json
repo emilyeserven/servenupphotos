@@ -20,5 +20,6 @@
   { "folder": "gear-photos", "all": "GEARPHOTOS.json", "plugin": "gear-photos" },
   { "folder": "graph", "all": "GRAPH.json", "plugin": "graph" },
   { "folder": "likes", "all": "LIKES.json", "plugin": "likes" },
-  { "folder": "photo-sets", "all": "PHOTOSETS.json", "plugin": "photo-sets" }
+  { "folder": "photo-sets", "all": "PHOTOSETS.json", "plugin": "photo-sets" },
+  { "folder": "related-photos", "all": "RELATEDPHOTOS.json", "plugin": "related-photos" }
 ]

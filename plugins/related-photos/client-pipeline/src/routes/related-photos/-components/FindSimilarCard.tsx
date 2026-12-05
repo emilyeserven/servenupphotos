@@ -1,15 +1,21 @@
 import { useMutation } from "@tanstack/react-query";
 import { SearchCheckIcon } from "lucide-react";
-import { ErrorNote } from "#components/error-note";
-import { Button } from "#components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
-import { Spinner } from "#components/ui/spinner";
-import { WaitingForCommit } from "#components/waiting-for-commit";
 import { findSimilarPhotosMutation } from "#queries/related-photos";
+import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import { Spinner } from "@servenup/client-pipeline/src/components/ui/spinner";
+import { WaitingForCommit } from "@servenup/client-pipeline/src/components/waiting-for-commit";
 
 /**
  * Find Related Photos: has the backend compare every photo with every other and save each one's
- * most related photos in its JSON, waiting for Commit, so the portfolio's More like this drawer
+ * most related photos in its related photos file, waiting for Commit, so the portfolio's More like this drawer
  * only reads them.
  */
 export function FindSimilarCard() {
@@ -33,7 +39,7 @@ export function FindSimilarCard() {
         <ErrorNote error={find.error} />
         {find.data && (
           <p className="text-sm">
-            Saved new related photos on {find.data.photos} of {find.data.photoFiles} photos in the
+            Saved new related photos on {find.data.saved} of {find.data.photoFiles} photos in the
             app. <WaitingForCommit pullRequestUrl={find.data.pullRequestUrl} what="They" />
           </p>
         )}

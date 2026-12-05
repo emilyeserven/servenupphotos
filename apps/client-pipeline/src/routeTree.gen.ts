@@ -35,7 +35,6 @@ import { Route as PhotoBookRouteImport } from './routes/photo-book'
 import { Route as PlacesRouteImport } from './routes/places'
 import { Route as QuickEditRouteImport } from './routes/quick-edit'
 import { Route as ReEditRouteImport } from './routes/re-edit'
-import { Route as RelatedPhotosRouteImport } from './routes/related-photos'
 import { Route as ReorganizeGenresRouteImport } from './routes/reorganize-genres'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SharedLikesRouteImport } from './routes/shared-likes'
@@ -62,6 +61,7 @@ import { Route as PhotoSetsIndexRouteImport } from './../../../plugins/photo-set
 import { Route as PrintingIndexRouteImport } from './../../../plugins/printing/client-pipeline/src/routes/printing/index'
 import { Route as PromptsDotindexRouteImport } from './routes/prompts.index'
 import { Route as PromptsDotdescribeStyleRouteImport } from './routes/prompts.describe-style'
+import { Route as RelatedPhotosIndexRouteImport } from './../../../plugins/related-photos/client-pipeline/src/routes/related-photos/index'
 import { Route as SettingsDotindexRouteImport } from './routes/settings.index'
 import { Route as SettingsDotsectionRouteImport } from './routes/settings.$section'
 import { Route as Settings_DotstatusRouteImport } from './routes/settings_.status'
@@ -215,11 +215,6 @@ const ReEditRoute = ReEditRouteImport.update({
   path: '/re-edit',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RelatedPhotosRoute = RelatedPhotosRouteImport.update({
-  id: '/related-photos',
-  path: '/related-photos',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ReorganizeGenresRoute = ReorganizeGenresRouteImport.update({
   id: '/reorganize-genres',
   path: '/reorganize-genres',
@@ -348,6 +343,11 @@ const PromptsDotindexRoute = PromptsDotindexRouteImport.update({
 const PromptsDotdescribeStyleRoute = PromptsDotdescribeStyleRouteImport.update({
   id: '/prompts/describe-style',
   path: '/prompts/describe-style',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RelatedPhotosIndexRoute = RelatedPhotosIndexRouteImport.update({
+  id: '/related-photos/',
+  path: '/related-photos/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsDotindexRoute = SettingsDotindexRouteImport.update({
@@ -489,7 +489,6 @@ export interface FileRoutesByFullPath {
   '/places': typeof PlacesRoute
   '/quick-edit': typeof QuickEditRoute
   '/re-edit': typeof ReEditRoute
-  '/related-photos': typeof RelatedPhotosRoute
   '/reorganize-genres': typeof ReorganizeGenresRoute
   '/settings': typeof SettingsRouteWithChildren
   '/shared-likes': typeof SharedLikesRoute
@@ -522,6 +521,7 @@ export interface FileRoutesByFullPath {
   '/photo-sets/': typeof PhotoSetsIndexRoute
   '/printing/': typeof PrintingIndexRoute
   '/prompts/': typeof PromptsDotindexRoute
+  '/related-photos/': typeof RelatedPhotosIndexRoute
   '/settings/': typeof SettingsDotindexRoute
   '/tag-data/': typeof TagDataDotindexRoute
   '/tags/': typeof TagsDotindexRoute
@@ -566,7 +566,6 @@ export interface FileRoutesByTo {
   '/places': typeof PlacesRoute
   '/quick-edit': typeof QuickEditRoute
   '/re-edit': typeof ReEditRoute
-  '/related-photos': typeof RelatedPhotosRoute
   '/reorganize-genres': typeof ReorganizeGenresRoute
   '/shared-likes': typeof SharedLikesRoute
   '/site-spotlight': typeof SiteSpotlightRoute
@@ -596,6 +595,7 @@ export interface FileRoutesByTo {
   '/photo-sets': typeof PhotoSetsIndexRoute
   '/printing': typeof PrintingIndexRoute
   '/prompts': typeof PromptsDotindexRoute
+  '/related-photos': typeof RelatedPhotosIndexRoute
   '/settings': typeof SettingsDotindexRoute
   '/tag-data': typeof TagDataDotindexRoute
   '/tags': typeof TagsDotindexRoute
@@ -641,7 +641,6 @@ export interface FileRoutesById {
   '/places': typeof PlacesRoute
   '/quick-edit': typeof QuickEditRoute
   '/re-edit': typeof ReEditRoute
-  '/related-photos': typeof RelatedPhotosRoute
   '/reorganize-genres': typeof ReorganizeGenresRoute
   '/settings': typeof SettingsRouteWithChildren
   '/shared-likes': typeof SharedLikesRoute
@@ -674,6 +673,7 @@ export interface FileRoutesById {
   '/photo-sets/': typeof PhotoSetsIndexRoute
   '/printing/': typeof PrintingIndexRoute
   '/prompts/': typeof PromptsDotindexRoute
+  '/related-photos/': typeof RelatedPhotosIndexRoute
   '/settings/': typeof SettingsDotindexRoute
   '/tag-data/': typeof TagDataDotindexRoute
   '/tags/': typeof TagsDotindexRoute
@@ -720,7 +720,6 @@ export interface FileRouteTypes {
     | '/places'
     | '/quick-edit'
     | '/re-edit'
-    | '/related-photos'
     | '/reorganize-genres'
     | '/settings'
     | '/shared-likes'
@@ -753,6 +752,7 @@ export interface FileRouteTypes {
     | '/photo-sets/'
     | '/printing/'
     | '/prompts/'
+    | '/related-photos/'
     | '/settings/'
     | '/tag-data/'
     | '/tags/'
@@ -797,7 +797,6 @@ export interface FileRouteTypes {
     | '/places'
     | '/quick-edit'
     | '/re-edit'
-    | '/related-photos'
     | '/reorganize-genres'
     | '/shared-likes'
     | '/site-spotlight'
@@ -827,6 +826,7 @@ export interface FileRouteTypes {
     | '/photo-sets'
     | '/printing'
     | '/prompts'
+    | '/related-photos'
     | '/settings'
     | '/tag-data'
     | '/tags'
@@ -871,7 +871,6 @@ export interface FileRouteTypes {
     | '/places'
     | '/quick-edit'
     | '/re-edit'
-    | '/related-photos'
     | '/reorganize-genres'
     | '/settings'
     | '/shared-likes'
@@ -904,6 +903,7 @@ export interface FileRouteTypes {
     | '/photo-sets/'
     | '/printing/'
     | '/prompts/'
+    | '/related-photos/'
     | '/settings/'
     | '/tag-data/'
     | '/tags/'
@@ -949,7 +949,6 @@ export interface RootRouteChildren {
   PlacesRoute: typeof PlacesRoute
   QuickEditRoute: typeof QuickEditRoute
   ReEditRoute: typeof ReEditRoute
-  RelatedPhotosRoute: typeof RelatedPhotosRoute
   ReorganizeGenresRoute: typeof ReorganizeGenresRoute
   SettingsRoute: typeof SettingsRouteWithChildren
   SharedLikesRoute: typeof SharedLikesRoute
@@ -980,6 +979,7 @@ export interface RootRouteChildren {
   PhotoSetsIndexRoute: typeof PhotoSetsIndexRoute
   PrintingIndexRoute: typeof PrintingIndexRoute
   PromptsDotindexRoute: typeof PromptsDotindexRoute
+  RelatedPhotosIndexRoute: typeof RelatedPhotosIndexRoute
   TagDataDotindexRoute: typeof TagDataDotindexRoute
   TagsDotindexRoute: typeof TagsDotindexRoute
   TripLinesDotindexRoute: typeof TripLinesDotindexRoute
@@ -1177,13 +1177,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReEditRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/related-photos': {
-      id: '/related-photos'
-      path: '/related-photos'
-      fullPath: '/related-photos'
-      preLoaderRoute: typeof RelatedPhotosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/reorganize-genres': {
       id: '/reorganize-genres'
       path: '/reorganize-genres'
@@ -1364,6 +1357,13 @@ declare module '@tanstack/react-router' {
       path: '/prompts/describe-style'
       fullPath: '/prompts/describe-style'
       preLoaderRoute: typeof PromptsDotdescribeStyleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/related-photos/': {
+      id: '/related-photos/'
+      path: '/related-photos'
+      fullPath: '/related-photos/'
+      preLoaderRoute: typeof RelatedPhotosIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings/': {
@@ -1594,7 +1594,6 @@ const rootRouteChildren: RootRouteChildren = {
   PlacesRoute: PlacesRoute,
   QuickEditRoute: QuickEditRoute,
   ReEditRoute: ReEditRoute,
-  RelatedPhotosRoute: RelatedPhotosRoute,
   ReorganizeGenresRoute: ReorganizeGenresRoute,
   SettingsRoute: SettingsRouteWithChildren,
   SharedLikesRoute: SharedLikesRoute,
@@ -1625,6 +1624,7 @@ const rootRouteChildren: RootRouteChildren = {
   PhotoSetsIndexRoute: PhotoSetsIndexRoute,
   PrintingIndexRoute: PrintingIndexRoute,
   PromptsDotindexRoute: PromptsDotindexRoute,
+  RelatedPhotosIndexRoute: RelatedPhotosIndexRoute,
   TagDataDotindexRoute: TagDataDotindexRoute,
   TagsDotindexRoute: TagsDotindexRoute,
   TripLinesDotindexRoute: TripLinesDotindexRoute,

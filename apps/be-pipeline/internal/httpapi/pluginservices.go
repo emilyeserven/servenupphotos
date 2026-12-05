@@ -54,6 +54,29 @@ func (p pluginData) List(ctx context.Context, folder string) ([]json.RawMessage,
 	return entries, pluginFailure(err)
 }
 
+// SaveAll saves each of entries as the plugin's file named by its key in
+// folder, one of its own data kinds, in one step, leaving out the ones that
+// already have that content (github.SaveEntries).
+func (p pluginData) SaveAll(ctx context.Context, folder string, entries map[string]any) (any, error) {
+	kind, cfg, err := p.kind(folder, "Couldn't save the files.")
+	if err != nil {
+		return nil, err
+	}
+	result, err := p.gh.SaveEntries(ctx, cfg, kind, entries)
+	return result, pluginFailure(err)
+}
+
+// Photos is every readable photo file as the next Commit will have them
+// (github.PhotoFiles).
+func (p pluginData) Photos(ctx context.Context) ([]json.RawMessage, error) {
+	cfg, err := p.store.GitHub()
+	if err != nil {
+		return nil, pluginFailure(settingsFailed(err))
+	}
+	photos, err := p.gh.PhotoFiles(ctx, cfg)
+	return photos, pluginFailure(err)
+}
+
 // kind is the plugin's data kind kept in folder and the GitHub settings to
 // change it with, or the failure to answer with: failed when folder isn't
 // one of the plugin's own kinds.

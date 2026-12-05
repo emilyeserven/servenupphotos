@@ -1,7 +1,10 @@
 import { GalleryVerticalEndIcon } from "lucide-react";
-import type { ReactNode } from "react";
-import { PhotoThumbnail } from "#components/photo-thumbnail";
-import { showablePhoto } from "#utils/shown-photo";
+import { type ReactNode, useEffect } from "react";
+import { relatedTo } from "#utils/related-photos";
+import { PhotoThumbnail } from "@servenup/portfolio/src/components/photo-thumbnail";
+import { showablePhoto } from "@servenup/portfolio/src/utils/shown-photo";
+import type { PropsOf } from "@servenup/portfolio/src/utils/slot-props";
+import { isForSomethingElse } from "@servenup/portfolio/src/utils/use-arrow-keys";
 import { Button } from "@servenup/shared/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@servenup/shared/components/ui/tooltip";
 import { type Photo, type PhotoImage } from "@servenup/shared/utils/photos";
@@ -15,8 +18,24 @@ type ImagePhoto = Photo & { image: PhotoImage };
 const drawerOpen = storedValue("servenup-more-like-this", (stored) => stored === true);
 
 /** Opens the More like this drawer, or closes it, as the Related button and the M key do. */
-export function toggleMoreLikeThis() {
+function toggleMoreLikeThis() {
   drawerOpen.set(!drawerOpen.get());
+}
+
+/**
+ * Opens or closes the drawer on the M key while the Related button is shown (so not while the
+ * viewer's details are hidden), unless Ctrl, Alt or Cmd is held or a field is being typed in.
+ */
+function useDrawerKey() {
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.key !== "m" && event.key !== "M") || isForSomethingElse(event)) return;
+      event.preventDefault();
+      toggleMoreLikeThis();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
 }
 
 /**
@@ -26,14 +45,7 @@ export function toggleMoreLikeThis() {
  * come first, then the ones the pipeline found. It's left out for a photo without any. Clicking one
  * shows it in the viewer, and the drawer stays open for it.
  */
-export function MoreLikeThis({
-  photo,
-  onShow,
-}: {
-  photo: ImagePhoto;
-  /** Shows one of the related photos in the viewer; without it, there's no drawer. */
-  onShow?: (photo: ImagePhoto) => void;
-}) {
+export function MoreLikeThis({ photo, onShow }: PropsOf<"photo-viewer.drawer">) {
   const open = drawerOpen.use();
   const related = drawerPhotos(photo, onShow);
   if (!onShow || related.length === 0) return null;
@@ -69,16 +81,15 @@ function DrawerSlide({ open, children }: { open: boolean; children: ReactNode })
  * closes it, with a "Related" tooltip. It's left out for a photo without related photos, and on a
  * page that can't show another photo.
  */
-export function RelatedButton({
-  photo,
-  onShow,
-}: {
-  photo: Photo;
-  /** How the viewer shows another photo; without it, there's no drawer and no button. */
-  onShow?: (photo: ImagePhoto) => void;
-}) {
-  const open = drawerOpen.use();
+export function RelatedButton({ photo, onShow }: PropsOf<"photo-viewer.buttons">) {
   if (drawerPhotos(photo, onShow).length === 0) return null;
+  return <ToggleButton />;
+}
+
+/** The Related button itself, highlighted while the drawer is open, which the M key presses too. */
+function ToggleButton() {
+  const open = drawerOpen.use();
+  useDrawerKey();
   return (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -160,8 +171,8 @@ interface ShownRelated {
 }
 
 /** The photos the drawer shows for photo, in order, leaving out any the viewer can't show. */
-function relatedTo(photo: Photo): ShownRelated[] {
-  return photo.related
+function shownRelated(photo: Photo): ShownRelated[] {
+  return relatedTo(photo.id)
     .flatMap(({ id, note }) => {
       const shown = showablePhoto(id);
       return shown ? [{ photo: shown, note }] : [];
@@ -171,5 +182,5 @@ function relatedTo(photo: Photo): ShownRelated[] {
 
 /** The photos the drawer shows, or none when the page can't show another photo. */
 function drawerPhotos(photo: Photo, onShow: unknown): ShownRelated[] {
-  return onShow ? relatedTo(photo) : [];
+  return onShow ? shownRelated(photo) : [];
 }

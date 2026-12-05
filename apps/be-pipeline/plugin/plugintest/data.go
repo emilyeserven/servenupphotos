@@ -7,8 +7,9 @@ import (
 	"encoding/json"
 )
 
-// Data stands in for plugin.Data: it keeps what the last Save or Delete was
-// given, and List answers Files. Saves and deletes always answer as changed.
+// Data stands in for plugin.Data: it keeps what the last Save, SaveAll or
+// Delete was given, List answers Files and Photos answers PhotoFiles. Saves
+// and deletes always answer as changed.
 type Data struct {
 	// Files are what List answers: the kind's other files, as the next Commit
 	// would have them.
@@ -19,6 +20,12 @@ type Data struct {
 	Entry any
 	// Deleted is whether Delete was called.
 	Deleted bool
+	// PhotoFiles are what Photos answers: the photo files, as the next
+	// Commit would have them.
+	PhotoFiles []json.RawMessage
+	// Saved is what the last SaveAll was given, by file ID, or nil when it
+	// wasn't called.
+	Saved map[string]any
 }
 
 // List answers Files, whatever the folder.
@@ -36,4 +43,15 @@ func (d *Data) Save(_ context.Context, folder, id string, entry any) (any, error
 func (d *Data) Delete(_ context.Context, folder, id string) (any, error) {
 	d.Folder, d.ID, d.Deleted = folder, id, true
 	return map[string]bool{"changed": true}, nil
+}
+
+// SaveAll keeps folder and entries, and answers how many were saved.
+func (d *Data) SaveAll(_ context.Context, folder string, entries map[string]any) (any, error) {
+	d.Folder, d.Saved = folder, entries
+	return map[string]int{"saved": len(entries)}, nil
+}
+
+// Photos answers PhotoFiles.
+func (d *Data) Photos(context.Context) ([]json.RawMessage, error) {
+	return d.PhotoFiles, nil
 }

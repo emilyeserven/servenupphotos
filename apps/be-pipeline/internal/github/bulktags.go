@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
 // maxBulkTagPhotos is the most photos Bulk Tagging picks, and tags, at a time.
@@ -92,14 +93,7 @@ func readBulkPhoto(f photoFile) bulkPhoto {
 }
 
 // firstText is the first of values that has text, trimmed, or "".
-func firstText(values ...*string) string {
-	for _, v := range values {
-		if v != nil && strings.TrimSpace(*v) != "" {
-			return strings.TrimSpace(*v)
-		}
-	}
-	return ""
-}
+var firstText = plugin.FirstText
 
 // relation is how alike two photos are, and in what, as Bulk Tagging ranks them.
 type relation struct {

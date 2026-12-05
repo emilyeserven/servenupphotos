@@ -43,6 +43,11 @@ export interface SlotProps {
     /** The camera or lens as the photos name it, such as "Fujifilm X-T5". */
     name: string;
   };
+  /** In the Photo page's Posts & related section, under the social media posts. */
+  "photo-page.sharing": {
+    /** The photo's JSON as last saved. */
+    saved: Record<string, unknown>;
+  };
   /** One photo on the Planned Posts page, under Mark as Scheduled. */
   "instagram-planned.photo": {
     planned: PlannedPhoto;

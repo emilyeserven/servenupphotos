@@ -49,7 +49,7 @@ const SECTIONS: Record<PhotoSection, SectionInfo> = {
   image: { label: "Image", icon: ImageIcon, fields: [] },
   original: { label: "Original", icon: SquareSplitHorizontalIcon, fields: [] },
   camera: { label: "Camera & lens", icon: CameraIcon, fields: ["overrides"] },
-  sharing: { label: "Posts & related", icon: Share2Icon, fields: ["socialPosts", "pickedSimilar"] },
+  sharing: { label: "Posts & related", icon: Share2Icon, fields: ["socialPosts"] },
   json: { label: "JSON", icon: BracesIcon, fields: [] },
 };
 
