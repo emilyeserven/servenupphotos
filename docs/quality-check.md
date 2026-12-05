@@ -39,6 +39,8 @@ The prompt asks for only the photos to flag:
 
 `reEdit` becomes the re-edit reason and `note` the photographer note, after `Quality Check (pixelation): `. An answer that leaves either out gets one made from `pixelate`, such as "Pixelate face". A photo the answer names that the prompt didn't ask about (such as a photo that isn't a draft) is flagged too, names that aren't any photo's are listed as skipped, and a photo named twice is flagged once. The answer is read in the browser (`readPixelationAnswer` in `utils/pixelation-prompt.ts`); nothing is sent to the backend.
 
+With the [Hermes](hermes.md) plugin on, **Send to Hermes** sits above the answer box and sends the pixelation prompt the copy button would copy, in a "Quality check" session, putting the reply in the box to review.
+
 Each flagged photo links to **Pixelate faces**: the Photo page's Image section (`/exif?edit=<path>&section=image`), where the [face pixelation](face-pixelation.md) card hides faces and plates alike, since a box can go anywhere.
 
 ## Places

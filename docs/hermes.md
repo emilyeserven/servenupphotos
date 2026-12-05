@@ -4,7 +4,7 @@ The Hermes plugin (`plugins/hermes`) sends the pipeline's LLM prompts to [Hermes
 
 ## Where it shows
 
-**Send to Hermes** sits above the answer box on the pages that hand their prompt to the box (`PasteAnswer`'s `send`, through the `paste-answer.send` slot): Bulk tagging, Alt text, Album suggestions, Genre suggestions, Tag library (and its Small tags page's Ask an LLM card), Tag pruning and Tag descriptions (whether it's describing, rewriting or judging). The other prompt pages still copy and paste; giving one Send to Hermes is a matter of passing its prompt to its `PasteAnswer`, as those do. With the plugin off, every page keeps its copy button and answer box as they were.
+**Send to Hermes** sits above the answer box on the pages that hand their prompt to the box (`PasteAnswer`'s `send`, through the `paste-answer.send` slot): Bulk tagging, Alt text, Album suggestions, Genre suggestions, Bulk places, Quality check's license plates and faces check, Tag library (and its Small tags page's Ask an LLM card), Tag pruning and Tag descriptions (whether it's describing, rewriting or judging). The other prompt pages still copy and paste; giving one Send to Hermes is a matter of passing its prompt to its `PasteAnswer`, as those do. With the plugin off, every page keeps its copy button and answer box as they were.
 
 Beside the button:
 
