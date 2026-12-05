@@ -25,7 +25,7 @@ function CustomLensCard({ value, onChange, lenses, description, disabled }: Cust
       <CardHeader>
         <CardTitle>Lens</CardTitle>
         <CardDescription>
-          {description} <MetadataGroupsNote />
+          {description} <CustomLensesNote />
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -36,13 +36,13 @@ function CustomLensCard({ value, onChange, lenses, description, disabled }: Cust
 }
 
 /** Where the custom lenses to pick from are listed, with a link there. */
-export function MetadataGroupsNote() {
+export function CustomLensesNote() {
   return (
     <>
-      <Link to="/metadata-groups" className="text-foreground underline underline-offset-4">
-        Metadata Groups
+      <Link to="/custom-lenses" className="text-foreground underline underline-offset-4">
+        Custom Lenses
       </Link>{" "}
-      lists the custom lenses to pick from, on its Lenses tab.
+      lists the custom lenses to pick from.
     </>
   );
 }

@@ -4,19 +4,19 @@ import (
 	"testing"
 )
 
-// TestCommitCombinedCatchesUp has main add an empty CAMERAS.json, a photo and
+// TestCommitCombinedCatchesUp has main add an empty CAMERAOVERRIDES.json, a photo and
 // a code file after the pull request added a camera, which would conflict
-// with the pull request's CAMERAS.json, and change a photo the pull request
+// with the pull request's CAMERAOVERRIDES.json, and change a photo the pull request
 // changed too. Commit merges main in instead, with the pull request's photo
 // and the combined lists rebuilt from both.
 func TestCommitCombinedCatchesUp(t *testing.T) {
 	f, c := newFakeGitHub(t)
 	f.openPull(prBranch, map[string]string{
-		dataRoot + "/photos/a.json":         `{"title":"A"}`,
-		dataRoot + "/photos/ALLPHOTOS.json": "[\n  {\n    \"title\": \"A\"\n  }\n]\n",
-		dataRoot + "/cameras/x-t5.json":     `{"id":"x-t5"}`,
-		dataRoot + "/cameras/CAMERAS.json":  "[\n  {\n    \"id\": \"x-t5\"\n  }\n]\n",
-		dataRoot + "/photos/old.json":       `{"title":"Old"}`,
+		dataRoot + "/photos/a.json":                         `{"title":"A"}`,
+		dataRoot + "/photos/ALLPHOTOS.json":                 "[\n  {\n    \"title\": \"A\"\n  }\n]\n",
+		dataRoot + "/camera-overrides/x-t5.json":            `{"id":"x-t5"}`,
+		dataRoot + "/camera-overrides/CAMERAOVERRIDES.json": "[\n  {\n    \"id\": \"x-t5\"\n  }\n]\n",
+		dataRoot + "/photos/old.json":                       `{"title":"Old"}`,
 	})
 	f.moveMain(with(emptyLists, map[string]string{
 		"README.md":                         "new code",
@@ -32,13 +32,13 @@ func TestCommitCombinedCatchesUp(t *testing.T) {
 		t.Errorf("commit's second parent = %q, want main's head %q", commit.merges, f.head("main"))
 	}
 	want := map[string]string{
-		"README.md":                         "new code",
-		dataRoot + "/photos/a.json":         `{"title":"A"}`,
-		dataRoot + "/photos/m.json":         `{"title":"M"}`,
-		dataRoot + "/photos/old.json":       `{"title":"Old"}`,
-		dataRoot + "/photos/ALLPHOTOS.json": "[\n  {\n    \"title\": \"A\"\n  },\n  {\n    \"title\": \"M\"\n  },\n  {\n    \"title\": \"Old\"\n  }\n]\n",
-		dataRoot + "/cameras/x-t5.json":     `{"id":"x-t5"}`,
-		dataRoot + "/cameras/CAMERAS.json":  "[\n  {\n    \"id\": \"x-t5\"\n  }\n]\n",
+		"README.md":                                         "new code",
+		dataRoot + "/photos/a.json":                         `{"title":"A"}`,
+		dataRoot + "/photos/m.json":                         `{"title":"M"}`,
+		dataRoot + "/photos/old.json":                       `{"title":"Old"}`,
+		dataRoot + "/photos/ALLPHOTOS.json":                 "[\n  {\n    \"title\": \"A\"\n  },\n  {\n    \"title\": \"M\"\n  },\n  {\n    \"title\": \"Old\"\n  }\n]\n",
+		dataRoot + "/camera-overrides/x-t5.json":            `{"id":"x-t5"}`,
+		dataRoot + "/camera-overrides/CAMERAOVERRIDES.json": "[\n  {\n    \"id\": \"x-t5\"\n  }\n]\n",
 	}
 	for p, content := range want {
 		if have, _ := f.file(prBranch, p); have != content {

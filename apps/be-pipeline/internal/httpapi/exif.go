@@ -14,17 +14,18 @@ import (
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 )
 
-// overridesTimeout bounds reading the camera overrides for a photo's EXIF,
+// overridesTimeout bounds reading the field rules for a photo's EXIF,
 // which reads GitHub only the first time after the pipeline starts.
 const overridesTimeout = 30 * time.Second
 
-// overridesFunc returns the camera overrides and location names a photo's
+// overridesFunc returns the field rules and location names a photo's
 // sanitized EXIF gets, or none when they can't be read. A nil overridesFunc
 // gives none.
 type overridesFunc func(ctx context.Context) github.ExifOverrides
 
-// cameraOverrides reads the camera overrides and location names as the next
-// Commit will have them, from the repository in Settings. Without one set up, or when GitHub
+// cameraOverrides reads the switched-on plugins' field rules (such as Camera
+// Overrides') and the location names as the next Commit will have them, from
+// the repository in Settings. Without one set up, or when GitHub
 // can't be read, a photo keeps its EXIF values.
 func cameraOverrides(store *settings.Store, gh *github.Client) overridesFunc {
 	if store == nil || gh == nil {
@@ -37,9 +38,9 @@ func cameraOverrides(store *settings.Store, gh *github.Client) overridesFunc {
 		}
 		ctx, cancel := context.WithTimeout(ctx, overridesTimeout)
 		defer cancel()
-		overrides, err := gh.ExifOverrides(ctx, cfg)
+		overrides, err := gh.ExifOverrides(ctx, cfg, pluginOn(store))
 		if err != nil {
-			slog.Warn("camera overrides and location names not applied", "err", err)
+			slog.Warn("field rules and location names not applied", "err", err)
 		}
 		return overrides
 	}
@@ -64,7 +65,7 @@ type exifResponse struct {
 
 // handleExif reads the JPEG in the "photo" field of a multipart form and
 // responds with its EXIF metadata and color summary, its sanitized EXIF with
-// the camera overrides for its camera and the location names made over it.
+// the switched-on plugins' field rules and the location names made over it.
 func handleExif(extractor exif.Extractor, overrides overridesFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		photo, ok := receivePhoto(w, r)

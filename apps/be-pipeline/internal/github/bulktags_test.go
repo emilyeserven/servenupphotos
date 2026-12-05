@@ -14,16 +14,17 @@ func bulkTagRepo(t *testing.T, photos map[string]string) (*fakeGitHub, *Client) 
 	t.Helper()
 	f, c := newFakeGitHub(t)
 	files := map[string]string{
-		photosDir + "ALLPHOTOS.json":           "[]\n",
-		dataRoot + "/tags/temple.json":         `{"id":"temple","name":"temple","description":""}`,
-		dataRoot + "/tags/lanterns.json":       `{"id":"lanterns","name":"lanterns","description":""}`,
-		dataRoot + "/genres/street.json":       `{"id":"street","name":"Street","description":""}`,
-		dataRoot + "/metainfo/wide-angle.json": `{"id":"wide-angle","name":"Wide angle","field":"focalLength","values":[]}`,
+		photosDir + "ALLPHOTOS.json":                  "[]\n",
+		dataRoot + "/tags/temple.json":                `{"id":"temple","name":"temple","description":""}`,
+		dataRoot + "/tags/lanterns.json":              `{"id":"lanterns","name":"lanterns","description":""}`,
+		dataRoot + "/genres/street.json":              `{"id":"street","name":"Street","description":""}`,
+		dataRoot + "/metadata-groups/wide-angle.json": `{"id":"wide-angle","name":"Wide angle","field":"focalLength","values":[]}`,
 	}
 	for name, content := range photos {
 		files[photosDir+name] = content
 	}
 	f.openPull(prBranch, files)
+	c.PluginOn = allOn
 	return f, c
 }
 

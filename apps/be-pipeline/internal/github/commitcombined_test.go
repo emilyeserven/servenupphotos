@@ -21,29 +21,28 @@ var pullGH = settings.GitHub{Repo: "owner/repo", Token: token}
 
 // emptyLists are the combined lists of a data folder with nothing in it.
 var emptyLists = map[string]string{
-	dataRoot + "/photos/ALLPHOTOS.json":            "[]\n",
-	dataRoot + "/albums/ALLALBUMS.json":            "[]\n",
-	dataRoot + "/tags/ALLTAGS.json":                "[]\n",
-	dataRoot + "/genres/ALLGENRES.json":            "[]\n",
-	dataRoot + "/places/PLACES.json":               "[]\n",
-	dataRoot + "/localizations/LOCALIZATIONS.json": "[]\n",
-	dataRoot + "/metainfo/METAINFO.json":           "[]\n",
-	dataRoot + "/cameras/CAMERAS.json":             "[]\n",
-	dataRoot + "/lensoverrides/LENSOVERRIDES.json": "[]\n",
-	dataRoot + "/lenses/LENSES.json":               "[]\n",
-	dataRoot + "/captions/CAPTIONS.json":           "[]\n",
-	dataRoot + "/timeline/TIMELINE.json":           "[]\n",
-	dataRoot + "/likes/LIKES.json":                 "[]\n",
-	dataRoot + "/triplines/TRIPLINES.json":         "[]\n",
-	dataRoot + "/triplines/TRIPLINES.geo.json":     emptyTripLinesMap,
-	dataRoot + "/triplines/TRIPPAGES.json":         "[]\n",
-	dataRoot + "/gear-photos/GEARPHOTOS.json":      "[]\n",
-	dataRoot + "/raw-vs-edited/RAWVSEDITED.json":   "[]\n",
-	dataRoot + "/notstored/NOTSTORED.json":         "[]\n",
-	dataRoot + "/books/BOOKS.json":                 "[]\n",
-	dataRoot + "/books-layouts/BOOKSLAYOUTS.json":  "[]\n",
-	dataRoot + "/bio/ALLBIO.json":                  "[]\n",
-	dataRoot + "/plugins/PLUGINS.json":             "[]\n",
+	dataRoot + "/photos/ALLPHOTOS.json":                 "[]\n",
+	dataRoot + "/albums/ALLALBUMS.json":                 "[]\n",
+	dataRoot + "/tags/ALLTAGS.json":                     "[]\n",
+	dataRoot + "/genres/ALLGENRES.json":                 "[]\n",
+	dataRoot + "/places/PLACES.json":                    "[]\n",
+	dataRoot + "/localizations/LOCALIZATIONS.json":      "[]\n",
+	dataRoot + "/metadata-groups/METADATAGROUPS.json":   "[]\n",
+	dataRoot + "/camera-overrides/CAMERAOVERRIDES.json": "[]\n",
+	dataRoot + "/lenses/LENSES.json":                    "[]\n",
+	dataRoot + "/captions/CAPTIONS.json":                "[]\n",
+	dataRoot + "/timeline/TIMELINE.json":                "[]\n",
+	dataRoot + "/likes/LIKES.json":                      "[]\n",
+	dataRoot + "/triplines/TRIPLINES.json":              "[]\n",
+	dataRoot + "/triplines/TRIPLINES.geo.json":          emptyTripLinesMap,
+	dataRoot + "/triplines/TRIPPAGES.json":              "[]\n",
+	dataRoot + "/gear-photos/GEARPHOTOS.json":           "[]\n",
+	dataRoot + "/raw-vs-edited/RAWVSEDITED.json":        "[]\n",
+	dataRoot + "/notstored/NOTSTORED.json":              "[]\n",
+	dataRoot + "/books/BOOKS.json":                      "[]\n",
+	dataRoot + "/books-layouts/BOOKSLAYOUTS.json":       "[]\n",
+	dataRoot + "/bio/ALLBIO.json":                       "[]\n",
+	dataRoot + "/plugins/PLUGINS.json":                  "[]\n",
 }
 
 // with is files with more over them.
@@ -85,34 +84,33 @@ func TestCommitCombined(t *testing.T) {
 	// timeline, likes, triplines, gear-photos, raw-vs-edited, notstored, books, books-layouts, sets, plugins and bio folders
 	// aren't there, so their combined files are made empty.
 	want := map[string]string{
-		dataRoot + "/photos/ALLPHOTOS.json":            wantPhotos,
-		dataRoot + "/tags/ALLTAGS.json":                "[]\n",
-		dataRoot + "/genres/ALLGENRES.json":            "[]\n",
-		dataRoot + "/places/PLACES.json":               "[]\n",
-		dataRoot + "/localizations/LOCALIZATIONS.json": "[]\n",
-		dataRoot + "/metainfo/METAINFO.json":           "[]\n",
-		dataRoot + "/cameras/CAMERAS.json":             "[]\n",
-		dataRoot + "/lensoverrides/LENSOVERRIDES.json": "[]\n",
-		dataRoot + "/lenses/LENSES.json":               "[]\n",
-		dataRoot + "/captions/CAPTIONS.json":           "[]\n",
-		dataRoot + "/timeline/TIMELINE.json":           "[]\n",
-		dataRoot + "/likes/LIKES.json":                 "[]\n",
-		dataRoot + "/triplines/TRIPLINES.json":         "[]\n",
-		dataRoot + "/triplines/TRIPLINES.geo.json":     emptyTripLinesMap,
-		dataRoot + "/triplines/TRIPPAGES.json":         "[]\n",
-		dataRoot + "/gear-photos/GEARPHOTOS.json":      "[]\n",
-		dataRoot + "/raw-vs-edited/RAWVSEDITED.json":   "[]\n",
-		dataRoot + "/notstored/NOTSTORED.json":         "[]\n",
-		dataRoot + "/books/BOOKS.json":                 "[]\n",
-		dataRoot + "/books-layouts/BOOKSLAYOUTS.json":  "[]\n",
-		dataRoot + "/bio/ALLBIO.json":                  "[]\n",
-		dataRoot + "/plugins/PLUGINS.json":             "[]\n",
+		dataRoot + "/photos/ALLPHOTOS.json":                 wantPhotos,
+		dataRoot + "/tags/ALLTAGS.json":                     "[]\n",
+		dataRoot + "/genres/ALLGENRES.json":                 "[]\n",
+		dataRoot + "/places/PLACES.json":                    "[]\n",
+		dataRoot + "/localizations/LOCALIZATIONS.json":      "[]\n",
+		dataRoot + "/metadata-groups/METADATAGROUPS.json":   "[]\n",
+		dataRoot + "/camera-overrides/CAMERAOVERRIDES.json": "[]\n",
+		dataRoot + "/lenses/LENSES.json":                    "[]\n",
+		dataRoot + "/captions/CAPTIONS.json":                "[]\n",
+		dataRoot + "/timeline/TIMELINE.json":                "[]\n",
+		dataRoot + "/likes/LIKES.json":                      "[]\n",
+		dataRoot + "/triplines/TRIPLINES.json":              "[]\n",
+		dataRoot + "/triplines/TRIPLINES.geo.json":          emptyTripLinesMap,
+		dataRoot + "/triplines/TRIPPAGES.json":              "[]\n",
+		dataRoot + "/gear-photos/GEARPHOTOS.json":           "[]\n",
+		dataRoot + "/raw-vs-edited/RAWVSEDITED.json":        "[]\n",
+		dataRoot + "/notstored/NOTSTORED.json":              "[]\n",
+		dataRoot + "/books/BOOKS.json":                      "[]\n",
+		dataRoot + "/books-layouts/BOOKSLAYOUTS.json":       "[]\n",
+		dataRoot + "/bio/ALLBIO.json":                       "[]\n",
+		dataRoot + "/plugins/PLUGINS.json":                  "[]\n",
 	}
 	if tree := f.committedTree(); !maps.Equal(tree, want) {
 		t.Errorf("committed %q, want %q", tree, want)
 	}
-	if !got.Changed || got.CommitSHA != "commit-1" || len(got.Files) != 22 || got.NewPullRequest {
-		t.Errorf("CommitCombined() = %+v, want commit-1 with twenty-two files", got)
+	if !got.Changed || got.CommitSHA != "commit-1" || len(got.Files) != 21 || got.NewPullRequest {
+		t.Errorf("CommitCombined() = %+v, want commit-1 with twenty-one files", got)
 	}
 	if got.Counts["photos"] != 2 || got.Counts["albums"] != 1 || got.Counts["tags"] != 0 {
 		t.Errorf("counts = %v, want 2 photos, 1 album, 0 tags", got.Counts)

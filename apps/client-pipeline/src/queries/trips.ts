@@ -1,6 +1,5 @@
 import { mutationOptions } from "@tanstack/react-query";
-import { overrideId } from "#queries/cameras";
-import { settingMutations } from "#queries/data-files";
+import { newEntryId, settingMutations } from "#queries/data-files";
 import type { CombinedData } from "#queries/photos";
 import { post } from "#queries/request";
 import type { PendingSave } from "#queries/scan-changes";
@@ -145,7 +144,7 @@ export function legacyTripIds(data: CombinedData): Set<string> {
 
 /** The ID a new Trip gets, such as `japan-2026-09-22`. */
 export function tripId(name: string, start: string): string {
-  return overrideId(`${name} ${start}`);
+  return newEntryId(`${name} ${start}`);
 }
 
 /** Another Trip that covers any day from start to end, which saving would clash with. */

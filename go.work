@@ -6,11 +6,13 @@ use (
 	./apps/be-pipeline
 	./plugins/bio/be-pipeline
 	./plugins/books/be-pipeline
+	./plugins/camera-overrides/be-pipeline
 	./plugins/gear-photos/be-pipeline
 	./plugins/graph/be-pipeline
 	./plugins/hermes/be-pipeline
 	./plugins/likes/be-pipeline
 	./plugins/lucky/be-pipeline
+	./plugins/metadata-groups/be-pipeline
 	./plugins/photo-sets/be-pipeline
 	./plugins/lightroom-albums/be-pipeline
 	./plugins/post-to-instagram/be-pipeline

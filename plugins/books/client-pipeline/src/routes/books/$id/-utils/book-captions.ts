@@ -12,7 +12,7 @@ import {
   slotCaption,
   templateCaption,
 } from "@servenup/books-shared/src/utils/photo-book-slot-caption";
-import { allOverrides } from "@servenup/client-pipeline/src/queries/cameras";
+import { useFieldRules } from "@servenup/client-pipeline/src/hooks/use-field-rules";
 import { captionTemplates } from "@servenup/client-pipeline/src/queries/captions";
 import { customLenses } from "@servenup/client-pipeline/src/queries/lenses";
 import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
@@ -20,7 +20,7 @@ import {
   useChangedPhotoFiles,
   useCombinedData,
 } from "@servenup/client-pipeline/src/stores/combined-data";
-import { overrideChanges } from "@servenup/client-pipeline/src/utils/camera-overrides";
+import { overrideChanges } from "@servenup/client-pipeline/src/utils/field-rules";
 import { PHOTO_BOOK_PLATFORM } from "@servenup/client-pipeline/src/utils/social-posts";
 import { currentData } from "@servenup/client-pipeline/src/utils/social-schedule";
 import { defaultCaptionTemplate } from "@servenup/shared/utils/caption-place-form";
@@ -42,19 +42,17 @@ export function useBookTemplate(book: PhotoBook | undefined) {
 
 /**
  * A photo's fields as its caption fills them in: its data with the changes not committed yet and
- * the camera and lens overrides and custom lens made over it, even ones not applied to the photo
+ * the switched-on plugins' field rules (such as Camera Overrides') and custom lens made over it, even ones not applied to the photo
  * file yet.
  */
 export function usePhotoFields() {
   const { data } = useCombinedData();
   const changed = useChangedPhotoFiles();
-  const settings = useMemo(
-    () => ({ overrides: allOverrides(data), lenses: customLenses(data) }),
-    [data],
-  );
+  const rules = useFieldRules();
+  const lenses = useMemo(() => customLenses(data), [data]);
   return (photo: SocialPhoto): Record<string, unknown> => {
     const saved = (currentData(photo, changed) ?? {}) as Record<string, unknown>;
-    return { ...saved, ...overrideChanges(settings.overrides, settings.lenses, saved) };
+    return { ...saved, ...overrideChanges(rules, lenses, saved) };
   };
 }
 

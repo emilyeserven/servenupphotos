@@ -2,10 +2,9 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { PasteAnswer, type PromptToSend } from "#components/paste-answer";
 import { TagLibraryReview } from "#components/tag-library/tag-library-review";
 import { usePastedAnswer } from "#hooks/use-pasted-answer";
-import { metaGroups } from "#queries/metainfo";
+import { useTakenNames } from "#hooks/use-taken-names";
 import { organizeQuery } from "#queries/organize";
 import { previewTagLibraryMutation } from "#queries/tag-library";
-import { useCombinedData } from "#stores/combined-data";
 import { filteredNames } from "#utils/tag-prompt";
 
 /**
@@ -14,9 +13,8 @@ import { filteredNames } from "#utils/tag-prompt";
  */
 export function useFilteredNames() {
   const organize = useQuery(organizeQuery);
-  const combined = useCombinedData();
-  const filtered = () =>
-    organize.data ? filteredNames({ ...organize.data, metaGroups: metaGroups(combined.data) }) : [];
+  const taken = useTakenNames();
+  const filtered = () => (organize.data ? filteredNames({ ...organize.data, taken }) : []);
   return { ready: organize.data !== undefined, filtered };
 }
 

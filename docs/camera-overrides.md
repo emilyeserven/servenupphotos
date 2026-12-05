@@ -1,10 +1,18 @@
 # Camera Overrides
 
-`/camera-overrides`, under **Configuration › Gear** in the sidebar, sets what to write instead of a camera's or a lens's EXIF values, such as `"Fujifilm X-T5"` for a camera whose EXIF says `"X-T5"`, `"Fujinon XF 35mm F2 R WR"` for the lens `"XF35mmF2 R WR"` on any camera, or a lens's real name for an adapted manual lens whose EXIF only says `"21.0 mm"`. Rules are per camera (the **Cameras** tab) or per lens (the **Lenses** tab, see [Lens overrides](#lens-overrides)) and can set any field read from EXIF: `camera`, `lens`, `focalLength`, `aperture`, `manualAperture` (**Manual/unknown aperture**, yes or no), `exposure`, `iso`, `gpsPosition`, `createDate`, `country` and `city`. A photo's [custom lens](custom-lenses.md) is applied after them.
+The Camera Overrides plugin (`plugins/camera-overrides`, see [Plugin architecture](plugin-architecture.md)) adds `/camera-overrides`, **Camera Overrides** under **Configuration** in the sidebar, which sets what to write instead of a camera's or a lens's EXIF values, such as `"Fujifilm X-T5"` for a camera whose EXIF says `"X-T5"`, `"Fujinon XF 35mm F2 R WR"` for the lens `"XF35mmF2 R WR"` on any camera, or a lens's real name for an adapted manual lens whose EXIF only says `"21.0 mm"`. Rules are per camera (the **Cameras** tab) or per lens (the **Lenses** tab, see [Lens overrides](#lens-overrides)) and can set any field read from EXIF: `camera`, `lens`, `focalLength`, `aperture`, `manualAperture` (**Manual/unknown aperture**, yes or no), `exposure`, `iso`, `gpsPosition`, `createDate`, `country` and `city`. A photo's [custom lens](custom-lenses.md) is applied after them.
+
+## The plugin
+
+The page and its save routes are the plugin's: its pipeline part in `plugins/camera-overrides/client-pipeline` (the page in `src/routes/camera-overrides/`, a sidebar entry in the `sidebar.configuration` slot and a link on the Photo page's Lens and overrides card in `photo-page.overrides`), and its Go part in `plugins/camera-overrides/be-pipeline`. The host applies the overrides through the plugin's [field rules](plugin-architecture.md#how-plugins-load) (`FieldRules` in Go, `fieldRules` in its manifest), so `exifOriginals`, the Update Data card and the Photo page card stay the host's, shared with custom lenses. It's on until it's switched off in Settings → Plugins.
+
+While it's off, the files stay where they are, the page is Not found and its sidebar entry is gone, new photos keep their EXIF values, and the fields the overrides already changed in saved photos keep their value, even through Update Data's **Overrides and custom lenses** and the Photo page's **Apply overrides**, so switching it off rewrites no photo.
+
+> **Frontend analogy:** the host owns the photo state and the plugin only registers a derived-value function with it, like a feature module adding a selector to a shared store. Unregister it and the state stays as it was last derived.
 
 ## The file
 
-Each camera's rules are one file, `cameras/<id>.json`, and **Commit** combines them into `cameras/CAMERAS.json` the way it combines metadata groups into `METAINFO.json`. Saving or removing one is a [change waiting for Commit](pending-changes.md), counted by the sync button as a camera override.
+Each camera's rules are one file, `camera-overrides/<id>.json`, and **Commit** combines them into `camera-overrides/CAMERAOVERRIDES.json` the way it combines metadata groups into `METADATAGROUPS.json`. Saving or removing one (`PUT` or `DELETE /api/camera-overrides/cameras/<id>`) is a [change waiting for Commit](pending-changes.md), counted by the sync button as a camera override. A save for a camera another override is already for is refused with a 409. The folder was `cameras/` (`CAMERAS.json`) before the plugin.
 
 ```json
 {
@@ -28,7 +36,7 @@ Each camera's rules are one file, `cameras/<id>.json`, and **Commit** combines t
 
 ## Lens overrides
 
-A lens override is the same thing for one lens, whatever camera took the photo: each is one file, `lensoverrides/<id>.json`, combined by **Commit** into `lensoverrides/LENSOVERRIDES.json` and counted by the sync button as a lens override. Saving or removing one is `PUT /api/lensoverrides/<id>` → `PUT /lensoverrides/{id}` and `DELETE /api/lensoverrides/<id>` → `DELETE /lensoverrides/{id}`.
+A lens override is the same thing for one lens, whatever camera took the photo: each is one file, `camera-overrides-lenses/<id>.json` (`lensoverrides/` before the plugin), combined by **Commit** into `camera-overrides-lenses/CAMERAOVERRIDESLENSES.json` and counted by the sync button as a lens override. Saving or removing one is `PUT /api/camera-overrides/lenses/<id>` and `DELETE /api/camera-overrides/lenses/<id>`.
 
 ```json
 {
@@ -57,8 +65,8 @@ A photo whose fields an override changed keeps the EXIF values it replaced in `e
 ## Where they apply
 
 - **New photos.** Reading a photo's EXIF (`POST /exif` on the Photo page and Bulk Upload, `POST /photos/bucket/exif` in Explore Bucket) makes the overrides, as the next Commit will have them, over its sanitized EXIF, so the preview and the saved JSON already have them, followed by the [location names](places-and-localizations/localizations.md#other-names) that win over its country and city. When GitHub isn't set up or can't be read, the photo keeps its EXIF values. The full `exif` the endpoint returns is never changed.
-- **Update Data → Camera overrides** (`POST /data/camera-overrides/preview`, then `POST /data/camera-overrides`) lists, for every photo file, the fields applying the camera and lens overrides again would change, then saves them as changes waiting for Commit. Only those fields change, so the rest of each file keeps its formatting. A file without `exifOriginals` only gets it when an override changes something.
-- **The Photo page**, editing a saved photo, has a **Camera overrides** card listing what the camera and lens overrides would change in its JSON. **Apply overrides** puts those changes into the edit, and **Save changes** writes them with the rest. Picking another custom lens in the card's collapsible **Lens** section applies them too.
+- **Update Data → Overrides and custom lenses** (`POST /data/camera-overrides/preview`, then `POST /data/camera-overrides`) lists, for every photo file, the fields applying the camera and lens overrides again would change, then saves them as changes waiting for Commit. Only those fields change, so the rest of each file keeps its formatting. A file without `exifOriginals` only gets it when an override changes something.
+- **The Photo page**, editing a saved photo, has a **Lens and overrides** card listing what the camera and lens overrides would change in its JSON. **Apply overrides** puts those changes into the edit, and **Save changes** writes them with the rest. Picking another custom lens in the card's collapsible **Lens** section applies them too.
 
 Metadata groups and the portfolio's Camera and Lens filters use the values as the photo files have them, so after renaming a camera or lens here, add the new name to its [metadata groups](metadata-groups.md) (and drop the old one).
 

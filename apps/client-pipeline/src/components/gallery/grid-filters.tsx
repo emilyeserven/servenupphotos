@@ -25,6 +25,7 @@ import {
 } from "@servenup/shared/utils/color-search";
 import type { BookRef } from "@servenup/shared/utils/in-book";
 import type { Liker } from "@servenup/shared/utils/liked-by";
+import { useMetaGroups } from "@servenup/shared/utils/metadata-groups";
 import {
   FILTER_KEYS,
   type PhotoFilters,
@@ -106,6 +107,8 @@ export function useGridFilters<T extends GridFile>(all: T[], files: T[]) {
   const search = useSearch({ strict: false }) as Record<string, unknown>;
   const edits = useLocalEditsStore((s) => s.edits);
   const likers = usePhotoLikers();
+  // Filters again when the metadata groups change, as a group filter reads them.
+  useMetaGroups();
   const books = usePhotoBooks();
   const groups = useMemo(() => ({ likers, books }), [likers, books]);
   const { photos: every, paths } = useMemo(

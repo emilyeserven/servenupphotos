@@ -41,7 +41,7 @@ The new file and the removal of the others are one save, a [change waiting for C
 
 ## The file
 
-Each Trip is one file, `timeline/<id>.json`, and **Commit** combines them into `timeline/TIMELINE.json` the way it combines the metadata groups into `METAINFO.json` (`be-pipeline/internal/github/trips.go`):
+Each Trip is one file, `timeline/<id>.json`, and **Commit** combines them into `timeline/TIMELINE.json` the way it combines the metadata groups into `METADATAGROUPS.json` (`be-pipeline/internal/github/trips.go`):
 
 ```json
 {

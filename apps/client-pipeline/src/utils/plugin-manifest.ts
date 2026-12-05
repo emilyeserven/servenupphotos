@@ -3,9 +3,12 @@ import type { ComponentType } from "react";
 import type { PhotoJson } from "#components/edit-in-flight/photo-json";
 import type { SlotId } from "#constants/slots.gen";
 import type { CombinedData } from "#queries/photos";
+import type { FieldRule } from "#utils/field-rules";
 import type { PropsOf } from "#utils/slot-props";
+import type { TakenName } from "#utils/taken-names";
 import type { BookRef } from "@servenup/shared/utils/in-book";
 import type { Liker } from "@servenup/shared/utils/liked-by";
+import type { MetaGroup } from "@servenup/shared/utils/metadata-groups";
 
 /**
  * What a plugin's client-pipeline part adds to the pipeline, exported as the default of its
@@ -31,6 +34,25 @@ export interface PluginManifest {
    * when the plugin doesn't keep likes; with no plugin giving it, the Gallery shows neither.
    */
   likedBy?: (data: CombinedData | undefined) => Map<number, Liker[]>;
+  /**
+   * The fields the plugin writes over a photo's EXIF values, such as a camera's full name, from its
+   * own data files as the next Commit will have them, as its backend's `FieldRules` writes them: the
+   * Photo page shows and applies them, and photo book captions use them. Leave it out when the
+   * plugin writes none; while no plugin gives them, what earlier rules wrote stays.
+   */
+  fieldRules?: (data: CombinedData | undefined) => FieldRule;
+  /**
+   * The metadata groups the Gallery's Grid filters list, from the plugin's own data files as the
+   * next Commit will have them. Leave it out when the plugin keeps none; with no plugin giving them,
+   * the filters list no groups.
+   */
+  metaGroups?: (data: CombinedData | undefined) => MetaGroup[];
+  /**
+   * The names the plugin keeps that no new tag or album can have, such as its metadata groups', as
+   * the next Commit will have them: the tag and album prompts list them as taken, and a pasted tag
+   * with one is skipped. Leave it out when the plugin keeps none.
+   */
+  takenNames?: (data: CombinedData | undefined) => TakenName[];
   /**
    * The photo books each photo file is placed in, by the file's path, from the photo data as the
    * next Commit will have it: the Groups picker's Book filters by them. Leave it out when the plugin

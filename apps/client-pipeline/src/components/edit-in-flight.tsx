@@ -1,12 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeftIcon } from "lucide-react";
-import { CameraOverridesCard } from "#components/edit-in-flight/camera-overrides-card";
 import { DeletePhotoCard } from "#components/edit-in-flight/delete-photo-card";
 import { overridesApplied } from "#components/edit-in-flight/lens-edit";
 import { LensSection } from "#components/edit-in-flight/lens-section";
 import { useLocationPrompt } from "#components/edit-in-flight/location-prompt";
 import { MissingImageEditor } from "#components/edit-in-flight/missing-image-card";
+import { OverridesCard } from "#components/edit-in-flight/overrides-card";
 import {
   type Editable,
   type EditTarget,
@@ -251,12 +251,12 @@ function EditSteps({ editable, savedCrop }: EditStepsProps) {
   );
 }
 
-/** What the photo's camera overrides and lens change, with its custom lens and manual aperture. */
+/** What the photo's overrides and lens change, with its custom lens and manual aperture. */
 function LensCards({ edit, disabled }: { edit: Edit; disabled: boolean }) {
   const settings = useLensSettings();
   const { savedData, lensEdit, setLensEdit } = edit;
   return (
-    <CameraOverridesCard
+    <OverridesCard
       photo={withLensChoice(savedData, lensEdit)}
       settings={settings}
       applied={overridesApplied(savedData, lensEdit)}
@@ -271,7 +271,7 @@ function LensCards({ edit, disabled }: { edit: Edit; disabled: boolean }) {
         defaultOpen={hasLensChoice(savedLensChoice(savedData))}
         disabled={disabled}
       />
-    </CameraOverridesCard>
+    </OverridesCard>
   );
 }
 

@@ -4,8 +4,9 @@ import { del, put } from "#queries/request";
 import type { FileChange } from "#utils/optimistic";
 import { entryId } from "@servenup/shared/utils/entry-ids";
 
-/** A kind of setting file saved one per entry and combined by Commit: camera overrides, lens overrides, custom lenses, caption templates, Trips, viewer likes, trip lines, graph presets, gear pictures, Not Stored posts, photo books, the photo books' standard layouts, the bio, Photo Sets, unedited originals or each photo's related photos. */
+/** A kind of setting file saved one per entry and combined by Commit: metadata groups, camera overrides, lens overrides, custom lenses, caption templates, Trips, viewer likes, trip lines, graph presets, gear pictures, Not Stored posts, photo books, the photo books' standard layouts, the bio, Photo Sets, unedited originals or each photo's related photos. */
 type SettingKind =
+  | "metainfo"
   | "cameras"
   | "lensoverrides"
   | "lenses"
@@ -103,6 +104,11 @@ export function settingEntries<T>(
     const entries = fileEntries(data, kind).filter(isEntry);
     return compare ? entries.toSorted(compare) : entries;
   };
+}
+
+/** The ID a new entry named name gets, such as `x-t5` for a camera override or `7artisans-21mm` for a custom lens. */
+export function newEntryId(name: string): string {
+  return entryId(name).slice(0, 100).replace(/-+$/, "");
 }
 
 /**

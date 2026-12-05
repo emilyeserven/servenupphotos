@@ -65,6 +65,7 @@ func newGitHub(store *settings.Store, checkout string) *github.Client {
 	gh := github.New(stage)
 	gh.Local = local
 	gh.Checkout = checkout
+	gh.PluginOn = pluginOn(store)
 	return gh
 }
 
@@ -137,7 +138,6 @@ func routes(d routeDeps) http.Handler {
 	registerBucketRoutes(mux, d)
 	registerOrganizeRoutes(mux, d)
 	registerPlacesRoutes(mux, d)
-	registerMetaInfoRoutes(mux, d)
 	registerTripRoutes(mux, d)
 	registerTripLineRoutes(mux, d)
 	registerCameraRoutes(mux, d)

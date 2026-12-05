@@ -12,6 +12,7 @@ package plugin
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"log/slog"
 	"net/http"
@@ -51,6 +52,19 @@ type Plugin struct {
 	// DataKinds are the kinds of photo data file the plugin keeps, which
 	// Commit combines like the host's own (see DataKind). May be nil.
 	DataKinds []DataKind
+	// FieldRules writes over the EXIF values of the photos' fields, such as a
+	// camera's full name, from the plugin's own data files: on new photos as
+	// their EXIF is read, and on saved ones through Update Data and the Photo
+	// page. While the plugin is off, new photos keep their EXIF values and the
+	// fields its rules already changed in saved photos keep their value. May
+	// be nil.
+	FieldRules FieldRules
+	// TakenNames is the names a new album, tag or genre can't have while the
+	// plugin is on, such as Metadata Groups' group names, each with why, as a
+	// clause such as "a metadata group has that name". It's given the
+	// plugin's own data files (its DataKinds), by folder, as the next Commit
+	// will have them. May be nil.
+	TakenNames func(files map[string][]json.RawMessage) map[string]string
 }
 
 // Services is what the be-pipeline hands each plugin.

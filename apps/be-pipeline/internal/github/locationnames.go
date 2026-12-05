@@ -361,22 +361,22 @@ func (c *Client) ApplyLocationNames(ctx context.Context, gh settings.GitHub) (Lo
 }
 
 // ExifOverrides are what a new photo's sanitized EXIF gets made over it: the
-// lens and camera overrides, then the names that win over other ways of writing its
-// country, state and city.
+// switched-on plugins' field rules (such as Camera Overrides'), then the names
+// that win over other ways of writing its country, state and city.
 type ExifOverrides struct {
-	Overrides Overrides
-	Names     LocationNames
+	Rules FieldRules
+	Names LocationNames
 }
 
 // Apply is s with the overrides made over it.
 func (o ExifOverrides) Apply(s exif.Sanitized) exif.Sanitized {
-	return o.Names.Apply(ApplyOverrides(o.Overrides, s))
+	return o.Names.Apply(ApplyFieldRules(o.Rules, s))
 }
 
-// ExifOverrides are the lens and camera overrides and location names as the next
-// Commit will have them, so a photo read now gets the ones saved and not
-// committed yet.
-func (c *Client) ExifOverrides(ctx context.Context, gh settings.GitHub) (ExifOverrides, error) {
+// ExifOverrides are the switched-on plugins' field rules and the location
+// names as the next Commit will have them, so a photo read now gets the ones
+// saved and not committed yet. on says which plugins are on.
+func (c *Client) ExifOverrides(ctx context.Context, gh settings.GitHub, on PluginOn) (ExifOverrides, error) {
 	if perr := setUp(gh); perr != nil {
 		return ExifOverrides{}, perr
 	}
@@ -385,6 +385,6 @@ func (c *Client) ExifOverrides(ctx context.Context, gh settings.GitHub) (ExifOve
 		return ExifOverrides{}, perr
 	}
 	return ExifOverrides{
-		Overrides: readOverrides(w), Names: parseLocationNames(w.entries(Localizations)),
+		Rules: readFieldRules(w, on), Names: parseLocationNames(w.entries(Localizations)),
 	}, nil
 }

@@ -5,6 +5,7 @@ import { createRoot } from "react-dom/client";
 import { PageError } from "#components/page-error";
 import { ThemeProvider } from "#components/theme-provider";
 import { routeTree } from "#routeTree.gen";
+import { registerMetaGroups } from "#utils/meta-group-plugins";
 import { trackPageViews } from "#utils/page-views";
 import { ScriptDisplayProvider } from "@servenup/shared/components/script-display-provider";
 import { pageFade } from "@servenup/shared/utils/page-fade";
@@ -22,6 +23,7 @@ const router = createRouter({
   defaultErrorComponent: PageError,
 });
 
+registerMetaGroups();
 trackPageViews(router);
 
 declare module "@tanstack/react-router" {

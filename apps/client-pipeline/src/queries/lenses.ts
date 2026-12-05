@@ -1,5 +1,4 @@
-import { overrideId } from "#queries/cameras";
-import { byName, settingEntries, settingMutations } from "#queries/data-files";
+import { byName, newEntryId, settingEntries, settingMutations } from "#queries/data-files";
 
 /**
  * A custom lens file: a lens the photos' EXIF doesn't name well, such as a manual lens adapted to
@@ -28,7 +27,7 @@ function isLens(value: unknown): value is CustomLens {
 export const customLenses = settingEntries("lenses", isLens, byName);
 
 /** The ID a new lens gets, such as `7artisans-12mm-f2-8`. */
-export const lensId = overrideId;
+export const lensId = newEntryId;
 
 const lensMutations = settingMutations<CustomLens>("lenses");
 

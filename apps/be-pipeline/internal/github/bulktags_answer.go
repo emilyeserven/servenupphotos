@@ -2,7 +2,7 @@ package github
 
 import (
 	"context"
-	"encoding/json"
+	"maps"
 	"net/http"
 	"slices"
 	"strings"
@@ -95,14 +95,15 @@ type BulkTagsPreview struct {
 // The new tags and their definitions are kept for Bulk Tagging.
 type groupNamer struct {
 	own      map[string]string // ID or lowercase name → ID, of the kind being named
-	taken    map[string]string // ID or lowercase name of another kind's group or a metadata group → why
+	taken    map[string]string // ID or lowercase name of another kind's group or a name a plugin keeps → why
 	defs     map[string]BulkTagNew
 	newOrder []string
 }
 
-// newGroupNamer is a groupNamer for kind, among groups and the metadata
-// groups in meta.
-func newGroupNamer(kind Kind, groups map[string][]Group, meta []Entry) *groupNamer {
+// newGroupNamer is a groupNamer for kind, among groups and the names
+// switched-on plugins keep taken (see Client.takenNames), lowercased, with
+// why.
+func newGroupNamer(kind Kind, groups map[string][]Group, pluginNames map[string]string) *groupNamer {
 	n := &groupNamer{own: map[string]string{}, taken: map[string]string{}, defs: map[string]BulkTagNew{}}
 	for _, g := range groups[kind.Folder] {
 		if g.Error == "" {
@@ -117,12 +118,7 @@ func newGroupNamer(kind Kind, groups map[string][]Group, meta []Entry) *groupNam
 			n.taken[g.ID], n.taken[strings.ToLower(strings.TrimSpace(g.Name))] = "a "+k.Name+" has that name", "a "+k.Name+" has that name"
 		}
 	}
-	for _, e := range meta {
-		var m MetaGroup
-		if json.Unmarshal(e.Data, &m) == nil && m.Name != "" {
-			n.taken[strings.ToLower(strings.TrimSpace(m.Name))] = "a metadata group has that name"
-		}
-	}
+	maps.Copy(n.taken, pluginNames)
 	return n
 }
 
@@ -270,7 +266,7 @@ func (c *Client) PreviewBulkTags(ctx context.Context, gh settings.GitHub, paths 
 		return BulkTagsPreview{}, perr
 	}
 	photos, unknown := answeredPhotos(scan, picked, parsed.names())
-	n := newGroupNamer(Tags, scan.w.groups(), scan.w.entries(MetaInfo))
+	n := newGroupNamer(Tags, scan.w.groups(), c.takenNames(scan.w))
 	defs := n.definitions(parsed)
 	preview := BulkTagsPreview{Photos: []BulkTagPhotoPlan{}, Unknown: unknown, Others: answeredExtra(photos, len(picked))}
 	for _, p := range photos {
