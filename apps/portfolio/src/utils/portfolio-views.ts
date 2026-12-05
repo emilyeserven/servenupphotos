@@ -1,28 +1,18 @@
 import type { LucideIcon } from "lucide-react";
-import {
-  BookImage,
-  BookOpen,
-  CalendarClock,
-  Grid3x3,
-  MapPin,
-  Palette,
-  SquareSplitHorizontal,
-  Tags,
-} from "lucide-react";
+import { BookImage, BookOpen, CalendarClock, Grid3x3, MapPin, Palette, Tags } from "lucide-react";
 import { publishedBookCount } from "virtual:published-book-count";
-import { shownOriginals } from "virtual:shown-originals";
 import type { PluginView } from "#utils/plugin-manifest";
 import { portfolioPlugins } from "#utils/plugins.gen";
 
 export interface PortfolioView {
-  to: "/timeline" | "/map" | "/albums" | "/books" | "/tags" | "/grid" | "/color" | "/raw-vs-edited";
+  to: "/timeline" | "/map" | "/albums" | "/books" | "/tags" | "/grid" | "/color";
   label: string;
   description: string;
   icon: LucideIcon;
   /** False for a view that's linked but not ready to visit yet. */
   enabled: boolean;
   /**
-   * True for a lesser view (Albums, Books, Tags, Raw vs Edited): the site menu lists it in small text under the
+   * True for a lesser view (Albums, Books, Tags): the site menu lists it in small text under the
    * big icon tiles, and the homepage leaves it out.
    */
   minor?: boolean;
@@ -82,23 +72,14 @@ const portfolioViews: PortfolioView[] = [
     enabled: true,
     minor: true,
   },
-  {
-    to: "/raw-vs-edited",
-    label: "Raw vs Edited",
-    description: "A few photos next to their unedited originals, to see what editing changed.",
-    icon: SquareSplitHorizontal,
-    enabled: true,
-    minor: true,
-  },
 ];
 
 /** The main views, shown as big icon tiles in the site menu and on the homepage. */
 export const mainViews = portfolioViews.filter((view) => !view.minor);
 
-/** Whether a view has anything to show: Raw vs Edited only once a photo's original is shown, and Books once a book is on the portfolio. */
+/** Whether a view has anything to show: Books only once a book is on the portfolio. */
 function hasContent(view: PortfolioView): boolean {
-  if (view.to === "/books") return publishedBookCount > 0;
-  return view.to !== "/raw-vs-edited" || shownOriginals > 0;
+  return view.to !== "/books" || publishedBookCount > 0;
 }
 
 /** A plugin's page as the site menu lists it: a lesser view, which carries no filters to it. */

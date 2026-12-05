@@ -13,7 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ColorRouteImport } from './routes/color'
 import { Route as GridRouteImport } from './routes/grid'
 import { Route as MapRouteImport } from './routes/map'
-import { Route as RawVsEditedRouteImport } from './routes/raw-vs-edited'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SpotlightRouteImport } from './routes/spotlight'
 import { Route as TableRouteImport } from './routes/table'
@@ -29,6 +28,7 @@ import { Route as LikesIndexRouteImport } from './../../../plugins/likes/portfol
 import { Route as LuckyIndexRouteImport } from './../../../plugins/lucky/portfolio/src/routes/lucky/index'
 import { Route as MapsDotallRouteImport } from './routes/maps.all'
 import { Route as PhotosDotidRouteImport } from './routes/photos.$id'
+import { Route as RawVsEditedIndexRouteImport } from './../../../plugins/raw-vs-edited/portfolio/src/routes/raw-vs-edited/index'
 import { Route as StatsIndexRouteImport } from './../../../plugins/stats/portfolio/src/routes/stats/index'
 import { Route as AlbumsDottripsDotidRouteImport } from './routes/albums.trips.$id'
 import { Route as MapsDotkindDotslugRouteImport } from './routes/maps.$kind.$slug'
@@ -51,11 +51,6 @@ const GridRoute = GridRouteImport.update({
 const MapRoute = MapRouteImport.update({
   id: '/map',
   path: '/map',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RawVsEditedRoute = RawVsEditedRouteImport.update({
-  id: '/raw-vs-edited',
-  path: '/raw-vs-edited',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsRoute = SettingsRouteImport.update({
@@ -133,6 +128,11 @@ const PhotosDotidRoute = PhotosDotidRouteImport.update({
   path: '/photos/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RawVsEditedIndexRoute = RawVsEditedIndexRouteImport.update({
+  id: '/raw-vs-edited/',
+  path: '/raw-vs-edited/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StatsIndexRoute = StatsIndexRouteImport.update({
   id: '/stats/',
   path: '/stats/',
@@ -154,7 +154,6 @@ export interface FileRoutesByFullPath {
   '/color': typeof ColorRoute
   '/grid': typeof GridRoute
   '/map': typeof MapRoute
-  '/raw-vs-edited': typeof RawVsEditedRoute
   '/settings': typeof SettingsRoute
   '/spotlight': typeof SpotlightRoute
   '/table': typeof TableRoute
@@ -170,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/graph/': typeof GraphIndexRoute
   '/likes/': typeof LikesIndexRoute
   '/lucky/': typeof LuckyIndexRoute
+  '/raw-vs-edited/': typeof RawVsEditedIndexRoute
   '/stats/': typeof StatsIndexRoute
   '/albums/trips/$id': typeof AlbumsDottripsDotidRoute
   '/maps/$kind/$slug': typeof MapsDotkindDotslugRoute
@@ -179,7 +179,6 @@ export interface FileRoutesByTo {
   '/color': typeof ColorRoute
   '/grid': typeof GridRoute
   '/map': typeof MapRoute
-  '/raw-vs-edited': typeof RawVsEditedRoute
   '/settings': typeof SettingsRoute
   '/spotlight': typeof SpotlightRoute
   '/table': typeof TableRoute
@@ -195,6 +194,7 @@ export interface FileRoutesByTo {
   '/graph': typeof GraphIndexRoute
   '/likes': typeof LikesIndexRoute
   '/lucky': typeof LuckyIndexRoute
+  '/raw-vs-edited': typeof RawVsEditedIndexRoute
   '/stats': typeof StatsIndexRoute
   '/albums/trips/$id': typeof AlbumsDottripsDotidRoute
   '/maps/$kind/$slug': typeof MapsDotkindDotslugRoute
@@ -205,7 +205,6 @@ export interface FileRoutesById {
   '/color': typeof ColorRoute
   '/grid': typeof GridRoute
   '/map': typeof MapRoute
-  '/raw-vs-edited': typeof RawVsEditedRoute
   '/settings': typeof SettingsRoute
   '/spotlight': typeof SpotlightRoute
   '/table': typeof TableRoute
@@ -221,6 +220,7 @@ export interface FileRoutesById {
   '/graph/': typeof GraphIndexRoute
   '/likes/': typeof LikesIndexRoute
   '/lucky/': typeof LuckyIndexRoute
+  '/raw-vs-edited/': typeof RawVsEditedIndexRoute
   '/stats/': typeof StatsIndexRoute
   '/albums/trips/$id': typeof AlbumsDottripsDotidRoute
   '/maps/$kind/$slug': typeof MapsDotkindDotslugRoute
@@ -232,7 +232,6 @@ export interface FileRouteTypes {
     | '/color'
     | '/grid'
     | '/map'
-    | '/raw-vs-edited'
     | '/settings'
     | '/spotlight'
     | '/table'
@@ -248,6 +247,7 @@ export interface FileRouteTypes {
     | '/graph/'
     | '/likes/'
     | '/lucky/'
+    | '/raw-vs-edited/'
     | '/stats/'
     | '/albums/trips/$id'
     | '/maps/$kind/$slug'
@@ -257,7 +257,6 @@ export interface FileRouteTypes {
     | '/color'
     | '/grid'
     | '/map'
-    | '/raw-vs-edited'
     | '/settings'
     | '/spotlight'
     | '/table'
@@ -273,6 +272,7 @@ export interface FileRouteTypes {
     | '/graph'
     | '/likes'
     | '/lucky'
+    | '/raw-vs-edited'
     | '/stats'
     | '/albums/trips/$id'
     | '/maps/$kind/$slug'
@@ -282,7 +282,6 @@ export interface FileRouteTypes {
     | '/color'
     | '/grid'
     | '/map'
-    | '/raw-vs-edited'
     | '/settings'
     | '/spotlight'
     | '/table'
@@ -298,6 +297,7 @@ export interface FileRouteTypes {
     | '/graph/'
     | '/likes/'
     | '/lucky/'
+    | '/raw-vs-edited/'
     | '/stats/'
     | '/albums/trips/$id'
     | '/maps/$kind/$slug'
@@ -308,7 +308,6 @@ export interface RootRouteChildren {
   ColorRoute: typeof ColorRoute
   GridRoute: typeof GridRoute
   MapRoute: typeof MapRoute
-  RawVsEditedRoute: typeof RawVsEditedRoute
   SettingsRoute: typeof SettingsRoute
   SpotlightRoute: typeof SpotlightRoute
   TableRoute: typeof TableRoute
@@ -324,6 +323,7 @@ export interface RootRouteChildren {
   GraphIndexRoute: typeof GraphIndexRoute
   LikesIndexRoute: typeof LikesIndexRoute
   LuckyIndexRoute: typeof LuckyIndexRoute
+  RawVsEditedIndexRoute: typeof RawVsEditedIndexRoute
   StatsIndexRoute: typeof StatsIndexRoute
   AlbumsDottripsDotidRoute: typeof AlbumsDottripsDotidRoute
   MapsDotkindDotslugRoute: typeof MapsDotkindDotslugRoute
@@ -357,13 +357,6 @@ declare module '@tanstack/react-router' {
       path: '/map'
       fullPath: '/map'
       preLoaderRoute: typeof MapRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/raw-vs-edited': {
-      id: '/raw-vs-edited'
-      path: '/raw-vs-edited'
-      fullPath: '/raw-vs-edited'
-      preLoaderRoute: typeof RawVsEditedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings': {
@@ -471,6 +464,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PhotosDotidRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/raw-vs-edited/': {
+      id: '/raw-vs-edited/'
+      path: '/raw-vs-edited'
+      fullPath: '/raw-vs-edited/'
+      preLoaderRoute: typeof RawVsEditedIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/stats/': {
       id: '/stats/'
       path: '/stats'
@@ -500,7 +500,6 @@ const rootRouteChildren: RootRouteChildren = {
   ColorRoute: ColorRoute,
   GridRoute: GridRoute,
   MapRoute: MapRoute,
-  RawVsEditedRoute: RawVsEditedRoute,
   SettingsRoute: SettingsRoute,
   SpotlightRoute: SpotlightRoute,
   TableRoute: TableRoute,
@@ -516,6 +515,7 @@ const rootRouteChildren: RootRouteChildren = {
   GraphIndexRoute: GraphIndexRoute,
   LikesIndexRoute: LikesIndexRoute,
   LuckyIndexRoute: LuckyIndexRoute,
+  RawVsEditedIndexRoute: RawVsEditedIndexRoute,
   StatsIndexRoute: StatsIndexRoute,
   AlbumsDottripsDotidRoute: AlbumsDottripsDotidRoute,
   MapsDotkindDotslugRoute: MapsDotkindDotslugRoute,

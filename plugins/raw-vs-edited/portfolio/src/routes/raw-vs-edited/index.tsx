@@ -1,16 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, SquareSplitHorizontal } from "lucide-react";
-import { SiteHomeLink } from "#components/site-home-link";
-import { parseShownPhoto, type ShownPhotoSearch } from "#utils/shown-photo";
+import { type ComparedPhoto, comparedPhotos as compared } from "#utils/compared-photos";
+import { SiteHomeLink } from "@servenup/portfolio/src/components/site-home-link";
+import { parseShownPhoto, type ShownPhotoSearch } from "@servenup/portfolio/src/utils/shown-photo";
 import {
   ComparisonModePicker,
   EditComparison,
   parseComparisonMode,
   type ComparisonMode,
-} from "@servenup/shared/components/edit-comparison";
+} from "@servenup/raw-vs-edited-shared/src/components/EditComparison";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
-import { photos } from "@servenup/shared/utils/all-photos";
-import type { Photo, PhotoImage } from "@servenup/shared/utils/photos";
+import type { PhotoImage } from "@servenup/shared/utils/photo-image";
 import { count } from "@servenup/shared/utils/words";
 
 interface RawVsEditedSearch extends ShownPhotoSearch {
@@ -23,18 +23,10 @@ function validateRawVsEditedSearch(search: Record<string, unknown>): RawVsEdited
   return { ...parseShownPhoto(search), ...parseComparisonMode(search.mode) };
 }
 
-export const Route = createFileRoute("/raw-vs-edited")({
+export const Route = createFileRoute("/raw-vs-edited/")({
   validateSearch: validateRawVsEditedSearch,
   component: RawVsEditedPage,
 });
-
-/** A photo with both its edit and its unedited original to show. */
-type ComparedPhoto = Photo & { image: PhotoImage; original: PhotoImage };
-
-/** The photos whose unedited original is shown on the portfolio, newest first. */
-const compared = photos
-  .filter((photo): photo is ComparedPhoto => photo.image !== null && photo.original !== null)
-  .toSorted((a, b) => b.takenAt.getTime() - a.takenAt.getTime());
 
 /**
  * The photos shown next to their unedited originals, picked in the pipeline. The list of them, or

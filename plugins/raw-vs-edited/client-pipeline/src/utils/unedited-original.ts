@@ -1,13 +1,23 @@
-import type { UploadResponse } from "#queries/upload";
-import { type FaceBox, withFacesMark } from "#utils/face-boxes";
-import { FACES, ORIGINAL } from "#utils/photo-fields";
+import type { UploadResponse } from "@servenup/client-pipeline/src/queries/upload";
+import { type FaceBox, withFacesMark } from "@servenup/client-pipeline/src/utils/face-boxes";
+import { FACES } from "@servenup/client-pipeline/src/utils/photo-fields";
 import {
   type OriginalCrop,
   type OriginalEntry,
   isPublishedOriginal,
-} from "@servenup/shared/utils/unedited-original";
+} from "@servenup/raw-vs-edited-shared/src/utils/unedited-original";
 
-export type { OriginalCrop, OriginalEntry } from "@servenup/shared/utils/unedited-original";
+export type {
+  OriginalCrop,
+  OriginalEntry,
+} from "@servenup/raw-vs-edited-shared/src/utils/unedited-original";
+
+/**
+ * One photo's unedited original file, `raw-vs-edited/<photo ID>.json`, which Commit combines into
+ * RAWVSEDITED.json: the original as the Photo page saves it, with its photo's ID. The photo's own
+ * JSON never names it.
+ */
+export type OriginalFile = OriginalEntry & { id: number };
 
 /** A width and height in pixels. */
 export interface Size {
@@ -19,20 +29,16 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-/** The photo's unedited original as its JSON saves it, or null when it has none. */
-export function originalFromJson(data: Record<string, unknown>): OriginalEntry | null {
-  const value = data[ORIGINAL];
-  if (!isRecord(value) || !isRecord(value.images)) return null;
-  return value as unknown as OriginalEntry;
+/** Whether value is an unedited original's file, with its photo's ID and its versions. */
+export function isOriginalFile(value: unknown): value is OriginalFile {
+  return isRecord(value) && typeof value.id === "number" && isRecord(value.images);
 }
 
-/** data with its unedited original set to original, or left out when that's null. */
-export function withOriginal(
-  data: Record<string, unknown>,
-  original: OriginalEntry | null,
-): Record<string, unknown> {
-  const { [ORIGINAL]: _old, ...rest } = data;
-  return original ? { ...rest, [ORIGINAL]: original } : rest;
+/** The original a file keeps, without the photo's ID, or null when there's no file. */
+export function originalOfFile(file: OriginalFile | undefined): OriginalEntry | null {
+  if (!file) return null;
+  const { id: _id, ...original } = file;
+  return original;
 }
 
 /** The pixelated areas the photo's own JSON saves, exactly as saved, or none. */
@@ -98,9 +104,9 @@ export function facesChecked(data: Record<string, unknown>, original: OriginalEn
   return JSON.stringify(original.matchedFaces ?? []) === JSON.stringify(savedFaces(data));
 }
 
-/** Whether the portfolio shows the photo's original as its JSON saves it. */
-export function originalShown(data: Record<string, unknown>): boolean {
-  return isPublishedOriginal(data as Parameters<typeof isPublishedOriginal>[0]);
+/** Whether the portfolio shows the original, given its photo's JSON as saved. */
+export function originalShown(data: Record<string, unknown>, original: OriginalEntry): boolean {
+  return isPublishedOriginal({ original, faces: data[FACES] });
 }
 
 /**

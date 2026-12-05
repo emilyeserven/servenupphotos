@@ -234,6 +234,9 @@ importers:
       '@servenup/printing-client-pipeline':
         specifier: workspace:*
         version: link:../../plugins/printing/client-pipeline
+      '@servenup/raw-vs-edited-client-pipeline':
+        specifier: workspace:*
+        version: link:../../plugins/raw-vs-edited/client-pipeline
       '@servenup/related-photos-client-pipeline':
         specifier: workspace:*
         version: link:../../plugins/related-photos/client-pipeline
@@ -361,6 +364,9 @@ importers:
       '@servenup/photo-sets-portfolio':
         specifier: workspace:*
         version: link:../../plugins/photo-sets/portfolio
+      '@servenup/raw-vs-edited-portfolio':
+        specifier: workspace:*
+        version: link:../../plugins/raw-vs-edited/portfolio
       '@servenup/related-photos-portfolio':
         specifier: workspace:*
         version: link:../../plugins/related-photos/portfolio
@@ -1026,6 +1032,96 @@ importers:
       '@tanstack/react-router':
         specifier: 'catalog:'
         version: 1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      lucide-react:
+        specifier: 'catalog:'
+        version: 1.69.0(@types/react@19.3.0)(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.0
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  plugins/raw-vs-edited/client-pipeline:
+    dependencies:
+      '@servenup/client-pipeline':
+        specifier: workspace:*
+        version: link:../../../apps/client-pipeline
+      '@servenup/raw-vs-edited-shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@servenup/shared':
+        specifier: workspace:*
+        version: link:../../../shared
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.106.1(@types/react@19.3.0)(react@19.3.1)
+      '@tanstack/react-router':
+        specifier: 'catalog:'
+        version: 1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      lucide-react:
+        specifier: 'catalog:'
+        version: 1.69.0(@types/react@19.3.0)(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.0
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  plugins/raw-vs-edited/portfolio:
+    dependencies:
+      '@servenup/portfolio':
+        specifier: workspace:*
+        version: link:../../../apps/portfolio
+      '@servenup/raw-vs-edited-shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@servenup/shared':
+        specifier: workspace:*
+        version: link:../../../shared
+      '@tanstack/react-router':
+        specifier: 'catalog:'
+        version: 1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      lucide-react:
+        specifier: 'catalog:'
+        version: 1.69.0(@types/react@19.3.0)(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.0
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: 'catalog:'
+        version: 8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
+
+  plugins/raw-vs-edited/shared:
+    dependencies:
+      '@servenup/shared':
+        specifier: workspace:*
+        version: link:../../../shared
       lucide-react:
         specifier: 'catalog:'
         version: 1.69.0(@types/react@19.3.0)(react@19.3.1)
