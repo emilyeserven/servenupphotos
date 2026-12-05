@@ -103,6 +103,7 @@ The portfolio is one static build on GitHub Pages. `scripts/plugins-gen.mjs` wri
 ## Plugin data
 
 - A plugin's photo data files are named for the plugin, so the data shows whose files are whose: each `plugin.DataKind`'s folder is the plugin's ID (or `<id>-<what>` for a second kind), and its combined file has the ID in capitals, such as `bio/ALLBIO.json`. `pluginKinds` in `internal/github/kinds.go` panics on a kind that isn't.
+- Host data never holds a plugin's data: a photo's JSON (and an album's or tag's) has no field a plugin owns. The plugin keeps its own kind, one file per photo (or album, tag) named by its ID, and a host page gets it merged in through the plugin: at build time through the portfolio part's `vite.ts` or manifest, and in the pipeline through the manifest (as `likedBy` is). A field a plugin owns that's still in the photo JSON moves out to the plugin's kind when the feature becomes a plugin, and leaves `newPhotoJSON`, the backfill and the portfolio's `Photo` type.
 - Switching a plugin off never deletes, moves or rewrites its data. Its files stay in the photo data, Commit keeps combining them and deleting a photo keeps cleaning them (`WithoutPhoto`), so the plugin finds them as it left them when it's switched back on. A plugin has no "off" clean-up step.
 
 ## Who may import what
