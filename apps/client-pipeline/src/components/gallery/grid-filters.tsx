@@ -1,10 +1,9 @@
 import { useSearch } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { Card, CardContent } from "#components/ui/card";
+import { usePhotoBooks } from "#hooks/use-photo-books";
 import { usePhotoLikers } from "#hooks/use-photo-likers";
-import { photoBooks } from "#queries/photo-books";
 import type { InFlightFileRead } from "#queries/photos";
-import { useCombinedData } from "#stores/combined-data";
 import { type LocalEdit, useLocalEditsStore } from "#stores/local-edits";
 import type { CombinedPhoto } from "#utils/group-photos";
 import { readEntries } from "#utils/smart-album-photos";
@@ -27,8 +26,6 @@ import {
 import type { BookRef } from "@servenup/shared/utils/in-book";
 import type { Liker } from "@servenup/shared/utils/liked-by";
 import { useMetaGroups } from "@servenup/shared/utils/metadata-groups";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
-import { photosInBook } from "@servenup/shared/utils/photo-book-order";
 import {
   FILTER_KEYS,
   type PhotoFilters,
@@ -70,24 +67,10 @@ interface GalleryPhotos {
   paths: Map<number, string>;
 }
 
-/**
- * The photo books each photo file is placed in, by its path, from the photo books as the next
- * Commit will have them. Only a photo on a page that's in the book counts, not one on a page
- * left out of it or one that's only in the book's album.
- */
-function booksByPath(books: PhotoBook[]): Map<string, BookRef[]> {
-  const byPath = new Map<string, BookRef[]>();
-  for (const book of books) {
-    const ref = { id: book.id, name: book.name };
-    for (const path of photosInBook(book)) byPath.set(path, [...(byPath.get(path) ?? []), ref]);
-  }
-  return byPath;
-}
-
 /** Who liked each photo, by its ID, and which photo books each file is in, by its path. */
 interface GalleryGroups {
   likers: ReadonlyMap<number, Liker[]>;
-  books: Map<string, BookRef[]>;
+  books: ReadonlyMap<string, BookRef[]>;
 }
 
 /**
@@ -123,11 +106,11 @@ function galleryPhotos(
 export function useGridFilters<T extends GridFile>(all: T[], files: T[]) {
   const search = useSearch({ strict: false }) as Record<string, unknown>;
   const edits = useLocalEditsStore((s) => s.edits);
-  const { data } = useCombinedData();
   const likers = usePhotoLikers();
   // Filters again when the metadata groups change, as a group filter reads them.
   useMetaGroups();
-  const groups = useMemo(() => ({ likers, books: booksByPath(photoBooks(data)) }), [likers, data]);
+  const books = usePhotoBooks();
+  const groups = useMemo(() => ({ likers, books }), [likers, books]);
   const { photos: every, paths } = useMemo(
     () => galleryPhotos(all, edits, groups),
     [all, edits, groups],

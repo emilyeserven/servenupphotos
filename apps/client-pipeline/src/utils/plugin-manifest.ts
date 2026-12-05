@@ -6,6 +6,7 @@ import type { CombinedData } from "#queries/photos";
 import type { FieldRule } from "#utils/field-rules";
 import type { PropsOf } from "#utils/slot-props";
 import type { TakenName } from "#utils/taken-names";
+import type { BookRef } from "@servenup/shared/utils/in-book";
 import type { Liker } from "@servenup/shared/utils/liked-by";
 import type { MetaGroup } from "@servenup/shared/utils/metadata-groups";
 
@@ -52,6 +53,13 @@ export interface PluginManifest {
    * with one is skipped. Leave it out when the plugin keeps none.
    */
   takenNames?: (data: CombinedData | undefined) => TakenName[];
+  /**
+   * The photo books each photo file is placed in, by the file's path, from the photo data as the
+   * next Commit will have it: the Groups picker's Book filters by them. Leave it out when the plugin
+   * doesn't keep photo books; with no plugin giving it, the Gallery has no Book filter. Give back the
+   * same map for the same data, since it's read on every render.
+   */
+  inBooks?: (data: CombinedData | undefined) => ReadonlyMap<string, BookRef[]>;
   /**
    * The plugin's own sections of the Photo page, listed after Image in its subnavigation while the
    * plugin is on, at `?section=<section ID>`. Leave it out when the plugin adds none.

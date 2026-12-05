@@ -1,7 +1,6 @@
 import {
   ActivityIcon,
   BookImageIcon,
-  BookOpenIcon,
   CalendarDaysIcon,
   RouteIcon,
   CameraIcon,
@@ -145,7 +144,6 @@ export const navGroups: readonly NavGroup[] = [
         children: [{ title: "Planned Posts", url: "/instagram-planned", icon: ListChecksIcon }],
       },
       { title: "Captions", url: "/caption-templates", icon: MessageSquareTextIcon },
-      { title: "Photo Books", url: "/photo-books", icon: BookOpenIcon },
       {
         title: "Prompts",
         url: "/prompts",

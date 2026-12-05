@@ -34,7 +34,7 @@ Below them every page is listed under its section, with the pages in its submenu
   - Instagram
     - Planned Posts
   - Captions (the Caption Templates page)
-  - Photo Book
+  - Photo Books (from the Photo Books plugin, while it's on)
   - Bio
     - Describe my style
   - Site Spotlight

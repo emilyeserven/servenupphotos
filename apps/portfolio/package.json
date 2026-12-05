@@ -41,7 +41,6 @@
     },
     "#photo-previews": "./photo-previews.ts",
     "#private-notes": "./private-notes.ts",
-    "#published-books-plugin": "./published-books-plugin.ts",
     "#routeTree.gen": "./src/routeTree.gen.ts",
     "#styles.css": "./src/styles.css"
   },
@@ -56,6 +55,7 @@
   "dependencies": {
     "@fontsource-variable/manrope": "catalog:",
     "@servenup/bio-portfolio": "workspace:*",
+    "@servenup/books-portfolio": "workspace:*",
     "@servenup/gear-photos-portfolio": "workspace:*",
     "@servenup/graph-portfolio": "workspace:*",
     "@servenup/likes-portfolio": "workspace:*",

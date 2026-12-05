@@ -204,6 +204,9 @@ importers:
       '@servenup/bio-client-pipeline':
         specifier: workspace:*
         version: link:../../plugins/bio/client-pipeline
+      '@servenup/books-client-pipeline':
+        specifier: workspace:*
+        version: link:../../plugins/books/client-pipeline
       '@servenup/camera-overrides-client-pipeline':
         specifier: workspace:*
         version: link:../../plugins/camera-overrides/client-pipeline
@@ -349,6 +352,9 @@ importers:
       '@servenup/bio-portfolio':
         specifier: workspace:*
         version: link:../../plugins/bio/portfolio
+      '@servenup/books-portfolio':
+        specifier: workspace:*
+        version: link:../../plugins/books/portfolio
       '@servenup/gear-photos-portfolio':
         specifier: workspace:*
         version: link:../../plugins/gear-photos/portfolio
@@ -528,6 +534,114 @@ importers:
       vite:
         specifier: 'catalog:'
         version: 8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
+
+  plugins/books/client-pipeline:
+    dependencies:
+      '@servenup/books-shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@servenup/client-pipeline':
+        specifier: workspace:*
+        version: link:../../../apps/client-pipeline
+      '@servenup/shared':
+        specifier: workspace:*
+        version: link:../../../shared
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.106.1(@types/react@19.3.0)(react@19.3.1)
+      '@tanstack/react-router':
+        specifier: 'catalog:'
+        version: 1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      lucide-react:
+        specifier: 'catalog:'
+        version: 1.69.0(@types/react@19.3.0)(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+      react-markdown:
+        specifier: 'catalog:'
+        version: 10.1.0(@types/react@19.3.0)(react@19.3.1)
+      zustand:
+        specifier: 'catalog:'
+        version: 5.0.16(@types/react@19.3.0)(immer@11.1.21)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 19.3.0(@types/react@19.3.0)
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  plugins/books/portfolio:
+    dependencies:
+      '@servenup/books-shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@servenup/photo-data':
+        specifier: workspace:*
+        version: link:../../../apps/portfolio/src/data
+      '@servenup/portfolio':
+        specifier: workspace:*
+        version: link:../../../apps/portfolio
+      '@servenup/shared':
+        specifier: workspace:*
+        version: link:../../../shared
+      '@tanstack/react-router':
+        specifier: 'catalog:'
+        version: 1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      lucide-react:
+        specifier: 'catalog:'
+        version: 1.69.0(@types/react@19.3.0)(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.0
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: 'catalog:'
+        version: 8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
+
+  plugins/books/shared:
+    dependencies:
+      '@servenup/shared':
+        specifier: workspace:*
+        version: link:../../../shared
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-markdown:
+        specifier: 'catalog:'
+        version: 10.1.0(@types/react@19.3.0)(react@19.3.1)
+      remark-breaks:
+        specifier: 'catalog:'
+        version: 4.0.0
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.0
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
 
   plugins/camera-overrides/client-pipeline:
     dependencies:
@@ -1317,12 +1431,6 @@ importers:
       react-day-picker:
         specifier: 'catalog:'
         version: 10.0.2(@types/react@19.3.0)(react@19.3.1)
-      react-markdown:
-        specifier: 'catalog:'
-        version: 10.1.0(@types/react@19.3.0)(react@19.3.1)
-      remark-breaks:
-        specifier: 'catalog:'
-        version: 4.0.0
       tailwind-merge:
         specifier: 'catalog:'
         version: 3.7.0
