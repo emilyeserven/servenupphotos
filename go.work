@@ -5,6 +5,7 @@ go 1.26.0
 use (
 	./apps/be-pipeline
 	./plugins/bio/be-pipeline
+	./plugins/books/be-pipeline
 	./plugins/camera-overrides/be-pipeline
 	./plugins/gear-photos/be-pipeline
 	./plugins/graph/be-pipeline
@@ -15,6 +16,7 @@ use (
 	./plugins/lightroom-albums/be-pipeline
 	./plugins/post-to-instagram/be-pipeline
 	./plugins/printing/be-pipeline
+	./plugins/raw-vs-edited/be-pipeline
 	./plugins/related-photos/be-pipeline
 	./plugins/stats/be-pipeline
 )

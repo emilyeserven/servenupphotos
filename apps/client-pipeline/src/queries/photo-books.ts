@@ -7,7 +7,7 @@ function isPhotoBook(value: unknown): value is PhotoBook {
   return Array.isArray((value as Partial<PhotoBook> | null)?.pages);
 }
 
-/** The photo books as the next Commit will have them: PHOTOBOOKS.json with the changes since, by name. */
+/** The photo books as the next Commit will have them: BOOKS.json with the changes since, by name. */
 export const photoBooks = settingEntries("photobooks", isPhotoBook, byName);
 
 /** The ID a new book named name gets, such as `korea-2026`, unless one of taken has it already. */
@@ -15,7 +15,7 @@ export function photoBookId(name: string, taken: string[]): string {
   return uniqueEntryId(name, taken, "book");
 }
 
-const bookMutations = settingMutations<PhotoBook>("photobooks");
+const bookMutations = settingMutations<PhotoBook>("photobooks", "books");
 
 /** Saves a photo book, new or changed, as a change waiting for Commit. */
 export const savePhotoBookMutation = bookMutations.save;
@@ -44,7 +44,7 @@ interface BookPdfRequest {
 export const bookPdfMutation = mutationOptions({
   mutationKey: ["photobooks", "pdf"],
   mutationFn: ({ id, ...body }: BookPdfRequest) =>
-    postForBlob(`/api/photobooks/${encodeURIComponent(id)}/pdf`, body),
+    postForBlob(`/api/books/${encodeURIComponent(id)}/pdf`, body),
 });
 
 /** The size of a spread drawn for **Save as image**, and the size of its image. */
@@ -76,7 +76,7 @@ interface SpreadImageRequest {
 export const spreadImageMutation = mutationOptions({
   mutationKey: ["photobooks", "spread-image"],
   mutationFn: ({ id, ...body }: SpreadImageRequest) =>
-    postForBlob(`/api/photobooks/${encodeURIComponent(id)}/spread-image`, body),
+    postForBlob(`/api/books/${encodeURIComponent(id)}/spread-image`, body),
 });
 
 /** What **Save all as images** sends: every spread of the book, one under another. */
@@ -95,7 +95,7 @@ interface SpreadImagesRequest {
 export const spreadImagesMutation = mutationOptions({
   mutationKey: ["photobooks", "spread-images"],
   mutationFn: ({ id, ...body }: SpreadImagesRequest) =>
-    postForBlob(`/api/photobooks/${encodeURIComponent(id)}/spread-images`, body),
+    postForBlob(`/api/books/${encodeURIComponent(id)}/spread-images`, body),
 });
 
 /** How far the backend has got making a book's PDF: `done` of `total` in `step`. */
@@ -118,7 +118,7 @@ export const bookPdfProgressQuery = (id: string, what: "pdf" | "spread-images" =
   queryOptions({
     queryKey: ["photobooks", what, "progress", id],
     queryFn: () =>
-      requestJson<BookPdfProgress>(`/api/photobooks/${encodeURIComponent(id)}/${what}/progress`),
+      requestJson<BookPdfProgress>(`/api/books/${encodeURIComponent(id)}/${what}/progress`),
     refetchInterval: 500,
     retry: false,
     staleTime: 0,

@@ -22,7 +22,6 @@ import { PhotoSections } from "#components/edit-in-flight/photo-sections";
 import { ReplaceImageCard } from "#components/edit-in-flight/replace-image-card";
 import { SaveActions, SaveStatus } from "#components/edit-in-flight/save-actions";
 import { TagPromptButton } from "#components/edit-in-flight/tag-prompt-button";
-import { UneditedOriginalCards } from "#components/edit-in-flight/unedited-original-card";
 import { type Edit, useEdit, useLensSettings, useSave } from "#components/edit-in-flight/use-edit";
 import { FacePixelationCard } from "#components/face-pixelation/face-pixelation-card";
 import { JsonCodeBlock } from "#components/json-code-block";
@@ -162,7 +161,10 @@ function EditSteps({ editable, savedCrop }: EditStepsProps) {
     <>
       <SaveActions edit={edit} save={save} />
       <SaveStatus file={editable.file} edit={edit} save={save} />
-      <PhotoSections edit={edit}>
+      <PhotoSections
+        edit={edit}
+        plugin={{ saved: edit.savedData, unsaved: edit.request !== null, disabled: pending }}
+      >
         {{
           details: (
             <>
@@ -227,14 +229,6 @@ function EditSteps({ editable, savedCrop }: EditStepsProps) {
                 disabled={pending}
               />
             </>
-          ),
-          original: (
-            <UneditedOriginalCards
-              editable={editable}
-              saved={edit.savedData}
-              unsaved={edit.request !== null}
-              disabled={pending}
-            />
           ),
           camera: <LensCards edit={edit} disabled={pending} />,
           sharing: (

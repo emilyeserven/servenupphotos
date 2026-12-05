@@ -527,7 +527,7 @@ const bookPhoto = (n) => bookPhotos[n]?.path ?? "";
  */
 added.photobooks = [
   {
-    path: `${FOLDER}/photobooks/sample-book.json`,
+    path: `${FOLDER}/books/sample-book.json`,
     data: {
       id: "sample-book",
       name: "Sample book",
@@ -622,7 +622,7 @@ added.photobooks = [
  */
 added.booklayouts = [
   {
-    path: `${FOLDER}/booklayouts/standard.json`,
+    path: `${FOLDER}/books-layouts/standard.json`,
     data: {
       id: "standard",
       layouts: [
