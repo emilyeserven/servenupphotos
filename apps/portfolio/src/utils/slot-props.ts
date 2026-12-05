@@ -21,7 +21,7 @@ export interface SlotProps {
     /** The camera or lens as the photos name it, such as "Fujifilm X-T5". */
     name: string;
   };
-  /** Among the photo viewer's buttons at the top, left of the link button, such as Related. */
+  /** Among the photo viewer's buttons at the top, left of the link button, such as Raw vs Edited and Related. */
   "photo-viewer.buttons": {
     photo: ImagePhoto;
     /** Shows another photo in the viewer; left out on a page that can't. */

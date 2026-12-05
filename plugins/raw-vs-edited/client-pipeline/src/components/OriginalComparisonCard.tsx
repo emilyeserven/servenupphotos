@@ -1,12 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Trash2Icon } from "lucide-react";
 import { useState } from "react";
-import type { PhotoJson } from "#components/edit-in-flight/photo-json";
-import type { UneditedOriginal } from "#components/edit-in-flight/use-unedited-original";
-import { ErrorNote } from "#components/error-note";
-import { Button } from "#components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
-import { Spinner } from "#components/ui/spinner";
+import type { UneditedOriginal } from "#hooks/use-unedited-original";
 import {
   type OriginalEntry,
   cropOrMiddle,
@@ -14,11 +9,22 @@ import {
   knownSize,
   originalShown,
 } from "#utils/unedited-original";
+import type { PhotoJson } from "@servenup/client-pipeline/src/components/edit-in-flight/photo-json";
+import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import { Spinner } from "@servenup/client-pipeline/src/components/ui/spinner";
 import {
   type ComparisonMode,
   ComparisonModePicker,
   EditComparison,
-} from "@servenup/shared/components/edit-comparison";
+} from "@servenup/raw-vs-edited-shared/src/components/EditComparison";
 import { parseImage } from "@servenup/shared/utils/photo-image";
 
 interface OriginalComparisonCardProps {
@@ -96,7 +102,7 @@ function ShowOnPortfolio({ original, entry, saved, blocked }: OriginalComparison
         </label>
         <p id="original-show-help" className="text-muted-foreground text-sm">
           <ShownHelp
-            shown={originalShown(saved)}
+            shown={originalShown(saved, entry)}
             marked={marked}
             checked={facesChecked(saved, entry)}
           />
@@ -136,7 +142,7 @@ function ShownHelp({
   );
 }
 
-/** Takes the original off the photo's JSON, leaving its files in R2. */
+/** Takes the original off the photo by removing its file, leaving its images in R2. */
 function RemoveOriginal({ original, blocked }: { original: UneditedOriginal; blocked: boolean }) {
   const { change } = original;
   return (
@@ -150,7 +156,7 @@ function RemoveOriginal({ original, blocked }: { original: UneditedOriginal; blo
         <ErrorNote error={change.error} />
       </div>
       <p className="text-muted-foreground text-xs">
-        Removing it only takes it off the photo&apos;s JSON; its files stay in R2, to delete from{" "}
+        Removing it only removes its file; its images stay in R2, to delete from{" "}
         <Link to="/bucket" className="underline underline-offset-4">
           Explore Bucket
         </Link>{" "}

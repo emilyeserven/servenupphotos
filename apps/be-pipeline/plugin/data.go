@@ -34,9 +34,16 @@ type DataKind struct {
 	AllFile string
 	// WithoutPhoto takes a photo being deleted out of one of the kind's
 	// files, given as saved, returning the file as it should be saved and
-	// true, or false when the file doesn't name the photo. May be nil when
-	// the kind never names a photo.
+	// true, or false when the file doesn't name the photo. A nil file with
+	// true removes the file, as for a file that belongs to the photo, such
+	// as its unedited original. May be nil when the kind never names a photo.
 	WithoutPhoto func(entry json.RawMessage, photo DeletedPhoto) (cleaned any, changed bool)
+	// OriginalImage is the R2 key of the unedited original one of the kind's
+	// files keeps for a photo being deleted, given the file as saved, or ""
+	// when it keeps none for that photo. Deleting the photo deletes that
+	// image and its resized versions from R2 with the photo's own. May be nil
+	// when the kind keeps no images.
+	OriginalImage func(entry json.RawMessage, photo DeletedPhoto) string
 	// Clash checks a file being saved against the kind's other files, as
 	// they'll be at the next Commit, such as a Photo Set taking a photo that
 	// another set already has. It returns "" when the file may be saved, or

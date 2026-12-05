@@ -3,6 +3,7 @@ package github
 import (
 	"encoding/json"
 	"slices"
+	"strings"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
@@ -24,19 +25,34 @@ func pluginEntriesWithoutPhoto(w *workspace, photo plugin.DeletedPhoto) []ScanCh
 			continue
 		}
 		for _, e := range w.entries(PluginEntryKind(*k.plugin)) {
-			if e.Error != "" {
-				continue
-			}
-			cleaned, changed := k.plugin.WithoutPhoto(e.Data, photo)
-			if !changed {
-				continue
-			}
-			if b, err := json.MarshalIndent(cleaned, "", "  "); err == nil {
-				changes = append(changes, ScanChange{Path: e.Path, Before: e.Data, After: formatJSONFile(append(b, '\n'))})
+			if change, ok := withoutPhotoChange(k.plugin, e, photo); ok {
+				changes = append(changes, change)
 			}
 		}
 	}
 	return changes
+}
+
+// withoutPhotoChange is the change to the plugin file e when kind's
+// WithoutPhoto takes photo out of it: the file written back, or deleted when
+// WithoutPhoto answers nil. ok is false when the file is unreadable or
+// unchanged.
+func withoutPhotoChange(kind *plugin.DataKind, e Entry, photo plugin.DeletedPhoto) (ScanChange, bool) {
+	if e.Error != "" {
+		return ScanChange{}, false
+	}
+	cleaned, changed := kind.WithoutPhoto(e.Data, photo)
+	if !changed {
+		return ScanChange{}, false
+	}
+	if cleaned == nil {
+		return ScanChange{Path: e.Path, Before: e.Data}, true
+	}
+	b, err := json.MarshalIndent(cleaned, "", "  ")
+	if err != nil {
+		return ScanChange{}, false
+	}
+	return ScanChange{Path: e.Path, Before: e.Data, After: formatJSONFile(append(b, '\n'))}, true
 }
 
 // entriesWithoutPhotoID is each trip line file that names the photo with id,
@@ -178,4 +194,24 @@ func copyID(id *int) *int {
 	}
 	v := *id
 	return &v
+}
+
+// pluginOriginalKey is the R2 key of the unedited original a plugin's data file
+// keeps for the photo being deleted (DataKind.OriginalImage), or "" when none
+// does.
+func pluginOriginalKey(w *workspace, photo plugin.DeletedPhoto) string {
+	for _, k := range pluginKinds() {
+		if k.plugin.OriginalImage == nil {
+			continue
+		}
+		for _, e := range w.entries(PluginEntryKind(*k.plugin)) {
+			if e.Error != "" {
+				continue
+			}
+			if key := strings.TrimSpace(k.plugin.OriginalImage(e.Data, photo)); key != "" {
+				return key
+			}
+		}
+	}
+	return ""
 }

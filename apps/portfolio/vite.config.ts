@@ -10,7 +10,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { mapPreviewPages } from "#map-preview/pages.ts";
 import { photoPreviewPages } from "#photo-previews";
-import { privatePhotoNotes, shownOriginals } from "#private-notes";
+import { privatePhotoNotes } from "#private-notes";
 import { publishedBooksPlugin } from "#published-books-plugin";
 
 const root = path.resolve(import.meta.dirname, "../..");
@@ -140,8 +140,6 @@ export default defineConfig(async ({ command }) => {
       localPhotoData(),
       // Photographer-only notes stay in the pipeline; see docs/photo-notes.md.
       privatePhotoNotes(),
-      // Whether the site menu lists Raw vs Edited; see docs/unedited-originals.md.
-      shownOriginals(path.join(import.meta.dirname, "src/data/photos")),
       // The photo books on the portfolio's Books page; see docs/portfolio-books.md.
       publishedBooksPlugin(
         path.join(import.meta.dirname, "src/data/photobooks/PHOTOBOOKS.json"),

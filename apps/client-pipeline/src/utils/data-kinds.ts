@@ -28,6 +28,7 @@ const COMBINED_KINDS = [
   "plugins",
   "bio",
   "photosets",
+  "rawvsedited",
   "relatedphotos",
 ] as const;
 
@@ -93,6 +94,12 @@ export const KIND_INFO: Record<CombinedKind, KindInfo> = {
     heading: "Photo Sets",
     pending: "Photo Set",
     folder: "photo-sets",
+  },
+  rawvsedited: {
+    file: "RAWVSEDITED.json",
+    heading: "Unedited originals",
+    pending: "unedited original",
+    folder: "raw-vs-edited",
   },
   relatedphotos: {
     file: "RELATEDPHOTOS.json",

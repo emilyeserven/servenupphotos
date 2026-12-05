@@ -1,38 +1,42 @@
 import { ImageUpIcon } from "lucide-react";
-import { OriginalComparisonCard } from "#components/edit-in-flight/original-comparison-card";
-import { OriginalFacesCards } from "#components/edit-in-flight/original-faces-card";
-import { type Editable, type PhotoJson } from "#components/edit-in-flight/photo-json";
-import { newSize } from "#components/edit-in-flight/replace-image";
+import { OriginalComparisonCard } from "#components/OriginalComparisonCard";
+import { OriginalFacesCards } from "#components/OriginalFacesCards";
+import { type UneditedOriginal, useUneditedOriginal } from "#hooks/use-unedited-original";
+import { newSize } from "@servenup/client-pipeline/src/components/edit-in-flight/replace-image";
+import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
+import { ReadingNote } from "@servenup/client-pipeline/src/components/query-result";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import {
-  type UneditedOriginal,
-  useUneditedOriginal,
-} from "#components/edit-in-flight/use-unedited-original";
-import { ErrorNote } from "#components/error-note";
-import { ReadingNote } from "#components/query-result";
-import { Button } from "#components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
-import { Input } from "#components/ui/input";
-import { Spinner } from "#components/ui/spinner";
-import type { SanitizedExif } from "#queries/exif";
-
-interface UneditedOriginalCardsProps {
-  editable: Editable;
-  /** The photo's JSON as last saved. */
-  saved: PhotoJson;
-  /** Other changes are waiting for Save changes, which saving the original would leave out. */
-  unsaved: boolean;
-  /** Saving the other changes is under way. */
-  disabled: boolean;
-}
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import { Input } from "@servenup/client-pipeline/src/components/ui/input";
+import { Spinner } from "@servenup/client-pipeline/src/components/ui/spinner";
+import type { SanitizedExif } from "@servenup/client-pipeline/src/queries/exif";
+import type { PhotoSectionProps } from "@servenup/client-pipeline/src/utils/plugin-manifest";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 /**
  * The Photo page's Original section: the photo's unedited original, straight from the camera,
  * compared with the edit, the part of it the edit was cropped to, its pixelated faces, whether the
- * portfolio's Raw vs Edited page shows it, and uploading it (or another in its place).
+ * portfolio's Raw vs Edited page shows it, and uploading it (or another in its place). A photo
+ * saved without an ID can't have one, since the original's file is named by it.
  */
-export function UneditedOriginalCards({ editable, saved, ...state }: UneditedOriginalCardsProps) {
-  const original = useUneditedOriginal(editable, saved);
-  const blocked = state.unsaved || state.disabled || original.busy;
+export function OriginalSection(props: PhotoSectionProps) {
+  const id = props.saved.id;
+  if (typeof id !== "number") {
+    return <EmptyNote>Give the photo an ID before adding its unedited original.</EmptyNote>;
+  }
+  return <OriginalCards id={id} {...props} />;
+}
+
+/** The original's cards for the photo with this ID. */
+function OriginalCards({ id, saved, disabled }: PhotoSectionProps & { id: number }) {
+  const original = useUneditedOriginal(id, saved);
+  const blocked = disabled || original.busy;
   const entry = original.original;
   const parts = { original, saved, blocked };
   return (
@@ -43,21 +47,13 @@ export function UneditedOriginalCards({ editable, saved, ...state }: UneditedOri
           <OriginalFacesCards entry={entry} {...parts} />
         </>
       )}
-      <UploadCard original={original} blocked={blocked} unsaved={state.unsaved} />
+      <UploadCard original={original} blocked={blocked} />
     </>
   );
 }
 
 /** Uploading the original, or another in its place. */
-function UploadCard({
-  original,
-  blocked,
-  unsaved,
-}: {
-  original: UneditedOriginal;
-  blocked: boolean;
-  unsaved: boolean;
-}) {
+function UploadCard({ original, blocked }: { original: UneditedOriginal; blocked: boolean }) {
   return (
     <Card>
       <CardHeader>
@@ -66,16 +62,11 @@ function UploadCard({
         </CardTitle>
         <CardDescription>
           The JPEG straight from the camera, before editing, to compare with this photo. It&apos;s
-          uploaded to R2 with every size and saved in the photo&apos;s JSON, waiting for Commit. The
+          uploaded to R2 with every size and saved in its own file, waiting for Commit. The
           portfolio only shows it once it&apos;s marked to.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        {unsaved && (
-          <p className="text-muted-foreground text-sm">
-            Save or undo the other changes first, since this saves the JSON.
-          </p>
-        )}
         <UploadSteps original={original} blocked={blocked} />
       </CardContent>
     </Card>

@@ -1,14 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { SquareSplitHorizontal } from "lucide-react";
+import { originalOf } from "#utils/compared-photos";
+import type { SlotProps } from "@servenup/portfolio/src/utils/slot-props";
 import { Button } from "@servenup/shared/components/ui/button";
-import type { Photo } from "@servenup/shared/utils/photos";
 
 /**
  * The photo viewer's Raw vs Edited button, for a photo whose unedited original is shown on the
  * portfolio: opens the photo on the Raw vs Edited page, next to its original. Nothing for other photos.
  */
-export function RawVsEditedLink({ photo }: { photo: Photo }) {
-  if (!photo.original) return null;
+export function RawVsEditedLink({ photo }: SlotProps["photo-viewer.buttons"]) {
+  if (!originalOf(photo.id)) return null;
   return (
     <Button
       asChild

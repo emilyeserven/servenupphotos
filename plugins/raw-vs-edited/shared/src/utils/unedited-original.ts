@@ -1,7 +1,7 @@
-import type { PhotoImages } from "#utils/photo-image";
+import type { PhotoImages } from "@servenup/shared/utils/photo-image";
 
-// Imported by private-notes.ts in the Vite config as well as by the app, so this file only imports
-// types, by relative path.
+// Imported by the portfolio part's vite.ts in the Vite config as well as by both apps, so this file
+// only imports types.
 
 /**
  * The part of an unedited original that the edit shows, in the original's pixels, for an edit that
