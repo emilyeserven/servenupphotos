@@ -1,6 +1,6 @@
 # Post Directly to Instagram
 
-Post Directly to Instagram is a [plugin](plugin-architecture.md) (`plugins/post-to-instagram`) whose queue posts photos to Instagram on its own at a chosen time. Photos are queued from **Planned Posts** (`/instagram-planned`), and the queue is listed on the Instagram page's **Queue** tab (`/instagram?tab=queue`). The Go backend keeps it in `plugins/post-to-instagram/queue.json` next to the settings (`plugins/post-to-instagram/be-pipeline`); a queue kept as `instagram-queue.json` before the plugin existed is moved there on start.
+Post Directly to Instagram is a [plugin](plugin-architecture.md) (`plugins/post-to-instagram`) whose queue posts photos to Instagram on its own at a chosen time. It requires the [Instagram](instagram.md) plugin, whose pages it adds to, so it's off while Instagram is off. Photos are queued from **Planned Posts** (`/instagram/planned`), and the queue is listed on the Instagram page's **Queue** tab (`/instagram?tab=queue`). The Go backend keeps it in `plugins/post-to-instagram/queue.json` next to the settings (`plugins/post-to-instagram/be-pipeline`); a queue kept as `instagram-queue.json` before the plugin existed is moved there on start.
 
 ## The plugin
 

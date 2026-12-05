@@ -26,7 +26,6 @@ import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as GearPicturesRouteImport } from './routes/gear-pictures'
 import { Route as GenreSuggestionsRouteImport } from './routes/genre-suggestions'
 import { Route as InFlightRouteImport } from './routes/in-flight'
-import { Route as InstagramRouteImport } from './routes/instagram'
 import { Route as InstagramPlannedRouteImport } from './routes/instagram-planned'
 import { Route as LocalizationsRouteImport } from './routes/localizations'
 import { Route as LocationNamesRouteImport } from './routes/location-names'
@@ -54,6 +53,7 @@ import { Route as GearPhotosIndexRouteImport } from './../../../plugins/gear-pho
 import { Route as GenresDotindexRouteImport } from './routes/genres.index'
 import { Route as GenresDotidRouteImport } from './routes/genres.$id'
 import { Route as GraphIndexRouteImport } from './../../../plugins/graph/client-pipeline/src/routes/graph/index'
+import { Route as InstagramIndexRouteImport } from './../../../plugins/instagram/client-pipeline/src/routes/instagram/index'
 import { Route as LightroomAlbumsIndexRouteImport } from './../../../plugins/lightroom-albums/client-pipeline/src/routes/lightroom-albums/index'
 import { Route as LikesIndexRouteImport } from './../../../plugins/likes/client-pipeline/src/routes/likes/index'
 import { Route as MetadataGroupsIndexRouteImport } from './../../../plugins/metadata-groups/client-pipeline/src/routes/metadata-groups/index'
@@ -81,6 +81,7 @@ import { Route as AlbumsDotidDotlayoutRouteImport } from './routes/albums.$id.la
 import { Route as BooksIdIndexRouteImport } from './../../../plugins/books/client-pipeline/src/routes/books/$id/index'
 import { Route as BooksIdPartRouteImport } from './../../../plugins/books/client-pipeline/src/routes/books/$id/$part'
 import { Route as BooksImportIndexRouteImport } from './../../../plugins/books/client-pipeline/src/routes/books/import/index'
+import { Route as InstagramPlannedIndexRouteImport } from './../../../plugins/instagram/client-pipeline/src/routes/instagram/planned/index'
 import { Route as LightroomAlbumsImportIndexRouteImport } from './../../../plugins/lightroom-albums/client-pipeline/src/routes/lightroom-albums/import/index'
 import { Route as LikesSharedIndexRouteImport } from './../../../plugins/likes/client-pipeline/src/routes/likes/shared/index'
 import { Route as PrintingQueueIndexRouteImport } from './../../../plugins/printing/client-pipeline/src/routes/printing/queue/index'
@@ -171,11 +172,6 @@ const GenreSuggestionsRoute = GenreSuggestionsRouteImport.update({
 const InFlightRoute = InFlightRouteImport.update({
   id: '/in-flight',
   path: '/in-flight',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InstagramRoute = InstagramRouteImport.update({
-  id: '/instagram',
-  path: '/instagram',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InstagramPlannedRoute = InstagramPlannedRouteImport.update({
@@ -313,6 +309,11 @@ const GraphIndexRoute = GraphIndexRouteImport.update({
   path: '/graph/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InstagramIndexRoute = InstagramIndexRouteImport.update({
+  id: '/instagram/',
+  path: '/instagram/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LightroomAlbumsIndexRoute = LightroomAlbumsIndexRouteImport.update({
   id: '/lightroom-albums/',
   path: '/lightroom-albums/',
@@ -448,6 +449,11 @@ const BooksImportIndexRoute = BooksImportIndexRouteImport.update({
   path: '/books/import/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InstagramPlannedIndexRoute = InstagramPlannedIndexRouteImport.update({
+  id: '/instagram/planned/',
+  path: '/instagram/planned/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LightroomAlbumsImportIndexRoute =
   LightroomAlbumsImportIndexRouteImport.update({
     id: '/lightroom-albums/import/',
@@ -498,7 +504,6 @@ export interface FileRoutesByFullPath {
   '/gear-pictures': typeof GearPicturesRoute
   '/genre-suggestions': typeof GenreSuggestionsRoute
   '/in-flight': typeof InFlightRoute
-  '/instagram': typeof InstagramRoute
   '/instagram-planned': typeof InstagramPlannedRoute
   '/localizations': typeof LocalizationsRoute
   '/location-names': typeof LocationNamesRoute
@@ -534,6 +539,7 @@ export interface FileRoutesByFullPath {
   '/gear-photos/': typeof GearPhotosIndexRoute
   '/genres/': typeof GenresDotindexRoute
   '/graph/': typeof GraphIndexRoute
+  '/instagram/': typeof InstagramIndexRoute
   '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
   '/likes/': typeof LikesIndexRoute
   '/metadata-groups/': typeof MetadataGroupsIndexRoute
@@ -555,6 +561,7 @@ export interface FileRoutesByFullPath {
   '/albums/$id/': typeof AlbumsDotidDotindexRoute
   '/books/$id/': typeof BooksIdIndexRoute
   '/books/import/': typeof BooksImportIndexRoute
+  '/instagram/planned/': typeof InstagramPlannedIndexRoute
   '/lightroom-albums/import/': typeof LightroomAlbumsImportIndexRoute
   '/likes/shared/': typeof LikesSharedIndexRoute
   '/printing/queue/': typeof PrintingQueueIndexRoute
@@ -578,7 +585,6 @@ export interface FileRoutesByTo {
   '/gear-pictures': typeof GearPicturesRoute
   '/genre-suggestions': typeof GenreSuggestionsRoute
   '/in-flight': typeof InFlightRoute
-  '/instagram': typeof InstagramRoute
   '/instagram-planned': typeof InstagramPlannedRoute
   '/localizations': typeof LocalizationsRoute
   '/location-names': typeof LocationNamesRoute
@@ -611,6 +617,7 @@ export interface FileRoutesByTo {
   '/gear-photos': typeof GearPhotosIndexRoute
   '/genres': typeof GenresDotindexRoute
   '/graph': typeof GraphIndexRoute
+  '/instagram': typeof InstagramIndexRoute
   '/lightroom-albums': typeof LightroomAlbumsIndexRoute
   '/likes': typeof LikesIndexRoute
   '/metadata-groups': typeof MetadataGroupsIndexRoute
@@ -632,6 +639,7 @@ export interface FileRoutesByTo {
   '/albums/$id': typeof AlbumsDotidDotindexRoute
   '/books/$id': typeof BooksIdIndexRoute
   '/books/import': typeof BooksImportIndexRoute
+  '/instagram/planned': typeof InstagramPlannedIndexRoute
   '/lightroom-albums/import': typeof LightroomAlbumsImportIndexRoute
   '/likes/shared': typeof LikesSharedIndexRoute
   '/printing/queue': typeof PrintingQueueIndexRoute
@@ -656,7 +664,6 @@ export interface FileRoutesById {
   '/gear-pictures': typeof GearPicturesRoute
   '/genre-suggestions': typeof GenreSuggestionsRoute
   '/in-flight': typeof InFlightRoute
-  '/instagram': typeof InstagramRoute
   '/instagram-planned': typeof InstagramPlannedRoute
   '/localizations': typeof LocalizationsRoute
   '/location-names': typeof LocationNamesRoute
@@ -692,6 +699,7 @@ export interface FileRoutesById {
   '/gear-photos/': typeof GearPhotosIndexRoute
   '/genres/': typeof GenresDotindexRoute
   '/graph/': typeof GraphIndexRoute
+  '/instagram/': typeof InstagramIndexRoute
   '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
   '/likes/': typeof LikesIndexRoute
   '/metadata-groups/': typeof MetadataGroupsIndexRoute
@@ -713,6 +721,7 @@ export interface FileRoutesById {
   '/albums/$id/': typeof AlbumsDotidDotindexRoute
   '/books/$id/': typeof BooksIdIndexRoute
   '/books/import/': typeof BooksImportIndexRoute
+  '/instagram/planned/': typeof InstagramPlannedIndexRoute
   '/lightroom-albums/import/': typeof LightroomAlbumsImportIndexRoute
   '/likes/shared/': typeof LikesSharedIndexRoute
   '/printing/queue/': typeof PrintingQueueIndexRoute
@@ -738,7 +747,6 @@ export interface FileRouteTypes {
     | '/gear-pictures'
     | '/genre-suggestions'
     | '/in-flight'
-    | '/instagram'
     | '/instagram-planned'
     | '/localizations'
     | '/location-names'
@@ -774,6 +782,7 @@ export interface FileRouteTypes {
     | '/gear-photos/'
     | '/genres/'
     | '/graph/'
+    | '/instagram/'
     | '/lightroom-albums/'
     | '/likes/'
     | '/metadata-groups/'
@@ -795,6 +804,7 @@ export interface FileRouteTypes {
     | '/albums/$id/'
     | '/books/$id/'
     | '/books/import/'
+    | '/instagram/planned/'
     | '/lightroom-albums/import/'
     | '/likes/shared/'
     | '/printing/queue/'
@@ -818,7 +828,6 @@ export interface FileRouteTypes {
     | '/gear-pictures'
     | '/genre-suggestions'
     | '/in-flight'
-    | '/instagram'
     | '/instagram-planned'
     | '/localizations'
     | '/location-names'
@@ -851,6 +860,7 @@ export interface FileRouteTypes {
     | '/gear-photos'
     | '/genres'
     | '/graph'
+    | '/instagram'
     | '/lightroom-albums'
     | '/likes'
     | '/metadata-groups'
@@ -872,6 +882,7 @@ export interface FileRouteTypes {
     | '/albums/$id'
     | '/books/$id'
     | '/books/import'
+    | '/instagram/planned'
     | '/lightroom-albums/import'
     | '/likes/shared'
     | '/printing/queue'
@@ -895,7 +906,6 @@ export interface FileRouteTypes {
     | '/gear-pictures'
     | '/genre-suggestions'
     | '/in-flight'
-    | '/instagram'
     | '/instagram-planned'
     | '/localizations'
     | '/location-names'
@@ -931,6 +941,7 @@ export interface FileRouteTypes {
     | '/gear-photos/'
     | '/genres/'
     | '/graph/'
+    | '/instagram/'
     | '/lightroom-albums/'
     | '/likes/'
     | '/metadata-groups/'
@@ -952,6 +963,7 @@ export interface FileRouteTypes {
     | '/albums/$id/'
     | '/books/$id/'
     | '/books/import/'
+    | '/instagram/planned/'
     | '/lightroom-albums/import/'
     | '/likes/shared/'
     | '/printing/queue/'
@@ -976,7 +988,6 @@ export interface RootRouteChildren {
   GearPicturesRoute: typeof GearPicturesRoute
   GenreSuggestionsRoute: typeof GenreSuggestionsRoute
   InFlightRoute: typeof InFlightRoute
-  InstagramRoute: typeof InstagramRoute
   InstagramPlannedRoute: typeof InstagramPlannedRoute
   LocalizationsRoute: typeof LocalizationsRoute
   LocationNamesRoute: typeof LocationNamesRoute
@@ -1010,6 +1021,7 @@ export interface RootRouteChildren {
   GearPhotosIndexRoute: typeof GearPhotosIndexRoute
   GenresDotindexRoute: typeof GenresDotindexRoute
   GraphIndexRoute: typeof GraphIndexRoute
+  InstagramIndexRoute: typeof InstagramIndexRoute
   LightroomAlbumsIndexRoute: typeof LightroomAlbumsIndexRoute
   LikesIndexRoute: typeof LikesIndexRoute
   MetadataGroupsIndexRoute: typeof MetadataGroupsIndexRoute
@@ -1026,6 +1038,7 @@ export interface RootRouteChildren {
   TripLines_DottripsDotidRoute: typeof TripLines_DottripsDotidRoute
   BooksIdIndexRoute: typeof BooksIdIndexRoute
   BooksImportIndexRoute: typeof BooksImportIndexRoute
+  InstagramPlannedIndexRoute: typeof InstagramPlannedIndexRoute
   LightroomAlbumsImportIndexRoute: typeof LightroomAlbumsImportIndexRoute
   LikesSharedIndexRoute: typeof LikesSharedIndexRoute
   PrintingQueueIndexRoute: typeof PrintingQueueIndexRoute
@@ -1151,13 +1164,6 @@ declare module '@tanstack/react-router' {
       path: '/in-flight'
       fullPath: '/in-flight'
       preLoaderRoute: typeof InFlightRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/instagram': {
-      id: '/instagram'
-      path: '/instagram'
-      fullPath: '/instagram'
-      preLoaderRoute: typeof InstagramRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/instagram-planned': {
@@ -1349,6 +1355,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GraphIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/instagram/': {
+      id: '/instagram/'
+      path: '/instagram'
+      fullPath: '/instagram/'
+      preLoaderRoute: typeof InstagramIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lightroom-albums/': {
       id: '/lightroom-albums/'
       path: '/lightroom-albums'
@@ -1538,6 +1551,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BooksImportIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/instagram/planned/': {
+      id: '/instagram/planned/'
+      path: '/instagram/planned'
+      fullPath: '/instagram/planned/'
+      preLoaderRoute: typeof InstagramPlannedIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lightroom-albums/import/': {
       id: '/lightroom-albums/import/'
       path: '/lightroom-albums/import'
@@ -1645,7 +1665,6 @@ const rootRouteChildren: RootRouteChildren = {
   GearPicturesRoute: GearPicturesRoute,
   GenreSuggestionsRoute: GenreSuggestionsRoute,
   InFlightRoute: InFlightRoute,
-  InstagramRoute: InstagramRoute,
   InstagramPlannedRoute: InstagramPlannedRoute,
   LocalizationsRoute: LocalizationsRoute,
   LocationNamesRoute: LocationNamesRoute,
@@ -1679,6 +1698,7 @@ const rootRouteChildren: RootRouteChildren = {
   GearPhotosIndexRoute: GearPhotosIndexRoute,
   GenresDotindexRoute: GenresDotindexRoute,
   GraphIndexRoute: GraphIndexRoute,
+  InstagramIndexRoute: InstagramIndexRoute,
   LightroomAlbumsIndexRoute: LightroomAlbumsIndexRoute,
   LikesIndexRoute: LikesIndexRoute,
   MetadataGroupsIndexRoute: MetadataGroupsIndexRoute,
@@ -1695,6 +1715,7 @@ const rootRouteChildren: RootRouteChildren = {
   TripLines_DottripsDotidRoute: TripLines_DottripsDotidRoute,
   BooksIdIndexRoute: BooksIdIndexRoute,
   BooksImportIndexRoute: BooksImportIndexRoute,
+  InstagramPlannedIndexRoute: InstagramPlannedIndexRoute,
   LightroomAlbumsImportIndexRoute: LightroomAlbumsImportIndexRoute,
   LikesSharedIndexRoute: LikesSharedIndexRoute,
   PrintingQueueIndexRoute: PrintingQueueIndexRoute,

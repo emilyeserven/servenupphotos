@@ -1,14 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { SocialPhoto } from "#queries/publish";
-import { instagramShortBy, instagramUrgency, photoProblems } from "#utils/needs-attention";
-
-test("is high with 5 or more days to schedule and medium with 4 or fewer", () => {
-  assert.equal(instagramUrgency(instagramShortBy(0)), "high");
-  assert.equal(instagramUrgency(5), "high");
-  assert.equal(instagramUrgency(4), "medium");
-  assert.equal(instagramUrgency(1), "medium");
-});
+import { photoProblems } from "#utils/needs-attention";
 
 test("leaves photos an LLM found no place for out of the photos without a place", () => {
   const data = {

@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { CalendarIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { type ReactNode, useMemo } from "react";
 import { FieldLabel } from "#components/field-label";
@@ -8,6 +7,9 @@ import { Button } from "#components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { Input } from "#components/ui/input";
 import { Textarea } from "#components/ui/textarea";
+import { usePlannedPostDays } from "#hooks/use-planned-post-days";
+import { photoIdOf } from "#utils/photo-id";
+import type { PlannedPostDays } from "#utils/plugin-manifest";
 import { usedPostDays } from "#utils/social-post-dates";
 import { type PostedPhotoFile } from "#utils/social-post-days";
 import {
@@ -28,8 +30,6 @@ interface SocialPostsCardProps {
   onChange: (value: SocialPostDraft[]) => void;
   /** The photo file's path, so its own days aren't grayed out as another photo's. */
   path: string;
-  /** The day the Instagram calendar has the photo scheduled for, as YYYY-MM-DD, or null. */
-  calendarDate: string | null;
   /** Saving is underway, so changing them now would not change the file. */
   disabled: boolean;
   /** The photo's JSON as it's being edited, which Generate makes captions from. */
@@ -40,15 +40,11 @@ interface SocialPostsCardProps {
  * The photo's posts on social media, each with its platform, whether it's planned or scheduled, its
  * day, link, caption and hashtags, saved as the JSON's "socialPosts".
  */
-export function SocialPostsCard({
-  value,
-  onChange,
-  path,
-  calendarDate,
-  disabled,
-  photo,
-}: SocialPostsCardProps) {
+export function SocialPostsCard({ value, onChange, path, disabled, photo }: SocialPostsCardProps) {
   const files = usePostedPhotoFiles();
+  // The days switched-on plugins plan, such as the Instagram calendar's: this photo's are noted, and
+  // other photos' grayed out on the date pickers.
+  const planned = usePlannedPostDays();
   const update = (id: string, next: Partial<SocialPostDraft>) =>
     onChange(value.map((post) => (post.id === id ? { ...post, ...next } : post)));
   return (
@@ -61,7 +57,7 @@ export function SocialPostsCard({
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        <CalendarNote date={calendarDate} />
+        <PlannedNotes planned={planned} photo={photo} />
         {value.length === 0 && <EmptyNote>No posts yet.</EmptyNote>}
         {value.map((post, index) => (
           <SocialPostFields
@@ -72,6 +68,7 @@ export function SocialPostsCard({
             photo={photo}
             files={files}
             path={path}
+            planned={planned}
             onChange={(next) => update(post.id, next)}
             onRemove={() => onChange(value.filter((p) => p.id !== post.id))}
           />
@@ -90,21 +87,30 @@ export function SocialPostsCard({
   );
 }
 
-/** The day the Instagram calendar has the photo on, which is set there rather than here. */
-function CalendarNote({ date }: { date: string | null }) {
-  if (!date) return null;
-  return (
-    <p className="text-muted-foreground flex items-center gap-2 text-sm">
+/**
+ * The days plugins plan the photo for, such as its day on the Instagram calendar, which are set
+ * there rather than here.
+ */
+function PlannedNotes({
+  planned,
+  photo,
+}: {
+  planned: readonly PlannedPostDays[];
+  photo: Record<string, unknown>;
+}) {
+  const id = photoIdOf({ data: photo });
+  const notes = planned.flatMap(({ where, days }) => {
+    const day = id === undefined ? undefined : days.get(id);
+    return day ? [{ where, day }] : [];
+  });
+  return notes.map(({ where, day }) => (
+    <p key={where} className="text-muted-foreground flex items-center gap-2 text-sm">
       <CalendarIcon className="size-4 shrink-0" />
       <span>
-        On the{" "}
-        <Link to="/instagram" className="underline underline-offset-4">
-          Instagram calendar
-        </Link>{" "}
-        for {date}.
+        On {where} for {day}.
       </span>
     </p>
-  );
+  ));
 }
 
 interface SocialPostFieldsProps {
@@ -117,6 +123,8 @@ interface SocialPostFieldsProps {
   files: PostedPhotoFile[];
   /** The photo file's path, left out of those days. */
   path: string;
+  /** The days plugins plan other photos for, grayed out too. */
+  planned: readonly PlannedPostDays[];
   onChange: (next: Partial<SocialPostDraft>) => void;
   onRemove: () => void;
 }
@@ -129,12 +137,13 @@ function SocialPostFields({
   photo,
   files,
   path,
+  planned,
   onChange,
   onRemove,
 }: SocialPostFieldsProps) {
   const usedDays = useMemo(
-    () => usedPostDays(files, post.platform, path),
-    [files, post.platform, path],
+    () => usedPostDays(files, post.platform, path, planned),
+    [files, post.platform, path, planned],
   );
   const id = (field: string) => `${post.id}-${field}`;
   const input = (field: "url" | "hashtags") => ({

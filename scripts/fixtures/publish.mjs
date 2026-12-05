@@ -1,23 +1,9 @@
 // Sample answers for the routes in routes_publish.go.
-import {
-  FOLDER,
-  PULL_REQUEST,
-  REPO,
-  added,
-  fileUrl,
-  headPhotos,
-  imagesOf,
-  entryFixtures,
-  pendingSave,
-} from "./shared.mjs";
+import { FOLDER, PULL_REQUEST, REPO, fileUrl, headPhotos, imagesOf } from "./shared.mjs";
 
-/**
- * A photo as the Instagram calendar and the photo page's Spotlight card read it: the first is scheduled, every other
- * one eligible.
- */
+/** A photo as the Instagram calendar and the photo page's Spotlight card read it: every other one eligible. */
 function socialPhoto({ path: filePath, data }, i) {
   const images = imagesOf(data);
-  const socialMediaPublishDate = i === 0 ? "2026-10-23" : null;
   return {
     path: filePath,
     fileUrl: fileUrl(filePath, PULL_REQUEST.branch),
@@ -27,8 +13,7 @@ function socialPhoto({ path: filePath, data }, i) {
     title: data.title,
     image: images.thumbnail ?? images.xsmall ?? null,
     isSocialMediaEligible: i % 2 === 0,
-    socialMediaPublishDate,
-    data: { ...data, socialMediaPublishDate },
+    data,
   };
 }
 
@@ -68,11 +53,5 @@ export function publishFixtures() {
       photos: headPhotos.map(attentionPhoto),
       unreadable: [],
     },
-    "PUT /api/publish/instagram": ({ body }) => ({ ...pendingSave(), files: body?.dates?.length }),
-    ...entryFixtures("notstored", "2026-11-11", added.notstored[1].data, (body) => ({
-      ...body,
-      id: "2026-11-11",
-      day: "2026-11-11",
-    })),
   };
 }

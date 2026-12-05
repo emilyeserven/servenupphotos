@@ -1,7 +1,6 @@
 import {
   ActivityIcon,
   BookImageIcon,
-  CalendarDaysIcon,
   RouteIcon,
   CameraIcon,
   DatabaseIcon,
@@ -10,7 +9,6 @@ import {
   LanguagesIcon,
   LayoutGridIcon,
   LightbulbIcon,
-  ListChecksIcon,
   ListTreeIcon,
   type LucideIcon,
   MapPinIcon,
@@ -137,12 +135,6 @@ export const navGroups: readonly NavGroup[] = [
   {
     title: "Publish",
     items: [
-      {
-        title: "Instagram",
-        url: "/instagram",
-        icon: CalendarDaysIcon,
-        children: [{ title: "Planned Posts", url: "/instagram-planned", icon: ListChecksIcon }],
-      },
       { title: "Captions", url: "/caption-templates", icon: MessageSquareTextIcon },
       {
         title: "Prompts",

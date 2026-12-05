@@ -9,6 +9,7 @@ import {
   pluginsQuery,
   switchPluginMutation,
 } from "#queries/plugins";
+import { requiredOff } from "#utils/plugin-requires";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 /** The plugins list with one plugin replaced by its saved state. */
@@ -16,18 +17,35 @@ function withSaved(old: PluginsResponse | undefined, saved: PluginInfo) {
   return old && { plugins: old.plugins.map((p) => (p.id === saved.id ? saved : p)) };
 }
 
-/** One plugin's switch, saved as soon as it's flipped. */
-function PluginSwitch({ plugin }: { plugin: PluginInfo }) {
+/**
+ * Says a plugin whose switch is on stays off until the plugins it needs (needsOff, by name) are on;
+ * nothing while its switch is off or none is off.
+ */
+function NeedsNote({ on, needsOff }: { on: boolean; needsOff: string[] }) {
+  if (!on || needsOff.length === 0) return null;
+  return (
+    <p className="text-muted-foreground text-sm">
+      Stays off until {needsOff.join(" and ")} is turned on, since it needs{" "}
+      {needsOff.length === 1 ? "it" : "them"}.
+    </p>
+  );
+}
+
+/** One plugin's switch, saved as soon as it's flipped, and the plugins it needs that are off (by name). */
+function PluginSwitch({ plugin, needsOff }: { plugin: PluginInfo; needsOff: string[] }) {
   const queryClient = useQueryClient();
   const flip = useMutation({
     ...switchPluginMutation,
-    onSuccess: (saved) =>
+    onSuccess: (saved) => {
       queryClient.setQueryData<PluginsResponse>(pluginsQuery.queryKey, (old) =>
         withSaved(old, saved),
-      ),
+      );
+      // Plugins that require this one turn on or off with it.
+      void queryClient.invalidateQueries({ queryKey: pluginsQuery.queryKey });
+    },
   });
   // While saving, show the switch where it's going.
-  const shown = flip.variables && flip.isPending ? flip.variables.enabled : plugin.enabled;
+  const shown = flip.variables && flip.isPending ? flip.variables.enabled : plugin.switchedOn;
   return (
     <div className="flex flex-col gap-1">
       <SettingsSwitch
@@ -36,6 +54,7 @@ function PluginSwitch({ plugin }: { plugin: PluginInfo }) {
         value={shown}
         onChange={(enabled) => flip.mutate({ id: plugin.id, enabled })}
       />
+      <NeedsNote on={shown} needsOff={needsOff} />
       {flip.isError && <ErrorNote error={flip.error} />}
     </div>
   );
@@ -62,7 +81,13 @@ export function PluginsCard() {
             data.plugins.length === 0 ? (
               <EmptyNote>No plugins are installed yet.</EmptyNote>
             ) : (
-              data.plugins.map((plugin) => <PluginSwitch key={plugin.id} plugin={plugin} />)
+              data.plugins.map((plugin) => (
+                <PluginSwitch
+                  key={plugin.id}
+                  plugin={plugin}
+                  needsOff={requiredOff(data.plugins, plugin)}
+                />
+              ))
             )
           }
         </QueryResult>

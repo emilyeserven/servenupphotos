@@ -27,11 +27,11 @@ type photosBody struct {
 // the calendar and Grid Anchors in one step, and `PUT` and `DELETE /instagram/not-stored/{id}`
 // save and remove a day's Not Stored post, all as changes waiting for Commit.
 func (s *server) addRoutes(r *plugin.Router) {
-	r.HandleFunc("PUT /"+ID+"/photos", s.savePhotos)
+	r.HandleFunc("PUT /instagram/photos", s.savePhotos)
 	plugin.EntryRoutes[NotStoredPost]{
 		Data:    s.data,
 		Kind:    NotStoredKind,
-		Path:    "/" + ID + "/not-stored",
+		Path:    "/instagram/not-stored",
 		What:    "Not Stored post",
 		MaxBody: 4 << 10,
 		Valid:   validNotStoredPost,

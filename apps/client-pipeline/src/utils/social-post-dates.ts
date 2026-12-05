@@ -1,4 +1,4 @@
-import { PUBLISH_DATE } from "#utils/photo-fields";
+import type { PlannedPostDays } from "#utils/plugin-manifest";
 import { type PostedPhotoFile, postsByDay } from "#utils/social-post-days";
 
 /** Each day other photos post on, as YYYY-MM-DD, with those photos' names. */
@@ -9,28 +9,33 @@ function addName(used: UsedPostDays, day: string, name: string) {
   if (!names.includes(name)) used.set(day, [...names, name]);
 }
 
-/** The Instagram calendar's day for each photo that has one (`socialMediaPublishDate`). */
-function addCalendarDays(used: UsedPostDays, files: PostedPhotoFile[]) {
+/** The day a plugin plans for each of files that has one, such as its day on the Instagram calendar. */
+function addPlannedDays(used: UsedPostDays, files: PostedPhotoFile[], planned: PlannedPostDays) {
   for (const file of files) {
-    const day = file.data[PUBLISH_DATE];
-    if (typeof day === "string" && day) addName(used, day, file.name);
+    const id = file.data.id;
+    const day = typeof id === "number" ? planned.days.get(id) : undefined;
+    if (day) addName(used, day, file.name);
   }
 }
 
 /**
  * The days photos other than the one at exceptPath already post on platform, from their
- * `socialPosts`. For Instagram, their days on the Instagram calendar count too.
+ * `socialPosts` and the days switched-on plugins plan for that platform (planned), such as the
+ * Instagram calendar's.
  */
 export function usedPostDays(
   files: PostedPhotoFile[],
   platform: string,
   exceptPath: string,
+  planned: readonly PlannedPostDays[] = [],
 ): UsedPostDays {
   const others = files.filter((file) => file.path !== exceptPath);
   const used: UsedPostDays = new Map();
   for (const [day, posts] of postsByDay(others, platform)) {
     for (const post of posts) addName(used, day, post.photo.name);
   }
-  if (platform === "instagram") addCalendarDays(used, others);
+  for (const days of planned) {
+    if (days.platform === platform) addPlannedDays(used, others, days);
+  }
   return used;
 }
