@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { CopyPromptButton } from "#components/bulk-tagging/pick-controls";
 import { ContactSheetsButton, useContactSheets } from "#components/contact-sheets-button";
-import { PasteAnswer, UnknownPhotos } from "#components/paste-answer";
+import { PasteAnswer, type PromptToSend, UnknownPhotos } from "#components/paste-answer";
 import { type FlagItem, FlagList } from "#components/quality-check/flag-list";
 import { SectionTitle } from "#components/section-title";
 import { usePastedAnswer } from "#hooks/use-pasted-answer";
@@ -50,6 +50,11 @@ export function PixelationCheck({ photos, every }: PixelationCheckProps) {
   const pasted = usePastedAnswer((text) => readPixelationAnswer(text, answerable));
   const sheetPhotos = useMemo(() => autogroupSheetPhotos(photos), [photos]);
   const contact = useContactSheets(sheetPhotos);
+  const prompt: PromptToSend = {
+    feature: "Quality check",
+    prompt: () => pixelationPrompt(photos, contact.sheets),
+    disabled: photos.length === 0 || contact.pending,
+  };
   return (
     <section className="flex flex-col gap-3">
       <SectionTitle>License plates and faces</SectionTitle>
@@ -61,10 +66,10 @@ export function PixelationCheck({ photos, every }: PixelationCheckProps) {
       <ContactSheetsButton state={contact} />
       <CopyPromptButton
         label={`Copy the pixelation prompt for ${count(photos.length, "photo")}`}
-        disabled={photos.length === 0 || contact.pending}
-        prompt={() => pixelationPrompt(photos, contact.sheets)}
+        disabled={prompt.disabled}
+        prompt={prompt.prompt}
       />
-      <PasteAnswer pasted={pasted} label="Review the flagged photos" />
+      <PasteAnswer pasted={pasted} label="Review the flagged photos" send={prompt} />
       {pasted.answer && (
         <AnswerView key={pasted.reviews} answer={pasted.answer} photos={answerable} />
       )}

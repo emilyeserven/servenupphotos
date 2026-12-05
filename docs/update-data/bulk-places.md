@@ -48,3 +48,5 @@ When the answer names a photo but gives it no place (an empty `"place"`), **Revi
 > **Frontend analogy:** a "dismissed" list in `localStorage`, like hiding a banner for good, sent along with the query as an exclude filter so the server's counts match what you see.
 
 > **Frontend analogy:** the same dry run and commit as Bulk tagging, with the dry run done client-side: parsing the answer is a pure function of the pasted text and the cached places query, like a `useMemo` over form input.
+
+With the [Hermes](../hermes.md) plugin on, **Send to Hermes** sits above the answer box and sends the place prompt the copy button would copy, in a "Bulk places" session, putting the reply in the box to review. Hermes runs a full agent turn with its tools, so it can open the map links and search the map sites itself.
