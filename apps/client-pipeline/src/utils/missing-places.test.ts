@@ -20,7 +20,7 @@ const photos = autogroupPhotos(
     photo("e-marked", { noGps: true }),
     photo("f-casual", { ...gps, casual: true }),
   ],
-  { scope: "all", skipGrouped: false },
+  { scope: "all" },
 );
 
 describe("missingPlaces", () => {

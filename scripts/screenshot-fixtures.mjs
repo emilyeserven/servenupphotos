@@ -14,6 +14,7 @@ import { bioFixtures } from "./fixtures/bio.mjs";
 import { bucketFixtures } from "./fixtures/bucket.mjs";
 import { camerasFixtures } from "./fixtures/cameras.mjs";
 import { captionsFixtures } from "./fixtures/captions.mjs";
+import { compareFixtures } from "./fixtures/compare.mjs";
 import { dataFixtures } from "./fixtures/data.mjs";
 import { gearPhotosFixtures } from "./fixtures/gear-photos.mjs";
 import { graphFixtures } from "./fixtures/graph.mjs";
@@ -55,6 +56,7 @@ export function defaultFixtures() {
     bucketFixtures(),
     camerasFixtures(),
     captionsFixtures(),
+    compareFixtures(),
     dataFixtures(),
     gearPhotosFixtures(),
     graphFixtures(),

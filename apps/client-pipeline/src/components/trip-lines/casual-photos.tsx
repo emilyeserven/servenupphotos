@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { galleryFiles, isListable } from "#components/gallery/gallery-files";
 import { Button } from "#components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "#components/ui/popover";
+import { useHiddenPhotos } from "#hooks/use-hidden-photos";
 import {
   type InFlightRead,
   photosInFlightQuery,
@@ -48,11 +49,12 @@ function useDayFiles(day: string): DayFile[] | undefined {
   const published = useQuery(publishedPhotosQuery);
   const inFlight = useQuery(photosInFlightQuery);
   const edits = useLocalEditsStore((s) => s.edits);
+  const hidden = useHiddenPhotos();
   return useMemo(() => {
     if (!published.data || inFlight.isPending) return undefined;
     const raw = rawData(published.data, inFlight.data);
     return galleryFiles(published.data, inFlight.data, edits, true)
-      .filter((e) => isListable(e) && dayOf(e.edited) === day)
+      .filter((e) => isListable(e, hidden) && dayOf(e.edited) === day)
       .map((e) => ({
         id: (e.edited as { id: number }).id,
         path: e.path,
@@ -60,7 +62,7 @@ function useDayFiles(day: string): DayFile[] | undefined {
         imageUrl: shownImageUrl(e.edited, e.r2Url),
         before: raw.get(e.path) ?? {},
       }));
-  }, [published.data, inFlight.data, inFlight.isPending, edits, day]);
+  }, [published.data, inFlight.data, inFlight.isPending, edits, hidden, day]);
 }
 
 /** Marks photos casual, or not, as edits waiting for Commit. */

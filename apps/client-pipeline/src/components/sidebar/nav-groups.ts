@@ -23,7 +23,6 @@ import {
   PlaneIcon,
   RefreshCwIcon,
   RotateCcwIcon,
-  ScaleIcon,
   ScalingIcon,
   ScanTextIcon,
   SettingsIcon,
@@ -79,15 +78,7 @@ export const navGroups: readonly NavGroup[] = [
   },
   {
     title: "Pipeline",
-    items: [
-      { title: "Photos in Flight", url: "/in-flight", icon: PlaneIcon },
-      {
-        title: "Compare",
-        url: "/compare",
-        icon: ScaleIcon,
-        children: [{ title: "Autogroup", url: "/compare/autogroup", icon: SparklesIcon }],
-      },
-    ],
+    items: [{ title: "Photos in Flight", url: "/in-flight", icon: PlaneIcon }],
   },
   {
     title: "Organize",

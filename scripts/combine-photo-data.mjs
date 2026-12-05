@@ -104,12 +104,29 @@ function withFile(entries, data, identity, leftOut) {
 }
 
 /**
- * Whether a photo is unselected: not chosen in a compare group, so the pipeline's Commit always
- * leaves it out of ALLPHOTOS.json (see docs/compare-groups.md).
+ * For each kind whose files keep photos off the portfolio, the photo ID an entry hides, or
+ * undefined: Compare's mark files hide a photo once it's unselected (not chosen in a compare group),
+ * as its `HidesPhoto` does for the pipeline's Commit (see docs/compare-groups.md).
  */
-function isUnselected(photo) {
-  const unselected = photo?.unselected;
-  return typeof unselected === "object" && unselected !== null && !Array.isArray(unselected);
+const HIDES_PHOTO = {
+  compare: (entry) => (isObject(entry?.unselected) ? entry.id : undefined),
+};
+
+/** Whether value is a JSON object, not null or an array. */
+function isObject(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/** The IDs of the photos the kinds' entries hide, from each kind's entries by folder. */
+function hiddenPhotos(entriesOf) {
+  const hidden = new Set();
+  for (const [folder, hides] of Object.entries(HIDES_PHOTO)) {
+    for (const entry of entriesOf(folder)) {
+      const id = hides(entry);
+      if (id !== undefined) hidden.add(id);
+    }
+  }
+  return hidden;
 }
 
 /**
@@ -121,12 +138,18 @@ function isCasual(photo) {
 }
 
 /**
- * What the kind's combined list leaves out: for photos, unselected and casual ones, and drafts
- * unless untitled photos are included.
+ * What the kind's combined list leaves out: for photos, hidden ones (such as unselected photos),
+ * casual ones, and drafts unless untitled photos are included.
  */
-function leftOutOf(kind, includeUntitled) {
+function leftOutOf(kind, includeUntitled, hidden) {
   if (kind.folder !== "photos") return () => false;
-  return (photo) => isUnselected(photo) || isCasual(photo) || (!includeUntitled && isDraft(photo));
+  return (photo) =>
+    hidden.has(photo?.id) || isCasual(photo) || isLeftOutDraft(photo, includeUntitled);
+}
+
+/** Whether a photo is a draft the combined list leaves out: always, unless untitled photos are included. */
+function isLeftOutDraft(photo, includeUntitled) {
+  return !includeUntitled && isDraft(photo);
 }
 
 /** entries without the ones that pending changes waiting for Commit remove. */
@@ -154,16 +177,16 @@ function listsOf(combined, changes) {
 function mergedLists(combined, inFlight, changes) {
   const lists = listsOf(combined, changes);
   if (!lists) return undefined;
-  return Object.fromEntries(
-    KINDS.map((kind) => {
-      const entries = withoutRemoved(lists[kind.folder]?.data ?? [], changes, kind);
-      const leftOut = leftOutOf(kind, combined.includeUntitled);
-      return [
-        kind.folder,
-        withFiles(entries, inFlightFiles(inFlight, kind), kind.identity, leftOut),
-      ];
-    }),
+  const merged = (kind, leftOut) => {
+    const entries = withoutRemoved(lists[kind.folder]?.data ?? [], changes, kind);
+    return withFiles(entries, inFlightFiles(inFlight, kind), kind.identity, leftOut);
+  };
+  const others = Object.fromEntries(
+    KINDS.filter((kind) => kind.folder !== "photos").map((kind) => [kind.folder, merged(kind)]),
   );
+  const hidden = hiddenPhotos((folder) => others[folder] ?? []);
+  const photos = KINDS.find((kind) => kind.folder === "photos");
+  return { ...others, photos: merged(photos, leftOutOf(photos, combined.includeUntitled, hidden)) };
 }
 
 /** Each kind's entries from the local pipeline, or undefined when it isn't running or can't say. */
@@ -213,7 +236,8 @@ async function fromPullRequest({ repo, pull }, kind) {
   return { items, from: `${kind.all}.json from ${pull.html_url}` };
 }
 
-async function fromDataFolder(kind) {
+/** Every entry in the kind's data folder, sorted by file name, and how many files there were. */
+async function readDataFolder(kind) {
   const dataDir = path.join(root, DATA_PATH, kind.folder);
   // TRIPPAGES.json is baked by Commit next to TRIPLINES.json, and isn't a trip line.
   const skipped = new Set([`${kind.all}.json`, `${kind.all}.local.json`, "TRIPPAGES.json"]);
@@ -231,10 +255,25 @@ async function fromDataFolder(kind) {
   const all = await Promise.all(
     files.map(async (name) => JSON.parse(await readFile(path.join(dataDir, name), "utf8"))),
   );
+  return { all, count: files.length };
+}
+
+/** The photos the data folders hide, such as Compare's unselected photos. */
+async function hiddenInFolders() {
+  const folders = Object.keys(HIDES_PHOTO);
+  const read = await Promise.all(
+    folders.map((folder) => readDataFolder(KINDS.find((kind) => kind.folder === folder))),
+  );
+  return hiddenPhotos((folder) => read[folders.indexOf(folder)]?.all ?? []);
+}
+
+async function fromDataFolder(kind) {
+  const { all, count } = await readDataFolder(kind);
   // Without the pipeline to ask, drafts are left out, as Settings do by default.
-  const leftOut = leftOutOf(kind, false);
+  const hidden = kind.folder === "photos" ? await hiddenInFolders() : new Set();
+  const leftOut = leftOutOf(kind, false, hidden);
   const items = all.filter((item) => !leftOut(item));
-  return { items, from: `${files.length} file(s) in ${DATA_PATH}/${kind.folder}` };
+  return { items, from: `${count} file(s) in ${DATA_PATH}/${kind.folder}` };
 }
 
 /** The open pull request, or undefined when there's none or GitHub can't be reached. */

@@ -6,10 +6,13 @@ import type {
 } from "#queries/photos";
 import type { LocalEdit } from "#stores/local-edits";
 import { shownImageUrl } from "#utils/face-json";
-import { COMPARE_GROUP, COMPARE_WINNER } from "#utils/photo-fields";
 import { editedData } from "#utils/undecided";
 
-/** A photo that can go in a compare group, from the Gallery or Photos in Flight. */
+/**
+ * A photo from the Gallery or Photos in Flight, with its local edits made, as every page that lists
+ * both reads them (Quality Check, Re-Edit, the Dashboard's Drafts and the Compare plugin's groups,
+ * where the name comes from).
+ */
 export interface ComparePhoto {
   /** The photo's file as read, before local edits. */
   file: InFlightFileRead;
@@ -19,23 +22,6 @@ export interface ComparePhoto {
   imageUrl?: string;
   /** True for a photo on the base branch the pull request doesn't change, which the Photo page opens as the Gallery does. */
   fromGallery: boolean;
-}
-
-/** A compare group: its name and its photos, in name order. */
-export interface CompareGroup {
-  name: string;
-  photos: ComparePhoto[];
-}
-
-/** The compare group named in the photo's data, trimmed, or undefined when it's in none. */
-export function compareGroupOf(data: unknown): string | undefined {
-  const group = (data as Record<string, unknown> | null | undefined)?.[COMPARE_GROUP];
-  return typeof group === "string" && group.trim() ? group.trim() : undefined;
-}
-
-/** Whether the photo is picked as one of its compare group's winners. */
-export function isWinner(photo: ComparePhoto): boolean {
-  return photo.data[COMPARE_WINNER] === true;
 }
 
 /** The image the photo's JSON saves as `images.medium`, or else its image in R2. */
@@ -49,7 +35,7 @@ export function compareFullUrl(photo: ComparePhoto): string | undefined {
   return shownImageUrl(photo.data, photo.imageUrl) ?? compareMediumUrl(photo);
 }
 
-/** Whether the file can go in a compare group: its JSON was read and it isn't being removed. */
+/** Whether the file can be listed, such as in a compare group: its JSON was read and it isn't being removed. */
 export function canCompare(file: InFlightFileRead & { inFlight?: string }): boolean {
   return !file.error && file.status !== "removed" && file.inFlight !== "removed";
 }
@@ -100,35 +86,14 @@ export function comparePhotoName(photo: ComparePhoto): string {
   return typeof title === "string" && title.trim() ? title.trim() : photo.file.photoName;
 }
 
-/** The compare groups the photos are in, by name, each with its photos in name order. */
-export function compareGroups(photos: ComparePhoto[]): CompareGroup[] {
-  const byName = new Map<string, ComparePhoto[]>();
-  for (const photo of photos) {
-    const name = compareGroupOf(photo.data);
-    if (name) byName.set(name, [...(byName.get(name) ?? []), photo]);
-  }
-  return [...byName]
-    .map(([name, members]) => ({ name, photos: members.toSorted(byPhotoName) }))
-    .toSorted((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
-}
-
-function byPhotoName(a: ComparePhoto, b: ComparePhoto): number {
-  return comparePhotoName(a).localeCompare(comparePhotoName(b), undefined, { numeric: true });
-}
-
-/** The group's winners: the photos picked to post, none until one is. */
-export function winnersOf(group: CompareGroup): ComparePhoto[] {
-  return group.photos.filter(isWinner);
-}
-
-/** The group's photos that aren't winners. */
-export function losersOf(group: CompareGroup): ComparePhoto[] {
-  return group.photos.filter((photo) => !isWinner(photo));
-}
-
 /** The names of photos, joined for reading, such as "A, B and C". */
 export function photoNames(photos: ComparePhoto[]): string {
   const names = photos.map(comparePhotoName);
   if (names.length < 2) return names.join("");
   return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+}
+
+/** The photo's ID, when its JSON has one. */
+export function photoId(photo: ComparePhoto): number | undefined {
+  return typeof photo.data.id === "number" ? photo.data.id : undefined;
 }

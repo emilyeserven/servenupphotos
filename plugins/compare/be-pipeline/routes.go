@@ -83,7 +83,8 @@ func (s *server) handleFindNearDuplicates(w http.ResponseWriter, r *http.Request
 
 // groupNewPhoto puts a newly saved photo in a compare group with the photos
 // it looks nearly the same as, when there are any, as changes waiting for
-// Commit, and returns the group, or nil.
+// Commit, and returns the group ("group", "photos") with the files saved
+// ("changes"), or nil.
 func (s *server) groupNewPhoto(ctx context.Context, photo json.RawMessage) (any, error) {
 	photos, marks, err := s.read(ctx)
 	if err != nil {
@@ -97,10 +98,11 @@ func (s *server) groupNewPhoto(ctx context.Context, photo json.RawMessage) (any,
 	if found == nil {
 		return nil, nil
 	}
-	if _, err := s.data.SaveAll(ctx, Kind.Folder, files); err != nil {
+	result, err := s.data.SaveAll(ctx, Kind.Folder, files)
+	if err != nil {
 		return nil, err
 	}
-	return found, nil
+	return withFields(result, map[string]any{"group": found.Group, "photos": found.Photos}), nil
 }
 
 // read is every photo file and the kind's files by photo ID, as the next

@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { GitPullRequestArrowIcon } from "lucide-react";
-import { UnselectedMark } from "#components/compare/unselected-mark";
 import { DraftMark } from "#components/draft-mark";
 import { CardTools } from "#components/gallery/card-tools";
 import type { GalleryFile } from "#components/gallery/gallery-files";
@@ -17,6 +16,8 @@ import {
 import { SquareTile } from "#components/gallery/square-tile";
 import { LowerTierMark } from "#components/lower-tier";
 import { ReEditMark } from "#components/re-edit-card";
+import { Slot } from "#components/slot";
+import { useHiddenPhotos } from "#hooks/use-hidden-photos";
 import { usePhotoLikers } from "#hooks/use-photo-likers";
 import { useRevealed } from "#hooks/use-revealed";
 import {
@@ -27,6 +28,7 @@ import {
   savedGroups,
 } from "#queries/organize";
 import type { InFlightImages } from "#queries/photos";
+import { isHidden } from "#utils/drafts";
 import { cn } from "#utils/utils";
 import { EmptyNote, NO_PHOTOS_MATCH } from "@servenup/shared/components/empty-note";
 import type { Liker } from "@servenup/shared/utils/liked-by";
@@ -102,6 +104,16 @@ interface PhotoCardProps {
   onOpen: () => void;
 }
 
+/**
+ * Draft, or for a photo a plugin hides (such as one that lost in a compare group, which Commit
+ * leaves off the portfolio) the plugin's mark saying why.
+ */
+function DraftOrPluginMark({ file }: { file: GalleryFile }) {
+  const hidden = useHiddenPhotos();
+  if (isHidden(file.edited, hidden)) return <Slot id="gallery.photo-marks" file={file} />;
+  return <DraftMark data={file.edited} />;
+}
+
 function PhotoCard(props: PhotoCardProps) {
   const { file, images, likers, selected, onToggle } = props;
   const name = file.name;
@@ -134,9 +146,7 @@ function PhotoCard(props: PhotoCardProps) {
         <GroupNames file={file} />
         <PlaceGpsMark file={file} />
         <InFlightMark status={file.inFlight} />
-        <UnselectedMark file={file}>
-          <DraftMark data={file.edited} />
-        </UnselectedMark>
+        <DraftOrPluginMark file={file} />
         <ReEditMark data={file.edited} />
         <LowerTierMark file={file} />
         <CardActions file={file} images={images} />

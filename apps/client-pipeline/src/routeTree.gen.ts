@@ -19,7 +19,6 @@ import { Route as BulkUploadRouteImport } from './routes/bulk-upload'
 import { Route as CameraOverridesRouteImport } from './routes/camera-overrides'
 import { Route as CaptionTemplatesRouteImport } from './routes/caption-templates'
 import { Route as ChangelogRouteImport } from './routes/changelog'
-import { Route as CompareRouteImport } from './routes/compare'
 import { Route as DescribeStyleRouteImport } from './routes/describe-style'
 import { Route as ExifRouteImport } from './routes/exif'
 import { Route as GalleryRouteImport } from './routes/gallery'
@@ -48,7 +47,7 @@ import { Route as ViewerLikesRouteImport } from './routes/viewer-likes'
 import { Route as AlbumsDotindexRouteImport } from './routes/albums.index'
 import { Route as AlbumsDotidRouteImport } from './routes/albums.$id'
 import { Route as BioIndexRouteImport } from './../../../plugins/bio/client-pipeline/src/routes/bio/index'
-import { Route as Compare_DotautogroupRouteImport } from './routes/compare_.autogroup'
+import { Route as CompareIndexRouteImport } from './../../../plugins/compare/client-pipeline/src/routes/compare/index'
 import { Route as GearPhotosIndexRouteImport } from './../../../plugins/gear-photos/client-pipeline/src/routes/gear-photos/index'
 import { Route as GenresDotindexRouteImport } from './routes/genres.index'
 import { Route as GenresDotidRouteImport } from './routes/genres.$id'
@@ -76,6 +75,7 @@ import { Route as UpdateDataDotsectionRouteImport } from './routes/update-data.$
 import { Route as AlbumsDotidDotindexRouteImport } from './routes/albums.$id.index'
 import { Route as AlbumsDotidDotinfoRouteImport } from './routes/albums.$id.info'
 import { Route as AlbumsDotidDotlayoutRouteImport } from './routes/albums.$id.layout'
+import { Route as CompareAutogroupIndexRouteImport } from './../../../plugins/compare/client-pipeline/src/routes/compare/autogroup/index'
 import { Route as LightroomAlbumsImportIndexRouteImport } from './../../../plugins/lightroom-albums/client-pipeline/src/routes/lightroom-albums/import/index'
 import { Route as LikesSharedIndexRouteImport } from './../../../plugins/likes/client-pipeline/src/routes/likes/shared/index'
 import { Route as PhotoBooksDotidDotindexRouteImport } from './routes/photo-books.$id.index'
@@ -133,11 +133,6 @@ const CaptionTemplatesRoute = CaptionTemplatesRouteImport.update({
 const ChangelogRoute = ChangelogRouteImport.update({
   id: '/changelog',
   path: '/changelog',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CompareRoute = CompareRouteImport.update({
-  id: '/compare',
-  path: '/compare',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DescribeStyleRoute = DescribeStyleRouteImport.update({
@@ -280,9 +275,9 @@ const BioIndexRoute = BioIndexRouteImport.update({
   path: '/bio/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Compare_DotautogroupRoute = Compare_DotautogroupRouteImport.update({
-  id: '/compare_/autogroup',
-  path: '/compare/autogroup',
+const CompareIndexRoute = CompareIndexRouteImport.update({
+  id: '/compare/',
+  path: '/compare/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GearPhotosIndexRoute = GearPhotosIndexRouteImport.update({
@@ -420,6 +415,11 @@ const AlbumsDotidDotlayoutRoute = AlbumsDotidDotlayoutRouteImport.update({
   path: '/layout',
   getParentRoute: () => AlbumsDotidRoute,
 } as any)
+const CompareAutogroupIndexRoute = CompareAutogroupIndexRouteImport.update({
+  id: '/compare/autogroup/',
+  path: '/compare/autogroup/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LightroomAlbumsImportIndexRoute =
   LightroomAlbumsImportIndexRouteImport.update({
     id: '/lightroom-albums/import/',
@@ -473,7 +473,6 @@ export interface FileRoutesByFullPath {
   '/camera-overrides': typeof CameraOverridesRoute
   '/caption-templates': typeof CaptionTemplatesRoute
   '/changelog': typeof ChangelogRoute
-  '/compare': typeof CompareRoute
   '/describe-style': typeof DescribeStyleRoute
   '/exif': typeof ExifRoute
   '/gallery': typeof GalleryRoute
@@ -500,7 +499,6 @@ export interface FileRoutesByFullPath {
   '/update-data': typeof UpdateDataRouteWithChildren
   '/viewer-likes': typeof ViewerLikesRoute
   '/albums/$id': typeof AlbumsDotidRouteWithChildren
-  '/compare/autogroup': typeof Compare_DotautogroupRoute
   '/genres/$id': typeof GenresDotidRoute
   '/photo-books/import': typeof PhotoBooksDotimportRoute
   '/prompts/describe-style': typeof PromptsDotdescribeStyleRoute
@@ -512,6 +510,7 @@ export interface FileRoutesByFullPath {
   '/update-data/$section': typeof UpdateDataDotsectionRoute
   '/albums/': typeof AlbumsDotindexRoute
   '/bio/': typeof BioIndexRoute
+  '/compare/': typeof CompareIndexRoute
   '/gear-photos/': typeof GearPhotosIndexRoute
   '/genres/': typeof GenresDotindexRoute
   '/graph/': typeof GraphIndexRoute
@@ -533,6 +532,7 @@ export interface FileRoutesByFullPath {
   '/trip-lines/$day/$part': typeof TripLinesDotdayDotpartRoute
   '/trip-lines/trips/$id': typeof TripLines_DottripsDotidRoute
   '/albums/$id/': typeof AlbumsDotidDotindexRoute
+  '/compare/autogroup/': typeof CompareAutogroupIndexRoute
   '/lightroom-albums/import/': typeof LightroomAlbumsImportIndexRoute
   '/likes/shared/': typeof LikesSharedIndexRoute
   '/photo-books/$id/': typeof PhotoBooksDotidDotindexRoute
@@ -550,7 +550,6 @@ export interface FileRoutesByTo {
   '/camera-overrides': typeof CameraOverridesRoute
   '/caption-templates': typeof CaptionTemplatesRoute
   '/changelog': typeof ChangelogRoute
-  '/compare': typeof CompareRoute
   '/describe-style': typeof DescribeStyleRoute
   '/exif': typeof ExifRoute
   '/gallery': typeof GalleryRoute
@@ -574,7 +573,6 @@ export interface FileRoutesByTo {
   '/timeline-labels': typeof TimelineLabelsRoute
   '/trips': typeof TripsRoute
   '/viewer-likes': typeof ViewerLikesRoute
-  '/compare/autogroup': typeof Compare_DotautogroupRoute
   '/genres/$id': typeof GenresDotidRoute
   '/photo-books/import': typeof PhotoBooksDotimportRoute
   '/prompts/describe-style': typeof PromptsDotdescribeStyleRoute
@@ -586,6 +584,7 @@ export interface FileRoutesByTo {
   '/update-data/$section': typeof UpdateDataDotsectionRoute
   '/albums': typeof AlbumsDotindexRoute
   '/bio': typeof BioIndexRoute
+  '/compare': typeof CompareIndexRoute
   '/gear-photos': typeof GearPhotosIndexRoute
   '/genres': typeof GenresDotindexRoute
   '/graph': typeof GraphIndexRoute
@@ -607,6 +606,7 @@ export interface FileRoutesByTo {
   '/trip-lines/$day/$part': typeof TripLinesDotdayDotpartRoute
   '/trip-lines/trips/$id': typeof TripLines_DottripsDotidRoute
   '/albums/$id': typeof AlbumsDotidDotindexRoute
+  '/compare/autogroup': typeof CompareAutogroupIndexRoute
   '/lightroom-albums/import': typeof LightroomAlbumsImportIndexRoute
   '/likes/shared': typeof LikesSharedIndexRoute
   '/photo-books/$id': typeof PhotoBooksDotidDotindexRoute
@@ -625,7 +625,6 @@ export interface FileRoutesById {
   '/camera-overrides': typeof CameraOverridesRoute
   '/caption-templates': typeof CaptionTemplatesRoute
   '/changelog': typeof ChangelogRoute
-  '/compare': typeof CompareRoute
   '/describe-style': typeof DescribeStyleRoute
   '/exif': typeof ExifRoute
   '/gallery': typeof GalleryRoute
@@ -652,7 +651,6 @@ export interface FileRoutesById {
   '/update-data': typeof UpdateDataRouteWithChildren
   '/viewer-likes': typeof ViewerLikesRoute
   '/albums/$id': typeof AlbumsDotidRouteWithChildren
-  '/compare_/autogroup': typeof Compare_DotautogroupRoute
   '/genres/$id': typeof GenresDotidRoute
   '/photo-books/import': typeof PhotoBooksDotimportRoute
   '/prompts/describe-style': typeof PromptsDotdescribeStyleRoute
@@ -664,6 +662,7 @@ export interface FileRoutesById {
   '/update-data/$section': typeof UpdateDataDotsectionRoute
   '/albums/': typeof AlbumsDotindexRoute
   '/bio/': typeof BioIndexRoute
+  '/compare/': typeof CompareIndexRoute
   '/gear-photos/': typeof GearPhotosIndexRoute
   '/genres/': typeof GenresDotindexRoute
   '/graph/': typeof GraphIndexRoute
@@ -685,6 +684,7 @@ export interface FileRoutesById {
   '/trip-lines/$day/$part': typeof TripLinesDotdayDotpartRoute
   '/trip-lines_/trips/$id': typeof TripLines_DottripsDotidRoute
   '/albums/$id/': typeof AlbumsDotidDotindexRoute
+  '/compare/autogroup/': typeof CompareAutogroupIndexRoute
   '/lightroom-albums/import/': typeof LightroomAlbumsImportIndexRoute
   '/likes/shared/': typeof LikesSharedIndexRoute
   '/photo-books/$id/': typeof PhotoBooksDotidDotindexRoute
@@ -704,7 +704,6 @@ export interface FileRouteTypes {
     | '/camera-overrides'
     | '/caption-templates'
     | '/changelog'
-    | '/compare'
     | '/describe-style'
     | '/exif'
     | '/gallery'
@@ -731,7 +730,6 @@ export interface FileRouteTypes {
     | '/update-data'
     | '/viewer-likes'
     | '/albums/$id'
-    | '/compare/autogroup'
     | '/genres/$id'
     | '/photo-books/import'
     | '/prompts/describe-style'
@@ -743,6 +741,7 @@ export interface FileRouteTypes {
     | '/update-data/$section'
     | '/albums/'
     | '/bio/'
+    | '/compare/'
     | '/gear-photos/'
     | '/genres/'
     | '/graph/'
@@ -764,6 +763,7 @@ export interface FileRouteTypes {
     | '/trip-lines/$day/$part'
     | '/trip-lines/trips/$id'
     | '/albums/$id/'
+    | '/compare/autogroup/'
     | '/lightroom-albums/import/'
     | '/likes/shared/'
     | '/photo-books/$id/'
@@ -781,7 +781,6 @@ export interface FileRouteTypes {
     | '/camera-overrides'
     | '/caption-templates'
     | '/changelog'
-    | '/compare'
     | '/describe-style'
     | '/exif'
     | '/gallery'
@@ -805,7 +804,6 @@ export interface FileRouteTypes {
     | '/timeline-labels'
     | '/trips'
     | '/viewer-likes'
-    | '/compare/autogroup'
     | '/genres/$id'
     | '/photo-books/import'
     | '/prompts/describe-style'
@@ -817,6 +815,7 @@ export interface FileRouteTypes {
     | '/update-data/$section'
     | '/albums'
     | '/bio'
+    | '/compare'
     | '/gear-photos'
     | '/genres'
     | '/graph'
@@ -838,6 +837,7 @@ export interface FileRouteTypes {
     | '/trip-lines/$day/$part'
     | '/trip-lines/trips/$id'
     | '/albums/$id'
+    | '/compare/autogroup'
     | '/lightroom-albums/import'
     | '/likes/shared'
     | '/photo-books/$id'
@@ -855,7 +855,6 @@ export interface FileRouteTypes {
     | '/camera-overrides'
     | '/caption-templates'
     | '/changelog'
-    | '/compare'
     | '/describe-style'
     | '/exif'
     | '/gallery'
@@ -882,7 +881,6 @@ export interface FileRouteTypes {
     | '/update-data'
     | '/viewer-likes'
     | '/albums/$id'
-    | '/compare_/autogroup'
     | '/genres/$id'
     | '/photo-books/import'
     | '/prompts/describe-style'
@@ -894,6 +892,7 @@ export interface FileRouteTypes {
     | '/update-data/$section'
     | '/albums/'
     | '/bio/'
+    | '/compare/'
     | '/gear-photos/'
     | '/genres/'
     | '/graph/'
@@ -915,6 +914,7 @@ export interface FileRouteTypes {
     | '/trip-lines/$day/$part'
     | '/trip-lines_/trips/$id'
     | '/albums/$id/'
+    | '/compare/autogroup/'
     | '/lightroom-albums/import/'
     | '/likes/shared/'
     | '/photo-books/$id/'
@@ -933,7 +933,6 @@ export interface RootRouteChildren {
   CameraOverridesRoute: typeof CameraOverridesRoute
   CaptionTemplatesRoute: typeof CaptionTemplatesRoute
   ChangelogRoute: typeof ChangelogRoute
-  CompareRoute: typeof CompareRoute
   DescribeStyleRoute: typeof DescribeStyleRoute
   ExifRoute: typeof ExifRoute
   GalleryRoute: typeof GalleryRoute
@@ -960,7 +959,6 @@ export interface RootRouteChildren {
   UpdateDataRoute: typeof UpdateDataRouteWithChildren
   ViewerLikesRoute: typeof ViewerLikesRoute
   AlbumsDotidRoute: typeof AlbumsDotidRouteWithChildren
-  Compare_DotautogroupRoute: typeof Compare_DotautogroupRoute
   GenresDotidRoute: typeof GenresDotidRoute
   PhotoBooksDotimportRoute: typeof PhotoBooksDotimportRoute
   PromptsDotdescribeStyleRoute: typeof PromptsDotdescribeStyleRoute
@@ -970,6 +968,7 @@ export interface RootRouteChildren {
   TagsDotidRoute: typeof TagsDotidRoute
   AlbumsDotindexRoute: typeof AlbumsDotindexRoute
   BioIndexRoute: typeof BioIndexRoute
+  CompareIndexRoute: typeof CompareIndexRoute
   GearPhotosIndexRoute: typeof GearPhotosIndexRoute
   GenresDotindexRoute: typeof GenresDotindexRoute
   GraphIndexRoute: typeof GraphIndexRoute
@@ -986,6 +985,7 @@ export interface RootRouteChildren {
   PhotoBooksDotidDotpartRoute: typeof PhotoBooksDotidDotpartRoute
   TripLinesDotdayDotpartRoute: typeof TripLinesDotdayDotpartRoute
   TripLines_DottripsDotidRoute: typeof TripLines_DottripsDotidRoute
+  CompareAutogroupIndexRoute: typeof CompareAutogroupIndexRoute
   LightroomAlbumsImportIndexRoute: typeof LightroomAlbumsImportIndexRoute
   LikesSharedIndexRoute: typeof LikesSharedIndexRoute
   PhotoBooksDotidDotindexRoute: typeof PhotoBooksDotidDotindexRoute
@@ -1063,13 +1063,6 @@ declare module '@tanstack/react-router' {
       path: '/changelog'
       fullPath: '/changelog'
       preLoaderRoute: typeof ChangelogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/compare': {
-      id: '/compare'
-      path: '/compare'
-      fullPath: '/compare'
-      preLoaderRoute: typeof CompareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/describe-style': {
@@ -1268,11 +1261,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BioIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/compare_/autogroup': {
-      id: '/compare_/autogroup'
-      path: '/compare/autogroup'
-      fullPath: '/compare/autogroup'
-      preLoaderRoute: typeof Compare_DotautogroupRouteImport
+    '/compare/': {
+      id: '/compare/'
+      path: '/compare'
+      fullPath: '/compare/'
+      preLoaderRoute: typeof CompareIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gear-photos/': {
@@ -1464,6 +1457,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AlbumsDotidDotlayoutRouteImport
       parentRoute: typeof AlbumsDotidRoute
     }
+    '/compare/autogroup/': {
+      id: '/compare/autogroup/'
+      path: '/compare/autogroup'
+      fullPath: '/compare/autogroup/'
+      preLoaderRoute: typeof CompareAutogroupIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lightroom-albums/import/': {
       id: '/lightroom-albums/import/'
       path: '/lightroom-albums/import'
@@ -1578,7 +1578,6 @@ const rootRouteChildren: RootRouteChildren = {
   CameraOverridesRoute: CameraOverridesRoute,
   CaptionTemplatesRoute: CaptionTemplatesRoute,
   ChangelogRoute: ChangelogRoute,
-  CompareRoute: CompareRoute,
   DescribeStyleRoute: DescribeStyleRoute,
   ExifRoute: ExifRoute,
   GalleryRoute: GalleryRoute,
@@ -1605,7 +1604,6 @@ const rootRouteChildren: RootRouteChildren = {
   UpdateDataRoute: UpdateDataRouteWithChildren,
   ViewerLikesRoute: ViewerLikesRoute,
   AlbumsDotidRoute: AlbumsDotidRouteWithChildren,
-  Compare_DotautogroupRoute: Compare_DotautogroupRoute,
   GenresDotidRoute: GenresDotidRoute,
   PhotoBooksDotimportRoute: PhotoBooksDotimportRoute,
   PromptsDotdescribeStyleRoute: PromptsDotdescribeStyleRoute,
@@ -1615,6 +1613,7 @@ const rootRouteChildren: RootRouteChildren = {
   TagsDotidRoute: TagsDotidRoute,
   AlbumsDotindexRoute: AlbumsDotindexRoute,
   BioIndexRoute: BioIndexRoute,
+  CompareIndexRoute: CompareIndexRoute,
   GearPhotosIndexRoute: GearPhotosIndexRoute,
   GenresDotindexRoute: GenresDotindexRoute,
   GraphIndexRoute: GraphIndexRoute,
@@ -1631,6 +1630,7 @@ const rootRouteChildren: RootRouteChildren = {
   PhotoBooksDotidDotpartRoute: PhotoBooksDotidDotpartRoute,
   TripLinesDotdayDotpartRoute: TripLinesDotdayDotpartRoute,
   TripLines_DottripsDotidRoute: TripLines_DottripsDotidRoute,
+  CompareAutogroupIndexRoute: CompareAutogroupIndexRoute,
   LightroomAlbumsImportIndexRoute: LightroomAlbumsImportIndexRoute,
   LikesSharedIndexRoute: LikesSharedIndexRoute,
   PhotoBooksDotidDotindexRoute: PhotoBooksDotidDotindexRoute,

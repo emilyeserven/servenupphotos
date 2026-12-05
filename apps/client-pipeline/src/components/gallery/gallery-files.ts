@@ -7,7 +7,7 @@ import type {
   PublishedResponse,
 } from "#queries/photos";
 import type { LocalEdit } from "#stores/local-edits";
-import { isSetAside, isUnselected, titleOf } from "#utils/drafts";
+import { isHidden, isSetAside, titleOf } from "#utils/drafts";
 import { shownImageUrl } from "#utils/face-json";
 import type { CombinedPhoto } from "#utils/group-photos";
 import { isLowerTier } from "#utils/lower-tier";
@@ -119,9 +119,12 @@ export function galleryFiles(
   return withPhotos(files);
 }
 
-/** Whether the photo can be on the portfolio: its JSON was read and it didn't lose in a compare group. */
-export function isListable(file: GalleryFile): boolean {
-  return isReadable(file) && !isUnselected(file.edited);
+/**
+ * Whether the photo can be on the portfolio: its JSON was read and no plugin hides it (`hidden`,
+ * from `useHiddenPhotos`), as one that lost in a compare group is.
+ */
+export function isListable(file: GalleryFile, hidden: ReadonlySet<number>): boolean {
+  return isReadable(file) && !isHidden(file.edited, hidden);
 }
 
 /** Whether the photo's JSON was read as an object. */

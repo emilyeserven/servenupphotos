@@ -159,8 +159,8 @@ func TestGroupNewPhoto(t *testing.T) {
 		PhotoFiles: []json.RawMessage{photoJSON(1, "A.jpg", hashA), photoJSON(3, "C.jpg", hashFar), newPhoto},
 	}
 	got, err := (&server{data: data}).groupNewPhoto(t.Context(), newPhoto)
-	found, ok := got.(*NearDuplicates)
-	if err != nil || !ok || found.Group != "Near duplicates of A.jpg" || fmt.Sprint(found.Photos) != "[1]" {
+	found, ok := got.(map[string]any)
+	if err != nil || !ok || found["group"] != "Near duplicates of A.jpg" || fmt.Sprint(found["photos"]) != "[1]" {
 		t.Fatalf("groupNewPhoto() = %+v, %v; want it grouped with 1", got, err)
 	}
 	if len(data.Saved) != 2 || data.Saved["9"] == nil || data.Saved["1"] == nil {

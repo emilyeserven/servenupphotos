@@ -49,6 +49,8 @@ const basePhotoBooks = readFolder("photobooks", "PHOTOBOOKS");
 
 const baseBio = readFolder("bio", "BIO");
 
+const baseCompare = readFolder("compare", "COMPARE");
+
 const basePhotoSets = readFolder("photo-sets", "PHOTOSETS");
 
 const baseRelatedPhotos = readFolder("related-photos", "RELATEDPHOTOS");
@@ -118,6 +120,7 @@ function combinedFiles(
     photobooks,
     booklayouts,
     bio,
+    compare,
     photosets,
     relatedphotos,
   ],
@@ -144,6 +147,7 @@ function combinedFiles(
     photobooks: combinedFile("photobooks", "PHOTOBOOKS.json", photobooks, branch),
     booklayouts: combinedFile("booklayouts", "BOOKLAYOUTS.json", booklayouts, branch),
     bio: combinedFile("bio", "ALLBIO.json", bio, branch),
+    compare: combinedFile("compare", "COMPARE.json", compare, branch),
     photosets: combinedFile("photo-sets", "PHOTOSETS.json", photosets, branch),
     relatedphotos: combinedFile("related-photos", "RELATEDPHOTOS.json", relatedphotos, branch),
     // No plugin has been switched off, so the switches' combined list is empty.
@@ -191,6 +195,7 @@ export function photosFixtures() {
           basePhotoBooks,
           [],
           baseBio,
+          baseCompare,
           basePhotoSets,
           baseRelatedPhotos,
         ]),
@@ -219,6 +224,7 @@ export function photosFixtures() {
             headPhotoBooks,
             added.booklayouts,
             headBio,
+            baseCompare,
             headPhotoSets,
             baseRelatedPhotos,
           ],

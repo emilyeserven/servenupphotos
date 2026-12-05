@@ -1,3 +1,4 @@
+import type { InFlightFileRead, PublishedFile } from "#queries/photos";
 import type { PlannedPhoto } from "#utils/instagram-planned";
 import type { GearKind } from "@servenup/shared/components/gear-info-slot";
 
@@ -42,6 +43,40 @@ export interface SlotProps {
     kind: GearKind;
     /** The camera or lens as the photos name it, such as "Fujifilm X-T5". */
     name: string;
+  };
+  /** In a Gallery tile's button group, before Undecided: an icon-only button for the photo. */
+  "gallery.card-tools": {
+    file: InFlightFileRead;
+  };
+  /** On a Gallery tile in place of Draft, for a photo the plugin hides (its manifest's `hiddenPhotos`). */
+  "gallery.photo-marks": {
+    file: InFlightFileRead;
+  };
+  /** In a photo in flight's title row, after Re-edit: a button for the photo. */
+  "in-flight.file-tools": {
+    file: InFlightFileRead;
+  };
+  /** In a photo in flight's title row in place of Draft, for a photo the plugin hides (`hiddenPhotos`). */
+  "in-flight.file-marks": {
+    file: InFlightFileRead;
+  };
+  /** On a draft's tile in Photos in Flight, after Undecided: a button for the photo. */
+  "drafts.tile-tools": {
+    file: InFlightFileRead;
+  };
+  /** Under the drafts that can't be edited because their images aren't in R2, once R2 was searched. */
+  "missing-images.actions": {
+    files: PublishedFile[];
+  };
+  /** Under "Saved … in the batch" on the Photo page, after a new photo is saved. */
+  "photo-page.saved": {
+    /** What each plugin's `PhotoSaved` answered, by plugin ID; the component reads its own. */
+    plugins?: Record<string, unknown>;
+  };
+  /** Under "Added to the batch" in Bulk Upload, after a photo is saved. */
+  "bulk-upload.saved": {
+    /** What each plugin's `PhotoSaved` answered, by plugin ID; the component reads its own. */
+    plugins?: Record<string, unknown>;
   };
   /** Above an answer box that has its prompt, for a plugin that sends the prompt to an LLM. */
   "paste-answer.send": {

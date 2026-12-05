@@ -1,13 +1,14 @@
 import { useMemo, useState } from "react";
-import { ReadProblems } from "#components/compare/compare-group-list";
 import { PhotoScopeToggle } from "#components/photo-scope-toggle";
 import { AspectRatioCheck } from "#components/quality-check/aspect-ratio-check";
 import { MissingPlacesCheck } from "#components/quality-check/missing-places-check";
 import { PixelationCheck } from "#components/quality-check/pixelation-check";
 import { ReadingNote } from "#components/query-result";
+import { ReadProblems } from "#components/read-problems";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { Separator } from "#components/ui/separator";
 import { useCompareGroups } from "#hooks/use-compare-groups";
+import { useHiddenPhotos } from "#hooks/use-hidden-photos";
 import { type AutogroupScope, autogroupPhotos } from "#utils/compare-autogroup";
 
 /**
@@ -18,14 +19,15 @@ import { type AutogroupScope, autogroupPhotos } from "#utils/compare-autogroup";
  */
 export function QualityCheckCard() {
   const compare = useCompareGroups();
+  const hidden = useHiddenPhotos();
   const [scope, setScope] = useState<AutogroupScope>("all");
   const photos = useMemo(
-    () => autogroupPhotos(compare.photos, { scope, skipGrouped: false }),
-    [compare.photos, scope],
+    () => autogroupPhotos(compare.photos, { scope, hidden }),
+    [compare.photos, scope, hidden],
   );
   const every = useMemo(
-    () => autogroupPhotos(compare.photos, { scope: "all", skipGrouped: false }),
-    [compare.photos],
+    () => autogroupPhotos(compare.photos, { scope: "all", hidden }),
+    [compare.photos, hidden],
   );
   return (
     <Card>
