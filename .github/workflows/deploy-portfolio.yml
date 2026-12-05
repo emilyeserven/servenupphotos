@@ -5,6 +5,12 @@ on:
     branches: [main]
     paths:
       - apps/portfolio/**
+      # The code the site is built from outside the app: shared/, each plugin's portfolio and
+      # shared parts, and the script that lists the plugins switched on.
+      - shared/**
+      - plugins/*/portfolio/**
+      - plugins/*/shared/**
+      - scripts/plugins-gen.mjs
       - pnpm-lock.yaml
       - pnpm-workspace.yaml
       - .github/workflows/deploy-portfolio.yml
