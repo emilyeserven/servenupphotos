@@ -4,7 +4,8 @@ import { AlbumTabs } from "#components/album-page/album-tabs";
 import { GroupDetailPage } from "#components/group-detail";
 import type { GroupDetailProps } from "#components/group-detail/types";
 
-const AlbumContext = createContext<GroupDetailProps | undefined>(undefined);
+/** The album an album tab shows; `AlbumPage` gives it, and a tab's Storybook story too. */
+export const AlbumContext = createContext<GroupDetailProps | undefined>(undefined);
 
 /**
  * One album's page: its name, then the Photos, Info and Layout tabs, each its own address under
