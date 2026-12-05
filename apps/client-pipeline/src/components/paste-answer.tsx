@@ -1,10 +1,21 @@
 import type { ReactNode } from "react";
 import { ErrorNote } from "#components/error-note";
+import { Slot } from "#components/slot";
 import { Button } from "#components/ui/button";
 import { Spinner } from "#components/ui/spinner";
 import { Textarea } from "#components/ui/textarea";
 import type { PastedAnswer } from "#hooks/use-pasted-answer";
 import { canReview } from "#utils/pasted-json";
+
+/** The prompt an answer box answers, for a plugin that sends it to an LLM itself (Hermes). */
+export interface PromptToSend {
+  /** The page sending it, such as "Bulk tagging"; each page keeps its own conversation. */
+  feature: string;
+  /** Makes the prompt, only when it's sent. */
+  prompt: () => string;
+  /** True while the prompt can't be made yet, as when its copy button is disabled. */
+  disabled: boolean;
+}
 
 interface PasteAnswerProps {
   /** The box's state, from `usePastedAnswer`. */
@@ -17,6 +28,8 @@ interface PasteAnswerProps {
   disabled?: boolean;
   /** More buttons beside the review button, such as one that loads a file into the box. */
   children?: ReactNode;
+  /** The prompt this box answers, so a plugin can send it and fill the box with the answer. */
+  send?: PromptToSend;
 }
 
 /**
@@ -24,10 +37,18 @@ interface PasteAnswerProps {
  * couldn't read it. Every answer box is this, with its state from `usePastedAnswer`; the review
  * goes under it, keyed by `pasted.reviews`.
  */
-export function PasteAnswer({ pasted, label, placeholder, disabled, children }: PasteAnswerProps) {
+export function PasteAnswer({
+  pasted,
+  label,
+  placeholder,
+  disabled,
+  children,
+  send,
+}: PasteAnswerProps) {
   const { typed, setTyped, pending, review, error } = pasted;
   return (
     <>
+      <SendSlot send={send} onAnswer={setTyped} />
       <Textarea
         aria-label="The LLM's answer"
         placeholder={placeholder ?? "Paste the LLM's JSON answer here"}
@@ -49,6 +70,11 @@ export function PasteAnswer({ pasted, label, placeholder, disabled, children }: 
       <ErrorNote error={error} />
     </>
   );
+}
+
+/** What plugins add to send the box's prompt, such as Send to Hermes; nothing without a prompt. */
+function SendSlot({ send, onAnswer }: { send?: PromptToSend; onAnswer: (answer: string) => void }) {
+  return send ? <Slot id="paste-answer.send" {...send} onAnswer={onAnswer} /> : null;
 }
 
 interface UnknownPhotosProps {

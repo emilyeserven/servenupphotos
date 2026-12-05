@@ -17,6 +17,11 @@ services:
       PORT: "8081"
       SETTINGS_FILE: /data/settings.json
       REPO_DIR: /repo
+      # Hermes Agent's API server on this machine, for the Hermes plugin (docs/hermes.md).
+      HERMES_URL: ${HERMES_URL:-http://host.docker.internal:8642}
+    # Lets host.docker.internal reach this machine on Linux too, as Docker Desktop already does.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - pipeline-data:/data
       # The photo data in this clone, reused instead of downloaded from GitHub when it matches.
