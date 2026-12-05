@@ -1,4 +1,4 @@
-import type { CompareMark } from "#queries/compare";
+import type { CompareMark } from "#utils/group-files";
 import type { ComparePhoto } from "@servenup/client-pipeline/src/utils/compare-groups";
 import { comparePhotoName } from "@servenup/client-pipeline/src/utils/compare-groups";
 
@@ -6,7 +6,7 @@ import { comparePhotoName } from "@servenup/client-pipeline/src/utils/compare-gr
  * Where `markedPhotos` puts a photo's compare marks in its data, so the plugin reads a photo's
  * group, winner and Unselected Photos mark beside its title and images: the group's name or `null`,
  * `true` for a winner, and the `Unselected` mark or `null`. The photo files themselves never have
- * them; they're in the plugin's compare mark files (`compare/<photo ID>.json`).
+ * them; they're read from the plugin's group files (`compare/<group ID>.json`).
  */
 const GROUP = "compareGroup";
 /** See `GROUP`: `true` for one of its group's winners. */

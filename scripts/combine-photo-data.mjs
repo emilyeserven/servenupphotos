@@ -104,26 +104,21 @@ function withFile(entries, data, identity, leftOut) {
 }
 
 /**
- * For each kind whose files keep photos off the portfolio, the photo ID an entry hides, or
- * undefined: Compare's mark files hide a photo once it's unselected (not chosen in a compare group),
- * as its `HidesPhoto` does for the pipeline's Commit (see docs/compare-groups.md).
+ * For each kind whose files keep photos off the portfolio, the photo IDs an entry hides: a Compare
+ * group's file hides the photos that lost in it (its `unselected`), as its `HidesPhoto` does for the
+ * pipeline's Commit (see docs/compare-groups.md).
  */
 const HIDES_PHOTO = {
-  compare: (entry) => (isObject(entry?.unselected) ? entry.id : undefined),
+  compare: (entry) =>
+    Array.isArray(entry?.unselected) ? entry.unselected.map((lost) => lost?.id) : [],
 };
-
-/** Whether value is a JSON object, not null or an array. */
-function isObject(value) {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
 
 /** The IDs of the photos the kinds' entries hide, from each kind's entries by folder. */
 function hiddenPhotos(entriesOf) {
   const hidden = new Set();
   for (const [folder, hides] of Object.entries(HIDES_PHOTO)) {
     for (const entry of entriesOf(folder)) {
-      const id = hides(entry);
-      if (id !== undefined) hidden.add(id);
+      for (const id of hides(entry)) hidden.add(id);
     }
   }
   return hidden;

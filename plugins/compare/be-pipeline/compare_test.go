@@ -31,13 +31,16 @@ func photoJSON(id int, file, hash string) json.RawMessage {
 	return b
 }
 
-// markJSON is a compare mark file.
-func markJSON(m Mark) json.RawMessage {
-	b, _ := json.Marshal(m)
+// groupJSON is a compare group file.
+func groupJSON(g Group) json.RawMessage {
+	b, _ := json.Marshal(g)
 	return b
 }
 
-func str(s string) *string { return &s }
+// lostOn is an Unselected entry for photo id, with what's left of it in R2.
+func lostOn(id int, winners ...int) Unselected {
+	return Unselected{ID: id, Winners: winners, Date: "2026-12-05", Images: "kept"}
+}
 
 // serve answers method path with body on the plugin's routes over data.
 func serve(t *testing.T, data plugin.Data, method, path, body string) *httptest.ResponseRecorder {
@@ -52,24 +55,20 @@ func serve(t *testing.T, data plugin.Data, method, path, body string) *httptest.
 }
 
 func TestValid(t *testing.T) {
-	m, problem := valid(Mark{ID: 3, Group: str("  Lanterns "), Winner: true})
-	if problem != "" || *m.Group != "Lanterns" || !m.Winner {
-		t.Errorf("valid() = %+v, %q; want the group trimmed and the winner kept", m, problem)
+	g, problem := valid(Group{ID: "lanterns", Name: "  Lanterns ", Photos: []int{3, 4}, Winners: []int{3}})
+	if problem != "" || g.Name != "Lanterns" || g.Unselected == nil {
+		t.Errorf("valid() = %+v, %q; want the name trimmed and every list []", g, problem)
 	}
-	m, problem = valid(Mark{ID: 3, Group: str(" "), Winner: true})
-	if problem != "" || m.Group != nil || m.Winner {
-		t.Errorf("valid() = %+v, %q; want a blank group taken as none, with no winner", m, problem)
-	}
-	m, problem = valid(Mark{ID: 3, Unselected: &Unselected{Date: "2026-12-05", Images: "small"}})
-	if problem != "" || m.Unselected.Winners == nil {
-		t.Errorf("valid() = %+v, %q; want winners saved as []", m, problem)
-	}
-	for _, bad := range []Mark{
-		{ID: 0},
-		{ID: 1, Group: str(strings.Repeat("a", maxName+1))},
-		{ID: 1, Unselected: &Unselected{Date: "Dec 5", Images: "kept"}},
-		{ID: 1, Unselected: &Unselected{Date: "2026-12-05", Images: "gone"}},
-		{ID: 1, Unselected: &Unselected{Date: "2026-12-05", Images: "kept", Winners: []int{0}}},
+	for _, bad := range []Group{
+		{ID: "Lanterns", Name: "Lanterns"},
+		{ID: "lanterns", Name: " "},
+		{ID: "lanterns", Name: strings.Repeat("a", maxName+1)},
+		{ID: "lanterns", Name: "L", Photos: []int{3, 3}},
+		{ID: "lanterns", Name: "L", Photos: []int{3}, Winners: []int{4}},
+		{ID: "lanterns", Name: "L", Photos: []int{3}, Unselected: []Unselected{lostOn(3)}},
+		{ID: "lanterns", Name: "L", Unselected: []Unselected{lostOn(5), lostOn(5)}},
+		{ID: "lanterns", Name: "L", Unselected: []Unselected{{ID: 5, Date: "Dec 5", Images: "kept"}}},
+		{ID: "lanterns", Name: "L", Unselected: []Unselected{{ID: 5, Date: "2026-12-05", Images: "gone"}}},
 	} {
 		if _, problem := valid(bad); problem == "" {
 			t.Errorf("valid(%+v) passed, want a problem", bad)
@@ -77,46 +76,61 @@ func TestValid(t *testing.T) {
 	}
 }
 
+func TestNewID(t *testing.T) {
+	taken := map[string]bool{"lantern-street": true}
+	for name, want := range map[string]string{
+		"Lantern Street": "lantern-street-2",
+		"Boats @ Pier!":  "boats-pier",
+		"   ":            "group",
+		"Ōsaka 大阪 Night": "saka-night",
+	} {
+		if got := newID(name, taken); got != want {
+			t.Errorf("newID(%q) = %q, want %q", name, got, want)
+		}
+	}
+}
+
 func TestWithoutPhoto(t *testing.T) {
 	gone := plugin.DeletedPhoto{ID: 2}
-	own := markJSON(Mark{ID: 2, Group: str("Lanterns"), Winner: true})
-	if cleaned, changed := withoutPhoto(own, gone); !changed || !cleaned.(Mark).isEmpty() {
-		t.Errorf("withoutPhoto(own file) = %+v, %v; want its marks taken off", cleaned, changed)
+	group := groupJSON(Group{ID: "l", Name: "L", Photos: []int{1, 2}, Winners: []int{2}, Unselected: []Unselected{lostOn(3, 1, 2), lostOn(2)}})
+	cleaned, changed := withoutPhoto(group, gone)
+	g, ok := cleaned.(Group)
+	if !changed || !ok || fmt.Sprint(g.Photos, g.Winners, len(g.Unselected), g.Unselected[0].Winners) != "[1] [] 1 [1]" {
+		t.Errorf("withoutPhoto() = %+v, %v; want 2 taken out of every list", cleaned, changed)
 	}
-	lost := markJSON(Mark{ID: 3, Unselected: &Unselected{Winners: []int{1, 2}, Date: "2026-12-05", Images: "kept"}})
-	cleaned, changed := withoutPhoto(lost, gone)
-	if !changed || fmt.Sprint(cleaned.(Mark).Unselected.Winners) != "[1]" {
-		t.Errorf("withoutPhoto(loser) = %+v, %v; want 2 taken out of its winners", cleaned, changed)
+	if cleaned, changed := withoutPhoto(groupJSON(Group{ID: "l", Name: "L", Photos: []int{2}}), gone); !changed || cleaned != nil {
+		t.Errorf("withoutPhoto(its last photo) = %+v, %v; want the group removed", cleaned, changed)
 	}
-	if _, changed := withoutPhoto(markJSON(Mark{ID: 4, Group: str("Boats")}), gone); changed {
-		t.Error("withoutPhoto(another photo's mark) changed it, want it left")
+	if _, changed := withoutPhoto(groupJSON(Group{ID: "b", Name: "B", Photos: []int{4}}), gone); changed {
+		t.Error("withoutPhoto(another group) changed it, want it left")
 	}
 }
 
 func TestHidesPhoto(t *testing.T) {
-	if id := hidesPhoto(markJSON(Mark{ID: 5, Unselected: &Unselected{}})); id != 5 {
-		t.Errorf("hidesPhoto(unselected) = %d, want 5", id)
-	}
-	if id := hidesPhoto(markJSON(Mark{ID: 5, Group: str("Boats")})); id != 0 {
-		t.Errorf("hidesPhoto(in a group) = %d, want 0", id)
+	got := hidesPhoto(groupJSON(Group{ID: "b", Name: "B", Photos: []int{4}, Unselected: []Unselected{lostOn(5), lostOn(6)}}))
+	if fmt.Sprint(got) != "[5 6]" {
+		t.Errorf("hidesPhoto() = %v, want the photos that lost: [5 6]", got)
 	}
 }
 
-func TestSaveMarks(t *testing.T) {
+func TestSaveGroups(t *testing.T) {
 	data := &plugintest.Data{}
-	body := `{"marks":[{"id":3,"group":"Lanterns","winner":true,"unselected":null},{"id":4,"group":null,"winner":true,"unselected":null}]}`
-	rec := serve(t, data, http.MethodPut, "/compare/marks", body)
-	if rec.Code != http.StatusOK || data.Folder != ID || len(data.Saved) != 2 {
-		t.Fatalf("PUT /compare/marks = %d %s, saved %v", rec.Code, rec.Body, data.Saved)
+	body := `{"groups":[{"id":"lanterns","name":"Lanterns","photos":[3],"winners":[3]}],"removed":["boats"]}`
+	rec := serve(t, data, http.MethodPut, "/compare/groups", body)
+	if rec.Code != http.StatusOK || data.Folder != ID || len(data.Saved) != 2 || data.Saved["boats"] != nil {
+		t.Fatalf("PUT /compare/groups = %d %s, saved %v; want lanterns saved and boats removed", rec.Code, rec.Body, data.Saved)
 	}
-	if m := data.Saved["4"].(Mark); m.Winner {
-		t.Errorf("4 = %+v, want no winner outside a group", m)
-	}
-	if rec := serve(t, data, http.MethodPut, "/compare/marks", `{"marks":[]}`); rec.Code != http.StatusBadRequest {
-		t.Errorf("PUT with no marks = %d, want 400", rec.Code)
-	}
-	if rec := serve(t, data, http.MethodPut, "/compare/marks", `{"marks":[{"id":-1}]}`); rec.Code != http.StatusBadRequest {
-		t.Errorf("PUT with a bad ID = %d, want 400", rec.Code)
+	for name, bad := range map[string]string{
+		"nothing":        `{"groups":[]}`,
+		"a bad group":    `{"groups":[{"id":"x","name":""}]}`,
+		"a photo twice":  `{"groups":[{"id":"a","name":"A","photos":[1]},{"id":"b","name":"B","photos":[1]}]}`,
+		"saved+removed":  `{"groups":[{"id":"a","name":"A"}],"removed":["a"]}`,
+		"a bad removal":  `{"removed":["../x"]}`,
+		"the same group": `{"groups":[{"id":"a","name":"A"},{"id":"a","name":"A"}]}`,
+	} {
+		if rec := serve(t, data, http.MethodPut, "/compare/groups", bad); rec.Code != http.StatusBadRequest {
+			t.Errorf("PUT with %s = %d, want 400", name, rec.Code)
+		}
 	}
 }
 
@@ -131,8 +145,8 @@ func TestFindNearDuplicates(t *testing.T) {
 			photoJSON(6, "E.jpg", ""),
 		},
 		Files: []json.RawMessage{
-			markJSON(Mark{ID: 3, Group: str("Lanterns")}),
-			markJSON(Mark{ID: 5, Unselected: &Unselected{Date: "2026-12-05", Images: "deleted"}}),
+			groupJSON(Group{ID: "lanterns", Name: "Lanterns", Photos: []int{3}}),
+			groupJSON(Group{ID: "doors", Name: "Doors", Unselected: []Unselected{lostOn(5)}}),
 		},
 	}
 	rec := serve(t, data, http.MethodPost, "/compare/near-duplicates", `{}`)
@@ -144,12 +158,13 @@ func TestFindNearDuplicates(t *testing.T) {
 		Groups []NearDuplicates `json:"groups"`
 	}
 	_ = json.Unmarshal(rec.Body.Bytes(), &got)
-	want := `[{Near duplicates of A.jpg [1 2]} {Lanterns [3 4]}]`
+	want := `[{near-duplicates-of-a-jpg Near duplicates of A.jpg [1 2]} {lanterns Lanterns [3 4]}]`
 	if got.Photos != 5 || fmt.Sprint(got.Groups) != want {
 		t.Errorf("answer = %+v, want 5 photos and %s", got, want)
 	}
-	if len(data.Saved) != 3 || *data.Saved["4"].(Mark).Group != "Lanterns" || *data.Saved["2"].(Mark).Group != "Near duplicates of A.jpg" {
-		t.Errorf("saved %+v, want 1, 2 and 4 put in groups", data.Saved)
+	lanterns, ok := data.Saved["lanterns"].(Group)
+	if len(data.Saved) != 2 || !ok || fmt.Sprint(lanterns.Photos) != "[3 4]" || data.Saved["near-duplicates-of-a-jpg"] == nil {
+		t.Errorf("saved %+v, want 4 added to Lanterns and a new group for 1 and 2", data.Saved)
 	}
 }
 
@@ -163,8 +178,9 @@ func TestGroupNewPhoto(t *testing.T) {
 	if err != nil || !ok || found["group"] != "Near duplicates of A.jpg" || fmt.Sprint(found["photos"]) != "[1]" {
 		t.Fatalf("groupNewPhoto() = %+v, %v; want it grouped with 1", got, err)
 	}
-	if len(data.Saved) != 2 || data.Saved["9"] == nil || data.Saved["1"] == nil {
-		t.Errorf("saved %+v, want 1 and 9", data.Saved)
+	g, ok := data.Saved["near-duplicates-of-a-jpg"].(Group)
+	if len(data.Saved) != 1 || !ok || fmt.Sprint(g.Photos) != "[1 9]" {
+		t.Errorf("saved %+v, want one new group of 1 and 9", data.Saved)
 	}
 	alone := photoJSON(10, "Z.jpg", "00000000ffffffff")
 	if got, err := (&server{data: &plugintest.Data{PhotoFiles: data.PhotoFiles}}).groupNewPhoto(t.Context(), alone); got != nil || err != nil {

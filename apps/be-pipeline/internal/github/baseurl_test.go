@@ -114,7 +114,7 @@ type baseURLRepo struct {
 	pull  bool
 	files map[string]string // name → content
 	// other is files outside the photos folder, by path under the data
-	// folder, such as "compare/9.json".
+	// folder, such as "compare/doors.json".
 	other map[string]string
 	f     *fakeGitHub
 	c     *Client

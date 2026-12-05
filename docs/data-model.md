@@ -16,7 +16,7 @@ The portfolio's data lives in `apps/portfolio/src/data` (the **Data folder** in 
 | Lens overrides | `camera-overrides-lenses/<ID>.json` | `camera-overrides-lenses/CAMERAOVERRIDESLENSES.json` |
 | Custom lenses | `lenses/<ID>.json` | `lenses/LENSES.json` |
 | Caption templates | `captions/<ID>.json` | `captions/CAPTIONS.json` |
-| Compare marks | `compare/<PHOTO_ID>.json` | `compare/COMPARE.json` |
+| Compare groups | `compare/<GROUP_ID>.json` | `compare/COMPARE.json` |
 | Trips | `timeline/<ID>.json` | `timeline/TIMELINE.json` |
 | Viewer likes | `likes/<ID>.json` | `likes/LIKES.json` |
 | Trip lines | `triplines/<DAY>.json` | `triplines/TRIPLINES.json` |
@@ -71,7 +71,7 @@ A photo's `lowerTier` is `true` when it's a Lower Tier photo, and left out (or `
 
 Each photo's related photos are `related-photos/<photo ID>.json`, combined into `related-photos/RELATEDPHOTOS.json`, a kind of the Related Photos plugin's own: `picked`, the IDs picked by hand, `notes`, the note shown beside each, by its ID, such as `{ "286": "Same morning, deeper in the woods" }`, and `similar`, the IDs **Find related photos** found, best first. A photo without a file has none. The photo files themselves don't name them (they used to, as `pickedSimilar`, `pickedSimilarNotes` and `similarPhotos`); see [More Like This](more-like-this.md).
 
-A photo's [compare group](compare-groups.md), whether it won, and its Unselected mark (why, the IDs of the winners, the group, the day and what's left in R2) are in its own file, `compare/<photo ID>.json` (`{ id, group, winner, unselected }`), the Compare plugin's kind, never in the photo's JSON. An Unselected mark keeps the photo out of `ALLPHOTOS.json`, with the plugin on or off; see [Where it's kept](compare-groups.md#where-its-kept). Only the pipeline reads them.
+Each [compare group](compare-groups.md) is its own file, `compare/<group ID>.json` (`{ id, name, photos, winners, unselected }`), the Compare plugin's kind, naming its photos, its winners and the photos that lost in it (why, the IDs of the winners, the day and what's left in R2) by photo ID, so the photo's JSON never names its group. A photo that lost in a group is kept out of `ALLPHOTOS.json`, with the plugin on or off; see [Where it's kept](compare-groups.md#where-its-kept). Only the pipeline reads them.
 
 A photo's `altText` describes what it shows for screen readers, and the portfolio uses it as its images' `alt`, or `null` until it's written; see [Alt text](alt-text.md).
 

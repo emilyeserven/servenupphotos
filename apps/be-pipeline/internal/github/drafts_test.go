@@ -35,7 +35,7 @@ func TestCommitCombinedLeavesOutHiddenPhotos(t *testing.T) {
 		dataRoot + "/photos/a.json":         `{"file":"a.jpg","title":"A"}`,
 		dataRoot + "/photos/b.json":         `{"id":2,"file":"b.jpg","title":"B"}`,
 		dataRoot + "/photos/ALLPHOTOS.json": "[]\n",
-		dataRoot + "/compare/2.json":        `{"id":2,"group":null,"winner":false,"unselected":{"reason":"A won"}}`,
+		dataRoot + "/compare/doors.json":    `{"id":"doors","name":"Doors","photos":[],"winners":[1],"unselected":[{"id":2,"reason":"A won"}]}`,
 	}))
 	if _, err := c.CommitCombined(t.Context(), pullGH, nil); err != nil {
 		t.Fatalf("CommitCombined() error = %v", err)

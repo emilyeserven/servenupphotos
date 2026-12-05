@@ -1,1448 +1,674 @@
 [
   {
-    "id": 1,
-    "group": "Dancheong Ceilings from Below",
-    "winner": false,
-    "unselected": null
+    "id": "apartment-tower-facades",
+    "name": "Apartment Tower Facades",
+    "photos": [35, 67],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 10,
-    "group": "Pavilion Across the Pond",
-    "winner": false,
-    "unselected": null
+    "id": "appalachian-trail-markers",
+    "name": "Appalachian Trail Markers",
+    "photos": [82, 111, 114],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 101,
-    "group": "Vintage Typewriter Close-Ups",
-    "winner": false,
-    "unselected": null
+    "id": "arima-stone-stream-channel",
+    "name": "Arima Stone Stream Channel",
+    "photos": [446, 447],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 104,
-    "group": "Snowy Park with Lone Walker",
-    "winner": false,
-    "unselected": null
+    "id": "autumn-meadow-edge",
+    "name": "Autumn Meadow Edge",
+    "photos": [482, 483],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 105,
-    "group": "Snowy Park with Lone Walker",
-    "winner": false,
-    "unselected": null
+    "id": "autumn-trees-reflected-in-the-pond",
+    "name": "Autumn Trees Reflected in the Pond",
+    "photos": [485, 487, 488],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 106,
-    "group": "Snowy Park with Lone Walker",
-    "winner": false,
-    "unselected": null
+    "id": "beacon-hill-street-in-autumn",
+    "name": "Beacon Hill Street in Autumn",
+    "photos": [667, 668],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 108,
-    "group": "Seagulls on Posts",
-    "winner": false,
-    "unselected": null
+    "id": "boardwalk-through-the-marsh",
+    "name": "Boardwalk Through the Marsh",
+    "photos": [471, 473, 476, 499],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 109,
-    "group": "Seagulls on Posts",
-    "winner": false,
-    "unselected": null
+    "id": "brick-sidewalk-under-trees",
+    "name": "Brick Sidewalk Under Trees",
+    "photos": [637, 638, 644],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 111,
-    "group": "Appalachian Trail Markers",
-    "winner": false,
-    "unselected": null
+    "id": "brownstones-behind-trees",
+    "name": "Brownstones Behind Trees",
+    "photos": [645, 646],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 114,
-    "group": "Appalachian Trail Markers",
-    "winner": false,
-    "unselected": null
+    "id": "bumblebee-on-purple-flowers",
+    "name": "Bumblebee on Purple Flowers",
+    "photos": [676, 678],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 134,
-    "group": "Gulls on the Beach at Dawn",
-    "winner": false,
-    "unselected": null
+    "id": "carved-stone-wall-panels",
+    "name": "Carved Stone Wall Panels",
+    "photos": [564, 565],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 135,
-    "group": "Gulls Flying at Sunrise",
-    "winner": false,
-    "unselected": null
+    "id": "cheonggyecheon-underpass",
+    "name": "Cheonggyecheon Underpass",
+    "photos": [220, 221],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 136,
-    "group": "Gulls Flying at Sunrise",
-    "winner": false,
-    "unselected": null
+    "id": "church-tower-clock-gears",
+    "name": "Church Tower Clock Gears",
+    "photos": [43, 49, 50],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 137,
-    "group": "Gulls on the Beach at Dawn",
-    "winner": false,
-    "unselected": null
+    "id": "church-tower-windows-in-the-dark",
+    "name": "Church Tower Windows in the Dark",
+    "photos": [26, 70],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 144,
-    "group": "Scallop Shell on Pebbles",
-    "winner": false,
-    "unselected": null
+    "id": "citadel-mosque-arcade",
+    "name": "Citadel Mosque Arcade",
+    "photos": [273, 274],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 145,
-    "group": "Scallop Shell on Pebbles",
-    "winner": false,
-    "unselected": null
+    "id": "clustered-mushroom-caps",
+    "name": "Clustered Mushroom Caps",
+    "photos": [91, 92],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 148,
-    "group": "Grand Central Concourse Crowds",
-    "winner": false,
-    "unselected": null
+    "id": "convex-mirror-reflections",
+    "name": "Convex Mirror Reflections",
+    "photos": [683, 719],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 164,
-    "group": "Giant Bubbles in Central Park",
-    "winner": false,
-    "unselected": null
+    "id": "crabs-among-mossy-rocks",
+    "name": "Crabs Among Mossy Rocks",
+    "photos": [95, 96, 97, 98],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 165,
-    "group": "Giant Bubbles in Central Park",
-    "winner": false,
-    "unselected": null
+    "id": "cypress-silhouettes-in-black-and-white",
+    "name": "Cypress Silhouettes in Black and White",
+    "photos": [415, 416],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 181,
-    "group": "Waiting in Chelsea Market",
-    "winner": false,
-    "unselected": null
+    "id": "dancheong-ceilings-from-below",
+    "name": "Dancheong Ceilings from Below",
+    "photos": [1, 269, 521],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 182,
-    "group": "Waiting in Chelsea Market",
-    "winner": false,
-    "unselected": null
+    "id": "dense-hillside-houses",
+    "name": "Dense Hillside Houses",
+    "photos": [245, 247],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 209,
-    "group": "Palace Gate in the Wall",
-    "winner": false,
-    "unselected": null
+    "id": "distant-dock-on-the-pond",
+    "name": "Distant Dock on the Pond",
+    "photos": [481, 484],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 210,
-    "group": "Palace Gate in the Wall",
-    "winner": false,
-    "unselected": null
+    "id": "doorstep-autumn-decorations",
+    "name": "Doorstep Autumn Decorations",
+    "photos": [635, 636],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 211,
-    "group": "Pavilion Across the Pond",
-    "winner": false,
-    "unselected": null
+    "id": "footbridge-in-autumn-woods",
+    "name": "Footbridge in Autumn Woods",
+    "photos": [486, 496],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 22,
-    "group": "Lone Figure on Subway Platform",
-    "winner": false,
-    "unselected": null
+    "id": "giant-bubbles-in-central-park",
+    "name": "Giant Bubbles in Central Park",
+    "photos": [164, 165],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 220,
-    "group": "Cheonggyecheon Underpass",
-    "winner": false,
-    "unselected": null
+    "id": "goats-at-the-hay-feeder",
+    "name": "Goats at the Hay Feeder",
+    "photos": [80, 679],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 221,
-    "group": "Cheonggyecheon Underpass",
-    "winner": false,
-    "unselected": null
+    "id": "golden-gate-bridge-across-the-bay",
+    "name": "Golden Gate Bridge Across the Bay",
+    "photos": [375, 399, 402, 405],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 222,
-    "group": "Stepping Stones Across the Stream",
-    "winner": false,
-    "unselected": null
+    "id": "grand-central-concourse-crowds",
+    "name": "Grand Central Concourse Crowds",
+    "photos": [52, 148],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 223,
-    "group": "Stepping Stones Across the Stream",
-    "winner": false,
-    "unselected": null
+    "id": "great-highway-along-ocean-beach",
+    "name": "Great Highway Along Ocean Beach",
+    "photos": [420, 424, 425],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 228,
-    "group": "Harbor Full of Moored Boats",
-    "winner": false,
-    "unselected": null
+    "id": "great-highway-toward-the-hills",
+    "name": "Great Highway Toward the Hills",
+    "photos": [417, 418, 419],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 229,
-    "group": "Harbor Full of Moored Boats",
-    "winner": false,
-    "unselected": null
+    "id": "gulls-flying-at-sunrise",
+    "name": "Gulls Flying at Sunrise",
+    "photos": [135, 136],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 230,
-    "group": "Harbor Full of Moored Boats",
-    "winner": false,
-    "unselected": null
+    "id": "gulls-on-the-beach-at-dawn",
+    "name": "Gulls on the Beach at Dawn",
+    "photos": [134, 137],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 239,
-    "group": "Snowy Creek Banks",
-    "winner": false,
-    "unselected": null
+    "id": "hagi-castle-moat",
+    "name": "Hagi Castle Moat",
+    "photos": [393, 394],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 241,
-    "group": "Snowy Creek Banks",
-    "winner": false,
-    "unselected": null
+    "id": "harbor-full-of-moored-boats",
+    "name": "Harbor Full of Moored Boats",
+    "photos": [228, 229, 230],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 244,
-    "group": "Skyline from the City Wall",
-    "winner": false,
-    "unselected": null
+    "id": "hieroglyph-wall-close-ups",
+    "name": "Hieroglyph Wall Close-Ups",
+    "photos": [271, 292],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 245,
-    "group": "Dense Hillside Houses",
-    "winner": false,
-    "unselected": null
+    "id": "kobe-night-alley",
+    "name": "Kobe Night Alley",
+    "photos": [353, 354, 377],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 246,
-    "group": "Skyline from the City Wall",
-    "winner": false,
-    "unselected": null
+    "id": "koi-from-above",
+    "name": "Koi from Above",
+    "photos": [501, 502, 503],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 247,
-    "group": "Dense Hillside Houses",
-    "winner": false,
-    "unselected": null
+    "id": "lantern-canopy-looking-up",
+    "name": "Lantern Canopy Looking Up",
+    "photos": [537, 555],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 26,
-    "group": "Church Tower Windows in the Dark",
-    "winner": false,
-    "unselected": null
+    "id": "lantern-rows-from-above",
+    "name": "Lantern Rows from Above",
+    "photos": [261, 262, 455],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 261,
-    "group": "Lantern Rows from Above",
-    "winner": false,
-    "unselected": null
+    "id": "lattice-door-in-dark-room",
+    "name": "Lattice Door in Dark Room",
+    "photos": [344, 345, 346, 347],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 262,
-    "group": "Lantern Rows from Above",
-    "winner": false,
-    "unselected": null
+    "id": "laughing-buddha-statue-before-lanterns",
+    "name": "Laughing Buddha Statue Before Lanterns",
+    "photos": [542, 557],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 264,
-    "group": "Namsan Forest Boardwalk",
-    "winner": false,
-    "unselected": null
+    "id": "layered-bracket-fungi",
+    "name": "Layered Bracket Fungi",
+    "photos": [86, 87],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 265,
-    "group": "Namsan Forest Boardwalk",
-    "winner": false,
-    "unselected": null
+    "id": "lily-pads-on-dark-water",
+    "name": "Lily Pads on Dark Water",
+    "photos": [675, 680],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 266,
-    "group": "Namsan Forest Boardwalk",
-    "winner": false,
-    "unselected": null
+    "id": "lone-figure-on-subway-platform",
+    "name": "Lone Figure on Subway Platform",
+    "photos": [7, 22, 74],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 269,
-    "group": "Dancheong Ceilings from Below",
-    "winner": false,
-    "unselected": null
+    "id": "lower-manhattan-skyline-from-brooklyn",
+    "name": "Lower Manhattan Skyline from Brooklyn",
+    "photos": [39, 41, 61],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 271,
-    "group": "Hieroglyph Wall Close-Ups",
-    "winner": false,
-    "unselected": null
+    "id": "main-hall-under-lanterns-at-night",
+    "name": "Main Hall Under Lanterns at Night",
+    "photos": [559, 560],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 273,
-    "group": "Citadel Mosque Arcade",
-    "winner": false,
-    "unselected": null
+    "id": "masterpiece-storefront",
+    "name": "Masterpiece Storefront",
+    "photos": [583],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 274,
-    "group": "Citadel Mosque Arcade",
-    "winner": false,
-    "unselected": null
+    "id": "mosque-hanging-lamps",
+    "name": "Mosque Hanging Lamps",
+    "photos": [277, 279],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 275,
-    "group": "Silhouettes in Mosque Doorway",
-    "winner": false,
-    "unselected": null
+    "id": "namsan-forest-boardwalk",
+    "name": "Namsan Forest Boardwalk",
+    "photos": [264, 265, 266],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 277,
-    "group": "Mosque Hanging Lamps",
-    "winner": false,
-    "unselected": null
+    "id": "narrow-alleys-lined-with-signs",
+    "name": "Narrow Alleys Lined with Signs",
+    "photos": [513, 527, 528, 529],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 278,
-    "group": "Silhouettes in Mosque Doorway",
-    "winner": false,
-    "unselected": null
+    "id": "near-duplicates-of-dscf0309-2-jpg",
+    "name": "Near duplicates of DSCF0309-2.jpg",
+    "photos": [745],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 279,
-    "group": "Mosque Hanging Lamps",
-    "winner": false,
-    "unselected": null
+    "id": "near-duplicates-of-dscf0806-2-jpg",
+    "name": "Near duplicates of DSCF0806-2.jpg",
+    "photos": [754, 756],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 286,
-    "group": "Tiny Mushroom in Moss",
-    "winner": false,
-    "unselected": null
+    "id": "night-light-trails",
+    "name": "Night Light Trails",
+    "photos": [563, 566],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 287,
-    "group": "Tiny Mushroom in Moss",
-    "winner": false,
-    "unselected": null
+    "id": "night-street-with-crosswalk-markings",
+    "name": "Night Street with Crosswalk Markings",
+    "photos": [567, 569],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 291,
-    "group": "Pyramid Slope with Tiny Visitors",
-    "winner": false,
-    "unselected": null
+    "id": "ocean-beach-parking-lot",
+    "name": "Ocean Beach Parking Lot",
+    "photos": [427, 428, 429],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 292,
-    "group": "Hieroglyph Wall Close-Ups",
-    "winner": false,
-    "unselected": null
+    "id": "outer-richmond-street-downhill",
+    "name": "Outer Richmond Street Downhill",
+    "photos": [406, 407, 409],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 294,
-    "group": "Pyramid Slope with Tiny Visitors",
-    "winner": false,
-    "unselected": null
+    "id": "palace-gate-in-the-wall",
+    "name": "Palace Gate in the Wall",
+    "photos": [209, 210, 584],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 309,
-    "group": "Tokoji Stone Lantern Rows",
-    "winner": false,
-    "unselected": null
+    "id": "paper-tags-on-pine-tree",
+    "name": "Paper Tags on Pine Tree",
+    "photos": [379, 380],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 310,
-    "group": "Tokoji Stone Lantern Rows",
-    "winner": false,
-    "unselected": null
+    "id": "park-pavilion",
+    "name": "Park Pavilion",
+    "photos": [520, 522],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 328,
-    "group": "Rows of Colorful Lotus Lanterns",
-    "winner": false,
-    "unselected": null
+    "id": "park-street-church-steeple",
+    "name": "Park Street Church Steeple",
+    "photos": [616, 617],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 329,
-    "group": "Shide Paper Close-Ups",
-    "winner": false,
-    "unselected": null
+    "id": "pavilion-across-the-pond",
+    "name": "Pavilion Across the Pond",
+    "photos": [10, 211],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 331,
-    "group": "Tokoji Stone Lantern Rows",
-    "winner": false,
-    "unselected": null
+    "id": "pointed-peak-over-hagi",
+    "name": "Pointed Peak Over Hagi",
+    "photos": [386, 387, 388, 395, 396],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 332,
-    "group": "Tokoji Stone Lantern Rows",
-    "winner": false,
-    "unselected": null
+    "id": "pyramid-slope-with-tiny-visitors",
+    "name": "Pyramid Slope with Tiny Visitors",
+    "photos": [291, 294],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 34,
-    "group": "Silhouettes at Riverside Windows",
-    "winner": false,
-    "unselected": null
+    "id": "rainy-myeongdong-alley",
+    "name": "Rainy Myeongdong Alley",
+    "photos": [578, 579, 580, 581, 582],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 344,
-    "group": "Lattice Door in Dark Room",
-    "winner": false,
-    "unselected": null
+    "id": "red-lanterns-at-night",
+    "name": "Red Lanterns at Night",
+    "photos": [438, 467],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 345,
-    "group": "Lattice Door in Dark Room",
-    "winner": false,
-    "unselected": null
+    "id": "red-line-train-at-the-platform",
+    "name": "Red Line Train at the Platform",
+    "photos": [625, 626],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 346,
-    "group": "Lattice Door in Dark Room",
-    "winner": false,
-    "unselected": null
+    "id": "rows-of-colorful-lotus-lanterns",
+    "name": "Rows of Colorful Lotus Lanterns",
+    "photos": [328, 535, 536, 541, 558],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 347,
-    "group": "Lattice Door in Dark Room",
-    "winner": false,
-    "unselected": null
+    "id": "scallop-shell-on-pebbles",
+    "name": "Scallop Shell on Pebbles",
+    "photos": [144, 145],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 35,
-    "group": "Apartment Tower Facades",
-    "winner": false,
-    "unselected": null
+    "id": "seagulls-on-posts",
+    "name": "Seagulls on Posts",
+    "photos": [108, 109],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 353,
-    "group": "Kobe Night Alley",
-    "winner": false,
-    "unselected": null
+    "id": "seal-rock-row-houses",
+    "name": "Seal Rock Row Houses",
+    "photos": [408, 412, 413, 414],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 354,
-    "group": "Kobe Night Alley",
-    "winner": false,
-    "unselected": null
+    "id": "seoul-rooftops-from-namsan",
+    "name": "Seoul Rooftops from Namsan",
+    "photos": [456, 457, 458, 460, 461, 462],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 375,
-    "group": "Golden Gate Bridge Across the Bay",
-    "winner": false,
-    "unselected": null
+    "id": "shide-paper-close-ups",
+    "name": "Shide Paper Close-Ups",
+    "photos": [329, 382],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 376,
-    "group": "Tengu Mask at the Shrine",
-    "winner": false,
-    "unselected": null
+    "id": "sign-lined-shopping-street",
+    "name": "Sign-Lined Shopping Street",
+    "photos": [514, 515],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 377,
-    "group": "Kobe Night Alley",
-    "winner": false,
-    "unselected": null
+    "id": "silhouettes-at-riverside-windows",
+    "name": "Silhouettes at Riverside Windows",
+    "photos": [34, 73],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 378,
-    "group": "Tengu Mask at the Shrine",
-    "winner": false,
-    "unselected": null
+    "id": "silhouettes-in-mosque-doorway",
+    "name": "Silhouettes in Mosque Doorway",
+    "photos": [275, 278],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 379,
-    "group": "Paper Tags on Pine Tree",
-    "winner": false,
-    "unselected": null
+    "id": "skyline-from-the-city-wall",
+    "name": "Skyline from the City Wall",
+    "photos": [244, 246],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 380,
-    "group": "Paper Tags on Pine Tree",
-    "winner": false,
-    "unselected": null
+    "id": "snowy-creek-banks",
+    "name": "Snowy Creek Banks",
+    "photos": [239, 241],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 382,
-    "group": "Shide Paper Close-Ups",
-    "winner": false,
-    "unselected": null
+    "id": "snowy-park-with-lone-walker",
+    "name": "Snowy Park with Lone Walker",
+    "photos": [104, 105, 106],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 386,
-    "group": "Pointed Peak Over Hagi",
-    "winner": false,
-    "unselected": null
+    "id": "steep-street-at-dusk",
+    "name": "Steep Street at Dusk",
+    "photos": [490, 492, 493, 494],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 387,
-    "group": "Pointed Peak Over Hagi",
-    "winner": false,
-    "unselected": null
+    "id": "stepping-stones-across-the-stream",
+    "name": "Stepping Stones Across the Stream",
+    "photos": [222, 223],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 388,
-    "group": "Pointed Peak Over Hagi",
-    "winner": false,
-    "unselected": null
+    "id": "sticker-covered-alley-walls",
+    "name": "Sticker-Covered Alley Walls",
+    "photos": [47, 57, 60],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 39,
-    "group": "Lower Manhattan Skyline from Brooklyn",
-    "winner": false,
-    "unselected": null
+    "id": "temple-eaves-with-lanterns",
+    "name": "Temple Eaves with Lanterns",
+    "photos": [539, 540, 545],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 393,
-    "group": "Hagi Castle Moat",
-    "winner": false,
-    "unselected": null
+    "id": "temple-gate-under-lantern-canopy",
+    "name": "Temple Gate Under Lantern Canopy",
+    "photos": [534, 553],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 394,
-    "group": "Hagi Castle Moat",
-    "winner": false,
-    "unselected": null
+    "id": "temple-roof-and-moon-at-night",
+    "name": "Temple Roof and Moon at Night",
+    "photos": [561, 570],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 395,
-    "group": "Pointed Peak Over Hagi",
-    "winner": false,
-    "unselected": null
+    "id": "tengu-mask-at-the-shrine",
+    "name": "Tengu Mask at the Shrine",
+    "photos": [376, 378],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 396,
-    "group": "Pointed Peak Over Hagi",
-    "winner": false,
-    "unselected": null
+    "id": "tiny-mushroom-in-moss",
+    "name": "Tiny Mushroom in Moss",
+    "photos": [286, 287],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 399,
-    "group": "Golden Gate Bridge Across the Bay",
-    "winner": false,
-    "unselected": null
+    "id": "tokoji-stone-lantern-rows",
+    "name": "Tokoji Stone Lantern Rows",
+    "photos": [309, 310, 331, 332],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 402,
-    "group": "Golden Gate Bridge Across the Bay",
-    "winner": false,
-    "unselected": null
+    "id": "torii-by-the-salt-water-pond",
+    "name": "Torii by the Salt Water Pond",
+    "photos": [510, 511],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 405,
-    "group": "Golden Gate Bridge Across the Bay",
-    "winner": false,
-    "unselected": null
+    "id": "trail-markers-on-tree-trunks",
+    "name": "Trail Markers on Tree Trunks",
+    "photos": [469, 470],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 406,
-    "group": "Outer Richmond Street Downhill",
-    "winner": false,
-    "unselected": null
+    "id": "tree-lined-path-on-boston-common",
+    "name": "Tree-Lined Path on Boston Common",
+    "photos": [598, 613, 618],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 407,
-    "group": "Outer Richmond Street Downhill",
-    "winner": false,
-    "unselected": null
+    "id": "utility-cover-with-fallen-leaves",
+    "name": "Utility Cover with Fallen Leaves",
+    "photos": [605, 641],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 408,
-    "group": "Seal Rock Row Houses",
-    "winner": false,
-    "unselected": null
+    "id": "vintage-typewriter-close-ups",
+    "name": "Vintage Typewriter Close-Ups",
+    "photos": [101, 720],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 409,
-    "group": "Outer Richmond Street Downhill",
-    "winner": false,
-    "unselected": null
+    "id": "volleyball-nets-on-ocean-beach",
+    "name": "Volleyball Nets on Ocean Beach",
+    "photos": [421, 422, 426],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 41,
-    "group": "Lower Manhattan Skyline from Brooklyn",
-    "winner": false,
-    "unselected": null
+    "id": "waiting-in-chelsea-market",
+    "name": "Waiting in Chelsea Market",
+    "photos": [181, 182],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 412,
-    "group": "Seal Rock Row Houses",
-    "winner": false,
-    "unselected": null
+    "id": "williamsburg-bridge-walkway",
+    "name": "Williamsburg Bridge Walkway",
+    "photos": [59, 75],
+    "winners": [],
+    "unselected": []
   },
   {
-    "id": 413,
-    "group": "Seal Rock Row Houses",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 414,
-    "group": "Seal Rock Row Houses",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 415,
-    "group": "Cypress Silhouettes in Black and White",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 416,
-    "group": "Cypress Silhouettes in Black and White",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 417,
-    "group": "Great Highway Toward the Hills",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 418,
-    "group": "Great Highway Toward the Hills",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 419,
-    "group": "Great Highway Toward the Hills",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 420,
-    "group": "Great Highway Along Ocean Beach",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 421,
-    "group": "Volleyball Nets on Ocean Beach",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 422,
-    "group": "Volleyball Nets on Ocean Beach",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 424,
-    "group": "Great Highway Along Ocean Beach",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 425,
-    "group": "Great Highway Along Ocean Beach",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 426,
-    "group": "Volleyball Nets on Ocean Beach",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 427,
-    "group": "Ocean Beach Parking Lot",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 428,
-    "group": "Ocean Beach Parking Lot",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 429,
-    "group": "Ocean Beach Parking Lot",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 43,
-    "group": "Church Tower Clock Gears",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 438,
-    "group": "Red Lanterns at Night",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 446,
-    "group": "Arima Stone Stream Channel",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 447,
-    "group": "Arima Stone Stream Channel",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 455,
-    "group": "Lantern Rows from Above",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 456,
-    "group": "Seoul Rooftops from Namsan",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 457,
-    "group": "Seoul Rooftops from Namsan",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 458,
-    "group": "Seoul Rooftops from Namsan",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 460,
-    "group": "Seoul Rooftops from Namsan",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 461,
-    "group": "Seoul Rooftops from Namsan",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 462,
-    "group": "Seoul Rooftops from Namsan",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 467,
-    "group": "Red Lanterns at Night",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 469,
-    "group": "Trail Markers on Tree Trunks",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 47,
-    "group": "Sticker-Covered Alley Walls",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 470,
-    "group": "Trail Markers on Tree Trunks",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 471,
-    "group": "Boardwalk Through the Marsh",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 473,
-    "group": "Boardwalk Through the Marsh",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 474,
-    "group": "Window Into Nature",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 476,
-    "group": "Boardwalk Through the Marsh",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 480,
-    "group": "Window Into Nature",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 481,
-    "group": "Distant Dock on the Pond",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 482,
-    "group": "Autumn Meadow Edge",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 483,
-    "group": "Autumn Meadow Edge",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 484,
-    "group": "Distant Dock on the Pond",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 485,
-    "group": "Autumn Trees Reflected in the Pond",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 486,
-    "group": "Footbridge in Autumn Woods",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 487,
-    "group": "Autumn Trees Reflected in the Pond",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 488,
-    "group": "Autumn Trees Reflected in the Pond",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 49,
-    "group": "Church Tower Clock Gears",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 490,
-    "group": "Steep Street at Dusk",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 492,
-    "group": "Steep Street at Dusk",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 493,
-    "group": "Steep Street at Dusk",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 494,
-    "group": "Steep Street at Dusk",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 496,
-    "group": "Footbridge in Autumn Woods",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 499,
-    "group": "Boardwalk Through the Marsh",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 50,
-    "group": "Church Tower Clock Gears",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 501,
-    "group": "Koi from Above",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 502,
-    "group": "Koi from Above",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 503,
-    "group": "Koi from Above",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 510,
-    "group": "Torii by the Salt Water Pond",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 511,
-    "group": "Torii by the Salt Water Pond",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 513,
-    "group": "Narrow Alleys Lined with Signs",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 514,
-    "group": "Sign-Lined Shopping Street",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 515,
-    "group": "Sign-Lined Shopping Street",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 52,
-    "group": "Grand Central Concourse Crowds",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 520,
-    "group": "Park Pavilion",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 521,
-    "group": "Dancheong Ceilings from Below",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 522,
-    "group": "Park Pavilion",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 527,
-    "group": "Narrow Alleys Lined with Signs",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 528,
-    "group": "Narrow Alleys Lined with Signs",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 529,
-    "group": "Narrow Alleys Lined with Signs",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 534,
-    "group": "Temple Gate Under Lantern Canopy",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 535,
-    "group": "Rows of Colorful Lotus Lanterns",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 536,
-    "group": "Rows of Colorful Lotus Lanterns",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 537,
-    "group": "Lantern Canopy Looking Up",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 539,
-    "group": "Temple Eaves with Lanterns",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 540,
-    "group": "Temple Eaves with Lanterns",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 541,
-    "group": "Rows of Colorful Lotus Lanterns",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 542,
-    "group": "Laughing Buddha Statue Before Lanterns",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 545,
-    "group": "Temple Eaves with Lanterns",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 553,
-    "group": "Temple Gate Under Lantern Canopy",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 555,
-    "group": "Lantern Canopy Looking Up",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 557,
-    "group": "Laughing Buddha Statue Before Lanterns",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 558,
-    "group": "Rows of Colorful Lotus Lanterns",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 559,
-    "group": "Main Hall Under Lanterns at Night",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 560,
-    "group": "Main Hall Under Lanterns at Night",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 561,
-    "group": "Temple Roof and Moon at Night",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 563,
-    "group": "Night Light Trails",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 564,
-    "group": "Carved Stone Wall Panels",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 565,
-    "group": "Carved Stone Wall Panels",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 566,
-    "group": "Night Light Trails",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 567,
-    "group": "Night Street with Crosswalk Markings",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 569,
-    "group": "Night Street with Crosswalk Markings",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 57,
-    "group": "Sticker-Covered Alley Walls",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 570,
-    "group": "Temple Roof and Moon at Night",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 578,
-    "group": "Rainy Myeongdong Alley",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 579,
-    "group": "Rainy Myeongdong Alley",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 580,
-    "group": "Rainy Myeongdong Alley",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 581,
-    "group": "Rainy Myeongdong Alley",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 582,
-    "group": "Rainy Myeongdong Alley",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 583,
-    "group": "Masterpiece Storefront",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 584,
-    "group": "Palace Gate in the Wall",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 59,
-    "group": "Williamsburg Bridge Walkway",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 598,
-    "group": "Tree-Lined Path on Boston Common",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 60,
-    "group": "Sticker-Covered Alley Walls",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 605,
-    "group": "Utility Cover with Fallen Leaves",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 61,
-    "group": "Lower Manhattan Skyline from Brooklyn",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 613,
-    "group": "Tree-Lined Path on Boston Common",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 616,
-    "group": "Park Street Church Steeple",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 617,
-    "group": "Park Street Church Steeple",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 618,
-    "group": "Tree-Lined Path on Boston Common",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 625,
-    "group": "Red Line Train at the Platform",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 626,
-    "group": "Red Line Train at the Platform",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 635,
-    "group": "Doorstep Autumn Decorations",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 636,
-    "group": "Doorstep Autumn Decorations",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 637,
-    "group": "Brick Sidewalk Under Trees",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 638,
-    "group": "Brick Sidewalk Under Trees",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 641,
-    "group": "Utility Cover with Fallen Leaves",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 644,
-    "group": "Brick Sidewalk Under Trees",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 645,
-    "group": "Brownstones Behind Trees",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 646,
-    "group": "Brownstones Behind Trees",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 667,
-    "group": "Beacon Hill Street in Autumn",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 668,
-    "group": "Beacon Hill Street in Autumn",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 67,
-    "group": "Apartment Tower Facades",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 675,
-    "group": "Lily Pads on Dark Water",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 676,
-    "group": "Bumblebee on Purple Flowers",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 678,
-    "group": "Bumblebee on Purple Flowers",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 679,
-    "group": "Goats at the Hay Feeder",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 680,
-    "group": "Lily Pads on Dark Water",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 683,
-    "group": "Convex Mirror Reflections",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 7,
-    "group": "Lone Figure on Subway Platform",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 70,
-    "group": "Church Tower Windows in the Dark",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 719,
-    "group": "Convex Mirror Reflections",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 720,
-    "group": "Vintage Typewriter Close-Ups",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 73,
-    "group": "Silhouettes at Riverside Windows",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 74,
-    "group": "Lone Figure on Subway Platform",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 745,
-    "group": "Near duplicates of DSCF0309-2.jpg",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 75,
-    "group": "Williamsburg Bridge Walkway",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 754,
-    "group": "Near duplicates of DSCF0806-2.jpg",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 756,
-    "group": "Near duplicates of DSCF0806-2.jpg",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 80,
-    "group": "Goats at the Hay Feeder",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 82,
-    "group": "Appalachian Trail Markers",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 86,
-    "group": "Layered Bracket Fungi",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 87,
-    "group": "Layered Bracket Fungi",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 91,
-    "group": "Clustered Mushroom Caps",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 92,
-    "group": "Clustered Mushroom Caps",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 95,
-    "group": "Crabs Among Mossy Rocks",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 96,
-    "group": "Crabs Among Mossy Rocks",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 97,
-    "group": "Crabs Among Mossy Rocks",
-    "winner": false,
-    "unselected": null
-  },
-  {
-    "id": 98,
-    "group": "Crabs Among Mossy Rocks",
-    "winner": false,
-    "unselected": null
+    "id": "window-into-nature",
+    "name": "Window Into Nature",
+    "photos": [474, 480],
+    "winners": [],
+    "unselected": []
   }
 ]

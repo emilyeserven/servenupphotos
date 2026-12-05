@@ -1,5 +1,10 @@
 import { mutationOptions } from "@tanstack/react-query";
-import type { Unselected } from "#utils/unselected";
+import {
+  type CompareMark,
+  type GroupsChange,
+  isGroupFile,
+  marksFromGroups,
+} from "#utils/group-files";
 import { settingEntries } from "@servenup/client-pipeline/src/queries/data-files";
 import {
   type PerceptualHashesResult,
@@ -13,40 +18,19 @@ import {
   photoChanges,
 } from "@servenup/client-pipeline/src/queries/scan-changes";
 
-/**
- * One photo's compare marks, its compare mark file (`compare/<photo ID>.json`), which Commit
- * combines into COMPARE.json: the group it's in, whether it's one of the group's winners, and its
- * Unselected Photos mark once it lost. A photo taken out of everything keeps a file with no marks.
- */
-export interface CompareMark {
-  /** The photo's ID, which is also the file's name. */
-  id: number;
-  /** The compare group it's in, or null for none. */
-  group: string | null;
-  /** Whether it's one of its group's winners. */
-  winner: boolean;
-  /** Why it wasn't chosen, or null while it hasn't lost. */
-  unselected: Unselected | null;
-}
-
-function isMark(value: unknown): value is CompareMark {
-  const mark = value as Partial<CompareMark> | null;
-  return typeof mark?.id === "number" && mark.id > 0;
-}
-
-/** Every compare mark file, as the next Commit will have them: COMPARE.json with the changes since. */
-const compareMarks = settingEntries("compare", isMark);
+/** Every compare group file, as the next Commit will have them: COMPARE.json with the changes since. */
+export const groupFiles = settingEntries("compare", isGroupFile);
 
 /** Each photo data snapshot's marks by photo ID, so every page reads the same map. */
 const marksCache = new WeakMap<CombinedData, Map<number, CompareMark>>();
 const NO_MARKS: ReadonlyMap<number, CompareMark> = new Map();
 
-/** Each photo's compare marks by photo ID, as the next Commit will have them. */
+/** Each photo's compare marks by photo ID, read from the group files as the next Commit will have them. */
 export function marksById(data: CombinedData | undefined): ReadonlyMap<number, CompareMark> {
   if (!data) return NO_MARKS;
   let marks = marksCache.get(data);
   if (!marks) {
-    marks = new Map(compareMarks(data).map((mark) => [mark.id, mark]));
+    marks = marksFromGroups(groupFiles(data));
     marksCache.set(data, marks);
   }
   return marks;
@@ -73,18 +57,20 @@ export function unselectedIds(data: CombinedData | undefined): ReadonlySet<numbe
 }
 
 /**
- * Saves photos' compare marks, each replacing its file, all as one change waiting for Commit. Saves
- * run one after another, so a quick second change starts from the first.
+ * Saves compare group files, each whole, and removes the ones `removed` names, all as one change
+ * waiting for Commit. Saves run one after another, so a quick second change starts from the first.
  */
-export const saveMarksMutation = mutationOptions({
-  mutationKey: ["compare", "marks"],
-  scope: { id: "compare-marks" },
+export const saveGroupsMutation = mutationOptions({
+  mutationKey: ["compare", "groups"],
+  scope: { id: "compare-groups" },
   meta: { saves: true, changes: (result) => changesByKind(result as PendingSave) },
-  mutationFn: (marks: CompareMark[]) => put<PendingSave>("/api/compare/marks", { marks }),
+  mutationFn: (change: GroupsChange) => put<PendingSave>("/api/compare/groups", change),
 });
 
 /** A compare group photos that look nearly the same were put in. */
 export interface NearDuplicates {
+  /** The compare group's ID. */
+  id: string;
   /** The compare group's name. */
   group: string;
   /** The IDs of the photos in it that look alike: for a save, the ones the saved photo looks like. */
@@ -105,7 +91,7 @@ export interface NearDuplicatesResult {
   grouped: GroupedNearDuplicates;
 }
 
-/** Every change Find near duplicates saved: the photo files given a hash, then the compare marks. */
+/** Every change Find near duplicates saved: the photo files given a hash, then the compare groups. */
 function nearDuplicateChanges(result: NearDuplicatesResult) {
   const { grouped } = result;
   return [

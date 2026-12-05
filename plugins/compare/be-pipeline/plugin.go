@@ -2,10 +2,11 @@
 // are weighed head-to-head to decide which one gets posted, Autogroup, which
 // has an LLM suggest groups, Unselected Photos, the photos that didn't win,
 // and near duplicates, which puts a new photo in a group with the photos it
-// looks nearly the same as (docs/compare-groups.md). Each photo's group,
-// winner and Unselected Photos marks are one photo data file,
-// compare/<photo ID>.json, which Commit combines into COMPARE.json as a kind
-// of this plugin's own, so the photo files never name them. The files stay as
+// looks nearly the same as (docs/compare-groups.md). Each compare group is
+// one photo data file, compare/<group ID>.json, naming its photos, winners
+// and the photos that lost in it by ID, which Commit combines into
+// COMPARE.json as a kind of this plugin's own, so the photo files never name
+// their groups. The files stay as
 // they are while the plugin is off, and an unselected photo stays off the
 // portfolio.
 package compare
@@ -23,7 +24,7 @@ import (
 const ID = "compare"
 
 // saveTimeout is how long a save or Find near duplicates may take: each reads
-// every photo file and the kind's files and saves the marks that changed, as
+// every photo file and the groups and saves the groups that changed, as
 // the host's bulk saves do.
 const saveTimeout = 60 * time.Second
 

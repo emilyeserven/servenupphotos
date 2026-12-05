@@ -3,10 +3,14 @@ import { test } from "node:test";
 import { nearDuplicatesOf } from "#utils/near-duplicates";
 
 test("reads the group a saved photo was put in", () => {
-  assert.deepEqual(nearDuplicatesOf({ compare: { group: "Boats", photos: [1, 2], changes: [] } }), {
-    group: "Boats",
-    photos: [1, 2],
-  });
+  assert.deepEqual(
+    nearDuplicatesOf({ compare: { id: "boats", group: "Boats", photos: [1, 2], changes: [] } }),
+    {
+      id: "boats",
+      group: "Boats",
+      photos: [1, 2],
+    },
+  );
 });
 
 test("reads nothing when the plugin answered nothing or something else", () => {

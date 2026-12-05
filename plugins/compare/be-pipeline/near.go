@@ -13,7 +13,7 @@ type nearPhoto struct {
 	// hash is the photo's perceptual hash; hashed is false while it has none.
 	hash   uint64
 	hashed bool
-	// group is the compare group it's in, or "" for none.
+	// group is the ID of the compare group it's in, or "" for none.
 	group string
 	// name is its title, or else its original file name.
 	name string
@@ -34,15 +34,46 @@ func trimmed(s *string) string {
 	return strings.TrimSpace(*s)
 }
 
-// newNearPhoto is the photo file with content as a nearPhoto, with its group
-// from marks, or false for one that can't be read, has no ID, or is
-// unselected, since its images may be gone.
-func newNearPhoto(content json.RawMessage, marks map[int]Mark) (nearPhoto, bool) {
+// groupSet is every compare group, by ID, with the changes near duplicates
+// make to them.
+type groupSet struct {
+	byID map[string]*Group
+	// ofPhoto is the ID of the group each photo is being compared in.
+	ofPhoto map[int]string
+	// hidden is the photos that lost in a group, whose images may be gone.
+	hidden map[int]bool
+	// changed is the IDs of the groups to save.
+	changed map[string]bool
+}
+
+// newGroupSet is groups, ready to be joined.
+func newGroupSet(groups []Group) *groupSet {
+	s := &groupSet{byID: map[string]*Group{}, ofPhoto: map[int]string{}, hidden: map[int]bool{}, changed: map[string]bool{}}
+	for _, g := range groups {
+		g.Photos, g.Winners = orEmpty(g.Photos), orEmpty(g.Winners)
+		if g.Unselected == nil {
+			g.Unselected = []Unselected{}
+		}
+		s.byID[g.ID] = &g
+		for _, id := range g.Photos {
+			s.ofPhoto[id] = g.ID
+		}
+		for _, u := range g.Unselected {
+			s.hidden[u.ID] = true
+		}
+	}
+	return s
+}
+
+// newNearPhoto is the photo file with content as a nearPhoto, with the group
+// it's in, or false for one that can't be read, has no ID, or lost in a
+// group, since its images may be gone.
+func (s *groupSet) newNearPhoto(content json.RawMessage) (nearPhoto, bool) {
 	var f photoFields
-	if json.Unmarshal(content, &f) != nil || f.ID < 1 || marks[f.ID].Unselected != nil {
+	if json.Unmarshal(content, &f) != nil || f.ID < 1 || s.hidden[f.ID] {
 		return nearPhoto{}, false
 	}
-	photo := nearPhoto{id: f.ID, group: trimmed(marks[f.ID].Group), name: trimmed(f.Title)}
+	photo := nearPhoto{id: f.ID, group: s.ofPhoto[f.ID], name: trimmed(f.Title)}
 	if photo.name == "" {
 		photo.name = strings.TrimSpace(f.File)
 	}
@@ -52,10 +83,10 @@ func newNearPhoto(content json.RawMessage, marks map[int]Mark) (nearPhoto, bool)
 
 // nearPhotos is every photo file that can be a near duplicate, in the order
 // given, leaving out the one with the ID except.
-func nearPhotos(photos []json.RawMessage, marks map[int]Mark, except int) []nearPhoto {
+func (s *groupSet) nearPhotos(photos []json.RawMessage, except int) []nearPhoto {
 	var out []nearPhoto
 	for _, content := range photos {
-		if photo, ok := newNearPhoto(content, marks); ok && photo.id != except {
+		if photo, ok := s.newNearPhoto(content); ok && photo.id != except {
 			out = append(out, photo)
 		}
 	}
@@ -68,38 +99,57 @@ func isNear(a, b nearPhoto) bool {
 	return a.hashed && b.hashed && plugin.PerceptualDistance(a.hash, b.hash) <= plugin.NearDuplicateBits
 }
 
-// groupName is the compare group near duplicates go in: the first group one
-// of them is in already, or else a new one named after the first of them.
-func groupName(photos []nearPhoto) string {
+// target is the compare group near duplicates go in: the first group one of
+// them is in already, or else a new one named after the first of them.
+func (s *groupSet) target(photos []nearPhoto) *Group {
 	for _, p := range photos {
 		if p.group != "" {
-			return p.group
+			return s.byID[p.group]
 		}
 	}
-	return "Near duplicates of " + photos[0].name
+	name := "Near duplicates of " + photos[0].name
+	taken := map[string]bool{}
+	for id := range s.byID {
+		taken[id] = true
+	}
+	g := &Group{ID: newID(name, taken), Name: name, Photos: []int{}, Winners: []int{}, Unselected: []Unselected{}}
+	s.byID[g.ID] = g
+	return g
 }
 
-// joinGroup puts each of photos that isn't in a compare group into the one
-// called name, in files by file ID, from its mark in marks. Photos already in
-// another group are left in it, so a group being compared never loses a photo.
-func joinGroup(photos []nearPhoto, name string, marks map[int]Mark, files map[string]any) {
+// join puts each of photos that isn't in a compare group into g. Photos
+// already in another group are left in it, so a group being compared never
+// loses a photo. It reports whether g gained any.
+func (s *groupSet) join(photos []nearPhoto, g *Group) bool {
+	joined := false
 	for _, p := range photos {
 		if p.group != "" {
 			continue
 		}
-		m, ok := marks[p.id]
-		if !ok {
-			m = emptyMark(p.id)
-		}
-		group := name
-		m.Group, m.Winner = &group, false
-		files[fileID(p.id)] = m
+		g.Photos = append(g.Photos, p.id)
+		s.ofPhoto[p.id] = g.ID
+		joined = true
 	}
+	if joined {
+		s.changed[g.ID] = true
+	}
+	return joined
+}
+
+// files is each group that changed, by file ID, for SaveAll.
+func (s *groupSet) files() map[string]any {
+	out := map[string]any{}
+	for id := range s.changed {
+		out[id] = *s.byID[id]
+	}
+	return out
 }
 
 // NearDuplicates is a compare group near duplicates were put in, with the
 // photos in it that look alike.
 type NearDuplicates struct {
+	// ID is the compare group's ID.
+	ID string `json:"id"`
 	// Group is the compare group's name.
 	Group string `json:"group"`
 	// Photos are the IDs of the photos in it that look alike: for a newly
@@ -107,12 +157,12 @@ type NearDuplicates struct {
 	Photos []int `json:"photos"`
 }
 
-// groupPhotos are the IDs of the photos in set that are in the group called
-// name once it's joined.
-func groupPhotos(set []nearPhoto, name string) []int {
+// groupPhotos are the IDs of the photos in set that are in the group with
+// the ID once it's joined.
+func groupPhotos(set []nearPhoto, id string) []int {
 	var ids []int
 	for _, p := range set {
-		if p.group == "" || p.group == name {
+		if p.group == "" || p.group == id {
 			ids = append(ids, p.id)
 		}
 	}
@@ -164,29 +214,25 @@ func setsOf(photos []nearPhoto, root func(int) int) [][]nearPhoto {
 }
 
 // groupAll puts each set of photos that look nearly the same, by way of each
-// other, in a compare group, returning the marks to save by file ID and the
-// groups that gained photos.
-func groupAll(photos []nearPhoto, marks map[int]Mark) (map[string]any, []NearDuplicates) {
-	files := map[string]any{}
+// other, in a compare group in s, returning the groups that gained photos.
+func (s *groupSet) groupAll(photos []nearPhoto) []NearDuplicates {
 	groups := []NearDuplicates{}
 	for _, set := range nearSets(photos) {
-		name := groupName(set)
-		before := len(files)
-		joinGroup(set, name, marks, files)
-		if len(files) == before {
+		g := s.target(set)
+		if !s.join(set, g) {
 			continue
 		}
-		groups = append(groups, NearDuplicates{Group: name, Photos: groupPhotos(set, name)})
+		groups = append(groups, NearDuplicates{ID: g.ID, Group: g.Name, Photos: groupPhotos(set, g.ID)})
 	}
-	return files, groups
+	return groups
 }
 
-// groupOne puts photo in a compare group with every one of others it looks
-// nearly the same as, returning the marks to save by file ID and the group,
-// or nil when it looks like none of them.
-func groupOne(photo nearPhoto, others []nearPhoto, marks map[int]Mark) (map[string]any, *NearDuplicates) {
+// groupOne puts photo in a compare group in s with every one of others it
+// looks nearly the same as, returning the group, or nil when it looks like
+// none of them.
+func (s *groupSet) groupOne(photo nearPhoto, others []nearPhoto) *NearDuplicates {
 	if !photo.hashed {
-		return nil, nil
+		return nil
 	}
 	var near []nearPhoto
 	for _, other := range others {
@@ -195,14 +241,13 @@ func groupOne(photo nearPhoto, others []nearPhoto, marks map[int]Mark) (map[stri
 		}
 	}
 	if len(near) == 0 {
-		return nil, nil
+		return nil
 	}
-	name := groupName(near)
-	files := map[string]any{}
-	joinGroup(append(near, photo), name, marks, files)
-	found := &NearDuplicates{Group: name, Photos: []int{}}
+	g := s.target(near)
+	s.join(append(near, photo), g)
+	found := &NearDuplicates{ID: g.ID, Group: g.Name, Photos: []int{}}
 	for _, n := range near {
 		found.Photos = append(found.Photos, n.id)
 	}
-	return files, found
+	return found
 }

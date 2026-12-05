@@ -11,7 +11,7 @@ export const UNSELECTED_IMAGES: Record<UnselectedImages, string> = {
   deleted: "Deleted from R2",
 };
 
-/** Why a photo wasn't chosen in its compare group, kept in its compare mark file as `unselected`. */
+/** Why a photo wasn't chosen in its compare group, read from the unselected photos of the group file it lost in. */
 export interface Unselected {
   /** Why it wasn't chosen, in the user's words; "" when no reason is given yet. */
   reason: string;

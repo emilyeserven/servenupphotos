@@ -28,6 +28,10 @@ func TestSaveEntries(t *testing.T) {
 	if err != nil || none.Saved != 0 {
 		t.Errorf("SaveEntries() of unchanged files = %d, %v; want 0 and no error", none.Saved, err)
 	}
+	removed, err := c.SaveEntries(t.Context(), placesGH, Places, map[string]any{"same": nil, "never": nil})
+	if err != nil || removed.Saved != 1 || removed.Changes[0].After != nil {
+		t.Errorf("SaveEntries() of nil entries = %+v, %v; want same.json removed and nothing for one that isn't there", removed, err)
+	}
 }
 
 func TestPhotoFiles(t *testing.T) {

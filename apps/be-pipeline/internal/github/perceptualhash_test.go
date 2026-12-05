@@ -51,7 +51,7 @@ func TestFillPerceptualHashes(t *testing.T) {
 		"broken.json":  `{"file":`,
 		"nosmall.json": `{"file":"N.jpg"}`,
 	}, other: map[string]string{
-		"compare/9.json": `{"id":9,"group":null,"winner":false,"unselected":{"reason":""}}`,
+		"compare/doors.json": `{"id":"doors","name":"Doors","photos":[],"winners":[],"unselected":[{"id":9,"reason":""}]}`,
 	}}
 	var read []string
 	got, err := repo.start(t).FillPerceptualHashes(t.Context(), baseURLSettings, hashReader(map[string]string{

@@ -1,5 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
-import { type CompareMark, marksById, saveMarksMutation } from "#queries/compare";
+import { groupFiles, marksById, saveGroupsMutation } from "#queries/compare";
+import { type CompareMark, applyMarks } from "#utils/group-files";
 import { type CompareGroup, losersOf, winnersOf } from "#utils/groups";
 import { type Unselected, type UnselectedImages, missingImages, today } from "#utils/unselected";
 import type { InFlightFileRead } from "@servenup/client-pipeline/src/queries/photos";
@@ -55,16 +56,16 @@ function unselectedMarks(
 }
 
 /**
- * Changes to compare groups, each saved in the photos' compare mark files as a change waiting for
- * Commit. Taking a photo out leaves its file with no group rather than deleting it. `error` is the
- * last save's failure, if it failed.
+ * Changes to compare groups, each saved in the group files as a change waiting for Commit: each
+ * change sets some photos' marks, and `applyMarks` turns that into the group files to save, and
+ * the ones left empty to remove. `error` is the last save's failure, if it failed.
  */
 export function useCompareEdits() {
-  const save = useMutation(saveMarksMutation);
+  const save = useMutation(saveGroupsMutation);
   const { data } = useCombinedData();
   const setField = useLocalEditsStore((s) => s.setField);
   const marks = marksById(data);
-  /** Saves the marks the change makes, for each of files that has an ID. */
+  /** Saves the group files the change makes, for each of files that has an ID. */
   const change = (
     files: InFlightFileRead[],
     edit: (mark: CompareMark, file: InFlightFileRead) => CompareMark,
@@ -75,7 +76,9 @@ export function useCompareEdits() {
       const mark = marks.get(id) ?? { id, group: null, winner: false, unselected: null };
       return [edit(mark, file)];
     });
-    if (changed.length > 0) save.mutate(changed);
+    if (changed.length === 0) return;
+    const groups = applyMarks(data ? groupFiles(data) : [], changed);
+    if (groups.groups.length + groups.removed.length > 0) save.mutate(groups);
   };
   return {
     /** Puts the files in the group named name, or takes them out of theirs with null. */

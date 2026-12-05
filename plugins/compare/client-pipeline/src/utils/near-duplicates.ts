@@ -9,5 +9,9 @@ export function nearDuplicatesOf(
 ): NearDuplicates | undefined {
   const answer = plugins?.compare as Partial<NearDuplicates> | undefined;
   if (typeof answer?.group !== "string" || !Array.isArray(answer.photos)) return undefined;
-  return { group: answer.group, photos: answer.photos };
+  return {
+    id: typeof answer.id === "string" ? answer.id : "",
+    group: answer.group,
+    photos: answer.photos,
+  };
 }

@@ -59,8 +59,8 @@ func (w *workspace) hiddenPhotos() map[int]bool {
 			if e.Error != "" {
 				continue
 			}
-			if id := k.plugin.HidesPhoto(e.Data); id > 0 {
-				hidden[id] = true
+			for _, id := range k.plugin.HidesPhoto(e.Data) {
+				hidden[id] = id > 0
 			}
 		}
 	}
