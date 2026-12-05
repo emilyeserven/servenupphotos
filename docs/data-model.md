@@ -19,8 +19,8 @@ The portfolio's data lives in `apps/portfolio/src/data` (the **Data folder** in 
 | Trips             | `timeline/<ID>.json`         | `timeline/TIMELINE.json`           |
 | Viewer likes      | `likes/<ID>.json`            | `likes/LIKES.json`                 |
 | Trip lines        | `triplines/<DAY>.json`       | `triplines/TRIPLINES.json`         |
-| Graph presets     | `graphs/<ID>.json`           | `graphs/GRAPHS.json`               |
-| Gear pictures     | `gear/<ID>.json`             | `gear/GEAR.json`                   |
+| Graph presets     | `graph/<ID>.json`            | `graph/GRAPH.json`                 |
+| Gear pictures     | `gear-photos/<ID>.json`      | `gear-photos/GEARPHOTOS.json`      |
 
 The pipeline reads a photo's JSON untyped, by field name. The names it uses are constants, each with a note on what the field holds, in `apps/client-pipeline/src/utils/photo-fields.ts`; import them rather than typing a name again.
 
@@ -60,7 +60,7 @@ The photo books' [standard layouts](photo-book/layouts.md#standard-layouts) are 
 
 The bio is one file, `bio/bio.json`, combined into `bio/ALLBIO.json`; it's the [Bio](bio.md) plugin's own kind.
 
-Each Photo Set is `sets/<id>.json`, with its name and its photos' IDs in order, combined into `sets/SETS.json`; see [Photo Sets](photo-sets.md).
+Each Photo Set is `photo-sets/<id>.json`, with its name and its photos' IDs in order, combined into `photo-sets/PHOTOSETS.json`, a kind of the Photo Sets plugin's own; see [Photo Sets](photo-sets.md).
 
 Each plugin switched in **Settings → Plugins** is `plugins/<id>.json`, `{ "id": "bio", "enabled": false }`, combined into `plugins/PLUGINS.json`, which the portfolio's build reads to leave out the plugins that are off; a plugin with no file is on. See [Plugin architecture](plugin-architecture.md#the-portfolio).
 

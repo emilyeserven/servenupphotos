@@ -1,11 +1,12 @@
 import { LngLatBounds } from "maplibre-gl";
 import { useMemo } from "react";
 import { byCountrySource } from "#utils/map-country-groups";
-import { type PlacedSet, splitSets } from "#utils/map-sets";
+import type { MapGroup } from "#utils/map-extension";
+import { splitGroups } from "#utils/map-groups";
+import { keptGroups } from "#utils/map-plugins";
 import { filterByVisuals, type VisualSearch } from "#utils/visual-filters";
 import { photos } from "@servenup/shared/utils/all-photos";
 import { filterPhotos, type PhotoFilters } from "@servenup/shared/utils/photo-filters";
-import { photoSets } from "@servenup/shared/utils/photo-sets";
 import type { Photo } from "@servenup/shared/utils/photos";
 
 /** A photo with a GPS position, which is all the map can show. */
@@ -57,15 +58,15 @@ export interface CountrySource {
   geoJson: ReturnType<typeof geoJsonOf>;
 }
 
-/** A Photo Set the map draws as one marker. */
-export type MapSet = PlacedSet<PlacedPhoto>;
-
-/** The photos the map shows, its Photo Sets, their GeoJSON and their bounds. */
+/** The photos the map shows, the groups plugins keep together, their GeoJSON and their bounds. */
 export interface MapPhotos {
   placed: PlacedPhoto[];
-  /** The Photo Sets with at least two photos the filters leave, each always one marker. */
-  sets: MapSet[];
-  /** The photos not in those sets, which MapLibre groups. */
+  /**
+   * The groups switched-on plugins keep together (such as Photo Sets) with at least two photos the
+   * filters leave, each always one marker.
+   */
+  groups: MapGroup[];
+  /** The photos not in those groups, which MapLibre clusters. */
   geoJson: ReturnType<typeof geoJsonOf>;
   /** The same photos split by country, which MapLibre groups each on their own when zoomed out. */
   countries: CountrySource[];
@@ -81,12 +82,12 @@ export function useMapPhotos(filters: PhotoFilters & VisualSearch): MapPhotos {
   return useMemo(() => {
     const parsed = JSON.parse(key) as PhotoFilters & VisualSearch;
     const placed = filterByVisuals(filterPhotos(placedPhotos, parsed), parsed);
-    // A set's photos stay out of the grouped source, so MapLibre never splits them apart or groups
-    // them with the photos around them.
-    const { sets, loose } = splitSets(placed, photoSets);
+    // A kept group's photos stay out of the clustered source, so MapLibre never splits them apart
+    // or clusters them with the photos around them.
+    const { groups, loose } = splitGroups(placed, keptGroups);
     return {
       placed,
-      sets,
+      groups,
       geoJson: geoJsonOf(loose),
       countries: [...byCountrySource(loose)].map(([id, points]) => ({
         id,

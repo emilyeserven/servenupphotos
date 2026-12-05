@@ -2,6 +2,8 @@ package github
 
 import (
 	"encoding/json"
+	"errors"
+	"net/http"
 	"os"
 	"path"
 	"slices"
@@ -39,6 +41,9 @@ func init() {
 			})
 			return bio, len(bio.Photos) != n
 		},
+	}}})
+	plugin.Register(plugin.Plugin{ID: "gear-photos", DataKinds: []plugin.DataKind{{
+		Key: "gearphotos", Name: "gear picture", Folder: "gear-photos", AllFile: "GEARPHOTOS.json",
 	}}})
 	plugin.Register(plugin.Plugin{ID: "likes", DataKinds: []plugin.DataKind{{
 		Key: "likes", Name: "viewer", Folder: "likes", AllFile: "LIKES.json",
@@ -134,10 +139,10 @@ func TestPluginKindSavedThenCommitted(t *testing.T) {
 	f.openPull(prBranch, with(emptyLists, map[string]string{}))
 	kind := EntryKind{Name: "bio", Folder: "bio", AllFile: "ALLBIO.json"}
 	first := map[string]any{"id": "bio", "text": "Hi"}
-	if _, err := c.SaveEntry(t.Context(), pullGH, kind, "bio", first); err != nil {
+	if _, err := c.SaveEntry(t.Context(), pullGH, kind, "bio", first, nil); err != nil {
 		t.Fatalf("SaveEntry() error = %v", err)
 	}
-	got, err := c.SaveEntry(t.Context(), pullGH, kind, "bio", map[string]any{"id": "bio", "text": "Hello"})
+	got, err := c.SaveEntry(t.Context(), pullGH, kind, "bio", map[string]any{"id": "bio", "text": "Hello"}, nil)
 	if err != nil || !strings.Contains(string(got.Before), `"Hi"`) {
 		t.Fatalf("second SaveEntry() = %s, %v; want the first save before it", got.Before, err)
 	}
@@ -181,5 +186,64 @@ func TestKindNamedFor(t *testing.T) {
 		if got := kindNamedFor(c.id, c.kind); got != c.expect {
 			t.Errorf("kindNamedFor(%q, %s/%s) = %v, want %v", c.id, c.kind.Folder, c.kind.AllFile, got, c.expect)
 		}
+	}
+}
+
+// A plugin kind's clash check sees the file being saved and the kind's other
+// files, and a message from it refuses the save with a 409.
+func TestPluginKindClash(t *testing.T) {
+	f, c := newFakeGitHub(t)
+	f.openPull(prBranch, with(emptyLists, map[string]string{
+		dataRoot + "/bio/other.json": `{"id":"other","photos":[7]}`,
+	}))
+	kind := EntryKind{Name: "bio", Folder: "bio", AllFile: "ALLBIO.json"}
+	var seen []string
+	clash := func(entry json.RawMessage, others []json.RawMessage) string {
+		seen = append(seen, string(entry))
+		for _, o := range others {
+			seen = append(seen, string(o))
+		}
+		if strings.Contains(string(entry), "7") {
+			return "Photo 7 is taken."
+		}
+		return ""
+	}
+	_, err := c.SaveEntry(t.Context(), pullGH, kind, "mine", map[string]any{"id": "mine", "photos": []int{7}}, clash)
+	var perr *PublishError
+	if !errors.As(err, &perr) || perr.Status != http.StatusConflict || perr.Message != "Photo 7 is taken." {
+		t.Fatalf("SaveEntry() error = %v, want the clash as a 409", err)
+	}
+	if len(seen) != 2 || !strings.Contains(seen[1], `"other"`) {
+		t.Errorf("clash saw %q, want the file being saved and the other file", seen)
+	}
+	if _, err := c.SaveEntry(t.Context(), pullGH, kind, "mine", map[string]any{"id": "mine", "photos": []int{8}}, clash); err != nil {
+		t.Errorf("SaveEntry() with no clash error = %v", err)
+	}
+}
+
+// A plugin kind's in-use check sees the ID being removed and the kind's other
+// files, and a message from it refuses the removal with a 409.
+func TestPluginKindInUse(t *testing.T) {
+	f, c := newFakeGitHub(t)
+	f.openPull(prBranch, with(emptyLists, map[string]string{
+		dataRoot + "/bio/group.json":  `{"id":"group"}`,
+		dataRoot + "/bio/member.json": `{"id":"member","group":"group"}`,
+	}))
+	kind := EntryKind{Name: "bio", Folder: "bio", AllFile: "ALLBIO.json"}
+	inUse := func(id string, others []json.RawMessage) string {
+		for _, o := range others {
+			if strings.Contains(string(o), `"group":"`+id+`"`) {
+				return "It's still in use."
+			}
+		}
+		return ""
+	}
+	_, err := c.DeleteEntry(t.Context(), pullGH, kind, "group", inUse)
+	var perr *PublishError
+	if !errors.As(err, &perr) || perr.Status != http.StatusConflict || perr.Message != "It's still in use." {
+		t.Fatalf("DeleteEntry(group in use) error = %v, want the check's message as a 409", err)
+	}
+	if _, err := c.DeleteEntry(t.Context(), pullGH, kind, "member", inUse); err != nil {
+		t.Errorf("DeleteEntry(member) error = %v", err)
 	}
 }

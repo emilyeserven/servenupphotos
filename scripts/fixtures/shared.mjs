@@ -105,7 +105,7 @@ function graphPresetFile(id, name, order, groupId, graph, description) {
     group: groupId,
   };
   return {
-    path: `${FOLDER}/graphs/${id}.json`,
+    path: `${FOLDER}/graph/${id}.json`,
     data: { ...data, graph: { ...settings, ...graph } },
   };
 }
@@ -311,9 +311,9 @@ export const added = {
       },
     },
   ],
-  gear: [
+  gearphotos: [
     {
-      path: `${FOLDER}/gear/camera-fujifilm-x-t5.json`,
+      path: `${FOLDER}/gear-photos/camera-fujifilm-x-t5.json`,
       data: {
         id: "camera-fujifilm-x-t5",
         kind: "camera",
@@ -326,7 +326,7 @@ export const added = {
       },
     },
     {
-      path: `${FOLDER}/gear/camera-fujifilm-x100v.json`,
+      path: `${FOLDER}/gear-photos/camera-fujifilm-x100v.json`,
       data: {
         id: "camera-fujifilm-x100v",
         kind: "camera",
@@ -349,9 +349,9 @@ export const added = {
       data: { id: "2026-11-11", day: "2026-11-11", note: "" },
     },
   ],
-  graphs: [
+  graph: [
     {
-      path: `${FOLDER}/graphs/when.json`,
+      path: `${FOLDER}/graph/when.json`,
       data: { id: "when", kind: "group", name: "When", order: 5 },
     },
     graphPresetFile("seasons-by-year", "Seasons by year", 1, "when", {
@@ -499,9 +499,9 @@ export const headPhotos = [...basePhotos, added.photo];
 const decidedPhotos = headPhotos.filter(({ data }) => !data.undecided);
 
 /** A Photo Set on the Photo Sets page, with the first three photos the map can place. */
-added.sets = [
+added.photosets = [
   {
-    path: `${FOLDER}/sets/sample-set.json`,
+    path: `${FOLDER}/photo-sets/sample-set.json`,
     data: {
       id: "sample-set",
       name: "Sample set",

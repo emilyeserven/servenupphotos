@@ -5,7 +5,7 @@ description: Use when changing a portfolio view (apps/portfolio/src/routes/*.tsx
 
 # Portfolio view conventions
 
-Every portfolio view (`apps/portfolio/src/routes/grid.tsx`, `timeline.tsx`, `map.tsx`, `color.tsx`, `graph.tsx`, `stats.tsx`, `lucky.tsx`, …) and the pipeline's Gallery, which borrows the Grid's filters, share the parts below. Read the feature's own doc first: `docs/portfolio-<view>.md`, `docs/portfolio-filters.md`, `docs/gallery.md`.
+Every portfolio view (`apps/portfolio/src/routes/grid.tsx`, `timeline.tsx`, `map.tsx`, `color.tsx`, the Graph plugin's `plugins/graph/portfolio/src/routes/graph/index.tsx`, `stats.tsx`, `lucky.tsx`, …) and the pipeline's Gallery, which borrows the Grid's filters, share the parts below. Read the feature's own doc first: `docs/portfolio-<view>.md`, `docs/portfolio-filters.md`, `docs/gallery.md`.
 
 ## Where the photos come from
 

@@ -37,6 +37,20 @@ type DataKind struct {
 	// true, or false when the file doesn't name the photo. May be nil when
 	// the kind never names a photo.
 	WithoutPhoto func(entry json.RawMessage, photo DeletedPhoto) (cleaned any, changed bool)
+	// Clash checks a file being saved against the kind's other files, as
+	// they'll be at the next Commit, such as a Photo Set taking a photo that
+	// another set already has. It returns "" when the file may be saved, or
+	// the message Data.Save answers with as a 409. It's given the file as
+	// JSON, and is checked in the same step as the save, so two saves can't
+	// both pass it. May be nil when the kind's files never clash.
+	Clash func(entry json.RawMessage, others []json.RawMessage) string
+	// InUse checks a file being removed against the kind's other files, as
+	// they'll be at the next Commit, such as a graph preset group that still
+	// has presets in it. It returns "" when the file may be removed, or the
+	// message Data.Delete answers with as a 409. It's given the file's ID,
+	// and is checked in the same step as the removal. May be nil when any
+	// file may be removed.
+	InUse func(id string, others []json.RawMessage) string
 }
 
 // DeletedPhoto is a photo being deleted, as a DataKind's files may name it.
@@ -64,6 +78,11 @@ type Data interface {
 	// host's delete routes answer, for WriteResult; a file that isn't there is
 	// a *Failure with status 404.
 	Delete(ctx context.Context, folder, id string) (any, error)
+	// List is every readable file in folder, one of the plugin's own
+	// DataKinds, as the next Commit will have them (the pull request's files
+	// with the changes waiting for Commit over them), such as to check that a
+	// new file doesn't clash with another before Save.
+	List(ctx context.Context, folder string) ([]json.RawMessage, error)
 }
 
 // PictureSize is one WEBP version Pictures.Upload makes of a picture.
@@ -96,6 +115,67 @@ type Pictures interface {
 	// When it can't, it answers the request itself, as the host's uploads
 	// do, and returns false.
 	Upload(ctx context.Context, w http.ResponseWriter, r *http.Request, folder string, sizes []PictureSize) (Picture, bool)
+	// UploadOriginal reads the picture in the "image" part of r's multipart
+	// body and puts it in the bucket as it is, at
+	// <folder>/originals/<hash>-<name>.<ext>, for crops to be cut from with
+	// Crop. When it can't, it answers the request itself and returns false.
+	UploadOriginal(ctx context.Context, w http.ResponseWriter, r *http.Request, folder string) (Original, bool)
+	// Crop cuts crop out of the picture at original, the public link of an
+	// original UploadOriginal put in the bucket (under any folder's
+	// originals/), scales it to size and puts it in the bucket as
+	// <folder>/<hash>-<name>.webp. When it can't, it answers the request
+	// itself, as the host's uploads do, and returns false.
+	Crop(ctx context.Context, w http.ResponseWriter, original, folder string, crop Crop, size CropSize) (Cropped, bool)
+}
+
+// Box is a box in a picture, as fractions of its width and height.
+type Box struct {
+	X      float64 `json:"x"`
+	Y      float64 `json:"y"`
+	Width  float64 `json:"width"`
+	Height float64 `json:"height"`
+}
+
+// Original is where Pictures.UploadOriginal put a picture in R2, as it was
+// uploaded, for crops to be cut from.
+type Original struct {
+	// Key is its object key in the bucket, such as
+	// "gear-photos/originals/1a2b3c4d5e6f-x-t5.png".
+	Key string `json:"key"`
+	// URL is its public link.
+	URL string `json:"url"`
+	// Width and Height are its size upright, in pixels.
+	Width  int `json:"width"`
+	Height int `json:"height"`
+	// Subject is the box around what isn't plain background, such as a
+	// product on a store page's white.
+	Subject Box `json:"subject"`
+}
+
+// Crop is the part of an original that a crop shows, as fractions of the
+// original's width and height. It may reach past the original's edges, which
+// the crop fills with Fill.
+type Crop struct {
+	X      float64 `json:"x"`
+	Y      float64 `json:"y"`
+	Width  float64 `json:"width"`
+	Height float64 `json:"height"`
+	// Fill is what fills the crop around and behind the picture: "white", or
+	// "" to leave it transparent.
+	Fill string `json:"fill,omitempty"`
+}
+
+// CropSize is the size and WEBP quality Pictures.Crop saves a crop at.
+type CropSize struct {
+	Width, Height int
+	// Quality is the WEBP quality, 1 to 100.
+	Quality int
+}
+
+// Cropped is where Pictures.Crop put a crop in R2.
+type Cropped struct {
+	Key string `json:"key"`
+	URL string `json:"url"`
 }
 
 // Failure is an error a host service answers with its own status and body,

@@ -4,7 +4,6 @@ import {
   BookImageIcon,
   BookOpenIcon,
   CalendarDaysIcon,
-  ChartColumnIcon,
   RouteIcon,
   CameraIcon,
   DatabaseIcon,
@@ -12,7 +11,6 @@ import {
   HistoryIcon,
   ImageIcon,
   LanguagesIcon,
-  LayersIcon,
   LayoutGridIcon,
   LightbulbIcon,
   ListChecksIcon,
@@ -32,7 +30,6 @@ import {
   SettingsIcon,
   ShapesIcon,
   SignpostIcon,
-  SlidersHorizontalIcon,
   SparklesIcon,
   TagIcon,
   TagsIcon,
@@ -138,7 +135,6 @@ export const navGroups: readonly NavGroup[] = [
         ],
       },
       { title: "Trip Lines", url: "/trip-lines", icon: RouteIcon },
-      { title: "Photo Sets", url: "/photo-sets", icon: LayersIcon },
       { title: "Related Photos", url: "/related-photos", icon: GalleryHorizontalIcon },
     ],
   },
@@ -192,16 +188,12 @@ export const navGroups: readonly NavGroup[] = [
         })),
       },
       {
-        // The camera and lens pages; Gear itself opens Gear Pictures.
+        // The camera and lens pages; Gear itself opens Camera Overrides.
         title: "Gear",
-        url: "/gear-pictures",
+        url: "/camera-overrides",
         icon: CameraIcon,
-        children: [
-          { title: "Camera Overrides", url: "/camera-overrides", icon: SlidersHorizontalIcon },
-          { title: "Metadata Groups", url: "/metadata-groups", icon: ApertureIcon },
-        ],
+        children: [{ title: "Metadata Groups", url: "/metadata-groups", icon: ApertureIcon }],
       },
-      { title: "Graph Presets", url: "/graph-presets", icon: ChartColumnIcon },
     ],
   },
 ];

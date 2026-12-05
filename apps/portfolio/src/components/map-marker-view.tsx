@@ -1,11 +1,12 @@
 import { Marker, useMap } from "@vis.gl/react-maplibre";
 import { type MouseEvent, useEffect, useState } from "react";
 import { MARKER_RING, pinStyle, stopAtMarker } from "#components/map-pin-style";
-import { SetMarker } from "#components/map-set-marker";
 import { PhotoThumbnail } from "#components/photo-thumbnail";
 import type { GroupPhotos, MapDisplay } from "#utils/map-display";
+import type { MapGroup } from "#utils/map-extension";
 import { type MapMarker, photosInCluster } from "#utils/map-markers";
-import type { MapSet, PlacedPhoto } from "#utils/map-photos";
+import type { PlacedPhoto } from "#utils/map-photos";
+import { mapExtensionOf } from "#utils/map-plugins";
 import { modifierKey } from "#utils/platform";
 import { useTurn } from "#utils/use-turn";
 import { cn } from "@servenup/shared/utils/utils";
@@ -13,27 +14,25 @@ import { cn } from "@servenup/shared/utils/utils";
 /** A marker for a group of photos, as the map reads it from its source. */
 export type ClusterMarkerData = Extract<MapMarker, { kind: "cluster" }>;
 
-/** A marker on the map, a photo's, a group's or a Photo Set's, drawn as the display options say. */
+/**
+ * A marker on the map, a photo's, a cluster's or a kept group's (drawn by the plugin that keeps it,
+ * such as a Photo Set's), drawn as the display options say.
+ */
 export function MapMarkerView({
   marker,
   display,
   onOpenPhoto,
   onOpenCluster,
-  onOpenSet,
+  onOpenGroup,
 }: {
   marker: MapMarker;
   display: MapDisplay;
   onOpenPhoto: (photo: PlacedPhoto) => void;
   onOpenCluster: (marker: ClusterMarkerData, listPhotos: boolean) => void;
-  onOpenSet: (set: MapSet) => void;
+  onOpenGroup: (group: MapGroup) => void;
 }) {
-  if (marker.kind === "set") {
-    const { set } = marker;
-    return (
-      <Marker longitude={set.longitude} latitude={set.latitude} offset={marker.offset}>
-        <SetMarker set={set} display={display} onOpen={() => onOpenSet(set)} />
-      </Marker>
-    );
+  if (marker.kind === "group") {
+    return <GroupMarker marker={marker} display={display} onOpen={onOpenGroup} />;
   }
   if (marker.kind === "cluster") {
     return (
@@ -52,6 +51,26 @@ export function MapMarkerView({
   return (
     <Marker longitude={photo.longitude} latitude={photo.latitude} offset={marker.offset}>
       <PhotoMarker photo={photo} display={display} onOpen={() => onOpenPhoto(photo)} />
+    </Marker>
+  );
+}
+
+/** A kept group's marker, as the plugin that keeps it draws it; nothing once that plugin is gone. */
+function GroupMarker({
+  marker,
+  display,
+  onOpen,
+}: {
+  marker: Extract<MapMarker, { kind: "group" }>;
+  display: MapDisplay;
+  onOpen: (group: MapGroup) => void;
+}) {
+  const { group } = marker;
+  const Drawn = mapExtensionOf(group.plugin)?.Marker;
+  if (!Drawn) return null;
+  return (
+    <Marker longitude={group.longitude} latitude={group.latitude} offset={marker.offset}>
+      <Drawn group={group} display={display} onOpen={() => onOpen(group)} />
     </Marker>
   );
 }

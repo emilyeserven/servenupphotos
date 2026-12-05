@@ -36,7 +36,7 @@ type CombinedCommit struct {
 	// tags, genres, places, localizations, metadata groups (metainfo), camera
 	// overrides (cameras), custom lenses (lenses), caption templates
 	// (captions), Trips (timeline), viewer likes (likes), trip
-	// lines (triplines), graph presets (graphs), gear pictures (gear), how many lines the trip lines map has (tripLineSegments), how many
+	// lines (triplines), how many lines the trip lines map has (tripLineSegments), how many
 	// Trip pages there are (tripPages), and how
 	// many photos were left out of ALLPHOTOS.json as drafts (drafts).
 	Counts map[string]int `json:"counts"`

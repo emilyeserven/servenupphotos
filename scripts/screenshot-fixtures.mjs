@@ -15,11 +15,13 @@ import { bucketFixtures } from "./fixtures/bucket.mjs";
 import { camerasFixtures } from "./fixtures/cameras.mjs";
 import { captionsFixtures } from "./fixtures/captions.mjs";
 import { dataFixtures } from "./fixtures/data.mjs";
-import { graphsFixtures } from "./fixtures/graphs.mjs";
+import { gearPhotosFixtures } from "./fixtures/gear-photos.mjs";
+import { graphFixtures } from "./fixtures/graph.mjs";
 import { inflightFixtures } from "./fixtures/inflight.mjs";
 import { likesFixtures } from "./fixtures/likes.mjs";
 import { metainfoFixtures } from "./fixtures/metainfo.mjs";
 import { organizeFixtures } from "./fixtures/organize.mjs";
+import { photoSetsFixtures } from "./fixtures/photo-sets.mjs";
 import { photosFixtures } from "./fixtures/photos.mjs";
 import { placesFixtures } from "./fixtures/places.mjs";
 import { pluginsFixtures } from "./fixtures/plugins.mjs";
@@ -52,11 +54,13 @@ export function defaultFixtures() {
     camerasFixtures(),
     captionsFixtures(),
     dataFixtures(),
-    graphsFixtures(),
+    gearPhotosFixtures(),
+    graphFixtures(),
     inflightFixtures(),
     likesFixtures(),
     metainfoFixtures(),
     organizeFixtures(),
+    photoSetsFixtures(),
     photosFixtures(),
     placesFixtures(),
     pluginsFixtures(),

@@ -31,10 +31,6 @@ type CombinedFiles struct {
 	Timeline InFlightAllPhotos `json:"timeline"`
 	// TripLines is TRIPLINES.json, the days' trip lines as marked.
 	TripLines InFlightAllPhotos `json:"triplines"`
-	// Graphs is GRAPHS.json, the Graph page's presets and preset groups.
-	Graphs InFlightAllPhotos `json:"graphs"`
-	// Gear is GEAR.json, the cameras' and lenses' own pictures.
-	Gear InFlightAllPhotos `json:"gear"`
 	// NotStored is NOTSTORED.json, the Instagram posts whose photo isn't in
 	// the portfolio.
 	NotStored InFlightAllPhotos `json:"notstored"`
@@ -42,8 +38,6 @@ type CombinedFiles struct {
 	PhotoBooks InFlightAllPhotos `json:"photobooks"`
 	// BookLayouts is BOOKLAYOUTS.json, the photo books' standard layouts.
 	BookLayouts InFlightAllPhotos `json:"booklayouts"`
-	// Sets is SETS.json, the Photo Sets the map keeps as one marker each.
-	Sets InFlightAllPhotos `json:"sets"`
 	// PluginSwitches is PLUGINS.json, each plugin's switch from Settings,
 	// which the portfolio's build reads.
 	PluginSwitches InFlightAllPhotos `json:"plugins"`

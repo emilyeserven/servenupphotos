@@ -131,6 +131,13 @@ jobs:
             [ -f "$mod/go.mod" ] || continue
             (cd "$mod" && golangci-lint run && go test -race ./...)
           done
+      # golangci-lint's dupl sees one module at a time, so this compares every module at once
+      # (docs/go-duplicate-check.md). pnpm check runs it too; here it fails if Go can't run it.
+      - name: Go code copied between modules
+        working-directory: .
+        run: node scripts/checks/go-dupes.mjs
+        env:
+          REQUIRE_GO: "1"
 
   workflows:
     name: Workflows (actionlint)

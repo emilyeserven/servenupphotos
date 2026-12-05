@@ -1,6 +1,6 @@
 import { albumDescendants } from "#queries/organize";
 import type { SocialPhoto } from "#queries/publish";
-import { photoIdOf } from "#utils/photo-sets";
+import { photoIdOf } from "#utils/photo-id";
 
 /** An album as a photo book reads it from ALLALBUMS.json. */
 export interface BookAlbum {

@@ -13,13 +13,13 @@ type SettingKind =
   | "timeline"
   | "likes"
   | "triplines"
-  | "graphs"
-  | "gear"
+  | "graph"
+  | "gearphotos"
   | "notstored"
   | "photobooks"
   | "booklayouts"
   | "bio"
-  | "sets";
+  | "photosets";
 
 /** What saving or removing a setting file did; nothing is saved when it already had that content. */
 interface SettingResult<T> {

@@ -28,8 +28,8 @@ Below them every page is listed under its section, with the pages in its submenu
     - Bulk Places
     - Localizations
   - Trip Lines
-  - Photo Sets
   - Related Photos
+  - Photo Sets (from the Photo Sets plugin, while it's on)
 - **Publish**
   - Instagram
     - Planned Posts
@@ -39,6 +39,7 @@ Below them every page is listed under its section, with the pages in its submenu
     - Describe my style
   - Site Spotlight
   - User Likes
+  - Graph Presets (the Graph plugin)
 - **Printing**
   - Print Quality
   - Print Queue
@@ -48,10 +49,9 @@ Below them every page is listed under its section, with the pages in its submenu
     - Changelog
     - Storage: Explore Bucket, Manage Sizes
   - Update Data (each of its subpages)
-  - Gear (the Gear Pictures page)
-    - Camera Overrides
+  - Gear (the Camera Overrides page)
     - Metadata Groups
-  - Graph Presets
+  - Gear Pictures (from the Gear Photos plugin)
 
 ## Submenus
 

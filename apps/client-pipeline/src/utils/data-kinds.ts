@@ -20,17 +20,17 @@ const COMBINED_KINDS = [
   "timeline",
   "likes",
   "triplines",
-  "graphs",
-  "gear",
+  "graph",
+  "gearphotos",
   "notstored",
   "photobooks",
   "booklayouts",
-  "sets",
   "plugins",
   "bio",
+  "photosets",
 ] as const;
 
-/** A kind of combined data, by its name, which is also its folder in the data folder. */
+/** A kind of combined data, by its name, which is also its folder in the data folder unless `KIND_INFO` names another. */
 export type CombinedKind = (typeof COMBINED_KINDS)[number];
 
 /** Every kind but photos, whose files the photo data pull request lists as groups. */
@@ -47,6 +47,8 @@ interface KindInfo {
   heading: string;
   /** One of the kind's files, as the sync button counts them: "3 albums". */
   pending: string;
+  /** Its folder in the data folder, when it isn't the kind's name, as a plugin's `photo-sets` and `gear-photos` aren't. */
+  folder?: string;
 }
 
 /** Each kind's combined list and names. */
@@ -69,8 +71,13 @@ export const KIND_INFO: Record<CombinedKind, KindInfo> = {
   timeline: { file: "TIMELINE.json", heading: "Trips", pending: "Trip" },
   likes: { file: "LIKES.json", heading: "User likes", pending: "user likes list" },
   triplines: { file: "TRIPLINES.json", heading: "Trip lines", pending: "trip line" },
-  graphs: { file: "GRAPHS.json", heading: "Graph presets", pending: "graph preset" },
-  gear: { file: "GEAR.json", heading: "Gear pictures", pending: "gear picture" },
+  graph: { file: "GRAPH.json", heading: "Graph presets", pending: "graph preset" },
+  gearphotos: {
+    file: "GEARPHOTOS.json",
+    folder: "gear-photos",
+    heading: "Gear pictures",
+    pending: "gear picture",
+  },
   notstored: { file: "NOTSTORED.json", heading: "Not Stored posts", pending: "Not Stored post" },
   photobooks: { file: "PHOTOBOOKS.json", heading: "Photo books", pending: "photo book" },
   booklayouts: {
@@ -78,9 +85,14 @@ export const KIND_INFO: Record<CombinedKind, KindInfo> = {
     heading: "Standard photo book layouts",
     pending: "standard layouts file",
   },
-  sets: { file: "SETS.json", heading: "Photo Sets", pending: "Photo Set" },
   plugins: { file: "PLUGINS.json", heading: "Plugin switches", pending: "plugin switch" },
   bio: { file: "ALLBIO.json", heading: "Bio", pending: "bio" },
+  photosets: {
+    file: "PHOTOSETS.json",
+    heading: "Photo Sets",
+    pending: "Photo Set",
+    folder: "photo-sets",
+  },
 };
 
 /** An object with value(kind) for each of kinds, by kind. */
@@ -89,4 +101,9 @@ export function byKind<K extends CombinedKind, V>(
   value: (kind: K) => V,
 ): Record<K, V> {
   return Object.fromEntries(kinds.map((kind) => [kind, value(kind)])) as Record<K, V>;
+}
+
+/** The kind of combined data whose folder is named folder, if any. */
+export function kindInFolder(folder: string): CombinedKind | undefined {
+  return COMBINED_KINDS.find((kind) => (KIND_INFO[kind].folder ?? kind) === folder);
 }

@@ -39,9 +39,9 @@ const baseLikes = readFolder("likes", "LIKES");
 
 const baseTripLines = readFolder("triplines", "TRIPLINES");
 
-const baseGraphs = readFolder("graphs", "GRAPHS");
+const baseGraphs = readFolder("graph", "GRAPH");
 
-const baseGear = readFolder("gear", "GEAR");
+const baseGear = readFolder("gear-photos", "GEARPHOTOS");
 
 const baseNotStored = readFolder("notstored", "NOTSTORED");
 
@@ -49,7 +49,7 @@ const basePhotoBooks = readFolder("photobooks", "PHOTOBOOKS");
 
 const baseBio = readFolder("bio", "BIO");
 
-const baseSets = readFolder("sets", "SETS");
+const basePhotoSets = readFolder("photo-sets", "PHOTOSETS");
 
 const headAlbums = [...baseAlbums, added.album];
 
@@ -71,9 +71,9 @@ const headLikes = withAdded(baseLikes, added.likes);
 
 const headTripLines = withAdded(baseTripLines, added.triplines);
 
-const headGraphs = withAdded(baseGraphs, added.graphs);
+const headGraphs = withAdded(baseGraphs, added.graph);
 
-const headGear = withAdded(baseGear, added.gear);
+const headGear = withAdded(baseGear, added.gearphotos);
 
 const headNotStored = withAdded(baseNotStored, added.notstored);
 
@@ -81,7 +81,7 @@ const headPhotoBooks = withAdded(basePhotoBooks, added.photobooks);
 
 const headBio = withAdded(baseBio, added.bio);
 
-const headSets = withAdded(baseSets, added.sets);
+const headPhotoSets = withAdded(basePhotoSets, added.photosets);
 
 function combinedFile(kind, all, files, branch) {
   const filePath = `${FOLDER}/${kind}/${all}`;
@@ -116,7 +116,7 @@ function combinedFiles(
     photobooks,
     booklayouts,
     bio,
-    sets,
+    photosets,
   ],
   branch,
 ) {
@@ -135,13 +135,13 @@ function combinedFiles(
     timeline: combinedFile("timeline", "TIMELINE.json", timeline, branch),
     likes: combinedFile("likes", "LIKES.json", likes, branch),
     triplines: combinedFile("triplines", "TRIPLINES.json", triplines, branch),
-    graphs: combinedFile("graphs", "GRAPHS.json", graphs, branch),
-    gear: combinedFile("gear", "GEAR.json", gear, branch),
+    graph: combinedFile("graph", "GRAPH.json", graphs, branch),
+    gearphotos: combinedFile("gear-photos", "GEARPHOTOS.json", gear, branch),
     notstored: combinedFile("notstored", "NOTSTORED.json", notstored, branch),
     photobooks: combinedFile("photobooks", "PHOTOBOOKS.json", photobooks, branch),
     booklayouts: combinedFile("booklayouts", "BOOKLAYOUTS.json", booklayouts, branch),
     bio: combinedFile("bio", "ALLBIO.json", bio, branch),
-    sets: combinedFile("sets", "SETS.json", sets, branch),
+    photosets: combinedFile("photo-sets", "PHOTOSETS.json", photosets, branch),
     // No plugin has been switched off, so the switches' combined list is empty.
     plugins: combinedFile("plugins", "PLUGINS.json", [], branch),
   };
@@ -187,7 +187,7 @@ export function photosFixtures() {
           basePhotoBooks,
           [],
           baseBio,
-          baseSets,
+          basePhotoSets,
         ]),
         branch: BASE_BRANCH,
       },
@@ -214,7 +214,7 @@ export function photosFixtures() {
             headPhotoBooks,
             added.booklayouts,
             headBio,
-            headSets,
+            headPhotoSets,
           ],
           PULL_REQUEST.branch,
         ),

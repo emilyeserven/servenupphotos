@@ -13,32 +13,49 @@ import {
   NoImageSymbol,
   PhotoSymbol,
   RideSymbol,
-  SetSymbol,
   WalkSymbol,
 } from "#components/map-legend-symbols";
 import type { MapDisplay } from "#utils/map-display";
+import { splitGroups } from "#utils/map-groups";
 import { type LegendItems, legendItems } from "#utils/map-legend";
 import type { PlacedPhoto } from "#utils/map-photos";
-import { splitSets } from "#utils/map-sets";
+import { keptGroups, mapExtensions } from "#utils/map-plugins";
 import { type ShownArea, usePlaceArea } from "#utils/place-areas";
 import { modifierKey } from "#utils/platform";
 import { useShownTripLines } from "#utils/trip-lines-map";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 import { useIsDark } from "@servenup/shared/utils/map-theme";
-import { photoSets } from "@servenup/shared/utils/photo-sets";
 import { cn } from "@servenup/shared/utils/utils";
 
 /** One row of the key: whether it's listed, its sample, what it means, and more help behind a (?). */
 type LegendRow = [shown: boolean, symbol: ReactNode, label: string, help?: ReactNode];
 
-/** The key's rows for the photos' markers. */
-function pinRows(items: LegendItems): LegendRow[] {
+/**
+ * The key's rows for the photos' markers, with a row from each plugin in `drawnBy` (the plugins
+ * whose kept groups are drawn) after the group's.
+ */
+function pinRows(items: LegendItems, drawnBy: Set<string>): LegendRow[] {
   return [
     [items.photo, <PhotoSymbol key="photo" />, "Photo"],
     [items.group, <GroupSymbol key="group" />, "Group of photos", <GroupHelp key="group-help" />],
-    [items.set, <SetSymbol key="set" />, "Photo Set", <SetHelp key="set-help" />],
+    ...pluginRows(drawnBy),
     [items.noImage, <NoImageSymbol key="no-image" />, "Photo without an image yet"],
   ];
+}
+
+/** Each switched-on plugin's row for its kept groups, shown while `drawnBy` has the plugin. */
+function pluginRows(drawnBy: Set<string>): LegendRow[] {
+  return mapExtensions.map(({ plugin, legend: { label, Symbol, Help } }) => [
+    drawnBy.has(plugin),
+    <Symbol key={plugin} />,
+    label,
+    Help && <Help key={`${plugin}-help`} />,
+  ]);
+}
+
+/** The IDs of the plugins with a kept group drawn among the photos. */
+function pluginsDrawn(photos: PlacedPhoto[]): Set<string> {
+  return new Set(splitGroups(photos, keptGroups).groups.map((group) => group.plugin));
 }
 
 /** What clicking a group does, with and without ⌘ (Ctrl off Apple devices) held. */
@@ -51,13 +68,6 @@ function GroupHelp() {
         its photos in a grid instead.
       </p>
     </>
-  );
-}
-
-/** What a Photo Set is, and what clicking one does. */
-function SetHelp() {
-  return (
-    <p>Photos kept together as one marker at every zoom. Click it to see its photos in a grid.</p>
   );
 }
 
@@ -130,9 +140,9 @@ export function MapLegend({
   const dark = useIsDark();
   const trips = useShownTripLines(photos, display.tripLines, display.hiddenTrips);
   const placeArea = usePlaceArea(area.id) !== undefined;
-  const sets = useMemo(() => splitSets(photos, photoSets).sets.length > 0, [photos]);
-  const items = legendItems(photos, trips, placeArea, sets);
-  const groups = [shownRows(pinRows(items)), shownRows(lineRows(items, dark))];
+  const drawnBy = useMemo(() => pluginsDrawn(photos), [photos]);
+  const items = legendItems(photos, trips, placeArea);
+  const groups = [shownRows(pinRows(items, drawnBy)), shownRows(lineRows(items, dark))];
   const container = useMap().current?.getContainer();
   if (!container) return null;
   // Drawn into the map itself, like its zoom buttons, rather than under the title with the controls.

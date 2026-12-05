@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"net/http"
 	"slices"
@@ -27,7 +28,7 @@ func (p pluginData) Save(ctx context.Context, folder, id string, entry any) (any
 	if err != nil {
 		return nil, err
 	}
-	result, err := p.gh.SaveEntry(ctx, cfg, kind, id, entry)
+	result, err := p.gh.SaveEntry(ctx, cfg, kind, id, entry, p.own(folder).Clash)
 	return result, pluginFailure(err)
 }
 
@@ -38,8 +39,19 @@ func (p pluginData) Delete(ctx context.Context, folder, id string) (any, error) 
 	if err != nil {
 		return nil, err
 	}
-	result, err := p.gh.DeleteEntry(ctx, cfg, kind, id)
+	result, err := p.gh.DeleteEntry(ctx, cfg, kind, id, p.own(folder).InUse)
 	return result, pluginFailure(err)
+}
+
+// List is every readable file of the plugin's data kind in folder, as the
+// next Commit will have them (github.EntriesOf).
+func (p pluginData) List(ctx context.Context, folder string) ([]json.RawMessage, error) {
+	kind, cfg, err := p.kind(folder, "Couldn't read the files.")
+	if err != nil {
+		return nil, err
+	}
+	entries, err := p.gh.EntriesOf(ctx, cfg, kind)
+	return entries, pluginFailure(err)
 }
 
 // kind is the plugin's data kind kept in folder and the GitHub settings to
@@ -55,6 +67,16 @@ func (p pluginData) kind(folder, failed string) (github.EntryKind, settings.GitH
 		return github.EntryKind{}, settings.GitHub{}, pluginFailure(settingsFailed(err))
 	}
 	return github.PluginEntryKind(p.kinds[i]), cfg, nil
+}
+
+// own is the plugin's kind kept in folder, for its Clash and InUse checks,
+// or an empty kind with neither when folder isn't one of its own.
+func (p pluginData) own(folder string) plugin.DataKind {
+	i := slices.IndexFunc(p.kinds, func(k plugin.DataKind) bool { return k.Folder == folder })
+	if i == -1 {
+		return plugin.DataKind{}
+	}
+	return p.kinds[i]
 }
 
 // pluginPictures puts pictures uploaded from the pipeline in R2 for plugins,
@@ -85,6 +107,46 @@ func (p pluginPictures) Upload(ctx context.Context, w http.ResponseWriter, r *ht
 		return plugin.Picture{}, false
 	}
 	return plugin.Picture{Links: pic.Links, Width: pic.Width, Height: pic.Height}, true
+}
+
+// UploadOriginal reads the request's picture as the host's uploads do
+// (receivePicture) and puts it in R2 as it is (storage.UploadOriginal),
+// answering the request itself when it can't.
+func (p pluginPictures) UploadOriginal(ctx context.Context, w http.ResponseWriter, r *http.Request, folder string) (plugin.Original, bool) {
+	name, body, ok := receivePicture(w, r, maxUploadBytes)
+	if !ok {
+		return plugin.Original{}, false
+	}
+	cfg, ok := loadSettings(w, p.store.R2)
+	if !ok {
+		return plugin.Original{}, false
+	}
+	o, err := storage.UploadOriginal(ctx, cfg, folder, name, body)
+	if err != nil {
+		writeR2Result(w, nil, err, pictureUploadMessage)
+		return plugin.Original{}, false
+	}
+	s := o.Subject
+	return plugin.Original{
+		Key: o.Key, URL: o.URL, Width: o.Width, Height: o.Height,
+		Subject: plugin.Box{X: s.X, Y: s.Y, Width: s.Width, Height: s.Height},
+	}, true
+}
+
+// Crop cuts crop out of an original in R2 and puts it there
+// (storage.CropOriginal), answering the request itself when it can't.
+func (p pluginPictures) Crop(ctx context.Context, w http.ResponseWriter, original, folder string, crop plugin.Crop, size plugin.CropSize) (plugin.Cropped, bool) {
+	cfg, ok := loadSettings(w, p.store.R2)
+	if !ok {
+		return plugin.Cropped{}, false
+	}
+	own := storage.Crop{X: crop.X, Y: crop.Y, Width: crop.Width, Height: crop.Height, Fill: crop.Fill}
+	up, err := storage.CropOriginal(ctx, cfg, original, folder, own, storage.CropSize{Width: size.Width, Height: size.Height, Quality: size.Quality})
+	if err != nil {
+		writeR2Result(w, nil, err, pictureUploadMessage)
+		return plugin.Cropped{}, false
+	}
+	return plugin.Cropped{Key: up.Key, URL: up.URL}, true
 }
 
 // pluginFailure is err as a plugin answers it with plugin.WriteResult: a

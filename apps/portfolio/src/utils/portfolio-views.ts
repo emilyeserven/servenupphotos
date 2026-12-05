@@ -3,7 +3,6 @@ import {
   BookImage,
   BookOpen,
   CalendarClock,
-  ChartColumn,
   Dices,
   Hash,
   Grid3x3,
@@ -26,7 +25,6 @@ export interface PortfolioView {
     | "/books"
     | "/tags"
     | "/stats"
-    | "/graph"
     | "/grid"
     | "/color"
     | "/lucky"
@@ -38,7 +36,7 @@ export interface PortfolioView {
   /** False for a view that's linked but not ready to visit yet. */
   enabled: boolean;
   /**
-   * True for a lesser view (Albums, Books, Tags, Numbers, Graph, Lucky, My Likes, Raw vs Edited): the site menu lists it in small text under the
+   * True for a lesser view (Albums, Books, Tags, Numbers, Lucky, My Likes, Raw vs Edited): the site menu lists it in small text under the
    * big icon tiles, and the homepage leaves it out.
    */
   minor?: boolean;
@@ -103,15 +101,6 @@ const portfolioViews: PortfolioView[] = [
     label: "Numbers",
     description: "The photos counted by gear, place and time.",
     icon: Hash,
-    enabled: true,
-    minor: true,
-  },
-  {
-    to: "/graph",
-    label: "Graph",
-    description:
-      "A graph of your own from the Numbers page's counts, as bars, lines, a pie or dots.",
-    icon: ChartColumn,
     enabled: true,
     minor: true,
   },
