@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { InstagramCalendar } from "#components/instagram-calendar";
 
-const meta = { component: InstagramCalendar, parameters: { layout: "fullscreen" } } satisfies Meta<
-  typeof InstagramCalendar
->;
+const meta = {
+  component: InstagramCalendar,
+  parameters: { layout: "fullscreen", route: { path: "/instagram" } },
+} satisfies Meta<typeof InstagramCalendar>;
 
 export default meta;
 
