@@ -10,6 +10,15 @@ const BIO = {
   enabled: true,
 };
 
+/** The Gear Photos plugin, switched on, as GET /api/plugins lists it. */
+const GEAR_PHOTOS = {
+  id: "gear-photos",
+  name: "Gear Photos",
+  description:
+    "Gives your cameras and lenses their own pictures and a few words, shown in the Gear & settings info pane.",
+  enabled: true,
+};
+
 /** The Graph plugin, switched on, as GET /api/plugins lists it. */
 const GRAPH = {
   id: "graph",
@@ -78,6 +87,7 @@ export function pluginsFixtures() {
     "GET /api/plugins": {
       plugins: [
         BIO,
+        GEAR_PHOTOS,
         GRAPH,
         LIGHTROOM_ALBUMS,
         LIKES,
@@ -95,6 +105,10 @@ export function pluginsFixtures() {
     }),
     "PUT /api/plugins/lightroom-albums": ({ body }) => ({
       ...LIGHTROOM_ALBUMS,
+      enabled: Boolean(body?.enabled),
+    }),
+    "PUT /api/plugins/gear-photos": ({ body }) => ({
+      ...GEAR_PHOTOS,
       enabled: Boolean(body?.enabled),
     }),
     "PUT /api/plugins/likes": ({ body }) => ({ ...LIKES, enabled: Boolean(body?.enabled) }),

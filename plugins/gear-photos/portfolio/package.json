@@ -1,0 +1,41 @@
+{
+  "name": "@servenup/gear-photos-portfolio",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#components/*": {
+      "types": [
+        "./src/components/*.ts",
+        "./src/components/*.tsx",
+        "./src/components/*/index.ts",
+        "./src/components/*"
+      ],
+      "default": "./src/components/*"
+    },
+    "#utils/*": {
+      "types": [
+        "./src/utils/*.ts",
+        "./src/utils/*.tsx",
+        "./src/utils/*/index.ts",
+        "./src/utils/*"
+      ],
+      "default": "./src/utils/*"
+    }
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@servenup/gear-photos-shared": "workspace:*",
+    "@servenup/photo-data": "workspace:*",
+    "@servenup/portfolio": "workspace:*",
+    "@servenup/shared": "workspace:*",
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

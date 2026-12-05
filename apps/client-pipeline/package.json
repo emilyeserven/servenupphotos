@@ -81,6 +81,7 @@
     "@fontsource/noto-sans-jp": "catalog:",
     "@fontsource/noto-sans-kr": "catalog:",
     "@servenup/bio-client-pipeline": "workspace:*",
+    "@servenup/gear-photos-client-pipeline": "workspace:*",
     "@servenup/graph-client-pipeline": "workspace:*",
     "@servenup/lightroom-albums-client-pipeline": "workspace:*",
     "@servenup/likes-client-pipeline": "workspace:*",

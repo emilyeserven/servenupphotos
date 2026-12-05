@@ -40,7 +40,7 @@ func UploadContactSheets(ctx context.Context, cfg settings.R2, sheets [][]byte) 
 }
 
 func uploadContactSheets(ctx context.Context, cfg settings.R2, endpoint string, sheets [][]byte, now time.Time) ([]string, error) {
-	base, err := gearBase(cfg)
+	base, err := pictureBase(cfg)
 	if err != nil {
 		return nil, err
 	}

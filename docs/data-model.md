@@ -20,7 +20,7 @@ The portfolio's data lives in `apps/portfolio/src/data` (the **Data folder** in 
 | Viewer likes      | `likes/<ID>.json`            | `likes/LIKES.json`                 |
 | Trip lines        | `triplines/<DAY>.json`       | `triplines/TRIPLINES.json`         |
 | Graph presets     | `graph/<ID>.json`            | `graph/GRAPH.json`                 |
-| Gear pictures     | `gear/<ID>.json`             | `gear/GEAR.json`                   |
+| Gear pictures     | `gear-photos/<ID>.json`      | `gear-photos/GEARPHOTOS.json`      |
 
 The pipeline reads a photo's JSON untyped, by field name. The names it uses are constants, each with a note on what the field holds, in `apps/client-pipeline/src/utils/photo-fields.ts`; import them rather than typing a name again.
 

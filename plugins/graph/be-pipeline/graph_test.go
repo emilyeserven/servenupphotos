@@ -1,7 +1,6 @@
 package graph
 
 import (
-	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -10,27 +9,11 @@ import (
 	"testing"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/plugintest"
 )
 
 // dotGraph is a preset's graph: a dot for each aperture.
 var dotGraph = &Settings{Type: "photos", X: "aperture", Measure: "count", Sort: "group"}
-
-// fakeData keeps what Save or Delete was given.
-type fakeData struct {
-	folder, id string
-	entry      any
-	deleted    bool
-}
-
-func (f *fakeData) Save(_ context.Context, folder, id string, entry any) (any, error) {
-	f.folder, f.id, f.entry = folder, id, entry
-	return map[string]bool{"changed": true}, nil
-}
-
-func (f *fakeData) Delete(_ context.Context, folder, id string) (any, error) {
-	f.folder, f.id, f.deleted = folder, id, true
-	return map[string]bool{"changed": true}, nil
-}
 
 // send sends body to method /graph/<id> on a router with data, answering
 // its recorder.
@@ -55,12 +38,12 @@ func saved(t *testing.T, p Preset) string {
 }
 
 func TestSave(t *testing.T) {
-	data := &fakeData{}
+	data := &plugintest.Data{}
 	rec := send(t, data, http.MethodPut, "aperture", `{"id":"x","kind":"preset","name":" Aperture ","order":2,"group":"camera","spotlight":true,"description":" How wide the lens was open. ","graph":{"type":"photos","x":"aperture","measure":"count","sort":"group"}}`)
-	if rec.Code != http.StatusOK || data.folder != "graph" || data.id != "aperture" {
-		t.Fatalf("status %d (%s), saved %s/%s; want 200 and graph/aperture", rec.Code, rec.Body, data.folder, data.id)
+	if rec.Code != http.StatusOK || data.Folder != "graph" || data.ID != "aperture" {
+		t.Fatalf("status %d (%s), saved %s/%s; want 200 and graph/aperture", rec.Code, rec.Body, data.Folder, data.ID)
 	}
-	b, _ := json.Marshal(data.entry)
+	b, _ := json.Marshal(data.Entry)
 	got := string(b)
 	for _, want := range []string{`"id":"aperture"`, `"name":"Aperture"`, `"group":"camera"`, `"x":"aperture"`, `"spotlight":true`, `"description":"How wide the lens was open."`} {
 		if !strings.Contains(got, want) {
@@ -105,7 +88,7 @@ func TestSaveRefusesABadPreset(t *testing.T) {
 			t.Errorf("%s: valid() problem = %q, want a sentence saying what's wrong", tt.name, problem)
 		}
 	}
-	if rec := send(t, &fakeData{}, http.MethodPut, "a", `{"kind":"preset","name":""}`); rec.Code != http.StatusBadRequest {
+	if rec := send(t, &plugintest.Data{}, http.MethodPut, "a", `{"kind":"preset","name":""}`); rec.Code != http.StatusBadRequest {
 		t.Errorf("PUT /graph/a with no name: status %d, want 400", rec.Code)
 	}
 }
@@ -143,10 +126,10 @@ func TestInUse(t *testing.T) {
 }
 
 func TestDelete(t *testing.T) {
-	data := &fakeData{}
+	data := &plugintest.Data{}
 	rec := send(t, data, http.MethodDelete, "camera", "")
-	if rec.Code != http.StatusOK || !data.deleted || data.folder != "graph" || data.id != "camera" {
-		t.Errorf("status %d, deleted %v %s/%s; want graph/camera removed", rec.Code, data.deleted, data.folder, data.id)
+	if rec.Code != http.StatusOK || !data.Deleted || data.Folder != "graph" || data.ID != "camera" {
+		t.Errorf("status %d, deleted %v %s/%s; want graph/camera removed", rec.Code, data.Deleted, data.Folder, data.ID)
 	}
 }
 

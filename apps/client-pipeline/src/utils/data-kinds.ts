@@ -21,7 +21,7 @@ const COMBINED_KINDS = [
   "likes",
   "triplines",
   "graph",
-  "gear",
+  "gearphotos",
   "notstored",
   "photobooks",
   "booklayouts",
@@ -47,7 +47,7 @@ interface KindInfo {
   heading: string;
   /** One of the kind's files, as the sync button counts them: "3 albums". */
   pending: string;
-  /** Its folder in the data folder, when it isn't the kind's name, as a plugin's `photo-sets` isn't. */
+  /** Its folder in the data folder, when it isn't the kind's name, as a plugin's `photo-sets` and `gear-photos` aren't. */
   folder?: string;
 }
 
@@ -72,7 +72,12 @@ export const KIND_INFO: Record<CombinedKind, KindInfo> = {
   likes: { file: "LIKES.json", heading: "User likes", pending: "user likes list" },
   triplines: { file: "TRIPLINES.json", heading: "Trip lines", pending: "trip line" },
   graph: { file: "GRAPH.json", heading: "Graph presets", pending: "graph preset" },
-  gear: { file: "GEAR.json", heading: "Gear pictures", pending: "gear picture" },
+  gearphotos: {
+    file: "GEARPHOTOS.json",
+    folder: "gear-photos",
+    heading: "Gear pictures",
+    pending: "gear picture",
+  },
   notstored: { file: "NOTSTORED.json", heading: "Not Stored posts", pending: "Not Stored post" },
   photobooks: { file: "PHOTOBOOKS.json", heading: "Photo books", pending: "photo book" },
   booklayouts: {
@@ -96,4 +101,9 @@ export function byKind<K extends CombinedKind, V>(
   value: (kind: K) => V,
 ): Record<K, V> {
   return Object.fromEntries(kinds.map((kind) => [kind, value(kind)])) as Record<K, V>;
+}
+
+/** The kind of combined data whose folder is named folder, if any. */
+export function kindInFolder(folder: string): CombinedKind | undefined {
+  return COMBINED_KINDS.find((kind) => (KIND_INFO[kind].folder ?? kind) === folder);
 }
