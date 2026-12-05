@@ -1,4 +1,5 @@
 import { CopyPromptButton } from "#components/bulk-tagging/pick-controls";
+import type { PromptToSend } from "#components/paste-answer";
 import { LibraryAnswer, useFilteredNames } from "#components/tag-library/library-answer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import type { TagLibraryExport } from "#queries/tag-library";
@@ -16,6 +17,11 @@ interface AskLlmCardProps {
  */
 export function AskLlmCard({ library, small }: AskLlmCardProps) {
   const { ready, filtered } = useFilteredNames();
+  const prompt: PromptToSend = {
+    feature: "Small tags",
+    prompt: () => smallTagsPrompt(library, small, filtered()),
+    disabled: !ready || small.length === 0,
+  };
   return (
     <Card>
       <CardHeader>
@@ -30,10 +36,10 @@ export function AskLlmCard({ library, small }: AskLlmCardProps) {
       <CardContent className="flex flex-col gap-4">
         <CopyPromptButton
           label={`Copy the prompt for ${count(small.length, "small tag")}`}
-          disabled={!ready || small.length === 0}
-          prompt={() => smallTagsPrompt(library, small, filtered())}
+          disabled={prompt.disabled}
+          prompt={prompt.prompt}
         />
-        <LibraryAnswer />
+        <LibraryAnswer send={prompt} />
       </CardContent>
     </Card>
   );

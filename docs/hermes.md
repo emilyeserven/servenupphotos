@@ -4,7 +4,7 @@ The Hermes plugin (`plugins/hermes`) sends the pipeline's LLM prompts to [Hermes
 
 ## Where it shows
 
-**Send to Hermes** sits above the answer box on the pages that hand their prompt to the box (`PasteAnswer`'s `send`, through the `paste-answer.send` slot): Bulk tagging, Alt text, Album suggestions, Genre suggestions, Bulk places and Quality check's license plates and faces check. The other prompt pages still copy and paste; giving one Send to Hermes is a matter of passing its prompt to its `PasteAnswer`, as those do. With the plugin off, every page keeps its copy button and answer box as they were.
+**Send to Hermes** sits above the answer box on the pages that hand their prompt to the box (`PasteAnswer`'s `send`, through the `paste-answer.send` slot): Bulk tagging, Alt text, Album suggestions, Genre suggestions, Bulk places, Quality check's license plates and faces check, Tag library (and its Small tags page's Ask an LLM card), Tag pruning and Tag descriptions (whether it's describing, rewriting or judging). The other prompt pages still copy and paste; giving one Send to Hermes is a matter of passing its prompt to its `PasteAnswer`, as those do. With the plugin off, every page keeps its copy button and answer box as they were.
 
 Beside the button:
 
@@ -38,7 +38,7 @@ The browser never talks to Hermes. `POST /api/hermes/send` goes to the pipeline'
 
 ## The pipeline's skill
 
-`plugins/hermes/be-pipeline/skills/servenup-pipeline/SKILL.md` is a [Hermes skill](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills) with what every pipeline prompt needs: answer with the JSON alone, name photos exactly, look at every linked photo (and contact sheets first), and reuse the listed tags, albums and genres. Hermes loads its full text only when a prompt calls for it. A skill can't be sent with a request, so the prompts still carry each request's own data (the photos, their links and your lists); the skill carries the instructions that don't change.
+`plugins/hermes/be-pipeline/skills/servenup-pipeline/SKILL.md` is a [Hermes skill](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills) with what every pipeline prompt needs: answer with the JSON alone, name photos exactly, look at every linked photo (and contact sheets first), and reuse the listed tags, albums and genres. Its Tag tools section covers the prompts about the tag library rather than a few photos: name tags by their IDs, list every tag asked about once, and, when judging descriptions, call one good unless it breaks the prompt's rules. Hermes loads its full text only when a prompt calls for it. A skill can't be sent with a request, so the prompts still carry each request's own data (the photos, their links and your lists); the skill carries the instructions that don't change.
 
 The easiest way in is **Settings → Hermes → The pipeline's skill** (`src/components/SkillCard.tsx`, from `GET /hermes/skill`, which the backend builds the file into with `go:embed`). It shows the file with two copy buttons:
 

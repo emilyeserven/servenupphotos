@@ -46,6 +46,15 @@ const LIKES = {
   enabled: true,
 };
 
+/** The Lucky plugin (the portfolio's Lucky page), switched on, as GET /api/plugins lists it. */
+const LUCKY = {
+  id: "lucky",
+  name: "Lucky",
+  description:
+    "Adds the portfolio's Lucky page, which shows a few rows of photos picked at random.",
+  enabled: true,
+};
+
 /** The Photo Sets plugin, switched on, as GET /api/plugins lists it. */
 const PHOTO_SETS = {
   id: "photo-sets",
@@ -110,6 +119,7 @@ export function pluginsFixtures() {
         HERMES,
         LIGHTROOM_ALBUMS,
         LIKES,
+        LUCKY,
         PHOTO_SETS,
         POST_TO_INSTAGRAM,
         PRINTING,
@@ -133,6 +143,7 @@ export function pluginsFixtures() {
       enabled: Boolean(body?.enabled),
     }),
     "PUT /api/plugins/likes": ({ body }) => ({ ...LIKES, enabled: Boolean(body?.enabled) }),
+    "PUT /api/plugins/lucky": ({ body }) => ({ ...LUCKY, enabled: Boolean(body?.enabled) }),
     "PUT /api/plugins/photo-sets": ({ body }) => ({
       ...PHOTO_SETS,
       enabled: Boolean(body?.enabled),
