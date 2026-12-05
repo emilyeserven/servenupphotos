@@ -53,6 +53,8 @@ export const Default: Story = {};
 - Photos come from the committed photo data: `photos` from `@servenup/shared/utils/all-photos`.
 - A story's export has a doc comment saying which state it shows.
 - `pnpm check stories` fails on a component file without a story beside it.
+- Sample data that several stories need goes in a story helper in a `utils/` or `-utils/` folder, such as `StoryCombinedData` (`apps/client-pipeline/src/utils/story-combined.tsx`), which draws its `children` once the data is read. In a plugin, a helper that draws is a component file and is named in PascalCase (`StoryBook.tsx`).
+- A story may draw a `<Slot id>` to show what plugins put there; the slot check (`pnpm check plugin-lists`) leaves stories out when it counts where each slot is used.
 
 ## Props in Controls
 
