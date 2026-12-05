@@ -40,7 +40,12 @@ The browser never talks to Hermes. `POST /api/hermes/send` goes to the pipeline'
 
 `plugins/hermes/be-pipeline/skills/servenup-pipeline/SKILL.md` is a [Hermes skill](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills) with what every pipeline prompt needs: answer with the JSON alone, name photos exactly, look at every linked photo (and contact sheets first), and reuse the listed tags, albums and genres. Hermes loads its full text only when a prompt calls for it. A skill can't be sent with a request, so the prompts still carry each request's own data (the photos, their links and your lists); the skill carries the instructions that don't change.
 
-To use it, add the folder to Hermes's `~/.hermes/config.yaml`:
+The easiest way in is **Settings → Hermes → The pipeline's skill** (`src/components/SkillCard.tsx`, from `GET /hermes/skill`, which the backend builds the file into with `go:embed`). It shows the file with two copy buttons:
+
+- **Copy as message**: a chat message asking Hermes to save the skill with its `skill_manage` tool. Paste it into a chat with the profile or Bot that answers the prompts. It works for any profile without touching its folders.
+- **Copy**: the SKILL.md alone, to save as `~/.hermes/skills/servenup-pipeline/SKILL.md`, or as `~/.hermes/profiles/<name>/skills/servenup-pipeline/SKILL.md` for another profile.
+
+A copied skill stays as it was when copied, so copy it again after the file changes. To keep Hermes on the repo's copy instead, add the folder to Hermes's `~/.hermes/config.yaml`:
 
 ```yaml
 skills:
@@ -57,4 +62,4 @@ Hermes can edit skills in a folder it may write to, so point it at a read-only c
 - The key is `API_SERVER_KEY` from `~/.hermes/.env`, which also needs `API_SERVER_ENABLED=true`; then run `hermes gateway`. Like the other secrets in Settings, it's write-only: the page only learns whether one is saved and its last four characters.
 - An empty address uses `HERMES_URL`, which `docker-compose.yml` sets to `http://host.docker.internal:8642`, or `http://127.0.0.1:8642` without Docker (`pnpm dev:pipeline`). The compose files map `host.docker.internal` to the machine running Docker (`extra_hosts`), so this works on Linux and a Raspberry Pi too. Hermes listens only on 127.0.0.1 by default, which a container can't reach on Linux: set `API_SERVER_HOST=0.0.0.0` in `~/.hermes/.env` there, and keep the key secret, since anything on the network can then reach Hermes.
 
-The backend's routes are `GET` and `PUT /hermes/settings`, `POST /hermes/settings/test`, `PUT /hermes/profiles`, `GET /hermes/models` and `POST /hermes/send`. Their fixtures are `scripts/fixtures/hermes.mjs`.
+The backend's routes are `GET` and `PUT /hermes/settings`, `POST /hermes/settings/test`, `PUT /hermes/profiles`, `GET /hermes/skill`, `GET /hermes/models` and `POST /hermes/send`. Their fixtures are `scripts/fixtures/hermes.mjs`.

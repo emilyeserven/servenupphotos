@@ -319,3 +319,11 @@ func TestSendToAProfileUsesItsPathKeyAndSessions(t *testing.T) {
 		t.Fatalf("an unknown profile: %d", code)
 	}
 }
+
+func TestSkillAnswersTheSkillFile(t *testing.T) {
+	_, _, mux := newTest(t)
+	code, out := do(t, mux, "GET", "/hermes/skill", "")
+	if code != 200 || out["name"] != pipelineSkill || !strings.HasPrefix(out["content"].(string), "---\nname: servenup-pipeline\n") {
+		t.Fatalf("status %d %v", code, out)
+	}
+}

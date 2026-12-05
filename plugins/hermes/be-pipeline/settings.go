@@ -81,12 +81,18 @@ type server struct {
 
 // addRoutes adds every route of the plugin to r.
 func (s *server) addRoutes(r *plugin.Router) {
-	r.HandleFunc("GET /hermes/settings", s.handleSettings)
-	r.HandleFunc("PUT /hermes/settings", s.handleSaveSettings)
-	r.HandleFunc("POST /hermes/settings/test", s.handleTestSettings)
-	r.HandleFunc("PUT /hermes/profiles", s.handleSaveProfiles)
-	r.HandleFunc("GET /hermes/models", s.handleModels)
-	r.HandleFunc("POST /hermes/send", s.handleSend)
+	routes := map[string]http.HandlerFunc{
+		"GET /hermes/settings":       s.handleSettings,
+		"PUT /hermes/settings":       s.handleSaveSettings,
+		"POST /hermes/settings/test": s.handleTestSettings,
+		"PUT /hermes/profiles":       s.handleSaveProfiles,
+		"GET /hermes/skill":          s.handleSkill,
+		"GET /hermes/models":         s.handleModels,
+		"POST /hermes/send":          s.handleSend,
+	}
+	for pattern, handle := range routes {
+		r.HandleFunc(pattern, handle)
+	}
 }
 
 // public is what the page may learn about cur.
@@ -187,7 +193,7 @@ func check(ctx context.Context, c conn) checkResult {
 	}
 	found := slices.ContainsFunc(skills, func(s Skill) bool { return s.Name == pipelineSkill })
 	if !found {
-		return checkResult{OK: true, Message: fmt.Sprintf("Connected to Hermes at %s, but it doesn't have the %s skill yet. Add this repo's plugins/hermes/be-pipeline/skills folder to skills.external_dirs in ~/.hermes/config.yaml.", c.base, pipelineSkill)}
+		return checkResult{OK: true, Message: fmt.Sprintf("Connected to Hermes at %s, but it doesn't have the %s skill yet. Copy it into Hermes from the skill card below.", c.base, pipelineSkill)}
 	}
 	return checkResult{OK: true, Message: fmt.Sprintf("Connected to Hermes at %s, with the %s skill.", c.base, pipelineSkill)}
 }

@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { ProfilesCard } from "#components/ProfilesCard";
+import { SkillCard } from "#components/SkillCard";
 import { TestPromptCard } from "#components/TestPromptCard";
 import { hermesSettingsQuery, saveHermesSettings, testHermesSettings } from "#queries/hermes";
 import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
@@ -27,16 +28,17 @@ function KeyHelp() {
       The <code>API_SERVER_KEY</code> in <code>~/.hermes/.env</code>, with{" "}
       <code>API_SERVER_ENABLED=true</code> and <code>hermes gateway</code> running. Leave the
       address empty for the default: <code>host.docker.internal</code> when the pipeline runs in
-      Docker, which needs <code>API_SERVER_HOST=0.0.0.0</code> on Linux. Add this repo&apos;s{" "}
+      Docker, which needs <code>API_SERVER_HOST=0.0.0.0</code> on Linux. Copy the pipeline&apos;s
+      skill into Hermes from below, or add this repo&apos;s{" "}
       <code>plugins/hermes/be-pipeline/skills</code> to <code>skills.external_dirs</code> in{" "}
-      <code>~/.hermes/config.yaml</code> for the pipeline&apos;s skill.
+      <code>~/.hermes/config.yaml</code>.
     </span>
   );
 }
 
 /**
  * Hermes's page in Settings: its address and API key, with Save and Test connection; the other
- * profiles to send to; and a test prompt.
+ * profiles to send to; the pipeline's skill to copy into Hermes; and a test prompt.
  */
 export function HermesSettings() {
   const queryClient = useQueryClient();
@@ -59,6 +61,7 @@ export function HermesSettings() {
         <div className="flex flex-col gap-6">
           <SettingsCard config={config} stored={stored} />
           <ProfilesCard stored={stored.profiles} />
+          <SkillCard />
           <TestPromptCard />
         </div>
       )}

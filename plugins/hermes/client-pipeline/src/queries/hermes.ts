@@ -40,6 +40,21 @@ export function saveHermesProfiles(body: { profiles: { name: string; key?: strin
   return put<HermesSettings>("/api/hermes/profiles", body);
 }
 
+/** The pipeline's skill for Hermes: its name and its whole SKILL.md. */
+interface HermesSkill {
+  /** The skill's name, which is also its folder's name in Hermes's skills folder. */
+  name: string;
+  /** The whole SKILL.md, to copy into Hermes. */
+  content: string;
+}
+
+/** The pipeline's skill, which only changes with the backend. */
+export const hermesSkillQuery = queryOptions({
+  queryKey: ["hermes", "skill"],
+  queryFn: () => requestJson<HermesSkill>("/api/hermes/skill"),
+  staleTime: Infinity,
+});
+
 /** One model the picker offers, from a provider signed in on Hermes. */
 export interface HermesModel extends ModelChoice {
   /** The provider as Hermes's dashboard names it, such as "Anthropic". */

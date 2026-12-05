@@ -1,6 +1,14 @@
+import { readFileSync } from "node:fs";
+
 // Sample answers for the Hermes plugin's routes (plugins/hermes/be-pipeline/settings.go and
 // send.go, profiles.go): Hermes set up with a key and one more profile, two Anthropic models and a
 // local one, and a tag answer.
+
+/** The pipeline's skill, which GET /api/hermes/skill answers. */
+const SKILL = new URL(
+  "../../plugins/hermes/be-pipeline/skills/servenup-pipeline/SKILL.md",
+  import.meta.url,
+);
 
 /** The models GET /api/hermes/models lists. */
 const MODELS = [
@@ -24,6 +32,10 @@ export function hermesFixtures() {
       ok: true,
       message:
         "Connected to Hermes at http://host.docker.internal:8642, with the servenup-pipeline skill.",
+    },
+    "GET /api/hermes/skill": {
+      name: "servenup-pipeline",
+      content: readFileSync(SKILL, "utf8"),
     },
     "GET /api/hermes/models": { models: MODELS, default: MODELS[0] },
     "POST /api/hermes/send": ({ body }) => sendAnswer(body ?? {}),
