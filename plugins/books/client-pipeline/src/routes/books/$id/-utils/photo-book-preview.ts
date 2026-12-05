@@ -3,13 +3,13 @@ import type {
   PageLayout,
   PageSide,
   PhotoBook,
-} from "@servenup/shared/utils/photo-book";
+} from "@servenup/books-shared/src/utils/photo-book";
 import {
   BUILT_IN_LOOKS,
   customLayout,
   photoShape,
   sideLook,
-} from "@servenup/shared/utils/photo-book-layouts";
+} from "@servenup/books-shared/src/utils/photo-book-layouts";
 
 /** Which photos suit a frame: wider than tall, taller than wide, or any, for a square frame or one that fills its room. */
 export type FrameFit = "landscape" | "portrait" | "any";

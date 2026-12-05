@@ -1,10 +1,10 @@
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
 import {
   type BookUnit,
   bookOrder,
   bookUnits,
   changePages,
-} from "@servenup/shared/utils/photo-book-order";
+} from "@servenup/books-shared/src/utils/photo-book-order";
 
 /** The alternates group the page or spread is in; undefined for none. */
 export function alternatesOf(unit: BookUnit): string | undefined {

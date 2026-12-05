@@ -1,10 +1,10 @@
-import type { PageLayout, PhotoBook, SlotPlace } from "@servenup/shared/utils/photo-book";
+import type { PageLayout, PhotoBook, SlotPlace } from "@servenup/books-shared/src/utils/photo-book";
 import {
   type BookUnit,
   type BookView,
   addPage,
   addToBook,
-} from "@servenup/shared/utils/photo-book-order";
+} from "@servenup/books-shared/src/utils/photo-book-order";
 
 /**
  * A place on the Book tab's preview where Edit mode can insert a new page: the edge between two of

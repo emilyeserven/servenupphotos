@@ -1,11 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { RotateCcwIcon } from "lucide-react";
 import { refreshCaptions, typedCaptionCount } from "#routes/books/$id/-utils/photo-book-captions";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import { Spinner } from "@servenup/client-pipeline/src/components/ui/spinner";
 import { combinedStatusQuery } from "@servenup/client-pipeline/src/queries/photos";
 import { askFirst } from "@servenup/client-pipeline/src/stores/confirm";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
 import { count } from "@servenup/shared/utils/words";
 
 /**

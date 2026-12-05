@@ -2,17 +2,24 @@ import { Link } from "@tanstack/react-router";
 import { ImageIcon, PencilIcon } from "lucide-react";
 import type { PageLook } from "#routes/books/$id/-utils/page-actions";
 import { type ListedPage, listedPages, photoCount } from "#routes/books/$id/-utils/photo-book-list";
+import { pageName } from "@servenup/books-shared/src/utils/page-parts";
+import {
+  type BookSlot,
+  type PhotoBook,
+  isOtherPage,
+} from "@servenup/books-shared/src/utils/photo-book";
+import { firstLine } from "@servenup/books-shared/src/utils/photo-book-caption-titles";
+import {
+  generatedKind,
+  isGeneratedPage,
+} from "@servenup/books-shared/src/utils/photo-book-generated";
+import { layoutName } from "@servenup/books-shared/src/utils/photo-book-layouts";
+import { unitsInBook } from "@servenup/books-shared/src/utils/photo-book-order";
 import { SectionTitle } from "@servenup/client-pipeline/src/components/section-title";
 import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
 import { photoName } from "@servenup/client-pipeline/src/utils/social-schedule";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
-import { pageName } from "@servenup/shared/components/photo-book/page-parts";
 import { plainCaption } from "@servenup/shared/utils/caption-styles";
-import { type BookSlot, type PhotoBook, isOtherPage } from "@servenup/shared/utils/photo-book";
-import { firstLine } from "@servenup/shared/utils/photo-book-caption-titles";
-import { generatedKind, isGeneratedPage } from "@servenup/shared/utils/photo-book-generated";
-import { layoutName } from "@servenup/shared/utils/photo-book-layouts";
-import { unitsInBook } from "@servenup/shared/utils/photo-book-order";
 import { count } from "@servenup/shared/utils/words";
 
 /**

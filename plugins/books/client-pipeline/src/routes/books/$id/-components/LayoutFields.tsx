@@ -1,7 +1,11 @@
 import type { ReactNode } from "react";
 import { RatioFields } from "#routes/books/$id/-components/RatioFields";
+import {
+  type LayoutLook,
+  textBeside,
+  titlePlace,
+} from "@servenup/books-shared/src/utils/photo-book-layouts";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
-import { type LayoutLook, textBeside, titlePlace } from "@servenup/shared/utils/photo-book-layouts";
 
 /** One setting's name over its control. */
 function Field({ label, children }: { label: string; children: ReactNode }) {

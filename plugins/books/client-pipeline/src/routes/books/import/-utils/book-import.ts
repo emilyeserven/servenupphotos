@@ -1,11 +1,11 @@
 import { type CatalogPhoto, catalogName } from "#routes/books/import/-utils/book-import-prompt";
-import { nameFinder, readPastedObject } from "@servenup/client-pipeline/src/utils/pasted-json";
 import {
   type BookPage,
   LAYOUTS,
   type PageLayout,
   type PhotoBook,
-} from "@servenup/shared/utils/photo-book";
+} from "@servenup/books-shared/src/utils/photo-book";
+import { nameFinder, readPastedObject } from "@servenup/client-pipeline/src/utils/pasted-json";
 import { isObject, textOf } from "@servenup/shared/utils/values";
 
 /** One photo place of an imported page: the website photo matched to it, or a note on the one that isn't. */

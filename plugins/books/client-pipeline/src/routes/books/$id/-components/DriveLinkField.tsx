@@ -1,10 +1,10 @@
 import { ExternalLinkIcon } from "lucide-react";
 import { useState } from "react";
 import { driveLinkProblem, withDriveLink } from "#routes/books/$id/-utils/photo-book-drive";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
 import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import { Input } from "@servenup/client-pipeline/src/components/ui/input";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
 
 /**
  * **Google Drive link** on a book's Info tab: where the finished book downloads from, such as its

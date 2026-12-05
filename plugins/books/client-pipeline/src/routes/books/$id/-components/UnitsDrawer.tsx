@@ -12,14 +12,14 @@ import type { PageLook } from "#routes/books/$id/-utils/page-actions";
 import { unitName } from "#routes/books/$id/-utils/page-types";
 import type { LayoutOption } from "#routes/books/$id/-utils/photo-book-layout-filter";
 import { BOOK_UNIT_DRAG_TYPE, dragUnit } from "#routes/books/$id/-utils/unit-drag";
+import { isOtherPage } from "@servenup/books-shared/src/utils/photo-book";
+import type { GeneratedKind } from "@servenup/books-shared/src/utils/photo-book-generated";
+import type { BookUnit } from "@servenup/books-shared/src/utils/photo-book-order";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import { Input } from "@servenup/client-pipeline/src/components/ui/input";
 import { useDropTarget } from "@servenup/client-pipeline/src/hooks/use-drop-target";
 import { cn } from "@servenup/client-pipeline/src/utils/utils";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
-import { isOtherPage } from "@servenup/shared/utils/photo-book";
-import type { GeneratedKind } from "@servenup/shared/utils/photo-book-generated";
-import type { BookUnit } from "@servenup/shared/utils/photo-book-order";
 import { count } from "@servenup/shared/utils/words";
 
 interface UnitsDrawerProps {

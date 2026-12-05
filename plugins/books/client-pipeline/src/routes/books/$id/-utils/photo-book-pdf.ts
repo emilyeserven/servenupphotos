@@ -4,7 +4,7 @@ import {
   DEFAULT_SIZE,
   type PageSide,
   type PhotoBook,
-} from "@servenup/shared/utils/photo-book";
+} from "@servenup/books-shared/src/utils/photo-book";
 import { count } from "@servenup/shared/utils/words";
 
 /** The ID of the element **Save as PDF** draws the book's pages in. */

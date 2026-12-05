@@ -16,11 +16,6 @@ import { usePickerLayouts } from "#routes/books/$id/-hooks/use-picker-layouts";
 import { type PageLook, pageActions } from "#routes/books/$id/-utils/page-actions";
 import { unitName } from "#routes/books/$id/-utils/page-types";
 import { isHidden, markAlternates } from "#routes/books/$id/-utils/photo-book-alternates";
-import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
-import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
-import { cn } from "@servenup/client-pipeline/src/utils/utils";
-import { ScrollButton } from "@servenup/shared/components/back-to-top-button";
-import { EmptyNote } from "@servenup/shared/components/empty-note";
 import {
   type PhotoBook,
   firstEmptySlot,
@@ -32,7 +27,7 @@ import {
   type PageLayout,
   renamePage,
   setLayout,
-} from "@servenup/shared/utils/photo-book";
+} from "@servenup/books-shared/src/utils/photo-book";
 import {
   type BookUnit,
   addPage,
@@ -50,7 +45,12 @@ import {
   removePage,
   repeatedPhotos,
   setLinkNext,
-} from "@servenup/shared/utils/photo-book-order";
+} from "@servenup/books-shared/src/utils/photo-book-order";
+import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
+import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
+import { cn } from "@servenup/client-pipeline/src/utils/utils";
+import { ScrollButton } from "@servenup/shared/components/back-to-top-button";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 /** What the photo drawer says it is for, beside the pages. */
 const DRAWER_HELP =

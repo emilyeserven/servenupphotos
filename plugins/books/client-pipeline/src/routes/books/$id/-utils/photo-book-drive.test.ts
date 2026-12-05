@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { driveLinkProblem, withDriveLink } from "#routes/books/$id/-utils/photo-book-drive";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
 
 const book = {
   id: "korea-2026",

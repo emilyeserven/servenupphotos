@@ -12,14 +12,14 @@ import {
   pickAlternate,
   showAlternates,
 } from "#routes/books/$id/-utils/photo-book-alternates";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
 import {
   addPage,
   addToBook,
   bookOrder,
   bookUnits,
   setLinkNext,
-} from "@servenup/shared/utils/photo-book-order";
+} from "@servenup/books-shared/src/utils/photo-book-order";
 
 /** A book with four full pages, page-1 and page-2 in it. */
 const book = (): PhotoBook => {

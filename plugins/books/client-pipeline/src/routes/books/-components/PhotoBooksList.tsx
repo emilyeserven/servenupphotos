@@ -3,6 +3,8 @@ import { DownloadIcon, ImportIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { NewBookForm } from "#components/BookSettings";
 import { photoBooks } from "#queries/photo-books";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
+import { bookPages, photosInBook } from "@servenup/books-shared/src/utils/photo-book-order";
 import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import {
@@ -16,8 +18,6 @@ import { useCombinedData } from "@servenup/client-pipeline/src/stores/combined-d
 import { bookAlbums } from "@servenup/client-pipeline/src/utils/book-album-photos";
 import type { BookAlbum } from "@servenup/client-pipeline/src/utils/photo-book-album";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
-import { bookPages, photosInBook } from "@servenup/shared/utils/photo-book-order";
 import { count } from "@servenup/shared/utils/words";
 
 /**

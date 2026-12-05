@@ -5,7 +5,7 @@ import {
   overflowingCaptions,
   pastEdges,
 } from "#routes/books/$id/-utils/caption-overflow";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
 
 const fits = { scrollWidth: 100, scrollHeight: 50, clientWidth: 100, clientHeight: 50 };
 

@@ -1,6 +1,10 @@
+import type { BlurbSizes, PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
+import {
+  DEFAULT_BLURB,
+  blurbOf,
+  setBlurb,
+} from "@servenup/books-shared/src/utils/photo-book-cover";
 import { Input } from "@servenup/client-pipeline/src/components/ui/input";
-import type { BlurbSizes, PhotoBook } from "@servenup/shared/utils/photo-book";
-import { DEFAULT_BLURB, blurbOf, setBlurb } from "@servenup/shared/utils/photo-book-cover";
 
 /** Each of Blurb's sizes, in the order the fields show them, with its label. */
 const FIELDS: [keyof BlurbSizes, string][] = [

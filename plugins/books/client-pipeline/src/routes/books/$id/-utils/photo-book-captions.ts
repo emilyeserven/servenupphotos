@@ -1,4 +1,4 @@
-import type { BookSlot, PhotoBook } from "@servenup/shared/utils/photo-book";
+import type { BookSlot, PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
 
 /** Whether a place's caption was typed over, with a photo whose template caption could replace it. */
 function typedOver(slot: BookSlot): boolean {

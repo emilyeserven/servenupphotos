@@ -1,5 +1,5 @@
-import type { PageBudget, PhotoBook } from "@servenup/shared/utils/photo-book";
-import { printedPages, unitsInBook } from "@servenup/shared/utils/photo-book-order";
+import type { PageBudget, PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
+import { printedPages, unitsInBook } from "@servenup/books-shared/src/utils/photo-book-order";
 
 /** The most pages a book can have, which a page budget can't go past (the backend's limit too). */
 export const MAX_BUDGET_PAGES = 500;

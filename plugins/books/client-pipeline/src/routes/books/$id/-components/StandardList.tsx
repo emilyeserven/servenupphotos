@@ -9,6 +9,12 @@ import {
   saveAsStandard,
   setHiddenEverywhere,
 } from "#routes/books/$id/-utils/photo-book-standard";
+import type {
+  BuiltInLayout,
+  CustomLayout,
+  PhotoBook,
+} from "@servenup/books-shared/src/utils/photo-book";
+import { describeLook } from "@servenup/books-shared/src/utils/photo-book-layouts";
 import { SaveState } from "@servenup/client-pipeline/src/components/save-state";
 import { SectionTitle } from "@servenup/client-pipeline/src/components/section-title";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
@@ -16,8 +22,6 @@ import { useDelayedDraft } from "@servenup/client-pipeline/src/hooks/use-delayed
 import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
 import { askFirst } from "@servenup/client-pipeline/src/stores/confirm";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
-import type { BuiltInLayout, CustomLayout, PhotoBook } from "@servenup/shared/utils/photo-book";
-import { describeLook } from "@servenup/shared/utils/photo-book-layouts";
 
 /** What the Layouts tab selects a standard layout by, so it isn't mixed up with the book's own. */
 const STANDARD_PREFIX = "standard:";

@@ -1,9 +1,12 @@
 import { BookNameRow } from "#routes/books/$id/-components/BookNameRow";
 import { useBookNames } from "#routes/books/$id/-utils/book-names";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
+import {
+  cameraNameNote,
+  withCameraName,
+} from "@servenup/books-shared/src/utils/photo-book-cameras";
 import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
-import { cameraNameNote, withCameraName } from "@servenup/shared/utils/photo-book-cameras";
 
 /**
  * **Camera names** on a book's Info tab: each camera of the photos on its pages, with what the

@@ -4,7 +4,7 @@ import {
   type LayoutOption,
   unitsInLayout,
 } from "#routes/books/$id/-utils/photo-book-layout-filter";
-import { type BookUnit, unitsTagged } from "@servenup/shared/utils/photo-book-order";
+import { type BookUnit, unitsTagged } from "@servenup/books-shared/src/utils/photo-book-order";
 
 /** What the drawer's filters are set to, and setting them. */
 interface DrawerFilterState {

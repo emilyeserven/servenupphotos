@@ -1,7 +1,7 @@
 import { useState } from "react";
+import type { CustomLayout } from "@servenup/books-shared/src/utils/photo-book";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import { Input } from "@servenup/client-pipeline/src/components/ui/input";
-import type { CustomLayout } from "@servenup/shared/utils/photo-book";
 
 /** A photo ratio, width to height. */
 type Ratio = NonNullable<CustomLayout["ratio"]>;

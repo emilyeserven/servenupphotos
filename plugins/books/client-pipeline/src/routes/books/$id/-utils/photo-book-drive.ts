@@ -1,4 +1,4 @@
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
 
 /** The addresses a Google Drive link can be on, as the backend allows them. */
 const DRIVE_HOSTS = new Set([

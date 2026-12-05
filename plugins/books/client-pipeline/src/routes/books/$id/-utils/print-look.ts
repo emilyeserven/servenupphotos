@@ -1,7 +1,7 @@
 import type { PageLook } from "#routes/books/$id/-utils/page-actions";
-import { type PhotoBook, pageAspect } from "@servenup/shared/utils/photo-book";
-import { blurbOf } from "@servenup/shared/utils/photo-book-cover";
-import { pageWidthInches } from "@servenup/shared/utils/photo-book-dpi";
+import { type PhotoBook, pageAspect } from "@servenup/books-shared/src/utils/photo-book";
+import { blurbOf } from "@servenup/books-shared/src/utils/photo-book-cover";
+import { pageWidthInches } from "@servenup/books-shared/src/utils/photo-book-dpi";
 
 /**
  * The look pages have in **PDF for Blurb**: Blurb's page size, in inches, with the layouts' print

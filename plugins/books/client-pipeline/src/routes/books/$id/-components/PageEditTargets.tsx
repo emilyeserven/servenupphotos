@@ -1,10 +1,10 @@
 import { PencilIcon } from "lucide-react";
 import { isEditablePage } from "#routes/books/$id/-utils/photo-book-page-editor";
+import { pageName } from "@servenup/books-shared/src/utils/page-parts";
+import type { BookPage } from "@servenup/books-shared/src/utils/photo-book";
+import { isGeneratedPage } from "@servenup/books-shared/src/utils/photo-book-generated";
+import { savedPageId } from "@servenup/books-shared/src/utils/photo-book-generated-pages";
 import { cn } from "@servenup/client-pipeline/src/utils/utils";
-import { pageName } from "@servenup/shared/components/photo-book/page-parts";
-import type { BookPage } from "@servenup/shared/utils/photo-book";
-import { isGeneratedPage } from "@servenup/shared/utils/photo-book-generated";
-import { savedPageId } from "@servenup/shared/utils/photo-book-generated-pages";
 
 /** What the button on an editable page says: "Edit text", or "Edit index" on a generated page. */
 function editLabel(page: BookPage): string {

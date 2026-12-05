@@ -1,11 +1,11 @@
-import { Input } from "@servenup/client-pipeline/src/components/ui/input";
 import {
   type BookSize,
   DEFAULT_SIZE,
   type PhotoBook,
   SIZE_UNITS,
   pageAspect,
-} from "@servenup/shared/utils/photo-book";
+} from "@servenup/books-shared/src/utils/photo-book";
+import { Input } from "@servenup/client-pipeline/src/components/ui/input";
 
 const SELECT =
   "border-input dark:bg-input/30 h-9 min-w-0 rounded-md border bg-transparent px-2 text-sm shadow-xs";

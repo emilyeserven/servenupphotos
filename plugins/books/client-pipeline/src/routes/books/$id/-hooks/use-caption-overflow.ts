@@ -5,7 +5,7 @@ import {
   pastEdges,
 } from "#routes/books/$id/-utils/caption-overflow";
 import { useCaptionOverflowStore } from "#stores/caption-overflow";
-import { PAGE_SHEET_ATTRIBUTE } from "@servenup/shared/components/photo-book/page-sheet";
+import { PAGE_SHEET_ATTRIBUTE } from "@servenup/books-shared/src/components/PageSheet";
 
 /** The edges of the page sheet's printed area, inside its padding; none outside a sheet. */
 function printedArea(element: HTMLElement): { top: number; right: number; bottom: number } | null {

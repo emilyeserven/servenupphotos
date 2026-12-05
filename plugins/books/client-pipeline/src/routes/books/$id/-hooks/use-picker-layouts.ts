@@ -1,7 +1,10 @@
 import { standardLayoutsFile } from "#queries/standard-layouts";
+import type { PageLayout, PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
+import {
+  type LayoutChoice,
+  layoutChoices,
+} from "@servenup/books-shared/src/utils/photo-book-layouts";
 import { useCombinedData } from "@servenup/client-pipeline/src/stores/combined-data";
-import type { PageLayout, PhotoBook } from "@servenup/shared/utils/photo-book";
-import { type LayoutChoice, layoutChoices } from "@servenup/shared/utils/photo-book-layouts";
 
 /**
  * The layouts a page's picker in book offers (see layoutChoices), leaving out the built-in ones

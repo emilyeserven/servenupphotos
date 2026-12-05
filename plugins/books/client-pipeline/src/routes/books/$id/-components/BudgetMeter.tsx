@@ -5,8 +5,8 @@ import {
   budgetMeterParts,
   budgetStatus,
 } from "#routes/books/$id/-utils/photo-book-budget";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
 import { cn } from "@servenup/client-pipeline/src/utils/utils";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
 import { count } from "@servenup/shared/utils/words";
 
 /** The bar's fill for each state: under the target, at or past it, past the max. */

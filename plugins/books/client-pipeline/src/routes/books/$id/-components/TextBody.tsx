@@ -2,20 +2,20 @@ import { MinusIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
 import Markdown from "react-markdown";
 import type { PageActions } from "#routes/books/$id/-utils/page-types";
-import { cn } from "@servenup/client-pipeline/src/utils/utils";
-import type { PageParts } from "@servenup/shared/components/photo-book/page-parts";
 import {
   MARKDOWN_PLUGINS,
   TEXT_CLASSES,
   TextLayout,
-} from "@servenup/shared/components/photo-book/text-layout";
-import { type BookPage, TEXT_PAGE_PHOTOS } from "@servenup/shared/utils/photo-book";
+} from "@servenup/books-shared/src/components/TextLayout";
+import type { PageParts } from "@servenup/books-shared/src/utils/page-parts";
+import { type BookPage, TEXT_PAGE_PHOTOS } from "@servenup/books-shared/src/utils/photo-book";
 import {
   TEXT_PAGE_COLUMNS,
   type TextPlace,
   textColumns,
   textPlace,
-} from "@servenup/shared/utils/photo-book-text";
+} from "@servenup/books-shared/src/utils/photo-book-text";
+import { cn } from "@servenup/client-pipeline/src/utils/utils";
 
 /**
  * A text page's text: its Markdown drawn in its columns, the text reflowing from one column to the

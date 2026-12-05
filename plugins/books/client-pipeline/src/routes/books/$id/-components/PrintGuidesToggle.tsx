@@ -1,8 +1,8 @@
 import type { PageGuides } from "#routes/books/$id/-utils/photo-book-guides";
 import { printGuides } from "#stores/photo-book-guides";
 import { printPreview } from "#stores/photo-book-print-preview";
+import type { PageSide } from "@servenup/books-shared/src/utils/photo-book";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
-import type { PageSide } from "@servenup/shared/utils/photo-book";
 
 /**
  * **Show bleed and safe boundary**, on the Book and Layouts tabs: draws Blurb's bleed and safe

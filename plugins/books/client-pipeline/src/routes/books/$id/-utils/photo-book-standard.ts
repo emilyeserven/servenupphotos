@@ -1,4 +1,8 @@
-import type { BuiltInLayout, CustomLayout, PhotoBook } from "@servenup/shared/utils/photo-book";
+import type {
+  BuiltInLayout,
+  CustomLayout,
+  PhotoBook,
+} from "@servenup/books-shared/src/utils/photo-book";
 import { count } from "@servenup/shared/utils/words";
 
 /**

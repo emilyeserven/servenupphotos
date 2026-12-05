@@ -6,13 +6,13 @@ import {
   budgetText,
   readBudget,
 } from "#routes/books/$id/-utils/photo-book-budget";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
 import {
   addOtherPage,
   addPage,
   addToBook,
   setLinkNext,
-} from "@servenup/shared/utils/photo-book-order";
+} from "@servenup/books-shared/src/utils/photo-book-order";
 
 /**
  * A book with a spread and a page in it, a page out of it, and an other page in it: 6 printed

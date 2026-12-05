@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import { usePhotoFields } from "#routes/books/$id/-utils/book-captions";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
+import { nameCounts } from "@servenup/books-shared/src/utils/photo-book-lenses";
 import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
-import { nameCounts } from "@servenup/shared/utils/photo-book-lenses";
 
 /**
  * The lens or camera of each photo on the book's pages, as its caption names it before the book

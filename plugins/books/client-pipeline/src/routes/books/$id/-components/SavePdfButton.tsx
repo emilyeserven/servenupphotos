@@ -24,19 +24,23 @@ import {
 } from "#routes/books/$id/-utils/photo-book-pdf-fonts";
 import { pdfLook } from "#routes/books/$id/-utils/print-look";
 import { PrintingContext } from "#routes/books/$id/-utils/printing";
-import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
-import { Button } from "@servenup/client-pipeline/src/components/ui/button";
-import { Spinner } from "@servenup/client-pipeline/src/components/ui/spinner";
-import { downloadBlob } from "@servenup/client-pipeline/src/utils/download-blob";
-import { FrontCoverPage } from "@servenup/shared/components/photo-book/book-cover";
-import type { BookPage as Page, PageSide, PhotoBook } from "@servenup/shared/utils/photo-book";
-import { coverOf } from "@servenup/shared/utils/photo-book-cover";
-import { pageWidthInches } from "@servenup/shared/utils/photo-book-dpi";
+import { FrontCoverPage } from "@servenup/books-shared/src/components/CoverSheet";
+import type {
+  BookPage as Page,
+  PageSide,
+  PhotoBook,
+} from "@servenup/books-shared/src/utils/photo-book";
+import { coverOf } from "@servenup/books-shared/src/utils/photo-book-cover";
+import { pageWidthInches } from "@servenup/books-shared/src/utils/photo-book-dpi";
 import {
   type BookUnit,
   isPlaceholder,
   printedPages,
-} from "@servenup/shared/utils/photo-book-order";
+} from "@servenup/books-shared/src/utils/photo-book-order";
+import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import { Spinner } from "@servenup/client-pipeline/src/components/ui/spinner";
+import { downloadBlob } from "@servenup/client-pipeline/src/utils/download-blob";
 
 /** No photo is marked as on another page in the PDF or a spread's image. */
 const NOT_REPEATED = new Map<string, number[]>();

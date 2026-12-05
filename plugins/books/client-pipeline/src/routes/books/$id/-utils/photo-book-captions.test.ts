@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { refreshCaptions, typedCaptionCount } from "#routes/books/$id/-utils/photo-book-captions";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
 
 /** A book with a typed caption, a template one, and a typed one on an empty place. */
 const book: PhotoBook = {

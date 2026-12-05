@@ -1,6 +1,6 @@
-import type { PageLayout, PhotoBook } from "@servenup/shared/utils/photo-book";
-import { everyLayoutChoice } from "@servenup/shared/utils/photo-book-layouts";
-import type { BookUnit } from "@servenup/shared/utils/photo-book-order";
+import type { PageLayout, PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
+import { everyLayoutChoice } from "@servenup/books-shared/src/utils/photo-book-layouts";
+import type { BookUnit } from "@servenup/books-shared/src/utils/photo-book-order";
 
 /** A layout to filter pages by: its ID and what it's called. */
 export interface LayoutOption {

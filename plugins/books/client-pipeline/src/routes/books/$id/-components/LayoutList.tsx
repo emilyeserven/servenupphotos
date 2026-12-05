@@ -2,16 +2,20 @@ import { CopyPlusIcon, EyeIcon, EyeOffIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { LayoutGlyph } from "#components/LayoutGlyph";
 import { layoutRowNote } from "#routes/books/$id/-utils/photo-book-standard";
-import { SectionTitle } from "@servenup/client-pipeline/src/components/section-title";
-import { Button } from "@servenup/client-pipeline/src/components/ui/button";
-import { cn } from "@servenup/client-pipeline/src/utils/utils";
-import { EmptyNote } from "@servenup/shared/components/empty-note";
-import type { BuiltInLayout, PageLayout, PhotoBook } from "@servenup/shared/utils/photo-book";
+import type {
+  BuiltInLayout,
+  PageLayout,
+  PhotoBook,
+} from "@servenup/books-shared/src/utils/photo-book";
 import {
   type LayoutChoice,
   everyLayoutChoice,
   pagesUsing,
-} from "@servenup/shared/utils/photo-book-layouts";
+} from "@servenup/books-shared/src/utils/photo-book-layouts";
+import { SectionTitle } from "@servenup/client-pipeline/src/components/section-title";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import { cn } from "@servenup/client-pipeline/src/utils/utils";
+import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 interface LayoutListProps {
   book: PhotoBook;

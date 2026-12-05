@@ -65,6 +65,7 @@
     "test": "node --import ../../../scripts/test-aliases-register.mjs --test --test-reporter=dot src/utils/*.test.ts \"src/routes/**/-utils/*.test.ts\""
   },
   "dependencies": {
+    "@servenup/books-shared": "workspace:*",
     "@servenup/client-pipeline": "workspace:*",
     "@servenup/shared": "workspace:*",
     "@tanstack/react-query": "catalog:",

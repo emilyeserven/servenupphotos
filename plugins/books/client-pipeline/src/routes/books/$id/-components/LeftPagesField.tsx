@@ -1,5 +1,5 @@
 import { Choices } from "#routes/books/$id/-components/LayoutFields";
-import type { CustomLayout, PageSide } from "@servenup/shared/utils/photo-book";
+import type { CustomLayout, PageSide } from "@servenup/books-shared/src/utils/photo-book";
 
 /** How a layout draws left-hand pages, by name, in the order the Layouts tab offers them. */
 const LEFT_PAGES: [NonNullable<CustomLayout["leftPages"]>, string][] = [

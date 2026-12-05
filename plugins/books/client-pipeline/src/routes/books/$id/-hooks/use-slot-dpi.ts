@@ -1,4 +1,6 @@
 import { type RefObject, useEffect, useState } from "react";
+import { PAGE_SHEET_ATTRIBUTE } from "@servenup/books-shared/src/components/PageSheet";
+import { printDpi } from "@servenup/books-shared/src/utils/photo-book-dpi";
 import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
 import { useChangedPhotoFiles } from "@servenup/client-pipeline/src/stores/combined-data";
 import {
@@ -6,8 +8,7 @@ import {
   usePrintResolutionStore,
 } from "@servenup/client-pipeline/src/stores/print-resolution";
 import { currentData } from "@servenup/client-pipeline/src/utils/social-schedule";
-import { PAGE_SHEET_ATTRIBUTE } from "@servenup/shared/components/photo-book/page-sheet";
-import { photoPixels, printDpi } from "@servenup/shared/utils/photo-book-dpi";
+import { photoPixels } from "@servenup/shared/utils/print-dpi";
 
 /** The width of the page sheet that holds element, kept up to date as it resizes. */
 function useSheetWidth(element: RefObject<HTMLElement | null>): number {

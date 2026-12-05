@@ -1,9 +1,9 @@
 import { LayoutGlyph } from "#components/LayoutGlyph";
 import type { ImportedPage, ImportedSlot } from "#routes/books/import/-utils/book-import";
+import { LAYOUTS } from "@servenup/books-shared/src/utils/photo-book";
 import { PickedThumbnail } from "@servenup/client-pipeline/src/components/bulk-tagging/picked-photos";
 import { SectionTitle } from "@servenup/client-pipeline/src/components/section-title";
 import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
-import { LAYOUTS } from "@servenup/shared/utils/photo-book";
 
 interface ImportedPagesProps {
   pages: ImportedPage[];

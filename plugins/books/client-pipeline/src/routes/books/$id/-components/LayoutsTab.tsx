@@ -20,12 +20,6 @@ import { UnitSheets } from "#routes/books/$id/-components/UnitSheets";
 import type { PageLook } from "#routes/books/$id/-utils/page-actions";
 import { frameFits, photoAspect, pickForFrames } from "#routes/books/$id/-utils/photo-book-preview";
 import { type StandardLayouts, addStandard } from "#routes/books/$id/-utils/photo-book-standard";
-import { Button } from "@servenup/client-pipeline/src/components/ui/button";
-import { Input } from "@servenup/client-pipeline/src/components/ui/input";
-import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
-import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
-import { askFirst } from "@servenup/client-pipeline/src/stores/confirm";
-import { useAlbumPhotos } from "@servenup/client-pipeline/src/utils/book-album-photos";
 import {
   type BookPage,
   type BuiltInLayout,
@@ -33,7 +27,7 @@ import {
   type PageLayout,
   type PageSide,
   type PhotoBook,
-} from "@servenup/shared/utils/photo-book";
+} from "@servenup/books-shared/src/utils/photo-book";
 import {
   addLayout,
   changeLayout,
@@ -45,7 +39,13 @@ import {
   setHidden,
   setLeftPages,
   sideLook,
-} from "@servenup/shared/utils/photo-book-layouts";
+} from "@servenup/books-shared/src/utils/photo-book-layouts";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import { Input } from "@servenup/client-pipeline/src/components/ui/input";
+import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
+import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
+import { askFirst } from "@servenup/client-pipeline/src/stores/confirm";
+import { useAlbumPhotos } from "@servenup/client-pipeline/src/utils/book-album-photos";
 import { count } from "@servenup/shared/utils/words";
 
 interface LayoutsTabProps {

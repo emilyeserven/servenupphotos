@@ -1,6 +1,9 @@
 import { BookCheckField } from "#routes/books/$id/-components/BookCheckField";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
-import { isOnPortfolio, setOnPortfolio } from "@servenup/shared/utils/photo-book-portfolio";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
+import {
+  isOnPortfolio,
+  setOnPortfolio,
+} from "@servenup/books-shared/src/utils/photo-book-portfolio";
 
 /**
  * **Portfolio** on a book's Info tab: **Show on portfolio**, which puts the book on the portfolio's

@@ -8,17 +8,17 @@ import { SpreadSheets, drawnSheet } from "#routes/books/$id/-components/SaveSpre
 import type { PageLook } from "#routes/books/$id/-utils/page-actions";
 import { pdfProgressText } from "#routes/books/$id/-utils/photo-book-pdf";
 import { SPREAD_ROOT_ID, spreadImageName } from "#routes/books/$id/-utils/photo-book-spread-image";
-import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
-import { Button } from "@servenup/client-pipeline/src/components/ui/button";
-import { Spinner } from "@servenup/client-pipeline/src/components/ui/spinner";
-import { downloadBlob } from "@servenup/client-pipeline/src/utils/download-blob";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
 import {
   type BookUnit,
   type BookView,
   bookViews,
   printedPages,
-} from "@servenup/shared/utils/photo-book-order";
+} from "@servenup/books-shared/src/utils/photo-book-order";
+import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import { Spinner } from "@servenup/client-pipeline/src/components/ui/spinner";
+import { downloadBlob } from "@servenup/client-pipeline/src/utils/download-blob";
 
 interface SpreadImagesProps {
   book: PhotoBook;

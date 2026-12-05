@@ -5,10 +5,10 @@ import { InBookBadge } from "#routes/books/$id/-components/PageControls";
 import { UnitSheets } from "#routes/books/$id/-components/UnitSheets";
 import type { PageLook } from "#routes/books/$id/-utils/page-actions";
 import { unitName } from "#routes/books/$id/-utils/page-types";
+import type { BookUnit } from "@servenup/books-shared/src/utils/photo-book-order";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import { useDropTarget } from "@servenup/client-pipeline/src/hooks/use-drop-target";
 import { cn } from "@servenup/client-pipeline/src/utils/utils";
-import type { BookUnit } from "@servenup/shared/utils/photo-book-order";
 
 /** A photo page or spread dragged in the Photo Pages grid, as its unit's ID. */
 const PHOTO_UNIT_DRAG_TYPE = "application/x-photo-book-photo-unit";

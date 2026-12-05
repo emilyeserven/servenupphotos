@@ -1,12 +1,15 @@
 import { useMemo } from "react";
 import { usePhotoFields } from "#routes/books/$id/-utils/book-captions";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
+import type { GeneratedPage } from "@servenup/books-shared/src/utils/photo-book-generated";
+import { bookSlots } from "@servenup/books-shared/src/utils/photo-book-order";
+import {
+  type IndexEntry,
+  placesIndex,
+} from "@servenup/books-shared/src/utils/photo-book-places-index";
 import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
 import { useCombinedData } from "@servenup/client-pipeline/src/stores/combined-data";
 import { captionLists } from "@servenup/shared/utils/caption-template";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
-import type { GeneratedPage } from "@servenup/shared/utils/photo-book-generated";
-import { bookSlots } from "@servenup/shared/utils/photo-book-order";
-import { type IndexEntry, placesIndex } from "@servenup/shared/utils/photo-book-places-index";
 
 /**
  * The Places Index a generated page shows, from the photos on the pages in the book, in its order,

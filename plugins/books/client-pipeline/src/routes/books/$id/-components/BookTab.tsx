@@ -24,14 +24,16 @@ import {
 import { unitLayouts } from "#routes/books/$id/-utils/photo-book-layout-filter";
 import { sidePanelShows } from "#routes/books/$id/-utils/photo-book-page-editor";
 import { usePreviewKeys, usePreviewMode } from "#routes/books/$id/-utils/preview-mode";
-import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
-import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
-import { type PageLayout, type PhotoBook, placePhoto } from "@servenup/shared/utils/photo-book";
+import {
+  type PageLayout,
+  type PhotoBook,
+  placePhoto,
+} from "@servenup/books-shared/src/utils/photo-book";
 import {
   addGeneratedPage,
   changeGenerated,
   setGeneratedTitle,
-} from "@servenup/shared/utils/photo-book-generated";
+} from "@servenup/books-shared/src/utils/photo-book-generated";
 import {
   type BookUnit,
   addOtherPage,
@@ -47,7 +49,9 @@ import {
   takeOutOfBook,
   unitsInBook,
   viewOf,
-} from "@servenup/shared/utils/photo-book-order";
+} from "@servenup/books-shared/src/utils/photo-book-order";
+import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
+import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
 
 /**
  * What the preview shows and where it is: the book as it opens, two facing pages at a time; the

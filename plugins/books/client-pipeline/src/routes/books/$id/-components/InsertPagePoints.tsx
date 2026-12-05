@@ -1,9 +1,9 @@
 import { PlusIcon } from "lucide-react";
 import { AddPageButton } from "#routes/books/$id/-components/AddPageButton";
 import type { InsertPoint } from "#routes/books/$id/-utils/photo-book-edit";
+import type { PageLayout } from "@servenup/books-shared/src/utils/photo-book";
+import type { LayoutChoice } from "@servenup/books-shared/src/utils/photo-book-layouts";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
-import type { PageLayout } from "@servenup/shared/utils/photo-book";
-import type { LayoutChoice } from "@servenup/shared/utils/photo-book-layouts";
 
 /** What Edit mode needs to insert pages on the preview. */
 export interface PageInserting {

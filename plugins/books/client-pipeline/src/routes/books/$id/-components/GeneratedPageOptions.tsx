@@ -1,5 +1,26 @@
 import { MinusIcon, PlusIcon, Settings2Icon } from "lucide-react";
 import type { PageLook } from "#routes/books/$id/-utils/page-actions";
+import type { BookPage } from "@servenup/books-shared/src/utils/photo-book";
+import {
+  ENTRY_SIZES,
+  entrySize,
+  withEntrySize,
+} from "@servenup/books-shared/src/utils/photo-book-entry-sizes";
+import {
+  GENERATED_COLUMNS,
+  TEXT_SIZES,
+  type GeneratedPage,
+  type IndexDepth,
+  type NameStyle,
+  generatedTextSize,
+  isGeneratedPage,
+} from "@servenup/books-shared/src/utils/photo-book-generated";
+import { MAX_GENERATED_PAGES } from "@servenup/books-shared/src/utils/photo-book-generated-pages";
+import { toggledHidden } from "@servenup/books-shared/src/utils/photo-book-hidden";
+import {
+  type IndexEntry,
+  entryCount,
+} from "@servenup/books-shared/src/utils/photo-book-places-index";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import { Input } from "@servenup/client-pipeline/src/components/ui/input";
 import {
@@ -9,24 +30,6 @@ import {
 } from "@servenup/client-pipeline/src/components/ui/popover";
 import { cn } from "@servenup/client-pipeline/src/utils/utils";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
-import type { BookPage } from "@servenup/shared/utils/photo-book";
-import {
-  ENTRY_SIZES,
-  entrySize,
-  withEntrySize,
-} from "@servenup/shared/utils/photo-book-entry-sizes";
-import {
-  GENERATED_COLUMNS,
-  TEXT_SIZES,
-  type GeneratedPage,
-  type IndexDepth,
-  type NameStyle,
-  generatedTextSize,
-  isGeneratedPage,
-} from "@servenup/shared/utils/photo-book-generated";
-import { MAX_GENERATED_PAGES } from "@servenup/shared/utils/photo-book-generated-pages";
-import { toggledHidden } from "@servenup/shared/utils/photo-book-hidden";
-import { type IndexEntry, entryCount } from "@servenup/shared/utils/photo-book-places-index";
 import { count } from "@servenup/shared/utils/words";
 
 /** What a generated page's options change: its options, and its heading. */

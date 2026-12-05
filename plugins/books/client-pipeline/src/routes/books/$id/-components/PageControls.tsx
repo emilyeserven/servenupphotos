@@ -1,11 +1,11 @@
 import { HeadingIcon, Link2Icon, Trash2Icon, Unlink2Icon } from "lucide-react";
 import type { ReactNode } from "react";
 import { LayoutGlyph } from "#components/LayoutGlyph";
+import { pageName } from "@servenup/books-shared/src/utils/page-parts";
+import type { BookPage, PageLayout } from "@servenup/books-shared/src/utils/photo-book";
+import type { LayoutChoice } from "@servenup/books-shared/src/utils/photo-book-layouts";
 import { MoveArrows } from "@servenup/client-pipeline/src/components/move-arrows";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
-import { pageName } from "@servenup/shared/components/photo-book/page-parts";
-import type { BookPage, PageLayout } from "@servenup/shared/utils/photo-book";
-import type { LayoutChoice } from "@servenup/shared/utils/photo-book-layouts";
 
 interface PageControlsProps {
   page: BookPage;

@@ -5,12 +5,12 @@ import {
   FROM_PAGE_DRAG_TYPE,
   fromPlace,
 } from "#routes/books/$id/-components/PhotoSlot";
+import { type PhotoBook, removePhoto } from "@servenup/books-shared/src/utils/photo-book";
+import { photosInBook } from "@servenup/books-shared/src/utils/photo-book-order";
 import { PhotoDrawerPanel } from "@servenup/client-pipeline/src/components/photo-drawer-panel";
 import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
 import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
 import { useAlbumPhotos } from "@servenup/client-pipeline/src/utils/book-album-photos";
-import { type PhotoBook, removePhoto } from "@servenup/shared/utils/photo-book";
-import { photosInBook } from "@servenup/shared/utils/photo-book-order";
 
 interface BookPhotoDrawerProps {
   book: PhotoBook;

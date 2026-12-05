@@ -16,12 +16,12 @@ import { SaveSpreadImageButton } from "#routes/books/$id/-components/SaveSpreadI
 import { UnitSheets, sheetsAspect } from "#routes/books/$id/-components/UnitSheets";
 import type { PageLook } from "#routes/books/$id/-utils/page-actions";
 import { viewPageRange } from "#routes/books/$id/-utils/photo-book-spread-image";
+import { pageName } from "@servenup/books-shared/src/utils/page-parts";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
+import { type BookView, isInsideCover } from "@servenup/books-shared/src/utils/photo-book-order";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import { cn } from "@servenup/client-pipeline/src/utils/utils";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
-import { pageName } from "@servenup/shared/components/photo-book/page-parts";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
-import { type BookView, isInsideCover } from "@servenup/shared/utils/photo-book-order";
 
 interface BookPreviewProps {
   views: BookView[];

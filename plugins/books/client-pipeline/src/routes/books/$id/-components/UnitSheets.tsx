@@ -1,9 +1,13 @@
 import { BookPage } from "#routes/books/$id/-components/BookPage";
 import { NO_ACTIONS, type PageLook, pageActions } from "#routes/books/$id/-utils/page-actions";
 import type { PageActions } from "#routes/books/$id/-utils/page-types";
+import type {
+  BookPage as Page,
+  PageSide,
+  PhotoBook,
+} from "@servenup/books-shared/src/utils/photo-book";
+import { isInsideCover, isPlaceholder } from "@servenup/books-shared/src/utils/photo-book-order";
 import { cn } from "@servenup/client-pipeline/src/utils/utils";
-import type { BookPage as Page, PageSide, PhotoBook } from "@servenup/shared/utils/photo-book";
-import { isInsideCover, isPlaceholder } from "@servenup/shared/utils/photo-book-order";
 
 /** No photo is marked as on another page in a preview. */
 const NOT_REPEATED = new Map<string, number[]>();

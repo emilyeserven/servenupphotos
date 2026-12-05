@@ -4,12 +4,12 @@ import type { PageLook } from "#routes/books/$id/-utils/page-actions";
 import { unitName } from "#routes/books/$id/-utils/page-types";
 import { isEditablePage } from "#routes/books/$id/-utils/photo-book-page-editor";
 import { BOOK_UNIT_DRAG_TYPE, dragUnit } from "#routes/books/$id/-utils/unit-drag";
+import type { BookUnit } from "@servenup/books-shared/src/utils/photo-book-order";
 import { MoveArrows } from "@servenup/client-pipeline/src/components/move-arrows";
 import { SectionTitle } from "@servenup/client-pipeline/src/components/section-title";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import { useDropTarget } from "@servenup/client-pipeline/src/hooks/use-drop-target";
 import { cn } from "@servenup/client-pipeline/src/utils/utils";
-import type { BookUnit } from "@servenup/shared/utils/photo-book-order";
 
 interface UsedPanelProps {
   /** The pages and spreads in the book, in its order. */

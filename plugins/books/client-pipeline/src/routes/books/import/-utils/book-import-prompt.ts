@@ -1,3 +1,4 @@
+import { LAYOUTS } from "@servenup/books-shared/src/utils/photo-book";
 import type {
   ContactSheet,
   ContactSheetPhoto,
@@ -5,7 +6,6 @@ import type {
 import { lookAtPhotos, tileNote } from "@servenup/client-pipeline/src/utils/contact-sheets";
 import { takenDay } from "@servenup/client-pipeline/src/utils/style-prompt";
 import { promptImageUrl } from "@servenup/client-pipeline/src/utils/tag-prompt";
-import { LAYOUTS } from "@servenup/shared/utils/photo-book";
 import { textOf } from "@servenup/shared/utils/values";
 
 /** A website photo the Import Book prompt lists: its file's path and its JSON. */

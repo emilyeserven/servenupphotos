@@ -2,9 +2,9 @@ import { TriangleAlertIcon } from "lucide-react";
 import { overflowingCaptions } from "#routes/books/$id/-utils/caption-overflow";
 import type { PageLook } from "#routes/books/$id/-utils/page-actions";
 import { useCaptionOverflowStore } from "#stores/caption-overflow";
+import { pageName } from "@servenup/books-shared/src/utils/page-parts";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
 import { photoName } from "@servenup/client-pipeline/src/utils/social-schedule";
-import { pageName } from "@servenup/shared/components/photo-book/page-parts";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
 import { count } from "@servenup/shared/utils/words";
 
 interface CaptionOverflowListProps {

@@ -10,11 +10,11 @@ import { PortfolioField } from "#routes/books/$id/-components/PortfolioField";
 import { RefreshCaptions } from "#routes/books/$id/-components/RefreshCaptions";
 import { SizeFields } from "#routes/books/$id/-components/SizeFields";
 import { TitlesField } from "#routes/books/$id/-components/TitlesField";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
 import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
 import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
 import { bookAlbums } from "@servenup/client-pipeline/src/utils/book-album-photos";
 import type { CaptionTemplate } from "@servenup/shared/utils/caption-place-form";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
 
 interface InfoTabProps {
   book: PhotoBook;

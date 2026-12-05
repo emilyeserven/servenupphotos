@@ -1,4 +1,17 @@
 import { useMemo } from "react";
+import type { BookSlot, PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
+import {
+  type LocationPart,
+  captionLineParts,
+  locationParts,
+} from "@servenup/books-shared/src/utils/photo-book-hidden";
+import {
+  type BookNames,
+  type TemplateCaption,
+  bookTemplate,
+  slotCaption,
+  templateCaption,
+} from "@servenup/books-shared/src/utils/photo-book-slot-caption";
 import { allOverrides } from "@servenup/client-pipeline/src/queries/cameras";
 import { captionTemplates } from "@servenup/client-pipeline/src/queries/captions";
 import { customLenses } from "@servenup/client-pipeline/src/queries/lenses";
@@ -13,19 +26,6 @@ import { currentData } from "@servenup/client-pipeline/src/utils/social-schedule
 import { defaultCaptionTemplate } from "@servenup/shared/utils/caption-place-form";
 import { type CaptionTemplate } from "@servenup/shared/utils/caption-place-form";
 import { captionLists } from "@servenup/shared/utils/caption-template";
-import type { BookSlot, PhotoBook } from "@servenup/shared/utils/photo-book";
-import {
-  type LocationPart,
-  captionLineParts,
-  locationParts,
-} from "@servenup/shared/utils/photo-book-hidden";
-import {
-  type BookNames,
-  type TemplateCaption,
-  bookTemplate,
-  slotCaption,
-  templateCaption,
-} from "@servenup/shared/utils/photo-book-slot-caption";
 
 /**
  * The caption templates, and the one the book's captions are filled in with: the book's own, or

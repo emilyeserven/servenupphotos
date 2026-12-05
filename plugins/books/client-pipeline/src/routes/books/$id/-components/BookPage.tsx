@@ -1,9 +1,9 @@
 import { PageBody } from "#routes/books/$id/-components/PageBody";
 import { PageGuidesOverlay } from "#routes/books/$id/-components/PrintGuidesToggle";
 import { type BookPageProps } from "#routes/books/$id/-utils/page-types";
+import { PageSheet } from "@servenup/books-shared/src/components/PageSheet";
+import { pageName } from "@servenup/books-shared/src/utils/page-parts";
 import { cn } from "@servenup/client-pipeline/src/utils/utils";
-import { pageName } from "@servenup/shared/components/photo-book/page-parts";
-import { PageSheet } from "@servenup/shared/components/photo-book/page-sheet";
 
 /**
  * One page of the book: its controls above it, and the page itself in its layout, styled like the

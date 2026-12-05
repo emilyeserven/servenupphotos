@@ -7,30 +7,30 @@ import {
 } from "#routes/books/$id/-components/GeneratedPageOptions";
 import { type PageLook, pageActions } from "#routes/books/$id/-utils/page-actions";
 import { editablePageIndex } from "#routes/books/$id/-utils/photo-book-page-editor";
-import { SectionTitle } from "@servenup/client-pipeline/src/components/section-title";
-import { Button } from "@servenup/client-pipeline/src/components/ui/button";
-import { Input } from "@servenup/client-pipeline/src/components/ui/input";
-import { Textarea } from "@servenup/client-pipeline/src/components/ui/textarea";
-import { pageName } from "@servenup/shared/components/photo-book/page-parts";
+import { pageName } from "@servenup/books-shared/src/utils/page-parts";
 import {
   type BookPage,
   type PhotoBook,
   TEXT_PAGE_PHOTOS,
   renamePage,
-} from "@servenup/shared/utils/photo-book";
+} from "@servenup/books-shared/src/utils/photo-book";
 import {
   type GeneratedPage,
   changeGenerated,
   generatedKind,
   isGeneratedPage,
   setGeneratedTitle,
-} from "@servenup/shared/utils/photo-book-generated";
+} from "@servenup/books-shared/src/utils/photo-book-generated";
 import {
   TEXT_PAGE_COLUMNS,
   type TextPlace,
   textColumns,
   textPlace,
-} from "@servenup/shared/utils/photo-book-text";
+} from "@servenup/books-shared/src/utils/photo-book-text";
+import { SectionTitle } from "@servenup/client-pipeline/src/components/section-title";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import { Input } from "@servenup/client-pipeline/src/components/ui/input";
+import { Textarea } from "@servenup/client-pipeline/src/components/ui/textarea";
 
 /** The book being edited, what changes it, and how its pages are drawn. */
 interface EditorProps {

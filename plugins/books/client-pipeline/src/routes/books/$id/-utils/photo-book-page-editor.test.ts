@@ -5,8 +5,8 @@ import {
   isEditablePage,
   sidePanelShows,
 } from "#routes/books/$id/-utils/photo-book-page-editor";
-import type { BookPage, PhotoBook } from "@servenup/shared/utils/photo-book";
-import { withRunOnPages } from "@servenup/shared/utils/photo-book-generated-pages";
+import type { BookPage, PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
+import { withRunOnPages } from "@servenup/books-shared/src/utils/photo-book-generated-pages";
 
 /** A photo page, a text page, a three-page Places Index and an other page. */
 function book(): Pick<PhotoBook, "pages"> {

@@ -10,6 +10,8 @@ import {
   pickAlternate,
   showAlternates,
 } from "#routes/books/$id/-utils/photo-book-alternates";
+import { type PhotoBook, isOtherPage } from "@servenup/books-shared/src/utils/photo-book";
+import { type BookUnit, bookUnits } from "@servenup/books-shared/src/utils/photo-book-order";
 import { SectionTitle } from "@servenup/client-pipeline/src/components/section-title";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import {
@@ -17,8 +19,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@servenup/client-pipeline/src/components/ui/popover";
-import { type PhotoBook, isOtherPage } from "@servenup/shared/utils/photo-book";
-import { type BookUnit, bookUnits } from "@servenup/shared/utils/photo-book-order";
 
 interface AlternatesControlProps {
   unit: BookUnit;

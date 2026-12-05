@@ -2,6 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Trash2Icon } from "lucide-react";
 import { deletePhotoBookMutation, photoBookId, savePhotoBookMutation } from "#queries/photo-books";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
 import { AlbumSelect } from "@servenup/client-pipeline/src/components/album-select";
 import { NewEntryForm } from "@servenup/client-pipeline/src/components/new-entry-form";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
@@ -9,7 +10,6 @@ import { Input } from "@servenup/client-pipeline/src/components/ui/input";
 import { askFirst } from "@servenup/client-pipeline/src/stores/confirm";
 import type { BookAlbum } from "@servenup/client-pipeline/src/utils/photo-book-album";
 import type { CaptionTemplate } from "@servenup/shared/utils/caption-place-form";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
 
 const SELECT =
   "border-input dark:bg-input/30 h-9 min-w-0 rounded-md border bg-transparent px-2 text-sm shadow-xs";

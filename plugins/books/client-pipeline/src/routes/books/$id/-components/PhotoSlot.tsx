@@ -2,6 +2,10 @@ import { ImageIcon, XIcon } from "lucide-react";
 import { useState } from "react";
 import { useSlotDpi } from "#routes/books/$id/-hooks/use-slot-dpi";
 import { usePrintedSize, usePrinting } from "#routes/books/$id/-utils/printing";
+import { type SlotShape, shapeStyle } from "@servenup/books-shared/src/utils/page-parts";
+import type { BookSlot, SlotPlace } from "@servenup/books-shared/src/utils/photo-book";
+import { type BoxSize, slotSources } from "@servenup/books-shared/src/utils/photo-book-image";
+import { PHOTO_BOX_ATTRIBUTE } from "@servenup/books-shared/src/utils/photo-edges";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import { useDropTarget } from "@servenup/client-pipeline/src/hooks/use-drop-target";
 import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
@@ -9,11 +13,7 @@ import { useChangedPhotoFiles } from "@servenup/client-pipeline/src/stores/combi
 import { offlineSmallImage } from "@servenup/client-pipeline/src/utils/offline-thumbnails";
 import { currentData, photoName } from "@servenup/client-pipeline/src/utils/social-schedule";
 import { cn } from "@servenup/client-pipeline/src/utils/utils";
-import { type SlotShape, shapeStyle } from "@servenup/shared/components/photo-book/page-parts";
-import { PHOTO_BOX_ATTRIBUTE } from "@servenup/shared/components/photo-book/photo-edges";
-import type { BookSlot, SlotPlace } from "@servenup/shared/utils/photo-book";
-import { PRINT_DPI } from "@servenup/shared/utils/photo-book-dpi";
-import { type BoxSize, slotSources } from "@servenup/shared/utils/photo-book-image";
+import { PRINT_DPI } from "@servenup/shared/utils/print-dpi";
 import { useSize } from "@servenup/shared/utils/use-size";
 
 /** A photo dragged from the drawer or a page, as its file's path. */

@@ -3,10 +3,10 @@ import {
   importedBook,
   importedPhotos,
 } from "#routes/books/import/-utils/book-import";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
 import type { AlbumSuggestions } from "@servenup/client-pipeline/src/queries/album-suggestions";
 import type { Group } from "@servenup/client-pipeline/src/queries/organize";
 import { albumFor } from "@servenup/client-pipeline/src/utils/album-for";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
 
 /** What the review chose: the name for the album and book, and whether the album starts hidden. */
 export interface ImportChoices {

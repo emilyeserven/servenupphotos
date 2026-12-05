@@ -2,7 +2,6 @@ import type { usePlacesIndexFor } from "#routes/books/$id/-hooks/use-places-inde
 import type { useCaptionFor, usePartsFor } from "#routes/books/$id/-utils/book-captions";
 import type { PageActions } from "#routes/books/$id/-utils/page-types";
 import type { PageGuides } from "#routes/books/$id/-utils/photo-book-guides";
-import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
 import {
   type CustomLayout,
   type PageSide,
@@ -11,13 +10,14 @@ import {
   removePhoto,
   setCaption,
   setTitle,
-} from "@servenup/shared/utils/photo-book";
+} from "@servenup/books-shared/src/utils/photo-book";
 import {
   setPageText,
   setPhotoPlaces,
   setTextColumns,
   setTextPlace,
-} from "@servenup/shared/utils/photo-book-text";
+} from "@servenup/books-shared/src/utils/photo-book-text";
+import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
 
 /** What the page itself does to book, through update: its title, photos and captions, and a text page's text. */
 export function pageActions(

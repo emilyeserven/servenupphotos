@@ -10,8 +10,8 @@ import {
   saveAsStandard,
   setHiddenEverywhere,
 } from "#routes/books/$id/-utils/photo-book-standard";
-import type { CustomLayout, PhotoBook } from "@servenup/shared/utils/photo-book";
-import { layoutChoices } from "@servenup/shared/utils/photo-book-layouts";
+import type { CustomLayout, PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
+import { layoutChoices } from "@servenup/books-shared/src/utils/photo-book-layouts";
 
 /** A layout of the book's own. */
 const bigPair: CustomLayout = {

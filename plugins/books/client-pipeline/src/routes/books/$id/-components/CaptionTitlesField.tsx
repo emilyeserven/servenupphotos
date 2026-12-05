@@ -1,5 +1,5 @@
 import { BookCheckField } from "#routes/books/$id/-components/BookCheckField";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
 
 /**
  * **Caption titles** on a book's Info tab: whether its captions start with the photo's title in

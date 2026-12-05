@@ -11,16 +11,16 @@ import {
 import type { PageLook } from "#routes/books/$id/-utils/page-actions";
 import { PRINT_ROOT_ID, pdfProgressText, sheetCss } from "#routes/books/$id/-utils/photo-book-pdf";
 import { printLook } from "#routes/books/$id/-utils/print-look";
-import { downloadBlob } from "@servenup/client-pipeline/src/utils/download-blob";
-import { CoverSheet } from "@servenup/shared/components/photo-book/book-cover";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
+import { CoverSheet } from "@servenup/books-shared/src/components/CoverSheet";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
 import {
   type BlurbPdf,
   blurbOf,
   blurbPdfs,
   coverOf,
-} from "@servenup/shared/utils/photo-book-cover";
-import { type BookUnit, printedPages } from "@servenup/shared/utils/photo-book-order";
+} from "@servenup/books-shared/src/utils/photo-book-cover";
+import { type BookUnit, printedPages } from "@servenup/books-shared/src/utils/photo-book-order";
+import { downloadBlob } from "@servenup/client-pipeline/src/utils/download-blob";
 
 /** Which PDF is being drawn out of sight: the pages or the cover. */
 type Drawing = BlurbPdf["draw"] | null;

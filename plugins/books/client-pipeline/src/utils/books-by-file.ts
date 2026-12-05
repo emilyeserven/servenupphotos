@@ -1,8 +1,8 @@
 import { photoBooks } from "#queries/photo-books";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
+import { photosInBook } from "@servenup/books-shared/src/utils/photo-book-order";
 import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
 import type { BookRef } from "@servenup/shared/utils/in-book";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
-import { photosInBook } from "@servenup/shared/utils/photo-book-order";
 
 /**
  * The photo books each photo file is placed in, by its path. Only a photo on a page that's in the

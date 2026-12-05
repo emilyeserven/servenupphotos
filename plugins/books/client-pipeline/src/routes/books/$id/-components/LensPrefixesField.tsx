@@ -1,9 +1,9 @@
 import { BookNameRow } from "#routes/books/$id/-components/BookNameRow";
 import { useBookNames } from "#routes/books/$id/-utils/book-names";
+import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
+import { prefixNote, withLensPrefix } from "@servenup/books-shared/src/utils/photo-book-lenses";
 import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
-import type { PhotoBook } from "@servenup/shared/utils/photo-book";
-import { prefixNote, withLensPrefix } from "@servenup/shared/utils/photo-book-lenses";
 
 /**
  * **Lens names** on a book's Info tab: each lens of the photos on its pages, with what the book's

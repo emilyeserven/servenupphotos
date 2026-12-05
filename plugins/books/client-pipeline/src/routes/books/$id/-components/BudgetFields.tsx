@@ -4,9 +4,9 @@ import {
   budgetText,
   readBudget,
 } from "#routes/books/$id/-utils/photo-book-budget";
+import type { PageBudget, PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
 import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
 import { Input } from "@servenup/client-pipeline/src/components/ui/input";
-import type { PageBudget, PhotoBook } from "@servenup/shared/utils/photo-book";
 
 /**
  * The book's **Page budget** on its Info tab: the Target and Max page counts, each saved as it's
