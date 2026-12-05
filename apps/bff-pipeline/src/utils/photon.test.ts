@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { PhotonError, photonQuery, photonStationSearch, placeName } from "./photon.js";
-import { NoKindError, NoNameError, type Spot } from "./transit-types.js";
+import { PhotonError, photonQuery, photonStationSearch, placeName } from "#utils/photon.js";
+import { NoKindError, NoNameError, type Spot } from "#utils/transit-types.js";
 
 const near: Spot = [135.5023, 34.6937];
 

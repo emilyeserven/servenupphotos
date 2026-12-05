@@ -6,9 +6,9 @@ import {
   isWikidataId,
   type NominatimPlace,
   relationOf,
-} from "./areas.js";
-import { Gate } from "./gate.js";
-import { MemoCache } from "./memo.js";
+} from "#utils/areas.js";
+import { Gate } from "#utils/gate.js";
+import { MemoCache } from "#utils/memo.js";
 
 /**
  * Looks up areas with an outline on OpenStreetMap's Nominatim search server

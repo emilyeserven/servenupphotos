@@ -3,8 +3,10 @@
  * plugin part) imports another package by its name and its own files by its `#folder/…` imports
  * (.claude/rules/package-imports.md). It flags:
  *
- * - a relative import that leaves the file's package, or reaches into another folder of it (`../`
- *   or `./folder/`); a file in the same folder (`./queue`) is fine;
+ * - every relative import (`./queue`, `../utils/x`): one that leaves the file's package names it by
+ *   its package name, and one inside it uses the package's `#folder/…` import, even for a file in
+ *   the same folder. The one exception is a Vite asset import with a query in the same folder
+ *   (`./prompt.md?raw`), since fallow can't follow a `#…` import with a query;
  * - the old path aliases `@/`, `@shared/` and `@data/`;
  * - a package importing itself by name instead of with `#…`;
  * - an import of a package its layer may not use: shared code and the photo data import no host or
@@ -98,12 +100,17 @@ const MAY_IMPORT = {
   "photo-data": () => false,
 };
 
-/** The message for a relative import, or undefined when it stays in the file's folder. */
+/** Whether this is a Vite asset import with a query from the file's own folder, such as `./prompt.md?raw`. */
+function isLocalAsset(specifier, target, file) {
+  return specifier.includes("?") && path.dirname(target) === path.dirname(file);
+}
+
+/** The message for a relative import: out of the package, or inside it where `#…` belongs. */
 function relativeProblem(specifier, file, own) {
   const target = path.resolve(path.dirname(file), specifier.split("?")[0]);
   const to = packageOf(target);
   if (to !== own) return outside(to);
-  return path.dirname(target) === path.dirname(file) ? undefined : { messageId: "folder" };
+  return isLocalAsset(specifier, target, file) ? undefined : { messageId: "relative" };
 }
 
 /** The message for a relative import that leaves its package for `to` (or for no package). */
@@ -160,8 +167,8 @@ export default {
     messages: {
       outside:
         "Import {{name}} by its package name, not with a relative path out of this package (.claude/rules/package-imports.md).",
-      folder:
-        "Import this package's own files from another folder with its #folder/… imports, such as #components/… (.claude/rules/package-imports.md).",
+      relative:
+        "Import this package's own files with its #folder/… imports, such as #components/…, even from the same folder (.claude/rules/package-imports.md).",
       alias:
         "Use this package's #folder/… imports or the workspace package's name (@servenup/shared/…, @servenup/photo-data/…) instead of the old alias (.claude/rules/package-imports.md).",
       self: "Import this package's own files with its #folder/… imports, not its own name (.claude/rules/package-imports.md).",

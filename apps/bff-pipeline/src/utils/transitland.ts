@@ -1,6 +1,6 @@
-import { MemoCache } from "./memo.js";
-import { anySignal, type Log, quietLog, sixPlaces, sortedQuery, statusLine } from "./query.js";
-import { meters, trackBetween } from "./track-graph.js";
+import { MemoCache } from "#utils/memo.js";
+import { anySignal, type Log, quietLog, sixPlaces, sortedQuery, statusLine } from "#utils/query.js";
+import { meters, trackBetween } from "#utils/track-graph.js";
 import {
   firstOf,
   type Line,
@@ -12,7 +12,7 @@ import {
   type Spot,
   type Stop,
   USER_AGENT,
-} from "./transit-types.js";
+} from "#utils/transit-types.js";
 
 /**
  * Transitland (https://www.transit.land) gathers the timetables transit agencies publish as GTFS,

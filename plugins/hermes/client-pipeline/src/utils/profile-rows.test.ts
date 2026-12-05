@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { keyPlaceholder, profilesBody, rowsOf } from "./profile-rows";
+import { keyPlaceholder, profilesBody, rowsOf } from "#utils/profile-rows";
 
 const stored = [{ name: "photo-editor", key: { set: true, last4: "5678" } }];
 

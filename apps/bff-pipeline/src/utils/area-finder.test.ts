@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { AreaFinder, NoRelationError, serverUrl } from "./area-finder.js";
-import { Gate } from "./gate.js";
+import { AreaFinder, NoRelationError, serverUrl } from "#utils/area-finder.js";
+import { Gate } from "#utils/gate.js";
 
 const park = [
   {

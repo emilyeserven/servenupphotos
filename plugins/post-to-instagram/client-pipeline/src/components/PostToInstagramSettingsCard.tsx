@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";
+import { InstagramTokenHelp } from "#components/InstagramTokenHelp";
 import {
   postToInstagramSettingsQuery,
   savePostToInstagramSettings,
@@ -8,7 +9,6 @@ import {
 import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
 import type { SectionConfig } from "@servenup/client-pipeline/src/components/settings/sections";
 import { SettingsCard } from "@servenup/client-pipeline/src/components/settings/settings-card";
-import { InstagramTokenHelp } from "./InstagramTokenHelp";
 
 /** The card's form: only the token, which is write-only. */
 const BASE: Omit<SectionConfig, "save"> = {

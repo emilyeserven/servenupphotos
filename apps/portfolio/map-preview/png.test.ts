@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { decodePng, encodePng } from "./png.ts";
+import { decodePng, encodePng } from "#map-preview/png.ts";
 
 /** Bytes from base64. */
 function bytes(base64: string): Uint8Array {

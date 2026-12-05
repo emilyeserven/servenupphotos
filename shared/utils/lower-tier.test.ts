@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readShowLowerTier, shownTiers } from "./lower-tier.ts";
+import { readShowLowerTier, shownTiers } from "#utils/lower-tier";
 
 const photos = [
   { id: 1, lowerTier: false },

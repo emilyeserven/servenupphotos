@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { MemoCache } from "./memo.js";
+import { MemoCache } from "#utils/memo.js";
 
 test("keeps an answer until it's older than the TTL", () => {
   let now = 0;

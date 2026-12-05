@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { naturalRows, rowHeightOf } from "./natural-rows.ts";
+import { naturalRows, rowHeightOf } from "#utils/natural-rows";
 
 /** A photo of the given width and height. */
 function photo(width: number, height: number) {

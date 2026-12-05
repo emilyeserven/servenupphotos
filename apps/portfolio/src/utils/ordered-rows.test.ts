@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { orderedRows } from "./ordered-rows.ts";
+import { orderedRows } from "#utils/ordered-rows";
 
 /** A photo of the given width and height, numbered so its place in the order can be checked. */
 function photo(id: number, width: number, height: number) {

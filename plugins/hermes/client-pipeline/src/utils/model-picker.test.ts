@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { HERMES_DEFAULT } from "./model-choice";
-import { defaultLabel, pickerView, shownValue } from "./model-picker";
+import { HERMES_DEFAULT } from "#utils/model-choice";
+import { defaultLabel, pickerView, shownValue } from "#utils/model-picker";
 
 const sonnet = { provider: "anthropic", model: "claude-sonnet-5-5" };
 

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { NoRelationError } from "./area-finder.js";
-import { answerAreaSearch, searchOf } from "./area-search.js";
+import { NoRelationError } from "#utils/area-finder.js";
+import { answerAreaSearch, searchOf } from "#utils/area-search.js";
 
 const area = {
   name: "Osaka Castle Park",
