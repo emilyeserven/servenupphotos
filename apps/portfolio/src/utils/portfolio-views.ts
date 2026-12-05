@@ -3,7 +3,6 @@ import {
   BookImage,
   BookOpen,
   CalendarClock,
-  Dices,
   Grid3x3,
   Heart,
   MapPin,
@@ -25,7 +24,6 @@ export interface PortfolioView {
     | "/tags"
     | "/grid"
     | "/color"
-    | "/lucky"
     | "/likes"
     | "/raw-vs-edited";
   label: string;
@@ -34,7 +32,7 @@ export interface PortfolioView {
   /** False for a view that's linked but not ready to visit yet. */
   enabled: boolean;
   /**
-   * True for a lesser view (Albums, Books, Tags, Lucky, My Likes, Raw vs Edited): the site menu lists it in small text under the
+   * True for a lesser view (Albums, Books, Tags, My Likes, Raw vs Edited): the site menu lists it in small text under the
    * big icon tiles, and the homepage leaves it out.
    */
   minor?: boolean;
@@ -91,15 +89,6 @@ const portfolioViews: PortfolioView[] = [
     label: "Tags",
     description: "Every tag with a few of its photos, each tag under its parent tag.",
     icon: Tags,
-    enabled: true,
-    minor: true,
-  },
-  {
-    to: "/lucky",
-    label: "Lucky",
-    description:
-      "A few rows of photos picked at random, from all of them or the ones the filters leave.",
-    icon: Dices,
     enabled: true,
     minor: true,
   },

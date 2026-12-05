@@ -10,6 +10,7 @@ import (
 	_ "github.com/emilyeserven/servenupphotos/plugins/hermes/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/lightroom-albums/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/likes/be-pipeline"
+	_ "github.com/emilyeserven/servenupphotos/plugins/lucky/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/photo-sets/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/post-to-instagram/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/printing/be-pipeline"
