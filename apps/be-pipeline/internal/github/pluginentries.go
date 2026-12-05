@@ -24,8 +24,7 @@ type SavedEntries struct {
 // replacing the one there, in the pending changes, all in one step: for a
 // plugin's own data kinds (plugin.Data's SaveAll), such as Related Photos
 // saving every photo's related photos at once. Files that already have that
-// content are left as they are. A nil entry removes its file, when there is
-// one, such as a photo taken off the Instagram calendar.
+// content are left as they are, and a nil entry removes its file.
 func (c *Client) SaveEntries(ctx context.Context, gh settings.GitHub, kind EntryKind, entries map[string]any) (SavedEntries, error) {
 	w, perr := c.workspace(ctx, gh)
 	if perr != nil {
@@ -38,19 +37,12 @@ func (c *Client) SaveEntries(ctx context.Context, gh settings.GitHub, kind Entry
 	var changes []ScanChange
 	for _, id := range slices.Sorted(maps.Keys(entries)) {
 		file := w.root + "/" + kind.Folder + "/" + id + ".json"
-		if entries[id] == nil {
-			if before[file] != nil {
-				changes = append(changes, ScanChange{Path: file, Before: before[file]})
-			}
-			continue
+		change, perr := entryChange(file, before[file], entries[id], kind)
+		if perr != nil {
+			return SavedEntries{}, perr
 		}
-		b, err := json.MarshalIndent(entries[id], "", "  ")
-		if err != nil {
-			return SavedEntries{}, publishErr(http.StatusInternalServerError, "Couldn't encode the %s.", kind.Name)
-		}
-		b = append(b, '\n')
-		if !bytes.Equal(before[file], b) {
-			changes = append(changes, ScanChange{Path: file, Before: before[file], After: b})
+		if change != nil {
+			changes = append(changes, *change)
 		}
 	}
 	if len(changes) == 0 {
@@ -61,6 +53,26 @@ func (c *Client) SaveEntries(ctx context.Context, gh settings.GitHub, kind Entry
 		return SavedEntries{}, perr
 	}
 	return SavedEntries{pendingSave: saved, Saved: len(changes)}, nil
+}
+
+// entryChange is the change saving entry as file makes over its content
+// before, or nil when there's none: nil removes the file, when it's there.
+func entryChange(file string, before json.RawMessage, entry any, kind EntryKind) (*ScanChange, *PublishError) {
+	if entry == nil {
+		if before == nil {
+			return nil, nil
+		}
+		return &ScanChange{Path: file, Before: before}, nil
+	}
+	b, err := json.MarshalIndent(entry, "", "  ")
+	if err != nil {
+		return nil, publishErr(http.StatusInternalServerError, "Couldn't encode the %s.", kind.Name)
+	}
+	b = append(b, '\n')
+	if bytes.Equal(before, b) {
+		return nil, nil
+	}
+	return &ScanChange{Path: file, Before: before, After: b}, nil
 }
 
 // PhotoFiles is every photo file that can be read, as the next Commit will

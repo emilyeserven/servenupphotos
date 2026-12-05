@@ -6,6 +6,8 @@ import (
 	"testing"
 
 	"github.com/disintegration/imaging"
+
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
 // gradient is a w×h photo going from dark on the left to light on the right,
@@ -29,8 +31,8 @@ func TestOfFindsTheSameLookAtAnotherSize(t *testing.T) {
 	resized := imaging.Resize(a, 200, 150, imaging.Lanczos)
 	brighter := imaging.AdjustBrightness(a, 8)
 	for name, b := range map[string]image.Image{"resized": resized, "brighter": brighter} {
-		if d := Distance(Of(a), Of(b)); d > Near {
-			t.Errorf("%s: distance %d, want at most %d", name, d, Near)
+		if d := plugin.PerceptualDistance(Of(a), Of(b)); d > plugin.NearDuplicateBits {
+			t.Errorf("%s: distance %d, want at most %d", name, d, plugin.NearDuplicateBits)
 		}
 	}
 }
@@ -38,20 +40,20 @@ func TestOfFindsTheSameLookAtAnotherSize(t *testing.T) {
 func TestOfTellsDifferentPhotosApart(t *testing.T) {
 	a := gradient(400, 300, 50, 50)
 	b := imaging.FlipH(gradient(400, 300, 250, 200))
-	if d := Distance(Of(a), Of(b)); d <= Near {
-		t.Errorf("distance %d, want more than %d", d, Near)
+	if d := plugin.PerceptualDistance(Of(a), Of(b)); d <= plugin.NearDuplicateBits {
+		t.Errorf("distance %d, want more than %d", d, plugin.NearDuplicateBits)
 	}
 }
 
 func TestFormatAndParse(t *testing.T) {
 	for _, hash := range []uint64{0, 1, 0xdeadbeefcafef00d, ^uint64(0)} {
-		got, ok := Parse(Format(hash))
+		got, ok := plugin.ParsePerceptualHash(Format(hash))
 		if !ok || got != hash {
 			t.Errorf("Parse(Format(%x)) = %x, %v", hash, got, ok)
 		}
 	}
 	for _, bad := range []string{"", "abc", "zzzzzzzzzzzzzzzz", "00000000000000000"} {
-		if _, ok := Parse(bad); ok {
+		if _, ok := plugin.ParsePerceptualHash(bad); ok {
 			t.Errorf("Parse(%q) ok, want false", bad)
 		}
 	}

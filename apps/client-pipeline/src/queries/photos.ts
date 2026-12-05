@@ -1,13 +1,7 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
 import type { ExifResponse, SanitizedExif } from "#queries/exif";
-import type { NearDuplicates } from "#queries/near-duplicates";
 import { del, post, put, requestJson } from "#queries/request";
-import {
-  type PendingSave,
-  type ScanChange,
-  changesByKind,
-  photoChanges,
-} from "#queries/scan-changes";
+import { type PendingSave, changesByKind } from "#queries/scan-changes";
 import type { CombinedKind, GroupKind } from "#utils/data-kinds";
 import type { PhotoPlace } from "@servenup/shared/utils/place-entries";
 
@@ -35,10 +29,21 @@ export interface PublishResult {
   pullRequestNumber?: number;
   /** The JSON saved. */
   data: unknown;
-  /** The compare group it was put in with the photos it looks nearly the same as, when there are any. */
-  nearDuplicates?: NearDuplicates;
-  /** The other photo files the save changed, putting them in that compare group. */
-  changes?: ScanChange[];
+  /**
+   * What each switched-on plugin did after the save, by plugin ID, such as the compare group the
+   * Compare plugin put it in with the photos it looks nearly the same as; each plugin's part of the
+   * page reads its own. An answer's `changes` are the files that plugin saved, for the combined
+   * lists. Unset when no plugin did anything.
+   */
+  plugins?: Record<string, unknown>;
+}
+
+/** The files the plugins saved after a photo was saved, from each answer's `changes`. */
+function pluginChanges(saved: PublishResult) {
+  return Object.values(saved.plugins ?? {}).flatMap((answer) => {
+    const changes = (answer as Partial<PendingSave> | null)?.changes;
+    return Array.isArray(changes) ? changesByKind({ branch: "", changes }) : [];
+  });
 }
 
 export const publishPhotoMutation = mutationOptions({
@@ -47,7 +52,7 @@ export const publishPhotoMutation = mutationOptions({
     saves: true,
     changes: (result) => {
       const saved = result as PublishResult;
-      return [{ kind: "photos", path: saved.path, after: saved.data }, ...photoChanges(saved)];
+      return [{ kind: "photos", path: saved.path, after: saved.data }, ...pluginChanges(saved)];
     },
   },
   mutationFn: (photo: PhotoData) => post<PublishResult>("/api/photos/github", photo),

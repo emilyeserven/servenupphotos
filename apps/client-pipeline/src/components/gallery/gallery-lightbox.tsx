@@ -4,7 +4,7 @@ import { EditButton, KIND_MARKS } from "#components/gallery/kind-mark";
 import { ImageLightbox } from "#components/image-lightbox";
 import { focusLightboxPhoto, LightboxSideArrows } from "#components/lightbox-side-arrows";
 import { arrowStep } from "#utils/arrow-step";
-import { steppedPath } from "#utils/compare-keys";
+import { steppedPath } from "#utils/stepped-path";
 
 interface GalleryLightboxProps {
   /** The photos the Gallery shows, in its sort; the ones without an image in R2 are skipped. */

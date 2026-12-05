@@ -85,6 +85,7 @@ export function inflightFixtures() {
       photobooks: { folder: `${FOLDER}/books`, files: added.photobooks.map(groupFile) },
       booklayouts: { folder: `${FOLDER}/books-layouts`, files: added.booklayouts.map(groupFile) },
       bio: { folder: `${FOLDER}/bio`, files: added.bio.map(groupFile) },
+      compare: { folder: `${FOLDER}/compare`, files: [] },
       photosets: { folder: `${FOLDER}/photo-sets`, files: added.photosets.map(groupFile) },
       rawvsedited: { folder: `${FOLDER}/raw-vs-edited`, files: [groupFile(sampleOriginal)] },
       relatedphotos: { folder: `${FOLDER}/related-photos`, files: [] },

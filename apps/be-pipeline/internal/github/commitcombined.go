@@ -257,6 +257,7 @@ func (w *workspace) combinedEntries(kind combinedKind) ([]json.RawMessage, int, 
 // withChanges is w with changes as its only pending changes.
 func (w *workspace) withChanges(changes map[string][]byte) *workspace {
 	view := *w
+	view.hiddenIDs = nil
 	view.staged = make(map[string]StagedFile, len(changes))
 	for p, content := range changes {
 		view.staged[p] = StagedFile{Content: string(content), Deleted: content == nil}

@@ -31,21 +31,43 @@ export function isCasual(data: unknown): boolean {
   return (data as { casual?: unknown } | null | undefined)?.casual === true;
 }
 
+/** No photo hidden, for callers without a plugin's list. */
+const NONE_HIDDEN: ReadonlySet<number> = new Set();
+
 /**
- * Whether a photo's JSON is marked as not chosen in a compare group: its `unselected` is an object.
- * Its images in R2 may be gone, so Commit always leaves it out of ALLPHOTOS.json.
+ * Whether a plugin keeps the photo off the portfolio (`hidden`, from `useHiddenPhotos`), such as a
+ * photo that lost in a compare group, whose images in R2 may be gone: Commit always leaves it out
+ * of ALLPHOTOS.json.
  */
-export function isUnselected(data: unknown): boolean {
-  const unselected = (data as { unselected?: unknown } | null | undefined)?.unselected;
-  return typeof unselected === "object" && unselected !== null && !Array.isArray(unselected);
+export function isHidden(data: unknown, hidden: ReadonlySet<number>): boolean {
+  const id = (data as { id?: unknown } | null | undefined)?.id;
+  return typeof id === "number" && hidden.has(id);
 }
 
 /**
- * Whether Commit leaves a photo out of ALLPHOTOS.json: it's unselected or casual, or it's a draft
- * and untitled photos aren't included.
+ * Whether Commit leaves a photo out of ALLPHOTOS.json: a plugin hides it (`hidden`) or it's casual,
+ * or it's a draft and untitled photos aren't included.
  */
-export function leftOffPortfolio(data: unknown, includeUntitled = false): boolean {
-  return isUnselected(data) || isCasual(data) || (!includeUntitled && isDraft(data));
+export function leftOffPortfolio(
+  data: unknown,
+  includeUntitled = false,
+  hidden: ReadonlySet<number> = NONE_HIDDEN,
+): boolean {
+  return isHidden(data, hidden) || isCasual(data) || (!includeUntitled && isDraft(data));
+}
+
+/**
+ * Whether the photo is a draft right now, as the Dashboard's drafts card lists them: set aside as
+ * Undecided, or untitled while untitled photos are kept as drafts. Photos a plugin hides (such as
+ * ones that lost in a compare group) and casual photos are left out, since they're done with.
+ */
+export function isCurrentDraft(
+  data: unknown,
+  untitledDrafts: boolean,
+  hidden: ReadonlySet<number>,
+): boolean {
+  if (isHidden(data, hidden) || isCasual(data)) return false;
+  return isSetAside(data) || (untitledDrafts && titleOf(data) === undefined);
 }
 
 /**

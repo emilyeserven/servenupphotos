@@ -34,6 +34,17 @@ const CAMERA_OVERRIDES = {
   requires: [],
 };
 
+/** The Compare plugin, switched on, as GET /api/plugins lists it. */
+const COMPARE = {
+  id: "compare",
+  name: "Compare",
+  description:
+    "Weighs similar photos head-to-head in compare groups to pick which to post, finds near duplicates, and keeps the photos that didn't win off the portfolio.",
+  enabled: true,
+  switchedOn: true,
+  requires: [],
+};
+
 /** The Gear Photos plugin, switched on, as GET /api/plugins lists it. */
 const GEAR_PHOTOS = {
   id: "gear-photos",
@@ -201,6 +212,7 @@ export function pluginsFixtures() {
         BIO,
         BOOKS,
         CAMERA_OVERRIDES,
+        COMPARE,
         GEAR_PHOTOS,
         GRAPH,
         HERMES,
@@ -220,6 +232,7 @@ export function pluginsFixtures() {
     "PUT /api/plugins/bio": ({ body }) => switched(BIO, body),
     "PUT /api/plugins/books": ({ body }) => switched(BOOKS, body),
     "PUT /api/plugins/camera-overrides": ({ body }) => switched(CAMERA_OVERRIDES, body),
+    "PUT /api/plugins/compare": ({ body }) => switched(COMPARE, body),
     "PUT /api/plugins/graph": ({ body }) => switched(GRAPH, body),
     "PUT /api/plugins/hermes": ({ body }) => switched(HERMES, body),
     "PUT /api/plugins/instagram": ({ body }) => switched(INSTAGRAM, body),

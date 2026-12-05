@@ -28,6 +28,7 @@ const COMBINED_KINDS = [
   "booklayouts",
   "plugins",
   "bio",
+  "compare",
   "photosets",
   "rawvsedited",
   "relatedphotos",
@@ -113,6 +114,7 @@ export const KIND_INFO: Record<CombinedKind, KindInfo> = {
   },
   plugins: { file: "PLUGINS.json", heading: "Plugin switches", pending: "plugin switch" },
   bio: { file: "ALLBIO.json", heading: "Bio", pending: "bio" },
+  compare: { file: "COMPARE.json", heading: "Compare groups", pending: "compare mark" },
   photosets: {
     file: "PHOTOSETS.json",
     heading: "Photo Sets",

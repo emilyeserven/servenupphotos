@@ -12,7 +12,7 @@ const photo = (name: string, data: Record<string, unknown> = {}): ComparePhoto =
 
 const photos = autogroupPhotos(
   [photo("street"), photo("cafe", { faces: [{ x: 1, y: 1, width: 5, height: 5, blocks: 8 }] })],
-  { scope: "all", skipGrouped: false },
+  { scope: "all" },
 );
 
 describe("pixelationPrompt", () => {

@@ -34,15 +34,6 @@ export const CUSTOM_LENS = "customLens";
  */
 export const SPOTLIGHT_ZONE_FOCUS = "spotlightZoneFocus";
 
-/** The photo JSON field naming the compare group a photo is in, or left out (or `null`) when it's in none. */
-export const COMPARE_GROUP = "compareGroup";
-
-/** The photo JSON field marking a photo picked as one of its compare group's winners: `true`, or left out. */
-export const COMPARE_WINNER = "compareWinner";
-
-/** The photo JSON field marking a photo as not chosen in a compare group, or left out (or `null`). */
-export const UNSELECTED = "unselected";
-
 /** The photo JSON field marking a photo as Undecided: `true`, or left out (or `null`) when it isn't. */
 export const UNDECIDED = "undecided";
 

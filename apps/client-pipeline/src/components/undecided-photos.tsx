@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { CircleHelpIcon, ImageIcon, PencilIcon, Undo2Icon } from "lucide-react";
 import { CollapsiblePanel } from "#components/collapsible-panel";
-import { CompareButton } from "#components/compare/compare-button";
 import { SeeInGallery } from "#components/gallery/see-in-gallery";
+import { Slot } from "#components/slot";
 import { Button } from "#components/ui/button";
 import type { InFlightFileRead, InFlightImages } from "#queries/photos";
 import { useLocalEditsStore } from "#stores/local-edits";
@@ -123,7 +123,8 @@ interface DraftTileProps {
 
 /**
  * A draft as a tile: its Square Thumbnail, file name, Edit, Move back when it's in
- * the Undecided queue or Undecided when it isn't, Compare, and a link to its place on the Gallery.
+ * the Undecided queue or Undecided when it isn't, plugins' buttons (such as Compare), and a link to
+ * its place on the Gallery.
  */
 export function DraftTile({ file, imageUrl, undecided, fromGallery }: DraftTileProps) {
   const name = file.path.split("/").pop() ?? file.path;
@@ -138,7 +139,7 @@ export function DraftTile({ file, imageUrl, undecided, fromGallery }: DraftTileP
       <span className="flex flex-wrap gap-1">
         {imageUrl && <TileEdit path={file.path} fromGallery={fromGallery} />}
         {undecided ? <MoveBack file={file} /> : <MoveToUndecided file={file} />}
-        <CompareButton file={file} />
+        <Slot id="drafts.tile-tools" file={file} />
         <SeeInGallery path={file.path} undecided={undecided} />
       </span>
     </li>

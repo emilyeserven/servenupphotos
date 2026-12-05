@@ -58,6 +58,13 @@ type DataKind struct {
 	// and is checked in the same step as the removal. May be nil when any
 	// file may be removed.
 	InUse func(id string, others []json.RawMessage) string
+	// HidesPhoto is the IDs of the photos one of the kind's files keeps off
+	// the portfolio, or none, such as the photos that lost in a compare
+	// group, whose images may be gone from R2. Commit leaves every photo a
+	// file hides out of ALLPHOTOS.json whether the plugin is on or not, since
+	// switching it off leaves its files as they are. It's given the file as
+	// JSON. May be nil when the kind hides no photo.
+	HidesPhoto func(entry json.RawMessage) []int
 }
 
 // DeletedPhoto is a photo being deleted, as a DataKind's files may name it.
@@ -92,10 +99,10 @@ type Data interface {
 	List(ctx context.Context, folder string) ([]json.RawMessage, error)
 	// SaveAll saves each of entries as <folder>/<key>.json, as Save does,
 	// all in one step, such as every photo's related photos at once. Files
-	// that already have that content are left as they are. The result is
+	// that already have that content are left as they are, and a nil entry
+	// removes its file, such as a compare group left with no photos. The result is
 	// what the host's bulk saves answer (the files that changed, before and
-	// after, and how many as "saved"), for WriteResult. A nil entry removes
-	// its file, when there is one.
+	// after, and how many as "saved"), for WriteResult.
 	SaveAll(ctx context.Context, folder string, entries map[string]any) (any, error)
 	// Photos is every photo file that can be read, as the next Commit will
 	// have them, such as to compare their tags. It changes nothing.

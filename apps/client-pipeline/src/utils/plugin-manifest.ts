@@ -37,6 +37,14 @@ export interface PluginManifest {
    */
   likedBy?: (data: CombinedData | undefined) => Map<number, Liker[]>;
   /**
+   * The IDs of the photos the plugin keeps off the portfolio, from the photo data as the next Commit
+   * will have them, such as the photos that lost in a compare group: Commit leaves them out of
+   * ALLPHOTOS.json, so the drafts lists, Next untitled photo and the photo prompts leave them out
+   * too (`useHiddenPhotos`). Return the same set for the same data, since it's read in every
+   * render. Leave it out when the plugin hides no photo.
+   */
+  hiddenPhotos?: (data: CombinedData | undefined) => ReadonlySet<number>;
+  /**
    * The fields the plugin writes over a photo's EXIF values, such as a camera's full name, from its
    * own data files as the next Commit will have them, as its backend's `FieldRules` writes them: the
    * Photo page shows and applies them, and photo book captions use them. Leave it out when the

@@ -2,9 +2,9 @@ import { useForm } from "@tanstack/react-form";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { NearDuplicatesNote } from "#components/compare/near-duplicates-note";
 import { ErrorNote } from "#components/error-note";
 import { QueryResult } from "#components/query-result";
+import { Slot } from "#components/slot";
 import { Button } from "#components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { Input } from "#components/ui/input";
@@ -190,7 +190,7 @@ export function PublishSuccess({ result }: { result: PublishResult }) {
         Saved <code>{result.path}</code> in the batch.{" "}
         <WaitingForCommit pullRequestUrl={result.pullRequestUrl} />
       </p>
-      <NearDuplicatesNote near={result.nearDuplicates} />
+      <Slot id="photo-page.saved" plugins={result.plugins} />
     </div>
   );
 }

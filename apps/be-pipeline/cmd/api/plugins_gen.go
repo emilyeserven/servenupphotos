@@ -7,6 +7,7 @@ import (
 	_ "github.com/emilyeserven/servenupphotos/plugins/bio/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/books/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/camera-overrides/be-pipeline"
+	_ "github.com/emilyeserven/servenupphotos/plugins/compare/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/gear-photos/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/graph/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/hermes/be-pipeline"

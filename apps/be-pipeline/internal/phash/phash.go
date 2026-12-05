@@ -11,15 +11,9 @@ package phash
 import (
 	"fmt"
 	"image"
-	"math/bits"
-	"strconv"
 
 	"github.com/disintegration/imaging"
 )
-
-// Near is the most bits two hashes may differ by for their photos to count
-// as near duplicates. Unrelated photos differ by about 32 of the 64.
-const Near = 10
 
 // Of is img's difference hash (dHash): img shrunk to 9×8 grey pixels, and
 // one bit per pair of side-by-side pixels, set when the left one is brighter.
@@ -37,22 +31,8 @@ func Of(img image.Image) uint64 {
 	return hash
 }
 
-// Distance is how many bits a and b differ by, from 0 for the same look to
-// 64.
-func Distance(a, b uint64) int {
-	return bits.OnesCount64(a ^ b)
-}
-
-// Format is hash as the 16 hex digits a photo file keeps it as.
+// Format is hash as the 16 hex digits a photo file keeps it as, which
+// plugin.ParsePerceptualHash reads.
 func Format(hash uint64) string {
 	return fmt.Sprintf("%016x", hash)
-}
-
-// Parse reads a hash Format wrote. It returns false for anything else.
-func Parse(s string) (uint64, bool) {
-	if len(s) != 16 {
-		return 0, false
-	}
-	hash, err := strconv.ParseUint(s, 16, 64)
-	return hash, err == nil
 }

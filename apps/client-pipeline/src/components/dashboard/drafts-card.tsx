@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import type { CompareRead } from "#components/compare/compare-group-list";
 import { DashboardPhotoTile } from "#components/dashboard/photo-tile";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { Skeleton } from "#components/ui/skeleton";
-import type { ComparePhoto } from "#utils/compare-groups";
-import { isCasual, isSetAside, isUnselected, titleOf, useUntitledDrafts } from "#utils/drafts";
-import { photoId } from "#utils/unselected";
+import type { CompareRead } from "#hooks/use-compare-groups";
+import { useHiddenPhotos } from "#hooks/use-hidden-photos";
+import { type ComparePhoto, photoId } from "#utils/compare-groups";
+import { isCurrentDraft, useUntitledDrafts } from "#utils/drafts";
 import { Segmented } from "@servenup/shared/components/Segmented";
 import { count } from "@servenup/shared/utils/words";
 
@@ -21,20 +21,6 @@ const PICKS: { value: DraftPick; label: string }[] = [
 
 /** How many drafts the card shows. */
 const SHOWN = 3;
-
-/** Whether the photo is done with as a draft: unselected in a compare group, or a casual photo. */
-function isDone(data: unknown): boolean {
-  return isUnselected(data) || isCasual(data);
-}
-
-/**
- * Whether the photo is a draft right now: set aside as Undecided, or untitled while untitled photos
- * are kept as drafts. Unselected and casual photos are left out, since they're done with.
- */
-function isCurrentDraft(photo: ComparePhoto, untitledDrafts: boolean): boolean {
-  if (isDone(photo.data)) return false;
-  return isSetAside(photo.data) || (untitledDrafts && titleOf(photo.data) === undefined);
-}
 
 /** A number from the path and seed, the same every time, to shuffle by. */
 function scramble(path: string, seed: number): number {
@@ -62,9 +48,10 @@ export function DraftsCard({ compare }: { compare: CompareRead }) {
   const untitledDrafts = useUntitledDrafts();
   const [pick, setPick] = useState<DraftPick>("random");
   const [seed, setSeed] = useState(() => Math.floor(Math.random() * 2 ** 31));
+  const hidden = useHiddenPhotos();
   const drafts = useMemo(
-    () => compare.photos.filter((photo) => isCurrentDraft(photo, untitledDrafts)),
-    [compare.photos, untitledDrafts],
+    () => compare.photos.filter((photo) => isCurrentDraft(photo.data, untitledDrafts, hidden)),
+    [compare.photos, untitledDrafts, hidden],
   );
   const choose = (next: DraftPick) => {
     if (next === "random") setSeed((s) => s + 1);

@@ -798,8 +798,7 @@
       "peakChroma": 54.01,
       "samples": 9975
     },
-    "notes": "Shows tree roots; 'roots' isn't a tag, since only 1 photo has them.\n\nShows tree roots, now tagged 'roots'.",
-    "compareGroup": "Tiny Mushroom in Moss"
+    "notes": "Shows tree roots; 'roots' isn't a tag, since only 1 photo has them.\n\nShows tree roots, now tagged 'roots'."
   },
   {
     "title": "Mini Mushroom",
@@ -1067,8 +1066,7 @@
       "chroma": 16.98,
       "peakChroma": 38.17,
       "samples": 9490
-    },
-    "compareGroup": "Tiny Mushroom in Moss"
+    }
   },
   {
     "title": "A Decree from the Past",
@@ -1336,8 +1334,7 @@
       "chroma": 10.52,
       "peakChroma": 18.86,
       "samples": 9490
-    },
-    "compareGroup": "Hieroglyph Wall Close-Ups"
+    }
   },
   {
     "title": "Sightseeing the Citadel Halls",
@@ -1607,7 +1604,6 @@
       "samples": 9768
     },
     "notes": "Shows the arcaded gallery (riwaq) around a mosque courtyard; 'arcade' and 'riwaq' aren't tags, since only 2 photos have them.",
-    "compareGroup": "Citadel Mosque Arcade",
     "noGps": false,
     "altText": null
   },
@@ -1892,7 +1888,6 @@
       "samples": 9694
     },
     "notes": "Shows stained glass; 'stained-glass' isn't a tag, since only 1 photo has it.",
-    "compareGroup": "Silhouettes in Mosque Doorway",
     "noGps": false,
     "altText": null
   },
@@ -2164,7 +2159,6 @@
       "samples": 9828
     },
     "notes": "Shows mishkat mosque lamps; 'mishkat' isn't a tag, since only 2 photos have them.",
-    "compareGroup": "Mosque Hanging Lamps",
     "noGps": false,
     "altText": null
   },
@@ -2435,8 +2429,7 @@
       "peakChroma": 24.18,
       "samples": 9348
     },
-    "notes": "Shows mosque carpets; 'carpet' isn't a tag, since only 2 photos have it.",
-    "compareGroup": "Silhouettes in Mosque Doorway"
+    "notes": "Shows mosque carpets; 'carpet' isn't a tag, since only 2 photos have it."
   },
   {
     "title": "Mosque Lanterns",
@@ -2706,7 +2699,6 @@
       "samples": 9768
     },
     "notes": "Shows mishkat mosque lamps; 'mishkat' isn't a tag, since only 2 photos have them.",
-    "compareGroup": "Mosque Hanging Lamps",
     "noGps": false,
     "altText": null
   },
@@ -3784,8 +3776,7 @@
       "chroma": 15.62,
       "peakChroma": 26.93,
       "samples": 9768
-    },
-    "compareGroup": "Pyramid Slope with Tiny Visitors"
+    }
   },
   {
     "title": "Unfinished Glyphs",
@@ -4054,7 +4045,6 @@
       "peakChroma": 28,
       "samples": 9694
     },
-    "compareGroup": "Hieroglyph Wall Close-Ups",
     "noGps": false,
     "altText": null,
     "notes": null
@@ -4600,8 +4590,7 @@
       "chroma": 12.91,
       "peakChroma": 22.52,
       "samples": 9620
-    },
-    "compareGroup": "Pyramid Slope with Tiny Visitors"
+    }
   },
   {
     "title": "Brussels Bike",
@@ -6780,7 +6769,6 @@
         "placement": null
       }
     },
-    "compareGroup": "Lone Figure on Subway Platform",
     "notes": "Quality Check (aspect ratio): the Small version is 500 × 333 (3:2), not the 16:9 crop for a landscape photo.",
     "noGps": false,
     "altText": null
@@ -7603,8 +7591,7 @@
       "chroma": 1.78,
       "peakChroma": 5.54,
       "samples": 9825
-    },
-    "compareGroup": "Silhouettes at Riverside Windows"
+    }
   },
   {
     "id": 35,
@@ -7876,7 +7863,6 @@
       "peakChroma": 10.39,
       "samples": 9956
     },
-    "compareGroup": "Apartment Tower Facades",
     "notes": "Quality Check (aspect ratio): the Small version is 500 × 288 (1.74:1), not the 16:9 crop for a landscape photo."
   },
   {
@@ -8149,8 +8135,7 @@
       "peakChroma": 44.78,
       "samples": 9801
     },
-    "notes": "Shows a tree stump; 'tree-stump' isn't a tag, since only 1 photo has one.\n\nQuality Check (aspect ratio): the Small version is 500 × 333 (3:2), not the 16:9 crop for a landscape photo.",
-    "compareGroup": "Appalachian Trail Markers"
+    "notes": "Shows a tree stump; 'tree-stump' isn't a tag, since only 1 photo has one.\n\nQuality Check (aspect ratio): the Small version is 500 × 333 (3:2), not the 16:9 crop for a landscape photo."
   },
   {
     "title": "Art not Ads",
@@ -9507,8 +9492,7 @@
       "chroma": 4.24,
       "peakChroma": 8.75,
       "samples": 10050
-    },
-    "compareGroup": "Great Highway Along Ocean Beach"
+    }
   },
   {
     "title": "Beach Volleyball for All",
@@ -9777,8 +9761,7 @@
       "chroma": 5.34,
       "peakChroma": 8.09,
       "samples": 9975
-    },
-    "compareGroup": "Volleyball Nets on Ocean Beach"
+    }
   },
   {
     "title": "Becky's Mixtape Cover",
@@ -11139,8 +11122,7 @@
     },
     "noGps": false,
     "altText": null,
-    "notes": null,
-    "compareGroup": "Golden Gate Bridge Across the Bay"
+    "notes": null
   },
   {
     "id": 38,
@@ -12235,7 +12217,6 @@
       "peakChroma": 23.19,
       "samples": 10050
     },
-    "compareGroup": "Koi from Above",
     "noGps": false,
     "altText": null,
     "notes": null
@@ -12779,7 +12760,6 @@
       "peakChroma": 37.3,
       "samples": 9916
     },
-    "compareGroup": "Lower Manhattan Skyline from Brooklyn",
     "notes": "Quality Check (aspect ratio): the Small version is 500 × 277 (1.81:1), not the 16:9 crop for a landscape photo."
   },
   {
@@ -14175,7 +14155,6 @@
       "peakChroma": 33.49,
       "samples": 9856
     },
-    "compareGroup": "Lower Manhattan Skyline from Brooklyn",
     "notes": "Quality Check (aspect ratio): the Small version is 500 × 301 (1.66:1), not the 16:9 crop for a landscape photo."
   },
   {
@@ -14466,8 +14445,7 @@
         "edge": "blocks",
         "rotation": -13
       }
-    ],
-    "compareGroup": "Giant Bubbles in Central Park"
+    ]
   },
   {
     "id": 42,
@@ -15548,8 +15526,7 @@
       "peakChroma": 0.01,
       "samples": 9694
     },
-    "notes": null,
-    "compareGroup": "Church Tower Clock Gears"
+    "notes": null
   },
   {
     "title": "Cobblestone Street",
@@ -17192,7 +17169,6 @@
       "peakChroma": 48.94,
       "samples": 9709
     },
-    "compareGroup": "Crabs Among Mossy Rocks",
     "notes": "Quality Check (aspect ratio): the Small version is 500 × 270 (1.85:1), not the 16:9 crop for a landscape photo."
   },
   {
@@ -17744,7 +17720,6 @@
       "samples": 9828
     },
     "notes": "Shows a manhole cover; 'manhole-cover' isn't a tag, since only 2 photos have one.\n\nShows a manhole cover, now tagged 'manhole-covers' (4 photos have one).",
-    "compareGroup": "Steep Street at Dusk",
     "noGps": false,
     "altText": null
   },
@@ -19699,8 +19674,7 @@
       "peakChroma": 30.95,
       "samples": 10115
     },
-    "notes": "Shows a carved tengu mask; 'tengu' and 'masks' aren't tags, since only 2 photos have them.",
-    "compareGroup": "Tengu Mask at the Shrine"
+    "notes": "Shows a carved tengu mask; 'tengu' and 'masks' aren't tags, since only 2 photos have them."
   },
   {
     "title": "Late Night in Kobe",
@@ -19970,8 +19944,7 @@
       "peakChroma": 17.63,
       "samples": 9768
     },
-    "notes": "Shows vending machines; 'vending-machines' isn't a tag, since only 1 photo has them.",
-    "compareGroup": "Kobe Night Alley"
+    "notes": "Shows vending machines; 'vending-machines' isn't a tag, since only 1 photo has them."
   },
   {
     "title": "Seoul Streets V",
@@ -20244,8 +20217,7 @@
       "chroma": 10.7,
       "peakChroma": 27.73,
       "samples": 10115
-    },
-    "compareGroup": "Narrow Alleys Lined with Signs"
+    }
   },
   {
     "title": "Tags on the Tree",
@@ -20514,8 +20486,7 @@
       "chroma": 10.15,
       "peakChroma": 25.09,
       "samples": 9900
-    },
-    "compareGroup": "Paper Tags on Pine Tree"
+    }
   },
   {
     "title": "Quiet Daytime at the Avenue of Youth",
@@ -20788,8 +20759,7 @@
       "chroma": 12.91,
       "peakChroma": 40.57,
       "samples": 9900
-    },
-    "compareGroup": "Sign-Lined Shopping Street"
+    }
   },
   {
     "title": "Shrine in a Shrine",
@@ -21874,8 +21844,7 @@
       "chroma": 12.62,
       "peakChroma": 31.45,
       "samples": 10050
-    },
-    "compareGroup": "Sign-Lined Shopping Street"
+    }
   },
   {
     "title": "Avenue of Youth III",
@@ -23276,8 +23245,7 @@
         "edge": "blocks",
         "rotation": 38
       }
-    ],
-    "compareGroup": "Park Pavilion"
+    ]
   },
   {
     "title": "Pavillion Ceiling",
@@ -23553,8 +23521,7 @@
       "chroma": 17.17,
       "peakChroma": 36.79,
       "samples": 9801
-    },
-    "compareGroup": "Dancheong Ceilings from Below"
+    }
   },
   {
     "title": "Tapgol Pavillion",
@@ -23920,8 +23887,7 @@
         "rotation": -18,
         "keep": true
       }
-    ],
-    "compareGroup": "Park Pavilion"
+    ]
   },
   {
     "title": "Utilities Array",
@@ -25036,8 +25002,7 @@
       "chroma": 12.57,
       "peakChroma": 23.17,
       "samples": 9975
-    },
-    "compareGroup": "Near duplicates of DSCF0309-2.jpg"
+    }
   },
   {
     "title": "Seoul Streets I",
@@ -25360,8 +25325,7 @@
         "shape": "circle",
         "edge": "blocks"
       }
-    ],
-    "compareGroup": "Narrow Alleys Lined with Signs"
+    ]
   },
   {
     "title": "Seoul Streets II",
@@ -25664,8 +25628,7 @@
         "edge": "blocks",
         "rotation": -7
       }
-    ],
-    "compareGroup": "Narrow Alleys Lined with Signs"
+    ]
   },
   {
     "title": "Other Side of the Bridge",
@@ -26502,8 +26465,7 @@
         "shape": "circle",
         "edge": "blocks"
       }
-    ],
-    "compareGroup": "Narrow Alleys Lined with Signs"
+    ]
   },
   {
     "title": "Canal & Mountain & Houses",
@@ -28710,7 +28672,6 @@
       "peakChroma": 23.39,
       "samples": 9768
     },
-    "compareGroup": "Hagi Castle Moat",
     "noGps": false,
     "altText": null,
     "notes": null
@@ -29536,8 +29497,7 @@
       "chroma": 5.55,
       "peakChroma": 16.89,
       "samples": 9900
-    },
-    "compareGroup": "Near duplicates of DSCF0806-2.jpg"
+    }
   },
   {
     "title": "Japanese Atlus",
@@ -30641,8 +30601,7 @@
       "chroma": 30.07,
       "peakChroma": 74.75,
       "samples": 10050
-    },
-    "compareGroup": "Temple Gate Under Lantern Canopy"
+    }
   },
   {
     "title": "Baby Buddha Balloon",
@@ -31188,8 +31147,7 @@
       "chroma": 47.77,
       "peakChroma": 76.63,
       "samples": 10050
-    },
-    "compareGroup": "Lantern Canopy Looking Up"
+    }
   },
   {
     "title": "Prayers on Lanterns",
@@ -31735,8 +31693,7 @@
       "chroma": 37.46,
       "peakChroma": 78.61,
       "samples": 9768
-    },
-    "compareGroup": "Laughing Buddha Statue Before Lanterns"
+    }
   },
   {
     "title": "Night Settling Over Hagi",
@@ -32555,8 +32512,7 @@
       "chroma": 33.52,
       "peakChroma": 85.45,
       "samples": 10050
-    },
-    "compareGroup": "Rows of Colorful Lotus Lanterns"
+    }
   },
   {
     "title": "Hagi Castle Town Door",
@@ -33101,8 +33057,7 @@
       "chroma": 34.87,
       "peakChroma": 78.01,
       "samples": 10050
-    },
-    "compareGroup": "Main Hall Under Lanterns at Night"
+    }
   },
   {
     "title": "Temple Hall Open",
@@ -33376,7 +33331,6 @@
       "peakChroma": 46.22,
       "samples": 9900
     },
-    "compareGroup": "Main Hall Under Lanterns at Night",
     "faces": [
       {
         "x": 4595,
@@ -33715,8 +33669,7 @@
       "chroma": 14.78,
       "peakChroma": 52.15,
       "samples": 9801
-    },
-    "compareGroup": "Temple Roof and Moon at Night"
+    }
   },
   {
     "title": "Moon Above the Temple",
@@ -33989,8 +33942,7 @@
       "chroma": 0,
       "peakChroma": 0.01,
       "samples": 9975
-    },
-    "compareGroup": "Temple Roof and Moon at Night"
+    }
   },
   {
     "title": "Lanterns Outside the Temple",
@@ -34534,8 +34486,7 @@
       "chroma": 14.48,
       "peakChroma": 19.16,
       "samples": 10050
-    },
-    "compareGroup": "Tokoji Stone Lantern Rows"
+    }
   },
   {
     "title": "Gyeongbokgung Taillights",
@@ -34812,8 +34763,7 @@
       "chroma": 9.52,
       "peakChroma": 20,
       "samples": 10050
-    },
-    "compareGroup": "Night Light Trails"
+    }
   },
   {
     "title": "Gates & Lanterns",
@@ -35084,8 +35034,7 @@
       "chroma": 10.7,
       "peakChroma": 20.49,
       "samples": 9900
-    },
-    "compareGroup": "Tokoji Stone Lantern Rows"
+    }
   },
   {
     "title": "Hill to Itaewon I",
@@ -35358,8 +35307,7 @@
       "chroma": 8.81,
       "peakChroma": 20.53,
       "samples": 10050
-    },
-    "compareGroup": "Night Street with Crosswalk Markings"
+    }
   },
   {
     "title": "Hill to Itaewon II",
@@ -35632,8 +35580,7 @@
       "chroma": 12.44,
       "peakChroma": 25.86,
       "samples": 9828
-    },
-    "compareGroup": "Night Street with Crosswalk Markings"
+    }
   },
   {
     "title": "Countryside Tracks",
@@ -39492,7 +39439,6 @@
       "peakChroma": 23.95,
       "samples": 9768
     },
-    "compareGroup": "Rainy Myeongdong Alley",
     "faces": [
       {
         "x": 1627,
@@ -40877,7 +40823,6 @@
       "peakChroma": 28.96,
       "samples": 9828
     },
-    "compareGroup": "Rainy Myeongdong Alley",
     "faces": [
       {
         "x": 1454,
@@ -41171,7 +41116,6 @@
       "peakChroma": 32.41,
       "samples": 9912
     },
-    "compareGroup": "Rainy Myeongdong Alley",
     "faces": [
       {
         "x": 2102,
@@ -41467,8 +41411,7 @@
       "chroma": 8.5,
       "peakChroma": 22.95,
       "samples": 9744
-    },
-    "compareGroup": "Rainy Myeongdong Alley"
+    }
   },
   {
     "title": "Ichibata Electric Railway Train I",
@@ -45873,7 +45816,6 @@
       "peakChroma": 21.66,
       "samples": 9975
     },
-    "compareGroup": "Masterpiece Storefront",
     "faces": [
       {
         "x": 5407,
@@ -48348,8 +48290,7 @@
       "chroma": 9.99,
       "peakChroma": 19.62,
       "samples": 9975
-    },
-    "compareGroup": "Palace Gate in the Wall"
+    }
   },
   {
     "title": "Island Torii",
@@ -48891,8 +48832,7 @@
       "chroma": 8.51,
       "peakChroma": 20.01,
       "samples": 9694
-    },
-    "compareGroup": "Distant Dock on the Pond"
+    }
   },
   {
     "title": "Pagoda in the Pond",
@@ -49173,8 +49113,7 @@
       "chroma": 15.35,
       "peakChroma": 26.95,
       "samples": 9975
-    },
-    "compareGroup": "Pavilion Across the Pond"
+    }
   },
   {
     "title": "Fall Into Reading",
@@ -49443,8 +49382,7 @@
       "chroma": 23.03,
       "peakChroma": 41.52,
       "samples": 9768
-    },
-    "compareGroup": "Autumn Meadow Edge"
+    }
   },
   {
     "title": "Bentenjima Tourists",
@@ -49986,8 +49924,7 @@
       "chroma": 8.95,
       "peakChroma": 23.95,
       "samples": 10030
-    },
-    "compareGroup": "Autumn Trees Reflected in the Pond"
+    }
   },
   {
     "title": "Steam Train",
@@ -51348,8 +51285,7 @@
       "chroma": 18.88,
       "peakChroma": 42.14,
       "samples": 10050
-    },
-    "compareGroup": "Footbridge in Autumn Woods"
+    }
   },
   {
     "title": "Autumn Pond",
@@ -51618,8 +51554,7 @@
       "chroma": 8.11,
       "peakChroma": 23.75,
       "samples": 10030
-    },
-    "compareGroup": "Autumn Trees Reflected in the Pond"
+    }
   },
   {
     "title": "Another Palace Section",
@@ -55870,8 +55805,7 @@
       "chroma": 7.86,
       "peakChroma": 18.01,
       "samples": 9768
-    },
-    "compareGroup": "Cheonggyecheon Underpass"
+    }
   },
   {
     "title": "Passing by the Canal II",
@@ -56417,8 +56351,7 @@
       "chroma": 16.44,
       "peakChroma": 39.29,
       "samples": 10050
-    },
-    "compareGroup": "Trail Markers on Tree Trunks"
+    }
   },
   {
     "title": "Under the Bridge",
@@ -56695,8 +56628,7 @@
       "chroma": 8.1,
       "peakChroma": 21.4,
       "samples": 9975
-    },
-    "compareGroup": "Cheonggyecheon Underpass"
+    }
   },
   {
     "title": "Ivy Takeover",
@@ -56969,7 +56901,6 @@
       "peakChroma": 9.72,
       "samples": 9801
     },
-    "compareGroup": "Trail Markers on Tree Trunks",
     "notes": "Quality Check (aspect ratio): the Small version is 333 × 500 (2:3), not the 5:7 crop for a portrait photo."
   },
   {
@@ -57238,8 +57169,7 @@
       "chroma": 12.06,
       "peakChroma": 26.97,
       "samples": 9975
-    },
-    "compareGroup": "Stepping Stones Across the Stream"
+    }
   },
   {
     "title": "Skip Across the Stream",
@@ -57517,8 +57447,7 @@
       "peakChroma": 21.9,
       "samples": 9975
     },
-    "notes": "Shows jingeomdari stepping stones; 'jingeomdari' isn't a tag, since only 1 photo has them.",
-    "compareGroup": "Stepping Stones Across the Stream"
+    "notes": "Shows jingeomdari stepping stones; 'jingeomdari' isn't a tag, since only 1 photo has them."
   },
   {
     "title": "Passing by the Canal I",
@@ -60523,8 +60452,7 @@
       "chroma": 17.29,
       "peakChroma": 37.73,
       "samples": 9975
-    },
-    "compareGroup": "Boardwalk Through the Marsh"
+    }
   },
   {
     "title": "Rainy Day Walk by the Castle",
@@ -61706,8 +61634,7 @@
       "chroma": 7.22,
       "peakChroma": 12.9,
       "samples": 10050
-    },
-    "compareGroup": "Skyline from the City Wall"
+    }
   },
   {
     "title": "Horikawa Boat Turn",
@@ -62523,7 +62450,6 @@
       "peakChroma": 22.77,
       "samples": 9912
     },
-    "compareGroup": "Boardwalk Through the Marsh",
     "noGps": false,
     "altText": null,
     "notes": null
@@ -62798,8 +62724,7 @@
       "chroma": 9.45,
       "peakChroma": 19.64,
       "samples": 10050
-    },
-    "compareGroup": "Window Into Nature"
+    }
   },
   {
     "title": "Nature Walk",
@@ -63071,8 +62996,7 @@
       "chroma": 12.71,
       "peakChroma": 24.58,
       "samples": 9768
-    },
-    "compareGroup": "Boardwalk Through the Marsh"
+    }
   },
   {
     "title": "Lichen Bench",
@@ -64166,7 +64090,6 @@
       "peakChroma": 17.98,
       "samples": 9975
     },
-    "compareGroup": "Dense Hillside Houses",
     "noGps": false,
     "altText": null,
     "notes": null
@@ -64438,8 +64361,7 @@
       "chroma": 13.13,
       "peakChroma": 36.28,
       "samples": 10050
-    },
-    "compareGroup": "Window Into Nature"
+    }
   },
   {
     "title": "Suitorou Animal Lanterns",
@@ -73515,8 +73437,7 @@
       "chroma": 20.82,
       "peakChroma": 46.89,
       "samples": 9828
-    },
-    "compareGroup": "Tree-Lined Path on Boston Common"
+    }
   },
   {
     "title": "We ♥︎ Boston",
@@ -74885,8 +74806,7 @@
       "chroma": 16.35,
       "peakChroma": 34.8,
       "samples": 10115
-    },
-    "compareGroup": "Tree-Lined Path on Boston Common"
+    }
   },
   {
     "title": "Jongmyo Entrance",
@@ -77072,7 +76992,6 @@
       "samples": 9711
     },
     "notes": "Shows a waterfall; 'waterfall' isn't a tag, since only 1 photo has one.",
-    "compareGroup": "Arima Stone Stream Channel",
     "noGps": false,
     "altText": null
   },
@@ -77344,7 +77263,6 @@
       "peakChroma": 14.19,
       "samples": 10050
     },
-    "compareGroup": "Arima Stone Stream Channel",
     "noGps": false,
     "altText": null,
     "notes": null
@@ -79086,8 +79004,7 @@
       "chroma": 11.1,
       "peakChroma": 37.87,
       "samples": 10030
-    },
-    "compareGroup": "Red Line Train at the Platform"
+    }
   },
   {
     "title": "RED LINE INBOUND",
@@ -79364,8 +79281,7 @@
       "chroma": 10.61,
       "peakChroma": 31.64,
       "samples": 9975
-    },
-    "compareGroup": "Red Line Train at the Platform"
+    }
   },
   {
     "title": "Jongmyo Window",
@@ -87566,7 +87482,6 @@
       "peakChroma": 52.46,
       "samples": 9801
     },
-    "compareGroup": "Lantern Rows from Above",
     "notes": "Quality Check (aspect ratio): the Small version is 333 × 500 (2:3), not the 5:7 crop for a portrait photo.",
     "noGps": false,
     "altText": null
@@ -90271,8 +90186,7 @@
       "chroma": 11.05,
       "peakChroma": 32.41,
       "samples": 10050
-    },
-    "compareGroup": "Namsan Forest Boardwalk"
+    }
   },
   {
     "title": "Mizuo Shrine",
@@ -91700,7 +91614,6 @@
       "peakChroma": 31.84,
       "samples": 10050
     },
-    "compareGroup": "Namsan Forest Boardwalk",
     "noGps": false,
     "altText": null,
     "notes": null
@@ -95273,8 +95186,7 @@
       "chroma": 12.57,
       "peakChroma": 27.66,
       "samples": 10115
-    },
-    "compareGroup": "Doorstep Autumn Decorations"
+    }
   },
   {
     "title": "Beacon Hill Stoop II",
@@ -95547,8 +95459,7 @@
       "chroma": 6.27,
       "peakChroma": 15.46,
       "samples": 10115
-    },
-    "compareGroup": "Doorstep Autumn Decorations"
+    }
   },
   {
     "title": "Train to Busan IX",
@@ -97713,8 +97624,7 @@
       "chroma": 10.69,
       "peakChroma": 16.54,
       "samples": 9768
-    },
-    "compareGroup": "Seoul Rooftops from Namsan"
+    }
   },
   {
     "title": "Houses & Cars III",
@@ -98254,8 +98164,7 @@
       "chroma": 9.71,
       "peakChroma": 14.91,
       "samples": 9975
-    },
-    "compareGroup": "Seoul Rooftops from Namsan"
+    }
   },
   {
     "title": "Neighboring Tower",
@@ -102919,8 +102828,7 @@
       "chroma": 11.9,
       "peakChroma": 25.04,
       "samples": 9975
-    },
-    "compareGroup": "Brownstones Behind Trees"
+    }
   },
   {
     "title": "Houses & Cars I",
@@ -103188,8 +103096,7 @@
       "chroma": 8.87,
       "peakChroma": 17.94,
       "samples": 10050
-    },
-    "compareGroup": "Brownstones Behind Trees"
+    }
   },
   {
     "title": "Forest Buddha",
@@ -109953,8 +109860,7 @@
       "chroma": 9.77,
       "peakChroma": 24.37,
       "samples": 9912
-    },
-    "compareGroup": "Beacon Hill Street in Autumn"
+    }
   },
   {
     "title": "'Sup, Squirrel?",
@@ -112908,7 +112814,6 @@
       "peakChroma": 11.22,
       "samples": 9828
     },
-    "compareGroup": "Kobe Night Alley",
     "noGps": false,
     "altText": null,
     "notes": null
@@ -120184,8 +120089,7 @@
       "chroma": 21.7,
       "peakChroma": 64.91,
       "samples": 9975
-    },
-    "compareGroup": "Temple Gate Under Lantern Canopy"
+    }
   },
   {
     "title": "Passing by Lanterns",
@@ -120480,8 +120384,7 @@
         "blocks": 8,
         "keep": true
       }
-    ],
-    "compareGroup": "Rows of Colorful Lotus Lanterns"
+    ]
   },
   {
     "title": "Lanterns From Below",
@@ -120754,8 +120657,7 @@
       "chroma": 56,
       "peakChroma": 84.99,
       "samples": 9900
-    },
-    "compareGroup": "Rows of Colorful Lotus Lanterns"
+    }
   },
   {
     "title": "Columns of Lanterns in Daylight",
@@ -121028,8 +120930,7 @@
       "chroma": 67.95,
       "peakChroma": 91.92,
       "samples": 10050
-    },
-    "compareGroup": "Lantern Canopy Looking Up"
+    }
   },
   {
     "title": "Buddhas at the Entrance",
@@ -121575,8 +121476,7 @@
       "chroma": 35.8,
       "peakChroma": 76.52,
       "samples": 9975
-    },
-    "compareGroup": "Temple Eaves with Lanterns"
+    }
   },
   {
     "title": "Rows of Lanterns in Daylight",
@@ -121849,8 +121749,7 @@
       "chroma": 58.89,
       "peakChroma": 82.36,
       "samples": 9900
-    },
-    "compareGroup": "Rows of Colorful Lotus Lanterns"
+    }
   },
   {
     "title": "Kani",
@@ -122939,8 +122838,7 @@
       "chroma": 31.18,
       "peakChroma": 68.31,
       "samples": 9900
-    },
-    "compareGroup": "Laughing Buddha Statue Before Lanterns"
+    }
   },
   {
     "title": "Closed Shrine",
@@ -124851,7 +124749,6 @@
         "placement": null
       }
     },
-    "compareGroup": "Lattice Door in Dark Room",
     "noGps": false,
     "altText": null
   },
@@ -125126,8 +125023,7 @@
       "chroma": 37.34,
       "peakChroma": 79.11,
       "samples": 9900
-    },
-    "compareGroup": "Temple Eaves with Lanterns"
+    }
   },
   {
     "title": "Door & Prayers",
@@ -125674,7 +125570,6 @@
       "samples": 9975
     },
     "notes": "Shows a byobu folding screen in a machiya townhouse; 'byobu' and 'machiya' aren't tags, since only 1–2 photos have them.\n\nShows a machiya townhouse interior, now tagged 'machiya'.",
-    "compareGroup": "Lattice Door in Dark Room",
     "noGps": false,
     "altText": null
   },
@@ -125945,7 +125840,6 @@
       "peakChroma": 65.24,
       "samples": 10050
     },
-    "compareGroup": "Rows of Colorful Lotus Lanterns",
     "noGps": false,
     "altText": null,
     "notes": null
@@ -127060,7 +126954,6 @@
       "samples": 10050
     },
     "notes": "Shows a machiya townhouse; 'machiya' isn't a tag, since only 2 photos have it.\n\nShows a machiya townhouse, now tagged 'machiya'.",
-    "compareGroup": "Lattice Door in Dark Room",
     "noGps": false,
     "altText": null
   },
@@ -130572,7 +130465,6 @@
       "peakChroma": 25.24,
       "samples": 9900
     },
-    "compareGroup": "Gulls Flying at Sunrise",
     "noGps": false,
     "altText": null,
     "notes": null
@@ -130843,8 +130735,7 @@
       "chroma": 10.01,
       "peakChroma": 26.95,
       "samples": 9825
-    },
-    "compareGroup": "Sticker-Covered Alley Walls"
+    }
   },
   {
     "id": 48,
@@ -131934,7 +131825,6 @@
       "peakChroma": 0.01,
       "samples": 10080
     },
-    "compareGroup": "Church Tower Clock Gears",
     "notes": "Quality Check (aspect ratio): the Small version is 500 × 255 (1.96:1), not the 16:9 crop for a landscape photo."
   },
   {
@@ -132207,7 +132097,6 @@
       "peakChroma": 0.01,
       "samples": 9727
     },
-    "compareGroup": "Church Tower Clock Gears",
     "notes": "Quality Check (aspect ratio): the Small version is 500 × 259 (1.93:1), not the 16:9 crop for a landscape photo."
   },
   {
@@ -133574,8 +133463,7 @@
       "chroma": 0.01,
       "peakChroma": 0.01,
       "samples": 10050
-    },
-    "compareGroup": "Grand Central Concourse Crowds"
+    }
   },
   {
     "id": 53,
@@ -134391,8 +134279,7 @@
       "chroma": 8.54,
       "peakChroma": 15.02,
       "samples": 10050
-    },
-    "compareGroup": "Gulls on the Beach at Dawn"
+    }
   },
   {
     "id": 2,
@@ -134959,8 +134846,7 @@
       "chroma": 14.07,
       "peakChroma": 25.49,
       "samples": 9975
-    },
-    "compareGroup": "Pavilion Across the Pond"
+    }
   },
   {
     "title": "Domed Hallway",
@@ -135233,8 +135119,7 @@
       "peakChroma": 30.37,
       "samples": 10050
     },
-    "notes": "Shows a domed, arcaded gallery (riwaq); 'arcade', 'riwaq' and 'domes' aren't tags, since only 2 photos have each.",
-    "compareGroup": "Citadel Mosque Arcade"
+    "notes": "Shows a domed, arcaded gallery (riwaq); 'arcade', 'riwaq' and 'domes' aren't tags, since only 2 photos have each."
   },
   {
     "title": "Heron on a Stroll",
@@ -138218,8 +138103,7 @@
       "chroma": 18.57,
       "peakChroma": 28.33,
       "samples": 9694
-    },
-    "compareGroup": "Bumblebee on Purple Flowers"
+    }
   },
   {
     "title": "Self Portrait in Waveny Windows",
@@ -138755,8 +138639,7 @@
       "chroma": 16.58,
       "peakChroma": 35.75,
       "samples": 9694
-    },
-    "compareGroup": "Lily Pads on Dark Water"
+    }
   },
   {
     "title": "Caged Glory",
@@ -139292,8 +139175,7 @@
       "chroma": 5.72,
       "peakChroma": 13.21,
       "samples": 10050
-    },
-    "compareGroup": "Convex Mirror Reflections"
+    }
   },
   {
     "title": "Trampled Beauty",
@@ -143049,7 +142931,6 @@
       "peakChroma": 25.78,
       "samples": 10050
     },
-    "compareGroup": "Harbor Full of Moored Boats",
     "noGps": false,
     "altText": null,
     "notes": null
@@ -143322,7 +143203,6 @@
       "samples": 10050
     },
     "notes": "Shows a lighthouse; 'lighthouse' isn't a tag, since only 1 photo has one.",
-    "compareGroup": "Harbor Full of Moored Boats",
     "noGps": false,
     "altText": null
   },
@@ -144400,7 +144280,6 @@
       "peakChroma": 19.11,
       "samples": 9768
     },
-    "compareGroup": "Golden Gate Bridge Across the Bay",
     "noGps": false,
     "altText": null,
     "notes": null
@@ -146826,8 +146705,7 @@
       "chroma": 3.81,
       "peakChroma": 7.44,
       "samples": 10050
-    },
-    "compareGroup": "Convex Mirror Reflections"
+    }
   },
   {
     "title": "NYC Architecture II",
@@ -149265,8 +149143,7 @@
       "chroma": 5.03,
       "peakChroma": 11.51,
       "samples": 10050
-    },
-    "compareGroup": "Vintage Typewriter Close-Ups"
+    }
   },
   {
     "title": "Chelsea III",
@@ -149802,8 +149679,7 @@
       "chroma": 0.01,
       "peakChroma": 0.01,
       "samples": 10050
-    },
-    "compareGroup": "Waiting in Chelsea Market"
+    }
   },
   {
     "title": "Waiting in Chelsea I",
@@ -150075,7 +149951,6 @@
       "peakChroma": 0.01,
       "samples": 9694
     },
-    "compareGroup": "Waiting in Chelsea Market",
     "notes": "Quality Check (pixelation): The man in glasses on the bench in the centre is looking down at his phone; his face is in focus and clearly visible."
   },
   {
@@ -155504,7 +155379,6 @@
       "peakChroma": 21.67,
       "samples": 9984
     },
-    "compareGroup": "Scallop Shell on Pebbles",
     "notes": "Quality Check (aspect ratio): the Small version is 500 × 304 (1.64:1), not the 16:9 crop for a landscape photo.",
     "noGps": false,
     "altText": null
@@ -155779,7 +155653,6 @@
       "peakChroma": 17.45,
       "samples": 10086
     },
-    "compareGroup": "Scallop Shell on Pebbles",
     "notes": "Quality Check (aspect ratio): the Small version is 500 × 333 (3:2), not the 16:9 crop for a landscape photo.",
     "noGps": false,
     "altText": null
@@ -157393,7 +157266,6 @@
       "peakChroma": 10.05,
       "samples": 9216
     },
-    "compareGroup": "Snowy Creek Banks",
     "noGps": false,
     "altText": null,
     "notes": null
@@ -159816,8 +159688,7 @@
       "peakChroma": 0,
       "samples": 9728
     },
-    "notes": "Shows a church attic with Gothic tracery; 'attic' and 'tracery' aren't tags, since only 1–2 photos have them.\n\nQuality Check (aspect ratio): the Small version is 500 × 295 (1.69:1), not the 16:9 crop for a landscape photo.",
-    "compareGroup": "Church Tower Windows in the Dark"
+    "notes": "Shows a church attic with Gothic tracery; 'attic' and 'tracery' aren't tags, since only 1–2 photos have them.\n\nQuality Check (aspect ratio): the Small version is 500 × 295 (1.69:1), not the 16:9 crop for a landscape photo."
   },
   {
     "id": 3,
@@ -161782,7 +161653,6 @@
       "peakChroma": 34.95,
       "samples": 10001
     },
-    "compareGroup": "Sticker-Covered Alley Walls",
     "notes": "Quality Check (aspect ratio): the Small version is 500 × 267 (1.87:1), not the 16:9 crop for a landscape photo."
   },
   {
@@ -162339,8 +162209,7 @@
       "chroma": 5.55,
       "peakChroma": 2.64,
       "samples": 10050
-    },
-    "compareGroup": "Red Lanterns at Night"
+    }
   },
   {
     "title": "Late Night Lanterns",
@@ -162618,8 +162487,7 @@
       "chroma": 5.34,
       "peakChroma": 8.81,
       "samples": 9768
-    },
-    "compareGroup": "Red Lanterns at Night"
+    }
   },
   {
     "title": "Lazib Signpost",
@@ -164800,8 +164668,7 @@
       "chroma": 7.96,
       "peakChroma": 14.27,
       "samples": 9825
-    },
-    "compareGroup": "Grand Central Concourse Crowds"
+    }
   },
   {
     "title": "Looking at the Castle",
@@ -166440,8 +166307,7 @@
       "chroma": 30.72,
       "peakChroma": 68.74,
       "samples": 9828
-    },
-    "compareGroup": "Footbridge in Autumn Woods"
+    }
   },
   {
     "title": "Looking Over the Lake",
@@ -168901,8 +168767,7 @@
       "chroma": 17.64,
       "peakChroma": 31.74,
       "samples": 9900
-    },
-    "compareGroup": "Dancheong Ceilings from Below"
+    }
   },
   {
     "id": 29,
@@ -170546,7 +170411,6 @@
       "peakChroma": 30.38,
       "samples": 9880
     },
-    "compareGroup": "Appalachian Trail Markers",
     "notes": "Quality Check (aspect ratio): the Small version is 500 × 292 (1.71:1), not the 16:9 crop for a landscape photo."
   },
   {
@@ -171106,8 +170970,7 @@
       "peakChroma": 28.24,
       "samples": 9912
     },
-    "notes": "Shows sand dunes; 'sand-dunes' isn't a tag, since only 1 photo has them.",
-    "compareGroup": "Ocean Beach Parking Lot"
+    "notes": "Shows sand dunes; 'sand-dunes' isn't a tag, since only 1 photo has them."
   },
   {
     "title": "Oculus",
@@ -172189,7 +172052,6 @@
       "peakChroma": 51.88,
       "samples": 9825
     },
-    "compareGroup": "Williamsburg Bridge Walkway",
     "notes": "Quality Check (aspect ratio): the Small version is 500 × 287 (1.74:1), not the 16:9 crop for a landscape photo."
   },
   {
@@ -172462,7 +172324,6 @@
       "peakChroma": 41.63,
       "samples": 10087
     },
-    "compareGroup": "Sticker-Covered Alley Walls",
     "notes": "Quality Check (aspect ratio): the Small version is 500 × 292 (1.71:1), not the 16:9 crop for a landscape photo."
   },
   {
@@ -173273,8 +173134,7 @@
       "peakChroma": 27,
       "samples": 9728
     },
-    "notes": "Shows a goat with hay in a barn; 'goats', 'farm-animals', 'hay' and 'barn' aren't tags, since only this photo has them.\n\nQuality Check (aspect ratio): the Small version is 500 × 294 (1.70:1), not the 16:9 crop for a landscape photo.\n\nShows a goat with hay in a barn, now tagged 'goats', 'farm-animals' and 'farm'; 'hay' and 'barn' aren't tags, since only 2 photos have them.",
-    "compareGroup": "Goats at the Hay Feeder"
+    "notes": "Shows a goat with hay in a barn; 'goats', 'farm-animals', 'hay' and 'barn' aren't tags, since only this photo has them.\n\nQuality Check (aspect ratio): the Small version is 500 × 294 (1.70:1), not the 16:9 crop for a landscape photo.\n\nShows a goat with hay in a barn, now tagged 'goats', 'farm-animals' and 'farm'; 'hay' and 'barn' aren't tags, since only 2 photos have them."
   },
   {
     "title": "Open Air Museum",
@@ -174367,7 +174227,6 @@
       "peakChroma": 14.89,
       "samples": 9975
     },
-    "compareGroup": "Seal Rock Row Houses",
     "notes": "Quality Check (pixelation): The rear plate of the white Volvo SUV on the left and the front plate of the tan sedan on the right are readable."
   },
   {
@@ -175191,7 +175050,6 @@
       "peakChroma": 26.57,
       "samples": 9694
     },
-    "compareGroup": "Tokoji Stone Lantern Rows",
     "noGps": false,
     "altText": null,
     "notes": null
@@ -175750,7 +175608,6 @@
       "peakChroma": 26.48,
       "samples": 9856
     },
-    "compareGroup": "Lower Manhattan Skyline from Brooklyn",
     "notes": "Quality Check (aspect ratio): the Small version is 500 × 299 (1.67:1), not the 16:9 crop for a landscape photo."
   },
   {
@@ -176023,7 +175880,6 @@
       "peakChroma": 38.93,
       "samples": 9652
     },
-    "compareGroup": "Appalachian Trail Markers",
     "notes": "Quality Check (aspect ratio): the Small version is 500 × 298 (1.68:1), not the 16:9 crop for a landscape photo.",
     "noGps": false,
     "altText": null
@@ -181466,7 +181322,6 @@
       "peakChroma": 19.73,
       "samples": 10050
     },
-    "compareGroup": "Koi from Above",
     "noGps": false,
     "altText": null,
     "notes": null
@@ -183634,8 +183489,7 @@
       "chroma": 2.7,
       "peakChroma": 7.1,
       "samples": 9828
-    },
-    "compareGroup": "Shide Paper Close-Ups"
+    }
   },
   {
     "title": "Sakura Sundown",
@@ -184450,7 +184304,6 @@
       "peakChroma": 14.53,
       "samples": 9900
     },
-    "compareGroup": "Seal Rock Row Houses",
     "notes": "Quality Check (pixelation): The rear plate of the silver Nissan pickup in the foreground, right of centre, is readable.",
     "noGps": false,
     "altText": null
@@ -184726,7 +184579,6 @@
       "peakChroma": 23.8,
       "samples": 9975
     },
-    "compareGroup": "Seal Rock Row Houses",
     "notes": "Quality Check (pixelation): The front plate of the black minivan parked by the tree on the left is readable.",
     "noGps": false,
     "altText": null
@@ -185001,7 +184853,6 @@
       "peakChroma": 49.97,
       "samples": 10010
     },
-    "compareGroup": "Crabs Among Mossy Rocks",
     "notes": "Quality Check (aspect ratio): the Small version is 500 × 294 (1.70:1), not the 16:9 crop for a landscape photo."
   },
   {
@@ -186893,8 +186744,7 @@
       "chroma": 3.28,
       "peakChroma": 4.23,
       "samples": 9216
-    },
-    "compareGroup": "Snowy Park with Lone Walker"
+    }
   },
   {
     "title": "Snowy Tracks",
@@ -188251,8 +188101,7 @@
       "chroma": 5.48,
       "peakChroma": 7.22,
       "samples": 9768
-    },
-    "compareGroup": "Snowy Park with Lone Walker"
+    }
   },
   {
     "title": "Stream Reflection",
@@ -189336,8 +189185,7 @@
       "chroma": 5.72,
       "peakChroma": 11.94,
       "samples": 9975
-    },
-    "compareGroup": "Gulls Flying at Sunrise"
+    }
   },
   {
     "title": "Sunset over the Parc",
@@ -190977,8 +190825,7 @@
       "chroma": 4.09,
       "peakChroma": 6.84,
       "samples": 9975
-    },
-    "compareGroup": "Apartment Tower Facades"
+    }
   },
   {
     "title": "The Necropolis",
@@ -191516,7 +191363,6 @@
       "peakChroma": 16.83,
       "samples": 9768
     },
-    "compareGroup": "Torii by the Salt Water Pond",
     "noGps": false,
     "altText": null,
     "notes": null
@@ -193439,8 +193285,7 @@
       "chroma": 11.09,
       "peakChroma": 22.7,
       "samples": 10050
-    },
-    "compareGroup": "Tokoji Stone Lantern Rows"
+    }
   },
   {
     "id": 70,
@@ -193712,8 +193557,7 @@
       "peakChroma": 0.01,
       "samples": 9782
     },
-    "notes": "Shows signatures in a church attic; 'attic' and 'signatures' aren't tags, since only 1–2 photos have them.\n\nQuality Check (aspect ratio): the Small version is 500 × 270 (1.85:1), not the 16:9 crop for a landscape photo.",
-    "compareGroup": "Church Tower Windows in the Dark"
+    "notes": "Shows signatures in a church attic; 'attic' and 'signatures' aren't tags, since only 1–2 photos have them.\n\nQuality Check (aspect ratio): the Small version is 500 × 270 (1.85:1), not the 16:9 crop for a landscape photo."
   },
   {
     "title": "Transit Above Transit",
@@ -194539,8 +194383,7 @@
       "chroma": 0.01,
       "peakChroma": 0.01,
       "samples": 9900
-    },
-    "compareGroup": "Cypress Silhouettes in Black and White"
+    }
   },
   {
     "id": 72,
@@ -195353,8 +195196,7 @@
       "chroma": 7.7,
       "peakChroma": 15.82,
       "samples": 9828
-    },
-    "compareGroup": "Outer Richmond Street Downhill"
+    }
   },
   {
     "title": "View from the High Line",
@@ -196174,7 +196016,6 @@
       "peakChroma": 0.01,
       "samples": 10074
     },
-    "compareGroup": "Silhouettes at Riverside Windows",
     "notes": "Quality Check (aspect ratio): the Small version is 500 × 262 (1.91:1), not the 16:9 crop for a landscape photo.",
     "noGps": false,
     "altText": null
@@ -196718,8 +196559,7 @@
       "chroma": 5.15,
       "peakChroma": 8.05,
       "samples": 9900
-    },
-    "compareGroup": "Volleyball Nets on Ocean Beach"
+    }
   },
   {
     "id": 22,
@@ -196995,7 +196835,6 @@
       "peakChroma": 0.01,
       "samples": 9956
     },
-    "compareGroup": "Lone Figure on Subway Platform",
     "notes": "Quality Check (aspect ratio): the Small version is 500 × 288 (1.74:1), not the 16:9 crop for a landscape photo."
   },
   {
@@ -197268,7 +197107,6 @@
       "peakChroma": 0.01,
       "samples": 10086
     },
-    "compareGroup": "Lone Figure on Subway Platform",
     "notes": "Quality Check (aspect ratio): the Small version is 500 × 333 (3:2), not the 16:9 crop for a landscape photo."
   },
   {
@@ -197550,8 +197388,7 @@
         },
         "placement": null
       }
-    },
-    "compareGroup": "Williamsburg Bridge Walkway"
+    }
   },
   {
     "title": "Waiting Room",
@@ -200830,7 +200667,6 @@
       "peakChroma": 31.18,
       "samples": 10115
     },
-    "compareGroup": "Boardwalk Through the Marsh",
     "noGps": false,
     "altText": null,
     "notes": null
@@ -201103,7 +200939,6 @@
       "peakChroma": 24.51,
       "samples": 10050
     },
-    "compareGroup": "Koi from Above",
     "noGps": false,
     "altText": null,
     "notes": null

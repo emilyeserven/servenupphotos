@@ -8,6 +8,7 @@ import { MissingImageDrafts } from "#components/missing-image-drafts";
 import { PhotoFilterBar, usePhotoFilters } from "#components/photo-filter-bar";
 import { SectionTitle } from "#components/section-title";
 import { DraftTile, UndecidedQueue } from "#components/undecided-photos";
+import { useHiddenPhotos } from "#hooks/use-hidden-photos";
 import { useRevealed } from "#hooks/use-revealed";
 import {
   type InFlightImages,
@@ -15,9 +16,9 @@ import {
   publishedPhotosQuery,
   type PublishedResponse,
 } from "#queries/photos";
-import { type LocalEdit, useLocalEditsStore } from "#stores/local-edits";
-import { isDraft, isUnselected, useUntitledDrafts } from "#utils/drafts";
-import { editedData, undecidedPaths } from "#utils/undecided";
+import { useLocalEditsStore } from "#stores/local-edits";
+import { isDraft, isHidden, useUntitledDrafts } from "#utils/drafts";
+import { undecidedPaths } from "#utils/undecided";
 import { EmptyNote, NO_PHOTOS_MATCH } from "@servenup/shared/components/empty-note";
 import { count } from "@servenup/shared/utils/words";
 
@@ -31,7 +32,8 @@ export const DRAFT_FILTERS = "draft";
 
 /**
  * The drafts already on the base branch and not in flight (photos without a title, which
- * ALLPHOTOS.json leaves out), leaving out the ones that lost in a compare group, in an Undecided queue or a list of drafts, so they can be named
+ * ALLPHOTOS.json leaves out), leaving out the ones a plugin hides (such as ones that lost in a
+ * compare group), in an Undecided queue or a list of drafts, so they can be named
  * from here, with their own filters and sort. Placeholders while they're read, and nothing when
  * untitled photos aren't kept as drafts.
  */
@@ -75,19 +77,13 @@ function isBaseDraft(file: PublishedFile): boolean {
   return !file.error && !file.inFlight && isDraft(file.data);
 }
 
-/**
- * Whether the draft lost in a compare group, with the local edits made: it's listed in Unselected
- * Photos on the Compare page instead.
- */
-function lostInCompare(file: PublishedFile, edits: Record<string, LocalEdit>): boolean {
-  return isUnselected(editedData(file, edits));
-}
-
 function DraftsOnBase({ data, alongside }: SavedDraftsProps & { data: PublishedResponse }) {
   const edits = useLocalEditsStore((s) => s.edits);
+  const hidden = useHiddenPhotos();
   const { filters, filter } = usePhotoFilters(DRAFT_FILTERS);
   const sort = useSearch({ strict: false, select: parseDraftSort });
-  const all = data.files.filter((file) => isBaseDraft(file) && !lostInCompare(file, edits));
+  // A draft a plugin hides, such as one that lost in a compare group, is listed there instead.
+  const all = data.files.filter((file) => isBaseDraft(file) && !isHidden(file.data, hidden));
   if (all.length === 0) return <NoDrafts branch={data.branch} />;
   const [drafts, missing] = splitMissing(sortDrafts(filter(all), sort), data.images);
   const undecided = undecidedPaths(drafts, edits);

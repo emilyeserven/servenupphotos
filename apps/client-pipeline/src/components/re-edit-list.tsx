@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { ReadProblems } from "#components/compare/compare-group-list";
 import { PhotoRow } from "#components/quality-check/photo-parts";
 import { ReadingNote } from "#components/query-result";
+import { ReadProblems } from "#components/read-problems";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { useCompareGroups } from "#hooks/use-compare-groups";
+import { useHiddenPhotos } from "#hooks/use-hidden-photos";
 import { type AutogroupPhoto, autogroupPhotos } from "#utils/compare-autogroup";
 import { type MarkedPhoto, markedPhotos } from "#utils/re-edit";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
@@ -17,13 +18,14 @@ import { count } from "@servenup/shared/utils/words";
  */
 export function ReEditList() {
   const compare = useCompareGroups();
+  const hidden = useHiddenPhotos();
   const marked = useMemo(
     () =>
       markedPhotos(
-        autogroupPhotos(compare.photos, { scope: "all", skipGrouped: false }),
+        autogroupPhotos(compare.photos, { scope: "all", hidden }),
         (entry) => entry.photo.data,
       ),
-    [compare.photos],
+    [compare.photos, hidden],
   );
   return (
     <Card>

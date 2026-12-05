@@ -1,8 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { CircleMinusIcon, ImageOffIcon, PencilIcon } from "lucide-react";
 import { useState } from "react";
-import { CompareButton } from "#components/compare/compare-button";
-import { UnselectedMark } from "#components/compare/unselected-mark";
 import { DraftMark } from "#components/draft-mark";
 import { FallbackImage } from "#components/fallback-image";
 import { ImageLightbox } from "#components/image-lightbox";
@@ -14,14 +12,31 @@ import { LowerTierMark } from "#components/lower-tier";
 import { ReEditMark } from "#components/re-edit-card";
 import { RemoveFile } from "#components/remove-in-flight-file";
 import { SectionTitle } from "#components/section-title";
+import { Slot } from "#components/slot";
 import { SquareThumbnailImage } from "#components/square-thumbnail-image";
 import { Button } from "#components/ui/button";
 import { MoveToUndecided } from "#components/undecided-photos";
+import { useHiddenPhotos } from "#hooks/use-hidden-photos";
 import { type InFlightFile, type InFlightImages, type RemoveResult } from "#queries/photos";
+import { isHidden } from "#utils/drafts";
 import { shownImageUrl } from "#utils/face-json";
 import { offlineSmallUrl, squareImages } from "#utils/offline-thumbnails";
 import { savedTitle } from "#utils/untitled-photos";
 import { cn } from "#utils/utils";
+
+/**
+ * Draft, or whether it's in ALLPHOTOS.json, or for a photo a plugin hides (such as one that lost in
+ * a compare group, which Commit leaves off the portfolio) the plugin's mark saying why.
+ */
+function DraftOrPluginMark({ file, rebuilding }: { file: InFlightFile; rebuilding: boolean }) {
+  const hidden = useHiddenPhotos();
+  if (isHidden(file.data, hidden)) return <Slot id="in-flight.file-marks" file={file} />;
+  return (
+    <DraftMark data={file.status === "removed" ? undefined : file.data} path={file.path}>
+      <AllPhotosMark inAllPhotos={file.inAllPhotos} rebuilding={rebuilding} />
+    </DraftMark>
+  );
+}
 
 /** One photo in flight: its title row with its marks and actions, then its image beside its JSON. */
 export function FileSection({
@@ -46,16 +61,12 @@ export function FileSection({
         <PhotoTitle file={file} />
         <FileLink fileUrl={file.fileUrl} name={fileName(file.path)} />
         <FileStatus status={file.status} pending={file.pending} />
-        <UnselectedMark file={file}>
-          <DraftMark data={file.status === "removed" ? undefined : file.data} path={file.path}>
-            <AllPhotosMark inAllPhotos={file.inAllPhotos} rebuilding={rebuilding} />
-          </DraftMark>
-        </UnselectedMark>
+        <DraftOrPluginMark file={file} rebuilding={rebuilding} />
         <ReEditMark data={file.status === "removed" ? undefined : file.data} />
         {file.status !== "removed" && <LowerTierMark file={file} />}
         <MoveToUndecided file={file} />
         <ReEditButton file={file} />
-        <CompareButton file={file} />
+        <Slot id="in-flight.file-tools" file={file} />
         <RemoveFile file={file} images={images} onRemoved={onRemoved} />
       </SectionTitle>
       <div className="grid items-start gap-4 @2xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">

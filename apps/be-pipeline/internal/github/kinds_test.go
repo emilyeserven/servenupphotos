@@ -91,6 +91,20 @@ func init() {
 			return names
 		},
 	})
+	plugin.Register(plugin.Plugin{ID: "compare", DataKinds: []plugin.DataKind{{
+		Key: "compare", Name: "compare mark", Folder: "compare", AllFile: "COMPARE.json",
+		HidesPhoto: func(entry json.RawMessage) []int {
+			var group testCompareGroup
+			if json.Unmarshal(entry, &group) != nil {
+				return nil
+			}
+			var ids []int
+			for _, lost := range group.Unselected {
+				ids = append(ids, lost.ID)
+			}
+			return ids
+		},
+	}}})
 	plugin.Register(plugin.Plugin{ID: "gear-photos", DataKinds: []plugin.DataKind{{
 		Key: "gearphotos", Name: "gear picture", Folder: "gear-photos", AllFile: "GEARPHOTOS.json",
 	}}})
@@ -128,6 +142,15 @@ func testOriginalOf(entry json.RawMessage, photo plugin.DeletedPhoto) string {
 		return ""
 	}
 	return original.Images.Key
+}
+
+// testCompareGroup is a stand-in for the Compare plugin's files: one compare
+// group, whose Unselected photos (the ones that lost in it) are hidden from
+// the portfolio.
+type testCompareGroup struct {
+	Unselected []struct {
+		ID int `json:"id"`
+	} `json:"unselected"`
 }
 
 // testLikes is the second test plugin's kind: a stand-in for the Likes

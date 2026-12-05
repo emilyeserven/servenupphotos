@@ -1,4 +1,5 @@
 import { ChevronRightIcon } from "lucide-react";
+import { useHiddenPhotos } from "#hooks/use-hidden-photos";
 import type {
   CombinedFile,
   InFlightFile,
@@ -27,11 +28,13 @@ function groupsSummary(groups: InFlightGroups): string {
 
 /**
  * How many entries ALLPHOTOS.json has and how many of the photo files match one, leaving out the
- * drafts, which it doesn't list when untitled photos are kept as drafts, and unselected photos.
+ * drafts, which it doesn't list when untitled photos are kept as drafts, and photos a plugin
+ * hides, such as unselected ones.
  */
 function AllPhotosSummary({ all, files }: { all: CombinedFile; files: InFlightFile[] }) {
   const includeUntitled = !useUntitledDrafts();
-  const listed = files.filter((file) => !leftOffPortfolio(file.data, includeUntitled));
+  const hidden = useHiddenPhotos();
+  const listed = files.filter((file) => !leftOffPortfolio(file.data, includeUntitled, hidden));
   if (!all.found) return "Not on the branch yet. Commit adds it.";
   if (all.error) return all.error;
   const matched = listed.filter((file) => file.inAllPhotos).length;
