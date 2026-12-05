@@ -27,6 +27,10 @@ export interface SlotProps {
     /** Shows another photo in the viewer; left out on a page that can't. */
     onShow?: (photo: ImagePhoto) => void;
   };
+  /** Among the photo viewer's buttons at the top, right of the link button, such as the Like heart. */
+  "photo-viewer.end-buttons": {
+    photo: ImagePhoto;
+  };
   /** Over the left side of the photo in the photo viewer, such as the More like this drawer. */
   "photo-viewer.drawer": {
     photo: ImagePhoto;

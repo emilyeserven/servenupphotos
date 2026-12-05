@@ -1,18 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HeartIcon } from "lucide-react";
 import { useMemo, useState } from "react";
-import { LikedList, type LikedListService } from "#components/liked-list";
-import { LikedPhotos } from "#components/liked-photos";
-import { PhotoLightbox } from "#components/photo-lightbox";
-import type { ImagePhoto } from "#components/photo-tiles";
-import { SiteHomeLink } from "#components/site-home-link";
+import { LikedList, type LikedListService } from "#routes/likes/-components/LikedList";
+import { LikedPhotos } from "#routes/likes/-components/LikedPhotos";
 import { useLikedIds } from "#utils/likes";
+import { PhotoLightbox } from "@servenup/portfolio/src/components/photo-lightbox";
+import type { ImagePhoto } from "@servenup/portfolio/src/components/photo-tiles";
+import { SiteHomeLink } from "@servenup/portfolio/src/components/site-home-link";
 import {
   parseShownPhoto,
   showablePhoto,
   type ShownPhotoSearch,
   useShownPhoto,
-} from "#utils/shown-photo";
+} from "@servenup/portfolio/src/utils/shown-photo";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 import { count } from "@servenup/shared/utils/words";
 
@@ -29,7 +29,7 @@ function validateLikesSearch(search: Record<string, unknown>): LikesSearch {
   };
 }
 
-export const Route = createFileRoute("/likes")({
+export const Route = createFileRoute("/likes/")({
   validateSearch: validateLikesSearch,
   component: LikesPage,
 });

@@ -1,6 +1,12 @@
 # Portfolio Likes
 
-Visitors can like photos on the portfolio and see them on **My Likes** (`/likes`, `routes/likes.tsx`). Likes belong to the browser: nothing is sent to GitHub or the pipeline, and there's no account. My Likes is in the site menu, after Lucky, but has no tile on the [homepage](portfolio-homepage.md).
+Visitors can like photos on the portfolio and see them on **My Likes** (`/likes`). Likes belong to the browser: nothing is sent to GitHub or the pipeline, and there's no account. My Likes is in the site menu, with the other plugins' pages after the lesser views, but has no tile on the [homepage](portfolio-homepage.md).
+
+## The plugin
+
+Liking on the portfolio is the portfolio part of the [Likes plugin](viewer-likes.md) (`plugins/likes/portfolio`), beside its pipeline pages, User Likes and Shared Likes. The part has the My Likes page (`src/routes/likes/`), the viewer's heart button (`src/components/LikeButton.tsx`, in the `photo-viewer.end-buttons` slot), its double tap and Z and X keys (`src/utils/viewer-likes.ts`, the manifest's `photoViewer`) and the browser's saved likes (`src/utils/likes.ts`). While the plugin is switched off in the pipeline's Settings, the next portfolio build has no heart button, no My Likes in the site menu and `/likes` is Not Found; a double tap and Z and X do nothing. The likes saved in a visitor's browser stay there, so they come back when the plugin is switched on again.
+
+> **Frontend analogy:** the photo viewer doesn't import anything from Likes. It asks every switched-on plugin's manifest for a `photoViewer` object, like a component that takes optional `onDoubleClick` and `keyBindings` props, and with no plugin passing them the gestures are simply unbound.
 
 ## Liking a photo
 
@@ -14,7 +20,7 @@ A single tap on the photo does nothing while the details are shown, so it can't 
 
 ## What's saved
 
-Two entries in the browser's `localStorage`, read once on load and kept in memory (`utils/stored-value.ts`, `utils/likes.ts`):
+Two entries in the browser's `localStorage`, read once on load and kept in memory (`shared/utils/stored-value.ts`, the plugin's `src/utils/likes.ts`):
 
 | Key | Holds |
 | --- | --- |

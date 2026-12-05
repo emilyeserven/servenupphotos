@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import type { ComponentType } from "react";
 import type { FileRoutesByTo } from "#routeTree.gen";
 import type { MapExtension } from "#utils/map-extension";
+import type { PhotoViewerExtension } from "#utils/photo-viewer-extension";
 import type { PropsOf } from "#utils/slot-props";
 import type { SlotId } from "#utils/slots.gen";
 
@@ -22,7 +23,7 @@ export interface PluginView {
 
 /**
  * What a plugin's portfolio part (`plugins/<id>/portfolio/src/index.ts`) adds to the portfolio:
- * its ID, the pages it lists in the site menu and what it adds to the portfolio's slots and the map. Its pages themselves are file routes in its
+ * its ID, the pages it lists in the site menu and what it adds to the portfolio's slots, the map and the photo viewer. Its pages themselves are file routes in its
  * `src/routes/<id>/`, merged into the portfolio's route tree by `vite.config.ts`
  * (docs/plugin-architecture.md).
  */
@@ -38,4 +39,6 @@ export interface PortfolioPluginManifest {
   slots?: { [K in SlotId]?: ComponentType<PropsOf<K>>[] };
   /** The groups of photos it keeps together on the map, with their marker and key row. */
   map?: MapExtension;
+  /** What a double tap on the photo and its keys do in the photo viewer, such as a like. */
+  photoViewer?: PhotoViewerExtension;
 }

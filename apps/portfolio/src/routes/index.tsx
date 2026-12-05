@@ -18,7 +18,7 @@ export const Route = createFileRoute("/")({
 const backdropPhotos = homepagePhotos();
 const phoneBackdropPhotos = homepagePhotos(undefined, true);
 
-/** The views with a card on the homepage: the minor ones (Albums, Tags, My Likes and the plugins' pages) are only in the menu. */
+/** The views with a card on the homepage: the minor ones (Albums, Tags and the plugins' pages) are only in the menu. */
 const homepageViews = mainViews.filter((view) => view.enabled);
 
 /** Saves the homepage photo showing now, so the next visit starts on the one after it. */

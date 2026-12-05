@@ -1,4 +1,4 @@
-import { sendEvent } from "#utils/page-views";
+import { sendEvent } from "@servenup/portfolio/src/utils/page-views";
 import { storedValue } from "@servenup/shared/utils/stored-value";
 
 /** The ids of the photos this browser liked, most recently liked first. */
