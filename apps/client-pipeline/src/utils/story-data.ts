@@ -3,8 +3,11 @@ import type { SanitizedExif } from "#queries/exif";
 import type { Group } from "#queries/organize";
 import type { InFlightFileRead } from "#queries/photos";
 import type { CombinedPhoto } from "#utils/group-photos";
+import type { DayPost } from "#utils/social-post-days";
 import committedPhotos from "@servenup/photo-data/photos/ALLPHOTOS.json";
+import committedPlaces from "@servenup/photo-data/places/PLACES.json";
 import { type Group as SharedGroup, albums, tags } from "@servenup/shared/utils/groups";
+import type { Place } from "@servenup/shared/utils/place-entries";
 
 // Sample data for the pipeline's Storybook stories (docs/storybook.md), from the committed photo
 // data, so stories show real photos, albums and tags without the backend.
@@ -82,3 +85,23 @@ export const storySavedPhotos: SavedPhoto[] = Array.from({ length: 12 }, (_, i) 
 
 /** The first committed photo's saved fields, standing in for the EXIF read from its image. */
 export const storySanitized = storyCombinedPhotos[0] as unknown as SanitizedExif;
+
+/** A committed photo as a calendar of posts shows one post of it. */
+export function storyDayPost(index = 0): DayPost {
+  const file = storyFile(index);
+  const entry = file.data as StoryEntry;
+  return {
+    photo: {
+      path: file.path,
+      data: entry,
+      name: entry.title ?? entry.file,
+      image: imageOf(entry, "thumbnail") ?? null,
+      inFlight: false,
+    },
+    status: "planned",
+    url: "https://www.instagram.com/p/story/",
+  };
+}
+
+/** The committed places, as the place lists read them. */
+export const storyPlaces = committedPlaces as unknown as Place[];
