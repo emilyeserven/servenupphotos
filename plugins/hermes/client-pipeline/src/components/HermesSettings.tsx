@@ -1,5 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";
+import { ProfilesCard } from "#components/ProfilesCard";
+import { TestPromptCard } from "#components/TestPromptCard";
 import { hermesSettingsQuery, saveHermesSettings, testHermesSettings } from "#queries/hermes";
 import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
 import type { SectionConfig } from "@servenup/client-pipeline/src/components/settings/sections";
@@ -32,7 +34,10 @@ function KeyHelp() {
   );
 }
 
-/** Hermes's page in Settings: its address and API key, with Save and Test connection. */
+/**
+ * Hermes's page in Settings: its address and API key, with Save and Test connection; the other
+ * profiles to send to; and a test prompt.
+ */
 export function HermesSettings() {
   const queryClient = useQueryClient();
   const settings = useQuery(hermesSettingsQuery);
@@ -50,7 +55,13 @@ export function HermesSettings() {
   );
   return (
     <QueryResult query={settings} pendingLabel="Reading the Hermes settings…">
-      {(stored) => <SettingsCard config={config} stored={stored} />}
+      {(stored) => (
+        <div className="flex flex-col gap-6">
+          <SettingsCard config={config} stored={stored} />
+          <ProfilesCard stored={stored.profiles} />
+          <TestPromptCard />
+        </div>
+      )}
     </QueryResult>
   );
 }

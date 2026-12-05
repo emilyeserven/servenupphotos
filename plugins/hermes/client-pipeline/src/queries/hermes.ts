@@ -1,5 +1,7 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
+import type { HermesPick } from "#utils/hermes-pick";
 import type { ModelChoice } from "#utils/model-choice";
+import type { StoredProfile } from "#utils/profile-rows";
 import { post, put, requestJson } from "@servenup/client-pipeline/src/queries/request";
 import type {
   ConnectionTestResult,
@@ -13,6 +15,8 @@ interface HermesSettings {
   url: string;
   /** The API_SERVER_KEY from `~/.hermes/.env`, which never leaves the backend. */
   key: SecretStatus;
+  /** The Hermes profiles (Bots) the picker offers besides the default one. */
+  profiles: StoredProfile[];
 }
 
 /** Hermes's address and whether its API key is saved. */
@@ -31,6 +35,11 @@ export function testHermesSettings(body: SettingsBody) {
   return post<ConnectionTestResult>("/api/hermes/settings/test", body);
 }
 
+/** Saves the Hermes profiles the picker offers, in order; a profile without `key` keeps its saved one. */
+export function saveHermesProfiles(body: { profiles: { name: string; key?: string }[] }) {
+  return put<HermesSettings>("/api/hermes/profiles", body);
+}
+
 /** One model the picker offers, from a provider signed in on Hermes. */
 export interface HermesModel extends ModelChoice {
   /** The provider as Hermes's dashboard names it, such as "Anthropic". */
@@ -45,22 +54,25 @@ interface HermesModels {
   default: HermesModel;
 }
 
-/** The models Hermes can send a prompt to, kept for a few minutes since they rarely change. */
-export const hermesModelsQuery = queryOptions({
-  queryKey: ["hermes", "models"],
-  queryFn: () => requestJson<HermesModels>("/api/hermes/models"),
-  staleTime: 5 * 60_000,
-  retry: false,
-});
+/**
+ * The models a Hermes profile ("" for the default one) can send a prompt to, kept for a few
+ * minutes since they rarely change.
+ */
+export function hermesModelsQuery(profile: string) {
+  const query = profile === "" ? "" : `?profile=${encodeURIComponent(profile)}`;
+  return queryOptions({
+    queryKey: ["hermes", "models", profile],
+    queryFn: () => requestJson<HermesModels>(`/api/hermes/models${query}`),
+    staleTime: 5 * 60_000,
+    retry: false,
+  });
+}
 
-/** The body of `POST /api/hermes/send`. */
-interface SendBody {
-  /** The page sending it, such as "Bulk tagging": each page keeps its own Hermes session. */
+/** The body of `POST /api/hermes/send`: the picked profile and model, where both "" leaves it to Hermes. */
+interface SendBody extends HermesPick {
+  /** The page sending it, such as "Bulk tagging": each page keeps its own Hermes session per profile. */
   feature: string;
   prompt: string;
-  /** The picked model; both "" leaves it to Hermes. */
-  provider: string;
-  model: string;
   /** Starts a fresh Hermes session for the page instead of continuing its last one. */
   newSession: boolean;
 }

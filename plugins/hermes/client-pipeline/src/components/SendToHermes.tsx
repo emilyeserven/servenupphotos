@@ -1,17 +1,17 @@
 import { useMutation } from "@tanstack/react-query";
 import { BotIcon } from "lucide-react";
 import { useState } from "react";
-import { ModelPicker } from "#components/ModelPicker";
+import { HermesPickers } from "#components/HermesPickers";
+import { useHermesPick } from "#hooks/use-hermes-pick";
 import { type SendResult, sendToHermesMutation } from "#queries/hermes";
-import { useModelPicksStore } from "#stores/model-picks";
-import { HERMES_DEFAULT, type ModelChoice, answeredByAnother } from "#utils/model-choice";
+import { type ModelChoice, answeredByAnother } from "#utils/model-choice";
 import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import { Spinner } from "@servenup/client-pipeline/src/components/ui/spinner";
 import type { PropsOf } from "@servenup/client-pipeline/src/utils/slot-props";
 
 /**
- * Above an answer box: the model to use, Send to Hermes, and a New session switch. Sending puts
+ * Above an answer box: the Hermes profile and model to use, Send to Hermes, and a New session switch. Sending puts
  * Hermes's reply in the box, ready to review, and says which session and model answered.
  */
 export function SendToHermes({
@@ -20,8 +20,7 @@ export function SendToHermes({
   disabled,
   onAnswer,
 }: PropsOf<"paste-answer.send">) {
-  const picked = useModelPicksStore((state) => state.picks[feature] ?? HERMES_DEFAULT);
-  const pick = useModelPicksStore((state) => state.pick);
+  const [picked, pick] = useHermesPick(feature);
   const [newSession, setNewSession] = useState(false);
   const send = useMutation({
     ...sendToHermesMutation,
@@ -34,7 +33,7 @@ export function SendToHermes({
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-2">
-        <ModelPicker value={picked} onChange={(choice) => pick(feature, choice)} disabled={busy} />
+        <HermesPickers value={picked} onChange={pick} disabled={busy} />
         <SendButton
           busy={busy}
           disabled={disabled}

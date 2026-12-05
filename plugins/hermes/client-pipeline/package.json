@@ -12,6 +12,15 @@
       ],
       "default": "./src/components/*"
     },
+    "#hooks/*": {
+      "types": [
+        "./src/hooks/*.ts",
+        "./src/hooks/*.tsx",
+        "./src/hooks/*/index.ts",
+        "./src/hooks/*"
+      ],
+      "default": "./src/hooks/*"
+    },
     "#queries/*": {
       "types": [
         "./src/queries/*.ts",

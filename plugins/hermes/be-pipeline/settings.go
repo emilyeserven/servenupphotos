@@ -35,7 +35,10 @@ type saved struct {
 	URL string `json:"url,omitempty"`
 	// Key is API_SERVER_KEY from ~/.hermes/.env. It's a secret, so it never leaves the backend.
 	Key string `json:"key,omitempty"`
-	// Sessions is the Hermes session each pipeline page sends to, by the page's name.
+	// Profiles are the Hermes profiles (Bots in Hermes Desktop) the picker offers besides the
+	// default one, in the order it shows them.
+	Profiles []profile `json:"profiles,omitempty"`
+	// Sessions is the Hermes session each pipeline page sends to, by sessionKey.
 	Sessions map[string]session `json:"sessions,omitempty"`
 }
 
@@ -52,6 +55,8 @@ func (s saved) conn(client *http.Client) conn {
 type publicSettings struct {
 	URL string              `json:"url"`
 	Key plugin.SecretStatus `json:"key"`
+	// Profiles are the saved Hermes profiles, each with whether its key is saved.
+	Profiles []publicProfile `json:"profiles"`
 }
 
 // settingsBody is the body of PUT /hermes/settings and its test: a nil Key keeps the saved one,
@@ -79,13 +84,14 @@ func (s *server) addRoutes(r *plugin.Router) {
 	r.HandleFunc("GET /hermes/settings", s.handleSettings)
 	r.HandleFunc("PUT /hermes/settings", s.handleSaveSettings)
 	r.HandleFunc("POST /hermes/settings/test", s.handleTestSettings)
+	r.HandleFunc("PUT /hermes/profiles", s.handleSaveProfiles)
 	r.HandleFunc("GET /hermes/models", s.handleModels)
 	r.HandleFunc("POST /hermes/send", s.handleSend)
 }
 
 // public is what the page may learn about cur.
 func public(cur saved) publicSettings {
-	return publicSettings{URL: cur.URL, Key: plugin.StatusOf(cur.Key)}
+	return publicSettings{URL: cur.URL, Key: plugin.StatusOf(cur.Key), Profiles: publicProfiles(cur.Profiles)}
 }
 
 // read is the saved settings, answering a 500 itself when they can't be read.

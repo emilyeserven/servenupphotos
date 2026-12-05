@@ -8,14 +8,23 @@ The Hermes plugin (`plugins/hermes`) sends the pipeline's LLM prompts to [Hermes
 
 Beside the button:
 
-- **Model**: Hermes default, or any model of a provider signed in on Hermes, grouped by provider. The list is Hermes's own model picker's (`GET /api/model/options`), so a model added in Hermes shows up here with nothing to change in the pipeline. The pick is remembered per page in this browser (`src/stores/model-picks.ts`).
+- **Profile**: shown once a profile is saved in Settings → Hermes (see [Profiles](#profiles)). The default profile, or one of the saved ones.
+- **Model**: Hermes default, or any model of a provider signed in on Hermes, grouped by provider. The list is Hermes's own model picker's (`GET /api/model/options`), so a model added in Hermes shows up here with nothing to change in the pipeline. Each profile has its own providers signed in, so the list is the picked profile's (`GET /api/hermes/models?profile=…`), and changing the profile goes back to Hermes default. The pick is remembered per page in this browser (`src/stores/model-picks.ts`).
 - **New session**: starts a fresh Hermes session for the page with the next send.
 
 The reply lands in the answer box, and **Review** works on it as on a pasted answer. A line under the button says which model answered and in which session.
 
+## Profiles
+
+A [Hermes profile](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/profiles.md#profiles-agents-and-bots) is a separate Hermes home under `~/.hermes/profiles/<name>/`, with its own config, model, memory, skills, keys and sessions. A Bot in Hermes Desktop's [Bot Mode](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/bot-mode.md) _is_ a profile, shown in its roster with an avatar, so the picker sends to a Bot by its profile name.
+
+Hermes's API has no list of profiles, so **Settings → Hermes → Profiles** (`src/components/ProfilesCard.tsx`) keeps the ones to offer, each with its own key. Hermes serves a profile at `/p/<name>/` on the same address only when `gateway.multiplex_profiles: true` is in `~/.hermes/config.yaml`, and only with that profile's own `API_SERVER_KEY` (from `~/.hermes/profiles/<name>/.env`); it refuses the default profile's key there. The backend (`profiles.go`) adds the prefix and the key for the picked profile, and keeps each profile's sessions apart.
+
+> **Frontend analogy:** a profile is like a separate browser profile, with its own cookies, extensions and history; a Bot is that profile pinned to the dock with an icon. `/p/<name>/` is like a route prefix that mounts the same app once per tenant.
+
 ## Sessions
 
-Each page keeps one Hermes session, started the first time it sends and titled like "ServenUp · Bulk tagging · Dec 5 21:30:12", so it's easy to find in Hermes's dashboard, where its history, model and memory can be managed. Later sends from the page continue it, until **New session** starts another. When Hermes no longer has the session (it was deleted there), the next send starts a new one on its own. The backend keeps each page's session in the plugin's settings.
+Each page keeps one Hermes session per profile, started the first time it sends and titled like "ServenUp · Bulk tagging · Dec 5 21:30:12", so it's easy to find in Hermes's dashboard, where its history, model and memory can be managed. Later sends from the page continue it, until **New session** starts another. When Hermes no longer has the session (it was deleted there), the next send starts a new one on its own. The backend keeps each page's session in the plugin's settings.
 
 A session's model set in Hermes with `/model` wins over the picker. When the model that answered isn't the one picked, the line under the button says so; **New session** starts a session that uses the pick.
 
@@ -43,9 +52,9 @@ Hermes can edit skills in a folder it may write to, so point it at a read-only c
 
 ## Settings
 
-**Settings → Hermes** (`src/components/HermesSettings.tsx`) has Hermes's **Address** and **API key**, with Save and **Test connection**, which lists Hermes's skills (`GET /v1/skills`).
+**Settings → Hermes** (`src/components/HermesSettings.tsx`) has Hermes's **Address** and **API key**, with Save and **Test connection**, which lists Hermes's skills (`GET /v1/skills`). Under it are the [Profiles](#profiles) and **Test prompt** (`src/components/TestPromptCard.tsx`), which sends a one-line prompt to the picked profile and model with the saved settings and shows the reply and which model answered. It's sent like any page's prompt, in a "ServenUp · Test prompt" session.
 
 - The key is `API_SERVER_KEY` from `~/.hermes/.env`, which also needs `API_SERVER_ENABLED=true`; then run `hermes gateway`. Like the other secrets in Settings, it's write-only: the page only learns whether one is saved and its last four characters.
 - An empty address uses `HERMES_URL`, which `docker-compose.yml` sets to `http://host.docker.internal:8642`, or `http://127.0.0.1:8642` without Docker (`pnpm dev:pipeline`). The compose files map `host.docker.internal` to the machine running Docker (`extra_hosts`), so this works on Linux and a Raspberry Pi too. Hermes listens only on 127.0.0.1 by default, which a container can't reach on Linux: set `API_SERVER_HOST=0.0.0.0` in `~/.hermes/.env` there, and keep the key secret, since anything on the network can then reach Hermes.
 
-The backend's routes are `GET` and `PUT /hermes/settings`, `POST /hermes/settings/test`, `GET /hermes/models` and `POST /hermes/send`. Their fixtures are `scripts/fixtures/hermes.mjs`.
+The backend's routes are `GET` and `PUT /hermes/settings`, `POST /hermes/settings/test`, `PUT /hermes/profiles`, `GET /hermes/models` and `POST /hermes/send`. Their fixtures are `scripts/fixtures/hermes.mjs`.

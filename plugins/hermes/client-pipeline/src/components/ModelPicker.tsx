@@ -4,6 +4,8 @@ import { type ModelChoice, byProvider, choiceFromValue, choiceValue } from "#uti
 import { pickerView, shownValue } from "#utils/model-picker";
 
 interface ModelPickerProps {
+  /** The Hermes profile whose models it lists; "" for the default one. */
+  profile: string;
   /** The picked model, or Hermes default. */
   value: ModelChoice;
   onChange: (choice: ModelChoice) => void;
@@ -14,8 +16,8 @@ interface ModelPickerProps {
  * The model to send a prompt to: Hermes default, or a model from a provider signed in on Hermes,
  * grouped by provider. A pick Hermes no longer lists shows as Hermes default.
  */
-export function ModelPicker({ value, onChange, disabled }: ModelPickerProps) {
-  const { list, label, problem } = pickerView(useQuery(hermesModelsQuery));
+export function ModelPicker({ profile, value, onChange, disabled }: ModelPickerProps) {
+  const { list, label, problem } = pickerView(useQuery(hermesModelsQuery(profile)));
   return (
     <select
       aria-label="Model"
