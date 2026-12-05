@@ -3,6 +3,11 @@ import { useState } from "react";
 import { bulkTagCount, PickCount } from "#components/bulk-tagging/pick-count";
 import { ErrorNote } from "#components/error-note";
 import { ReadingNote } from "#components/query-result";
+import {
+  type DescriptionMode,
+  DescriptionModePicker,
+  modeTags,
+} from "#components/tag-descriptions/description-mode";
 import { TagDescriptionBatch } from "#components/tag-descriptions/tag-description-batch";
 import {
   type SaveDescriptions,
@@ -15,7 +20,6 @@ import { type Group, organizeQuery } from "#queries/organize";
 import type { CombinedData } from "#queries/photos";
 import { useCombinedData } from "#stores/combined-data";
 import { currentPhotos } from "#utils/group-photos";
-import { tagsToDescribe } from "#utils/tag-description-prompt";
 import { count } from "@servenup/shared/utils/words";
 
 /** How many tags a batch has until another number is chosen. */
@@ -24,7 +28,8 @@ const defaultBatchSize = 25;
 /**
  * Tag descriptions: takes a batch of the tags without a description (25 at first, up to 50),
  * copies one prompt asking an LLM to describe them, and reads its JSON answer back into a review of
- * the descriptions before they're saved, waiting for Commit.
+ * the descriptions before they're saved, waiting for Commit. It can take a batch of the tags with
+ * a description instead, to rewrite them, or to judge them and replace the ones that aren't good.
  */
 export function TagDescriptionsCard() {
   return (
@@ -35,6 +40,8 @@ export function TagDescriptionsCard() {
           Takes a batch of the tags without a description, up to 50 at a time. Copy one prompt for
           all of them into a chat with an LLM, with what their photos say about each, paste its JSON
           answer back, and review the descriptions before they&apos;re saved, waiting for Commit.
+          Rewrite and Judge take the tags that have a description instead: Rewrite asks for new ones
+          to replace them, and Judge asks which aren&apos;t good and for new ones for those.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
@@ -48,11 +55,13 @@ export function TagDescriptionsCard() {
 function TagDescriptionsBody() {
   const organize = useQuery(organizeQuery);
   const save = useSaveDescriptions();
+  const [mode, setMode] = useState<DescriptionMode>("describe");
   const tags = organize.data?.tags ?? [];
   return (
     <>
       <TagCounts loading={organize.isPending} error={organize.error} tags={tags} />
-      <BatchPicker tags={tags} save={save} />
+      <DescriptionModePicker value={mode} onChange={setMode} />
+      <BatchPicker key={mode} mode={mode} tags={tags} save={save} />
       {save.data && (
         <CommitSuccess result={save.data}>Described {count(save.data.files, "tag")}</CommitSuccess>
       )}
@@ -70,7 +79,7 @@ interface TagCountsProps {
 function TagCounts({ loading, error, tags }: TagCountsProps) {
   if (error) return <ErrorNote error={error} />;
   if (loading) return <ReadingNote label="Reading the tags…" />;
-  const missing = tagsToDescribe(tags, new Set()).length;
+  const missing = modeTags("describe", tags, new Set()).length;
   return (
     <p className="text-muted-foreground text-sm">
       {missing === 0
@@ -85,17 +94,25 @@ function combinedPhotos(data: CombinedData | undefined) {
   return data ? (currentPhotos(data)?.photos ?? []) : [];
 }
 
+interface BatchPickerProps {
+  mode: DescriptionMode;
+  tags: Group[];
+  save: SaveDescriptions;
+}
+
 /**
- * The batch size and skip buttons, then the batch: the first tags without a description, by ID,
- * leaving out the skipped ones. Hidden when every tag has a description.
+ * The batch size and skip buttons, then the batch: the first tags without a description (or with
+ * one, to rewrite or judge), by ID, leaving out the skipped ones. Hidden when no tag fits the
+ * mode. A rewritten or judged batch counts as done once saved, so the next batch moves on.
  */
-function BatchPicker({ tags, save }: { tags: Group[]; save: SaveDescriptions }) {
+function BatchPicker({ mode, tags, save }: BatchPickerProps) {
   const combined = useCombinedData();
   const [size, setSize] = useState(String(defaultBatchSize));
   const [skipped, setSkipped] = useState<ReadonlySet<string>>(new Set());
-  const remaining = tagsToDescribe(tags, skipped);
+  const remaining = modeTags(mode, tags, skipped);
   const batch = remaining.slice(0, bulkTagCount(size, defaultBatchSize));
-  if (tagsToDescribe(tags, new Set()).length === 0) return null;
+  const skipBatch = () => setSkipped(new Set([...skipped, ...batch.map((tag) => tag.id)]));
+  if (modeTags(mode, tags, new Set()).length === 0) return null;
   return (
     <>
       <div className="flex flex-wrap items-center gap-3">
@@ -109,16 +126,18 @@ function BatchPicker({ tags, save }: { tags: Group[]; save: SaveDescriptions }) 
         <SkipButtons
           size={batch.length}
           skipped={skipped.size}
-          onSkip={() => setSkipped(new Set([...skipped, ...batch.map((tag) => tag.id)]))}
+          onSkip={skipBatch}
           onRestart={() => setSkipped(new Set())}
         />
       </div>
       <TagDescriptionBatch
         key={batch.map((tag) => tag.id).join(",")}
+        mode={mode}
         batch={batch}
         tags={tags}
         photos={combinedPhotos(combined.data)}
         save={save}
+        onSaved={mode === "describe" ? undefined : skipBatch}
       />
     </>
   );
