@@ -54,37 +54,48 @@ func handlePublishPhoto(store *settings.Store, gh *github.Client, readColors git
 // none answered anything.
 type photoSavedFunc func(ctx context.Context, photo json.RawMessage) map[string]any
 
+// photoSavedHook is one plugin's PhotoSaved, with the services it's run with.
+type photoSavedHook struct {
+	id  string
+	run func(context.Context, plugin.Services, json.RawMessage) (any, error)
+	s   plugin.Services
+}
+
+// answer runs the hook for photo when its plugin is on, and returns what it
+// answered, or nil when it's off, answered nothing or failed. A failure is
+// logged, since the photo is saved already.
+func (h photoSavedHook) answer(ctx context.Context, photo json.RawMessage) any {
+	if !h.s.Enabled() {
+		return nil
+	}
+	answer, err := h.run(ctx, h.s, photo)
+	if err != nil {
+		slog.Warn("a plugin couldn't finish saving the photo", "plugin", h.id, "err", err)
+		return nil
+	}
+	return answer
+}
+
 // photoSavedHooks is the photoSavedFunc for d's plugins. A plugin that fails
 // is logged and left out, since the photo is saved already.
 func photoSavedHooks(d routeDeps) photoSavedFunc {
-	type hook struct {
-		id  string
-		run func(context.Context, plugin.Services, json.RawMessage) (any, error)
-		s   plugin.Services
-	}
-	var hooks []hook
+	var hooks []photoSavedHook
 	for _, p := range d.plugins {
 		if p.PhotoSaved != nil {
-			hooks = append(hooks, hook{id: p.ID, run: p.PhotoSaved, s: pluginServices(d, p)})
+			hooks = append(hooks, photoSavedHook{id: p.ID, run: p.PhotoSaved, s: pluginServices(d, p)})
 		}
 	}
 	return func(ctx context.Context, photo json.RawMessage) map[string]any {
 		var out map[string]any
 		for _, h := range hooks {
-			if !h.s.Enabled() {
+			answer := h.answer(ctx, photo)
+			if answer == nil {
 				continue
 			}
-			answer, err := h.run(ctx, h.s, photo)
-			if err != nil {
-				slog.Warn("a plugin couldn't finish saving the photo", "plugin", h.id, "err", err)
-				continue
+			if out == nil {
+				out = map[string]any{}
 			}
-			if answer != nil {
-				if out == nil {
-					out = map[string]any{}
-				}
-				out[h.id] = answer
-			}
+			out[h.id] = answer
 		}
 		return out
 	}
