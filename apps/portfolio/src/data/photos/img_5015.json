@@ -269,6 +269,5 @@
     "peakChroma": 0.01,
     "samples": 9990
   },
-  "similarPhotos": [173, 174, 185, 175, 45, 35],
   "notes": "Quality Check (aspect ratio): the Small version is 500 × 273 (1.83:1), not the 16:9 crop for a landscape photo."
 }

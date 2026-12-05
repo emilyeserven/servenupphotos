@@ -273,7 +273,6 @@
     "peakChroma": 0.01,
     "samples": 10074
   },
-  "similarPhotos": [34, 263, 295, 296, 70, 68],
   "compareGroup": "Silhouettes at Riverside Windows",
   "notes": "Quality Check (aspect ratio): the Small version is 500 × 262 (1.91:1), not the 16:9 crop for a landscape photo.",
   "noGps": false,

@@ -262,7 +262,6 @@
     "samples": 10050
   },
   "notes": "Shows painted numbers; 'numbers' isn't a tag, since only 2 photos have them.\n\nShows painted numbers, now tagged 'numbers'.",
-  "similarPhotos": [180, 63, 15, 20, 391, 58],
   "noGps": false,
   "altText": null
 }

@@ -267,7 +267,6 @@
     "samples": 9975
   },
   "notes": "Shows a Buddha statue; 'buddha' isn't a tag, since only 2 photos have one.",
-  "similarPhotos": [324, 309, 313, 311, 310, 312],
   "noGps": false,
   "altText": null
 }

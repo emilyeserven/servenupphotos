@@ -270,7 +270,6 @@
     "samples": 10011
   },
   "notes": "Shows a violinist; 'violin' isn't a tag, since only 1 photo has one.\n\nQuality Check (aspect ratio): the Small version is 500 × 251 (2:1), not the 16:9 crop for a landscape photo.",
-  "similarPhotos": [46, 180, 22, 25, 186, 6],
   "noGps": false,
   "altText": null
 }

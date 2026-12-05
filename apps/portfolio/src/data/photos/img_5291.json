@@ -265,7 +265,6 @@
     "samples": 9864
   },
   "notes": "Shows a banjo player; 'banjos' isn't a tag, since only 1 photo has one.\n\nQuality Check (aspect ratio): the Small version is 500 × 263 (1.90:1), not the 16:9 crop for a landscape photo.",
-  "similarPhotos": [186, 208, 192, 193, 164, 173],
   "noGps": false,
   "altText": null
 }
