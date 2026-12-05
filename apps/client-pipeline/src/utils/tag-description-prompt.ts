@@ -19,6 +19,13 @@ export function tagsToDescribe(tags: Group[], skip: ReadonlySet<string>): Group[
     .toSorted((a, b) => a.id.localeCompare(b.id));
 }
 
+/** The tags that have a description, to rewrite or judge, by ID, leaving out the ones in `skip`. */
+export function describedTags(tags: Group[], skip: ReadonlySet<string>): Group[] {
+  return tags
+    .filter((tag) => !tag.error && !undescribed(tag) && !skip.has(tag.id))
+    .toSorted((a, b) => a.id.localeCompare(b.id));
+}
+
 /** A photo's list of tag IDs, as its JSON has it. */
 function photoTags(photo: CombinedPhoto): string[] {
   return Array.isArray(photo.tags) ? photo.tags.filter((id) => typeof id === "string") : [];
@@ -66,61 +73,104 @@ function familyLines(tag: Group, tags: Group[]): string[] {
   ];
 }
 
-/** One tag's part of the prompt: its ID, then what's known about it. */
-function tagSection(tag: Group, tags: Group[], photos: CombinedPhoto[]): string {
-  return [`- "${tag.id}"`, ...familyLines(tag, tags), ...usageLines(tag.id, photos)].join("\n");
+/** The description a tag has now, as a line under it, or no line when it has none. */
+function currentLine(tag: Group): string[] {
+  const current = currentDescription(tag);
+  return current ? [`  - Now described as "${current}"`] : [];
 }
 
-/** A few tags that have descriptions, as "tag: description" lines, for the style to match. */
-function styleExamples(tags: Group[]): string {
-  const described = tags.filter((tag) => !tag.error && tag.description?.trim());
+/**
+ * One tag's part of a description prompt: its ID, then the description it has now, if any, and
+ * what's known about it.
+ */
+export function tagSection(tag: Group, tags: Group[], photos: CombinedPhoto[]): string {
+  return [
+    `- "${tag.id}"`,
+    ...currentLine(tag),
+    ...familyLines(tag, tags),
+    ...usageLines(tag.id, photos),
+  ].join("\n");
+}
+
+/** What the tags are for, which every description prompt says before listing them. */
+export const TAGS_ARE_FOR = `The tags are for a photography portfolio, where each tag gathers the photos that share a subject or an idea. The portfolio's Tags page shows each description under the tag's name, and its search reads them.`;
+
+/** How a good description is written, as prompt lines, shared by the prompts that write and judge descriptions. */
+export const DESCRIPTION_RULES = `- Describe what the tag means in general, not these photos: "a Japanese shopping street, often under a covered arcade", not "the shopping street in these photos".
+- Write one phrase or short sentence of about 6 to 20 words, starting in lowercase (unless it starts with a name) and without a full stop at the end.
+- For a cultural term, say which culture or language it comes from and what it is, such as "a traditional Korean house with a tiled roof and wooden frame".
+- For an everyday word, say what it covers in photos, such as "people riding or parked bicycles" for "bicycles".
+- Use the countries and the tags it's often with to tell which meaning a word has, but don't name the countries unless the term belongs to one.`;
+
+/**
+ * A few tags outside `batch` that have descriptions, as "tag: description" lines, for the style
+ * to match, or "" when no other tag has one.
+ */
+export function styleExamples(tags: Group[], batch: Group[]): string {
+  const inBatch = new Set(batch.map((tag) => tag.id));
+  const described = describedTags(tags, inBatch);
   if (described.length === 0) return "";
   const lines = described.slice(0, STYLE_EXAMPLES).map((tag) => `- ${tag.id}: ${tag.description}`);
   return `\n\nDescriptions some tags already have, to match in style:\n${lines.join("\n")}`;
 }
 
+/** The prompt's first line: describe the tags, or rewrite the descriptions they have. */
+function askLine(count: number, rewrite: boolean): string {
+  return rewrite
+    ? `Write a new description for each of these ${count} tags, to replace the one it has now.`
+    : `Write a short description for each of these ${count} tags.`;
+}
+
+/** The rule for rewriting: keep what's right in the description it has now. */
+const REWRITE_RULE = `
+- Keep what's right in the description each tag has now, and fix what's vague, wrong or out of style.`;
+
 /**
  * The prompt to paste into a chat with an LLM, asking for a short description of each tag in
  * `batch`, with what the photos say about it, and for the answer as JSON `readTagDescriptions`
- * reads.
+ * reads. With `rewrite`, it asks for new descriptions to replace the ones the tags have.
  */
 export function tagDescriptionPrompt(
   batch: Group[],
   tags: Group[],
   photos: CombinedPhoto[],
+  rewrite = false,
 ): string {
-  return `Write a short description for each of these ${batch.length} tags.
+  return `${askLine(batch.length, rewrite)}
 
-The tags are for a photography portfolio, where each tag gathers the photos that share a subject or an idea. The portfolio's Tags page shows each description under the tag's name, and its search reads them.
+${TAGS_ARE_FOR}
 
 ${batch.map((tag) => tagSection(tag, tags, photos)).join("\n")}
 
 Rules:
-- Describe what the tag means in general, not these photos: "a Japanese shopping street, often under a covered arcade", not "the shopping street in these photos".
-- Write one phrase or short sentence of about 6 to 20 words, starting in lowercase (unless it starts with a name) and without a full stop at the end.
-- For a cultural term, say which culture or language it comes from and what it is, such as "a traditional Korean house with a tiled roof and wooden frame".
-- For an everyday word, say what it covers in photos, such as "people riding or parked bicycles" for "bicycles".
-- Use the countries and the tags it's often with to tell which meaning a word has, but don't name the countries unless the term belongs to one.
+${DESCRIPTION_RULES}${rewrite ? REWRITE_RULE : ""}
 - Answer with only this JSON, with nothing before or after it, and every tag listed once by its ID in quotes above:
 {
   "descriptions": [
     { "tag": "the tag's ID", "description": "the description" }
   ]
-}${styleExamples(tags)}`;
+}${styleExamples(tags, batch)}`;
 }
 
 /** One description the answer gives, matched to a tag. */
 export interface TagDescriptionAnswer {
   id: string;
+  /** The description to save: the answer's, or a judged tag's first suggestion ("" when none). */
   description: string;
   /** The description the tag has now, or "" when it has none. */
   current: string;
+  /** Why a judged description isn't good, when the answer judges it. */
+  reason?: string;
+  /** A judged tag's new descriptions to pick from, best first, when the answer judges it. */
+  suggestions?: string[];
 }
 
 /** What the LLM's answer gives: descriptions for tags there are, and the names that aren't tags. */
 export interface TagDescriptionsRead {
   found: TagDescriptionAnswer[];
   unknown: string[];
+  /** The tags whose descriptions the answer judged good, when it judges them. */
+  good?: string[];
 }
 
 /** One entry of the answer's "descriptions", as it was written. */
@@ -140,7 +190,7 @@ function answerEntries(answer: string): AnswerEntry[] {
 }
 
 /** The tag a name in the answer means: by its ID or name with `matchName`, or by the ID made from it. */
-function findTag(tags: Group[], name: string): Group | undefined {
+export function findTag(tags: Group[], name: string): Group | undefined {
   const wanted = matchName(name);
   const id = groupId(name);
   return tags.find(
@@ -155,7 +205,7 @@ interface AnswerReading {
 }
 
 /** The description the tag has now, or "" when it has none. */
-function currentDescription(tag: Group): string {
+export function currentDescription(tag: Group): string {
   return tag.description?.trim() ?? "";
 }
 

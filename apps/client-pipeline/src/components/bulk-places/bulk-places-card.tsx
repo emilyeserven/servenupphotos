@@ -6,7 +6,7 @@ import { defaultBulkTagCount } from "#components/bulk-tagging/pick-count";
 import { PickedPhotos } from "#components/bulk-tagging/picked-photos";
 import { ContactSheetsButton, usePickedContactSheets } from "#components/contact-sheets-button";
 import { ErrorNote } from "#components/error-note";
-import { PasteAnswer } from "#components/paste-answer";
+import { PasteAnswer, type PromptToSend } from "#components/paste-answer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { usePastedAnswer } from "#hooks/use-pasted-answer";
 import {
@@ -76,6 +76,11 @@ function PickedPlaces({ pick }: { pick: BulkPlacePick }) {
   const places = useQuery(placesQuery);
   const all = readEntries(places.data?.places);
   const contact = usePickedContactSheets(pick.photos);
+  const prompt: PromptToSend = {
+    feature: "Bulk places",
+    prompt: () => bulkPlacePrompt(pick.photos, all, contact.sheets),
+    disabled: !places.data || contact.pending,
+  };
   return (
     <div className="flex flex-col gap-4">
       <p className="text-muted-foreground text-sm">
@@ -86,10 +91,10 @@ function PickedPlaces({ pick }: { pick: BulkPlacePick }) {
       <ContactSheetsButton state={contact} />
       <CopyPromptButton
         label={`Copy the place prompt for ${pick.photos.length} photos`}
-        disabled={!places.data || contact.pending}
-        prompt={() => bulkPlacePrompt(pick.photos, all, contact.sheets)}
+        disabled={prompt.disabled}
+        prompt={prompt.prompt}
       />
-      <PlacesAnswer pick={pick} places={all} loading={!places.data} />
+      <PlacesAnswer pick={pick} places={all} loading={!places.data} send={prompt} />
     </div>
   );
 }
@@ -100,10 +105,12 @@ interface PlacesAnswerProps {
   places: Place[];
   /** True while the places are still loading. */
   loading: boolean;
+  /** The place prompt, for a plugin such as Hermes to send and fill the box with its answer. */
+  send: PromptToSend;
 }
 
 /** The box to paste the answer into, and its review. */
-function PlacesAnswer({ pick, places, loading }: PlacesAnswerProps) {
+function PlacesAnswer({ pick, places, loading, send }: PlacesAnswerProps) {
   const find = useMutation(findPhotosByNameMutation);
   const remember = useNoPlaceFoundStore((state) => state.add);
   const pasted = usePastedAnswer(async (answer) => {
@@ -113,7 +120,7 @@ function PlacesAnswer({ pick, places, loading }: PlacesAnswerProps) {
   });
   return (
     <>
-      <PasteAnswer pasted={pasted} label="Review the places" disabled={loading} />
+      <PasteAnswer pasted={pasted} label="Review the places" disabled={loading} send={send} />
       {pasted.answer && <BulkPlaceReview key={pasted.reviews} review={pasted.answer} />}
     </>
   );

@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { PasteAnswer } from "#components/paste-answer";
+import { PasteAnswer, type PromptToSend } from "#components/paste-answer";
 import { TagLibraryReview } from "#components/tag-library/tag-library-review";
 import { usePastedAnswer } from "#hooks/use-pasted-answer";
 import { metaGroups } from "#queries/metainfo";
@@ -20,13 +20,16 @@ export function useFilteredNames() {
   return { ready: organize.data !== undefined, filtered };
 }
 
-/** The box to paste the LLM's answer in the Tag library's JSON into, and its review. */
-export function LibraryAnswer() {
+/**
+ * The box to paste the LLM's answer in the Tag library's JSON into, and its review. `send` is the
+ * prompt the box answers, so a plugin such as Hermes can send it and fill the box.
+ */
+export function LibraryAnswer({ send }: { send?: PromptToSend }) {
   const preview = useMutation(previewTagLibraryMutation);
   const pasted = usePastedAnswer((answer) => preview.mutateAsync({ answer }));
   return (
     <>
-      <PasteAnswer pasted={pasted} label="Review the changes" />
+      <PasteAnswer pasted={pasted} label="Review the changes" send={send} />
       {pasted.answer && <TagLibraryReview key={pasted.reviews} preview={pasted.answer} />}
     </>
   );
