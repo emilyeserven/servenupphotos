@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
-import { GridRow, NarrowRow } from "#components/stat-row";
+import { GridRow, NarrowRow } from "#routes/stats/-components/StatRow";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 import type { StatGroup, StatRow } from "@servenup/shared/utils/stat-groups";
 import { count } from "@servenup/shared/utils/words";

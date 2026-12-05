@@ -1,9 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, Hash } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { ShowInGrid } from "#components/show-in-grid";
-import { SiteHomeLink } from "#components/site-home-link";
-import { type FocusChain, type StatFocus, StatGroupCard } from "#components/stat-group";
+import {
+  type FocusChain,
+  type StatFocus,
+  StatGroupCard,
+} from "#routes/stats/-components/StatGroupCard";
+import { type StatTotals, statTotals } from "#routes/stats/-utils/stat-totals";
+import { ShowInGrid } from "@servenup/portfolio/src/components/show-in-grid";
+import { SiteHomeLink } from "@servenup/portfolio/src/components/site-home-link";
 import { photos } from "@servenup/shared/utils/all-photos";
 import { filterWithCamera } from "@servenup/shared/utils/camera-filters";
 import { LOCATION_KEYS } from "@servenup/shared/utils/photo-filters";
@@ -14,14 +19,9 @@ import {
   groupChains,
   type StatRow,
 } from "@servenup/shared/utils/stat-groups";
-import {
-  type StatSection,
-  STAT_SECTIONS,
-  type StatTotals,
-  statTotals,
-} from "@servenup/shared/utils/stats";
+import { type StatSection, STAT_SECTIONS } from "@servenup/shared/utils/stats";
 
-export const Route = createFileRoute("/stats")({
+export const Route = createFileRoute("/stats/")({
   component: StatsView,
 });
 

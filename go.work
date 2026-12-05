@@ -11,4 +11,5 @@ use (
 	./plugins/lightroom-albums/be-pipeline
 	./plugins/post-to-instagram/be-pipeline
 	./plugins/printing/be-pipeline
+	./plugins/stats/be-pipeline
 )
