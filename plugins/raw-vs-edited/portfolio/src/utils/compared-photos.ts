@@ -13,8 +13,9 @@ export type ComparedPhoto = Photo & { image: PhotoImage; original: OriginalImage
 /** The photo's shown original as the page draws it, or null when the portfolio may not show one. */
 export function originalOf(id: number): OriginalImage | null {
   const entry = shownOriginals[String(id)];
-  const image = entry ? parseImage(entry) : null;
-  return image && entry ? { ...image, crop: entry.crop ?? null } : null;
+  if (!entry) return null;
+  const image = parseImage(entry);
+  return image ? { ...image, crop: entry.crop ?? null } : null;
 }
 
 /** The photos whose unedited original is shown on the portfolio, newest first. */

@@ -25,23 +25,34 @@ func pluginEntriesWithoutPhoto(w *workspace, photo plugin.DeletedPhoto) []ScanCh
 			continue
 		}
 		for _, e := range w.entries(PluginEntryKind(*k.plugin)) {
-			if e.Error != "" {
-				continue
-			}
-			cleaned, changed := k.plugin.WithoutPhoto(e.Data, photo)
-			if !changed {
-				continue
-			}
-			if cleaned == nil {
-				changes = append(changes, ScanChange{Path: e.Path, Before: e.Data})
-				continue
-			}
-			if b, err := json.MarshalIndent(cleaned, "", "  "); err == nil {
-				changes = append(changes, ScanChange{Path: e.Path, Before: e.Data, After: formatJSONFile(append(b, '\n'))})
+			if change, ok := withoutPhotoChange(k.plugin, e, photo); ok {
+				changes = append(changes, change)
 			}
 		}
 	}
 	return changes
+}
+
+// withoutPhotoChange is the change to the plugin file e when kind's
+// WithoutPhoto takes photo out of it: the file written back, or deleted when
+// WithoutPhoto answers nil. ok is false when the file is unreadable or
+// unchanged.
+func withoutPhotoChange(kind *plugin.DataKind, e Entry, photo plugin.DeletedPhoto) (ScanChange, bool) {
+	if e.Error != "" {
+		return ScanChange{}, false
+	}
+	cleaned, changed := kind.WithoutPhoto(e.Data, photo)
+	if !changed {
+		return ScanChange{}, false
+	}
+	if cleaned == nil {
+		return ScanChange{Path: e.Path, Before: e.Data}, true
+	}
+	b, err := json.MarshalIndent(cleaned, "", "  ")
+	if err != nil {
+		return ScanChange{}, false
+	}
+	return ScanChange{Path: e.Path, Before: e.Data, After: formatJSONFile(append(b, '\n'))}, true
 }
 
 // entriesWithoutPhotoID is each trip line file that names the photo with id,
