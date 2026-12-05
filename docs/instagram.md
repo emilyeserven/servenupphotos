@@ -6,7 +6,7 @@ The Instagram plugin (`plugins/instagram/`) is the pipeline's Instagram planning
 
 Instagram is a [plugin](plugin-architecture.md), on by default, so **Settings → Plugins** can switch it off. While it's off, its two pages are **Page not found**, **Instagram** leaves the end of the sidebar's **Publish** section, the Dashboard has no Instagram card or Needs attention row, its routes answer 404, and the Photo page's [Social media posts](publish/social-media-posts.md) card stops graying out the calendar's days. Its files stay: Commit keeps combining them, and deleting a photo still takes it off the calendar, so switching Instagram on again brings the calendar back as it was.
 
-[Post Directly to Instagram](post-to-instagram.md) requires it (`Requires: []string{"instagram"}`), since its Queue tab and its **Post on Instagram** card sit on the Instagram pages: while Instagram is off, Post Directly to Instagram is off too, whatever its own switch says, and Settings says so under its switch.
+[Post Directly to Instagram](post-to-instagram.md) requires it (`Requires: []string{"instagram"}`), since its Queue tab and its **Post on Instagram** card sit on the Instagram pages: while Instagram is off, Post Directly to Instagram is off too, whatever its own switch says, and Settings lists it under Instagram, with a note while Instagram is off.
 
 > **Frontend analogy:** a plugin that requires another is like a React component that only renders inside its parent's context provider: take the provider away and the child goes with it, even though nothing unmounted it directly.
 

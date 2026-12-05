@@ -9,7 +9,7 @@ import {
   pluginsQuery,
   switchPluginMutation,
 } from "#queries/plugins";
-import { requiredOff } from "#utils/plugin-requires";
+import { type PluginNode, pluginTree, requiredOff } from "#utils/plugin-requires";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 /** The plugins list with one plugin replaced by its saved state. */
@@ -61,8 +61,28 @@ function PluginSwitch({ plugin, needsOff }: { plugin: PluginInfo; needsOff: stri
 }
 
 /**
+ * A plugin's switch with the switches of the plugins that require it nested under it, indented
+ * beside a line, so it's clear turning it off turns them off too.
+ */
+function PluginBranch({ node, plugins }: { node: PluginNode<PluginInfo>; plugins: PluginInfo[] }) {
+  return (
+    <div className="flex flex-col gap-4">
+      <PluginSwitch plugin={node.plugin} needsOff={requiredOff(plugins, node.plugin)} />
+      {node.children.length > 0 && (
+        <div className="ml-2 flex flex-col gap-4 border-l pl-5">
+          {node.children.map((child) => (
+            <PluginBranch key={child.plugin.id} node={child} plugins={plugins} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
  * Settings' Plugins card: a switch for each plugin the backend has, which turns its pages and its
- * backend routes on or off without a restart (`docs/plugin-architecture.md`).
+ * backend routes on or off without a restart (`docs/plugin-architecture.md`), each plugin nested
+ * under the one it requires.
  */
 export function PluginsCard() {
   const plugins = useQuery(pluginsQuery);
@@ -81,12 +101,8 @@ export function PluginsCard() {
             data.plugins.length === 0 ? (
               <EmptyNote>No plugins are installed yet.</EmptyNote>
             ) : (
-              data.plugins.map((plugin) => (
-                <PluginSwitch
-                  key={plugin.id}
-                  plugin={plugin}
-                  needsOff={requiredOff(data.plugins, plugin)}
-                />
+              pluginTree(data.plugins).map((node) => (
+                <PluginBranch key={node.plugin.id} node={node} plugins={data.plugins} />
               ))
             )
           }
