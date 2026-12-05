@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import type { ComponentType } from "react";
+import type { PhotoJson } from "#components/edit-in-flight/photo-json";
 import type { SlotId } from "#constants/slots.gen";
 import type { CombinedData } from "#queries/photos";
 import type { PropsOf } from "#utils/slot-props";
@@ -29,6 +30,39 @@ export interface PluginManifest {
    * when the plugin doesn't keep likes; with no plugin giving it, the Gallery shows neither.
    */
   likedBy?: (data: CombinedData | undefined) => Map<number, Liker[]>;
+  /**
+   * The plugin's own sections of the Photo page, listed after Image in its subnavigation while the
+   * plugin is on, at `?section=<section ID>`. Leave it out when the plugin adds none.
+   */
+  photoSections?: PluginPhotoSection[];
+  /**
+   * The R2 keys of images the plugin's own files keep, from the photo data as the next Commit will
+   * have it, which Explore Bucket marks as the portfolio's like the photos' own images. Leave it out
+   * when the plugin keeps no images.
+   */
+  bucketKeys?: (data: CombinedData | undefined) => string[];
+}
+
+/** One of a plugin's sections of the Photo page. */
+export interface PluginPhotoSection {
+  /** The section's ID in the Photo page's `?section=`, which no other section uses. */
+  id: string;
+  /** Its name in the Photo page's subnavigation. */
+  label: string;
+  /** The icon left of its name. */
+  icon: LucideIcon;
+  /** Draws the section's cards. */
+  component: ComponentType<PhotoSectionProps>;
+}
+
+/** What the Photo page passes a plugin's section. */
+export interface PhotoSectionProps {
+  /** The photo's JSON as last saved. */
+  saved: PhotoJson;
+  /** Other changes are waiting for Save changes. */
+  unsaved: boolean;
+  /** Saving the photo is under way. */
+  disabled: boolean;
 }
 
 /** A plugin's page in Settings. */

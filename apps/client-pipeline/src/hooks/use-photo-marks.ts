@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { useInFlight } from "#hooks/use-in-flight";
+import { usePluginManifests } from "#hooks/use-plugin-manifests";
 import type { BucketImage, InFlightResponse } from "#queries/photos";
 import { versionKeys } from "#queries/versions";
 import { useCombinedData } from "#stores/combined-data";
@@ -13,7 +14,10 @@ interface InFlightImages {
 /** Whether each bucket image's photo is in flight or in ALLPHOTOS.json. */
 export interface PhotoMarks {
   inFlight: InFlightImages;
-  /** Keys of the images whose photo is in ALLPHOTOS.json, with their resized versions. */
+  /**
+   * Keys of the images whose photo is in ALLPHOTOS.json, and of the images the switched-on plugins'
+   * files keep (such as unedited originals), with their resized versions.
+   */
   published: Set<string>;
   /** Whether both checks worked, so a photo in neither can have its JSON generated. */
   checked: boolean;
@@ -31,15 +35,20 @@ export function usePhotoMarks(
 ): PhotoMarks {
   const inFlight = useInFlight(githubIsSetUp);
   const combined = useCombinedData(githubIsSetUp);
+  const { manifests } = usePluginManifests();
   const marked = useMemo(
     () => ({
       inFlight: inFlightImages(inFlight.data),
-      published: publishedImages(imagesOf(bucket), [
-        ...entriesOf(combined.data?.base.photos.data),
-        ...entriesOf(combined.data?.head?.photos.data),
-      ]),
+      published: publishedImages(
+        imagesOf(bucket),
+        [
+          ...entriesOf(combined.data?.base.photos.data),
+          ...entriesOf(combined.data?.head?.photos.data),
+        ],
+        manifests.flatMap((manifest) => manifest.bucketKeys?.(combined.data) ?? []),
+      ),
     }),
-    [bucket, inFlight.data, combined.data],
+    [bucket, inFlight.data, combined.data, manifests],
   );
   return {
     ...marked,
@@ -74,14 +83,11 @@ interface SavedImage {
   file?: string;
   url?: string;
   key?: string;
-  /** The R2 key of its unedited original, when it has one (docs/unedited-originals.md). */
-  originalKey?: string;
 }
 
 type SavedEntry = {
   file?: unknown;
   images?: { full?: unknown; key?: unknown };
-  original?: { images?: { key?: unknown } } | null;
 };
 
 function savedImage(entry: unknown): SavedImage {
@@ -90,13 +96,7 @@ function savedImage(entry: unknown): SavedImage {
     file: stringOrUndefined(photo.file),
     url: stringOrUndefined(photo.images?.full),
     key: stringOrUndefined(photo.images?.key),
-    originalKey: originalKeyOf(photo),
   };
-}
-
-/** The R2 key saved for the entry's unedited original, when it has one. */
-function originalKeyOf(photo: SavedEntry): string | undefined {
-  return stringOrUndefined(photo.original?.images?.key);
 }
 
 function stringOrUndefined(value: unknown): string | undefined {
@@ -104,22 +104,21 @@ function stringOrUndefined(value: unknown): string | undefined {
 }
 
 /**
- * Keys of the images whose photo is an ALLPHOTOS.json entry, and of its unedited original when it
- * has one, plus each one's resized versions. An
- * entry is matched by its saved R2 key, then its R2 URL, then, for one saved without either, the
- * name stem its file name would get in a key, as Photos in Flight matches photos.
+ * Keys of the images whose photo is an ALLPHOTOS.json entry, and the plugins' own image keys, plus
+ * each one's resized versions. An entry is matched by its saved R2 key, then its R2 URL, then, for
+ * one saved without either, the name stem its file name would get in a key, as Photos in Flight
+ * matches photos.
  */
-function publishedImages(images: BucketImage[], entries: unknown[]): Set<string> {
-  const keys = entries.flatMap((entry) => {
-    const saved = savedImage(entry);
-    return [...matchingKeys(images, saved), ...originalKeys(saved)];
-  });
+function publishedImages(
+  images: BucketImage[],
+  entries: unknown[],
+  pluginKeys: string[],
+): Set<string> {
+  const keys = [
+    ...entries.flatMap((entry) => matchingKeys(images, savedImage(entry))),
+    ...pluginKeys,
+  ];
   return new Set([...keys, ...keys.flatMap(versionKeys)]);
-}
-
-/** The key of the entry's unedited original, when it has one. */
-function originalKeys({ originalKey }: SavedImage): string[] {
-  return originalKey ? [originalKey] : [];
 }
 
 function matchingKeys(images: BucketImage[], saved: SavedImage): string[] {

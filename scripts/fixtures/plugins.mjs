@@ -81,6 +81,15 @@ const PRINTING = {
   enabled: true,
 };
 
+/** The Raw vs Edited plugin, switched on, as GET /api/plugins lists it. */
+const RAW_VS_EDITED = {
+  id: "raw-vs-edited",
+  name: "Raw vs Edited",
+  description:
+    "Keeps each photo's unedited original to compare with the edit, and shows the ones you pick on the portfolio's Raw vs Edited page.",
+  enabled: true,
+};
+
 /** The Related Photos plugin, switched on, as GET /api/plugins lists it. */
 const RELATED_PHOTOS = {
   id: "related-photos",
@@ -123,6 +132,7 @@ export function pluginsFixtures() {
         PHOTO_SETS,
         POST_TO_INSTAGRAM,
         PRINTING,
+        RAW_VS_EDITED,
         RELATED_PHOTOS,
         STATS,
       ],
@@ -149,6 +159,10 @@ export function pluginsFixtures() {
       enabled: Boolean(body?.enabled),
     }),
     "PUT /api/plugins/printing": ({ body }) => ({ ...PRINTING, enabled: Boolean(body?.enabled) }),
+    "PUT /api/plugins/raw-vs-edited": ({ body }) => ({
+      ...RAW_VS_EDITED,
+      enabled: Boolean(body?.enabled),
+    }),
     "PUT /api/plugins/related-photos": ({ body }) => ({
       ...RELATED_PHOTOS,
       enabled: Boolean(body?.enabled),

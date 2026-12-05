@@ -1,4 +1,5 @@
 // Sample answers for the routes in routes_inflight.go.
+import { sampleOriginal } from "./raw-vs-edited.mjs";
 import {
   BASE_BRANCH,
   CDN,
@@ -81,6 +82,7 @@ export function inflightFixtures() {
       booklayouts: { folder: `${FOLDER}/booklayouts`, files: added.booklayouts.map(groupFile) },
       bio: { folder: `${FOLDER}/bio`, files: added.bio.map(groupFile) },
       photosets: { folder: `${FOLDER}/photo-sets`, files: added.photosets.map(groupFile) },
+      rawvsedited: { folder: `${FOLDER}/raw-vs-edited`, files: [groupFile(sampleOriginal)] },
       relatedphotos: { folder: `${FOLDER}/related-photos`, files: [] },
       plugins: { folder: `${FOLDER}/plugins`, files: [] },
       images: imagesByPath([added.photo]),

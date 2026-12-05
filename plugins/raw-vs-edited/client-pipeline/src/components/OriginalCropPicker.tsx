@@ -1,7 +1,5 @@
 import { CropIcon, RotateCcwIcon } from "lucide-react";
 import { type PointerEvent, useRef, useState } from "react";
-import { Button } from "#components/ui/button";
-import { Spinner } from "#components/ui/spinner";
 import {
   type OriginalCrop,
   type Size,
@@ -9,6 +7,8 @@ import {
   movedCrop,
   resizedCrop,
 } from "#utils/unedited-original";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import { Spinner } from "@servenup/client-pipeline/src/components/ui/spinner";
 
 interface OriginalCropPickerProps {
   /** A version of the original to draw on. */
@@ -19,7 +19,7 @@ interface OriginalCropPickerProps {
   edit: Size;
   /** The crop saved, or the middle part in the edit's shape before one is. */
   saved: OriginalCrop;
-  /** Whether a crop is saved in the JSON yet. */
+  /** Whether a crop is saved in the original's file yet. */
   isSaved: boolean;
   onSave: (crop: OriginalCrop) => void;
   saving: boolean;

@@ -6,7 +6,6 @@ import { CopyPhotoLinkButton } from "#components/copy-photo-link-button";
 import { PhotoComment } from "#components/photo-comment";
 import { PhotoLocation } from "#components/photo-location";
 import { PhotoPop } from "#components/photo-pop";
-import { RawVsEditedLink } from "#components/raw-vs-edited-link";
 import { Slot } from "#components/slot";
 import { viewOnMapLink } from "#components/view-on-map-link";
 import { pluginDoubleTap, pluginViewerKeys } from "#utils/photo-viewer-actions";
@@ -246,7 +245,6 @@ function LightboxHeader({
       <span className="shrink-0 text-sm text-white/60 tabular-nums empty:hidden">{position}</span>
       <div className="flex shrink-0 items-center">
         {related}
-        <RawVsEditedLink photo={photo} />
         <CopyPhotoLinkButton id={photo.id} />
         <Slot id="photo-viewer.end-buttons" photo={photo} />
         <Button

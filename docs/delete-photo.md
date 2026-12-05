@@ -16,7 +16,7 @@ The Photo page (`/exif?edit=<path>`) has a **Delete photo** card at the end of *
 
 A photo's compare group and its other marks are in its own file, so they go with it. A file without an `id` has nothing pointing at it by ID, so only the bio and photo books are looked at. Nothing is saved when the photo's file, or any photo file whose `unselected` names it, can't be read.
 
-Then, with the JSON saved, the backend deletes from R2 right away, as removing a photo in flight does: the image the Photos in Flight page shows for it, every resized version, the Square Thumbnail and its Thumbnail Preview, and its [unedited original](unedited-originals.md) (`original.images.key`) with that original's versions. It answers even when an image couldn't be deleted, saying why. Discarding the pending change brings the JSON back, but not the images.
+Then, with the JSON saved, the backend deletes from R2 right away, as removing a photo in flight does: the image the Photos in Flight page shows for it, every resized version, the Square Thumbnail and its Thumbnail Preview, and its [unedited original](unedited-originals.md) (the key in its `raw-vs-edited/<photo ID>.json`, which the delete removes too) with that original's versions. It answers even when an image couldn't be deleted, saying why. Discarding the pending change brings the JSON back, but not the images.
 
 The editor gives way to what the delete did: the other files it changed (all waiting for Commit), what was deleted from R2 and anything that couldn't be, with links back to the Gallery and Photos in Flight. Opening another photo clears it.
 

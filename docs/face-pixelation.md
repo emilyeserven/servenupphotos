@@ -68,7 +68,7 @@ A photo pixelated before the areas were saved in its JSON has nothing to reapply
 
 ## Unedited originals
 
-A photo's [unedited original](unedited-originals.md#in-the-pipeline-the-photo-pages-original-section) has its own **Pixelate the original** card, the same editor on the original, starting from the photo's areas scaled into the edit's crop. The portfolio won't show the original until its areas are saved against the photo's current ones.
+A photo's [unedited original](unedited-originals.md#in-the-pipeline-the-photo-pages-original-section), with the Raw vs Edited plugin on, has its own **Pixelate the original** card, the same editor on the original, starting from the photo's areas scaled into the edit's crop. The portfolio won't show the original until its areas are saved against the photo's current ones.
 
 ## What isn't hidden
 

@@ -3,6 +3,7 @@ package github
 import (
 	"encoding/json"
 	"slices"
+	"strings"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
@@ -29,6 +30,10 @@ func pluginEntriesWithoutPhoto(w *workspace, photo plugin.DeletedPhoto) []ScanCh
 			}
 			cleaned, changed := k.plugin.WithoutPhoto(e.Data, photo)
 			if !changed {
+				continue
+			}
+			if cleaned == nil {
+				changes = append(changes, ScanChange{Path: e.Path, Before: e.Data})
 				continue
 			}
 			if b, err := json.MarshalIndent(cleaned, "", "  "); err == nil {
@@ -178,4 +183,24 @@ func copyID(id *int) *int {
 	}
 	v := *id
 	return &v
+}
+
+// pluginOriginalKey is the R2 key of the unedited original a plugin's data file
+// keeps for the photo being deleted (DataKind.OriginalImage), or "" when none
+// does.
+func pluginOriginalKey(w *workspace, photo plugin.DeletedPhoto) string {
+	for _, k := range pluginKinds() {
+		if k.plugin.OriginalImage == nil {
+			continue
+		}
+		for _, e := range w.entries(PluginEntryKind(*k.plugin)) {
+			if e.Error != "" {
+				continue
+			}
+			if key := strings.TrimSpace(k.plugin.OriginalImage(e.Data, photo)); key != "" {
+				return key
+			}
+		}
+	}
+	return ""
 }
