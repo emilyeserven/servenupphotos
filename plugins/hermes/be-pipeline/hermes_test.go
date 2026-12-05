@@ -32,7 +32,7 @@ func (f *fakeHermes) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	switch {
 	case r.URL.Path == "/v1/skills":
-		_, _ = w.Write([]byte(`[{"name":"servenup-pipeline","description":"…"}]`))
+		_, _ = w.Write([]byte(`{"object":"list","data":[{"name":"servenup-pipeline","description":"…","category":"photos"}]}`))
 	case r.URL.Path == "/api/model/options":
 		_, _ = w.Write([]byte(`{"model":"claude-sonnet-5-5","provider":"anthropic","providers":[
 			{"slug":"anthropic","name":"Anthropic","models":["claude-sonnet-5-5",{"id":"claude-opus-5-5"}]},
@@ -220,4 +220,20 @@ func TestErrorMessageReadsEachShape(t *testing.T) {
 func mustJSON(v any) string {
 	b, _ := json.Marshal(v)
 	return string(b)
+}
+
+func TestSkillsReadsBothShapes(t *testing.T) {
+	for _, body := range []string{
+		`{"object":"list","data":[{"name":"servenup-pipeline"}]}`,
+		`[{"name":"servenup-pipeline"}]`,
+	} {
+		hs := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+			_, _ = w.Write([]byte(body))
+		}))
+		skills, err := conn{http: hs.Client(), base: hs.URL, key: "k"}.skills(t.Context())
+		hs.Close()
+		if err != nil || len(skills) != 1 || skills[0].Name != pipelineSkill {
+			t.Errorf("%s: %v %v", body, skills, err)
+		}
+	}
 }
