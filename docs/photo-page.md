@@ -10,7 +10,7 @@ The Photo page, editing a saved photo (`/exif?edit=<path>`, or `/exif?photo=<id>
 | **Image** | Square Thumbnail, [Pixelate faces](face-pixelation.md), [Replace image](replace-image.md) |
 | **Original** | [Unedited original](unedited-originals.md): comparison, the edit's crop, its pixelation and upload |
 | **Camera & lens** | [Camera overrides](camera-overrides.md), with the [custom lens](custom-lenses.md) |
-| **Posts & related** | Social media posts ([Publish](publish.md)), [More like this](more-like-this.md) |
+| **Posts & related** | Social media posts ([Publish](publish.md)), [More like this](more-like-this.md) (from the Related Photos plugin) |
 | **JSON** | JSON to Upload: the file as saving would write it |
 
 - The section shown is kept in the URL as `?section=` (`location`, `groups`, `image`, `original`, `camera`, `sharing` or `json`; Details without it), so a link or a reload opens the same one. Saving a new title, which renames the file, keeps it.

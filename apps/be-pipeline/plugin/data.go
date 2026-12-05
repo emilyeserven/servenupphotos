@@ -83,6 +83,15 @@ type Data interface {
 	// with the changes waiting for Commit over them), such as to check that a
 	// new file doesn't clash with another before Save.
 	List(ctx context.Context, folder string) ([]json.RawMessage, error)
+	// SaveAll saves each of entries as <folder>/<key>.json, as Save does,
+	// all in one step, such as every photo's related photos at once. Files
+	// that already have that content are left as they are. The result is
+	// what the host's bulk saves answer (the files that changed, before and
+	// after, and how many as "saved"), for WriteResult.
+	SaveAll(ctx context.Context, folder string, entries map[string]any) (any, error)
+	// Photos is every photo file that can be read, as the next Commit will
+	// have them, such as to compare their tags. It changes nothing.
+	Photos(ctx context.Context) ([]json.RawMessage, error)
 }
 
 // PictureSize is one WEBP version Pictures.Upload makes of a picture.

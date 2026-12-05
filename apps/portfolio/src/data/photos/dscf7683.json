@@ -267,7 +267,6 @@
     "samples": 9975
   },
   "notes": "Shows nobori banners; 'nobori' isn't a tag, since only 2 photos have them.\n\nShows nobori banners, now tagged 'nobori'.",
-  "similarPhotos": [315, 309, 310, 313, 312, 384],
   "noGps": false,
   "altText": null
 }

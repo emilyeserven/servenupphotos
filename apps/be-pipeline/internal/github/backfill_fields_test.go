@@ -52,9 +52,6 @@ var oldPhotoGaps = []string{
 	"spotlightPlacement",
 	"socialPosts",
 	"reEdit",
-	"pickedSimilar",
-	"pickedSimilarNotes",
-	"similarPhotos",
 }
 
 // filledOldPhoto is testdata/backfill/filled.json: oldPhoto with every field

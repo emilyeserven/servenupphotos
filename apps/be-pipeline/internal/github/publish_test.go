@@ -101,10 +101,7 @@ func TestPublishKeepsThePhotoUntilCommit(t *testing.T) {
   "spotlightFocus": null,
   "spotlightPlacement": null,
   "socialPosts": [],
-  "reEdit": null,
-  "pickedSimilar": [],
-  "pickedSimilarNotes": {},
-  "similarPhotos": []
+  "reEdit": null
 }
 `
 	if string(saved) != wantJSON {

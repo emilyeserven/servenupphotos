@@ -28,6 +28,7 @@ const COMBINED_KINDS = [
   "plugins",
   "bio",
   "photosets",
+  "relatedphotos",
 ] as const;
 
 /** A kind of combined data, by its name, which is also its folder in the data folder unless `KIND_INFO` names another. */
@@ -92,6 +93,12 @@ export const KIND_INFO: Record<CombinedKind, KindInfo> = {
     heading: "Photo Sets",
     pending: "Photo Set",
     folder: "photo-sets",
+  },
+  relatedphotos: {
+    file: "RELATEDPHOTOS.json",
+    heading: "Related photos",
+    pending: "related photos file",
+    folder: "related-photos",
   },
 };
 

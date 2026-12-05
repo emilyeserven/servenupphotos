@@ -269,7 +269,6 @@
     "peakChroma": 0.01,
     "samples": 10080
   },
-  "similarPhotos": [50, 43, 176, 150, 70, 24],
   "compareGroup": "Church Tower Clock Gears",
   "notes": "Quality Check (aspect ratio): the Small version is 500 × 255 (1.96:1), not the 16:9 crop for a landscape photo."
 }

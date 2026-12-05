@@ -262,7 +262,6 @@
     "samples": 9216
   },
   "notes": "Shows an abandoned house; 'abandoned' isn't a tag, since only 2 photos have it.",
-  "similarPhotos": [197, 264, 231, 431, 281, 194],
   "noGps": false,
   "altText": null
 }

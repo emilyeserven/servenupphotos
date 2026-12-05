@@ -269,6 +269,5 @@
     "peakChroma": 0.01,
     "samples": 9856
   },
-  "notes": "Shows a piano; 'piano' isn't a tag, since only 1 photo has one.\n\nQuality Check (aspect ratio): the Small version is 500 × 299 (1.67:1), not the 16:9 crop for a landscape photo.",
-  "similarPhotos": [40, 192, 42, 159, 187, 193]
+  "notes": "Shows a piano; 'piano' isn't a tag, since only 1 photo has one.\n\nQuality Check (aspect ratio): the Small version is 500 × 299 (1.67:1), not the 16:9 crop for a landscape photo."
 }

@@ -267,7 +267,6 @@
     "samples": 10115
   },
   "notes": "Shows a shotengai; 'shotengai' isn't a tag, since only 2 photos have one.\n\nShows a shotengai, now tagged 'shotengai'.",
-  "similarPhotos": [306, 303, 219, 377, 307, 304],
   "noGps": false,
   "altText": null
 }

@@ -72,6 +72,15 @@ const PRINTING = {
   enabled: true,
 };
 
+/** The Related Photos plugin, switched on, as GET /api/plugins lists it. */
+const RELATED_PHOTOS = {
+  id: "related-photos",
+  name: "Related Photos",
+  description:
+    "Finds the photos like each one, or picks them by hand, for the portfolio's More like this drawer.",
+  enabled: true,
+};
+
 /** The Stats plugin (the portfolio's Numbers page), switched on, as GET /api/plugins lists it. */
 const STATS = {
   id: "stats",
@@ -104,6 +113,7 @@ export function pluginsFixtures() {
         PHOTO_SETS,
         POST_TO_INSTAGRAM,
         PRINTING,
+        RELATED_PHOTOS,
         STATS,
       ],
     },
@@ -128,6 +138,10 @@ export function pluginsFixtures() {
       enabled: Boolean(body?.enabled),
     }),
     "PUT /api/plugins/printing": ({ body }) => ({ ...PRINTING, enabled: Boolean(body?.enabled) }),
+    "PUT /api/plugins/related-photos": ({ body }) => ({
+      ...RELATED_PHOTOS,
+      enabled: Boolean(body?.enabled),
+    }),
     "PUT /api/plugins/stats": ({ body }) => ({ ...STATS, enabled: Boolean(body?.enabled) }),
   };
 }

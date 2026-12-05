@@ -262,7 +262,6 @@
     "samples": 9216
   },
   "notes": "Shows farmland; 'farmland' isn't a tag, since only 2 photos have it.\n\nShows farmland, now tagged 'farm'.",
-  "similarPhotos": [239, 240, 237, 104, 105, 241],
   "noGps": false,
   "altText": null
 }

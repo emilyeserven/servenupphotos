@@ -54,6 +54,11 @@ export interface SlotProps {
     /** Puts the LLM's answer in the box, ready to review. */
     onAnswer: (answer: string) => void;
   };
+  /** In the Photo page's Posts & related section, under the social media posts. */
+  "photo-page.sharing": {
+    /** The photo's JSON as last saved. */
+    saved: Record<string, unknown>;
+  };
   /** One photo on the Planned Posts page, under Mark as Scheduled. */
   "instagram-planned.photo": {
     planned: PlannedPhoto;

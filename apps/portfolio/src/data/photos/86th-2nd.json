@@ -270,7 +270,6 @@
     "samples": 9728
   },
   "notes": "Shows a newsstand; 'newsstand' isn't a tag, since only 1 photo has one.\n\nQuality Check (aspect ratio): the Small version is 500 × 295 (1.69:1), not the 16:9 crop for a landscape photo.",
-  "similarPhotos": [7, 74, 22, 383, 151, 11],
   "noGps": false,
   "altText": null
 }

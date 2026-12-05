@@ -28,7 +28,7 @@ Below them every page is listed under its section, with the pages in its submenu
     - Bulk Places
     - Localizations
   - Trip Lines
-  - Related Photos
+  - Related Photos (from the Related Photos plugin, while it's on)
   - Photo Sets (from the Photo Sets plugin, while it's on)
 - **Publish**
   - Instagram

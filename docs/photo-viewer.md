@@ -14,7 +14,7 @@ To see the whole photo with nothing over or around it, the **eye** button beside
 
 The **heart** button, left of the eye button, likes the photo or takes the like back.
 
-The **Related** button, left of the link button, opens the **More like this** drawer of related photos; see [More Like This](more-like-this.md).
+The **Related** button, left of the link button, opens the **More like this** drawer of related photos, while the Related Photos plugin is on; see [More Like This](more-like-this.md).
 
 On a photo whose unedited original is shown on the portfolio, a **split square** button between Related and the link button opens it on the Raw vs Edited page, next to its original; see [Unedited originals](unedited-originals.md).
 

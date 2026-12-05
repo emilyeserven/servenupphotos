@@ -23,7 +23,6 @@ import {
   withCityCountries,
 } from "#utils/photo-places";
 import { type CameraSettings, cameraSettings } from "#utils/photo-settings";
-import { relatedPhotos, type RelatedPhoto } from "#utils/related-photos";
 import { withSmartAlbums } from "#utils/smart-albums";
 import type { TimelineLabel } from "#utils/timeline-labels";
 import { type OriginalCrop, type OriginalEntry, publicOriginal } from "#utils/unedited-original";
@@ -99,11 +98,6 @@ export interface Photo {
    */
   spotlightPlace: number | null;
   tags: string[];
-  /**
-   * The photos its More like this drawer shows, in order: the ones picked by hand, with their
-   * notes, then the ones the pipeline found, each once. Empty until the pipeline has found any.
-   */
-  related: RelatedPhoto[];
   /** The IDs of the photographic genres it's in, such as "street"; empty for older entries. */
   genres: string[];
   /**
@@ -226,12 +220,6 @@ export interface PhotoEntry {
   genres?: string[];
   /** The photo's color summary, saved by the pipeline; older entries don't have it. */
   colors?: PhotoColorData | null;
-  /** The IDs of the photos picked by hand on the pipeline's Related Photos page, shown first in More like this. */
-  pickedSimilar?: number[];
-  /** The note shown beside each hand-picked photo in More like this, by its ID. */
-  pickedSimilarNotes?: Record<string, string>;
-  /** The IDs of the photos most like it, best first, as the pipeline's Find Related Photos saved them. */
-  similarPhotos?: number[];
   /** Its unedited original, uploaded on the pipeline's Photo page; most entries don't have one. */
   original?: OriginalEntry | null;
   /** The areas pixelated on its versions, which a shown original's must match; left out when none are. */
@@ -271,12 +259,10 @@ function groupFields({
   spotlightFocus = null,
   spotlightPlacement = null,
   spotlightZoneFocus = {},
-  ...related
 }: PhotoEntry) {
   return {
     albums,
     tags,
-    related: relatedPhotos(related),
     genres,
     spotlightPlace: websiteSpotlight,
     spotlightFocus,

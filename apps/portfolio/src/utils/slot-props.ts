@@ -1,4 +1,8 @@
 import type { GearKind } from "@servenup/shared/components/gear-info-slot";
+import type { Photo, PhotoImage } from "@servenup/shared/utils/photos";
+
+/** A photo with resized versions in R2, which is all the photo viewer can show. */
+type ImagePhoto = Photo & { image: PhotoImage };
 
 /**
  * What the portfolio hands the components in each slot that passes them anything, by slot ID. A
@@ -16,6 +20,18 @@ export interface SlotProps {
     kind: GearKind;
     /** The camera or lens as the photos name it, such as "Fujifilm X-T5". */
     name: string;
+  };
+  /** Among the photo viewer's buttons at the top, left of the link button, such as Related. */
+  "photo-viewer.buttons": {
+    photo: ImagePhoto;
+    /** Shows another photo in the viewer; left out on a page that can't. */
+    onShow?: (photo: ImagePhoto) => void;
+  };
+  /** Over the left side of the photo in the photo viewer, such as the More like this drawer. */
+  "photo-viewer.drawer": {
+    photo: ImagePhoto;
+    /** Shows another photo in the viewer; left out on a page that can't. */
+    onShow?: (photo: ImagePhoto) => void;
   };
 }
 

@@ -269,6 +269,5 @@
     "peakChroma": 0.01,
     "samples": 9956
   },
-  "notes": "Shows a queue; 'queue' isn't a tag, since only 2 photos have one.\n\nQuality Check (aspect ratio): the Small version is 500 × 290 (1.72:1), not the 16:9 crop for a landscape photo.",
-  "similarPhotos": [305, 306, 161, 170, 168, 205]
+  "notes": "Shows a queue; 'queue' isn't a tag, since only 2 photos have one.\n\nQuality Check (aspect ratio): the Small version is 500 × 290 (1.72:1), not the 16:9 crop for a landscape photo."
 }

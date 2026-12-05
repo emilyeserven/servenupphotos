@@ -267,7 +267,6 @@
     "samples": 10050
   },
   "notes": "Shows buoys; 'buoys' isn't a tag, since only 2 photos have them.",
-  "similarPhotos": [202, 403, 431, 68, 497, 487],
   "noGps": false,
   "altText": null
 }

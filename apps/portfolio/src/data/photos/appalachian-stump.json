@@ -270,6 +270,5 @@
     "samples": 9801
   },
   "notes": "Shows a tree stump; 'tree-stump' isn't a tag, since only 1 photo has one.\n\nQuality Check (aspect ratio): the Small version is 500 × 333 (3:2), not the 16:9 crop for a landscape photo.",
-  "similarPhotos": [82, 111, 113, 286, 287, 471],
   "compareGroup": "Appalachian Trail Markers"
 }
