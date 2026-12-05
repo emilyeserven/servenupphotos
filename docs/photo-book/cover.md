@@ -1,6 +1,6 @@
 # The Cover tab and PDF for Blurb
 
-The **Cover** tab (`/photo-books/<id>/cover`, `components/photo-book/cover-tab.tsx`) makes a book's cover in the style of Serven Up Photos Vol. 3, and **PDF for Blurb** on the Book tab makes the two PDFs Blurb takes to print the book: its pages and its cover.
+The **Cover** tab (`/books/<id>/cover`, `routes/books/$id/-components/CoverTab.tsx`) makes a book's cover in the style of Serven Up Photos Vol. 3, and **PDF for Blurb** on the Book tab makes the two PDFs Blurb takes to print the book: its pages and its cover.
 
 ## The cover
 
@@ -34,7 +34,7 @@ Blurb's bleed, margins and safe boundary are only warned about under the preview
 
 ## Bleed and safe boundary guides
 
-**Show bleed and safe boundary**, a checkbox on the Book tab (under the page budget) and the Layouts tab (under the preview), draws Blurb's guides over every page, as **PDF for Blurb** prints it at Blurb's page size: the bleed Blurb trims off the top, bottom and outside edge shaded red (the left edge of a left page, the right of a right page), and Blurb's safe boundary dashed in blue, 0.25 in inside the trim and 0.5 in from the binding edge. The bleed is how much larger Blurb's page PDF is than the book's page size, or 0.125 in when the size is in pixels (`utils/photo-book-guides.ts`). The checkbox is kept in this browser and shared by both tabs. The guides are only on the screen, never in a PDF or a spread's image, and nothing on the page moves for them.
+**Show bleed and safe boundary**, a checkbox on the Book tab (under the page budget) and the Layouts tab (under the preview), draws Blurb's guides over every page, as **PDF for Blurb** prints it at Blurb's page size: the bleed Blurb trims off the top, bottom and outside edge shaded red (the left edge of a left page, the right of a right page), and Blurb's safe boundary dashed in blue, 0.25 in inside the trim and 0.5 in from the binding edge. The bleed is how much larger Blurb's page PDF is than the book's page size, or 0.125 in when the size is in pixels (`routes/books/$id/-utils/photo-book-guides.ts`). The checkbox is kept in this browser and shared by both tabs. The guides are only on the screen, never in a PDF or a spread's image, and nothing on the page moves for them.
 
 ## PDF for Blurb
 
