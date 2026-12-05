@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { DEFAULT_PICK, pickOf, shownProfile, withProfile } from "./hermes-pick";
+import { DEFAULT_PICK, pickOf, shownProfile, withProfile } from "#utils/hermes-pick";
 
 const opus = { profile: "", provider: "anthropic", model: "claude-opus-5-5" };
 
