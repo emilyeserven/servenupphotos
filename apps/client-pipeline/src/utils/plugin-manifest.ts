@@ -3,6 +3,7 @@ import type { ComponentType } from "react";
 import type { SlotId } from "#constants/slots.gen";
 import type { CombinedData } from "#queries/photos";
 import type { PropsOf } from "#utils/slot-props";
+import type { BookRef } from "@servenup/shared/utils/in-book";
 import type { Liker } from "@servenup/shared/utils/liked-by";
 
 /**
@@ -29,6 +30,13 @@ export interface PluginManifest {
    * when the plugin doesn't keep likes; with no plugin giving it, the Gallery shows neither.
    */
   likedBy?: (data: CombinedData | undefined) => Map<number, Liker[]>;
+  /**
+   * The photo books each photo file is placed in, by the file's path, from the photo data as the
+   * next Commit will have it: the Groups picker's Book filters by them. Leave it out when the plugin
+   * doesn't keep photo books; with no plugin giving it, the Gallery has no Book filter. Give back the
+   * same map for the same data, since it's read on every render.
+   */
+  inBooks?: (data: CombinedData | undefined) => ReadonlyMap<string, BookRef[]>;
 }
 
 /** A plugin's page in Settings. */

@@ -1,6 +1,6 @@
 # Import Book
 
-`/photo-books/import`, **Import Book** on the [Photo Books](photo-book.md) page, rebuilds a photo book made before (in a print shop's own software, say) as an album and a photo book in the pipeline. An LLM reads the old book, a PDF or images of its pages, against a catalog of the website's photos, says which of the book's photos aren't on the website, and lays out each page; its answer is pasted back and saved as [changes waiting for Commit](pending-changes.md).
+`/books/import`, **Import Book** on the [Photo Books](photo-book.md) page, rebuilds a photo book made before (in a print shop's own software, say) as an album and a photo book in the pipeline. An LLM reads the old book, a PDF or images of its pages, against a catalog of the website's photos, says which of the book's photos aren't on the website, and lays out each page; its answer is pasted back and saved as [changes waiting for Commit](pending-changes.md).
 
 ## The prompt
 
@@ -19,7 +19,7 @@ The LLM is asked to:
 3. give a printed photo that isn't on the website an empty `"photo"` and a description, and list it under `notOnWebsite`,
 4. copy each page's heading as its title, and a photo's printed caption only when it says more than its title and facts (place, date, camera, settings), since the book's [caption template](caption-templates.md) writes those.
 
-The prompt is `bookImportPrompt` in `utils/book-import-prompt.ts`.
+The prompt is `bookImportPrompt` in `routes/books/import/-utils/book-import-prompt.ts`.
 
 ## The answer
 
@@ -48,7 +48,7 @@ The prompt is `bookImportPrompt` in `utils/book-import-prompt.ts`.
 }
 ```
 
-**Read the book** reads it like every other pasted answer ([Pasting the answer](copy-prompts.md#pasting-the-answer)), with `readBookImport` in `utils/book-import.ts`:
+**Read the book** reads it like every other pasted answer ([Pasting the answer](copy-prompts.md#pasting-the-answer)), with `readBookImport` in `routes/books/import/-utils/book-import.ts`:
 
 - Photos are matched by name with `matchName`, among every photo file rather than only the catalog's, so an answer to a prompt with other dates still matches. Its original file's name (such as `DSCF4800.JPG`) works too. A name that isn't any photo's is listed as skipped, and its place is left empty.
 - A layout the planner doesn't have becomes a full page for one photo, or two photos on the left for more. A page with more photos than its layout holds goes on as many pages as it needs, the title on the first.
@@ -58,7 +58,7 @@ The review shows how many pages and photos there are, the photos not on the webs
 
 ## Saving
 
-**Name** names both the album and the photo book, the book's name from the answer at first. **Make the album and photo book** saves, one step after another (`importSaves` in `utils/book-import-save.ts`, saved by `useImportBook`):
+**Name** names both the album and the photo book, the book's name from the answer at first. **Make the album and photo book** saves, one step after another (`importSaves` in `routes/books/import/-utils/book-import-save.ts`, saved by `useImportBook`):
 
 1. The album, with every matched photo. A new album gets the answer's description and starts hidden on the portfolio, as working albums do ([Showing or hiding on the portfolio](albums-and-tags.md#showing-or-hiding-on-the-portfolio)), unless **Hide the new album on the portfolio** is unticked. When an album already has the name, the photos are added to it instead. All the photos go in one save (`POST /api/data/album-suggestions`, the same save [Album suggestions](update-data/album-suggestions.md) uses, which takes any number of photos).
 2. A new album's photo order, the book's order (`PUT /api/organize/albums/<id>/photo-order`), so the book's photo drawer lists them in it.
