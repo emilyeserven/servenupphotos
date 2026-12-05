@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { DownloadIcon } from "lucide-react";
 import { CopyPromptButton } from "#components/bulk-tagging/pick-controls";
 import { ErrorNote } from "#components/error-note";
+import type { PromptToSend } from "#components/paste-answer";
 import { QueryResult } from "#components/query-result";
 import { LibraryAnswer, useFilteredNames } from "#components/tag-library/library-answer";
 import { Button } from "#components/ui/button";
@@ -18,6 +19,7 @@ import { count } from "@servenup/shared/utils/words";
  */
 export function TagLibraryCard() {
   const library = useQuery(tagLibraryQuery);
+  const prompt = useLibraryPrompt(library.data);
   return (
     <Card>
       <CardHeader>
@@ -26,8 +28,8 @@ export function TagLibraryCard() {
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <LibraryStatus pending={library.isPending} error={library.error} data={library.data} />
-        {library.data && <LibraryButtons data={library.data} />}
-        <LibraryAnswer />
+        {library.data && <LibraryButtons data={library.data} prompt={prompt} />}
+        <LibraryAnswer send={prompt} />
       </CardContent>
     </Card>
   );
@@ -79,15 +81,29 @@ function LibraryCounts({ data }: { data: TagLibraryExport }) {
   );
 }
 
-/** Copies the prompt with the whole library, or downloads the library as JSON. */
-function LibraryButtons({ data }: { data: TagLibraryExport }) {
+/** The prompt with the whole library, once the library and the names the site filters by are read. */
+function useLibraryPrompt(data: TagLibraryExport | undefined): PromptToSend {
   const { ready, filtered } = useFilteredNames();
+  return {
+    feature: "Tag library",
+    prompt: () => (data ? tagLibraryPrompt(data, filtered()) : ""),
+    disabled: !ready || !data,
+  };
+}
+
+interface LibraryButtonsProps {
+  data: TagLibraryExport;
+  prompt: PromptToSend;
+}
+
+/** Copies the prompt with the whole library, or downloads the library as JSON. */
+function LibraryButtons({ data, prompt }: LibraryButtonsProps) {
   return (
     <div className="flex flex-wrap gap-2">
       <CopyPromptButton
         label="Copy the library prompt"
-        disabled={!ready}
-        prompt={() => tagLibraryPrompt(data, filtered())}
+        disabled={prompt.disabled}
+        prompt={prompt.prompt}
       />
       <Button
         type="button"

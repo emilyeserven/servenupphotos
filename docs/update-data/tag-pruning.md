@@ -31,6 +31,6 @@ The review lists each change with a checkbox, the LLM's reason, and what it does
 - the tags under a merged tag moved under the tag it went into, the ones under a removed tag under that tag's parent, and each reparented tag's `parent` set (`null` at the top level);
 - each ticked note added to its photo's `notes`. The notes are listed in the review with a checkbox each, and a note for a photo file that isn't there is left out saying so.
 
-Nothing is saved when a change can't be made or a photo file can't be read, since it might list a pruned tag.
+Nothing is saved when a change can't be made or a photo file can't be read, since it might list a pruned tag. With the [Hermes](../hermes.md) plugin on, **Send to Hermes** sits above the answer box and sends the prompt the copy button would copy, in a "Tag pruning" session, putting the reply in the box to review.
 
 > **Frontend analogy:** it's a refactor of a design system's tokens: rename two tokens that mean the same into one, delete unused ones, and regroup the rest, with a dry-run diff that rewrites every component using them on save.

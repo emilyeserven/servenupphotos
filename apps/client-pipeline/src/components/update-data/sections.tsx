@@ -126,7 +126,8 @@ export const tagTools: readonly TagTool[] = [
   {
     slug: "tag-descriptions",
     title: "Tag descriptions",
-    description: "Writes descriptions for the tags that have none.",
+    description:
+      "Writes descriptions for the tags that have none, or rewrites and judges the ones they have.",
     icon: FileTextIcon,
     render: () => <TagDescriptionsCard />,
   },
