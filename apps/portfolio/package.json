@@ -58,6 +58,7 @@
     "@servenup/photo-data": "workspace:*",
     "@servenup/photo-sets-portfolio": "workspace:*",
     "@servenup/shared": "workspace:*",
+    "@servenup/stats-portfolio": "workspace:*",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-table": "catalog:",

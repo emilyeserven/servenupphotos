@@ -18,7 +18,6 @@ import { Route as MapRouteImport } from './routes/map'
 import { Route as RawVsEditedRouteImport } from './routes/raw-vs-edited'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SpotlightRouteImport } from './routes/spotlight'
-import { Route as StatsRouteImport } from './routes/stats'
 import { Route as TableRouteImport } from './routes/table'
 import { Route as TagsRouteImport } from './routes/tags'
 import { Route as TimelineRouteImport } from './routes/timeline'
@@ -30,6 +29,7 @@ import { Route as BooksDotidRouteImport } from './routes/books.$id'
 import { Route as GraphIndexRouteImport } from './../../../plugins/graph/portfolio/src/routes/graph/index'
 import { Route as MapsDotallRouteImport } from './routes/maps.all'
 import { Route as PhotosDotidRouteImport } from './routes/photos.$id'
+import { Route as StatsIndexRouteImport } from './../../../plugins/stats/portfolio/src/routes/stats/index'
 import { Route as AlbumsDottripsDotidRouteImport } from './routes/albums.trips.$id'
 import { Route as MapsDotkindDotslugRouteImport } from './routes/maps.$kind.$slug'
 
@@ -76,11 +76,6 @@ const SettingsRoute = SettingsRouteImport.update({
 const SpotlightRoute = SpotlightRouteImport.update({
   id: '/spotlight',
   path: '/spotlight',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StatsRoute = StatsRouteImport.update({
-  id: '/stats',
-  path: '/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TableRoute = TableRouteImport.update({
@@ -138,6 +133,11 @@ const PhotosDotidRoute = PhotosDotidRouteImport.update({
   path: '/photos/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StatsIndexRoute = StatsIndexRouteImport.update({
+  id: '/stats/',
+  path: '/stats/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AlbumsDottripsDotidRoute = AlbumsDottripsDotidRouteImport.update({
   id: '/albums/trips/$id',
   path: '/albums/trips/$id',
@@ -159,7 +159,6 @@ export interface FileRoutesByFullPath {
   '/raw-vs-edited': typeof RawVsEditedRoute
   '/settings': typeof SettingsRoute
   '/spotlight': typeof SpotlightRoute
-  '/stats': typeof StatsRoute
   '/table': typeof TableRoute
   '/tags': typeof TagsRoute
   '/timeline': typeof TimelineRoute
@@ -171,6 +170,7 @@ export interface FileRoutesByFullPath {
   '/bio/': typeof BioIndexRoute
   '/books/': typeof BooksDotindexRoute
   '/graph/': typeof GraphIndexRoute
+  '/stats/': typeof StatsIndexRoute
   '/albums/trips/$id': typeof AlbumsDottripsDotidRoute
   '/maps/$kind/$slug': typeof MapsDotkindDotslugRoute
 }
@@ -184,7 +184,6 @@ export interface FileRoutesByTo {
   '/raw-vs-edited': typeof RawVsEditedRoute
   '/settings': typeof SettingsRoute
   '/spotlight': typeof SpotlightRoute
-  '/stats': typeof StatsRoute
   '/table': typeof TableRoute
   '/tags': typeof TagsRoute
   '/timeline': typeof TimelineRoute
@@ -196,6 +195,7 @@ export interface FileRoutesByTo {
   '/bio': typeof BioIndexRoute
   '/books': typeof BooksDotindexRoute
   '/graph': typeof GraphIndexRoute
+  '/stats': typeof StatsIndexRoute
   '/albums/trips/$id': typeof AlbumsDottripsDotidRoute
   '/maps/$kind/$slug': typeof MapsDotkindDotslugRoute
 }
@@ -210,7 +210,6 @@ export interface FileRoutesById {
   '/raw-vs-edited': typeof RawVsEditedRoute
   '/settings': typeof SettingsRoute
   '/spotlight': typeof SpotlightRoute
-  '/stats': typeof StatsRoute
   '/table': typeof TableRoute
   '/tags': typeof TagsRoute
   '/timeline': typeof TimelineRoute
@@ -222,6 +221,7 @@ export interface FileRoutesById {
   '/bio/': typeof BioIndexRoute
   '/books/': typeof BooksDotindexRoute
   '/graph/': typeof GraphIndexRoute
+  '/stats/': typeof StatsIndexRoute
   '/albums/trips/$id': typeof AlbumsDottripsDotidRoute
   '/maps/$kind/$slug': typeof MapsDotkindDotslugRoute
 }
@@ -237,7 +237,6 @@ export interface FileRouteTypes {
     | '/raw-vs-edited'
     | '/settings'
     | '/spotlight'
-    | '/stats'
     | '/table'
     | '/tags'
     | '/timeline'
@@ -249,6 +248,7 @@ export interface FileRouteTypes {
     | '/bio/'
     | '/books/'
     | '/graph/'
+    | '/stats/'
     | '/albums/trips/$id'
     | '/maps/$kind/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -262,7 +262,6 @@ export interface FileRouteTypes {
     | '/raw-vs-edited'
     | '/settings'
     | '/spotlight'
-    | '/stats'
     | '/table'
     | '/tags'
     | '/timeline'
@@ -274,6 +273,7 @@ export interface FileRouteTypes {
     | '/bio'
     | '/books'
     | '/graph'
+    | '/stats'
     | '/albums/trips/$id'
     | '/maps/$kind/$slug'
   id:
@@ -287,7 +287,6 @@ export interface FileRouteTypes {
     | '/raw-vs-edited'
     | '/settings'
     | '/spotlight'
-    | '/stats'
     | '/table'
     | '/tags'
     | '/timeline'
@@ -299,6 +298,7 @@ export interface FileRouteTypes {
     | '/bio/'
     | '/books/'
     | '/graph/'
+    | '/stats/'
     | '/albums/trips/$id'
     | '/maps/$kind/$slug'
   fileRoutesById: FileRoutesById
@@ -313,7 +313,6 @@ export interface RootRouteChildren {
   RawVsEditedRoute: typeof RawVsEditedRoute
   SettingsRoute: typeof SettingsRoute
   SpotlightRoute: typeof SpotlightRoute
-  StatsRoute: typeof StatsRoute
   TableRoute: typeof TableRoute
   TagsRoute: typeof TagsRoute
   TimelineRoute: typeof TimelineRoute
@@ -325,6 +324,7 @@ export interface RootRouteChildren {
   BioIndexRoute: typeof BioIndexRoute
   BooksDotindexRoute: typeof BooksDotindexRoute
   GraphIndexRoute: typeof GraphIndexRoute
+  StatsIndexRoute: typeof StatsIndexRoute
   AlbumsDottripsDotidRoute: typeof AlbumsDottripsDotidRoute
   MapsDotkindDotslugRoute: typeof MapsDotkindDotslugRoute
 }
@@ -392,13 +392,6 @@ declare module '@tanstack/react-router' {
       path: '/spotlight'
       fullPath: '/spotlight'
       preLoaderRoute: typeof SpotlightRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/stats': {
-      id: '/stats'
-      path: '/stats'
-      fullPath: '/stats'
-      preLoaderRoute: typeof StatsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/table': {
@@ -478,6 +471,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PhotosDotidRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stats/': {
+      id: '/stats/'
+      path: '/stats'
+      fullPath: '/stats/'
+      preLoaderRoute: typeof StatsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/albums/trips/$id': {
       id: '/albums/trips/$id'
       path: '/albums/trips/$id'
@@ -505,7 +505,6 @@ const rootRouteChildren: RootRouteChildren = {
   RawVsEditedRoute: RawVsEditedRoute,
   SettingsRoute: SettingsRoute,
   SpotlightRoute: SpotlightRoute,
-  StatsRoute: StatsRoute,
   TableRoute: TableRoute,
   TagsRoute: TagsRoute,
   TimelineRoute: TimelineRoute,
@@ -517,6 +516,7 @@ const rootRouteChildren: RootRouteChildren = {
   BioIndexRoute: BioIndexRoute,
   BooksDotindexRoute: BooksDotindexRoute,
   GraphIndexRoute: GraphIndexRoute,
+  StatsIndexRoute: StatsIndexRoute,
   AlbumsDottripsDotidRoute: AlbumsDottripsDotidRoute,
   MapsDotkindDotslugRoute: MapsDotkindDotslugRoute,
 }

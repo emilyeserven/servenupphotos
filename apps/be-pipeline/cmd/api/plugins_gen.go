@@ -12,4 +12,5 @@ import (
 	_ "github.com/emilyeserven/servenupphotos/plugins/photo-sets/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/post-to-instagram/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/printing/be-pipeline"
+	_ "github.com/emilyeserven/servenupphotos/plugins/stats/be-pipeline"
 )

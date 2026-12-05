@@ -63,6 +63,15 @@ const PRINTING = {
   enabled: true,
 };
 
+/** The Stats plugin (the portfolio's Numbers page), switched on, as GET /api/plugins lists it. */
+const STATS = {
+  id: "stats",
+  name: "Numbers",
+  description:
+    "Adds the portfolio's Numbers page, which counts your photos by gear, place and time.",
+  enabled: true,
+};
+
 /** The Lightroom Albums plugin, switched on, as GET /api/plugins lists it. */
 const LIGHTROOM_ALBUMS = {
   id: "lightroom-albums",
@@ -85,6 +94,7 @@ export function pluginsFixtures() {
         PHOTO_SETS,
         POST_TO_INSTAGRAM,
         PRINTING,
+        STATS,
       ],
     },
     "PUT /api/plugins/bio": ({ body }) => ({ ...BIO, enabled: Boolean(body?.enabled) }),
@@ -107,5 +117,6 @@ export function pluginsFixtures() {
       enabled: Boolean(body?.enabled),
     }),
     "PUT /api/plugins/printing": ({ body }) => ({ ...PRINTING, enabled: Boolean(body?.enabled) }),
+    "PUT /api/plugins/stats": ({ body }) => ({ ...STATS, enabled: Boolean(body?.enabled) }),
   };
 }
