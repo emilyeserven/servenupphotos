@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CompareGroupView } from "#routes/compare/-components/CompareGroupView";
 import { useGroups } from "#hooks/use-groups";
+import { CompareGroupView } from "#routes/compare/-components/CompareGroupView";
 
 /** The first compare group, from the /api fixtures. */
 function View() {

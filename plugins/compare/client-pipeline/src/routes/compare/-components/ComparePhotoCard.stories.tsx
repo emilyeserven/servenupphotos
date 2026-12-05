@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { ComparePhotoCard } from "#routes/compare/-components/ComparePhotoCard";
 import { useGroups } from "#hooks/use-groups";
+import { ComparePhotoCard } from "#routes/compare/-components/ComparePhotoCard";
 
 /** The first photo's card. */
 function Card() {

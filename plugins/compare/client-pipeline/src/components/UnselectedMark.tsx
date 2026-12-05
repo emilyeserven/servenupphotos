@@ -14,6 +14,11 @@ export function UnselectedMark({ file }: PropsOf<"gallery.photo-marks">) {
   const { data } = useCombinedData();
   const id = fileId(file);
   if (id === undefined || !unselectedIds(data).has(id)) return null;
+  return <UnselectedLink />;
+}
+
+/** "Unselected", linked to Unselected Photos on the Compare page. */
+export function UnselectedLink() {
   return (
     <Link
       to="/compare"

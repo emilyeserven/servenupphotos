@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { WinnerButton } from "#routes/compare/-components/WinnerButton";
 import { useGroups } from "#hooks/use-groups";
+import { WinnerButton } from "#routes/compare/-components/WinnerButton";
 
 /** The first photo's Winner button. */
 function Button() {

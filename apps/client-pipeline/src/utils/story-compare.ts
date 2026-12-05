@@ -8,8 +8,5 @@ import { type AutogroupPhoto, autogroupPhotos } from "#utils/compare-autogroup";
 /** Every photo, as Quality Check lists them; empty until the photos are read. */
 export function useStoryAutogroupPhotos(): AutogroupPhoto[] {
   const compare = useCompareGroups();
-  return useMemo(
-    () => autogroupPhotos(compare.photos, { scope: "all" }),
-    [compare.photos],
-  );
+  return useMemo(() => autogroupPhotos(compare.photos, { scope: "all" }), [compare.photos]);
 }

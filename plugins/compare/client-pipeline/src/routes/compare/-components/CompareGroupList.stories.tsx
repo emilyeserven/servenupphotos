@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CompareGroupList, ReadProblems } from "#routes/compare/-components/CompareGroupList";
 import { useGroups } from "#hooks/use-groups";
+import { CompareGroupList } from "#routes/compare/-components/CompareGroupList";
 
 /** Every compare group, from the /api fixtures. */
 function List() {
@@ -15,8 +15,3 @@ type Story = StoryObj<typeof meta>;
 
 /** The compare groups. */
 export const Default: Story = {};
-
-/** Photo files that couldn't be read. */
-export const Problems: Story = {
-  render: () => <ReadProblems problems={["DSCF9999.json isn't JSON."]} />,
-};

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { LosersOptions } from "#routes/compare/-components/LosersOptions";
 import { useGroups } from "#hooks/use-groups";
+import { LosersOptions } from "#routes/compare/-components/LosersOptions";
 
 /** The options for two photos that didn't win. */
 function Options() {

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { UnselectedPhotos } from "#routes/compare/-components/UnselectedPhotos";
 import { useGroups } from "#hooks/use-groups";
+import { UnselectedPhotos } from "#routes/compare/-components/UnselectedPhotos";
 import { UNSELECTED } from "#utils/groups";
 
 /** Two photos unselected, out of every photo. */

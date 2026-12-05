@@ -1,17 +1,17 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CompareButton } from "#components/CompareButton";
+import { FileCompareButton, GalleryCompareButton } from "#components/CompareButton";
 import { storyFile } from "@servenup/client-pipeline/src/utils/story-data";
 
-const meta = { component: CompareButton, args: { file: storyFile() } } satisfies Meta<
-  typeof CompareButton
+const meta = { component: FileCompareButton, args: { file: storyFile() } } satisfies Meta<
+  typeof FileCompareButton
 >;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** The button that puts a photo in a compare group. */
+/** The button that puts a photo in flight, or a draft, in a compare group. */
 export const Default: Story = {};
 
 /** As an icon, in a Gallery tile. */
-export const Icon: Story = { args: { iconOnly: true } };
+export const Gallery: Story = { render: (args) => <GalleryCompareButton {...args} /> };

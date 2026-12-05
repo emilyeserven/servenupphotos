@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { CompareLightbox } from "#routes/compare/-components/CompareLightbox";
 import { useGroups } from "#hooks/use-groups";
+import { CompareLightbox } from "#routes/compare/-components/CompareLightbox";
 
 /** The lightbox open on the first photo. */
 function Lightbox() {

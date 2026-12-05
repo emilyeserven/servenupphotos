@@ -1,23 +1,17 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { UnselectedMark } from "#components/UnselectedMark";
+import { UnselectedLink, UnselectedMark } from "#components/UnselectedMark";
 import { storyFile } from "@servenup/client-pipeline/src/utils/story-data";
 
-const file = storyFile();
-
-const meta = {
-  component: UnselectedMark,
-  args: {
-    file: {
-      ...file,
-      data: { ...(file.data as object), unselected: { group: "Lanterns", winner: "DSCF1235.jpg" } },
-    },
-    children: <span className="text-sm">DSCF1234.jpg</span>,
-  },
-} satisfies Meta<typeof UnselectedMark>;
+const meta = { component: UnselectedMark, args: { file: storyFile() } } satisfies Meta<
+  typeof UnselectedMark
+>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** The mark on a photo that didn't win its compare group. */
+/** Nothing, for a photo that didn't lose in a compare group, as every photo in the /api fixtures. */
 export const Default: Story = {};
+
+/** The mark on a photo that didn't win its compare group. */
+export const Unselected: Story = { render: () => <UnselectedLink /> };

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import type { AutogroupAnswer } from "#routes/compare/autogroup/-utils/autogroup-answer";
-import { useStoryAutogroupPhotos } from "#routes/compare/autogroup/-utils/story-autogroup";
+import { useStoryAutogroupPhotos } from "@servenup/client-pipeline/src/utils/story-compare";
 
 /**
  * An Autogroup answer that makes one new group, merges two and removes one, from the photos the

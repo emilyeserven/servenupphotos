@@ -1,6 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { MergeRow, RemovalRow, SuggestionRow } from "#routes/compare/autogroup/-components/AutogroupChanges";
+import {
+  MergeRow,
+  RemovalRow,
+  SuggestionRow,
+} from "#routes/compare/autogroup/-components/AutogroupChanges";
 import { useStoryAutogroupAnswer } from "#routes/compare/autogroup/-utils/story-autogroup";
 
 /** One of the answer's changes, chosen. */

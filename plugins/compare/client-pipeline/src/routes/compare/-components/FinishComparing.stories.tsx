@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { FinishComparing } from "#routes/compare/-components/FinishComparing";
 import { useGroups } from "#hooks/use-groups";
+import { FinishComparing } from "#routes/compare/-components/FinishComparing";
 
 /** Finishing the first compare group. */
 function Finish() {

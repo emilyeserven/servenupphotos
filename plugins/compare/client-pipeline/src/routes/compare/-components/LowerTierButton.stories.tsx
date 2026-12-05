@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { LowerTierButton } from "#routes/compare/-components/LowerTierButton";
 import { useGroups } from "#hooks/use-groups";
+import { LowerTierButton } from "#routes/compare/-components/LowerTierButton";
 
 /** The first photo's Lower Tier button. */
 function Button() {
