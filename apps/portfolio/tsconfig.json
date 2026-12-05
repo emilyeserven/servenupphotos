@@ -12,7 +12,6 @@
     "vite.config.ts",
     "photo-previews.ts",
     "private-notes.ts",
-    "published-books-plugin.ts",
     "map-preview",
     "../../plugins/*/portfolio/src/**/*.d.ts"
   ]

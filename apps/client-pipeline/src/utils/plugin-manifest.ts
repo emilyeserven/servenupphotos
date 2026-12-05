@@ -4,6 +4,7 @@ import type { PhotoJson } from "#components/edit-in-flight/photo-json";
 import type { SlotId } from "#constants/slots.gen";
 import type { CombinedData } from "#queries/photos";
 import type { PropsOf } from "#utils/slot-props";
+import type { BookRef } from "@servenup/shared/utils/in-book";
 import type { Liker } from "@servenup/shared/utils/liked-by";
 
 /**
@@ -38,6 +39,13 @@ export interface PluginManifest {
    * render. Leave it out when the plugin hides no photo.
    */
   hiddenPhotos?: (data: CombinedData | undefined) => ReadonlySet<number>;
+  /**
+   * The photo books each photo file is placed in, by the file's path, from the photo data as the
+   * next Commit will have it: the Groups picker's Book filters by them. Leave it out when the plugin
+   * doesn't keep photo books; with no plugin giving it, the Gallery has no Book filter. Give back the
+   * same map for the same data, since it's read on every render.
+   */
+  inBooks?: (data: CombinedData | undefined) => ReadonlyMap<string, BookRef[]>;
   /**
    * The plugin's own sections of the Photo page, listed after Image in its subnavigation while the
    * plugin is on, at `?section=<section ID>`. Leave it out when the plugin adds none.

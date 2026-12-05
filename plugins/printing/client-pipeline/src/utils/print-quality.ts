@@ -1,4 +1,4 @@
-import { PRINT_DPI } from "@servenup/shared/utils/photo-book-dpi";
+import { PRINT_DPI } from "@servenup/shared/utils/print-dpi";
 
 /** The unit a print size is given in: inches or centimeters. */
 export type PrintUnit = "in" | "cm";
