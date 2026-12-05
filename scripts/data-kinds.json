@@ -9,7 +9,6 @@
   { "folder": "captions", "all": "CAPTIONS.json" },
   { "folder": "timeline", "all": "TIMELINE.json" },
   { "folder": "triplines", "all": "TRIPLINES.json" },
-  { "folder": "notstored", "all": "NOTSTORED.json" },
   { "folder": "plugins", "all": "PLUGINS.json" },
   { "folder": "bio", "all": "ALLBIO.json", "plugin": "bio" },
   { "folder": "books", "all": "BOOKS.json", "plugin": "books" },
@@ -22,6 +21,12 @@
   },
   { "folder": "gear-photos", "all": "GEARPHOTOS.json", "plugin": "gear-photos" },
   { "folder": "graph", "all": "GRAPH.json", "plugin": "graph" },
+  { "folder": "instagram", "all": "INSTAGRAM.json", "plugin": "instagram" },
+  {
+    "folder": "instagram-notstored",
+    "all": "INSTAGRAMNOTSTORED.json",
+    "plugin": "instagram"
+  },
   { "folder": "likes", "all": "LIKES.json", "plugin": "likes" },
   { "folder": "metadata-groups", "all": "METADATAGROUPS.json", "plugin": "metadata-groups" },
   { "folder": "photo-sets", "all": "PHOTOSETS.json", "plugin": "photo-sets" },

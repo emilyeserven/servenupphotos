@@ -94,7 +94,8 @@ type Data interface {
 	// all in one step, such as every photo's related photos at once. Files
 	// that already have that content are left as they are. The result is
 	// what the host's bulk saves answer (the files that changed, before and
-	// after, and how many as "saved"), for WriteResult.
+	// after, and how many as "saved"), for WriteResult. A nil entry removes
+	// its file, when there is one.
 	SaveAll(ctx context.Context, folder string, entries map[string]any) (any, error)
 	// Photos is every photo file that can be read, as the next Commit will
 	// have them, such as to compare their tags. It changes nothing.

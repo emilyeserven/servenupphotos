@@ -38,7 +38,6 @@ var oldPhotoGaps = []string{
 	"images.thumbnailcrop",
 	"isSocialMediaEligible",
 	"websiteSpotlight",
-	"socialMediaPublishDate",
 	"exifOriginals",
 	"manualAperture",
 	"customLens",

@@ -38,7 +38,6 @@ var emptyLists = map[string]string{
 	dataRoot + "/triplines/TRIPPAGES.json":              "[]\n",
 	dataRoot + "/gear-photos/GEARPHOTOS.json":           "[]\n",
 	dataRoot + "/raw-vs-edited/RAWVSEDITED.json":        "[]\n",
-	dataRoot + "/notstored/NOTSTORED.json":              "[]\n",
 	dataRoot + "/books/BOOKS.json":                      "[]\n",
 	dataRoot + "/books-layouts/BOOKSLAYOUTS.json":       "[]\n",
 	dataRoot + "/bio/ALLBIO.json":                       "[]\n",
@@ -81,7 +80,7 @@ func TestCommitCombined(t *testing.T) {
 	}
 	wantPhotos := "[\n  {\n    \"title\": \"A\"\n  },\n  {\n    \"title\": \"B\",\n    \"albums\": [\"x\"]\n  }\n]\n"
 	// ALLALBUMS.json is already up to date; the tags, genres, places, localizations, metainfo, cameras, lensoverrides, lenses, captions,
-	// timeline, likes, triplines, gear-photos, raw-vs-edited, notstored, books, books-layouts, sets, plugins and bio folders
+	// timeline, likes, triplines, gear-photos, raw-vs-edited, books, books-layouts, sets, plugins and bio folders
 	// aren't there, so their combined files are made empty.
 	want := map[string]string{
 		dataRoot + "/photos/ALLPHOTOS.json":                 wantPhotos,
@@ -100,7 +99,6 @@ func TestCommitCombined(t *testing.T) {
 		dataRoot + "/triplines/TRIPPAGES.json":              "[]\n",
 		dataRoot + "/gear-photos/GEARPHOTOS.json":           "[]\n",
 		dataRoot + "/raw-vs-edited/RAWVSEDITED.json":        "[]\n",
-		dataRoot + "/notstored/NOTSTORED.json":              "[]\n",
 		dataRoot + "/books/BOOKS.json":                      "[]\n",
 		dataRoot + "/books-layouts/BOOKSLAYOUTS.json":       "[]\n",
 		dataRoot + "/bio/ALLBIO.json":                       "[]\n",
@@ -109,8 +107,8 @@ func TestCommitCombined(t *testing.T) {
 	if tree := f.committedTree(); !maps.Equal(tree, want) {
 		t.Errorf("committed %q, want %q", tree, want)
 	}
-	if !got.Changed || got.CommitSHA != "commit-1" || len(got.Files) != 21 || got.NewPullRequest {
-		t.Errorf("CommitCombined() = %+v, want commit-1 with twenty-one files", got)
+	if !got.Changed || got.CommitSHA != "commit-1" || len(got.Files) != 20 || got.NewPullRequest {
+		t.Errorf("CommitCombined() = %+v, want commit-1 with twenty files", got)
 	}
 	if got.Counts["photos"] != 2 || got.Counts["albums"] != 1 || got.Counts["tags"] != 0 {
 		t.Errorf("counts = %v, want 2 photos, 1 album, 0 tags", got.Counts)
@@ -239,18 +237,18 @@ func TestCommitCombinedKeepsPendingChangesWhenTheBranchMoved(t *testing.T) {
 
 func TestCommitCombinedWithEdits(t *testing.T) {
 	f, c := newFakeGitHub(t)
-	photo := "{\n  \"title\": \"A\",\n  \"socialMediaPublishDate\": null\n}\n"
+	photo := "{\n  \"title\": \"A\",\n  \"placeName\": null\n}\n"
 	f.openPull(prBranch, with(emptyLists, map[string]string{
 		dataRoot + "/photos/a.json":         photo,
-		dataRoot + "/photos/ALLPHOTOS.json": "[\n  {\n    \"title\": \"A\",\n    \"socialMediaPublishDate\": null\n  }\n]\n",
+		dataRoot + "/photos/ALLPHOTOS.json": "[\n  {\n    \"title\": \"A\",\n    \"placeName\": null\n  }\n]\n",
 	}))
-	edits := []FieldEdit{{Path: dataRoot + "/photos/a.json", Fields: map[string]json.RawMessage{"socialMediaPublishDate": json.RawMessage(`"2026-10-30"`)}}}
+	edits := []FieldEdit{{Path: dataRoot + "/photos/a.json", Fields: map[string]json.RawMessage{"placeName": json.RawMessage(`"2026-10-30"`)}}}
 	got, err := c.CommitCombined(t.Context(), pullGH, edits)
 	if err != nil {
 		t.Fatalf("CommitCombined() error = %v", err)
 	}
 	wantPhoto := strings.Replace(photo, "null", `"2026-10-30"`, 1)
-	wantAll := "[\n  {\n    \"title\": \"A\",\n    \"socialMediaPublishDate\": \"2026-10-30\"\n  }\n]\n"
+	wantAll := "[\n  {\n    \"title\": \"A\",\n    \"placeName\": \"2026-10-30\"\n  }\n]\n"
 	tree := f.committedTree()
 	if tree[dataRoot+"/photos/a.json"] != wantPhoto || tree[dataRoot+"/photos/ALLPHOTOS.json"] != wantAll || len(tree) != 2 {
 		t.Errorf("committed %q, want a.json and ALLPHOTOS.json with the new date", tree)

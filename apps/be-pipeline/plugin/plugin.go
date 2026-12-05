@@ -36,6 +36,11 @@ type Plugin struct {
 	Description string
 	// OnByDefault turns the plugin on until its switch is first flipped.
 	OnByDefault bool
+	// Requires are the IDs of the plugins this one builds on, such as
+	// "instagram" for Post Directly to Instagram, whose queue is a tab of
+	// the Instagram page. While any of them is off, this one is off too,
+	// whatever its own switch says (see On). May be nil.
+	Requires []string
 	// Routes adds the plugin's routes to r. It's called once at start-up,
 	// whether the plugin is on or not; r answers 404 for them while it's off.
 	// May be nil.
@@ -147,6 +152,40 @@ func Register(p Plugin) {
 		panic(fmt.Sprintf("plugin %q is registered twice", p.ID))
 	}
 	registered = append(registered, p)
+}
+
+// On reports whether p is on: its own switch is on, as switchedOn says, and
+// so is every plugin it Requires, and every plugin those require in turn. A
+// required plugin that isn't registered counts as off.
+func On(p Plugin, switchedOn func(Plugin) bool) bool {
+	return on(p, switchedOn, map[string]bool{})
+}
+
+// on is On, with the IDs already being checked, so plugins that require each
+// other count as off rather than looping.
+func on(p Plugin, switchedOn func(Plugin) bool, checking map[string]bool) bool {
+	if checking[p.ID] || !switchedOn(p) {
+		return false
+	}
+	checking[p.ID] = true
+	for _, id := range p.Requires {
+		q, ok := find(id)
+		if !ok || !on(q, switchedOn, checking) {
+			return false
+		}
+	}
+	return true
+}
+
+// find is the registered plugin with this ID.
+func find(id string) (Plugin, bool) {
+	mu.Lock()
+	defer mu.Unlock()
+	i := slices.IndexFunc(registered, func(p Plugin) bool { return p.ID == id })
+	if i < 0 {
+		return Plugin{}, false
+	}
+	return registered[i], true
 }
 
 // All is every registered plugin, sorted by ID.

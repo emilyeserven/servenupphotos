@@ -30,6 +30,20 @@ func TestSaveEntries(t *testing.T) {
 	}
 }
 
+func TestSaveEntriesRemovesNil(t *testing.T) {
+	_, c := newMainRepo(t, map[string]string{
+		dataRoot + "/places/gone.json": "{\n  \"id\": \"gone\"\n}\n",
+	})
+	got, err := c.SaveEntries(t.Context(), placesGH, Places, map[string]any{"gone": nil, "never": nil})
+	if err != nil {
+		t.Fatalf("SaveEntries() error = %v", err)
+	}
+	// Only the file that's there is removed; a nil entry with no file changes nothing.
+	if got.Saved != 1 || len(got.Changes) != 1 || got.Changes[0].After != nil {
+		t.Errorf("SaveEntries() = %+v, want gone.json removed", got)
+	}
+}
+
 func TestPhotoFiles(t *testing.T) {
 	_, c := newMainRepo(t, map[string]string{
 		dataRoot + "/photos/a.json":      `{"id": 1}`,

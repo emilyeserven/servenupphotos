@@ -88,7 +88,6 @@ func TestPublishKeepsThePhotoUntilCommit(t *testing.T) {
   },
   "isSocialMediaEligible": false,
   "websiteSpotlight": null,
-  "socialMediaPublishDate": null,
   "exifOriginals": {},
   "manualAperture": false,
   "customLens": null,

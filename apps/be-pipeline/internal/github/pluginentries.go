@@ -24,7 +24,8 @@ type SavedEntries struct {
 // replacing the one there, in the pending changes, all in one step: for a
 // plugin's own data kinds (plugin.Data's SaveAll), such as Related Photos
 // saving every photo's related photos at once. Files that already have that
-// content are left as they are.
+// content are left as they are. A nil entry removes its file, when there is
+// one, such as a photo taken off the Instagram calendar.
 func (c *Client) SaveEntries(ctx context.Context, gh settings.GitHub, kind EntryKind, entries map[string]any) (SavedEntries, error) {
 	w, perr := c.workspace(ctx, gh)
 	if perr != nil {
@@ -36,12 +37,18 @@ func (c *Client) SaveEntries(ctx context.Context, gh settings.GitHub, kind Entry
 	}
 	var changes []ScanChange
 	for _, id := range slices.Sorted(maps.Keys(entries)) {
+		file := w.root + "/" + kind.Folder + "/" + id + ".json"
+		if entries[id] == nil {
+			if before[file] != nil {
+				changes = append(changes, ScanChange{Path: file, Before: before[file]})
+			}
+			continue
+		}
 		b, err := json.MarshalIndent(entries[id], "", "  ")
 		if err != nil {
 			return SavedEntries{}, publishErr(http.StatusInternalServerError, "Couldn't encode the %s.", kind.Name)
 		}
 		b = append(b, '\n')
-		file := w.root + "/" + kind.Folder + "/" + id + ".json"
 		if !bytes.Equal(before[file], b) {
 			changes = append(changes, ScanChange{Path: file, Before: before[file], After: b})
 		}
