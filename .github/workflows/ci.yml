@@ -79,16 +79,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: docker/setup-buildx-action@v4
-      # With no output the image stays in the builder instead of being copied into Docker (about 35 seconds).
-      # No layer cache: the build stage copies the whole repository, so saving it took longer (over a minute)
-      # than the pnpm install it would skip (about 10 seconds).
+      # cacheonly runs the build without copying the finished image into Docker, which took about 35 seconds
+      # and nothing here uses (https://docs.docker.com/build/exporters/#cache-only-export).
       - name: docker build
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          file: apps/bff-pipeline/Dockerfile
-          target: build
+        run: docker buildx build --file apps/bff-pipeline/Dockerfile --target build --output type=cacheonly .
 
   # Builds the backend's whole Docker image the way Coolify does on the Raspberry Pi: from the
   # repository root, so the build sees go.work and every plugin's Go part, and through the runtime
@@ -101,17 +95,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: docker/setup-buildx-action@v4
-      # Keeps the layers in the GitHub Actions cache, so the runtime stage's apk install (Chromium and the fonts)
-      # and go mod download are reused while their inputs are unchanged. With no output the image stays in the
-      # builder instead of being copied into Docker (about 35 seconds).
+      # cacheonly runs the build without copying the finished image into Docker, which took about 35 seconds
+      # and nothing here uses (https://docs.docker.com/build/exporters/#cache-only-export). The GitHub Actions
+      # layer cache isn't used: restoring the Chromium and fonts layer from it took longer than installing them.
       - name: docker build
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          file: apps/be-pipeline/Dockerfile
-          cache-from: type=gha,scope=backend-image
-          cache-to: type=gha,scope=backend-image,mode=max
+        run: docker buildx build --file apps/be-pipeline/Dockerfile --output type=cacheonly .
 
   go:
     name: Go (be-pipeline)
