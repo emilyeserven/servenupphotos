@@ -5,7 +5,12 @@ import { placedPhotos } from "@servenup/portfolio/src/utils/map-photos";
 
 const meta = {
   component: MapLegend,
-  args: { photos: placedPhotos, display: DEFAULT_MAP_DISPLAY, area: { hovered: false } },
+  args: {
+    photos: placedPhotos,
+    display: DEFAULT_MAP_DISPLAY,
+    onDisplayChange: () => {},
+    area: { hovered: false },
+  },
 } satisfies Meta<typeof MapLegend>;
 
 export default meta;

@@ -3,6 +3,7 @@ import type { ComponentType } from "react";
 import type { FileRoutesByTo } from "#routeTree.gen";
 import type { AlbumsExtension } from "#utils/albums-extension";
 import type { MapExtension } from "#utils/map-extension";
+import type { MapLayerExtension } from "#utils/map-layer-extension";
 import type { PhotoViewerExtension } from "#utils/photo-viewer-extension";
 import type { PropsOf } from "#utils/slot-props";
 import type { SlotId } from "#utils/slots.gen";
@@ -59,6 +60,8 @@ export interface PortfolioPluginManifest {
   timeline?: TimelineExtension;
   /** The groups of photos it keeps together on the map, with their marker and key row. */
   map?: MapExtension;
+  /** What it draws on the map besides photos, such as Trips' lines, with its key rows and options. */
+  mapLayer?: MapLayerExtension;
   /** What a double tap on the photo and its keys do in the photo viewer, such as a like. */
   photoViewer?: PhotoViewerExtension;
 }

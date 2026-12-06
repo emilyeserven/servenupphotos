@@ -10,9 +10,9 @@ import { PlaceAreaLayer } from "#components/PlaceAreaLayer";
 import { ViewInGridButton } from "#components/ViewInGridButton";
 import { gridFiltersFor } from "#utils/map-grid-link";
 import { useShownArea } from "#utils/place-areas";
-import { TripLinesLayer } from "@servenup/portfolio/src/components/trip-lines-layer";
 import type { MapDisplay } from "@servenup/portfolio/src/utils/map-display";
 import { type PlacedPhoto, placedPhotos } from "@servenup/portfolio/src/utils/map-photos";
+import { mapLayers } from "@servenup/portfolio/src/utils/map-plugins";
 import {
   parseVisualFilters,
   type VisualSearch,
@@ -27,8 +27,9 @@ import {
 
 /**
  * The map's controls under its title: **Places**, which moves the map to a place and shades its
- * area while it's pointed at and once it's picked, when it has one (see place-areas.ts), and in its
- * Trip tab shows or hides each Trip's trip lines, the zoom-out button, the display options, then
+ * area while it's pointed at and once it's picked, when it has one (see place-areas.ts), with a tab
+ * from each plugin's map layer (such as Trips' **Trip** tab), each plugin's layer under the
+ * markers (such as Trips' lines), the zoom-out button, the display options, then
  * **More filters** (Groups, When and Visuals), **View in grid**, **Nearest here**, **Browse** and **Copy link**. The map's
  * key, in its bottom left corner, is drawn from here too, as it explains the shaded place area.
  */
@@ -78,13 +79,15 @@ export function MapControls({
       }
     >
       <PlaceAreaLayer {...area.shown} />
-      <TripLinesLayer
+      {mapLayers.map(({ plugin, Layer }) => (
+        <Layer key={plugin} photos={drawn} display={display} onDisplayChange={onDisplayChange} />
+      ))}
+      <MapLegend
         photos={drawn}
-        show={display.tripLines}
-        flow={display.tripFlow}
-        hidden={display.hiddenTrips}
+        display={display}
+        onDisplayChange={onDisplayChange}
+        area={area.shown}
       />
-      <MapLegend photos={drawn} display={display} area={area.shown} />
       <MapDisplayOptions display={display} onChange={onDisplayChange} />
       <MoreFilterControls
         photos={placedPhotos}

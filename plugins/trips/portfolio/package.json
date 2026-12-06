@@ -34,13 +34,18 @@
   "exports": {
     ".": "./src/index.ts"
   },
+  "scripts": {
+    "test": "node --import ../../../scripts/test-aliases-register.mjs --test --test-reporter=dot src/utils/*.test.ts"
+  },
   "dependencies": {
     "@servenup/photo-data": "workspace:*",
     "@servenup/portfolio": "workspace:*",
     "@servenup/shared": "workspace:*",
     "@tanstack/react-router": "catalog:",
+    "@vis.gl/react-maplibre": "catalog:",
     "date-fns": "catalog:",
     "lucide-react": "catalog:",
+    "maplibre-gl": "catalog:",
     "react": "catalog:"
   },
   "devDependencies": {

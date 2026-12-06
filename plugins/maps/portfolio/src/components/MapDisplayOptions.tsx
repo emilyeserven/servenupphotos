@@ -3,9 +3,7 @@ import {
   PinGroupChecks,
 } from "@servenup/portfolio/src/components/pin-display-fields";
 import {
-  OptionCheckbox,
   OptionChoices,
-  OptionGroup,
   ViewOptionsButton,
 } from "@servenup/portfolio/src/components/view-options-button";
 import {
@@ -13,6 +11,12 @@ import {
   type GroupPhotos,
   type MapDisplay,
 } from "@servenup/portfolio/src/utils/map-display";
+import { mapLayers } from "@servenup/portfolio/src/utils/map-plugins";
+
+/** The display options the plugins' map layers keep when the rest are reset. */
+function keptOnReset(display: MapDisplay): Partial<MapDisplay> {
+  return Object.assign({}, ...mapLayers.map((layer) => layer.keptOnReset?.(display) ?? {}));
+}
 
 /** The choices for which photos a group's marker shows, with their labels. */
 const GROUP_PHOTOS: [GroupPhotos, string][] = [
@@ -23,8 +27,8 @@ const GROUP_PHOTOS: [GroupPhotos, string][] = [
 /**
  * An eye button over the map that opens its display options in a flyout: how readily photos are
  * grouped, how big the pins are, whether groups show their counts, and whether a group's photos
- * are darkened under the count, which of a group's photos it shows, and whether the days' trip lines
- * are drawn, with a light running along them the way they were travelled.
+ * are darkened under the count, which of a group's photos it shows, and each plugin's map layer
+ * options, such as Trips' whether the days' trip lines are drawn.
  */
 export function MapDisplayOptions({
   display,
@@ -37,8 +41,8 @@ export function MapDisplayOptions({
     // Eye only: the map's floating controls have no room for words.
     <ViewOptionsButton
       iconOnly
-      // The Trip tab under Places keeps its own choices.
-      onReset={() => onChange({ ...DEFAULT_MAP_DISPLAY, hiddenTrips: display.hiddenTrips })}
+      // A plugin's tab under Places, such as Trips', keeps its own choices.
+      onReset={() => onChange({ ...DEFAULT_MAP_DISPLAY, ...keptOnReset(display) })}
       choices={
         <>
           <PinChoiceFields
@@ -57,20 +61,10 @@ export function MapDisplayOptions({
       checks={
         <>
           <PinGroupChecks display={display} onChange={onChange} />
-          <OptionGroup label="Trip lines">
-            <OptionCheckbox
-              label="Show trip lines"
-              checked={display.tripLines}
-              onChange={(tripLines) => onChange({ tripLines })}
-            />
-            {display.tripLines && (
-              <OptionCheckbox
-                label="Direction of travel"
-                checked={display.tripFlow}
-                onChange={(tripFlow) => onChange({ tripFlow })}
-              />
-            )}
-          </OptionGroup>
+          {mapLayers.map(
+            ({ plugin, Options }) =>
+              Options && <Options key={plugin} display={display} onDisplayChange={onChange} />,
+          )}
         </>
       }
     />

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { TripLinesLayer } from "#components/trip-lines-layer";
-import { placedPhotos } from "#utils/map-photos";
+import { TripLinesLayer } from "#components/TripLinesLayer";
+import { placedPhotos } from "@servenup/portfolio/src/utils/map-photos";
 import { StoryMap } from "@servenup/shared/components/story-map";
 
 const meta = {

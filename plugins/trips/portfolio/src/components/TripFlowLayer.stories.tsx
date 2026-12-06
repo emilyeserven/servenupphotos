@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { TripFlowLayer } from "#components/trip-flow-layer";
+import { TripFlowLayer } from "#components/TripFlowLayer";
 import { StoryMap } from "@servenup/shared/components/story-map";
 
 const meta = {

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import type { PlacedPhoto } from "#utils/map-photos";
 import { withoutTrips } from "#utils/map-trips";
+import type { PlacedPhoto } from "@servenup/portfolio/src/utils/map-photos";
 import { isoDate } from "@servenup/shared/utils/dates";
 import { withLanes } from "@servenup/shared/utils/trip-lanes";
 

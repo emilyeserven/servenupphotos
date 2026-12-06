@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { TripRow } from "#components/map-trip-row";
+import { TripRow } from "#components/MapTripRow";
 
 const meta = {
   component: TripRow,

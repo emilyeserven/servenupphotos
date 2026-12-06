@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { LegendHelp } from "#components/MapLegendHelp";
+import { LegendHelp } from "#components/map-legend-help";
 
 const meta = {
   component: LegendHelp,

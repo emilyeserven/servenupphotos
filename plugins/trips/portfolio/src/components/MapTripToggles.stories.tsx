@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { MapTripToggles } from "#components/map-trip-toggles";
-import { DEFAULT_MAP_DISPLAY } from "#utils/map-display";
-import { placedPhotos } from "#utils/map-photos";
+import { MapTripToggles } from "#components/MapTripToggles";
+import { DEFAULT_MAP_DISPLAY } from "@servenup/portfolio/src/utils/map-display";
+import { placedPhotos } from "@servenup/portfolio/src/utils/map-photos";
 
 const meta = {
   component: MapTripToggles,
