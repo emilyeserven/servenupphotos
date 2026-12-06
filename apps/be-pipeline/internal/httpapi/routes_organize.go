@@ -2,14 +2,13 @@ package httpapi
 
 import "net/http"
 
-// registerOrganizeRoutes adds the routes for albums and tags, their order, deleting an album and removing its photos, their photos' order, covers, layout, visibility, spotlight spots and for adding photos to them.
+// registerOrganizeRoutes adds the routes for albums and tags, their order, deleting an album and removing its photos, their photos' order, visibility, spotlight spots and for adding photos to them.
 func registerOrganizeRoutes(mux *http.ServeMux, d routeDeps) {
 	mux.HandleFunc("GET /organize", handleOrganize(d.store, d.gh))
 	mux.HandleFunc("POST /organize/{kind}", handleCreateGroup(d.store, d.gh))
 	mux.HandleFunc("PUT /organize/{kind}/{id}/parent", handleSetGroupParent(d.store, d.gh))
 	mux.HandleFunc("PUT /organize/albums/order", handleSetAlbumOrder(d.store, d.gh))
 	mux.HandleFunc("PUT /organize/albums/{id}/photo-order", handleSetAlbumPhotoOrder(d.store, d.gh))
-	mux.HandleFunc("PUT /organize/albums/{id}/layout", handleSetAlbumLayout(d.store, d.gh))
 	mux.HandleFunc("DELETE /organize/albums/{id}", handleDeleteAlbum(d.store, d.gh))
 	mux.HandleFunc("DELETE /organize/albums/{id}/photos", handleRemoveAlbumPhotos(d.store, d.gh))
 	mux.HandleFunc("PUT /organize/albums/{id}/visibility", handleSetAlbumHidden(d.store, d.gh))

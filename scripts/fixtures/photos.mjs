@@ -61,6 +61,8 @@ const baseRelatedPhotos = readFolder("related-photos", "RELATEDPHOTOS");
 
 const baseSmartAlbums = readFolder("smart-albums", "SMARTALBUMS");
 
+const baseAlbumLayouts = readFolder("album-layouts", "ALBUMLAYOUTS");
+
 // No committed photo has an unedited original yet; the open pull request adds one.
 const headOriginals = [sampleOriginal];
 
@@ -111,6 +113,7 @@ function combinedFiles(
   [
     photos,
     albums,
+    albumlayouts,
     tags,
     genres,
     places,
@@ -142,6 +145,7 @@ function combinedFiles(
   return {
     photos: combinedFile("photos", "ALLPHOTOS.json", photos, branch),
     albums: combinedFile("albums", "ALLALBUMS.json", albums, branch),
+    albumlayouts: combinedFile("album-layouts", "ALBUMLAYOUTS.json", albumlayouts, branch),
     tags: combinedFile("tags", "ALLTAGS.json", tags, branch),
     genres: combinedFile("genres", "ALLGENRES.json", genres, branch),
     places: combinedFile("places", "PLACES.json", places, branch),
@@ -206,6 +210,7 @@ export function photosFixtures() {
         ...combinedFiles([
           basePhotos,
           baseAlbums,
+          baseAlbumLayouts,
           baseTags,
           baseGenres,
           basePlaces,
@@ -239,6 +244,7 @@ export function photosFixtures() {
           [
             headPhotos,
             headAlbums,
+            baseAlbumLayouts,
             headTags,
             headGenres,
             headPlaces,

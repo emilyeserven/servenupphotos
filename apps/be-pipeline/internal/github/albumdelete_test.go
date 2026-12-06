@@ -8,7 +8,7 @@ import (
 )
 
 // albumTreeRepo starts a fake repo whose photo data pull request has the albums
-// asia, korea (in asia, with an order, covers and a layout) and seoul (in
+// asia, korea (in asia, with an order) and seoul (in
 // korea), and photos 1 and 2 in korea, 1 in asia too and 3 in seoul, each
 // album file listing its photos.
 func albumTreeRepo(t *testing.T) (*fakeGitHub, *Client) {
@@ -21,8 +21,7 @@ func albumTreeRepo(t *testing.T) (*fakeGitHub, *Client) {
 		photosDir + "c.json":           "{\n  \"id\": 3\n}\n",
 		dataRoot + "/albums/asia.json": "{\n  \"id\": \"asia\",\n  \"name\": \"Asia\",\n  \"parent\": null,\n  \"photos\": [1]\n}\n",
 		dataRoot + "/albums/korea.json": "{\n  \"id\": \"korea\",\n  \"name\": \"Korea\",\n  \"parent\": \"asia\",\n  \"photos\": [1, 2],\n" +
-			"  \"photoOrder\": [2, 1],\n  \"covers\": [1],\n" +
-			"  \"layout\": [{\"textAbove\":\"\",\"photos\":[1],\"textBelow\":\"\"},{\"textAbove\":\"Day two\",\"photos\":[1,2],\"textBelow\":\"\"}]\n}\n",
+			"  \"photoOrder\": [2, 1]\n}\n",
 		dataRoot + "/albums/seoul.json": "{\n  \"id\": \"seoul\",\n  \"name\": \"Seoul\",\n  \"parent\": \"korea\",\n  \"photos\": [3]\n}\n",
 	})
 	return f, c
@@ -78,7 +77,7 @@ func TestRemoveAlbumPhotos(t *testing.T) {
 		t.Error("a.json changed, want the photo files left alone")
 	}
 	korea, _ := stagedContent(t, c, dataRoot+"/albums/korea.json")
-	for _, want := range []string{`"photos": [2]`, `"photoOrder": [2]`, `"covers": []`, `"layout": [{"textAbove":"Day two","photos":[2],"textBelow":""}]`} {
+	for _, want := range []string{`"photos": [2]`, `"photoOrder": [2]`} {
 		if !strings.Contains(korea.Content, want) {
 			t.Errorf("korea.json = %q, want %s", korea.Content, want)
 		}

@@ -20,7 +20,7 @@ func deletePhotoRepo(t *testing.T) (*fakeGitHub, *Client) {
 		photosDir + "b.json":         "{\n  \"id\": 2\n}\n",
 		photosDir + "c.json":         "{\n  \"id\": 3\n}\n",
 		dataRoot + "/albums/korea.json": "{\n  \"id\": \"korea\",\n  \"name\": \"Korea\",\n  \"parent\": null,\n  \"photos\": [1, 2],\n" +
-			"  \"photoOrder\": [2, 1],\n  \"covers\": [1],\n  \"layout\": [{\"textAbove\":\"\",\"photos\":[1],\"textBelow\":\"\"}]\n}\n",
+			"  \"photoOrder\": [2, 1]\n}\n",
 		dataRoot + "/bio/bio.json":         "{\n  \"id\": \"bio\",\n  \"text\": \"\",\n  \"photos\": [{ \"photo\": \"" + photosDir + "a.json\" }, { \"photo\": \"" + photosDir + "b.json\" }]\n}\n",
 		dataRoot + "/raw-vs-edited/1.json": "{\n  \"id\": 1,\n  \"images\": { \"key\": \"photos/x-a-original.jpg\" }\n}\n",
 		dataRoot + "/likes/sam.json":       "{\n  \"id\": \"sam\",\n  \"name\": \"Sam\",\n  \"photos\": [1, 2],\n  \"importedAt\": \"\"\n}\n",
@@ -53,7 +53,7 @@ func TestDeletePhoto(t *testing.T) {
 		t.Error("b.json changed, want it left as it was")
 	}
 	want := map[string][]string{
-		dataRoot + "/albums/korea.json": {`"photos": [2]`, `"photoOrder": [2]`, `"covers": []`, `"layout": []`},
+		dataRoot + "/albums/korea.json": {`"photos": [2]`, `"photoOrder": [2]`},
 		dataRoot + "/bio/bio.json":      {photosDir + "b.json"},
 		dataRoot + "/likes/sam.json":    {`"photos": [2]`},
 	}

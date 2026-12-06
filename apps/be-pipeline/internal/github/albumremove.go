@@ -89,25 +89,18 @@ func checkInAlbum(scan baseURLScan, album Group, gone map[int]bool) *PublishErro
 }
 
 // albumWithout is the edits that take the photos in gone out of album's
-// "photos", photo order, covers and layout, leaving out the ones that don't
-// change.
+// "photos" and photo order, leaving out the ones that don't change. Its covers
+// and layout, the Album Layouts plugin's own files, keep the photos, which its
+// pages leave out once they aren't in the album.
 func albumWithout(album Group, gone map[int]bool) []albumEdit {
 	var edits []albumEdit
+	if kept := withoutPhotos(album.PhotoOrder, gone); len(kept) != len(album.PhotoOrder) {
+		value, _ := json.Marshal(kept)
+		edits = append(edits, albumEdit{album: album, key: photoOrderKey, value: value})
+	}
 	if kept := withoutPhotos(album.Photos, gone); len(kept) != len(album.Photos) {
 		edits = append(edits, albumEdit{album: album, key: photosKey, value: photoIDList(kept)})
 	}
-	for key, ids := range map[string][]int{photoOrderKey: album.PhotoOrder, coversKey: album.Covers} {
-		if kept := withoutPhotos(ids, gone); len(kept) != len(ids) {
-			value, _ := json.Marshal(kept)
-			edits = append(edits, albumEdit{album: album, key: key, value: value})
-		}
-	}
-	if rows, changed := layoutWithout(album.Layout, gone); changed {
-		value, _ := json.Marshal(rows)
-		edits = append(edits, albumEdit{album: album, key: layoutKey, value: value})
-	}
-	// Map order is random; keep the file's edits in one order.
-	sort.Slice(edits, func(i, j int) bool { return edits[i].key < edits[j].key })
 	return edits
 }
 
@@ -118,19 +111,4 @@ const photosKey = "photos"
 // withoutPhotos is ids without the ones in gone, never nil.
 func withoutPhotos(ids []int, gone map[int]bool) []int {
 	return slices.DeleteFunc(append([]int{}, ids...), func(id int) bool { return gone[id] })
-}
-
-// layoutWithout is rows with the photos in gone taken out, dropping a row
-// left with neither photos nor text, and whether anything changed.
-func layoutWithout(rows []AlbumRow, gone map[int]bool) ([]AlbumRow, bool) {
-	out := make([]AlbumRow, 0, len(rows))
-	changed := false
-	for _, row := range rows {
-		photos := withoutPhotos(row.Photos, gone)
-		changed = changed || len(photos) != len(row.Photos)
-		if len(photos) > 0 || row.TextAbove != "" || row.TextBelow != "" {
-			out = append(out, AlbumRow{TextAbove: row.TextAbove, Photos: photos, TextBelow: row.TextBelow})
-		}
-	}
-	return out, changed
 }

@@ -8,6 +8,7 @@
 const COMBINED_KINDS = [
   "photos",
   "albums",
+  "albumlayouts",
   "tags",
   "genres",
   "places",
@@ -62,6 +63,12 @@ interface KindInfo {
 export const KIND_INFO: Record<CombinedKind, KindInfo> = {
   photos: { file: "ALLPHOTOS.json", heading: "Photos", pending: "image" },
   albums: { file: "ALLALBUMS.json", heading: "Albums", pending: "album" },
+  albumlayouts: {
+    file: "ALBUMLAYOUTS.json",
+    heading: "Album layouts",
+    pending: "album layout",
+    folder: "album-layouts",
+  },
   tags: { file: "ALLTAGS.json", heading: "Tags", pending: "tag" },
   genres: { file: "ALLGENRES.json", heading: "Photographic genres", pending: "genre" },
   places: { file: "PLACES.json", heading: "Places", pending: "place" },

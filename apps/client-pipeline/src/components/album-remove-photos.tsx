@@ -40,8 +40,8 @@ interface AlbumRemovePhotosProps {
 }
 
 /**
- * The album's own photos as tiles to pick, and a button that takes the picked ones out of it, its
- * photo order, covers and layout, as one change waiting for Commit. Photos only in a sub-album
+ * The album's own photos as tiles to pick, and a button that takes the picked ones out of it and
+ * its photo order, as one change waiting for Commit. Photos only in a sub-album
  * aren't listed, since they're removed from that album's page.
  */
 export function AlbumRemovePhotos({ album, photos, remove, onDone }: AlbumRemovePhotosProps) {
@@ -61,7 +61,7 @@ export function AlbumRemovePhotos({ album, photos, remove, onDone }: AlbumRemove
     <div className="flex flex-col gap-4">
       <p className="text-muted-foreground">
         Pick the photos to take out of this album. Each keeps its other albums, and is taken out of
-        this album&apos;s photo order, covers and layout too.
+        this album&apos;s photo order too.
       </p>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(9rem,1fr))]">
         {own.map((photo, i) => (

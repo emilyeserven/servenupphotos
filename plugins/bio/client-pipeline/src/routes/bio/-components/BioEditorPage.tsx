@@ -16,7 +16,7 @@ import {
   setText,
   sitePhotosIn,
 } from "#routes/bio/-utils/bio";
-import { MarkdownField } from "@servenup/client-pipeline/src/components/album-layout/markdown-field";
+import { MarkdownField } from "@servenup/client-pipeline/src/components/markdown-field";
 import { PhotoDrawerPanel } from "@servenup/client-pipeline/src/components/photo-drawer-panel";
 import { PhotoDrawerToggle } from "@servenup/client-pipeline/src/components/photo-drawer-toggle";
 import { DecidedPhotoFiles } from "@servenup/client-pipeline/src/components/photo-files";

@@ -43,6 +43,12 @@ export interface SlotProps {
   "album-page.photos": {
     album: Group;
   };
+  /** An album page's Layout tab, for an album whose photos are chosen by hand: its covers and layout editor. */
+  "album-page.layout": {
+    album: Group;
+    /** Every album, for the photos of the album's sub-albums. */
+    albums: Group[];
+  };
   /** After an album's name in the Albums list: a short note on it, such as Smart Album. */
   "albums-list.marks": {
     album: Group;

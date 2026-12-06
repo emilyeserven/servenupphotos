@@ -19,7 +19,7 @@ import {
 } from "@servenup/client-pipeline/src/components/ui/card";
 import { usePastedAnswer } from "@servenup/client-pipeline/src/hooks/use-pasted-answer";
 import { askFirst } from "@servenup/client-pipeline/src/stores/confirm";
-import { downloadFile } from "@servenup/client-pipeline/src/utils/album-layout-editor";
+import { downloadFile } from "@servenup/client-pipeline/src/utils/download-blob";
 import { count } from "@servenup/shared/utils/words";
 
 /** A read import: the merge to look over and the source it came from. */

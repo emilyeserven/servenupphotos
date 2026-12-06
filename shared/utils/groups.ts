@@ -33,16 +33,6 @@ export interface Group {
    */
   photoOrder?: number[];
   /**
-   * For an album, the IDs of up to 5 photos that stand for it on the Albums page, in order; missing
-   * or empty for its first 5 photos.
-   */
-  covers?: number[];
-  /**
-   * For an album, its rows of photos with Markdown text above and below each, as its page shows
-   * them; missing or empty for one photo after another.
-   */
-  layout?: AlbumRow[];
-  /**
    * For an album, true when it's hidden on the pipeline: it and the albums inside it aren't on the
    * Albums page, the album filter or their own pages, though a spotlight zone still shows it.
    */
@@ -57,16 +47,6 @@ export interface Group {
    * here, since its own JSON doesn't list them (`photosWithGroups` in `all-photos.ts`).
    */
   photos?: number[];
-}
-
-/** One row of an album's layout: Markdown text above, its photos side by side, and text below. */
-export interface AlbumRow {
-  /** Markdown shown above the row's photos; "" for none. */
-  textAbove: string;
-  /** The IDs of the row's photos, left to right; empty for a row that's only text. */
-  photos: number[];
-  /** Markdown shown below the row's photos; "" for none. */
-  textBelow: string;
 }
 
 /** Ranks an album or genre without a place in the order after every one with one. */

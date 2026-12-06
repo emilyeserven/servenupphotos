@@ -23,7 +23,7 @@ type DeletedPhoto struct {
 // DeletePhoto deletes the photo JSON file at file, which may be new in the
 // photo data pull request or already in the portfolio, and takes the photo out
 // of everything that points at it, all as one save in the pending changes:
-// albums' photo order, covers and layout, the genres that list it, trip lines and plugins' data files
+// albums' photos and photo order, the genres that list it, trip lines and plugins' data files
 // that name it (such as the bio, viewer likes, photo book pages and compare
 // marks). Its images in R2 are left for the caller to delete. Nothing is saved when the file
 // can't be read or one of the files pointing at it can't be changed.
@@ -93,7 +93,7 @@ func photoReferences(scan baseURLScan, file string, content []byte) ([]ScanChang
 // membersWithoutPhoto is each group file that lists its photos, such as a
 // genre's, the next Commit will have with the photo with id taken out. The
 // album files are albumsWithoutPhoto's, which takes the photo out of their
-// photo order, covers and layout in the same change.
+// photo order in the same change.
 func membersWithoutPhoto(w *workspace, id int) ([]ScanChange, *PublishError) {
 	var out []ScanChange
 	for _, k := range memberKinds() {
@@ -110,7 +110,7 @@ func membersWithoutPhoto(w *workspace, id int) ([]ScanChange, *PublishError) {
 }
 
 // albumsWithoutPhoto is each album file the next Commit will have with the
-// photo with id taken out of its "photos", photo order, covers and layout.
+// photo with id taken out of its "photos" and photo order.
 func albumsWithoutPhoto(w *workspace, id int) ([]ScanChange, *PublishError) {
 	gone := map[int]bool{id: true}
 	var edits []albumEdit

@@ -1,6 +1,8 @@
+import { albumLayoutOf } from "#utils/album-layout-plugins";
 import type { ImagePhoto } from "#utils/spotlight-zones";
+import type { AlbumRow } from "@servenup/shared/utils/album-layouts";
 import { isPickedAlbum } from "@servenup/shared/utils/album-pickers";
-import type { AlbumRow, Group } from "@servenup/shared/utils/groups";
+import type { Group } from "@servenup/shared/utils/groups";
 
 /** How many photos stand for an album on the Albums page. */
 const PREVIEW_COUNT = 5;
@@ -19,13 +21,16 @@ function byIds(ids: readonly number[], photos: ImagePhoto[]): ImagePhoto[] {
 }
 
 /**
- * The album's covers and layout; none for one whose photos a plugin picks, such as a Smart Album,
- * whose photos only its rules decide.
+ * The album's covers and layout, from the Album Layouts plugin; none while it's off, or for an
+ * album whose photos a plugin picks, such as a Smart Album, whose photos only its rules decide.
  */
 function customized(album: Group): { covers: number[]; layout: AlbumRow[] } {
-  if (isPickedAlbum(album.id)) return { covers: [], layout: [] };
-  return { covers: album.covers ?? [], layout: album.layout ?? [] };
+  if (isPickedAlbum(album.id)) return NO_LAYOUT;
+  return albumLayoutOf(album.id) ?? NO_LAYOUT;
 }
+
+/** No covers and no rows: the first 5 photos, and one photo after another. */
+const NO_LAYOUT = { covers: [], layout: [] };
 
 /**
  * The photos that stand for the album on the Albums page: its covers, in their order, or its first

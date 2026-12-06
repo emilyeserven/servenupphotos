@@ -14,6 +14,11 @@ function useSlotParts<K extends SlotId>(id: K) {
   );
 }
 
+/** Whether any switched-on plugin adds to the slot with this ID, such as to show a tab only then. */
+export function useSlotFilled(id: SlotId): boolean {
+  return useSlotParts(id).length > 0;
+}
+
 /**
  * A place in the pipeline's pages that plugins add to. It draws, in order, what every plugin
  * switched on in Settings adds to the slot with this ID, loading each plugin's code the first time

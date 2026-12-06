@@ -8,6 +8,7 @@ import type { PhotoViewerExtension } from "#utils/photo-viewer-extension";
 import type { PropsOf } from "#utils/slot-props";
 import type { SlotId } from "#utils/slots.gen";
 import type { TimelineExtension } from "#utils/timeline-extension";
+import type { AlbumLayout } from "@servenup/shared/utils/album-layouts";
 import type { AlbumPicker } from "@servenup/shared/utils/album-pickers";
 import type { MetaGroup } from "@servenup/shared/utils/metadata-groups";
 
@@ -65,6 +66,12 @@ export interface PortfolioPluginManifest {
    * sees the photos in; those albums have no covers or layout of their own.
    */
   albumPicker?: AlbumPicker;
+  /**
+   * The albums' covers and layouts, such as Album Layouts' own: the Albums page shows an album's
+   * covers, and its page its rows. With none, each album shows its first 5 photos and its photos
+   * one after another.
+   */
+  albumLayouts?: AlbumLayout[];
   /** The metadata groups the Grid's filters and Numbers list, such as Metadata Groups' own. */
   metaGroups?: MetaGroup[];
   /** Its section on the Albums page after the albums, such as Trips' Trip pages, with its photos. */

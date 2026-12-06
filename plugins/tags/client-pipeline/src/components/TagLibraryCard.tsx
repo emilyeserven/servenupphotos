@@ -15,7 +15,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@servenup/client-pipeline/src/components/ui/card";
-import { downloadFile } from "@servenup/client-pipeline/src/utils/album-layout-editor";
+import { downloadFile } from "@servenup/client-pipeline/src/utils/download-blob";
 import { count } from "@servenup/shared/utils/words";
 
 /**

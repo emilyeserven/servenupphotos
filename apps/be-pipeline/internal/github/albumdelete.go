@@ -22,7 +22,7 @@ type DeleteAlbumResult struct {
 
 // DeleteAlbum deletes the album's file in the pending changes, and moves the
 // albums directly inside it up to its own parent (or the top level), all as
-// one save. Its photos, photo order, covers, layout and spotlight spots go
+// one save. Its photos, photo order and spotlight spots go
 // with its file; the photos keep their other albums. Nothing is saved when it
 // isn't an album.
 func (c *Client) DeleteAlbum(ctx context.Context, gh settings.GitHub, id string) (DeleteAlbumResult, error) {

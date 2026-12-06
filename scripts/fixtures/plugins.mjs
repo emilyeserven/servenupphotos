@@ -1,6 +1,18 @@
 // Sample answers for the routes in routes_plugins.go: the plugins compiled into the backend and
 // their switches.
 
+/** The Album Layouts plugin, switched on, as GET /api/plugins lists it. */
+const ALBUM_LAYOUTS = {
+  id: "album-layouts",
+  name: "Album Layouts",
+  description:
+    "Picks each album's cover photos for the portfolio's Albums page, and lays out its page in rows of photos with text above and below.",
+  icon: "layout-template",
+  enabled: true,
+  switchedOn: true,
+  requires: ["albums"],
+};
+
 /** The Albums plugin, switched on, as GET /api/plugins lists it. */
 const ALBUMS = {
   id: "albums",
@@ -418,6 +430,7 @@ export function pluginsFixtures() {
   return {
     "GET /api/plugins": {
       plugins: [
+        ALBUM_LAYOUTS,
         ALBUMS,
         ANALYTICS,
         BIO,
@@ -454,6 +467,7 @@ export function pluginsFixtures() {
         TRIPS,
       ],
     },
+    "PUT /api/plugins/album-layouts": ({ body }) => switched(ALBUM_LAYOUTS, body),
     "PUT /api/plugins/albums": ({ body }) => switched(ALBUMS, body),
     "PUT /api/plugins/analytics": ({ body }) => switched(ANALYTICS, body),
     "PUT /api/plugins/bio": ({ body }) => switched(BIO, body),

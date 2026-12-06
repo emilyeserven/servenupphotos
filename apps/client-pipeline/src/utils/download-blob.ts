@@ -8,3 +8,8 @@ export function downloadBlob(name: string, blob: Blob) {
   // The click starts the download at once; the link only needs to live until then.
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+/** Saves text, JSON, as a file named name on this computer, through the browser's download. */
+export function downloadFile(name: string, text: string) {
+  downloadBlob(name, new Blob([text], { type: "application/json" }));
+}
