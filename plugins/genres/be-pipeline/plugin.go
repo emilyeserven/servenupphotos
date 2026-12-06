@@ -13,18 +13,8 @@ const ID = "genres"
 // Kind is the genre files: each is a genre, with the IDs of its photos in "photos", so the
 // photo files don't list their genres (plugin.DataKind.ListsPhotos). The pages still read and save
 // a photo's genres under its "genres" key.
-var Kind = plugin.DataKind{
-	Key: "genres", Name: "genre", Folder: ID, AllFile: "ALLGENRES.json", ListsPhotos: true,
-}
+var Kind = plugin.GroupKind(ID, "genre", "ALLGENRES.json")
 
 func init() {
-	plugin.Register(plugin.Plugin{
-		ID:          ID,
-		Name:        "Genres",
-		Description: "The Genres pages, Reorganize Genres and Genre Suggestions in the pipeline.",
-		// It was part of the pipeline before plugins, so it stays on until
-		// it's switched off.
-		OnByDefault: true,
-		DataKinds:   []plugin.DataKind{Kind},
-	})
+	plugin.Register(plugin.GroupPlugin("Genres", "The Genres pages, Reorganize Genres and Genre Suggestions in the pipeline.", Kind))
 }
