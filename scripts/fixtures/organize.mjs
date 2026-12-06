@@ -79,16 +79,16 @@ export function organizeFixtures() {
       photos: body?.photoIds?.length ?? 0,
     }),
     "PUT /api/organize/albums/homepage-spotlight/visibility": { ...pendingSave(), files: 1 },
-    "PUT /api/organize/tags/names": { ...pendingSave(), files: 1 },
+    "PUT /api/tags/names": { ...pendingSave(), files: 1 },
     "PUT /api/organize/genres/tree": ({ body }) => ({
       ...pendingSave(),
       files: body?.genres?.length,
     }),
-    "PUT /api/organize/tags/descriptions": ({ body }) => ({
+    "PUT /api/tags/descriptions": ({ body }) => ({
       ...pendingSave(),
       files: Object.keys(body?.descriptions ?? {}).length,
     }),
-    "PUT /api/organize/tags/favorites": ({ body }) => ({
+    "PUT /api/tags/favorites": ({ body }) => ({
       ...pendingSave(),
       files: Object.keys(body?.favorites ?? {}).length,
     }),

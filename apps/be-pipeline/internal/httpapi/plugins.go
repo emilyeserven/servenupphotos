@@ -135,14 +135,15 @@ func pluginServices(d routeDeps, p plugin.Plugin) plugin.Services {
 		dir = filepath.Join(store.Dir(), "plugins", p.ID)
 	}
 	return plugin.Services{
-		Enabled:  func() bool { return pluginOn(store)(p) },
-		Logger:   slog.Default().With("plugin", p.ID),
-		Settings: pluginSettings{store: store, id: p.ID},
-		Photos:   pluginPhotos{store: store},
-		Pictures: pluginPictures{store: store},
-		Data:     pluginData{store: store, gh: d.gh, kinds: p.DataKinds},
-		GitHub:   pluginGitHub{store: store, gh: d.gh},
-		Dir:      dir,
+		Enabled:     func() bool { return pluginOn(store)(p) },
+		Logger:      slog.Default().With("plugin", p.ID),
+		Settings:    pluginSettings{store: store, id: p.ID},
+		Photos:      pluginPhotos{store: store},
+		Pictures:    pluginPictures{store: store},
+		Data:        pluginData{store: store, gh: d.gh, kinds: p.DataKinds},
+		PhotoGroups: pluginGroups{store: store, gh: d.gh, kinds: p.DataKinds},
+		GitHub:      pluginGitHub{store: store, gh: d.gh},
+		Dir:         dir,
 	}
 }
 

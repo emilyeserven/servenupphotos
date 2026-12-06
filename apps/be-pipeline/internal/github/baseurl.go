@@ -13,6 +13,8 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
+
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 )
 
@@ -50,11 +52,9 @@ type BaseURLUnreadable struct {
 	Error string `json:"error"`
 }
 
-// BaseURLPullRequest is the open photo data pull request a change goes to.
-type BaseURLPullRequest struct {
-	Number int    `json:"number"`
-	URL    string `json:"url"`
-}
+// BaseURLPullRequest is the open photo data pull request a change goes to,
+// as plugins get it too.
+type BaseURLPullRequest = plugin.PullRequest
 
 // BaseURLPreview is what changing the image base URL from From to To would do
 // to the photo JSON files on Branch.

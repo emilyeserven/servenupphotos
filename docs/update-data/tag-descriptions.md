@@ -15,7 +15,7 @@
 }
 ```
 
-Paste the answer and **Review the descriptions**. It's read in the page, from the first `{` to the last `}`, so a code block or words around it are fine. Each name is matched to a tag by its ID or name (ignoring case, or by the ID made from it), the first description of a tag wins, and names that aren't tags are listed and left out. A tag outside the batch can be described too. Each description can be edited or unticked; one for a tag that already has a description starts unticked, showing the one it has. **Save N descriptions** (`PUT /api/organize/tags/descriptions`, `{ "descriptions": { "<tag ID>": "<text>" } }`) rewrites only each tag file's `description`, trimmed, as [changes waiting for Commit](../pending-changes.md); nothing is saved when an ID isn't a tag, a tag file can't be read, or a description is empty or over 1000 characters. Once saved, the tags are read again, so the batch moves on to the next tags without one.
+Paste the answer and **Review the descriptions**. It's read in the page, from the first `{` to the last `}`, so a code block or words around it are fine. Each name is matched to a tag by its ID or name (ignoring case, or by the ID made from it), the first description of a tag wins, and names that aren't tags are listed and left out. A tag outside the batch can be described too. Each description can be edited or unticked; one for a tag that already has a description starts unticked, showing the one it has. **Save N descriptions** (`PUT /api/tags/descriptions`, `{ "descriptions": { "<tag ID>": "<text>" } }`) rewrites only each tag file's `description`, trimmed, as [changes waiting for Commit](../pending-changes.md); nothing is saved when an ID isn't a tag, a tag file can't be read, or a description is empty or over 1000 characters. Once saved, the tags are read again, so the batch moves on to the next tags without one.
 
 ## Rewrite and Judge
 
@@ -40,7 +40,7 @@ Paste the answer and **Review the descriptions**. It's read in the page, from th
 
 The review lists the tags judged good, which are left as they are, then each one that isn't with why, its first suggestion in the box and ticked, and the other suggestions as buttons that put one in the box. A judged tag without suggestions starts unticked with an empty box, to write one by hand. The first judgment of a tag wins, and names that aren't tags are listed and left out.
 
-Both save through the same `PUT /api/organize/tags/descriptions`. Since the saved tags still have descriptions, a saved Rewrite or Judge batch counts as done, and the next batch moves on to the following tags; **Start over** brings them back.
+Both save through the same `PUT /api/tags/descriptions`. Since the saved tags still have descriptions, a saved Rewrite or Judge batch counts as done, and the next batch moves on to the following tags; **Start over** brings them back.
 
 With the [Hermes](../hermes.md) plugin on, **Send to Hermes** sits above the answer box in every mode and sends the prompt the copy button would copy, in a "Tag descriptions" session.
 

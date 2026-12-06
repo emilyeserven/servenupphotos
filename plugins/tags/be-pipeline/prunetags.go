@@ -1,4 +1,4 @@
-package github
+package tags
 
 import (
 	"fmt"
@@ -36,7 +36,7 @@ func (p PruneTags) size() int {
 // so each change is checked against the ones before it.
 type tagPruner struct {
 	// tags is every readable tag, by ID.
-	tags map[string]Group
+	tags map[string]tagFile
 	// gone is the tags pruned away, by ID: "" for a removed tag, or the tag
 	// a merged one went into.
 	gone map[string]string
@@ -45,16 +45,9 @@ type tagPruner struct {
 	parents map[string]string
 }
 
-// newTagPruner is a tagPruner for tags, leaving out the ones that couldn't
-// be read.
-func newTagPruner(tags []Group) *tagPruner {
-	p := &tagPruner{tags: map[string]Group{}, gone: map[string]string{}, parents: map[string]string{}}
-	for _, g := range tags {
-		if g.Error == "" {
-			p.tags[g.ID] = g
-		}
-	}
-	return p
+// newTagPruner is a tagPruner for tags, by ID.
+func newTagPruner(tags map[string]tagFile) *tagPruner {
+	return &tagPruner{tags: tags, gone: map[string]string{}, parents: map[string]string{}}
 }
 
 // kept says why id can't be changed: it isn't a tag, or was already pruned

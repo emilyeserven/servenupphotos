@@ -118,6 +118,64 @@ func (p pluginData) own(folder string) plugin.DataKind {
 	return p.kinds[i]
 }
 
+// pluginGroups reads the photo files and saves one plugin's groups that list
+// their photos (its DataKinds with ListsPhotos), with the GitHub settings
+// from Settings.
+type pluginGroups struct {
+	store *settings.Store
+	gh    *github.Client
+	kinds []plugin.DataKind
+}
+
+// Scan is every photo file, readable or not, with the photo data pull
+// request (github.PhotoScan).
+func (p pluginGroups) Scan(ctx context.Context) (plugin.PhotoScan, error) {
+	cfg, err := p.store.GitHub()
+	if err != nil {
+		return plugin.PhotoScan{}, pluginFailure(settingsFailed(err))
+	}
+	scan, err := p.gh.PhotoScan(ctx, cfg)
+	return scan, pluginFailure(err)
+}
+
+// Pick picks photos in none of the groups kept in folder, any kind whose
+// files list their photos (github.PickGroupPhotos).
+func (p pluginGroups) Pick(ctx context.Context, folder string, opts plugin.PickOptions) (plugin.Pick, error) {
+	kind, ok := github.KindByFolder(folder)
+	if !ok || !kind.ListsPhotos {
+		return plugin.Pick{}, groupsFailure("Couldn't pick the photos.")
+	}
+	cfg, err := p.store.GitHub()
+	if err != nil {
+		return plugin.Pick{}, pluginFailure(settingsFailed(err))
+	}
+	pick, err := p.gh.PickGroupPhotos(ctx, cfg, kind, opts)
+	return pick, pluginFailure(err)
+}
+
+// Save makes save's changes to the plugin's own kind in save.Folder, which
+// lists its photos, and to the photo files, in one step
+// (github.SaveGroupChanges).
+func (p pluginGroups) Save(ctx context.Context, save plugin.GroupSave) (plugin.GroupsSaved, error) {
+	kind, ok := github.KindByFolder(save.Folder)
+	own := slices.ContainsFunc(p.kinds, func(k plugin.DataKind) bool { return k.Folder == save.Folder && k.ListsPhotos })
+	if !ok || !own {
+		return plugin.GroupsSaved{}, groupsFailure("Couldn't save the changes.")
+	}
+	cfg, err := p.store.GitHub()
+	if err != nil {
+		return plugin.GroupsSaved{}, pluginFailure(settingsFailed(err))
+	}
+	saved, err := p.gh.SaveGroupChanges(ctx, cfg, kind, save)
+	return saved, pluginFailure(err)
+}
+
+// groupsFailure is the server error a plugin gets for asking about a folder
+// that isn't a kind it can read or save that way.
+func groupsFailure(message string) *plugin.Failure {
+	return &plugin.Failure{Status: http.StatusInternalServerError, Message: message, Body: errorBody(message)}
+}
+
 // pluginPictures puts pictures uploaded from the pipeline in R2 for plugins,
 // with the R2 settings from Settings.
 type pluginPictures struct {

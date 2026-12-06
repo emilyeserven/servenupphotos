@@ -1,11 +1,8 @@
-package github
+package tags
 
 import (
 	"context"
-	"encoding/json"
-	"sort"
-
-	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
+	"net/http"
 )
 
 // TagLibraryTag is one tag as the Tag library exports it.
@@ -52,51 +49,41 @@ type TagLibraryExport struct {
 	MinPhotos int `json:"minPhotos"`
 }
 
-// ExportTagLibrary reads every tag and photo file as the next Commit will
-// have them, for the Tag library's prompt. It only reads.
-func (c *Client) ExportTagLibrary(ctx context.Context, gh settings.GitHub) (TagLibraryExport, error) {
-	scan, perr := c.scanPhotos(ctx, gh)
-	if perr != nil {
-		return TagLibraryExport{}, perr
-	}
-	out := TagLibraryExport{Tags: []TagLibraryTag{}, Photos: []TagLibraryPhotoInfo{}, Unreadable: []string{}, MinPhotos: minTagPhotos}
-	counts := tagCounts(scan)
-	for _, g := range scan.w.groups()[Tags.Folder] {
-		if g.Error == "" {
-			out.Tags = append(out.Tags, TagLibraryTag{Tag: g.ID, Description: g.Description, Parent: g.Parent, Photos: counts[g.ID]})
+// handleExportLibrary reads every tag and photo with its tags, for the Tag
+// library prompt, without saving anything.
+func (s *server) handleExportLibrary(w http.ResponseWriter, r *http.Request) {
+	step(w, r, maxBody, "Couldn't read the tags and photos.", func(ctx context.Context, _ struct{}) (any, error) {
+		l, err := s.librarian(ctx)
+		if err != nil {
+			return nil, err
 		}
+		return l.export(), nil
+	})
+}
+
+// export is every tag and photo file, for the Tag library's prompt.
+func (l *tagLibrarian) export() TagLibraryExport {
+	out := TagLibraryExport{Tags: []TagLibraryTag{}, Photos: []TagLibraryPhotoInfo{}, Unreadable: []string{}, MinPhotos: minTagPhotos}
+	counts := l.tagCounts()
+	for _, id := range l.sortedIDs() {
+		t := l.tags[id]
+		out.Tags = append(out.Tags, TagLibraryTag{Tag: t.ID, Description: t.Description, Parent: t.Parent, Photos: counts[t.ID]})
 	}
-	sort.Slice(out.Tags, func(i, j int) bool { return out.Tags[i].Tag < out.Tags[j].Tag })
-	for _, f := range scan.files {
-		if f.err != "" {
-			out.Unreadable = append(out.Unreadable, f.path)
+	for _, f := range l.scan.Files {
+		if f.Error != "" {
+			out.Unreadable = append(out.Unreadable, f.Path)
 			continue
 		}
-		out.Photos = append(out.Photos, libraryPhotoInfo(f))
+		out.Photos = append(out.Photos, libraryPhotoInfo(l.current[f.Path]))
 	}
-	return out, nil
+	return out
 }
 
-// libraryPhotoInfo is f, a readable photo file, as the export lists it.
-func libraryPhotoInfo(f photoFile) TagLibraryPhotoInfo {
-	p := readBulkPhoto(f)
-	var data struct {
-		ID                                              *int
-		Title, CustomCity, City, CustomCountry, Country *string
-	}
-	_ = json.Unmarshal(f.content, &data)
+// libraryPhotoInfo is p, a readable photo file, as the export lists it.
+func libraryPhotoInfo(p photo) TagLibraryPhotoInfo {
 	return TagLibraryPhotoInfo{
-		Photo: p.name, Path: f.path, ID: data.ID, Title: firstText(data.Title),
-		City: firstText(data.CustomCity, data.City), Country: firstText(data.CustomCountry, data.Country),
+		Photo: p.Name, Path: p.Path, ID: p.id, Title: p.title, City: p.city, Country: p.country,
 		Places: orEmpty(p.places), Genres: orEmpty(p.genres), Albums: orEmpty(p.albums), Tags: orEmpty(p.tags),
-		Notes: photoNotes(f.content),
+		Notes: p.notes,
 	}
-}
-
-// orEmpty is ids, or an empty list rather than null.
-func orEmpty(ids []string) []string {
-	if ids == nil {
-		return []string{}
-	}
-	return ids
 }

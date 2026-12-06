@@ -12,6 +12,9 @@ import (
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 )
 
+// groupNameKey is the album, tag or genre file field that holds its name.
+const groupNameKey = "name"
+
 // GenreTreeEntry is one genre as the Reorganize Genres page arranges it: its
 // name and the genre it's a subgenre of.
 type GenreTreeEntry struct {

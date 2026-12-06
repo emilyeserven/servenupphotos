@@ -122,3 +122,25 @@ func withoutAlbum(p photoInfo, album string) (ScanChange, *PublishError) {
 	}
 	return ScanChange{Path: p.file.path, Before: p.file.content, After: after}, nil
 }
+
+// allReadable fails when a photo file in scan couldn't be read, since it may
+// list an album that's changed. so ends its message, such as "the album
+// wasn't deleted".
+func allReadable(scan baseURLScan, so string) *PublishError {
+	for _, f := range scan.files {
+		if f.err != "" {
+			return publishErr(http.StatusConflict, "%s couldn't be read (%s), so %s.", f.path, f.err, so)
+		}
+	}
+	return nil
+}
+
+// parentValue is parent as an album file's "parent" holds it: null at the
+// top level.
+func parentValue(parent string) []byte {
+	if parent == "" {
+		return []byte("null")
+	}
+	b, _ := json.Marshal(parent)
+	return b
+}
