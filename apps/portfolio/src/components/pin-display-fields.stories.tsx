@@ -1,11 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { PinChoiceFields, PinGroupChecks } from "#components/pin-display-fields";
-import { DEFAULT_COLOR_DISPLAY } from "#utils/color-display";
+import { type PinDisplay, PinChoiceFields, PinGroupChecks } from "#components/pin-display-fields";
+
+/** Pins as they are drawn by default. */
+const DISPLAY: PinDisplay = { grouping: 40, pinSize: "small", showCounts: true, dimGroups: true };
 
 const meta = {
   component: PinChoiceFields,
-  args: { display: DEFAULT_COLOR_DISPLAY, defaultGrouping: 40, onChange: fn() },
+  args: { display: DISPLAY, defaultGrouping: 40, onChange: fn() },
 } satisfies Meta<typeof PinChoiceFields>;
 
 export default meta;
@@ -17,5 +19,5 @@ export const Choices: Story = {};
 
 /** The checkboxes for how groups look. */
 export const GroupChecks: Story = {
-  render: () => <PinGroupChecks display={DEFAULT_COLOR_DISPLAY} onChange={fn()} />,
+  render: () => <PinGroupChecks display={DISPLAY} onChange={fn()} />,
 };

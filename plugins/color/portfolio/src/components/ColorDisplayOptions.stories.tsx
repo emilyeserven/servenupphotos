@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ColorDisplayOptions } from "#components/color-display-options";
+import { ColorDisplayOptions } from "#components/ColorDisplayOptions";
 import { DEFAULT_COLOR_DISPLAY } from "#utils/color-display";
 
 const meta = {

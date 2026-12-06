@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { PinBoard, type BoardLook } from "#components/pin-board";
+import { PinBoard, type BoardLook } from "#components/PinBoard";
 import type { ColorDisplay } from "#utils/color-display";
 import { hueAngle, keepInWheel, WHEEL_BACKGROUND, wheelPoint } from "#utils/color-wheel";
 import { PIN_GAP_PX } from "#utils/pin-markers";

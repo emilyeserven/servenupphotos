@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { WheelMinimap } from "#components/wheel-minimap";
+import { WheelMinimap } from "#components/WheelMinimap";
 
 const meta = {
   component: WheelMinimap,

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { WheelZoomControls } from "#components/wheel-zoom-controls";
+import { WheelZoomControls } from "#components/WheelZoomControls";
 import { WHOLE_WHEEL } from "#utils/use-wheel-zoom";
 
 const meta = {

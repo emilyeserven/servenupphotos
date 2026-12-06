@@ -61,6 +61,18 @@ const CHANGELOG = {
   requires: [],
 };
 
+/** The Color plugin (the portfolio's Color page), switched on, as GET /api/plugins lists it. */
+const COLOR = {
+  id: "color",
+  name: "Color",
+  description:
+    "Adds the portfolio's Color page, which shows the photos on a color wheel or a black-to-white chart.",
+  icon: "palette",
+  enabled: true,
+  switchedOn: true,
+  requires: [],
+};
+
 /** The Compare plugin, switched on, as GET /api/plugins lists it. */
 const COMPARE = {
   id: "compare",
@@ -375,6 +387,7 @@ export function pluginsFixtures() {
         BOOKS,
         CAMERA_OVERRIDES,
         CHANGELOG,
+        COLOR,
         COMPARE,
         FACE_PIXELATION,
         GEAR_PHOTOS,
@@ -407,6 +420,7 @@ export function pluginsFixtures() {
     "PUT /api/plugins/books": ({ body }) => switched(BOOKS, body),
     "PUT /api/plugins/camera-overrides": ({ body }) => switched(CAMERA_OVERRIDES, body),
     "PUT /api/plugins/changelog": ({ body }) => switched(CHANGELOG, body),
+    "PUT /api/plugins/color": ({ body }) => switched(COLOR, body),
     "PUT /api/plugins/compare": ({ body }) => switched(COMPARE, body),
     "PUT /api/plugins/face-pixelation": ({ body }) => switched(FACE_PIXELATION, body),
     "PUT /api/plugins/graph": ({ body }) => switched(GRAPH, body),
