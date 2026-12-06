@@ -1,9 +1,8 @@
-import { AppWindowIcon, CableIcon, Grid3x3Icon, PuzzleIcon } from "lucide-react";
+import { AppWindowIcon, CableIcon, PuzzleIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import type { NavSection } from "#components/section-nav";
 import { ChromeExtensionCard } from "#components/settings/chrome-extension-card";
 import { ConnectionCards } from "#components/settings/connection-cards";
-import { GridViewsCard } from "#components/settings/grid-views-card";
 import { PluginsCard } from "#components/settings/plugins-card";
 import { usePluginManifests } from "#hooks/use-plugin-manifests";
 import { PluginBoundary } from "@servenup/shared/components/plugin-boundary";
@@ -23,7 +22,6 @@ const HOST_PAGES: readonly SettingsPage[] = [
     icon: AppWindowIcon,
     render: () => <ChromeExtensionCard />,
   },
-  { slug: "grid-views", title: "Grid views", icon: Grid3x3Icon, render: () => <GridViewsCard /> },
   // Under a Plugins header, with each switched-on plugin's own page after it.
   {
     slug: "plugins",

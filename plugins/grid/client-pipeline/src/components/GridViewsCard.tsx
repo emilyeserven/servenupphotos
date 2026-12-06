@@ -1,13 +1,19 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ErrorNote } from "#components/error-note";
-import { QueryResult } from "#components/query-result";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import {
   type GridViewId,
   type GridViewSwitch,
   gridViewsQuery,
   switchGridViewMutation,
 } from "#queries/grid-views";
+import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
+import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
 
 /** Each Grid view's name and what it shows, as the card lists it. */
 const VIEW_TEXT: Record<GridViewId, { name: string; description: string }> = {
@@ -53,7 +59,7 @@ function GridViewRow({ view }: { view: GridViewSwitch }) {
 }
 
 /**
- * Settings' Grid views card: a checkbox for each of the portfolio Grid's views, saved as a change
+ * The Grid plugin's page in Settings, the Grid views card: a checkbox for each of the portfolio Grid's views, saved as a change
  * waiting for Commit, so the portfolio's next build offers only the ones ticked
  * (`plugins/grid/docs/grid.md#switching-views-off`).
  */

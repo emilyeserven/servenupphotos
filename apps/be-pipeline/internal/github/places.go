@@ -37,11 +37,7 @@ var (
 	// plugin, named by its ID, which the portfolio's build reads to leave out
 	// the plugins that are off.
 	PluginSwitches = EntryKind{Name: "plugin switch", Folder: "plugins", AllFile: "PLUGINS.json"}
-	// GridViews are the switches for the portfolio Grid's views in Settings →
-	// Portfolio, one file per view, named by its ?view= value, which the
-	// portfolio reads to leave out the views that are off.
-	GridViews  = EntryKind{Name: "Grid view switch", Folder: "grid-views", AllFile: "GRIDVIEWS.json"}
-	entryKinds = []EntryKind{Places, Localizations, Captions, PluginSwitches, GridViews}
+	entryKinds     = []EntryKind{Places, Localizations, Captions, PluginSwitches}
 )
 
 // EntryKindByFolder returns the entry kind whose folder is folder, such as
