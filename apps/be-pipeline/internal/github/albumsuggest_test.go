@@ -117,7 +117,8 @@ func TestApplyAlbumSuggestions(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ApplyAlbumSuggestions() error = %v", err)
 	}
-	if got.NewAlbums != 1 || got.Photos != 2 || len(got.Changes) != 3 {
+	// kyoto.json and the new osaka-at-night.json; the photo files don't change.
+	if got.NewAlbums != 1 || got.Photos != 2 || len(got.Changes) != 2 {
 		t.Errorf("ApplyAlbumSuggestions() = %+v, want 1 new album and 2 photos", got)
 	}
 	if w := f.writes(); len(w) != 0 {
@@ -125,12 +126,9 @@ func TestApplyAlbumSuggestions(t *testing.T) {
 	}
 	osaka, _ := stagedContent(t, c, dataRoot+"/albums/osaka-at-night.json")
 	var album groupJSON
-	if json.Unmarshal([]byte(osaka.Content), &album) != nil || album.Name != "Osaka at Night" || album.Parent == nil || *album.Parent != "japan" || !album.Hidden {
-		t.Errorf("osaka-at-night.json = %s, want it inside japan and hidden", osaka.Content)
-	}
-	b, _ := stagedContent(t, c, photosDir+"b.json")
-	if !strings.Contains(b.Content, "\"osaka-at-night\"") {
-		t.Errorf("b.json = %s, want it in osaka-at-night", b.Content)
+	// b.json got the ID 102 (see withTagFiles).
+	if json.Unmarshal([]byte(osaka.Content), &album) != nil || album.Name != "Osaka at Night" || album.Parent == nil || *album.Parent != "japan" || !album.Hidden || !slices.Equal(album.Photos, []int{102}) {
+		t.Errorf("osaka-at-night.json = %s, want it inside japan, hidden and listing b", osaka.Content)
 	}
 }
 

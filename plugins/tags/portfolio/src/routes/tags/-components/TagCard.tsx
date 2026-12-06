@@ -1,6 +1,6 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import type { TagEntry, TagSection } from "#routes/tags/-utils/tag-list";
+import { GridLink } from "@servenup/portfolio/src/components/grid-link";
 import { PhotoThumbnail } from "@servenup/portfolio/src/components/photo-thumbnail";
 import type { ImagePhoto } from "@servenup/portfolio/src/utils/spotlight-zones";
 import { rememberedViewOptions } from "@servenup/portfolio/src/utils/view-options";
@@ -42,7 +42,7 @@ function Thumbnails({ previews, wide }: { previews: ImagePhoto[]; wide: boolean 
   );
 }
 
-/** A card's box, a link to the Grid filtered to the tag. */
+/** A card's box, a link to the Grid filtered to the tag (a plain box while the Grid plugin is off). */
 const CARD =
   "group flex h-full flex-col gap-3 rounded-lg border p-3 outline-none transition-colors hover:bg-muted/60 focus-visible:ring-[3px] focus-visible:ring-ring/50";
 
@@ -54,7 +54,7 @@ const CARD =
 export function TagCard({ entry, wide = false }: { entry: TagEntry; wide?: boolean }) {
   const { tag, between, count: n, previews } = entry;
   return (
-    <Link to="/grid" search={() => gridSearchFor(tag.id)} className={CARD}>
+    <GridLink search={() => gridSearchFor(tag.id)} className={CARD}>
       <Thumbnails previews={previews} wide={wide} />
       <div>
         <p className="font-medium">
@@ -68,7 +68,7 @@ export function TagCard({ entry, wide = false }: { entry: TagEntry; wide?: boole
         </p>
         <Description text={tag.description} className="mt-1 line-clamp-2" />
       </div>
-    </Link>
+    </GridLink>
   );
 }
 
@@ -92,8 +92,7 @@ export function ParentTagSection({ section }: { section: TagSection }) {
     <section aria-labelledby={`tag-${tag.id}`} className="flex flex-col gap-3">
       <div>
         <h2 id={`tag-${tag.id}`} className="text-xl font-semibold tracking-tight">
-          <Link
-            to="/grid"
+          <GridLink
             search={() => gridSearchFor(tag.id)}
             className="group inline-flex items-center gap-1.5"
           >
@@ -102,7 +101,7 @@ export function ParentTagSection({ section }: { section: TagSection }) {
               <PhotoCount count={n} />
             </span>
             <ArrowRight className="size-4 text-muted-foreground" aria-hidden />
-          </Link>
+          </GridLink>
         </h2>
         <Description text={tag.description} />
       </div>
@@ -126,14 +125,13 @@ function OwnPhotosCard({ tag, previews }: { tag: TagEntry["tag"]; previews: Imag
   if (previews.length === 0) return null;
   return (
     <li>
-      <Link
-        to="/grid"
+      <GridLink
         search={() => gridSearchFor(tag.id)}
         aria-label={`Photos tagged ${tag.name}`}
         className={CARD}
       >
         <Thumbnails previews={previews} wide={false} />
-      </Link>
+      </GridLink>
     </li>
   );
 }

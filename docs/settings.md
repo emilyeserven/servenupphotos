@@ -16,7 +16,7 @@ The GitHub card also has **Keep untitled photos as drafts**, on by default, save
 
 Below them, **Plugins** has a switch for each plugin the backend has (`components/settings/plugins-card.tsx`, from `GET /api/plugins`). Flipping one saves it at once with `PUT /api/plugins/{id}`, and the backend's routes for that plugin follow it from the next request, with no restart ([plugin architecture](plugin-architecture.md)). Once GitHub is set up, the switch is also saved as a change waiting for Commit (`plugins/<id>.json`), so the portfolio's next build follows it too ([The portfolio](plugin-architecture.md#the-portfolio)). With no plugins yet, the card says so.
 
-**Grid views** (`/settings/grid-views`) has a checkbox for each of the portfolio Grid's views (Square, Natural and Table), saved as a change waiting for Commit; see [Portfolio Grid](portfolio-grid.md#switching-views-off).
+**Grid views** (`/settings/grid-views`) has a checkbox for each of the portfolio Grid's views (Square, Natural and Table), saved as a change waiting for Commit; see [Portfolio Grid](../plugins/grid/docs/grid.md#switching-views-off).
 
 Next, **Edit in Pipeline (Chrome extension)** downloads the [Chrome extension](chrome-extension.md) made for the pipeline's own address, with the steps to install it.
 

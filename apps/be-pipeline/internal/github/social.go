@@ -145,7 +145,7 @@ func setTopLevel(content []byte, key string, value []byte) ([]byte, error) {
 }
 
 // setTopLevelList is setTopLevel for a key that holds an array, such as a
-// photo's "albums", which it replaces whole.
+// photo's "places", which it replaces whole.
 func setTopLevelList(content []byte, key string, value []byte) ([]byte, error) {
 	return replaceTopLevel(content, key, value, true)
 }

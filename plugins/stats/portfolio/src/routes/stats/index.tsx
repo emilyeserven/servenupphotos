@@ -7,6 +7,7 @@ import {
   StatGroupCard,
 } from "#routes/stats/-components/StatGroupCard";
 import { type StatTotals, statTotals } from "#routes/stats/-utils/stat-totals";
+import { gridOn } from "@servenup/portfolio/src/components/grid-link";
 import { ShowInGrid } from "@servenup/portfolio/src/components/show-in-grid";
 import { SiteHomeLink } from "@servenup/portfolio/src/components/site-home-link";
 import { photos } from "@servenup/shared/utils/all-photos";
@@ -20,6 +21,11 @@ import {
   type StatRow,
 } from "@servenup/shared/utils/stat-groups";
 import { type StatSection, STAT_SECTIONS } from "@servenup/shared/utils/stats";
+
+/** The line under the title, which points to the Grid only while the Grid plugin is on. */
+const INTRO = gridOn
+  ? "The photos counted by place, gear and time. Open a row to see its photos on the Grid."
+  : "The photos counted by place, gear and time.";
 
 export const Route = createFileRoute("/stats/")({
   component: StatsView,
@@ -112,9 +118,7 @@ function StatsView() {
             <Hash className="size-8 text-muted-foreground" aria-hidden />
             Numbers
           </h1>
-          <p className="mt-2 text-muted-foreground">
-            The photos counted by place, gear and time. Open a row to see its photos on the Grid.
-          </p>
+          <p className="mt-2 text-muted-foreground">{INTRO}</p>
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(6.5rem,1fr))] gap-3">
           {TOTAL_LABELS.map((total) => (

@@ -1,3 +1,4 @@
+import { isPageOn } from "#utils/plugin-pages";
 import { photoPageUrl } from "#utils/shown-photo";
 
 /** The search key that keeps, in a photo's own link, the page it was copied from. */
@@ -18,6 +19,9 @@ export function photoShareUrl(id: number): string {
   return url.href;
 }
 
+/** Where a photo's own link goes when it doesn't say which page it was copied from. */
+const FALLBACK = isPageOn("/grid") ? "/grid" : "/";
+
 /** Whether a link's `from` is a page of this site to go back to, rather than another site or a photo's own page. */
 function isPagePath(path: string | null): path is string {
   return Boolean(path?.startsWith("/")) && !path!.startsWith("//") && !path!.startsWith("/photos/");
@@ -25,12 +29,13 @@ function isPagePath(path: string | null): path is string {
 
 /**
  * Where a photo's own page sends the visitor: the page and settings its link was copied from
- * with the photo open, or the Grid with the photo open for a link without them.
+ * with the photo open, or the Grid with the photo open for a link without them (the homepage
+ * while the Grid plugin is off).
  */
 export function photoReturnHref(id: string, searchStr: string): string {
   const search = new URLSearchParams(searchStr);
   const from = search.get(FROM);
   search.delete(FROM);
   search.set("photo", id);
-  return `${isPagePath(from) ? from : "/grid"}?${search}`;
+  return `${isPagePath(from) ? from : FALLBACK}?${search}`;
 }

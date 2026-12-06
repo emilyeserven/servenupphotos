@@ -47,10 +47,10 @@ Below them every page is listed under its section, with the pages in its submenu
     - Status
     - Storage: Explore Bucket, Manage Sizes
   - Update Data (each of its subpages)
-  - Gear (the Custom Lenses page)
   - Camera Overrides (from the Camera Overrides plugin)
   - Changelog (from the Changelog plugin)
   - Gear Pictures (from the Gear Photos plugin)
+  - Custom Lenses (from the Custom Lenses plugin)
   - Metadata Groups (from the Metadata Groups plugin)
 
 ## Submenus

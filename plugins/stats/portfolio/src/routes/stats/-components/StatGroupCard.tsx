@@ -1,7 +1,7 @@
-import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
 import { GridRow, NarrowRow } from "#routes/stats/-components/StatRow";
+import { GridLink } from "@servenup/portfolio/src/components/grid-link";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 import type { StatGroup, StatRow } from "@servenup/shared/utils/stat-groups";
 import { count } from "@servenup/shared/utils/words";
@@ -120,21 +120,20 @@ function CardRow({
 
 /**
  * What a narrowed group is narrowed to, as quiet text such as "in Japan": the name links to those
- * photos on the Grid, and an X after it shows every photo again.
+ * photos on the Grid (plain text while the Grid plugin is off), and an X after it shows every photo again.
  */
 function FocusChip({ focus, onClear }: { focus: FocusChain[number]; onClear: () => void }) {
   return (
     <div className="flex min-w-0 items-center gap-1 text-sm text-muted-foreground">
       <span className="truncate">
         {focus.prefix ?? "in"}{" "}
-        <Link
-          to="/grid"
+        <GridLink
           search={focus.filter}
           className="rounded-sm underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
           {focus.row.label}
           <span className="sr-only">: see its {focus.row.count} photos on the Grid</span>
-        </Link>
+        </GridLink>
       </span>
       <button
         type="button"

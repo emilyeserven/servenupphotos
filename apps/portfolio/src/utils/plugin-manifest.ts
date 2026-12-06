@@ -30,9 +30,8 @@ export interface PluginView {
    */
   main?: boolean;
   /**
-   * Where a main view's tile sits among the big tiles, lowest first, beside the portfolio's own
-   * (`MAIN_VIEW_ORDER` in `utils/portfolio-views.ts`), such as the Timeline plugin's between the
-   * Map and Color. Left out, it comes first.
+   * Where a main view's tile sits among the big tiles, lowest first: Map 10, Timeline 20, Color 30
+   * and Grid 40, so the Timeline plugin's sits between the Map and Color. Left out, it comes first.
    */
   order?: number;
   /**

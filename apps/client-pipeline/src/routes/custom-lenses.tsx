@@ -1,6 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { CustomLensesPage } from "#components/custom-lenses/page";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+/** The old Custom Lenses page, `/custom-lenses`, opens it where the Custom Lenses plugin has it now. */
 export const Route = createFileRoute("/custom-lenses")({
-  component: CustomLensesPage,
+  beforeLoad: () => {
+    throw redirect({ to: "/lenses", replace: true });
+  },
 });

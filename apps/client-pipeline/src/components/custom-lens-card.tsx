@@ -39,7 +39,7 @@ function CustomLensCard({ value, onChange, lenses, description, disabled }: Cust
 export function CustomLensesNote() {
   return (
     <>
-      <Link to="/custom-lenses" className="text-foreground underline underline-offset-4">
+      <Link to="/lenses" className="text-foreground underline underline-offset-4">
         Custom Lenses
       </Link>{" "}
       lists the custom lenses to pick from.

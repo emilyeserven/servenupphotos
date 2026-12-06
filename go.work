@@ -16,8 +16,10 @@ use (
 	./plugins/gear-photos/be-pipeline
 	./plugins/genres/be-pipeline
 	./plugins/graph/be-pipeline
+	./plugins/grid/be-pipeline
 	./plugins/hermes/be-pipeline
 	./plugins/instagram/be-pipeline
+	./plugins/lenses/be-pipeline
 	./plugins/likes/be-pipeline
 	./plugins/localizations/be-pipeline
 	./plugins/lucky/be-pipeline

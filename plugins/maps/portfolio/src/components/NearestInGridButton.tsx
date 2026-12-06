@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Crosshair } from "lucide-react";
 import type { LngLatBounds } from "maplibre-gl";
+import { gridOn } from "@servenup/portfolio/src/components/grid-link";
 import { pointText } from "@servenup/portfolio/src/utils/distance-sort";
 import { rememberedViewOptions } from "@servenup/portfolio/src/utils/view-options";
 import type { PhotoFilters } from "@servenup/shared/utils/photo-filters";
@@ -10,6 +11,7 @@ import { cn } from "@servenup/shared/utils/utils";
  * A **Nearest here** button that opens the Grid sorted by **Distance** from the middle of the map's
  * view (`?sort=distance&near=35.6762,139.6503`), keeping the map's filters but not what's in view,
  * so every photo is there, nearest first. It can't be pressed before the map is drawn.
+ * Nothing while the Grid plugin is off.
  */
 export function NearestInGridButton({
   filters,
@@ -20,6 +22,7 @@ export function NearestInGridButton({
 }) {
   const center = view?.getCenter();
   const near = center && pointText({ latitude: center.lat, longitude: center.lng });
+  if (!gridOn) return null;
   return (
     <Link
       to="/grid"

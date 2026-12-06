@@ -4,7 +4,7 @@ import { FROSTED } from "#components/backdrop-caption";
 import { PhotoBackdrop } from "#components/photo-backdrop";
 import { homepagePhotos } from "#utils/homepage-photos";
 import { rememberSpotlightPhoto, spotlightStart } from "#utils/last-spotlight-photo";
-import { mainViews } from "#utils/portfolio-views";
+import { mainViews, minorViews } from "#utils/portfolio-views";
 import { HOMEPAGE_ZONE, UPRIGHT_PHONE_QUERY } from "#utils/spotlight-zones";
 import { useMediaQuery } from "#utils/use-media-query";
 import { rememberedViewOptions } from "#utils/view-options";
@@ -18,8 +18,12 @@ export const Route = createFileRoute("/")({
 const backdropPhotos = homepagePhotos();
 const phoneBackdropPhotos = homepagePhotos(undefined, true);
 
-/** The views with a card on the homepage: the minor ones (Albums, Tags and the plugins' pages) are only in the menu. */
-const homepageViews = mainViews.filter((view) => view.enabled);
+/**
+ * The views with a tile on the homepage: the main ones (Map, Timeline, Color and Grid). The lesser
+ * ones (Albums, Tags, …) are only in the site menu, unless every main view's plugin is off: then
+ * they get the tiles, so the homepage still leads somewhere.
+ */
+const homepageViews = mainViews.length > 0 ? mainViews : minorViews;
 
 /** Saves the homepage photo showing now, so the next visit starts on the one after it. */
 const rememberHomepagePhoto = (photo: { id: number }) =>
@@ -43,25 +47,27 @@ function Homepage() {
         >
           Serven Up Photos
         </h1>
-        <nav aria-label="Ways to explore" className="mt-8">
-          <ul className="flex flex-wrap justify-center gap-2 sm:gap-3">
-            {homepageViews.map(({ to, label, icon: Icon }) => (
-              <li key={to}>
-                <Link
-                  to={to}
-                  search={() => rememberedViewOptions(to)}
-                  className={cn(
-                    FROSTED,
-                    "flex w-20 flex-col items-center gap-1.5 rounded-lg px-2 py-3 transition-colors outline-none hover:border-white/50 hover:bg-white/30 focus-visible:ring-[3px] focus-visible:ring-white/60 sm:w-28",
-                  )}
-                >
-                  <Icon className="size-6" aria-hidden />
-                  <span className="text-sm font-medium">{label}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {homepageViews.length > 0 && (
+          <nav aria-label="Ways to explore" className="mt-8">
+            <ul className="flex flex-wrap justify-center gap-2 sm:gap-3">
+              {homepageViews.map(({ to, label, icon: Icon }) => (
+                <li key={to}>
+                  <Link
+                    to={to}
+                    search={() => rememberedViewOptions(to)}
+                    className={cn(
+                      FROSTED,
+                      "flex w-20 flex-col items-center gap-1.5 rounded-lg px-2 py-3 transition-colors outline-none hover:border-white/50 hover:bg-white/30 focus-visible:ring-[3px] focus-visible:ring-white/60 sm:w-28",
+                    )}
+                  >
+                    <Icon className="size-6" aria-hidden />
+                    <span className="text-sm font-medium">{label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </div>
     </div>
   );

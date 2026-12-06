@@ -1,7 +1,7 @@
-import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import { useState } from "react";
 import type { PickedGroup } from "#routes/graph/-utils/graph-pick";
+import { GridLink } from "@servenup/portfolio/src/components/grid-link";
 import { PhotoThumbnailButton } from "@servenup/portfolio/src/components/photo-thumbnail";
 import type { Photo } from "@servenup/shared/utils/photos";
 import { cn } from "@servenup/shared/utils/utils";
@@ -63,8 +63,7 @@ export function GridCount({
   label: string;
 }) {
   return (
-    <Link
-      to="/grid"
+    <GridLink
       search={search}
       aria-label={`${label}: see its ${count} photos on the Grid`}
       className="group shrink-0 rounded-md whitespace-nowrap px-2 py-1 text-sm text-muted-foreground tabular-nums outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
@@ -72,7 +71,7 @@ export function GridCount({
       <span className={SEE_MORE}>See More (</span>
       {count.toLocaleString()}
       <span className={SEE_MORE}>)</span>
-    </Link>
+    </GridLink>
   );
 }
 

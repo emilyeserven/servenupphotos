@@ -49,6 +49,7 @@ import { Route as GenresIndexRouteImport } from './../../../plugins/genres/clien
 import { Route as GenresIdRouteImport } from './../../../plugins/genres/client-pipeline/src/routes/genres/$id'
 import { Route as GraphIndexRouteImport } from './../../../plugins/graph/client-pipeline/src/routes/graph/index'
 import { Route as InstagramIndexRouteImport } from './../../../plugins/instagram/client-pipeline/src/routes/instagram/index'
+import { Route as LensesIndexRouteImport } from './../../../plugins/lenses/client-pipeline/src/routes/lenses/index'
 import { Route as LightroomAlbumsIndexRouteImport } from './../../../plugins/lightroom-albums/client-pipeline/src/routes/lightroom-albums/index'
 import { Route as LikesIndexRouteImport } from './../../../plugins/likes/client-pipeline/src/routes/likes/index'
 import { Route as LocalizationsIndexRouteImport } from './../../../plugins/localizations/client-pipeline/src/routes/localizations/index'
@@ -296,6 +297,11 @@ const GraphIndexRoute = GraphIndexRouteImport.update({
 const InstagramIndexRoute = InstagramIndexRouteImport.update({
   id: '/instagram/',
   path: '/instagram/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LensesIndexRoute = LensesIndexRouteImport.update({
+  id: '/lenses/',
+  path: '/lenses/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LightroomAlbumsIndexRoute = LightroomAlbumsIndexRouteImport.update({
@@ -592,6 +598,7 @@ export interface FileRoutesByFullPath {
   '/genres/': typeof GenresIndexRoute
   '/graph/': typeof GraphIndexRoute
   '/instagram/': typeof InstagramIndexRoute
+  '/lenses/': typeof LensesIndexRoute
   '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
   '/likes/': typeof LikesIndexRoute
   '/localizations/': typeof LocalizationsIndexRoute
@@ -679,6 +686,7 @@ export interface FileRoutesByTo {
   '/genres': typeof GenresIndexRoute
   '/graph': typeof GraphIndexRoute
   '/instagram': typeof InstagramIndexRoute
+  '/lenses': typeof LensesIndexRoute
   '/lightroom-albums': typeof LightroomAlbumsIndexRoute
   '/likes': typeof LikesIndexRoute
   '/localizations': typeof LocalizationsIndexRoute
@@ -770,6 +778,7 @@ export interface FileRoutesById {
   '/genres/': typeof GenresIndexRoute
   '/graph/': typeof GraphIndexRoute
   '/instagram/': typeof InstagramIndexRoute
+  '/lenses/': typeof LensesIndexRoute
   '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
   '/likes/': typeof LikesIndexRoute
   '/localizations/': typeof LocalizationsIndexRoute
@@ -862,6 +871,7 @@ export interface FileRouteTypes {
     | '/genres/'
     | '/graph/'
     | '/instagram/'
+    | '/lenses/'
     | '/lightroom-albums/'
     | '/likes/'
     | '/localizations/'
@@ -949,6 +959,7 @@ export interface FileRouteTypes {
     | '/genres'
     | '/graph'
     | '/instagram'
+    | '/lenses'
     | '/lightroom-albums'
     | '/likes'
     | '/localizations'
@@ -1039,6 +1050,7 @@ export interface FileRouteTypes {
     | '/genres/'
     | '/graph/'
     | '/instagram/'
+    | '/lenses/'
     | '/lightroom-albums/'
     | '/likes/'
     | '/localizations/'
@@ -1128,6 +1140,7 @@ export interface RootRouteChildren {
   GenresIndexRoute: typeof GenresIndexRoute
   GraphIndexRoute: typeof GraphIndexRoute
   InstagramIndexRoute: typeof InstagramIndexRoute
+  LensesIndexRoute: typeof LensesIndexRoute
   LightroomAlbumsIndexRoute: typeof LightroomAlbumsIndexRoute
   LikesIndexRoute: typeof LikesIndexRoute
   LocalizationsIndexRoute: typeof LocalizationsIndexRoute
@@ -1444,6 +1457,13 @@ declare module '@tanstack/react-router' {
       path: '/instagram'
       fullPath: '/instagram/'
       preLoaderRoute: typeof InstagramIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lenses/': {
+      id: '/lenses/'
+      path: '/lenses'
+      fullPath: '/lenses/'
+      preLoaderRoute: typeof LensesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lightroom-albums/': {
@@ -1877,6 +1897,7 @@ const rootRouteChildren: RootRouteChildren = {
   GenresIndexRoute: GenresIndexRoute,
   GraphIndexRoute: GraphIndexRoute,
   InstagramIndexRoute: InstagramIndexRoute,
+  LensesIndexRoute: LensesIndexRoute,
   LightroomAlbumsIndexRoute: LightroomAlbumsIndexRoute,
   LikesIndexRoute: LikesIndexRoute,
   LocalizationsIndexRoute: LocalizationsIndexRoute,

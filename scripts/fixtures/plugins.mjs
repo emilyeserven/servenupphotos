@@ -144,6 +144,18 @@ const GRAPH = {
   requires: [],
 };
 
+/** The Grid plugin (the portfolio's Grid), switched on, as GET /api/plugins lists it. */
+const GRID = {
+  id: "grid",
+  name: "Grid",
+  icon: "grid-3x3",
+  description:
+    "Adds the portfolio's Grid, which shows every photo as tiles or as a sortable table of their details, with filters and sorts.",
+  enabled: true,
+  switchedOn: true,
+  requires: [],
+};
+
 /** The Hermes plugin, switched on, as GET /api/plugins lists it. */
 const HERMES = {
   id: "hermes",
@@ -163,6 +175,18 @@ const INSTAGRAM = {
   description:
     "Plans one photo a day for Instagram on a calendar, with a preview of the feed's grid and the posts still to put up.",
   icon: "calendar-days",
+  enabled: true,
+  switchedOn: true,
+  requires: [],
+};
+
+/** The Custom Lenses plugin, switched on, as GET /api/plugins lists it. */
+const LENSES = {
+  id: "lenses",
+  name: "Custom Lenses",
+  description:
+    "Adds lenses the EXIF doesn't name well, such as manual lenses, to pick for a photo, with their focal length and aperture.",
+  icon: "aperture",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -418,8 +442,10 @@ export function pluginsFixtures() {
         GEAR_PHOTOS,
         GENRES,
         GRAPH,
+        GRID,
         HERMES,
         INSTAGRAM,
+        LENSES,
         LIGHTROOM_ALBUMS,
         LIKES,
         LOCALIZATIONS,
@@ -451,12 +477,14 @@ export function pluginsFixtures() {
     "PUT /api/plugins/compare": ({ body }) => switched(COMPARE, body),
     "PUT /api/plugins/face-pixelation": ({ body }) => switched(FACE_PIXELATION, body),
     "PUT /api/plugins/graph": ({ body }) => switched(GRAPH, body),
+    "PUT /api/plugins/grid": ({ body }) => switched(GRID, body),
     "PUT /api/plugins/hermes": ({ body }) => switched(HERMES, body),
     "PUT /api/plugins/instagram": ({ body }) => switched(INSTAGRAM, body),
     "PUT /api/plugins/post-to-instagram": ({ body }) => switched(POST_TO_INSTAGRAM, body),
     "PUT /api/plugins/lightroom-albums": ({ body }) => switched(LIGHTROOM_ALBUMS, body),
     "PUT /api/plugins/gear-photos": ({ body }) => switched(GEAR_PHOTOS, body),
     "PUT /api/plugins/genres": ({ body }) => switched(GENRES, body),
+    "PUT /api/plugins/lenses": ({ body }) => switched(LENSES, body),
     "PUT /api/plugins/likes": ({ body }) => switched(LIKES, body),
     "PUT /api/plugins/localizations": ({ body }) => switched(LOCALIZATIONS, body),
     "PUT /api/plugins/lucky": ({ body }) => switched(LUCKY, body),

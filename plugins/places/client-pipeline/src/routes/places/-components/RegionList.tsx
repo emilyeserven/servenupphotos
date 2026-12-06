@@ -24,6 +24,7 @@ import {
   TableHeader,
   TableRow,
 } from "@servenup/client-pipeline/src/components/ui/table";
+import { useNamesLocalized } from "@servenup/client-pipeline/src/hooks/use-names-localized";
 import { type PlacesResponse } from "@servenup/client-pipeline/src/queries/places";
 import type { CombinedPhoto } from "@servenup/client-pipeline/src/utils/group-photos";
 import type { LocationNames } from "@servenup/client-pipeline/src/utils/location-names";
@@ -91,6 +92,7 @@ function RegionTree({ list, selected, onSelect }: RegionTreeProps) {
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set());
   const [search, setSearch] = useState("");
   const [checked, setChecked] = useState<ReadonlySet<string>>(new Set());
+  const localized = useNamesLocalized();
   if (list.nodes.length === 0) {
     return <EmptyNote>No places yet. Add one with New, or from a photo's Place field.</EmptyNote>;
   }
@@ -121,17 +123,12 @@ function RegionTree({ list, selected, onSelect }: RegionTreeProps) {
         />
       </div>
       <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead className="w-8">
-              <CheckAll shown={shownIds} checked={checked} onChange={setChecked} />
-            </TableHead>
-            <TableHead>Name</TableHead>
-            <TableHead>Local script</TableHead>
-            <TableHead className="text-center">GPS</TableHead>
-            <TableHead className="text-right">Photos</TableHead>
-          </TableRow>
-        </TableHeader>
+        <RegionTableHeader
+          shown={shownIds}
+          checked={checked}
+          onCheck={setChecked}
+          localized={localized}
+        />
         <TableBody>
           {rows.map((row) => (
             <RegionRow
@@ -140,6 +137,7 @@ function RegionTree({ list, selected, onSelect }: RegionTreeProps) {
               list={list}
               open={!collapsed.has(row.node.key) || search.trim() !== ""}
               selected={row.node.key === selected}
+              localized={localized}
               checked={checked}
               onCheck={setChecked}
               onToggle={() => toggle(row.node.key)}
@@ -150,6 +148,31 @@ function RegionTree({ list, selected, onSelect }: RegionTreeProps) {
       </Table>
       {rows.length === 0 && <EmptyNote>Nothing is named like that.</EmptyNote>}
     </>
+  );
+}
+
+interface RegionTableHeaderProps {
+  /** The places of the rows shown now, which Check all checks. */
+  shown: string[];
+  checked: ReadonlySet<string>;
+  onCheck: (checked: ReadonlySet<string>) => void;
+  /** Whether the Local script column shows: while the Localizations plugin is on. */
+  localized: boolean;
+}
+
+function RegionTableHeader({ shown, checked, onCheck, localized }: RegionTableHeaderProps) {
+  return (
+    <TableHeader>
+      <TableRow>
+        <TableHead className="w-8">
+          <CheckAll shown={shown} checked={checked} onChange={onCheck} />
+        </TableHead>
+        <TableHead>Name</TableHead>
+        {localized && <TableHead>Local script</TableHead>}
+        <TableHead className="text-center">GPS</TableHead>
+        <TableHead className="text-right">Photos</TableHead>
+      </TableRow>
+    </TableHeader>
   );
 }
 
@@ -220,6 +243,8 @@ interface RegionRowProps {
   open: boolean;
   /** Whether it's the row being edited. */
   selected: boolean;
+  /** Whether the Local script column shows: while the Localizations plugin is on. */
+  localized: boolean;
   /** The IDs of the places checked for bulk editing. */
   checked: ReadonlySet<string>;
   onCheck: (checked: ReadonlySet<string>) => void;
@@ -232,6 +257,7 @@ function RegionRow({
   list,
   open,
   selected,
+  localized,
   checked,
   onCheck,
   onToggle,
@@ -249,9 +275,11 @@ function RegionRow({
           <NameButton node={node} state={row.state} selected={selected} onSelect={onSelect} />
         </div>
       </TableCell>
-      <TableCell>
-        <LocalScript localization={list.localizations.get(node.key)} />
-      </TableCell>
+      {localized && (
+        <TableCell>
+          <LocalScript localization={list.localizations.get(node.key)} />
+        </TableCell>
+      )}
       <TableCell className="text-center">
         <GpsCell node={node} list={list} />
       </TableCell>

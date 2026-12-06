@@ -91,10 +91,15 @@ func photoReferences(scan baseURLScan, file string, content []byte) ([]ScanChang
 }
 
 // membersWithoutPhoto is each group file that lists its photos, such as a
-// genre's, the next Commit will have with the photo with id taken out.
+// genre's, the next Commit will have with the photo with id taken out. The
+// album files are albumsWithoutPhoto's, which takes the photo out of their
+// photo order, covers and layout in the same change.
 func membersWithoutPhoto(w *workspace, id int) ([]ScanChange, *PublishError) {
 	var out []ScanChange
 	for _, k := range memberKinds() {
+		if k.Folder == Albums.Folder {
+			continue
+		}
 		changes, perr := w.memberChanges(k, nil, []memberEdit{{photo: id, replace: true}})
 		if perr != nil {
 			return nil, perr
@@ -105,7 +110,7 @@ func membersWithoutPhoto(w *workspace, id int) ([]ScanChange, *PublishError) {
 }
 
 // albumsWithoutPhoto is each album file the next Commit will have with the
-// photo with id taken out of its photo order, covers and layout.
+// photo with id taken out of its "photos", photo order, covers and layout.
 func albumsWithoutPhoto(w *workspace, id int) ([]ScanChange, *PublishError) {
 	gone := map[int]bool{id: true}
 	var edits []albumEdit
