@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { MissingPlacesCheck } from "#components/quality-check/missing-places-check";
-import { useStoryAutogroupPhotos } from "#utils/story-compare";
+import { MissingPlacesCheck } from "#components/MissingPlacesCheck";
+import { useStoryAutogroupPhotos } from "@servenup/client-pipeline/src/utils/story-compare";
 
 /** The missing places check over every photo. */
 function Check() {

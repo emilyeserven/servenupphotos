@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { AspectRatioCheck } from "#components/quality-check/aspect-ratio-check";
-import { useStoryAutogroupPhotos } from "#utils/story-compare";
+import { AspectRatioCheck } from "#components/AspectRatioCheck";
+import { useStoryAutogroupPhotos } from "@servenup/client-pipeline/src/utils/story-compare";
 
 /** The aspect ratio check over every photo. */
 function Check() {

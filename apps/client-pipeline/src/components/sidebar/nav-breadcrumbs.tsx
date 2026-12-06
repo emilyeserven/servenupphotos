@@ -10,6 +10,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "#components/ui/breadcrumb";
+import { useNavGroups } from "#hooks/use-nav-groups";
 
 const NO_CRUMBS = fixedCrumbs();
 
@@ -50,7 +51,8 @@ function Trail({ crumbs }: { crumbs: Crumb[] }) {
 /** Where the open page is in the sidebar; no section and no pages when the sidebar doesn't list it. */
 function useTrail(): NavTrail {
   const pathname = useLocation({ select: (location) => location.pathname });
-  return navTrail(pathname) ?? { group: "", pages: [] };
+  const groups = useNavGroups();
+  return navTrail(pathname, groups) ?? { group: "", pages: [] };
 }
 
 /** The sidebar's pages in the breadcrumbs, the last one unlinked when it's the open page. */

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { FlagList } from "#components/quality-check/flag-list";
-import { useStoryAutogroupPhotos } from "#utils/story-compare";
+import { FlagList } from "#components/FlagList";
+import { useStoryAutogroupPhotos } from "@servenup/client-pipeline/src/utils/story-compare";
 
 /** The first three photos, flagged for their crop. */
 function Flags() {

@@ -23,7 +23,7 @@ import {
   SignpostIcon,
   SparklesIcon,
 } from "lucide-react";
-import { updateDataSections } from "#components/update-data/sections";
+import { type UpdateDataSection, updateDataSections } from "#components/update-data/sections";
 import type { FileRoutesByTo } from "#routeTree.gen";
 
 /** A page in the sidebar, with the icon it has when collapsed. */
@@ -50,6 +50,32 @@ export interface NavPage {
 export interface NavGroup {
   title: string;
   items: readonly NavPage[];
+}
+
+/** The Update Data subpages as its sidebar submenu lists them. */
+function updateDataPages(sections: readonly UpdateDataSection[]): NavPage[] {
+  return sections.map((section) => ({
+    title: section.title,
+    url: "/update-data/$section" as const,
+    section: section.slug,
+    icon: section.icon,
+  }));
+}
+
+/**
+ * The sidebar's sections with Update Data's submenu listing `sections`, the pipeline's own
+ * subpages and the switched-on plugins' (`useNavGroups`).
+ */
+export function withUpdateDataSections(
+  groups: readonly NavGroup[],
+  sections: readonly UpdateDataSection[],
+): NavGroup[] {
+  return groups.map((group) => ({
+    ...group,
+    items: group.items.map((page) =>
+      page.url === "/update-data" ? { ...page, children: updateDataPages(sections) } : page,
+    ),
+  }));
 }
 
 /** Every page in the sidebar, grouped the way the sidebar shows them. */
@@ -127,12 +153,7 @@ export const navGroups: readonly NavGroup[] = [
         url: "/update-data",
         icon: RefreshCwIcon,
         // Its subpages, the same list as its own side navigation.
-        children: updateDataSections.map((section) => ({
-          title: section.title,
-          url: "/update-data/$section" as const,
-          section: section.slug,
-          icon: section.icon,
-        })),
+        children: updateDataPages(updateDataSections),
       },
       {
         // The camera and lens pages; Gear opens Custom Lenses. Camera Overrides and Metadata Groups
@@ -174,8 +195,11 @@ export interface NavTrail {
 }
 
 /** Where the open page is in the sidebar, for the breadcrumbs; nothing for a page the sidebar doesn't list. */
-export function navTrail(pathname: string): NavTrail | undefined {
-  for (const group of navGroups) {
+export function navTrail(
+  pathname: string,
+  groups: readonly NavGroup[] = navGroups,
+): NavTrail | undefined {
+  for (const group of groups) {
     const pages = pageTrail(pathname, group.items);
     if (pages) return { group: group.title, pages };
   }

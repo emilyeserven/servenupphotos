@@ -1,14 +1,14 @@
 import { useMutation } from "@tanstack/react-query";
 import { RatioIcon } from "lucide-react";
 import { useMemo } from "react";
-import { ErrorNote } from "#components/error-note";
-import { FlagList } from "#components/quality-check/flag-list";
-import { SectionTitle } from "#components/section-title";
-import { Button } from "#components/ui/button";
-import { Spinner } from "#components/ui/spinner";
+import { FlagList } from "#components/FlagList";
 import { imageSizesMutation } from "#queries/image-sizes";
 import { type AspectCheck, checkAspectRatios } from "#utils/aspect-ratio";
-import type { AutogroupPhoto } from "#utils/compare-autogroup";
+import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
+import { SectionTitle } from "@servenup/client-pipeline/src/components/section-title";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import { Spinner } from "@servenup/client-pipeline/src/components/ui/spinner";
+import type { AutogroupPhoto } from "@servenup/client-pipeline/src/utils/compare-autogroup";
 import { count } from "@servenup/shared/utils/words";
 
 /**

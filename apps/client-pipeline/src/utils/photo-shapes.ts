@@ -1,5 +1,13 @@
-import { type PhotoShape, shapeOf } from "#utils/aspect-ratio";
 import type { CombinedPhoto } from "#utils/group-photos";
+
+/** Which way a photo is turned: wider than tall, taller than wide, or square. */
+export type PhotoShape = "landscape" | "portrait" | "square";
+
+/** The photo's shape from its width and height. */
+export function shapeOf(width: number, height: number): PhotoShape {
+  if (width === height) return "square";
+  return width > height ? "landscape" : "portrait";
+}
 
 /** The shapes the album's Photos card can show alone, in the order its quick filter lists them. */
 export const PHOTO_SHAPES: readonly PhotoShape[] = ["landscape", "portrait", "square"];

@@ -1,5 +1,5 @@
 import { mutationOptions } from "@tanstack/react-query";
-import { post } from "#queries/request";
+import { post } from "@servenup/client-pipeline/src/queries/request";
 
 /** One Small version's size in pixels, or why it couldn't be read. */
 export interface MeasuredImage {

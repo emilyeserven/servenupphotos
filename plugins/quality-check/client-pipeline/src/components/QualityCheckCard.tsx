@@ -1,15 +1,24 @@
 import { useMemo, useState } from "react";
-import { PhotoScopeToggle } from "#components/photo-scope-toggle";
-import { AspectRatioCheck } from "#components/quality-check/aspect-ratio-check";
-import { MissingPlacesCheck } from "#components/quality-check/missing-places-check";
-import { PixelationCheck } from "#components/quality-check/pixelation-check";
-import { ReadingNote } from "#components/query-result";
-import { ReadProblems } from "#components/read-problems";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
-import { Separator } from "#components/ui/separator";
-import { useCompareGroups } from "#hooks/use-compare-groups";
-import { useHiddenPhotos } from "#hooks/use-hidden-photos";
-import { type AutogroupScope, autogroupPhotos } from "#utils/compare-autogroup";
+import { AspectRatioCheck } from "#components/AspectRatioCheck";
+import { MissingPlacesCheck } from "#components/MissingPlacesCheck";
+import { PixelationCheck } from "#components/PixelationCheck";
+import { PhotoScopeToggle } from "@servenup/client-pipeline/src/components/photo-scope-toggle";
+import { ReadingNote } from "@servenup/client-pipeline/src/components/query-result";
+import { ReadProblems } from "@servenup/client-pipeline/src/components/read-problems";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import { Separator } from "@servenup/client-pipeline/src/components/ui/separator";
+import { useCompareGroups } from "@servenup/client-pipeline/src/hooks/use-compare-groups";
+import { useHiddenPhotos } from "@servenup/client-pipeline/src/hooks/use-hidden-photos";
+import {
+  type AutogroupScope,
+  autogroupPhotos,
+} from "@servenup/client-pipeline/src/utils/compare-autogroup";
 
 /**
  * Quality Check: checks every photo, or only the drafts, for what should be fixed before it's

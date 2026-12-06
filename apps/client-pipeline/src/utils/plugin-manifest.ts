@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import type { ComponentType } from "react";
 import type { AttentionRow } from "#components/dashboard/needs-attention-table";
 import type { PhotoJson } from "#components/edit-in-flight/photo-json";
+import type { UpdateDataSection } from "#components/update-data/sections";
 import type { SlotId } from "#constants/slots.gen";
 import type { CombinedData } from "#queries/photos";
 import type { SocialPhoto } from "#queries/publish";
@@ -84,6 +85,12 @@ export interface PluginManifest {
    * plugin is on, at `?section=<section ID>`. Leave it out when the plugin adds none.
    */
   photoSections?: PluginPhotoSection[];
+  /**
+   * The plugin's own subpages of Update Data, listed after the pipeline's own in its side
+   * navigation and in the sidebar's Update Data submenu while the plugin is on, at
+   * `/update-data/<slug>`. Leave it out when the plugin adds none.
+   */
+  updateDataSections?: UpdateDataSection[];
   /**
    * The R2 keys of images the plugin's own files keep, from the photo data as the next Commit will
    * have it, which Explore Bucket marks as the portfolio's like the photos' own images. Leave it out
