@@ -47,6 +47,12 @@ export interface PluginManifest {
    */
   likedBy?: (data: CombinedData | undefined) => Map<number, Liker[]>;
   /**
+   * True for the plugin that notes how names are written locally (Localizations): the romanization,
+   * local pronunciation and local script fields on the Places panels, the Photo page's places and
+   * Trip stops show only while one that says so is on.
+   */
+  localizesNames?: boolean;
+  /**
    * The IDs of the photos the plugin keeps off the portfolio, from the photo data as the next Commit
    * will have them, such as the photos that lost in a compare group: Commit leaves them out of
    * ALLPHOTOS.json, so the drafts lists, Next untitled photo and the photo prompts leave them out

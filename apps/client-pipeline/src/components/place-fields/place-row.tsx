@@ -7,6 +7,7 @@ import { PlaceLocalizationDialog } from "#components/place-localization-dialog";
 import type { PlaceMenu } from "#components/place-scope";
 import { Button } from "#components/ui/button";
 import { SingleCombobox } from "#components/ui/single-combobox";
+import { useNamesLocalized } from "#hooks/use-names-localized";
 import { inferredName } from "#utils/inferred-places";
 import { cn } from "#utils/utils";
 import {
@@ -152,11 +153,12 @@ interface LocalizeButtonProps {
 
 /**
  * Opens a dialog to localize the chosen place, when it has no localization yet and it, or else the
- * photo, isn't in the United States.
+ * photo, isn't in the United States, while the Localizations plugin is on.
  */
 function LocalizeButton({ id, all, country, disabled }: LocalizeButtonProps) {
+  const localized = useNamesLocalized();
   const place = all.places.find((p) => p.id === id);
-  if (!place || !needsLocalizing(place, all, country)) return null;
+  if (!localized || !place || !needsLocalizing(place, all, country)) return null;
   return <PlaceLocalizationDialog place={place} disabled={disabled} />;
 }
 
