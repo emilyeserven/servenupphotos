@@ -5,11 +5,11 @@ The Site Spotlight plugin (`plugins/site-spotlight/`) holds the pipeline's Site 
 ## What's in it
 
 - **`client-pipeline`** (`@servenup/site-spotlight-client-pipeline`): the **Site Spotlight** entry in the sidebar's **Publish** section (`components/SiteSpotlightNavItem.tsx`, in the `sidebar.publish` slot), the page at `/site-spotlight` (`src/routes/site-spotlight/`, its cards and previews in `-components/`) and the **Site Spotlight** card on the [Dashboard](../../../docs/dashboard.md) (`components/SiteSpotlightCard.tsx`, in the `dashboard.cards` slot, so it now sits with the other plugins' cards at the top of the left column). The zones are listed in `utils/site-spotlight.ts`.
-- **`be-pipeline`**: registers the plugin, for its switch in Settings. The zone route (`PUT /api/organize/spotlight/<zone>`) and the fields it saves in the album and photo files are still the host's, as are the portfolio's homepage photos and [header spotlights](#header-spotlights).
+- **`be-pipeline`**: registers the plugin, for its switch in Settings, and its data kind, each photo's focus points ([Its files](#its-files)). The zone route (`PUT /api/organize/spotlight/<zone>`) and the fields it saves in the album files are still the host's, as are the portfolio's homepage photos and [header spotlights](#header-spotlights).
 
 ## With the plugin off
 
-The sidebar has no **Site Spotlight** entry, `/site-spotlight` says **Page not found**, and the Dashboard has no Site Spotlight card. Nothing on the portfolio changes: each zone keeps showing the album picked for it, cropped as it was, since the album and photo files keep their spotlight fields.
+The sidebar has no **Site Spotlight** entry, `/site-spotlight` says **Page not found**, and the Dashboard has no Site Spotlight card. Nothing on the portfolio changes: each zone keeps showing the album picked for it, cropped as it was, since the album files keep their spotlight fields and the plugin's own files stay where they are.
 
 > **Frontend analogy:** like putting an admin screen behind a feature flag: the flag hides the screen that edits the settings, not the settings the live site already reads.
 
@@ -29,15 +29,40 @@ Beside the photo, the preview updates as the point moves. For the Homepage, it's
 
 Under the photo, a three by three grid picks **where on the screen the focus point goes** in the zone: the middle (the default), or a side or corner, such as the bottom middle to have it low on the screen (`SpotlightPlacement.tsx`). The spots are 20%, 50% and 80% across and down. The crop moves the photo to get the point there, as near as the photo's edges allow, so it never leaves a gap; on a side the photo already fills, nothing moves.
 
-Both are saved in the photo file's `spotlightZoneFocus`, an object of zone ID to `{ "focus", "placement" }`, each `{ "x": 30, "y": 70 }` in percent across from the left and down from the top, or `null` for the middle:
+Both are saved under the photo's `spotlight`, in its `zones`, an object of zone ID to `{ "focus", "placement" }`, each `{ "x": 30, "y": 70 }` in percent across from the left and down from the top, or `null` for the middle:
 
 ```json
-"spotlightZoneFocus": { "grid-header": { "focus": { "x": 75, "y": 30 }, "placement": null } }
+"spotlight": {
+  "focus": null,
+  "placement": null,
+  "zones": { "grid-header": { "focus": { "x": 75, "y": 30 }, "placement": null } }
+}
 ```
 
-A zone the object leaves out, or a photo without it, uses the photo's older `spotlightFocus` and `spotlightPlacement` (the single focus point the Photo page used to set, for every zone), and the first change in a zone starts from them. It's a [local edit](../../../docs/combined-data-store.md#local-edits) until **Commit**.
+A zone `zones` leaves out uses the `focus` and `placement` beside it (the single focus point the Photo page used to set, for every zone), and the first change in a zone starts from them. It's a [local edit](../../../docs/combined-data-store.md#local-edits) of the photo's `spotlight` until **Commit**, which saves it in the plugin's own file for the photo ([Its files](#its-files)), not the photo file.
 
 > **Frontend analogy:** the preview is a fixed-size `<div>` with `transform: scale()`, like zooming out on a design mockup: the CSS inside runs at full size, so the crop and the blur look as they do live.
+
+## Its files
+
+A photo's focus points aren't in its JSON. Each photo with any has one file, `site-spotlight/<photo id>.json`, which **Commit** combines into `site-spotlight/SITESPOTLIGHT.json`; a photo that uses the middle everywhere has none:
+
+```json
+{
+  "id": 118,
+  "spotlight": {
+    "focus": { "x": 54, "y": 56 },
+    "placement": null,
+    "zones": { "homepage": { "focus": { "x": 52, "y": 78 }, "placement": null } }
+  }
+}
+```
+
+It's a photo key of one value (`PhotosKind` in `be-pipeline/photos.go`, made with `plugin.PhotoValueKind`): the backend adds `spotlight` to every photo it answers with, `null` without a file, so the page reads it off the photo, and a save or a local edit of it at Commit writes the photo's file here (or, for `null`, removes it) and leaves the photo file alone. Deleting a photo removes its file. The portfolio gives each photo its `spotlight` from `SITESPOTLIGHT.json` (`shared/utils/site-spotlight-photos.ts`, joined in `all-photos.ts`) and reads the focus points from it (`shared/utils/photo-spotlight.ts`); without the file, every photo uses its middle.
+
+The photo files held these as `spotlightZoneFocus`, `spotlightFocus` and `spotlightPlacement` until `node scripts/migrations/site-spotlight.mjs` moved them. It can be run again: after a merge that brings back photo files with those fields, take the other side's files and run it.
+
+> **Frontend analogy:** it's a slice split out of a record into its own table keyed by the record's ID, with a selector that joins it back, so components still read `photo.spotlight`.
 
 ## Header spotlights
 

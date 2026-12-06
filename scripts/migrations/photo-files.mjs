@@ -15,10 +15,14 @@ export async function entryFiles(folder, allFile = "") {
 export const readJson = async (file) => JSON.parse(await readFile(file, "utf8"));
 export const writeJson = (file, value) => writeFile(file, `${JSON.stringify(value, null, 2)}\n`);
 
-/** Where the value of the key at lines[at] ends: that line, or its closing bracket's line. */
+/** What closes a list or an object that a line opens at its end. */
+const CLOSERS = { "[": "]", "{": "}" };
+
+/** Where the value of the key at lines[at] ends: that line, or its closing bracket's or brace's line. */
 function valueEnd(lines, at, indent) {
-  if (!lines[at].trimEnd().endsWith("[")) return at;
-  const close = `${" ".repeat(indent)}]`;
+  const closer = CLOSERS[lines[at].trimEnd().at(-1)];
+  if (!closer) return at;
+  const close = `${" ".repeat(indent)}${closer}`;
   let end = at;
   while (!lines[end].startsWith(close)) end++;
   return end;

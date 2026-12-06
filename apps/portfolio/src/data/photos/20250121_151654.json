@@ -46,10 +46,6 @@
   "exifOriginals": {},
   "manualAperture": false,
   "spotlightZones": [],
-  "spotlightFocus": {
-    "x": 61,
-    "y": 55
-  },
   "socialPosts": [],
   "reEdit": null,
   "colors": {
@@ -257,9 +253,5 @@
     "chroma": 23.11,
     "peakChroma": 33.79,
     "samples": 10050
-  },
-  "spotlightPlacement": {
-    "x": 80,
-    "y": 50
   }
 }

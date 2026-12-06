@@ -46,7 +46,6 @@
   "exifOriginals": {},
   "manualAperture": false,
   "spotlightZones": [],
-  "spotlightFocus": null,
   "socialPosts": [],
   "reEdit": null,
   "colors": {
@@ -254,15 +253,6 @@
     "chroma": 12.63,
     "peakChroma": 30.02,
     "samples": 9828
-  },
-  "spotlightZoneFocus": {
-    "homepage": {
-      "focus": {
-        "x": 44,
-        "y": 51
-      },
-      "placement": null
-    }
   },
   "noGps": false,
   "altText": null,

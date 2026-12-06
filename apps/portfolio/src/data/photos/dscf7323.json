@@ -51,10 +51,6 @@
     "reason": "Crop to 5:7",
     "date": "2026-11-15"
   },
-  "spotlightFocus": {
-    "x": 46,
-    "y": 28
-  },
   "colors": {
     "average": {
       "hex": "#505050",
@@ -260,18 +256,6 @@
     "chroma": 0.01,
     "peakChroma": 0.01,
     "samples": 10086
-  },
-  "spotlightZoneFocus": {
-    "homepage": {
-      "focus": {
-        "x": 46,
-        "y": 28
-      },
-      "placement": {
-        "x": 50,
-        "y": 20
-      }
-    }
   },
   "notes": "Quality Check (aspect ratio): the Small version is 333 × 500 (2:3), not the 5:7 crop for a portrait photo.",
   "noGps": false,

@@ -36,6 +36,7 @@ const COMBINED_KINDS = [
   "placesphotos",
   "rawvsedited",
   "relatedphotos",
+  "sitespotlight",
   "smartalbums",
 ] as const;
 
@@ -166,6 +167,12 @@ export const KIND_INFO: Record<CombinedKind, KindInfo> = {
     heading: "Related photos",
     pending: "related photos file",
     folder: "related-photos",
+  },
+  sitespotlight: {
+    file: "SITESPOTLIGHT.json",
+    heading: "Photos' spotlight focus points",
+    pending: "photo's spotlight focus",
+    folder: "site-spotlight",
   },
   smartalbums: {
     file: "SMARTALBUMS.json",

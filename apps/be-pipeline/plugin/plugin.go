@@ -67,7 +67,7 @@ type Plugin struct {
 	// its DataKinds' files. May be nil.
 	DataFolders []string
 	// PhotoFields are the keys of a photo file the plugin's pages fill, such
-	// as Site Spotlight's "spotlightZones": a photo with a value under one
+	// as Quality Check's "reEdit": a photo with a value under one
 	// counts as the plugin's data on the Plugins settings page. May be nil.
 	PhotoFields []string
 	// FieldRules writes over the EXIF values of the photos' fields, such as a

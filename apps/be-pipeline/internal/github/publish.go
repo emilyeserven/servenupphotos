@@ -104,19 +104,11 @@ type photoJSON struct {
 	// as a studio photo, set on the Photo page. Needs Attention leaves it
 	// out of its rows for photos without GPS and without a place.
 	NoGPS bool `json:"noGps"`
-	// SpotlightZones are the IDs of the spots on the portfolio the photo is
-	// spotlighted in, such as "homepage", the homepage's background. They're
-	// picked on the Site Spotlight page.
+	// SpotlightZones are the IDs of the spots on the portfolio the photo was
+	// spotlighted in, such as "homepage", from before the spots showed
+	// albums; nothing reads them. The photo's focus points for the spots
+	// aren't here: the Site Spotlight plugin keeps them.
 	SpotlightZones []string `json:"spotlightZones"`
-	// SpotlightFocus is the point of the photo to keep in view where a
-	// spotlight zone crops it to a screen of the other shape, such as a
-	// landscape photo behind the homepage on a phone; nil for its middle.
-	SpotlightFocus *SpotlightFocus `json:"spotlightFocus"`
-	// SpotlightPlacement is where on the screen a spotlight zone puts the
-	// focus point, as percentages of the screen's width and height from its
-	// top left corner, such as {50, 80} for low in the middle; nil for the
-	// screen's middle.
-	SpotlightPlacement *SpotlightFocus `json:"spotlightPlacement"`
 	// SocialPosts are the photo's posts on social media, posted or
 	// scheduled, written on the Photo page.
 	SocialPosts []SocialPost `json:"socialPosts"`
@@ -159,13 +151,6 @@ type SocialPost struct {
 	Caption string `json:"caption"`
 	// Hashtags are the post's hashtags, without their "#".
 	Hashtags []string `json:"hashtags"`
-}
-
-// SpotlightFocus is a point of a photo, as percentages of its width and
-// height from its top left corner.
-type SpotlightFocus struct {
-	X float64 `json:"x"`
-	Y float64 `json:"y"`
 }
 
 // newPhotoJSON is the content of a new photo file. It is also the list of

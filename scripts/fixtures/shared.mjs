@@ -59,6 +59,14 @@ export const basePhotoPlaces = readFolder("places-photos", "PLACESPHOTOS");
 /** The committed lenses-photos files: each photo's custom lens (plugins/lenses/docs/README.md). */
 export const basePhotoLenses = readFolder("lenses-photos", "LENSESPHOTOS");
 
+/** The committed site-spotlight files: each photo's spotlight focus points (plugins/site-spotlight/docs/README.md). */
+export const basePhotoSpotlights = readFolder("site-spotlight", "SITESPOTLIGHT");
+
+/** The spotlight focus points of the photo with id, from its site-spotlight file, or null. */
+function spotlightOf(id) {
+  return basePhotoSpotlights.find(({ data }) => data.id === id)?.data.spotlight ?? null;
+}
+
 /** The custom lens of the photo with id, from its lenses-photos file, or null. */
 function customLensOf(id) {
   return basePhotoLenses.find(({ data }) => data.id === id)?.data.customLens ?? null;
@@ -71,8 +79,8 @@ function placesOf(id) {
 
 /**
  * The committed photo files, each with its albums, tags and genres from the album, tag and genre
- * files that list it (plugins/genres/docs/README.md#on-a-photo), its places from its places-photos file and its custom
- * lens from its lenses-photos file, as the
+ * files that list it (plugins/genres/docs/README.md#on-a-photo), its places from its places-photos file, its custom
+ * lens from its lenses-photos file and its spotlight focus points from its site-spotlight file, as the
  * backend answers with them.
  */
 export const basePhotos = readFolder("photos", "ALLPHOTOS").map((file) => ({
@@ -84,6 +92,7 @@ export const basePhotos = readFolder("photos", "ALLPHOTOS").map((file) => ({
     genres: listing(baseGenres, file.data.id),
     places: placesOf(file.data.id),
     customLens: customLensOf(file.data.id),
+    spotlight: spotlightOf(file.data.id),
   },
 }));
 

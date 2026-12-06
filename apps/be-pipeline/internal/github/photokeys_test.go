@@ -157,3 +157,29 @@ func TestPublishSavesTheNewPhotosOtherPhotoKeys(t *testing.T) {
 		t.Errorf("lenses-photos/7.json = %q, want the new photo's lens", saved.Content)
 	}
 }
+
+// A local edit of a photo key at Commit goes to the kind's file, not the
+// photo file, as a page's save of it does.
+func TestCommitEditsAPhotoKeyInItsOwnFile(t *testing.T) {
+	const file = photosDir + "DSC0001.json"
+	photo := "{\n  \"id\": 7,\n  \"title\": \"A\"\n}\n"
+	f, c := newFakeGitHub(t)
+	f.openPull(prBranch, with(emptyLists, map[string]string{file: photo}))
+	edits := []FieldEdit{{Path: file, Fields: map[string]json.RawMessage{
+		"customLens": json.RawMessage(`"ttartisan-50"`),
+		"title":      json.RawMessage(`"B"`),
+	}}}
+	if _, err := c.CommitCombined(t.Context(), pullGH, edits); err != nil {
+		t.Fatalf("CommitCombined() error = %v", err)
+	}
+	tree := f.committedTree()
+	if got := tree[file]; got != strings.Replace(photo, `"A"`, `"B"`, 1) {
+		t.Errorf("committed photo = %q, want its title changed and no customLens", got)
+	}
+	if got := tree[lensFile]; got != "{\n  \"id\": 7,\n  \"customLens\": \"ttartisan-50\"\n}\n" {
+		t.Errorf("committed lenses-photos/7.json = %q, want the photo's lens", got)
+	}
+	if !strings.Contains(tree[dataRoot+"/lenses-photos/LENSESPHOTOS.json"], "ttartisan-50") {
+		t.Errorf("LENSESPHOTOS.json = %q, want the lens combined in", tree[dataRoot+"/lenses-photos/LENSESPHOTOS.json"])
+	}
+}

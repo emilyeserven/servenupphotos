@@ -23,6 +23,7 @@ import {
   withCityCountries,
 } from "#utils/photo-places";
 import { type CameraSettings, cameraSettings } from "#utils/photo-settings";
+import { spotlightFields } from "#utils/photo-spotlight";
 
 export type { PhotoImage } from "#utils/photo-image";
 export type { LocalizedLocation, PhotoLocation, PhotoLocationParts } from "#utils/photo-places";
@@ -137,6 +138,19 @@ export interface SpotlightFocus {
   y: number;
 }
 
+/**
+ * A photo's spotlight focus points as the Site Spotlight plugin's `site-spotlight/<id>.json` keeps
+ * them, under `spotlight`.
+ */
+export interface PhotoSpotlight {
+  /** The point kept in view in a zone without its own; null or missing for the middle. */
+  focus?: SpotlightFocus | null;
+  /** Where on the screen that point goes; null or missing for the middle. */
+  placement?: SpotlightFocus | null;
+  /** The focus point and placement for each spotlight zone, by zone ID; a zone left out uses `focus` and `placement`. */
+  zones?: Record<string, Partial<ZoneFocus>>;
+}
+
 /** A photo's focus point and placement in one spotlight zone; null for the middle. */
 export interface ZoneFocus {
   focus: SpotlightFocus | null;
@@ -190,15 +204,12 @@ export interface PhotoEntry {
   websiteSpotlight?: number | null;
   /** The spots on the site the photo is spotlighted in, picked on Site Spotlight; older entries don't have them. */
   spotlightZones?: string[];
-  /** The point kept in view when the photo is cropped to the other shape of screen; null or missing for the middle. */
-  spotlightFocus?: SpotlightFocus | null;
-  /** Where on the screen the focus point goes; null or missing for the middle. */
-  spotlightPlacement?: SpotlightFocus | null;
   /**
-   * The focus point and placement for each spotlight zone, by zone ID, set on Site Spotlight; a
-   * zone left out, or the whole field missing, uses spotlightFocus and spotlightPlacement.
+   * The photo's spotlight focus points, set on Site Spotlight. The photo files don't hold them: the
+   * Site Spotlight plugin keeps them in `site-spotlight/<id>.json`, and the code that reads the list
+   * gives each entry its own (`withPhotoKey`); null or missing for a photo with none.
    */
-  spotlightZoneFocus?: Record<string, Partial<ZoneFocus>>;
+  spotlight?: PhotoSpotlight | null;
   /** The places it was taken, from PLACES.json, each with how the photo relates to it; older entries don't have them. */
   places?: PhotoPlaces;
   /**
@@ -238,29 +249,9 @@ function groupFields({
   tags = [],
   genres = [],
   websiteSpotlight = null,
-  spotlightFocus = null,
-  spotlightPlacement = null,
-  spotlightZoneFocus = {},
+  spotlight,
 }: PhotoEntry) {
-  return {
-    albums,
-    tags,
-    genres,
-    spotlightPlace: websiteSpotlight,
-    spotlightFocus,
-    spotlightPlacement,
-    zoneFocus: zoneFocuses(spotlightZoneFocus),
-  };
-}
-
-/** Each zone's focus point and placement, with a missing one as the middle. */
-function zoneFocuses(raw: Record<string, Partial<ZoneFocus>>): Record<string, ZoneFocus> {
-  return Object.fromEntries(
-    Object.entries(raw).map(([zone, { focus = null, placement = null }]) => [
-      zone,
-      { focus, placement },
-    ]),
-  );
+  return { albums, tags, genres, spotlightPlace: websiteSpotlight, ...spotlightFields(spotlight) };
 }
 
 /**
