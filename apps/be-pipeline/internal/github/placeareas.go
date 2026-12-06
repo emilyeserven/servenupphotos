@@ -4,9 +4,10 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
-	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/jsonfmt"
 	"net/http"
 	"strings"
+
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/jsonfmt"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/geo"

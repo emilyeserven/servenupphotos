@@ -3,12 +3,13 @@ package trips
 import (
 	"context"
 	"errors"
-	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/jsonfmt"
 	"net/http"
 	"slices"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/jsonfmt"
 )
 
 // emptyTripLinesMap is TripLinesMapFile with no trip lines.

@@ -2,11 +2,12 @@ package github
 
 import (
 	"context"
-	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/jsonfmt"
 	"net/http"
 	"strconv"
 	"strings"
 	"unicode/utf8"
+
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/jsonfmt"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 )

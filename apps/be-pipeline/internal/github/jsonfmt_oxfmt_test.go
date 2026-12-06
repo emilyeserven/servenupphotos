@@ -3,12 +3,13 @@ package github
 import (
 	"bytes"
 	"encoding/json"
-	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/jsonfmt"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/jsonfmt"
 )
 
 // oxfmtCases are data shapes the pipeline commits, each checked against the

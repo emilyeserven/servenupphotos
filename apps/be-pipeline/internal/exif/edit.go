@@ -2,12 +2,13 @@ package exif
 
 import (
 	"fmt"
-	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/geo"
 	"math"
 	"regexp"
 	"strconv"
 	"strings"
 	"unicode/utf8"
+
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/geo"
 
 	"github.com/barasher/go-exiftool"
 )
