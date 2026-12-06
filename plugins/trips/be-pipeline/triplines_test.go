@@ -12,9 +12,6 @@ import (
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/jsonfmt"
 )
 
-// emptyTripLinesMap is TripLinesMapFile with no trip lines.
-const emptyTripLinesMap = "{\n  \"type\": \"FeatureCollection\",\n  \"features\": []\n}\n"
-
 // tripPhotos are photo files for the trip line tests: three on Sep 23 with a
 // spot (12 by a place marked as an exact location), one on Sep 24, and one
 // with no spot.
