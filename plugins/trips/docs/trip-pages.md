@@ -2,7 +2,7 @@
 
 A Trip page tells the story of a trip on the portfolio, under **Albums**: each day's photos in rows, a caption under a photo, and paragraphs between photos. It's written day by day on the pipeline's [Trip Lines](trip-lines.md) page and built by **Commit**.
 
-> **Frontend analogy:** each day's story is like a CMS block list for one section of a page (the same idea as an album's [layout](../../../docs/album-layouts.md)), and Commit is a static site build that stitches the sections of one Trip into one page's JSON, so the portfolio only renders it.
+> **Frontend analogy:** each day's story is like a CMS block list for one section of a page (the same idea as an album's [layout](../../album-layouts/docs/README.md)), and Commit is a static site build that stitches the sections of one Trip into one page's JSON, so the portfolio only renders it.
 
 ## Writing a day's story
 

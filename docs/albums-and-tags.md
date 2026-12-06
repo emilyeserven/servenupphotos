@@ -10,7 +10,7 @@ An album's page splits its cards into three tabs under its name, each its own ad
 
 - **Photos** (`/albums/<id>`, where every link to the album opens): the **Smart Album** card, while the [Smart Albums](../plugins/smart-albums/docs/README.md#the-plugin) plugin is on, and the **Photos** card.
 - **Info** (`/albums/<id>/info`): **About this album** and **Parent album**, beside **On the portfolio**, **Sub-albums** and **Delete album**.
-- **Layout** (`/albums/<id>/layout`): the **Layout and covers** card, or a note saying why a Smart Album, or an album whose file couldn't be read, has none.
+- **Layout** (`/albums/<id>/layout`): the [Album Layouts](../plugins/album-layouts/docs/README.md) plugin's **Layout and covers** card, or a note saying why a Smart Album, or an album whose file couldn't be read, has none. While that plugin is off, the tab isn't listed.
 
 > **Frontend analogy:** the tabs are TanStack Router child routes under `/albums/$id`, which reads the album once and hands it to whichever tab's `<Outlet />` is open through React context, like a layout component in any nested router.
 
@@ -30,17 +30,17 @@ To have an album pick its own photos from filters instead, make it a [Smart Albu
 
 ## Removing photos
 
-**Remove photos**, on the **Photos** card of an album with photos, turns the album's own photos into tiles to pick (photos only in one of its sub-albums aren't listed; remove them on that album's page). **Remove N photos** takes the picked photos out of the album file's `photos`, `photoOrder`, `covers` and `layout`, each photo keeping its other albums, dropping a row left with neither photos nor text, all as one [change waiting for Commit](pending-changes.md) (`DELETE /api/organize/albums/<id>/photos` with `{ "photoIds": [...] }`). The backend refuses an ID that isn't a photo's, or a photo that isn't in the album itself. **Cancel** leaves them as they were.
+**Remove photos**, on the **Photos** card of an album with photos, turns the album's own photos into tiles to pick (photos only in one of its sub-albums aren't listed; remove them on that album's page). **Remove N photos** takes the picked photos out of the album file's `photos` and `photoOrder`, each photo keeping its other albums, all as one [change waiting for Commit](pending-changes.md) (`DELETE /api/organize/albums/<id>/photos` with `{ "photoIds": [...] }`). The backend refuses an ID that isn't a photo's, or a photo that isn't in the album itself. **Cancel** leaves them as they were.
 
 To take out just one photo, hover its tile in the **Photos** card (on a phone the button is always showing) and press the **×** in its corner. It saves the same change as picking that one photo under **Remove photos**, right away and waiting for Commit like the rest. Photos only in a sub-album, and every photo of a Smart Album, get no **×**.
 
-> **Frontend analogy:** like removing items from a list that other state points at by ID: the same save also filters the IDs out of every derived array (the order, the covers, the rows), so nothing is left pointing at a removed item.
+> **Frontend analogy:** like removing items from a list that other state points at by ID: the same save also filters the IDs out of the derived order, so nothing in the album's file is left pointing at a removed item.
 
 ## Deleting an album
 
 **Delete album**, in its own card on an album's **Info** tab, asks first in a dialog that says what goes with it: how many photos list the album, where its sub-albums move, and which of the portfolio's spotlight spots it leaves without an album. Confirming saves, as one change waiting for Commit (`DELETE /api/organize/albums/<id>`):
 
-- its file deleted, with its list of photos, photo order, covers, layout and spotlight spots, so its photos (drafts included) are out of it and keep their other albums;
+- its file deleted, with its list of photos, photo order and spotlight spots, so its photos (drafts included) are out of it and keep their other albums;
 - each album directly inside it moved up to its parent, or to the top level.
 
 The page then goes back to the Albums list. No photo file changes. Until Commit, **Discard** in the sync button's panel brings it back (along with every other waiting change).
@@ -53,7 +53,7 @@ An album's page shows its photos in the album's order, the one the portfolio use
 
 > **Frontend analogy:** like a sortable list that saves an array of IDs rather than an index on each item, so a photo can be in several albums with a different place in each, and a new item simply goes on the end.
 
-To lay the album's page out in rows with text above and below them, and to pick its cover photos, use the **Layout and covers** card on its **Layout** tab; see [Album Layouts and Covers](album-layouts.md).
+To lay the album's page out in rows with text above and below them, and to pick its cover photos, use the **Layout and covers** card on its **Layout** tab, from the [Album Layouts](../plugins/album-layouts/docs/README.md) plugin.
 
 ## Showing or hiding on the portfolio
 

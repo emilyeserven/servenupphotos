@@ -64,7 +64,6 @@ export function organizeFixtures() {
       files: body?.ids?.length,
     }),
     "PUT /api/organize/albums/homepage-spotlight/photo-order": { ...pendingSave(), files: 1 },
-    "PUT /api/organize/albums/homepage-spotlight/layout": { ...pendingSave(), files: 1 },
     "DELETE /api/organize/albums/homepage-spotlight": {
       ...pendingSave(),
       photos: 10,

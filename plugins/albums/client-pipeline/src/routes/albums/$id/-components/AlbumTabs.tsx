@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useSlotFilled } from "@servenup/client-pipeline/src/components/slot";
 import { tabsListVariants } from "@servenup/client-pipeline/src/components/ui/tabs";
 import { cn } from "@servenup/client-pipeline/src/utils/utils";
 
@@ -9,11 +10,16 @@ const TABS = [
   { label: "Layout", to: "/albums/$id/layout" },
 ] as const;
 
-/** The links between an album's Photos, Info and Layout tabs, the open one marked. */
+/**
+ * The links between an album's Photos, Info and Layout tabs, the open one marked. The Layout tab is
+ * the Album Layouts plugin's, so it's left out while that plugin is off.
+ */
 export function AlbumTabs({ id }: { id: string }) {
+  const layouts = useSlotFilled("album-page.layout");
+  const tabs = layouts ? TABS : TABS.filter((tab) => tab.label !== "Layout");
   return (
     <nav aria-label="Album tabs" className={cn(tabsListVariants(), "self-start")}>
-      {TABS.map((tab) => (
+      {tabs.map((tab) => (
         <Link
           key={tab.to}
           to={tab.to}

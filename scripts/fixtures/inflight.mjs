@@ -57,6 +57,7 @@ export function inflightFixtures() {
       pullRequest: PULL_REQUEST,
       files: [photoFile(added.photo, "added", PULL_REQUEST.branch)],
       albums: { folder: `${FOLDER}/albums`, files: [groupFile(added.album)] },
+      albumlayouts: { folder: `${FOLDER}/album-layouts`, files: [] },
       tags: { folder: `${FOLDER}/tags`, files: [groupFile(added.tag)] },
       genres: { folder: `${FOLDER}/genres`, files: added.genres.map(groupFile) },
       places: { folder: `${FOLDER}/places`, files: added.places.map(groupFile) },

@@ -89,20 +89,6 @@ func handleSetAlbumPhotoOrder(store *settings.Store, gh *github.Client) http.Han
 		})
 }
 
-// maxAlbumLayoutBytes is the largest album layout body read, room for
-// many rows of Markdown text; the BFF's own limit is the same 1 MiB.
-const maxAlbumLayoutBytes = 1 << 20
-
-// handleSetAlbumLayout saves the body's covers and layout, the album's cover
-// photos and its rows of photos with Markdown text above and below each, as
-// the path's album's, a change waiting for Commit.
-func handleSetAlbumLayout(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return withGitHubBodyUpTo(store, publishTimeout, "album layout", maxAlbumLayoutBytes, "Couldn't save the album's layout.",
-		func(ctx context.Context, r *http.Request, cfg settings.GitHub, req github.AlbumLayout) (any, error) {
-			return gh.SetAlbumLayout(ctx, cfg, r.PathValue("id"), req)
-		})
-}
-
 // spotlightAlbumBody is the body of a spotlight spot save: the album it
 // shows, or none, and its orientation.
 type spotlightAlbumBody struct {

@@ -55,16 +55,6 @@ export interface Group {
    */
   photoOrder?: number[];
   /**
-   * The IDs of up to 5 photos that stand for an album on the portfolio's Albums page; absent or
-   * empty for its first 5 photos.
-   */
-  covers?: number[];
-  /**
-   * An album's rows of photos, each with Markdown text above and below it, as its portfolio page
-   * shows them; absent or empty for one photo after another.
-   */
-  layout?: AlbumRow[];
-  /**
    * True for an album the portfolio doesn't list or give a page, along with the albums inside it;
    * absent while it's shown.
    */
@@ -77,16 +67,6 @@ export interface Group {
   inFlight: boolean;
   /** Why the file couldn't be read; `id` is then its file name. */
   error?: string;
-}
-
-/** One row of an album's layout: Markdown text above, up to 4 photos side by side, and text below. */
-export interface AlbumRow {
-  /** Markdown shown above the row's photos; empty for none. */
-  textAbove: string;
-  /** The IDs of the row's photos, left to right; empty for a row that's only text. */
-  photos: number[];
-  /** Markdown shown below the row's photos; empty for none. */
-  textBelow: string;
 }
 
 /** Every album, tag and genre on the base branch and in the open photo data pull request. */
@@ -231,18 +211,6 @@ export const setAlbumPhotoOrderMutation = albumsMutation(
   ({ photoIds }) => ({ photoIds }),
 );
 
-/**
- * Saves the album's `covers` and `layout`, its cover photos and its rows of photos and text, as a
- * change waiting for Commit. Empty lists put it back to its first 5 photos and one photo after
- * another.
- */
-export const setAlbumLayoutMutation = albumsMutation(
-  "layout",
-  ({ id }: { id: string; covers: number[]; layout: AlbumRow[] }) =>
-    `/api/organize/albums/${encodeURIComponent(id)}/layout`,
-  ({ covers, layout }) => ({ covers, layout }),
-);
-
 /** What deleting an album did. */
 interface DeleteAlbumResult extends PendingSave {
   /** How many photo files had the album taken out of their albums. */
@@ -253,7 +221,7 @@ interface DeleteAlbumResult extends PendingSave {
 
 /**
  * Deletes the album `id`, takes it out of every photo that lists it and moves the albums inside it
- * up to its parent, as changes waiting for Commit. Its photo order, covers and layout go with it.
+ * up to its parent, as changes waiting for Commit. Its photo order goes with it.
  */
 export const deleteAlbumMutation = mutationOptions({
   mutationKey: ["organize", "albums", "delete"],
@@ -269,8 +237,8 @@ interface RemovedPhotosResult extends PendingSave {
 }
 
 /**
- * Takes the photos with `photoIds` out of the album `id`, and out of its photo order, covers and
- * layout, as changes waiting for Commit. Each photo keeps its other albums.
+ * Takes the photos with `photoIds` out of the album `id`, and out of its photo order, as changes
+ * waiting for Commit. Each photo keeps its other albums.
  */
 export const removeAlbumPhotosMutation = mutationOptions({
   mutationKey: ["organize", "albums", "remove-photos"],

@@ -24,8 +24,8 @@ type albumPhotosBody struct {
 }
 
 // handleRemoveAlbumPhotos takes the body's photoIds out of the path's album:
-// out of each photo's albums and the album's photo order, covers and layout,
-// as changes waiting for Commit.
+// out of the album's "photos" and its photo order, as changes waiting for
+// Commit.
 func handleRemoveAlbumPhotos(store *settings.Store, gh *github.Client) http.HandlerFunc {
 	return withGitHubBody(store, publishTimeout, "photos to remove", "Couldn't remove the photos from the album.",
 		func(ctx context.Context, r *http.Request, cfg settings.GitHub, req albumPhotosBody) (any, error) {

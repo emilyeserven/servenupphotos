@@ -123,12 +123,6 @@ type groupJSON struct {
 	// PhotoOrder is the IDs of an album's photos in the order the portfolio
 	// shows them.
 	PhotoOrder []int `json:"photoOrder,omitempty"`
-	// Covers is the IDs of up to 5 photos that stand for an album on the
-	// portfolio's Albums page.
-	Covers []int `json:"covers,omitempty"`
-	// Layout is an album's rows of photos, each with Markdown text above and
-	// below it, as its portfolio page shows them.
-	Layout []AlbumRow `json:"layout,omitempty"`
 	// Hidden is true for an album the portfolio doesn't list or give a page.
 	Hidden bool `json:"hidden,omitempty"`
 	// Favorite is true for a tag pinned to the top of the tag lists.
@@ -160,12 +154,6 @@ type albumJSON struct {
 	// PhotoOrder is the IDs of the album's photos in the order the portfolio
 	// shows them; missing or empty while they're in the default order.
 	PhotoOrder []int `json:"photoOrder,omitempty"`
-	// Covers is the IDs of up to 5 photos that stand for the album on the
-	// portfolio's Albums page; missing or empty for its first 5 photos.
-	Covers []int `json:"covers,omitempty"`
-	// Layout is the album's rows of photos with Markdown text above and below
-	// each; missing or empty for one photo after another.
-	Layout []AlbumRow `json:"layout,omitempty"`
 	// Hidden is true for an album the portfolio doesn't list or give a page;
 	// missing or false while it's shown.
 	Hidden bool `json:"hidden,omitempty"`
@@ -209,12 +197,6 @@ type Group struct {
 	// PhotoOrder is the IDs of an album's photos in the order the portfolio
 	// shows them, set on its page; empty for the default order.
 	PhotoOrder []int `json:"photoOrder,omitempty"`
-	// Covers is the IDs of up to 5 photos that stand for an album on the
-	// portfolio's Albums page; empty for its first 5 photos.
-	Covers []int `json:"covers,omitempty"`
-	// Layout is an album's rows of photos with Markdown text above and below
-	// each, set on its page; empty for one photo after another.
-	Layout []AlbumRow `json:"layout,omitempty"`
 	// Hidden is true for an album the portfolio doesn't list or give a page,
 	// along with the albums inside it.
 	Hidden bool `json:"hidden,omitempty"`
@@ -517,7 +499,6 @@ func (w *workspace) readGroup(p string) Group {
 	}
 	g.SpotlightZones, g.SpotlightUpdated, g.PhotoOrder = content.SpotlightZones, content.SpotlightUpdated, content.PhotoOrder
 	g.SpotlightOrientation = content.SpotlightOrientation
-	g.Covers, g.Layout, g.Hidden = content.Covers, content.Layout, content.Hidden
-	g.Favorite, g.Photos = content.Favorite, content.Photos
+	g.Hidden, g.Favorite, g.Photos = content.Hidden, content.Favorite, content.Photos
 	return g
 }

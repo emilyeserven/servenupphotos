@@ -1,6 +1,6 @@
 import { Maximize2, Plus } from "lucide-react";
 import { useState } from "react";
-import { MarkdownField } from "@servenup/client-pipeline/src/components/album-layout/markdown-field";
+import { MarkdownField } from "@servenup/client-pipeline/src/components/markdown-field";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import {
   Dialog,

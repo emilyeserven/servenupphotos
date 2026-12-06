@@ -10,6 +10,7 @@
 //
 // The answers live in scripts/fixtures: one file per backend area (routes_<area>.go), plus
 // shared.mjs for the portfolio data and pull request they are built from. This file merges them.
+import { albumLayoutsFixtures } from "./fixtures/album-layouts.mjs";
 import { bioFixtures } from "./fixtures/bio.mjs";
 import { booksFixtures } from "./fixtures/books.mjs";
 import { bucketFixtures } from "./fixtures/bucket.mjs";
@@ -60,6 +61,7 @@ function merge(areas) {
 /** The default answers: everything set up, and one photo data pull request open. */
 export function defaultFixtures() {
   return merge([
+    albumLayoutsFixtures(),
     bioFixtures(),
     booksFixtures(),
     bucketFixtures(),

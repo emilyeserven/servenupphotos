@@ -7,6 +7,7 @@
   { "folder": "captions", "all": "CAPTIONS.json" },
   { "folder": "plugins", "all": "PLUGINS.json" },
   { "folder": "grid-views", "all": "GRIDVIEWS.json" },
+  { "folder": "album-layouts", "all": "ALBUMLAYOUTS.json", "plugin": "album-layouts" },
   { "folder": "bio", "all": "ALLBIO.json", "plugin": "bio" },
   { "folder": "books", "all": "BOOKS.json", "plugin": "books" },
   { "folder": "books-layouts", "all": "BOOKSLAYOUTS.json", "plugin": "books" },

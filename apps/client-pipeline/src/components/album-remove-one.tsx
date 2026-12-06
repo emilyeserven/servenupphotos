@@ -40,7 +40,7 @@ interface AlbumRemoveOneProps {
 
 /**
  * A button on a photo's tile on the album's page that takes that one photo out of the album, and
- * out of its photo order, covers and layout, as a change waiting for Commit. A photo only in a
+ * out of its photo order, as a change waiting for Commit. A photo only in a
  * sub-album, or without an ID, gets none.
  */
 function AlbumRemoveOne({ album, photo, remove }: AlbumRemoveOneProps) {

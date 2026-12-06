@@ -93,6 +93,22 @@ func checkPhotoOrder(photoIDs []int) *PublishError {
 	return checkPhotoIDs(photoIDs, "the order")
 }
 
+// checkPhotoIDs fails when an ID in ids isn't a photo ID, a whole number from
+// 1, or is listed twice in where, such as "the order".
+func checkPhotoIDs(ids []int, where string) *PublishError {
+	seen := map[int]bool{}
+	for _, id := range ids {
+		if id < 1 {
+			return publishErr(http.StatusBadRequest, "%d in %s isn't a photo ID.", id, where)
+		}
+		if seen[id] {
+			return publishErr(http.StatusBadRequest, "Photo %d is in %s twice.", id, where)
+		}
+		seen[id] = true
+	}
+	return nil
+}
+
 // The ways a spot can order the photos of its album: Screen puts portrait
 // photos first on a phone held upright and landscape photos first elsewhere,
 // and None keeps the album's order everywhere. A spot that names neither

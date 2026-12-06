@@ -63,7 +63,7 @@ function DeleteConsequences({ album, albums, photoCount }: AlbumDeleteCardProps)
       <li>{photosText(photoCount)}</li>
       <SubAlbumsLine album={album} albums={albums} />
       <SpotlightLine zones={album.spotlightZones ?? []} />
-      <li>Its photo order, covers and layout are deleted with it.</li>
+      <li>Its photo order is deleted with it.</li>
     </ul>
   );
 }
