@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useRef } from "react";
-import { StickyTableHeader } from "#components/sticky-table-header";
+import { StickyTableHeader } from "#components/StickyTableHeader";
 
 /** A tall table in a scroller, whose header row stays at the top as it scrolls. */
 function StickyDemo() {

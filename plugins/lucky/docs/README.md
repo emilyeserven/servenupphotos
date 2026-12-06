@@ -14,8 +14,8 @@ Its **Show filters** panel is the Grid's: the filters in [Portfolio Filters](../
 
 The dropdown offers whole rows, 1, 2, 3 (the default), 4, 6 or 8, kept as `?rows=` (left out for 3), and labels each with the number of photos it holds, such as "15 photos (3 rows)", so the last row is never half empty (`-hooks/use-lucky-draw.ts`).
 
-- **Square** tiles (the default): a row holds as many tiles as the Grid's Square columns at the window's width and size (see [Portfolio Grid](../../../docs/portfolio-grid.md#square)), so 3 rows of Medium tiles are 15 photos on a laptop and 6 on a phone. Resizing the window changes the counts.
-- **Natural** tiles (`?view=natural`): each photo at its own aspect ratio, laid out in justified rows the way the Grid's are (see [Portfolio Grid](../../../docs/portfolio-grid.md#natural)), and the first rows are shown. Rows hold different numbers of photos, so the dropdown's counts are worked out from the layout.
+- **Square** tiles (the default): a row holds as many tiles as the Grid's Square columns at the window's width and size (see [Portfolio Grid](../../grid/docs/grid.md#square)), so 3 rows of Medium tiles are 15 photos on a laptop and 6 on a phone. Resizing the window changes the counts.
+- **Natural** tiles (`?view=natural`): each photo at its own aspect ratio, laid out in justified rows the way the Grid's are (see [Portfolio Grid](../../grid/docs/grid.md#natural)), and the first rows are shown. Rows hold different numbers of photos, so the dropdown's counts are worked out from the layout.
 
 **Display Options**' **Size** and **Show info** work as they do on the Grid, and change how many photos fit in a row.
 

@@ -17,25 +17,29 @@ import {
 } from "@tanstack/react-table";
 import { ArrowDown, ArrowUp, ArrowUpDown, Columns3 } from "lucide-react";
 import { type ReactNode, useRef } from "react";
-import { PhotoLightbox } from "#components/photo-lightbox";
-import { PhotoLocation } from "#components/photo-location";
-import { PhotoThumbnailButton } from "#components/photo-thumbnail";
-import { StickyTableHeader } from "#components/sticky-table-header";
-import { TableViewMenu } from "#components/table-view-menu";
-import { type CommonSize, sizeParam, TABLE_THUMBNAILS } from "#utils/grid-size";
-import {
-  DEFAULT_LOCATION_DETAIL,
-  LOCATION_DETAILS,
-  type LocationDetail,
-  locationText,
-  parseLocationDetail,
-} from "#utils/location-detail";
+import { StickyTableHeader } from "#components/StickyTableHeader";
+import { TableViewMenu } from "#components/TableViewMenu";
 import {
   HIDEABLE,
   type HideableColumn,
   type SortColumn,
   type TableSearch,
 } from "#utils/table-search";
+import { PhotoLightbox } from "@servenup/portfolio/src/components/photo-lightbox";
+import { PhotoLocation } from "@servenup/portfolio/src/components/photo-location";
+import { PhotoThumbnailButton } from "@servenup/portfolio/src/components/photo-thumbnail";
+import {
+  type CommonSize,
+  sizeParam,
+  TABLE_THUMBNAILS,
+} from "@servenup/portfolio/src/utils/grid-size";
+import {
+  DEFAULT_LOCATION_DETAIL,
+  LOCATION_DETAILS,
+  type LocationDetail,
+  locationText,
+  parseLocationDetail,
+} from "@servenup/portfolio/src/utils/location-detail";
 import { Button } from "@servenup/shared/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@servenup/shared/components/ui/popover";
 import { exposureSeconds } from "@servenup/shared/utils/camera-filters";

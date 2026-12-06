@@ -1,18 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Grid3x3, Table } from "lucide-react";
-import { ColorOrderControls } from "#components/color-order-controls";
-import { DistanceBandTiles } from "#components/distance-band-tiles";
-import { DistanceFromControl } from "#components/distance-from-control";
-import { GridSortControl } from "#components/grid-sort-control";
-import { GridViewOptions } from "#components/grid-view-options";
-import { PhotoLightbox } from "#components/photo-lightbox";
-import { PhotoTable } from "#components/photo-table";
-import { GridTiles, type ImagePhoto, type TileMode } from "#components/photo-tiles";
-import { SiteHomeLink } from "#components/site-home-link";
-import { ViewPlaceholder } from "#components/view-placeholder";
-import { TILE_SHAPES, ViewSwitcher } from "#components/view-switcher";
-import { DEFAULT_NEAR, nearPoint, parseNear, photoDistanceText } from "#utils/distance-sort";
-import { type GridSize, naturalSize, parseGridSize, squareSize, tableSize } from "#utils/grid-size";
+import { DistanceBandTiles } from "#components/DistanceBandTiles";
+import { DistanceFromControl } from "#components/DistanceFromControl";
+import { GridSortControl } from "#components/GridSortControl";
+import { PhotoTable } from "#components/PhotoTable";
 import {
   defaultOrder,
   type GridColorSpec,
@@ -20,11 +11,40 @@ import {
   parseDateOrder,
   sortGrid,
 } from "#utils/grid-sort";
+import { gridView } from "#utils/grid-view";
 import { GRID_VIEWS_ON } from "#utils/grid-view-switches";
 import { type GridViewMode, gridViewFor, type SomeViews, switchedOnViews } from "#utils/grid-views";
-import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "#utils/shown-photo";
 import { parseTableSearch, type TableSearch } from "#utils/table-search";
-import { useRememberViewOptions } from "#utils/view-options";
+import { ColorOrderControls } from "@servenup/portfolio/src/components/color-order-controls";
+import { GridViewOptions } from "@servenup/portfolio/src/components/grid-view-options";
+import { PhotoLightbox } from "@servenup/portfolio/src/components/photo-lightbox";
+import {
+  GridTiles,
+  type ImagePhoto,
+  type TileMode,
+} from "@servenup/portfolio/src/components/photo-tiles";
+import { SiteHomeLink } from "@servenup/portfolio/src/components/site-home-link";
+import { ViewPlaceholderCard } from "@servenup/portfolio/src/components/view-placeholder";
+import { TILE_SHAPES, ViewSwitcher } from "@servenup/portfolio/src/components/view-switcher";
+import {
+  DEFAULT_NEAR,
+  nearPoint,
+  parseNear,
+  photoDistanceText,
+} from "@servenup/portfolio/src/utils/distance-sort";
+import {
+  type GridSize,
+  naturalSize,
+  parseGridSize,
+  squareSize,
+  tableSize,
+} from "@servenup/portfolio/src/utils/grid-size";
+import {
+  parseShownPhoto,
+  type ShownPhotoSearch,
+  useShownPhoto,
+} from "@servenup/portfolio/src/utils/shown-photo";
+import { useRememberViewOptions } from "@servenup/portfolio/src/utils/view-options";
 import { CameraFilterBar } from "@servenup/shared/components/camera-filters";
 import { NoMatchingPhotos } from "@servenup/shared/components/photo-filters";
 import { photos as allPhotos } from "@servenup/shared/utils/all-photos";
@@ -204,7 +224,7 @@ function GridView() {
   const search = Route.useSearch();
   const mode = gridViewFor(VIEW_MODES, search.view);
   useRememberViewOptions("/grid", gridViewOptions(search));
-  if (newestFirst.length === 0) return <ViewPlaceholder to="/grid" />;
+  if (newestFirst.length === 0) return <ViewPlaceholderCard view={gridView} />;
   const shownPhotos = photosFor(search, mode);
 
   return (

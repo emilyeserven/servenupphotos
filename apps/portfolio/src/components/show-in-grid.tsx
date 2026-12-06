@@ -1,12 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { LayoutGrid } from "lucide-react";
+import { gridOn } from "#components/grid-link";
 
 /**
  * A Numbers group's Show in Grid button, opening the Grid with every value chosen on its cards as
- * filters; nothing while none is chosen.
+ * filters; nothing while none is chosen, or while the Grid plugin is off.
  */
 export function ShowInGrid({ filter }: { filter: Record<string, unknown> | undefined }) {
-  if (!filter || Object.keys(filter).length === 0) return undefined;
+  if (!gridOn || !filter || Object.keys(filter).length === 0) return undefined;
   return (
     <Link
       to="/grid"

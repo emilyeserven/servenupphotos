@@ -17,8 +17,14 @@ import {
   tagSections,
 } from "#routes/tags/-utils/tag-list";
 import { searchTagEntries, searchTags } from "#routes/tags/-utils/tag-search";
+import { gridOn } from "@servenup/portfolio/src/components/grid-link";
 import { SiteHomeLink } from "@servenup/portfolio/src/components/site-home-link";
 import { useRememberViewOptions } from "@servenup/portfolio/src/utils/view-options";
+
+/** The line under the title, which points to the Grid only while the Grid plugin is on. */
+const INTRO = gridOn
+  ? "What's in the photos. Open a tag to see its photos on the Grid."
+  : "What's in the photos.";
 
 export const Route = createFileRoute("/tags/")({
   validateSearch: parseTagsSearch,
@@ -63,9 +69,7 @@ function TagsView() {
             <Tags className="size-8 text-muted-foreground" aria-hidden />
             Tags
           </h1>
-          <p className="mt-2 text-muted-foreground">
-            What's in the photos. Open a tag to see its photos on the Grid.
-          </p>
+          <p className="mt-2 text-muted-foreground">{INTRO}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <TagSearchBox value={query} onChange={setQuery} />

@@ -144,6 +144,18 @@ const GRAPH = {
   requires: [],
 };
 
+/** The Grid plugin (the portfolio's Grid), switched on, as GET /api/plugins lists it. */
+const GRID = {
+  id: "grid",
+  name: "Grid",
+  icon: "grid-3x3",
+  description:
+    "Adds the portfolio's Grid, which shows every photo as tiles or as a sortable table of their details, with filters and sorts.",
+  enabled: true,
+  switchedOn: true,
+  requires: [],
+};
+
 /** The Hermes plugin, switched on, as GET /api/plugins lists it. */
 const HERMES = {
   id: "hermes",
@@ -418,6 +430,7 @@ export function pluginsFixtures() {
         GEAR_PHOTOS,
         GENRES,
         GRAPH,
+        GRID,
         HERMES,
         INSTAGRAM,
         LENSES,
@@ -451,6 +464,7 @@ export function pluginsFixtures() {
     "PUT /api/plugins/compare": ({ body }) => switched(COMPARE, body),
     "PUT /api/plugins/face-pixelation": ({ body }) => switched(FACE_PIXELATION, body),
     "PUT /api/plugins/graph": ({ body }) => switched(GRAPH, body),
+    "PUT /api/plugins/grid": ({ body }) => switched(GRID, body),
     "PUT /api/plugins/hermes": ({ body }) => switched(HERMES, body),
     "PUT /api/plugins/instagram": ({ body }) => switched(INSTAGRAM, body),
     "PUT /api/plugins/post-to-instagram": ({ body }) => switched(POST_TO_INSTAGRAM, body),

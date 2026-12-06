@@ -1,6 +1,6 @@
 # Portfolio Tags
 
-The portfolio's Tags page (`/tags`, part of the [Tags plugin](README.md), `plugins/tags/portfolio/src/routes/tags/`) lists every tag that has photos, each as a card with its 3 newest photos as square thumbnails, its name followed by how many photos it has (`torii · 3 photos`), and its description when one is written. Clicking a card opens the [Grid](../../../docs/portfolio-grid.md) filtered to that tag (`/grid?tag=shotengai`), which uses the same [Tag filter](../../../docs/portfolio-filters/groups.md) as the Timeline and Map. It's in the site menu after the other lesser views, with the plugins' pages; like Albums, the homepage doesn't link to it. With the plugin off, the build leaves it out and the menu doesn't list it.
+The portfolio's Tags page (`/tags`, part of the [Tags plugin](README.md), `plugins/tags/portfolio/src/routes/tags/`) lists every tag that has photos, each as a card with its 3 newest photos as square thumbnails, its name followed by how many photos it has (`torii · 3 photos`), and its description when one is written. Clicking a card opens the [Grid](../../grid/docs/grid.md) filtered to that tag (`/grid?tag=shotengai`), which uses the same [Tag filter](../../../docs/portfolio-filters/groups.md) as the Timeline and Map. It's in the site menu after the other lesser views, with the plugins' pages; like Albums, the homepage doesn't link to it. With the plugin off, the build leaves it out and the menu doesn't list it.
 
 ## Spotlight Tags
 

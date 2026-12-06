@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { ViewChoice } from "#components/view-switcher";
 import {
   type GridViewMode,
   gridViewFor,
@@ -8,6 +7,7 @@ import {
   type SomeViews,
   switchedOnViews,
 } from "#utils/grid-views";
+import type { ViewChoice } from "@servenup/portfolio/src/components/view-switcher";
 
 const Icon = (() => null) as unknown as ViewChoice<GridViewMode>["Icon"];
 const view = (mode: GridViewMode): ViewChoice<GridViewMode> => ({

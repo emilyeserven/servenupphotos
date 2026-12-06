@@ -14,24 +14,19 @@ import { cn } from "@servenup/shared/utils/utils";
 /**
  * What a view link carries: the filters from the page it's on, and the view's own settings as it
  * was last left, such as the Grid's Table view. The camera filters go too, kept by the views that
- * have them (Table, Grid and Graph). A plugin's page, such as the Map, opens with no filters, so it
- * doesn't keep ones set before, unless it has the portfolio's filters, as the Timeline plugin's
- * does. The text search goes only between the views with a search box, the Grid and the Timeline.
+ * have them (Table, Grid and Graph). A view without the portfolio's filters, such as the Map,
+ * opens with none, so it doesn't keep ones set before; one that has them (`carriesFilters`), such
+ * as the Grid or the Timeline, gets them. The text search goes only between the views with a search
+ * box (`searchBox`), the Grid and the Timeline.
  */
 function carriedSearch(view: MenuView, prev: Record<string, unknown>) {
-  if ("plugin" in view && !view.carriesFilters) return {};
+  if (!view.carriesFilters) return {};
   return {
     ...rememberedViewOptions(view.to),
     ...parseFilters(prev),
     ...parseCameraFilters(prev),
-    ...carriedTextSearch(view, prev),
+    ...(view.searchBox ? parseTextSearch(prev) : {}),
   };
-}
-
-/** The text search, when the link goes to a view with a search box. */
-function carriedTextSearch(view: MenuView, prev: Record<string, unknown>) {
-  const searchBox = "plugin" in view ? view.searchBox : view.to === "/grid";
-  return searchBox ? parseTextSearch(prev) : {};
 }
 
 export function SiteMenu() {
@@ -100,7 +95,7 @@ export function SiteMenu() {
 
 /** How each link in the site menu looks: the views' and Settings'. */
 const LINK_CLASSES =
-  "flex items-center rounded-md font-medium text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-disabled:pointer-events-none aria-disabled:opacity-40";
+  "flex items-center rounded-md font-medium text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50";
 
 /** What a site menu link gets on its own page: highlighted, and marked as the current page. */
 const ACTIVE_PROPS = {
@@ -121,7 +116,6 @@ function ViewLink({ view, onClick, className, children }: ViewLinkProps) {
     <Link
       to={view.to}
       search={(prev: Record<string, unknown>) => carriedSearch(view, prev)}
-      disabled={!view.enabled}
       onClick={onClick}
       className={cn(LINK_CLASSES, className)}
       activeProps={ACTIVE_PROPS}

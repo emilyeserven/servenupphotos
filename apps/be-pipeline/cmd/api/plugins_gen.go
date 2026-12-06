@@ -16,6 +16,7 @@ import (
 	_ "github.com/emilyeserven/servenupphotos/plugins/gear-photos/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/genres/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/graph/be-pipeline"
+	_ "github.com/emilyeserven/servenupphotos/plugins/grid/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/hermes/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/instagram/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/lenses/be-pipeline"
