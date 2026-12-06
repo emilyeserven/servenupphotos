@@ -33,7 +33,7 @@ func TestCombined(t *testing.T) {
 	if a := base.Albums; !a.Found || a.Error != "The file isn't a JSON array." || a.Data != nil {
 		t.Errorf("Base.Albums = %+v, want a JSON array error", a)
 	}
-	if tags := base.Tags; tags.Found || tags.FileURL != "" || tags.Path != root+"tags/ALLTAGS.json" {
+	if tags := base.PluginKinds["tags"]; tags.Found || tags.FileURL != "" || tags.Path != root+"tags/ALLTAGS.json" {
 		t.Errorf("Base.Tags = %+v, want not found", tags)
 	}
 
@@ -44,7 +44,7 @@ func TestCombined(t *testing.T) {
 		p.FileURL != "https://github.com/owner/repo/blob/"+prBranch+"/"+root+"photos/ALLPHOTOS.json" {
 		t.Errorf("Head.Photos = %+v, want two photos linked on the branch", p)
 	}
-	if tags := got.Head.Tags; !tags.Found || tags.Count != 0 || string(tags.Data) != `[]` {
+	if tags := got.Head.PluginKinds["tags"]; !tags.Found || tags.Count != 0 || string(tags.Data) != `[]` {
 		t.Errorf("Head.Tags = %+v, want an empty list", tags)
 	}
 	if a := got.Head.Albums; a.Found {

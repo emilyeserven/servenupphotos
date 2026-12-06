@@ -96,13 +96,12 @@ type InFlightResult struct {
 	Folder      string               `json:"folder"`
 	PullRequest *InFlightPullRequest `json:"pullRequest"`
 	Files       []InFlightFile       `json:"files"`
-	// Albums, Tags, Places, Localizations, Lenses
-	// Captions and Timeline are the album, tag, place,
+	// Albums, Places, Localizations, Lenses
+	// Captions and Timeline are the album, place,
 	// localization, custom lens, caption
 	// template and Trip files in the pull request. Each kind in
 	// groupKinds has one field here, named by its JSON name (see addGroups).
 	Albums        InFlightGroups `json:"albums"`
-	Tags          InFlightGroups `json:"tags"`
 	Places        InFlightGroups `json:"places"`
 	Localizations InFlightGroups `json:"localizations"`
 	Lenses        InFlightGroups `json:"lenses"`

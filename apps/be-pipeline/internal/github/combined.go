@@ -11,7 +11,6 @@ import (
 type CombinedFiles struct {
 	Photos InFlightAllPhotos `json:"photos"`
 	Albums InFlightAllPhotos `json:"albums"`
-	Tags   InFlightAllPhotos `json:"tags"`
 	// Places and Localizations are PLACES.json and LOCALIZATIONS.json.
 	Places        InFlightAllPhotos `json:"places"`
 	Localizations InFlightAllPhotos `json:"localizations"`

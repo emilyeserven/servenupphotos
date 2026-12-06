@@ -160,7 +160,7 @@ func TestCreateGroupRoute(t *testing.T) {
 	}{
 		{"/organize/folders", `{"id":"a","name":"A"}`, http.StatusNotFound, "tags or genres"},
 		{"/organize/albums", `{"id":"a","name":"A","extra":1}`, http.StatusBadRequest, "Couldn't read the album sent"},
-		{"/organize/tags", `{"id":"a","name":"a"}`, http.StatusBadRequest, "Settings first"},
+		{"/organize/albums", `{"id":"a","name":"A"}`, http.StatusBadRequest, "Settings first"},
 	}
 	for _, tt := range tests {
 		req := httptest.NewRequestWithContext(t.Context(), http.MethodPost, tt.path, strings.NewReader(tt.body))

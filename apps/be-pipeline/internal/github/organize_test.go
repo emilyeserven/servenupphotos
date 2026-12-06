@@ -285,7 +285,7 @@ func TestInFlightAlbumsAndTags(t *testing.T) {
 	if albums.Folder != dir+"albums" || len(albums.Files) != 1 || albums.Files[0].FileURL != "https://github.com/owner/repo/blob/"+prBranch+"/"+dir+"albums/seoul.json" {
 		t.Fatalf("Albums = %+v, want seoul.json", albums)
 	}
-	tags := got.Tags
+	tags := got.PluginKinds["tags"]
 	if len(tags.Files) != 1 || tags.Files[0].Path != dir+"tags/macro.json" {
 		t.Errorf("Tags.Files = %+v, want macro.json", tags.Files)
 	}

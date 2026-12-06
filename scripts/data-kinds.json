@@ -1,7 +1,6 @@
 [
   { "folder": "photos", "all": "ALLPHOTOS.json" },
   { "folder": "albums", "all": "ALLALBUMS.json" },
-  { "folder": "tags", "all": "ALLTAGS.json" },
   { "folder": "places", "all": "PLACES.json" },
   { "folder": "localizations", "all": "LOCALIZATIONS.json" },
   { "folder": "lenses", "all": "LENSES.json" },
@@ -33,5 +32,6 @@
   { "folder": "photo-sets", "all": "PHOTOSETS.json", "plugin": "photo-sets" },
   { "folder": "raw-vs-edited", "all": "RAWVSEDITED.json", "plugin": "raw-vs-edited" },
   { "folder": "related-photos", "all": "RELATEDPHOTOS.json", "plugin": "related-photos" },
-  { "folder": "smart-albums", "all": "SMARTALBUMS.json", "plugin": "smart-albums" }
+  { "folder": "smart-albums", "all": "SMARTALBUMS.json", "plugin": "smart-albums" },
+  { "folder": "tags", "all": "ALLTAGS.json", "plugin": "tags" }
 ]
