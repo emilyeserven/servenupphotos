@@ -23,4 +23,5 @@ use (
 	./plugins/raw-vs-edited/be-pipeline
 	./plugins/related-photos/be-pipeline
 	./plugins/stats/be-pipeline
+	./plugins/tags/be-pipeline
 )

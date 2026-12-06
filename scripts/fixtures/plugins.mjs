@@ -198,6 +198,17 @@ const STATS = {
   requires: [],
 };
 
+/** The Tags plugin, switched on, as GET /api/plugins lists it. */
+const TAGS = {
+  id: "tags",
+  name: "Tags",
+  description:
+    "The Tags pages, Small Tags and the LLM tag tools in the pipeline, and the Tags page on the portfolio.",
+  enabled: true,
+  switchedOn: true,
+  requires: [],
+};
+
 /** The Lightroom Albums plugin, switched on, as GET /api/plugins lists it. */
 const LIGHTROOM_ALBUMS = {
   id: "lightroom-albums",
@@ -239,6 +250,7 @@ export function pluginsFixtures() {
         RAW_VS_EDITED,
         RELATED_PHOTOS,
         STATS,
+        TAGS,
       ],
     },
     "PUT /api/plugins/analytics": ({ body }) => switched(ANALYTICS, body),
@@ -260,5 +272,6 @@ export function pluginsFixtures() {
     "PUT /api/plugins/raw-vs-edited": ({ body }) => switched(RAW_VS_EDITED, body),
     "PUT /api/plugins/related-photos": ({ body }) => switched(RELATED_PHOTOS, body),
     "PUT /api/plugins/stats": ({ body }) => switched(STATS, body),
+    "PUT /api/plugins/tags": ({ body }) => switched(TAGS, body),
   };
 }
