@@ -61,7 +61,7 @@ const PROBLEMS: Record<PhotoProblem, { label: string; fix: (first: string) => Re
     label: "Photos without a place",
     fix: () => (
       <FixLink>
-        <Link to="/bulk-places">Bulk Places</Link>
+        <Link to="/places/bulk-places">Bulk Places</Link>
       </FixLink>
     ),
   },

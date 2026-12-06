@@ -1,6 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { LocalizationsPage } from "#components/localizations-page";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+/** The old Localizations address, `/localizations`, opens the Places plugin's Localizations page. */
 export const Route = createFileRoute("/localizations")({
-  component: LocalizationsPage,
+  beforeLoad: () => {
+    throw redirect({ to: "/places/localizations", replace: true });
+  },
 });

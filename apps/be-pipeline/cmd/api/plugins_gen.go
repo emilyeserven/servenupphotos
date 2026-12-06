@@ -21,6 +21,7 @@ import (
 	_ "github.com/emilyeserven/servenupphotos/plugins/maps/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/metadata-groups/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/photo-sets/be-pipeline"
+	_ "github.com/emilyeserven/servenupphotos/plugins/places/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/post-to-instagram/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/printing/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/quality-check/be-pipeline"

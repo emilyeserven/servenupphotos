@@ -86,8 +86,9 @@ export const updateDataSections: readonly UpdateDataSection[] = [
  * bookmark still opens them.
  */
 export const movedSections: Readonly<Record<string, string>> = {
-  "location-names": "/location-names",
-  "bulk-places": "/bulk-places",
+  // Location Names and Bulk Places, now in the Places plugin.
+  "location-names": "/places/location-names",
+  "bulk-places": "/places/bulk-places",
   // Genre Suggestions, now in the Genres plugin.
   "genre-suggestions": "/genres/suggestions",
   "album-suggestions": "/album-suggestions",

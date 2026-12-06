@@ -1,0 +1,37 @@
+# Places plugin
+
+The Places plugin (`plugins/places/`) holds the pipeline's Places, Location Names, Bulk Places and Localizations pages, so **Settings → Plugins → Places** can switch them off. It's on by default, since it was part of the pipeline before plugins. Places, cities, states and countries, their localizations and areas are kept next to the photos, albums and tags, and the portfolio shows each photo's places and writes places, cities and countries the way its **Script display** setting on the portfolio's Settings page says (see [On the portfolio](on-the-portfolio.md)).
+
+## What's in it
+
+- **`client-pipeline`** (`@servenup/places-client-pipeline`): the **Places** entry in the sidebar's **Organize** section (`components/PlacesNavItem.tsx`, in the `sidebar.organize` slot), with **Location Names**, **Bulk Places** and **Localizations** in its submenu. Its pages are file routes in `src/routes/places/`:
+  - `/places`: the [Places](places.md) list and edit panel.
+  - `/places/location-names`: rewrites the countries, states and cities by the name that wins ([Localizations](localizations.md)).
+  - `/places/bulk-places`: [Bulk places](bulk-places.md).
+  - `/places/localizations`: the [Localizations](localizations.md) page.
+- **`be-pipeline`**: registers the plugin, with the `map-pin` icon on its Settings tile. The place and localization routes (`/api/places/…`, `/api/localizations/…`), the place files and each photo's places are still the host's.
+
+The old addresses still open the pages: `/location-names`, `/bulk-places` and `/localizations` redirect to the plugin's, as do the old Update Data links.
+
+The [Maps plugin](../../maps/docs/README.md) requires Places, so switching Places off switches the Map off too, and with it [Trips](../../trips/docs/README.md), which requires Maps.
+
+> **Frontend analogy:** like moving a group of routes into a lazily loaded feature module: the URLs and screens stay the same, but the module, its sidebar link and its code chunk are only loaded while its feature flag is on. `Requires` is a peer dependency: Maps can't load without Places.
+
+## With the plugin off
+
+The sidebar has no **Places** entry, and the plugin's pages say **Page not found**. The places themselves are untouched: the place and localization files stay, the Photo page's place fields still show and save a photo's places, and Commit still combines them.
+
+## Parts
+
+Each part of Places and Localizations has its own file here:
+
+- [Places, adding a country, state or city, and connecting words](places.md)
+- [A place's GPS position](gps-position.md)
+- [Inferred places](inferred-places.md)
+- [Areas](areas.md)
+- [A photo's places, its custom GPS position and moving the pin](a-photos-places.md)
+- [Suggest a location](suggest-a-location.md)
+- [Places listed by city or country](places-by-city.md)
+- [Place hierarchy and city](place-hierarchy.md)
+- [Localizations, other names and a city from its state](localizations.md)
+- [On the portfolio](on-the-portfolio.md)

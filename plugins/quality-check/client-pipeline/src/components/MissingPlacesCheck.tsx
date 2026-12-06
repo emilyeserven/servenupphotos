@@ -55,7 +55,7 @@ function foundText(missing: number, total: number): string {
 function BulkPlacesLink({ count: n }: { count: number }) {
   return (
     <Button variant="outline" className="self-start" asChild>
-      <Link to="/bulk-places">
+      <Link to="/places/bulk-places">
         <MapPinIcon />
         Find places for {count(n, "photo")} in Bulk Places
       </Link>

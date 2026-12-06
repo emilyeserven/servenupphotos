@@ -20,6 +20,7 @@ use (
 	./plugins/maps/be-pipeline
 	./plugins/metadata-groups/be-pipeline
 	./plugins/photo-sets/be-pipeline
+	./plugins/places/be-pipeline
 	./plugins/lightroom-albums/be-pipeline
 	./plugins/post-to-instagram/be-pipeline
 	./plugins/printing/be-pipeline

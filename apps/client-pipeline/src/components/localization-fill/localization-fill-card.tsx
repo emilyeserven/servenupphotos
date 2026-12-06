@@ -39,7 +39,7 @@ export function LocalizationFillCard() {
           a chat with an LLM, paste its JSON answer back, and check each name before it&apos;s
           saved, waiting for Commit. Fields already saved are kept. Each one can be changed later on
           the{" "}
-          <Link to="/localizations" className="text-foreground underline underline-offset-4">
+          <Link to="/places/localizations" className="text-foreground underline underline-offset-4">
             Localizations
           </Link>{" "}
           page.
