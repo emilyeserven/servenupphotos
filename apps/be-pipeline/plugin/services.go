@@ -2,6 +2,7 @@ package plugin
 
 import (
 	"context"
+	"image"
 	"net/http"
 )
 
@@ -43,6 +44,15 @@ type Photos interface {
 	// <folder>/<hash>-<name>.jpg. A failure's message says what went wrong,
 	// in words for the page.
 	CutOriginal(ctx context.Context, key, folder, name string, quality int, cut func(width, height int) Cut) (Image, error)
+	// Original reads the original JPEG at key from R2, turned upright from
+	// its EXIF orientation. A failure is a *Failure saying what went wrong,
+	// such as a photo that isn't in the bucket or isn't a JPEG.
+	Original(ctx context.Context, key string) (image.Image, error)
+	// SavedFaces are the areas pixelated on every version of the original
+	// at key, as saved with its Square Thumbnail in R2: none when its
+	// versions aren't pixelated. A failure is a *Failure saying what went
+	// wrong.
+	SavedFaces(ctx context.Context, key string) (Faces, error)
 }
 
 // Repo is the GitHub repository from Settings, as GitHub.Repo answers it.

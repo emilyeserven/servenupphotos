@@ -10,7 +10,7 @@
 | Color theme       | Light, Dark, System                   | System  | `servenup-theme`           |
 | Lower Tier photos | **Show Lower Tier photos** (checkbox) | off     | `servenup-show-lower-tier` |
 
-- **Script display** picks how place, city and country names are written. See [Places and localizations](../plugins/places/docs/on-the-portfolio.md).
+- **Script display** picks how place, city and country names are written. It's the [Localizations plugin](../plugins/localizations/docs/on-the-portfolio.md)'s, so it's only there while that plugin is on.
 - **Color theme** picks light or dark colors, or follows the device with System.
 - **Show Lower Tier photos** brings back the photos marked Lower Tier in the pipeline. A Lower Tier photo keeps `"lowerTier": true` in its photo JSON and in `ALLPHOTOS.json`; `photos.ts` reads it as the photo's `lowerTier`, and `photos`, which every view reads, leaves those photos out unless this is on (`shownTiers` in `utils/lower-tier.ts`). Since every view reads the photos once as the page loads, changing it reloads the page. The build steps that run in Node (the map's place pages and link previews) can't read the setting, so they leave Lower Tier photos out. A link to a Lower Tier photo opens on the Grid without it while the setting is off.
 

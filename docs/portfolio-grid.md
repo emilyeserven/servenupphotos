@@ -1,6 +1,6 @@
 # Portfolio Grid
 
-The portfolio's Grid (`/grid`, `routes/grid.tsx`) shows every photo with resized versions in R2, newest first, in one of three views picked at the top right (`?view=`): **Square** tiles (the default), **Natural** tiles, or a **Table**. Its **Show filters** panel has the filters in [Portfolio Filters](portfolio-filters.md), including the camera filters, and a **Visuals** button for colors and orientation (see [Portfolio Color](portfolio-color.md#on-the-grid-page)); they apply to every view. Clicking a photo opens the [photo viewer](photo-viewer.md).
+The portfolio's Grid (`/grid`, `routes/grid.tsx`) shows every photo with resized versions in R2, newest first, in one of three views picked at the top right (`?view=`): **Square** tiles (the default), **Natural** tiles, or a **Table**. Any of them can be switched off for the whole site (see [Switching views off](#switching-views-off)). Its **Show filters** panel has the filters in [Portfolio Filters](portfolio-filters.md), including the camera filters, and a **Visuals** button for colors and orientation (see [Portfolio Color](portfolio-color.md#on-the-grid-page)); they apply to every view. Clicking a photo opens the [photo viewer](photo-viewer.md).
 
 When an album is picked for the **Grid Header** zone on the pipeline's [Site Spotlight](../plugins/site-spotlight/docs/README.md) page, its photos fade in and out across the top of the page, up to 30% of the screen's height, fading into the background, with the title and filters under them (see [Header spotlights](../plugins/site-spotlight/docs/README.md#header-spotlights)).
 
@@ -47,6 +47,14 @@ While sorting by Distance, **Display Options** also has **Group by distance** (`
 **Show distance** (`&distances=true`), next to it, puts each photo's distance from the spot over its tile's bottom left corner: meters under 1 km ("350 m"), one decimal under 10 km ("4.2 km"), and whole km after that ("1,234 km"). Photos the map can't place have none. It's off by default too.
 
 > **Frontend analogy:** like `photos.toSorted((a, b) => dist(here, a) - dist(here, b))`, where `dist` is the haversine formula, the distance between two latitude/longitude pairs on a sphere rather than a flat map.
+
+## Switching views off
+
+The pipeline's **Settings → Grid views** (`/settings/grid-views`, `components/settings/grid-views-card.tsx`) has a checkbox for each view, all ticked by default. Unticking one saves `grid-views/<view>.json` with `"enabled": false` as a [change waiting for Commit](pending-changes.md) (`PUT /api/grid-views/{view}`, read back with `GET /api/grid-views`; `internal/github/gridviews.go`), and Commit combines the switches into `grid-views/GRIDVIEWS.json`. A view with no file is on.
+
+The portfolio reads `GRIDVIEWS.json` (or `GRIDVIEWS.local.json` from `pnpm photos:local`) in `utils/grid-view-switches.ts`. Once the change is committed and deployed, a view that's off has no button at the top right, and a link or remembered setting that asks for it (`?view=table`) opens the first view still on instead. The first view on is the default and is left out of the URL, so with Square off, Natural is what `/grid` opens and `?view=natural` links still work. With only one view on, the view buttons are hidden. With every view off, the Grid still shows Square tiles with no buttons, since it needs some way to show its photos (`switchedOnViews` in `utils/grid-views.ts`). The Lucky page's own Square and Natural buttons aren't affected.
+
+> **Frontend analogy:** it works like a feature flag that ships with the build: the pipeline writes a small JSON file of flags, and the portfolio imports it and filters its list of view buttons, so a change reaches visitors on the next deploy rather than through a request.
 
 ## Square
 

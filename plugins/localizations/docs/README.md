@@ -7,6 +7,7 @@ The Localizations plugin (`plugins/localizations/`) holds the pipeline's Localiz
 - **`client-pipeline`** (`@servenup/localizations-client-pipeline`):
   - **Localizations** in the sidebar's **Organize** section (`components/LocalizationsNavItem.tsx`, in the `sidebar.organize` slot), opening `/localizations`, the [Localizations](localizations.md) page (`src/routes/localizations/`).
   - **Update Data → Localizations** (`/update-data/localizations`), through the manifest's `updateDataSections`, so it's listed after the pipeline's own Update Data subpages: [Update Data → Localizations](update-data.md) (`components/LocalizationFillCard.tsx`, `utils/localization-prompt.ts`, `utils/localization-answer.ts`).
+- **`portfolio`** (`@servenup/localizations-portfolio`): the Settings page's **Script display** ([Script display on the portfolio](on-the-portfolio.md)), in the `settings.script-display` slot, and `scriptDisplay: true` on its manifest, which lets the portfolio write names other than in English.
 - **`be-pipeline`**: registers the plugin, with the `languages` icon on its Settings tile, and `Requires` Places.
 
 The page was under Places (`/places/localizations`) before, and before that at `/localizations`; the Places address redirects here.
@@ -15,13 +16,14 @@ The page was under Places (`/places/localizations`) before, and before that at `
 
 ## What stays in the pipeline and Places
 
-A localization file (`localizations/<id>.json`, combined into `localizations/LOCALIZATIONS.json`) also keeps a country's, state's or city's [other names and where it is](../../places/docs/other-names.md), which Places and reading a new photo's EXIF rely on. So the files, their save route (`PUT /api/localizations/<id>`), the row and field components the Places panels, the Photo page and Trips share (`components/localization-row.tsx`, `localization-fields.tsx`, `localization-drafts.ts`) are still the host's. The portfolio's **Script display** is too, for now.
+A localization file (`localizations/<id>.json`, combined into `localizations/LOCALIZATIONS.json`) also keeps a country's, state's or city's [other names and where it is](../../places/docs/other-names.md), which Places and reading a new photo's EXIF rely on. So the files, their save route (`PUT /api/localizations/<id>`), the row and field components the Places panels, the Photo page and Trips share (`components/localization-row.tsx`, `localization-fields.tsx`, `localization-drafts.ts`) are still the host's.
 
 ## With the plugin off
 
-The sidebar has no **Localizations** entry, `/localizations` says **Page not found**, and Update Data has no Localizations subpage. The localization files are untouched, Commit still combines them, and the portfolio still writes names the way they're saved.
+The sidebar has no **Localizations** entry, `/localizations` says **Page not found**, and Update Data has no Localizations subpage. The localization files are untouched, Commit still combines them, and the portfolio's Settings page has no Script display, so every name there shows in English.
 
 ## Parts
 
 - [The Localizations page and relation words](localizations.md)
 - [Update Data → Localizations](update-data.md)
+- [Script display on the portfolio](on-the-portfolio.md)

@@ -18,10 +18,12 @@ import {
   photoFile,
 } from "@servenup/client-pipeline/src/components/edit-in-flight/photo-json";
 import { newSize } from "@servenup/client-pipeline/src/components/edit-in-flight/replace-image";
-import type { PixelateSave } from "@servenup/client-pipeline/src/components/face-pixelation/use-pixelate-save";
 import { exifMutation, type SanitizedExif } from "@servenup/client-pipeline/src/queries/exif";
 import { renamePhoto, uploadMutation } from "@servenup/client-pipeline/src/queries/upload";
-import { regenerateVersionsMutation } from "@servenup/client-pipeline/src/queries/versions";
+import {
+  type PixelateSave,
+  regenerateVersionsMutation,
+} from "@servenup/client-pipeline/src/queries/versions";
 import { useCombinedData } from "@servenup/client-pipeline/src/stores/combined-data";
 import type { FaceBox } from "@servenup/client-pipeline/src/utils/face-boxes";
 
