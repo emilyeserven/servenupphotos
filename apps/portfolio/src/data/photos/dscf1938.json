@@ -50,7 +50,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["storefronts", "string-lights", "stairs", "ironwork", "night"],
-  "genres": ["street", "architecture"],
   "places": [
     {
       "relation": "in",

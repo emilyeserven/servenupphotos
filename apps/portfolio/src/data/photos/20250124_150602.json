@@ -48,7 +48,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["desert", "sand", "clouds", "rock-formations", "tourists"],
-  "genres": ["landscape"],
   "places": [
     {
       "relation": "in",

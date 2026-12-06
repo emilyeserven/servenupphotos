@@ -37,6 +37,7 @@ type Photo struct {
 	Sanitized exif.Sanitized `json:"sanitized"`
 	// Albums, Tags and Genres are the IDs of the albums, tags and
 	// photographic genres to save the photo in; none when they're left out.
+	// Genres are saved in the genre files (see Kind.ListsPhotos).
 	Albums []string `json:"albums,omitempty"`
 	Tags   []string `json:"tags,omitempty"`
 	Genres []string `json:"genres,omitempty"`
@@ -89,11 +90,9 @@ type photoJSON struct {
 	AddedDate *string `json:"addedDate"`
 	exif.Sanitized
 	// Albums and Tags are the IDs of the albums and tags the photo is in.
+	// Its photographic genres aren't here: each genre file lists its photos.
 	Albums []string `json:"albums"`
 	Tags   []string `json:"tags"`
-	// Genres are the IDs of the photographic genres the photo is in, such
-	// as "street".
-	Genres []string `json:"genres"`
 	// Places are where the photo was taken, by place ID, each with how the
 	// photo relates to it. The place name is kept in PlaceName too, for the
 	// portfolio.
@@ -176,7 +175,6 @@ func newPhotoJSON(file string, s exif.Sanitized) photoJSON {
 	}
 	return photoJSON{
 		Title: s.Title, Comment: s.Comment, AltText: s.AltText, Notes: s.Notes, File: file, Sanitized: s, Albums: []string{}, Tags: []string{},
-		Genres: []string{},
 		Places: []PhotoPlace{}, SpotlightZones: []string{}, SocialPosts: []SocialPost{},
 	}
 }
@@ -192,6 +190,10 @@ type PublishResult struct {
 	// Data is the JSON saved, so pages can show it before Commit rebuilds the
 	// combined lists with it.
 	Data json.RawMessage `json:"data"`
+	// Changes are the group files the save changed besides the photo's,
+	// before and after, such as the genres that now list it; left out when
+	// there are none.
+	Changes []ScanChange `json:"changes,omitempty"`
 	// Plugins is what each switched-on plugin's PhotoSaved returned for the
 	// photo, by plugin ID, such as the compare group the Compare plugin put
 	// it in with the photos it looks like; left out when none returned
@@ -266,7 +268,6 @@ func (c *Client) Publish(ctx context.Context, gh settings.GitHub, photo Photo) (
 	id := w.nextID(folder)
 	data.ID = &id
 	data.Albums, data.Tags = appendMissing(data.Albums, photo.Albums), appendMissing(data.Tags, photo.Tags)
-	data.Genres = appendMissing(data.Genres, photo.Genres)
 	data.Places = append(data.Places, photo.Places...)
 	data.NoGPS = photo.NoGPS
 	data.Colors, data.PerceptualHash = photo.Colors, photo.PerceptualHash
@@ -274,18 +275,26 @@ func (c *Client) Publish(ctx context.Context, gh settings.GitHub, photo Photo) (
 	if err != nil {
 		return PublishResult{}, publishErr(http.StatusInternalServerError, "Couldn't encode the photo data.")
 	}
-	return c.saveNewFile(w, path, w.stampAdded(append(content, '\n'), c.now()))
+	groups, perr := w.memberChanges(Genres, nil, []memberEdit{{photo: id, ids: appendMissing(nil, photo.Genres)}})
+	if perr != nil {
+		return PublishResult{}, perr
+	}
+	return c.saveNewFile(w, path, w.stampAdded(append(content, '\n'), c.now()), groups...)
 }
 
-// saveNewFile saves content as path, a new file, in the pending changes. It
-// fails when path is already on the base branch, the pull request's branch or
-// in the pending changes.
-func (c *Client) saveNewFile(w *workspace, path string, content []byte) (PublishResult, error) {
+// saveNewFile saves content as path, a new file, in the pending changes, with
+// groups, the group files the same save changes, such as the genres a new
+// photo is in. It fails when path is already on the base branch, the pull
+// request's branch or in the pending changes.
+func (c *Client) saveNewFile(w *workspace, path string, content []byte, groups ...ScanChange) (PublishResult, error) {
 	if perr := w.ensureAbsent(path); perr != nil {
 		return PublishResult{}, perr
 	}
 	files := map[string][]byte{path: content}
-	result := PublishResult{Path: path, Data: json.RawMessage(content)}
+	for _, g := range groups {
+		files[g.Path] = g.After
+	}
+	result := PublishResult{Path: path, Data: json.RawMessage(content), Changes: groups}
 	if perr := c.save(w, files); perr != nil {
 		return PublishResult{}, perr
 	}

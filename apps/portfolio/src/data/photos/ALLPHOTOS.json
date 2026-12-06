@@ -49,7 +49,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["canal", "houses", "facade", "bicycles", "fences", "windows"],
-    "genres": ["architecture", "street"],
     "places": [
       {
         "relation": "on",
@@ -318,7 +317,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["doors", "castle", "walls", "stones", "stairs", "texture"],
-    "genres": ["architecture", "abstract"],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -581,7 +579,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["mushrooms", "fungi", "moss", "forest", "hiking-trail", "roots"],
-    "genres": ["nature", "macro"],
     "places": [
       {
         "relation": "",
@@ -850,7 +847,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["mushrooms", "fungi", "moss", "plants", "forest", "hiking-trail"],
-    "genres": ["nature", "macro"],
     "places": [
       {
         "relation": "",
@@ -1118,7 +1114,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["hieroglyphs", "inscriptions", "carvings", "stones", "texture"],
-    "genres": ["abstract", "architecture"],
     "places": [
       {
         "relation": "",
@@ -1386,7 +1381,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["mosque", "arches", "columns", "windows", "pedestrians"],
-    "genres": ["architecture", "street"],
     "places": [
       {
         "relation": "",
@@ -1666,7 +1660,6 @@
       "interior",
       "glass"
     ],
-    "genres": ["architecture", "street"],
     "places": [
       {
         "relation": "",
@@ -1941,7 +1934,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos", "office-album-verticals"],
     "tags": ["mosque", "calligraphy", "lamps", "chains", "walls"],
-    "genres": ["architecture"],
     "places": [
       {
         "relation": "",
@@ -2212,7 +2204,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["mosque", "silhouettes", "doorways", "lamps", "walls", "shadows"],
-    "genres": ["architecture", "street"],
     "places": [
       {
         "relation": "",
@@ -2481,7 +2472,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["mosque", "lamps", "chains", "walls", "patterns"],
-    "genres": ["architecture", "abstract"],
     "places": [
       {
         "relation": "",
@@ -2752,7 +2742,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["mosque", "windows", "wood", "patterns", "silhouettes"],
-    "genres": ["architecture", "abstract"],
     "places": [
       {
         "relation": "",
@@ -3023,7 +3012,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["necropolis", "pyramids", "doorways", "stairs", "stones", "fences", "tourists"],
-    "genres": ["architecture"],
     "places": [
       {
         "relation": "",
@@ -3291,7 +3279,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["pyramids", "stairs", "wood", "stones", "walls", "scaffolding"],
-    "genres": ["architecture", "abstract"],
     "places": [
       {
         "relation": "",
@@ -3560,7 +3547,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["necropolis", "pyramids", "monuments", "stones", "tourists", "scale"],
-    "genres": ["architecture", "landscape"],
     "places": [
       {
         "relation": "",
@@ -3828,7 +3814,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["texture", "hieroglyphs", "ruins", "carvings", "inscriptions"],
-    "genres": ["abstract", "architecture"],
     "places": [
       {
         "relation": "",
@@ -4099,7 +4084,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["ocean", "waves", "coastline", "palm-trees", "statues", "stones"],
-    "genres": ["landscape"],
     "places": [
       {
         "relation": "",
@@ -4374,7 +4358,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["necropolis", "pyramids", "tourists", "monuments", "stones", "clouds", "crowd"],
-    "genres": ["architecture", "street"],
     "places": [
       {
         "relation": "",
@@ -4642,7 +4625,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["bicycles", "signage", "fences", "sidewalk", "windows", "walls"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "outside",
@@ -4910,7 +4892,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["doors", "carvings", "wood", "patterns"],
-    "genres": ["architecture", "abstract"],
     "places": [
       {
         "relation": "near",
@@ -5179,7 +5160,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["signage", "stickers", "cobblestones", "cars", "street-lights", "sidewalk"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "near",
@@ -5451,7 +5431,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["graffiti", "rust", "steel", "road", "sidewalk", "crosswalk"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "near",
@@ -5720,7 +5699,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["facade", "statues", "tourists", "umbrellas", "windows", "pedestrians"],
-    "genres": ["architecture", "street"],
     "places": [
       {
         "relation": "",
@@ -5991,7 +5969,6 @@
     "customLens": null,
     "albums": ["office-album"],
     "tags": ["subway", "commuters", "platform", "pedestrians", "signage"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "",
@@ -6265,7 +6242,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["plants", "monuments"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "",
@@ -6537,7 +6513,6 @@
     "customLens": null,
     "albums": ["homepage-spotlight", "office-album"],
     "tags": ["subway", "commuters", "platform", "trains", "railway", "reflections", "lamps"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "",
@@ -6823,7 +6798,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["pigeons", "birds", "fountains", "water", "park"],
-    "genres": ["wildlife", "street"],
     "places": [
       {
         "relation": "",
@@ -7095,7 +7069,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["patterns", "texture", "wood", "interior"],
-    "genres": ["abstract", "architecture"],
     "places": [
       {
         "relation": "",
@@ -7371,7 +7344,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["silhouettes", "windows", "river", "skyline", "interior", "lamps", "skyscrapers"],
-    "genres": ["architecture", "street"],
     "places": [
       {
         "relation": "",
@@ -7643,7 +7615,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["apartments", "windows", "facade", "patterns", "skyscrapers", "repetition"],
-    "genres": ["architecture", "abstract"],
     "places": [
       {
         "relation": "",
@@ -7915,7 +7886,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hiking-trail", "carvings", "wood", "moss", "forest", "texture", "trees"],
-    "genres": ["nature"],
     "places": [
       {
         "relation": "",
@@ -8187,7 +8157,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["street-art", "posters", "graffiti", "faces", "urban-decay", "walls"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "",
@@ -8462,7 +8431,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["railway", "trains", "city", "cars", "trees", "walls", "street-lights"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "",
@@ -8734,7 +8702,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["street-art", "graffiti", "hearts", "stickers", "typography", "minimalism"],
-    "genres": ["street", "abstract"],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -9001,7 +8968,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["bay-windows", "houses", "apartments", "trees", "stones", "humor"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "by",
@@ -9275,7 +9241,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["beach", "road", "cars", "apartments", "coastline", "promenade", "crosswalk", "sand"],
-    "genres": ["street", "landscape"],
     "places": [
       {
         "relation": "overlooking",
@@ -9544,7 +9509,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["volleyball", "beach", "crowd", "sand", "repetition", "patterns", "shadows", "sports"],
-    "genres": ["street", "abstract"],
     "places": [
       {
         "relation": "overlooking",
@@ -9813,7 +9777,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["tall-grass", "boardwalk", "path", "fences", "trees"],
-    "genres": ["portrait"],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -10080,7 +10043,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["fountains", "plaza", "tourists", "pedestrians", "park", "trees", "shadows"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "",
@@ -10352,7 +10314,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hieroglyphs", "carvings", "temple", "ruins", "columns", "tourists"],
-    "genres": ["architecture"],
     "places": [
       {
         "relation": "",
@@ -10621,7 +10582,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["sculpture", "plants", "texture", "stones"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "",
@@ -10902,7 +10862,6 @@
       "mountains",
       "water"
     ],
-    "genres": ["landscape", "architecture", "wildlife"],
     "places": [
       {
         "relation": "in",
@@ -11174,7 +11133,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["street-art", "murals", "faces", "bicycles", "sidewalk", "storefronts"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "",
@@ -11454,7 +11412,6 @@
       "train-station",
       "windows"
     ],
-    "genres": ["architecture", "abstract"],
     "places": [
       {
         "relation": "",
@@ -11728,7 +11685,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": ["daldongne", "alley", "rooftops", "houses", "power-lines", "stairs"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "",
@@ -11999,7 +11955,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["koi", "fish", "water", "canal"],
-    "genres": ["wildlife", "nature"],
     "places": [
       {
         "relation": "in",
@@ -12271,7 +12226,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["inscriptions", "bridges", "stones", "texture"],
-    "genres": ["abstract", "architecture"],
     "places": [
       {
         "relation": "on",
@@ -12540,7 +12494,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["cables", "bridges", "skyline", "skyscrapers", "city", "steel", "patterns"],
-    "genres": ["architecture", "street"],
     "places": [
       {
         "relation": "",
@@ -12822,7 +12775,6 @@
       "sidewalk",
       "shadows"
     ],
-    "genres": ["street"],
     "places": [
       {
         "relation": "",
@@ -13103,7 +13055,6 @@
       "cars",
       "trees"
     ],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "in",
@@ -13372,7 +13323,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["cafe", "storefronts", "night", "signage", "typography", "windows", "sidewalk"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "in front of",
@@ -13642,7 +13592,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["pavilion", "wood", "trees", "park", "benches", "shadows"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "",
@@ -13931,7 +13880,6 @@
       "pedestrians",
       "trees"
     ],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "",
@@ -14207,7 +14155,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["children", "street-performers", "tourists", "park", "arches"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "",
@@ -14497,7 +14444,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["elderly", "benches", "park", "pedestrians"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "",
@@ -14769,7 +14715,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["sculpture", "garden", "lake", "stones", "trees", "clouds", "plants"],
-    "genres": ["landscape"],
     "places": [
       {
         "relation": "",
@@ -15037,7 +14982,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["mushrooms", "fungi", "grass", "plants"],
-    "genres": ["nature", "macro"],
     "places": [
       {
         "relation": "",
@@ -15309,7 +15253,6 @@
     "customLens": null,
     "albums": ["timeline-spotlight"],
     "tags": ["gears", "clocks", "machinery", "steel"],
-    "genres": ["abstract", "architecture"],
     "places": [
       {
         "relation": "",
@@ -15586,7 +15529,6 @@
       "stairs",
       "trees"
     ],
-    "genres": ["street"],
     "places": [
       {
         "relation": "",
@@ -15855,7 +15797,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["observation-towers", "houses", "rooftops", "brick", "trees", "apartments"],
-    "genres": ["architecture", "cityscape"],
     "places": [
       {
         "relation": "below",
@@ -16133,7 +16074,6 @@
       "string-lights",
       "night"
     ],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "in",
@@ -16405,7 +16345,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["festivals", "chinatown", "traditional-clothing", "lanterns", "crowd", "signage"],
-    "genres": ["portrait", "street"],
     "places": [
       {
         "relation": "",
@@ -16677,7 +16616,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["skyline", "skyscrapers", "city", "rooftops", "clouds", "railway"],
-    "genres": ["cityscape", "architecture"],
     "places": [
       {
         "relation": "",
@@ -16949,7 +16887,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["crabs", "seaweed", "stones", "beach"],
-    "genres": ["wildlife", "nature", "macro"],
     "places": [
       {
         "relation": "",
@@ -17221,7 +17158,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["waves", "ocean", "beach", "water-sports", "water"],
-    "genres": ["landscape", "street"],
     "places": [
       {
         "relation": "",
@@ -17501,7 +17437,6 @@
       "scale",
       "manhole-covers"
     ],
-    "genres": ["street"],
     "places": [
       {
         "relation": "on",
@@ -17773,7 +17708,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["birds", "grass", "park"],
-    "genres": ["wildlife"],
     "places": [
       {
         "relation": "",
@@ -18053,7 +17987,6 @@
       "cars",
       "traffic-lights"
     ],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "across from",
@@ -18328,7 +18261,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["cars", "desert", "rock-formations", "clouds", "brick", "vintage"],
-    "genres": ["landscape"],
     "places": [
       {
         "relation": "in",
@@ -18611,7 +18543,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["desert", "rock-formations", "sand", "cars", "shadows"],
-    "genres": ["landscape"],
     "places": [
       {
         "relation": "near",
@@ -18900,7 +18831,6 @@
       "subway",
       "minimalism"
     ],
-    "genres": ["abstract", "architecture"],
     "places": [
       {
         "relation": "",
@@ -19184,7 +19114,6 @@
       "park",
       "typography"
     ],
-    "genres": ["street"],
     "places": [
       {
         "relation": "",
@@ -19456,7 +19385,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["buddhism", "carvings", "faces", "beams", "wood"],
-    "genres": ["architecture"],
     "places": [
       {
         "relation": "at",
@@ -19726,7 +19654,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["yokocho", "chochin", "alley", "signage", "pedestrians", "night"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -19998,7 +19925,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hangul", "signage", "storefronts", "pedestrians", "sidewalk", "office-buildings"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "on",
@@ -20269,7 +20195,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["omikuji", "prayers", "pine-trees", "branches", "paper"],
-    "genres": ["nature", "abstract"],
     "places": [
       {
         "relation": "at",
@@ -20540,7 +20465,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["hangul", "signage", "storefronts", "sidewalk", "skyscrapers", "posters"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "on",
@@ -20811,7 +20735,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["shinto", "torii", "shimenawa", "shide", "shrine", "koshi", "wood"],
-    "genres": ["architecture"],
     "places": [
       {
         "relation": "at",
@@ -21080,7 +21003,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["subway", "platform", "trains", "commuters", "motion-blur", "signage"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -21349,7 +21271,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos", "office-album-verticals"],
     "tags": ["silhouettes", "pedestrians", "signage", "skylights", "covered-street", "shotengai"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "",
@@ -21622,7 +21543,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["hangul", "signage", "storefronts", "cars", "road", "pedestrians"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "on",
@@ -21898,7 +21818,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hangul", "signage", "storefronts", "pedestrians", "crosswalk", "sidewalk"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "on",
@@ -22171,7 +22090,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["dancheong", "giwa", "gates", "columns", "park"],
-    "genres": ["architecture"],
     "places": [
       {
         "relation": "in front of",
@@ -22442,7 +22360,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["signage", "chochin", "lanterns", "calligraphy", "covered-street", "shotengai"],
-    "genres": ["street", "abstract"],
     "places": [
       {
         "relation": "",
@@ -22713,7 +22630,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["inscriptions", "monuments", "stones", "texture", "shadows", "walls"],
-    "genres": ["abstract"],
     "places": [
       {
         "relation": "in",
@@ -22986,7 +22902,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["giwa", "pavilion", "park", "pine-trees", "pedestrians", "elderly"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "in",
@@ -23299,7 +23214,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["dancheong", "beams", "symmetry", "patterns", "pavilion"],
-    "genres": ["abstract", "architecture"],
     "places": [
       {
         "relation": "in",
@@ -23575,7 +23489,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["dancheong", "giwa", "pavilion", "park", "elderly", "stairs"],
-    "genres": ["architecture", "street"],
     "places": [
       {
         "relation": "in",
@@ -23941,7 +23854,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["apartments", "facade", "windows", "repetition", "brick"],
-    "genres": ["architecture", "abstract"],
     "places": [
       {
         "relation": "in",
@@ -24214,7 +24126,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["yeondeung", "hangul", "lanterns", "alley", "storefronts", "pigeons"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "by",
@@ -24498,7 +24409,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hangul", "storefronts", "signage", "string-lights", "pedestrians", "elderly"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -24783,7 +24693,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["kawara", "houses", "rooftops", "hills", "water"],
-    "genres": ["cityscape", "landscape"],
     "places": [
       {
         "relation": "on",
@@ -25056,7 +24965,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["hangul", "signage", "power-lines", "pedestrians", "crowd", "umbrellas"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -25379,7 +25287,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hangul", "alley", "signage", "lanterns", "string-lights", "pedestrians"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -25680,7 +25587,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": ["signage", "bridges", "crowd", "tourists", "storefronts", "twilight"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -25953,7 +25859,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["kawara", "ishigaki", "castle", "moat", "pine-trees"],
-    "genres": ["architecture"],
     "places": [
       {
         "relation": "in",
@@ -26226,7 +26131,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["hangul", "alley", "signage", "pedestrians", "storefronts"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -26519,7 +26423,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["houses", "hills", "water", "clouds"],
-    "genres": ["landscape", "cityscape"],
     "places": [
       {
         "relation": "on",
@@ -26790,7 +26693,6 @@
     "customLens": null,
     "albums": ["office-album"],
     "tags": ["crowd", "pedestrians", "tourists", "humor", "signage", "storefronts"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "",
@@ -27066,7 +26968,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["power-lines", "cables", "signage", "cars", "pedestrians", "sidewalk"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -27367,7 +27268,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos", "office-album-verticals"],
     "tags": ["canal", "neon", "night", "city-lights", "signage", "boats", "crowd", "reflections"],
-    "genres": ["street", "cityscape"],
     "places": [
       {
         "relation": "",
@@ -27638,7 +27538,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["shinto", "kanji", "calligraphy", "inscriptions", "stones"],
-    "genres": ["abstract", "architecture"],
     "places": [
       {
         "relation": "at",
@@ -27910,7 +27809,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["kanji", "typography", "inscriptions", "wood", "texture", "letters"],
-    "genres": ["abstract"],
     "places": [
       {
         "relation": "at",
@@ -28182,7 +28080,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["torii", "shinto", "sando", "trees", "path", "pedestrians"],
-    "genres": ["architecture", "street"],
     "places": [
       {
         "relation": "in",
@@ -28454,7 +28351,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["ishigaki", "castle", "moat", "bridges", "pedestrians", "moss", "water"],
-    "genres": ["architecture", "landscape"],
     "places": [
       {
         "relation": "at",
@@ -28728,7 +28624,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["wabi-sabi", "moss", "plants", "leaves", "stones"],
-    "genres": ["nature", "macro"],
     "places": [
       {
         "relation": "at",
@@ -29001,7 +28896,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["doors", "padlocks", "ironwork", "wood", "rust", "texture"],
-    "genres": ["architecture"],
     "places": [
       {
         "relation": "outside",
@@ -29274,7 +29168,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["ishigaki", "bridges", "gates", "stones", "trees"],
-    "genres": ["architecture"],
     "places": [
       {
         "relation": "at",
@@ -29551,7 +29444,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["carvings", "figurines", "sculpture", "inscriptions", "stones"],
-    "genres": ["architecture"],
     "places": [
       {
         "relation": "at",
@@ -29828,7 +29720,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "horizontal-prints"],
     "tags": ["shinto", "shrine", "carvings", "wood", "plaques"],
-    "genres": ["architecture"],
     "places": [
       {
         "relation": "at",
@@ -30105,7 +29996,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": ["wabi-sabi", "toro", "moss", "grass", "forest"],
-    "genres": ["nature"],
     "places": [
       {
         "relation": "at",
@@ -30382,7 +30272,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["yeondeung", "buddhism", "temple", "lanterns", "crowd", "night", "gates"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "at",
@@ -30655,7 +30544,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["yeondeung", "buddhism", "lanterns", "sculpture", "night"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -30928,7 +30816,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["yeondeung", "buddhism", "lanterns", "patterns", "repetition"],
-    "genres": ["abstract"],
     "places": [
       {
         "relation": "in",
@@ -31201,7 +31088,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["yeondeung", "hangul", "buddhism", "lanterns", "prayers", "repetition"],
-    "genres": ["abstract"],
     "places": [
       {
         "relation": "in",
@@ -31474,7 +31360,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["yeondeung", "buddhism", "statues", "lanterns", "night", "temple"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -31747,7 +31632,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos", "office-album-verticals"],
     "tags": ["night", "twilight", "city-lights", "islands", "ocean"],
-    "genres": ["cityscape", "landscape"],
     "places": [
       {
         "relation": "at",
@@ -32020,7 +31904,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["night", "twilight", "city-lights", "city", "mountains"],
-    "genres": ["cityscape"],
     "places": [
       {
         "relation": "from",
@@ -32293,7 +32176,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["yeondeung", "lanterns", "repetition", "patterns", "night"],
-    "genres": ["abstract"],
     "places": [
       {
         "relation": "in",
@@ -32564,7 +32446,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["wabi-sabi", "doors", "wood", "texture", "patterns", "ironwork"],
-    "genres": ["abstract", "architecture"],
     "places": [
       {
         "relation": "in",
@@ -32838,7 +32719,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["yeondeung", "buddhism", "temple", "lanterns", "trees", "twilight"],
-    "genres": ["architecture", "street"],
     "places": [
       {
         "relation": "in",
@@ -33111,7 +32991,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["yeondeung", "buddhism", "temple", "statues", "lanterns", "interior"],
-    "genres": ["architecture", "street"],
     "places": [
       {
         "relation": "in",
@@ -33447,7 +33326,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["yeondeung", "giwa", "rooftops", "lanterns", "night-sky"],
-    "genres": ["architecture", "abstract"],
     "places": [
       {
         "relation": "in",
@@ -33723,7 +33601,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["giwa", "rooftops", "night-sky", "branches"],
-    "genres": ["architecture", "abstract"],
     "places": [
       {
         "relation": "in",
@@ -33996,7 +33873,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["lanterns", "paper", "night", "festivals"],
-    "genres": ["abstract", "street"],
     "places": [
       {
         "relation": "in",
@@ -34270,7 +34146,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["toro", "buddhism", "wabi-sabi", "temple", "cemetery", "moss", "repetition", "stones"],
-    "genres": ["abstract", "architecture"],
     "places": [
       {
         "relation": "",
@@ -34540,7 +34415,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["palace", "gates", "walls", "motion-blur", "traffic", "night"],
-    "genres": ["architecture", "street"],
     "places": [
       {
         "relation": "across from",
@@ -34815,7 +34689,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["toro", "torii", "wabi-sabi", "buddhism", "cemetery", "moss", "repetition", "stones"],
-    "genres": ["architecture", "abstract"],
     "places": [
       {
         "relation": "",
@@ -35088,7 +34961,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["road", "signposts", "hills", "street-lights", "sidewalk", "night"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "on",
@@ -35361,7 +35233,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hangul", "road", "signposts", "street-lights", "storefronts", "night"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "on",
@@ -35634,7 +35505,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["railway", "platform", "train-station", "mountains", "power-lines", "countryside"],
-    "genres": ["architecture", "street"],
     "places": [
       {
         "relation": "at",
@@ -35907,7 +35777,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["framing", "windows", "train-station", "platform", "railway"],
-    "genres": ["architecture"],
     "places": [
       {
         "relation": "at",
@@ -36180,7 +36049,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["hangul", "graffiti", "storefronts", "pedestrians", "night"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -36465,7 +36333,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["alley", "stairs", "graffiti", "street-lights", "night"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -36738,7 +36605,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["trains", "railway", "platform", "train-station"],
-    "genres": ["transportation"],
     "places": [
       {
         "relation": "at",
@@ -37011,7 +36877,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["alley", "string-lights", "power-lines", "pedestrians", "night", "aerial-view"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -37298,7 +37163,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["storefronts", "signage", "cars", "windows", "night"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "in",
@@ -37571,7 +37435,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": ["hangul", "signage", "storefronts", "traffic", "street-lights", "night"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -37847,7 +37710,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": ["trains", "railway", "platform", "train-station", "countryside"],
-    "genres": ["transportation"],
     "places": [
       {
         "relation": "at",
@@ -38120,7 +37982,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hangul", "signage", "neon", "cars", "pedestrians", "night"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -38396,7 +38257,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["village", "rooftops", "houses", "railway", "coastline"],
-    "genres": ["cityscape", "landscape"],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -38664,7 +38524,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["storefronts", "string-lights", "stairs", "ironwork", "night"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "in",
@@ -38937,7 +38796,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["islands", "ocean", "trees"],
-    "genres": ["landscape"],
     "places": [
       {
         "relation": "across from",
@@ -39219,7 +39077,6 @@
       "night",
       "street-food"
     ],
-    "genres": ["street"],
     "places": [
       {
         "relation": "on",
@@ -39503,7 +39360,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["islands", "coastline", "ocean", "road", "hills"],
-    "genres": ["landscape"],
     "places": [
       {
         "relation": "near",
@@ -39780,7 +39636,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["kawara", "rooftops", "village", "houses", "coastline", "power-lines"],
-    "genres": ["cityscape", "landscape"],
     "places": [
       {
         "relation": "",
@@ -40053,7 +39908,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["rock-formations", "birds", "ocean", "pine-trees"],
-    "genres": ["landscape", "wildlife"],
     "places": [
       {
         "relation": "at",
@@ -40326,7 +40180,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["road", "village", "countryside", "mountains", "power-lines"],
-    "genres": ["landscape"],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -40603,7 +40456,6 @@
       "neon",
       "night"
     ],
-    "genres": ["street"],
     "places": [
       {
         "relation": "on",
@@ -40896,7 +40748,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos", "office-album-verticals"],
     "tags": ["rain", "umbrellas", "reflections", "signage", "pedestrians", "neon", "night"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "on",
@@ -41189,7 +41040,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["hangul", "rain", "reflections", "storefronts", "signage", "pedestrians", "night"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "on",
@@ -41465,7 +41315,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["trains", "platform", "train-station", "signage"],
-    "genres": ["transportation"],
     "places": [
       {
         "relation": "at",
@@ -41738,7 +41587,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["train-station", "trains", "mountains", "rain", "rooftops"],
-    "genres": ["architecture", "transportation"],
     "places": [
       {
         "relation": "at",
@@ -42011,7 +41859,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": ["koshi", "kawara", "kanji", "signage", "power-lines", "rain"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "outside",
@@ -42284,7 +42131,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["toro", "fog", "mountains", "clouds"],
-    "genres": ["landscape", "architecture"],
     "places": [
       {
         "relation": "near",
@@ -42561,7 +42407,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": ["torii", "shinto", "sando", "silhouettes", "pine-trees"],
-    "genres": ["architecture"],
     "places": [
       {
         "relation": "at",
@@ -42838,7 +42683,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["shimenawa", "shide", "shinto", "rope", "wood"],
-    "genres": ["architecture"],
     "places": [
       {
         "relation": "in",
@@ -43111,7 +42955,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "horizontal-prints"],
     "tags": ["sando", "shinto", "gates", "pine-trees", "path"],
-    "genres": ["architecture", "landscape"],
     "places": [
       {
         "relation": "on",
@@ -43388,7 +43231,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["shinto", "figurines", "monuments", "stones"],
-    "genres": ["architecture"],
     "places": [
       {
         "relation": "in",
@@ -43661,7 +43503,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["shinto", "statues", "pine-trees", "garden"],
-    "genres": ["architecture", "nature"],
     "places": [
       {
         "relation": "in front of",
@@ -43938,7 +43779,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["torii", "shinto", "sando", "tourists", "pedestrians"],
-    "genres": ["architecture", "street"],
     "places": [
       {
         "relation": "in front of",
@@ -44215,7 +44055,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["chochin", "shinto", "shrine", "stairs", "tourists"],
-    "genres": ["architecture", "street"],
     "places": [
       {
         "relation": "in front of",
@@ -44492,7 +44331,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["path", "fences", "trees", "forest"],
-    "genres": ["landscape", "nature"],
     "places": [
       {
         "relation": "in",
@@ -44765,7 +44603,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["shimenawa", "shinto", "shrine", "rope", "tourists"],
-    "genres": ["architecture", "street"],
     "places": [
       {
         "relation": "in front of",
@@ -45042,7 +44879,6 @@
     "customLens": null,
     "albums": ["horizontal-prints"],
     "tags": ["shimenawa", "shide", "shinto", "rope", "texture"],
-    "genres": ["abstract", "architecture"],
     "places": [
       {
         "relation": "below",
@@ -45319,7 +45155,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "horizontal-prints"],
     "tags": ["kamon", "koshi", "shinto", "windows", "patterns", "glass"],
-    "genres": ["architecture", "abstract"],
     "places": [
       {
         "relation": "at",
@@ -45596,7 +45431,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["storefronts", "facade", "signage", "sidewalk", "pedestrians"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -45881,7 +45715,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["omikuji", "shinto", "prayers", "trees", "tourists", "plaques"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "in",
@@ -46154,7 +45987,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["wabi-sabi", "shinto", "shrine", "moss", "fences", "wood"],
-    "genres": ["architecture", "nature"],
     "places": [
       {
         "relation": "in",
@@ -46427,7 +46259,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos", "office-album-verticals"],
     "tags": ["shinto", "shrine", "forest", "stairs", "tourists"],
-    "genres": ["architecture", "nature"],
     "places": [
       {
         "relation": "below",
@@ -46704,7 +46535,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["torii", "shinto", "toro", "forest", "path"],
-    "genres": ["architecture", "nature"],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -46972,7 +46802,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["sando", "shinto", "toro", "pedestrians", "trees"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "on",
@@ -47249,7 +47078,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["torii", "shinto", "birds", "silhouettes", "minimalism"],
-    "genres": ["abstract", "architecture", "wildlife"],
     "places": [
       {
         "relation": "below",
@@ -47526,7 +47354,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["shimenawa", "shide", "shinto", "kanji", "carvings", "wood"],
-    "genres": ["architecture", "abstract"],
     "places": [
       {
         "relation": "at",
@@ -47799,7 +47626,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["road", "power-lines", "houses", "hills"],
-    "genres": ["street", "landscape"],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -48074,7 +47900,6 @@
       "tourists",
       "pedestrians"
     ],
-    "genres": ["architecture", "street"],
     "places": [
       {
         "relation": "in",
@@ -48344,7 +48169,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["shinto", "torii", "shrine", "rock-formations", "pine-trees"],
-    "genres": ["landscape", "architecture"],
     "places": [
       {
         "relation": "in front of",
@@ -48615,7 +48439,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["autumn", "pond", "pier", "reflections", "benches", "trees", "fallen-leaves", "park"],
-    "genres": ["landscape"],
     "places": [
       {
         "relation": "",
@@ -48893,7 +48716,6 @@
       "reflections",
       "pavilion"
     ],
-    "genres": ["architecture", "landscape"],
     "places": [
       {
         "relation": "across from",
@@ -49165,7 +48987,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["autumn", "park", "benches", "trees", "grass", "brick"],
-    "genres": ["street", "landscape"],
     "places": [
       {
         "relation": "",
@@ -49436,7 +49257,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["shinto", "shrine", "rock-formations", "beach", "ocean", "tourists"],
-    "genres": ["landscape", "street"],
     "places": [
       {
         "relation": "in front of",
@@ -49707,7 +49527,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["autumn", "pond", "reflections", "trees", "forest", "water"],
-    "genres": ["landscape", "nature"],
     "places": [
       {
         "relation": "",
@@ -49978,7 +49797,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": ["trains", "railway", "machinery", "vintage", "steel"],
-    "genres": ["transportation"],
     "places": [
       {
         "relation": "at",
@@ -50251,7 +50069,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["trains", "machinery", "vintage", "steel"],
-    "genres": ["transportation", "abstract"],
     "places": [
       {
         "relation": "at",
@@ -50524,7 +50341,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["machinery", "pipes", "vintage", "rust"],
-    "genres": ["abstract", "macro"],
     "places": [
       {
         "relation": "at",
@@ -50797,7 +50613,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["kanji", "machinery", "vintage", "numbers"],
-    "genres": ["macro", "abstract"],
     "places": [
       {
         "relation": "at",
@@ -51068,7 +50883,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["autumn", "forest", "path", "fences", "pedestrians", "trees", "fallen-leaves"],
-    "genres": ["landscape", "street"],
     "places": [
       {
         "relation": "",
@@ -51337,7 +51151,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["autumn", "pond", "reflections", "trees", "pier", "pedestrians"],
-    "genres": ["landscape"],
     "places": [
       {
         "relation": "",
@@ -51606,7 +51419,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["giwa", "gates", "doorways", "tourists", "children", "silhouettes", "walls", "palace"],
-    "genres": ["architecture", "street"],
     "places": [
       {
         "relation": "",
@@ -51874,7 +51686,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hanbok", "palace", "pine-trees", "tourists", "traditional-clothing", "shadows"],
-    "genres": ["portrait", "street"],
     "places": [
       {
         "relation": "",
@@ -52144,7 +51955,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["moat", "boats", "bridges", "stairs", "water"],
-    "genres": ["transportation", "street"],
     "places": [
       {
         "relation": "at",
@@ -52417,7 +52227,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["machiya", "storefronts", "houses", "road", "power-lines"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "on",
@@ -52690,7 +52499,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["manhole-covers", "castle", "typography", "cobblestones"],
-    "genres": ["abstract", "street"],
     "places": [
       {
         "relation": "on",
@@ -52961,7 +52769,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["street-art", "faces", "humor", "hangul", "walls", "sidewalk", "shadows"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -53242,7 +53049,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["water", "stones", "moss", "minimalism", "texture"],
-    "genres": ["nature", "abstract"],
     "places": [
       {
         "relation": "in",
@@ -53518,7 +53324,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["giwa", "alley", "crowd", "tourists", "umbrellas", "walls", "houses", "hanok"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "",
@@ -53916,7 +53721,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["toro", "moat", "flowers", "stones", "garden"],
-    "genres": ["nature", "landscape"],
     "places": [
       {
         "relation": "on",
@@ -54193,7 +53997,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["pine-trees", "moat", "houses", "reflections"],
-    "genres": ["landscape", "architecture"],
     "places": [
       {
         "relation": "on",
@@ -54468,7 +54271,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["palace", "apartments", "rooftops", "city", "mountains", "haze", "hanok", "pagoda"],
-    "genres": ["cityscape", "architecture"],
     "places": [
       {
         "relation": "overlooking",
@@ -54748,7 +54550,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["ishigaki", "birds", "moat", "grass"],
-    "genres": ["wildlife"],
     "places": [
       {
         "relation": "on",
@@ -55025,7 +54826,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["bridges", "pedestrians", "wood", "trees"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "on",
@@ -55300,7 +55100,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["market", "storefronts", "signage", "pedestrians", "covered-street", "street-food"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "",
@@ -55580,7 +55379,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["stream", "silhouettes", "pedestrians", "stones", "reflections", "trees", "walls"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "",
@@ -55859,7 +55657,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["nobori", "ishigaki", "moat", "houses", "reflections"],
-    "genres": ["architecture", "street"],
     "places": [
       {
         "relation": "on",
@@ -56134,7 +55931,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["autumn", "hiking-trail", "signage", "trees", "forest"],
-    "genres": ["nature", "landscape"],
     "places": [
       {
         "relation": "",
@@ -56412,7 +56208,6 @@
       "pedestrians",
       "trees"
     ],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "by",
@@ -56680,7 +56475,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["ivy", "hiking-trail", "signage", "trees", "texture", "lichen"],
-    "genres": ["nature", "abstract"],
     "places": [
       {
         "relation": "",
@@ -56953,7 +56747,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["stream", "stones", "ivy", "walls", "pedestrians", "path", "trees", "reflections"],
-    "genres": ["street", "landscape"],
     "places": [
       {
         "relation": "by",
@@ -57221,7 +57014,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["stream", "stones", "pedestrians", "bridges", "reflections", "trees", "path"],
-    "genres": ["street", "landscape"],
     "places": [
       {
         "relation": "by",
@@ -57501,7 +57293,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["moat", "houses", "grass", "reflections"],
-    "genres": [],
     "places": [
       {
         "relation": "by",
@@ -57776,7 +57567,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hangul", "apartments", "signage", "cars", "road", "urban-decay"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "by",
@@ -58053,7 +57843,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["autumn", "trees", "branches", "park"],
-    "genres": ["landscape", "nature"],
     "places": [
       {
         "relation": "",
@@ -58322,7 +58111,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["giwa", "gates", "city-walls", "traffic", "cars", "road", "motion-blur"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "across from",
@@ -58601,7 +58389,6 @@
     "customLens": null,
     "albums": ["vertical-photos"],
     "tags": ["sculpture", "humor", "signage", "plants"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -58869,7 +58656,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["sidewalk", "pedestrians", "trees", "signage"],
-    "genres": [],
     "places": [
       {
         "relation": "near",
@@ -59142,7 +58928,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["machiya", "road", "pedestrians", "houses", "power-lines"],
-    "genres": [],
     "places": [
       {
         "relation": "near",
@@ -59415,7 +59200,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["bridges", "boats", "moat", "water"],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -59686,7 +59470,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["city-walls", "office-buildings", "stairs", "facade", "windows", "trees", "crowd"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "in",
@@ -59964,7 +59747,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["road", "houses", "power-lines", "mountains"],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -60235,7 +60017,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["autumn", "boardwalk", "forest", "fallen-leaves", "hiking-trail", "trees"],
-    "genres": ["landscape", "nature"],
     "places": [
       {
         "relation": "",
@@ -60506,7 +60287,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["bridges", "umbrellas", "pedestrians", "rain", "moat"],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -60779,7 +60559,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["chochin", "kanji", "storefronts", "signage"],
-    "genres": [],
     "places": [
       {
         "relation": "in front of",
@@ -61052,7 +60831,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["boats", "moat", "reflections", "trees"],
-    "genres": [],
     "places": [
       {
         "relation": "by",
@@ -61409,7 +61187,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["city-walls", "crowd", "skyline", "skyscrapers", "twilight", "city"],
-    "genres": ["cityscape", "street"],
     "places": [
       {
         "relation": "in",
@@ -61688,7 +61465,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["boats", "moat", "houses", "waves"],
-    "genres": [],
     "places": [
       {
         "relation": "by",
@@ -61963,7 +61739,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["autumn", "observation-towers", "wood", "stairs", "pine-trees", "forest"],
-    "genres": ["architecture", "nature"],
     "places": [
       {
         "relation": "",
@@ -62232,7 +62007,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["autumn", "boardwalk", "pine-trees", "fallen-leaves", "forest", "hiking-trail"],
-    "genres": ["landscape", "nature"],
     "places": [
       {
         "relation": "in",
@@ -62504,7 +62278,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["framing", "autumn", "marsh", "observation-towers", "branches", "wood", "trees"],
-    "genres": ["landscape", "nature"],
     "places": [
       {
         "relation": "",
@@ -62776,7 +62549,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["autumn", "boardwalk", "hiking-trail", "forest", "fences", "fallen-leaves"],
-    "genres": ["landscape", "nature"],
     "places": [
       {
         "relation": "",
@@ -63048,7 +62820,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": ["autumn", "benches", "lichen", "wood", "fallen-leaves", "texture"],
-    "genres": ["nature", "abstract"],
     "places": [
       {
         "relation": "",
@@ -63320,7 +63091,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": ["autumn", "fallen-leaves", "boardwalk", "patterns", "texture"],
-    "genres": ["nature", "abstract"],
     "places": [
       {
         "relation": "",
@@ -63592,7 +63362,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": ["autumn", "boardwalk", "fallen-leaves", "forest", "footbridges", "shadows"],
-    "genres": ["landscape", "nature"],
     "places": [
       {
         "relation": "",
@@ -63864,7 +63633,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["daldongne", "houses", "rooftops", "twilight", "city-lights", "apartments"],
-    "genres": ["cityscape"],
     "places": [
       {
         "relation": "near",
@@ -64144,7 +63912,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["framing", "autumn", "pavilion", "trees", "columns", "marsh"],
-    "genres": ["architecture", "landscape"],
     "places": [
       {
         "relation": "",
@@ -64415,7 +64182,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["lanterns", "figurines", "festivals", "art-installations", "night"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -64686,7 +64452,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["daldongne", "night", "houses", "rooftops", "city-lights", "trees"],
-    "genres": ["cityscape"],
     "places": [
       {
         "relation": "near",
@@ -64965,7 +64730,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["lanterns", "art-installations", "patterns", "night"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -65243,7 +65007,6 @@
       "office-album-verticals"
     ],
     "tags": ["lanterns", "arches", "art-installations", "night"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -65514,7 +65277,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["alley", "night", "string-lights", "cables", "walls", "stairs"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "by",
@@ -65793,7 +65555,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["shinto", "shrine", "toro", "night", "symmetry"],
-    "genres": [],
     "places": [
       {
         "relation": "in front of",
@@ -66070,7 +65831,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["lanterns", "festivals", "repetition", "night"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -66343,7 +66103,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos", "office-album-verticals"],
     "tags": ["andon", "festivals", "lanterns", "night", "city-lights", "pedestrians"],
-    "genres": [],
     "places": [
       {
         "relation": "overlooking",
@@ -66616,7 +66375,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["brick", "facade", "street-lights", "pedestrians", "crosswalk", "trees"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "by",
@@ -66889,7 +66647,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["autumn", "trees", "sidewalk", "pedestrians", "fallen-leaves", "signposts"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "on",
@@ -67165,7 +66922,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["festivals", "lanterns", "art-installations", "paper", "night"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -67438,7 +67194,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": ["stickers", "graffiti", "street-art", "typography", "walls"],
-    "genres": ["street", "abstract"],
     "places": [
       {
         "relation": "in",
@@ -67711,7 +67466,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["festivals", "lanterns", "art-installations", "night"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -67984,7 +67738,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["chinatown", "flags", "facade", "storefronts", "crosswalk", "pedestrians"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "in",
@@ -68260,7 +68013,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["chinatown", "murals", "street-art", "graffiti", "cars", "walls"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -68536,7 +68288,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["buddhism", "chinatown", "murals", "street-art", "faces", "cars"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -68809,7 +68560,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["chinatown", "street-art", "graffiti", "stickers", "murals", "sidewalk"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -69082,7 +68832,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["stickers", "walls", "texture", "rust", "urban-decay", "pipes"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -69358,7 +69107,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["chinatown", "signage", "graffiti", "typography", "fences"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -69631,7 +69379,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["festivals", "lanterns", "art-installations", "night", "grass"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -69904,7 +69651,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["chinatown", "manhole-covers", "fallen-leaves", "texture", "sidewalk"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -70177,7 +69923,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["festivals", "lanterns", "art-installations", "repetition", "night"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -70450,7 +70195,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["andon", "festivals", "lanterns", "silhouettes", "pedestrians", "night"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -70721,7 +70465,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["signage", "storefronts", "umbrellas", "pedestrians", "power-lines", "cars", "hangul"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -71001,7 +70744,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["chinatown", "street-art", "gates", "bicycles", "sidewalk"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -71274,7 +71016,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["chinatown", "fish", "patterns", "sidewalk"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -71551,7 +71292,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["brick", "doorways", "ironwork", "rust", "urban-decay", "alley"],
-    "genres": ["architecture", "street"],
     "places": [
       {
         "relation": "in",
@@ -71824,7 +71564,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["chinatown", "cafe", "umbrellas", "storefronts", "plants", "graffiti", "brick"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "near",
@@ -72119,7 +71858,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["neon", "signage", "typography", "pedestrians", "skyscrapers", "twilight"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "near",
@@ -72392,7 +72130,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["rain", "reflections", "road", "traffic", "twilight"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "near",
@@ -72665,7 +72402,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["autumn", "park", "trees", "grass", "street-lights"],
-    "genres": ["landscape"],
     "places": [
       {
         "relation": "in",
@@ -72936,7 +72672,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["hangul", "neon", "signage", "storefronts", "crowd", "night"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "",
@@ -73218,7 +72953,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": ["autumn", "park", "trees", "path", "pedestrians", "fallen-leaves"],
-    "genres": ["landscape", "street"],
     "places": [
       {
         "relation": "in",
@@ -73491,7 +73225,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["autumn", "park", "trees", "path", "benches", "rain"],
-    "genres": ["landscape", "street"],
     "places": [
       {
         "relation": "in",
@@ -73764,7 +73497,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["park", "path", "trees", "street-lights", "pedestrians", "rain"],
-    "genres": ["street", "landscape"],
     "places": [
       {
         "relation": "in",
@@ -74037,7 +73769,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["night", "water", "reflections", "city-lights"],
-    "genres": [],
     "places": [
       {
         "relation": "by",
@@ -74314,7 +74045,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["trains", "platform", "train-station", "commuters"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -74587,7 +74317,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["autumn", "park", "trees", "path", "crowd", "fallen-leaves"],
-    "genres": ["street", "landscape"],
     "places": [
       {
         "relation": "in",
@@ -74858,7 +74587,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["gates", "shrine", "mountains", "walls", "trees", "tourists", "confucianism", "giwa"],
-    "genres": ["architecture"],
     "places": [
       {
         "relation": "",
@@ -75137,7 +74865,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album-verticals"],
     "tags": ["framing", "windows", "city", "road", "signage", "mountains"],
-    "genres": [],
     "places": [
       {
         "relation": "from",
@@ -75410,7 +75137,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["autumn", "park", "path", "umbrellas", "pedestrians", "fallen-leaves", "fences"],
-    "genres": ["street", "landscape"],
     "places": [
       {
         "relation": "in",
@@ -75683,7 +75409,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["fallen-leaves", "brick", "autumn", "texture", "path"],
-    "genres": ["abstract", "nature"],
     "places": [
       {
         "relation": "in",
@@ -75956,7 +75681,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["brick", "ironwork", "fences", "flags", "balconies", "cars"],
-    "genres": ["architecture"],
     "places": [
       {
         "relation": "across from",
@@ -76229,7 +75953,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["village", "mountains", "fog", "road", "houses"],
-    "genres": [],
     "places": [
       {
         "relation": "near",
@@ -76502,7 +76225,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos", "office-album-verticals"],
     "tags": ["fog", "mountains", "bridges", "river", "village", "houses"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -76773,7 +76495,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["footbridges", "stream", "stairs", "stones", "promenade"],
-    "genres": ["street", "landscape"],
     "places": [
       {
         "relation": "in",
@@ -77045,7 +76766,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["stream", "stones", "water", "promenade", "texture"],
-    "genres": ["nature", "abstract"],
     "places": [
       {
         "relation": "in",
@@ -77319,7 +77039,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["subway", "platform", "commuters", "train-station", "shadows"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -77590,7 +77309,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": ["alley", "storefronts", "pedestrians", "tourists", "balconies", "power-lines"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -77862,7 +77580,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["chochin", "lanterns", "alley", "storefronts", "signage"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "in",
@@ -78139,7 +77856,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["subway", "trains", "commuters", "windows", "crowd"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "",
@@ -78504,7 +78220,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["subway", "train-station", "stairs", "commuters", "crowd"],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "",
@@ -78781,7 +78496,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["subway", "trains", "platform", "train-station"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "",
@@ -79058,7 +78772,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["subway", "trains", "platform", "train-station", "signage"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "",
@@ -79333,7 +79046,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["dancheong", "windows", "doors", "patterns", "repetition", "wood"],
-    "genres": ["abstract", "architecture"],
     "places": [
       {
         "relation": "in",
@@ -79606,7 +79318,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["subway", "machinery", "steel", "texture", "urban-decay"],
-    "genres": ["abstract"],
     "places": [
       {
         "relation": "",
@@ -79881,7 +79592,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["dobei", "kawara", "calligraphy", "walls", "stones"],
-    "genres": ["architecture", "abstract"],
     "places": [
       {
         "relation": "in",
@@ -80155,7 +79865,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["subway", "pipes", "walls", "texture"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -80432,7 +80141,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["train-station", "subway", "signage"],
-    "genres": [],
     "places": [
       {
         "relation": "inside",
@@ -80707,7 +80415,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["pigeons", "sculpture", "carvings", "stones", "humor", "trees"],
-    "genres": ["wildlife", "street"],
     "places": [
       {
         "relation": "in",
@@ -80980,7 +80687,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["night", "street-lights", "sidewalk", "pedestrians", "cars", "rain", "reflections"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -81248,7 +80954,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["night", "pedestrians", "crosswalk", "steam", "traffic", "city-lights"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -81516,7 +81221,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["city", "skyline", "skyscrapers", "hills", "haze"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -81782,7 +81486,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["gates", "wood", "patterns", "texture", "dancheong"],
-    "genres": ["abstract", "architecture"],
     "places": [
       {
         "relation": "",
@@ -82064,7 +81767,6 @@
     "customLens": null,
     "albums": ["office-album"],
     "tags": ["night", "train-station", "silhouettes", "bicycles", "pedestrians"],
-    "genres": [],
     "places": [
       {
         "relation": "in front of",
@@ -82337,7 +82039,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["shotengai", "pedestrians", "storefronts", "signage", "tiles"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -82610,7 +82311,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["traffic", "cars", "power-lines", "signage", "umbrellas"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -82878,7 +82578,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["alley", "power-lines", "pedestrians", "houses"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -83151,7 +82850,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["murals", "street-art", "storefronts"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -83424,7 +83122,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["manhole-covers", "birds", "patterns"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -83697,7 +83394,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["night", "rain", "reflections", "string-lights", "park"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -83965,7 +83661,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["hangul", "signage", "neon", "pedestrians", "cars", "night"],
-    "genres": ["street"],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -84272,7 +83967,6 @@
       "crowd",
       "mountains"
     ],
-    "genres": ["street", "architecture"],
     "places": [
       {
         "relation": "",
@@ -84555,7 +84249,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["harbor", "night", "reflections", "water", "city-lights"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -84823,7 +84516,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["rust", "wood", "ivy", "texture", "cables", "pipes"],
-    "genres": ["abstract", "architecture"],
     "places": [
       {
         "relation": "",
@@ -85096,7 +84788,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["harbor", "sailboats", "boats", "clouds", "night"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -85364,7 +85055,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hanok", "windows", "wood", "brick", "symmetry"],
-    "genres": ["architecture", "abstract"],
     "places": [
       {
         "relation": "in",
@@ -85635,7 +85325,6 @@
     "customLens": null,
     "albums": ["vertical-photos"],
     "tags": ["hangul", "alley", "cables", "power-lines", "signage", "urban-decay"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "near",
@@ -85909,7 +85598,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["torii", "shinto", "path", "trees"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -86182,7 +85870,6 @@
     "customLens": null,
     "albums": ["horizontal-prints"],
     "tags": ["ironwork", "rust", "fences", "symmetry"],
-    "genres": ["abstract"],
     "places": [
       {
         "relation": "at",
@@ -86455,7 +86142,6 @@
     "customLens": null,
     "albums": ["vertical-photos"],
     "tags": ["humor", "vintage", "walls"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -86723,7 +86409,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["subway", "night", "skyscrapers", "glass", "rain", "city-lights"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -86991,7 +86676,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["koi", "water", "moat"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -87262,7 +86946,6 @@
       "office-album-verticals"
     ],
     "tags": ["yeondeung", "buddhism", "lanterns", "repetition", "patterns", "shadows", "festivals"],
-    "genres": ["abstract"],
     "places": [
       {
         "relation": "",
@@ -87536,7 +87219,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["cafe", "silhouettes", "windows", "interior", "skyline", "city"],
-    "genres": ["street"],
     "places": [
       {
         "relation": "",
@@ -87809,7 +87491,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": ["flowers"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -88077,7 +87758,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["apartments", "power-lines", "grass", "skyline"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -88345,7 +88025,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["night", "crowd", "pedestrians", "storefronts", "signage"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -88613,7 +88292,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["night", "crowd", "signage", "sidewalk"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -88881,7 +88559,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["apartments", "skyscrapers", "road", "crosswalk", "city"],
-    "genres": [],
     "places": [
       {
         "relation": "near",
@@ -89154,7 +88831,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["subway", "trains", "platform", "railway", "skyscrapers"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -89422,7 +89098,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["railway", "columns", "farm", "trees", "shadows"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -89695,7 +89370,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["autumn", "office-buildings", "brick", "windows", "trees", "cars"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -89970,7 +89644,6 @@
       "shadows",
       "path"
     ],
-    "genres": ["landscape", "nature"],
     "places": [
       {
         "relation": "",
@@ -90240,7 +89913,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["shinto", "shrine", "kawara", "stairs", "fences", "stones"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -90508,7 +90180,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["alley", "cobblestones", "brick", "fire-escapes", "walls"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -90776,7 +90447,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["torii", "shinto", "shrine", "stairs", "plants"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -91044,7 +90714,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["crosswalk", "signposts", "signage", "sidewalk", "brick", "autumn"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -91397,7 +91066,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hiking-trail", "boardwalk", "stairs", "forest", "pedestrians", "trees"],
-    "genres": ["landscape", "street"],
     "places": [
       {
         "relation": "on",
@@ -91670,7 +91338,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["mountains", "power-lines", "village", "railway", "hills"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -91938,7 +91605,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["bridges", "river", "reflections", "apartments", "cables"],
-    "genres": [],
     "places": [
       {
         "relation": "overlooking",
@@ -92211,7 +91877,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["stairs", "lanterns", "forest", "path"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -92479,7 +92144,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["sports", "park", "bridges", "mountains"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -92747,7 +92411,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["framing", "trees", "rooftops", "city"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -93015,7 +92678,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["cars", "fallen-leaves", "autumn", "brick", "road"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -93297,7 +92959,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["apartments", "mountains", "clouds", "trees"],
-    "genres": [],
     "places": [
       {
         "relation": "by",
@@ -93570,7 +93231,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["apartments", "mountains", "city", "skyline"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -93843,7 +93503,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["doors", "facade", "windows", "brick", "symmetry", "fallen-leaves"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -94111,7 +93770,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["autumn", "trees", "pedestrians", "road", "sidewalk"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -94400,7 +94058,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["skyline", "city", "apartments", "pine-trees", "tourists", "fences"],
-    "genres": ["cityscape", "landscape"],
     "places": [
       {
         "relation": "",
@@ -94699,7 +94356,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["torii", "shimenawa", "shinto", "stones", "moss"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -94967,7 +94623,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["pumpkins", "stairs", "doors", "autumn"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -95240,7 +94895,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["pumpkins", "plants", "stairs", "doors", "autumn"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -95513,7 +95167,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["apartments", "skyscrapers", "railway", "plants"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -95786,7 +95439,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["tenshu", "castle", "trees", "city", "mountains"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -96054,7 +95706,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hills", "village", "houses", "trees"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -96327,7 +95978,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["city", "mountains", "haze", "clouds", "rooftops"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -96595,7 +96245,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["doors", "wood"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -96863,7 +96512,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hills", "road", "traffic", "cars", "trees"],
-    "genres": [],
     "places": [
       {
         "relation": "near",
@@ -97136,7 +96784,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "horizontal-prints", "office-album"],
     "tags": ["buddhism", "statues", "rock-formations", "stones"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -97407,7 +97054,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["city", "river", "bridges", "apartments", "traffic", "aerial-view"],
-    "genres": ["cityscape"],
     "places": [
       {
         "relation": "from",
@@ -97678,7 +97324,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["rowhouses", "cars", "traffic", "road", "trees"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -97947,7 +97592,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["rooftops", "houses", "aerial-view", "patterns", "repetition"],
-    "genres": [],
     "places": [
       {
         "relation": "from",
@@ -98216,7 +97860,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["observation-towers", "steel", "city", "skyscrapers", "haze", "aerial-view"],
-    "genres": [],
     "places": [
       {
         "relation": "from",
@@ -98491,7 +98134,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["crosswalk", "pedestrians", "dogs", "traffic", "skyscrapers", "autumn"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -98762,7 +98404,6 @@
     "customLens": null,
     "albums": ["homepage-spotlight", "2026-photo-book-candidates", "vertical-photos"],
     "tags": ["skyline", "skyscrapers", "mountains", "city", "haze", "aerial-view"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -99053,7 +98694,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos", "office-album-verticals"],
     "tags": ["buddhism", "hanja", "carvings", "wood", "temple"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -99326,7 +98966,6 @@
     "customLens": null,
     "albums": ["horizontal-prints"],
     "tags": ["dancheong", "buddhism", "murals", "temple"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -99599,7 +99238,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["giwa", "buddhism", "pavilion", "temple", "rock-formations"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -99872,7 +99510,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["buddhism", "carvings", "walls", "temple"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -100145,7 +99782,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["buddhism", "hanja", "bells", "carvings", "inscriptions"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -100418,7 +100054,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["buddhism", "bells", "chains", "carvings"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -100694,7 +100329,6 @@
       "office-album-verticals"
     ],
     "tags": ["kawara", "temple", "rooftops", "houses", "road", "forest", "aerial-view"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -100976,7 +100610,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["dancheong", "buddhism", "patterns", "temple"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -101249,7 +100882,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["giwa", "buddhism", "pavilion", "bells", "temple", "trees"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -101522,7 +101154,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos", "office-album-verticals"],
     "tags": ["buddhism", "carvings", "statues", "rock-formations", "temple"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -101793,7 +101424,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": ["buddhism", "temple", "fountains", "water", "trees"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -102064,7 +101694,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": ["temple", "hiking-trail", "path", "forest", "fog", "street-lights", "trees"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -102344,7 +101973,6 @@
       "road",
       "aerial-view"
     ],
-    "genres": [],
     "places": [
       {
         "relation": "from",
@@ -102614,7 +102242,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["rowhouses", "trees", "cars"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -102882,7 +102509,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["rowhouses", "trees", "cars", "road"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -103148,7 +102774,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["buddhism", "temple", "statues", "moss", "stones", "forest"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -103419,7 +103044,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["silhouettes", "windows", "fog", "ocean", "islands", "minimalism", "skyscrapers"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -103687,7 +103311,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["harbor", "boats", "pier", "water", "aerial-view", "repetition"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -103960,7 +103583,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["park", "path", "trees", "fallen-leaves", "monuments", "autumn"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -104231,7 +103853,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["sculpture", "beach", "ocean", "mountains", "sand", "haze", "islands"],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -104502,7 +104123,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["cameras", "faces"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -104768,7 +104388,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["hangul", "signage", "storefronts", "power-lines", "traffic", "pedestrians"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -105072,7 +104691,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["crowd", "pedestrians", "sidewalk", "trees", "autumn"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -105341,7 +104959,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["observation-towers", "night-sky", "power-lines", "cables", "minimalism"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -105609,7 +105226,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": ["alley", "road", "signage", "typography", "power-lines", "apartments"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -105877,7 +105493,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["library", "interior", "arches", "windows", "crowd"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -106145,7 +105760,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["library", "interior"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -106416,7 +106030,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["fallen-leaves", "autumn", "ironwork", "patterns", "texture", "manhole-covers"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -106680,7 +106293,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["daldongne", "road", "houses", "brick", "rooftops", "cars"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -106946,7 +106558,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["windows", "ironwork", "rust", "stones", "texture"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -107219,7 +106830,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["columns", "arches", "lamps", "library"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -107485,7 +107095,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["toro", "buddhism", "temple", "flags", "statues", "moss", "path", "nobori"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -107758,7 +107367,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["rowhouses", "bay-windows", "fire-escapes", "brick", "clouds"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -108026,7 +107634,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["park", "trees", "benches", "path", "fallen-leaves", "autumn"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -108292,7 +107899,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["road", "traffic", "cars", "typography", "trees", "sidewalk", "symmetry", "city"],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -108566,7 +108172,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": ["fences", "ironwork", "trees", "fallen-leaves", "autumn"],
-    "genres": [],
     "places": [
       {
         "relation": "near",
@@ -108839,7 +108444,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["doors", "carvings", "wood", "ironwork", "stones"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -109107,7 +108711,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["crosswalk", "traffic-lights", "signage", "humor"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -109375,7 +108978,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["signposts", "ivy", "fences", "walls", "sidewalk", "autumn"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -109643,7 +109245,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["flags", "bay-windows", "brick", "cars", "trees", "autumn"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -109914,7 +109515,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["grass", "fallen-leaves", "humor"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -110182,7 +109782,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["harbor", "night", "city-lights", "reflections", "water"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -110448,7 +110047,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["hangul", "signage", "typography", "fences", "humor", "hanja"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -110717,7 +110315,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos", "office-album-verticals"],
     "tags": ["skyscrapers", "apartments", "night", "city-lights", "harbor", "water", "reflections"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -110990,7 +110587,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["train-station", "platform", "rooftops", "city", "commuters"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -111256,7 +110852,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hangul", "signage", "typography", "facade", "windows", "night"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -111527,7 +111122,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["mirrors", "cameras", "ferry", "interior", "doorways"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -111795,7 +111389,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["train-station", "platform", "commuters", "rooftops", "repetition"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -112063,7 +111656,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["bridges", "cables", "harbor", "night", "city-lights", "reflections"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -112331,7 +111923,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["ferry", "patterns", "repetition", "typography", "steel"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -112597,7 +112188,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos", "office-album-verticals"],
     "tags": ["alley", "signage", "night", "rain", "reflections", "umbrellas", "yokocho", "neon"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -112870,7 +112460,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["ferry", "boats", "harbor", "night", "typography"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -113138,7 +112727,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos", "office-album-verticals"],
     "tags": ["ferry", "boats", "silhouettes", "harbor", "night", "reflections"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -113406,7 +112994,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos", "office-album-verticals"],
     "tags": ["neon", "signage", "night", "city-lights"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -113674,7 +113261,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["torii", "shinto", "shrine", "crowd", "gates"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -113942,7 +113528,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": ["bridges", "cables", "ferry", "silhouettes", "night", "city-lights"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -114210,7 +113795,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["shinto", "shrine", "carvings", "facade", "rooftops"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -114478,7 +114062,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album-verticals"],
     "tags": ["shinto", "shrine", "lanterns", "beams"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -114746,7 +114329,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["shinto", "shrine", "gates", "symmetry", "doors"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -115014,7 +114596,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["torii", "shinto", "shrine", "repetition", "kanji"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -115282,7 +114863,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "horizontal-prints", "office-album"],
     "tags": ["torii", "shinto", "statues", "repetition"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -115550,7 +115130,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["torii", "sando", "shinto", "pedestrians"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -115818,7 +115397,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["flags", "ferry", "ocean", "mountains", "haze"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -116086,7 +115664,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["toro", "shinto", "shrine", "symmetry", "plaza"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -116354,7 +115931,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["shinto", "shrine", "symmetry", "facade"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -116622,7 +116198,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "horizontal-prints", "office-album"],
     "tags": ["shinto", "shrine", "kanji", "repetition"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -116890,7 +116465,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["torii", "shinto", "road", "traffic"],
-    "genres": [],
     "places": [
       {
         "relation": "in front of",
@@ -117163,7 +116737,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["shinto", "shrine", "wood", "sidewalk"],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -117436,7 +117009,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album-verticals"],
     "tags": ["seigaiha", "trains", "railway", "platform"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -117704,7 +117276,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["seigaiha", "trains", "railway", "windows", "patterns"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -117972,7 +117543,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["seigaiha", "trains", "railway", "doors", "flowers"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -118240,7 +117810,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["aerial-view", "houses", "hills", "city"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -118508,7 +118077,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["rock-formations", "forest", "aerial-view"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -118776,7 +118344,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album-verticals"],
     "tags": ["seigaiha", "trains", "railway", "platform", "clouds"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -119044,7 +118611,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["aerial-view", "harbor", "city", "hills"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -119312,7 +118878,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["graffiti", "street-art", "walls", "urban-decay", "cables"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -119585,7 +119150,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hanja", "hangul", "storefronts", "signage", "pedestrians", "lanterns"],
-    "genres": [],
     "places": [
       {
         "relation": "near",
@@ -119870,7 +119434,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["yeondeung", "buddhism", "temple", "lanterns", "gates", "crowd", "statues"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -120143,7 +119706,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["yeondeung", "lanterns", "pedestrians", "repetition", "patterns"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -120438,7 +120000,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["yeondeung", "lanterns", "patterns", "repetition"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -120711,7 +120272,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["yeondeung", "buddhism", "lanterns", "patterns", "repetition"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -120984,7 +120544,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["yeondeung", "buddhism", "lanterns", "faces", "patterns", "repetition"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -121257,7 +120816,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["dancheong", "yeondeung", "buddhism", "lanterns", "beams", "columns", "patterns"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -121530,7 +121088,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["yeondeung", "buddhism", "lanterns", "prayers", "repetition"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -121801,7 +121358,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["stones", "rock-formations", "texture", "crabs"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -122078,7 +121634,6 @@
       "pine-trees",
       "village"
     ],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -122346,7 +121901,6 @@
     "customLens": null,
     "albums": ["japan", "2026-photo-book-candidates"],
     "tags": ["dobei", "alley", "walls", "power-lines", "trees", "village"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -122619,7 +122173,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["yeondeung", "buddhism", "statues", "lanterns", "children", "plants"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -122890,7 +122443,6 @@
     "customLens": null,
     "albums": ["vertical-photos"],
     "tags": ["buddhism", "temple", "gates", "doors", "stairs", "wood", "windows"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -123158,7 +122710,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["hanja", "buddhism", "carvings", "stones", "symmetry"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -123429,7 +122980,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["houses", "power-lines", "road", "trains", "railway"],
-    "genres": [],
     "places": [
       {
         "relation": "near",
@@ -123707,7 +123257,6 @@
       "village",
       "clouds"
     ],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -123979,7 +123528,6 @@
       "haze",
       "village"
     ],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -124247,7 +123795,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["yeondeung", "buddhism", "lanterns", "repetition", "stones"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -124518,7 +124065,6 @@
     "customLens": null,
     "albums": ["homepage-spotlight", "2026-photo-book-candidates", "office-album"],
     "tags": ["doors", "washitsu", "tatami", "shoji", "interior"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -124804,7 +124350,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["yeondeung", "dancheong", "buddhism", "lanterns", "prayers", "temple"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -125077,7 +124622,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["yeondeung", "buddhism", "doors", "carvings", "plants", "lanterns", "prayers"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -125348,7 +124892,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["washitsu", "tatami", "shoji", "interior", "koshi", "machiya"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -125623,7 +125166,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["lanterns", "yeondeung", "buddhism", "temple", "prayers", "patterns", "festivals"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -125896,7 +125438,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["dancheong", "hanja", "buddhism", "temple", "murals", "facade", "pedestrians"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -126198,7 +125739,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["facade", "patterns", "repetition", "minimalism", "texture"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -126466,7 +126006,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["facade", "glass", "steel", "repetition", "office-buildings"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -126732,7 +126271,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["koshi", "shoji", "interior", "windows", "trees", "machiya"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -127007,7 +126545,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["torii", "sando", "toro", "temple", "shrine", "signage", "stones"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -127278,7 +126815,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["neon", "signage", "crosswalk", "storefronts", "night"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -127546,7 +127082,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["dancheong", "giwa", "pavilion", "trees", "stairs"],
-    "genres": [],
     "places": [
       {
         "relation": "by",
@@ -127819,7 +127354,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hangul", "signage", "storefronts", "pedestrians", "sidewalk"],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -128090,7 +127624,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["buddhism", "temple", "wood"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -128359,7 +127892,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["senjafuda", "kanji", "temple", "typography", "wood", "texture"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -128631,7 +128163,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["buddhism", "wabi-sabi", "temple", "texture", "senjafuda", "wood"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -128902,7 +128433,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["texture", "dobei", "wabi-sabi", "walls", "doors", "gates", "ivy"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -129170,7 +128700,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["skylights", "patterns", "minimalism", "night", "texture"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -129439,7 +128968,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hotel", "night", "palm-trees", "garden", "rooftops", "city-lights"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -129707,7 +129235,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["pigeons", "birds", "park", "lake", "trees"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -129979,7 +129506,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["stickers", "graffiti", "urban-decay", "texture"],
-    "genres": ["macro"],
     "places": [
       {
         "relation": "",
@@ -130248,7 +129774,6 @@
     "customLens": null,
     "albums": ["office-album"],
     "tags": ["birds", "flight", "silhouettes", "ocean", "sunrise", "seagulls"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -130519,7 +130044,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["street-art", "graffiti", "posters", "stickers", "faces", "alley", "walls"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -130787,7 +130311,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["storefronts", "umbrellas", "autumn", "signage", "repetition", "pumpkins"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -131059,7 +130582,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos", "office-album-verticals"],
     "tags": ["city", "rooftops", "pyramids", "haze", "skyline", "mosque"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -131334,7 +130856,6 @@
     "customLens": null,
     "albums": ["homepage-spotlight", "2026-photo-book-candidates", "office-album"],
     "tags": ["mountains", "city", "daldongne", "houses", "rooftops", "harbor"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -131605,7 +131126,6 @@
     "customLens": null,
     "albums": ["horizontal-prints"],
     "tags": ["gears", "machinery", "steel", "cables"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -131877,7 +131397,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["gears", "machinery", "steel", "symmetry"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -132158,7 +131677,6 @@
       "pyramids",
       "shadows"
     ],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -132426,7 +131944,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["subway", "trains", "commuters", "windows", "reflections", "faces"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -132702,7 +132219,6 @@
       "trees",
       "umbrellas"
     ],
-    "genres": [],
     "places": [
       {
         "relation": "in front of",
@@ -132976,7 +132492,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["sports", "park", "autumn", "trees", "grass"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -133247,7 +132762,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["train-station", "commuters", "crowd", "motion-blur", "windows", "clocks", "interior"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -133515,7 +133029,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["doors", "ironwork", "patterns", "rust", "symmetry"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -133787,7 +133300,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["cobblestones", "facade", "cars", "pedestrians", "bicycles", "clouds"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -134063,7 +133575,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["seagulls", "birds", "beach", "waves", "sand"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -134335,7 +133846,6 @@
       "symmetry",
       "lanterns"
     ],
-    "genres": [],
     "placeName": "gyeongbokgung-station",
     "customCity": "Seoul",
     "customState": null,
@@ -134617,7 +134127,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["giwa", "palace", "pavilion", "pond", "pine-trees", "reflections", "trees"],
-    "genres": [],
     "places": [
       {
         "relation": "across from",
@@ -134898,7 +134407,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["mosque", "arches", "columns", "windows"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -135171,7 +134679,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["birds", "pond", "stones", "water"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -135440,7 +134947,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["pedestrians", "tourists", "beams", "columns", "windows", "benches", "park"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -135708,7 +135214,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["road", "cars", "pedestrians", "haze", "trees", "signage"],
-    "genres": [],
     "places": [
       {
         "relation": "near",
@@ -135994,7 +135499,6 @@
       "park",
       "texture"
     ],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -136266,7 +135770,6 @@
     "customLens": null,
     "albums": ["office-album"],
     "tags": ["humor", "windows", "brick", "repetition"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -136543,7 +136046,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["winter", "branches", "texture"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -136817,7 +136319,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["art-installations", "plaza", "pedestrians", "office-buildings", "trees"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -137085,7 +136586,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["tiles", "patterns", "repetition", "texture", "urban-decay"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -137353,7 +136853,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["skyscrapers", "glass", "clouds"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -137621,7 +137120,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["sculpture", "statues", "stairs", "garden", "brick"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -137889,7 +137387,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["insects", "flowers", "garden"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -138157,7 +137654,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["doors", "glass", "reflections", "windows", "brick"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -138425,7 +137921,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["pond", "water", "plants"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -138693,7 +138188,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["farm-animals", "farm", "fences"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -138961,7 +138455,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["mirrors", "reflections", "forest", "trees"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -139229,7 +138722,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["flowers", "stones"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -139495,7 +138987,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["rust", "typography", "texture", "urban-decay", "numbers"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -139763,7 +139254,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["skyscrapers", "glass", "reflections", "clouds", "scale"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -140031,7 +139521,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["repetition", "patterns", "framing", "office-buildings"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -140299,7 +139788,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["arches", "monuments", "park", "apartments"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -140567,7 +140055,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["fountains", "plaza", "park", "crowd"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -140835,7 +140322,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["romance", "park", "rock-formations", "trees"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -141103,7 +140589,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["pond", "seagulls", "birds", "flight", "park", "trees"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -141371,7 +140856,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["skyline", "park", "pond", "bridges", "silhouettes", "trees"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -141639,7 +141123,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["steam", "traffic", "skyscrapers"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -141907,7 +141390,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["snow", "winter", "leaves", "plants"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -142175,7 +141657,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["museum", "balconies", "steel", "facade", "trees"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -142443,7 +141924,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["traffic", "road", "cars", "skyscrapers", "rooftops"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -142714,7 +142194,6 @@
     "customLens": null,
     "albums": ["office-album"],
     "tags": ["harbor", "boats", "sailboats", "water", "repetition", "humor"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -142985,7 +142464,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["harbor", "sailboats", "boats", "islands", "rock-formations"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -143256,7 +142734,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["storefronts", "signage", "repetition", "patterns"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -143534,7 +143011,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hiking-trail", "path", "forest", "trees"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -143802,7 +143278,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["romance", "plaques", "inscriptions", "benches"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -144068,7 +143543,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["cables", "bridges", "harbor", "sailboats", "twilight", "clouds", "mountains"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -144334,7 +143808,6 @@
     "customLens": null,
     "albums": ["office-album"],
     "tags": ["signage", "typography", "humor", "trees", "ivy", "fences"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -144603,7 +144076,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["street-performers", "crowd", "tourists", "plaza"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -144874,7 +144346,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["water-sports", "silhouettes", "ocean", "sunrise", "birds", "clouds"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -145143,7 +144614,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["signage", "typography", "houses", "windows", "power-lines", "trees"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -145410,7 +144880,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["reflections", "water", "houses", "fences", "minimalism"],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -145683,7 +145152,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["roots", "stones"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -145954,7 +145422,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["farm-animals", "doors", "wood", "farm"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -146220,7 +145687,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["sports", "park", "street-lights", "fences", "storefronts"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -146491,7 +145957,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["mirrors", "reflections", "scaffolding", "pedestrians", "sidewalk"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -146757,7 +146222,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["windows", "facade", "repetition", "patterns", "office-buildings", "minimalism"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -147026,7 +146490,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["reflections", "glass", "facade", "windows", "balconies", "steel", "patterns"],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -147298,7 +146761,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["glass", "facade", "windows", "reflections", "patterns", "skyscrapers"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -147576,7 +147038,6 @@
       "minimalism",
       "office-buildings"
     ],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -147843,7 +147304,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["windows", "patterns", "reflections", "facade", "steel", "glass"],
-    "genres": ["architecture"],
     "places": [
       {
         "relation": "",
@@ -148115,7 +147575,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["market", "interior", "brick", "signage", "storefronts", "urban-decay"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -148383,7 +147842,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["market", "doors", "brick", "lamps", "symmetry", "vintage"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -148655,7 +148113,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["mirrors", "reflections", "cameras", "pedestrians", "motion-blur", "interior"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -148929,7 +148386,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["letters", "typography", "machinery", "vintage"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -149195,7 +148651,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["market", "signage", "typography", "steel", "rust", "texture"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -149463,7 +148918,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["smartphones", "pedestrians", "walls", "texture", "minimalism"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -149731,7 +149185,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["market", "smartphones", "interior", "benches", "brick", "posters"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -150003,7 +149456,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["pedestrians", "elderly", "storefronts", "shadows", "minimalism"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -150272,7 +149724,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["glass", "facade", "windows", "patterns", "reflections"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -150541,7 +149992,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["street-performers", "park", "pedestrians", "benches"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -150813,7 +150263,6 @@
     "customLens": null,
     "albums": ["homepage-spotlight"],
     "tags": ["pigeons", "birds", "benches", "park", "humor"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -151085,7 +150534,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["street-performers"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -151354,7 +150802,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["street-art", "graffiti", "stickers", "walls", "texture"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -151623,7 +151070,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["clouds", "monuments", "statues", "sculpture", "birds"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -151895,7 +151341,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["artists", "children", "park", "benches", "fallen-leaves"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -152181,7 +151626,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["street-performers", "children", "park", "benches", "trees", "rock-formations"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -152453,7 +151897,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["windows", "texture", "stones", "shells", "shadows", "glass"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -152720,7 +152163,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["night", "clouds", "countryside", "night-sky", "fences", "silhouettes"],
-    "genres": [],
     "places": [
       {
         "relation": "by",
@@ -152988,7 +152430,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["trees", "street-lights", "street-performers", "park"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -153260,7 +152701,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["houses", "urban-decay", "wood", "tall-grass", "trees", "fences", "countryside"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -153526,7 +152966,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["subway", "platform", "cameras", "typography", "patterns", "minimalism"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -153798,7 +153237,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["beach", "water-sports", "waves", "ocean"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -154067,7 +153505,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["reptiles", "fallen-leaves", "plants"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -154341,7 +153778,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["shells", "beach", "sand", "seaweed"],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -154613,7 +154049,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["shells", "seaweed", "branches", "sand", "beach"],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -154887,7 +154322,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["shells", "stones", "beach", "sand", "insects"],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -155159,7 +154593,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["shells", "sand", "beach", "patterns"],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -155433,7 +154866,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["shells", "beach", "patterns", "texture", "repetition"],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -155707,7 +155139,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["fallen-leaves", "texture", "patterns", "minimalism"],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -155979,7 +155410,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["shells", "sand", "beach", "texture"],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -156253,7 +155683,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["footbridges", "bridges", "snow", "winter", "trees", "symmetry", "path"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -156519,7 +155948,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["snow", "winter", "trees", "countryside", "village", "minimalism", "farm"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -156785,7 +156213,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["church", "winter", "snow", "village", "river", "mountains", "houses"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -157054,7 +156481,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["river", "snow", "winter", "forest", "clouds", "countryside"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -157320,7 +156746,6 @@
     "customLens": null,
     "albums": ["timeline-spotlight", "office-album"],
     "tags": ["road", "bridges", "columns", "steel", "houses", "snow", "winter"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -157595,7 +157020,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["signposts", "signage", "trees", "typography", "wood"],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -157866,7 +157290,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["bicycles", "sidewalk", "brick", "fences", "wood", "cars", "road"],
-    "genres": [],
     "places": [
       {
         "relation": "near",
@@ -158137,7 +157560,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["storefronts", "signage", "doors", "windows", "bicycles", "wood", "sidewalk"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -158405,7 +157827,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["night", "crowd", "storefronts", "wood", "signage", "sidewalk"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -158674,7 +158095,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["birds", "waves", "ocean", "beach", "seagulls", "flight"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -158937,7 +158357,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["seagulls", "birds", "harbor", "beach", "sailboats", "fog"],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -159205,7 +158624,6 @@
     "customLens": null,
     "albums": ["horizontal-prints"],
     "tags": ["snow", "winter", "night", "cars", "minimalism"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -159468,7 +158886,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["church", "windows", "beams", "interior", "shadows"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -159740,7 +159157,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["giwa", "palace", "rooftops", "silhouettes", "figurines", "minimalism"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -160018,7 +159434,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["reptiles", "stones", "plants", "water"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -160287,7 +159702,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["street-art", "murals", "graffiti", "brick", "walls", "pedestrians"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -160563,7 +159977,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["art-installations", "subway", "faces", "fences", "patterns"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -160835,7 +160248,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["figurines", "birds", "moss", "stones", "forest"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -161103,7 +160515,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["temple", "ruins", "stairs", "scaffolding"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -161374,7 +160785,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": [],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -161433,7 +160843,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["street-art", "graffiti", "posters", "alley", "walls", "faces", "urban-decay"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -161715,7 +161124,6 @@
       "trees",
       "traditional-clothing"
     ],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -161992,7 +161400,6 @@
     "customLens": null,
     "albums": ["horizontal-prints"],
     "tags": ["chinatown", "lanterns", "night", "repetition", "string-lights", "minimalism"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -162270,7 +161677,6 @@
       "storefronts",
       "cars"
     ],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -162539,7 +161945,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["signage", "palm-trees", "hotel", "walls", "garden", "signposts"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -162807,7 +162212,6 @@
     "customLens": null,
     "albums": ["vertical-photos"],
     "tags": ["autumn", "fallen-leaves", "hiking-trail", "footbridges", "forest", "wood", "stones"],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -163076,7 +162480,6 @@
     "websiteSpotlight": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["chinatown", "city", "traffic", "cars", "signage", "storefronts"],
-    "genres": ["tilt-shift"],
     "places": [
       {
         "relation": "",
@@ -163356,7 +162759,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["padlocks", "chains", "rust", "fences", "gates", "urban-decay"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -163628,7 +163030,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["padlocks", "fences", "city", "romance"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -163911,7 +163312,6 @@
       "rooftops",
       "street-lights"
     ],
-    "genres": [],
     "places": [
       {
         "relation": "below",
@@ -164180,7 +163580,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["benches", "road", "grass", "tall-grass", "forest", "countryside", "clouds"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -164452,7 +163851,6 @@
       "interior",
       "clocks"
     ],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -164720,7 +164118,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["pine-trees", "castle", "moat", "bridges", "reflections", "tenshu"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -164989,7 +164386,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos", "office-album-verticals"],
     "tags": ["torii", "shinto", "pedestrians", "sando", "road", "mountains", "pine-trees"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -165263,7 +164659,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["silhouettes", "road", "apartments", "city", "trees", "pedestrians"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -165531,7 +164926,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["tourists", "crowd", "bicycles", "park", "trees", "silhouettes"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -165812,7 +165206,6 @@
       "power-lines",
       "shadows"
     ],
-    "genres": [],
     "places": [
       {
         "relation": "overlooking",
@@ -166090,7 +165483,6 @@
       "fallen-leaves",
       "trees"
     ],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -166359,7 +165751,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["lake", "mountains", "snow", "walls", "stones", "reflections", "scale", "minimalism"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -166627,7 +166018,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "horizontal-prints", "office-album"],
     "tags": ["shrine", "statues", "rope", "stones"],
-    "genres": [],
     "places": [
       {
         "relation": "near",
@@ -166899,7 +166289,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["walls", "palm-trees", "garden", "countryside", "farm"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -167177,7 +166566,6 @@
       "trees",
       "twilight"
     ],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -167450,7 +166838,6 @@
       "office-album-verticals"
     ],
     "tags": ["castle", "lanterns", "night", "festivals", "tenshu", "andon"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -167734,7 +167121,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": [],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -168000,7 +167386,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["chinatown", "lanterns", "humor", "signage", "chains", "storefronts", "festivals"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -168270,7 +167655,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["mirrors", "reflections", "subway", "platform", "repetition", "pedestrians"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -168534,7 +167918,6 @@
     "customLens": null,
     "albums": ["homepage-spotlight", "2026-photo-book-candidates", "horizontal-prints"],
     "tags": ["dancheong", "pavilion", "birds", "patterns", "symmetry", "reflections", "pond"],
-    "genres": [],
     "placeName": "Mirror Pond",
     "customCity": "Seoul",
     "customState": null,
@@ -168819,7 +168202,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["art-installations", "subway", "faces", "smartphones", "humor"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -169102,7 +168484,6 @@
       "path",
       "street-lights"
     ],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -169370,7 +168751,6 @@
     "customLens": null,
     "albums": ["timeline-spotlight"],
     "tags": ["typography", "letters", "vintage", "museum", "repetition"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -169651,7 +169031,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["harbor", "pier", "pilings", "boats", "sailboats", "reflections", "twilight"],
-    "genres": [],
     "places": [
       {
         "relation": "by",
@@ -169919,7 +169298,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["wood", "moss", "forest"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -170191,7 +169569,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hiking-trail", "signposts", "carvings", "wood", "path", "forest"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -170463,7 +169840,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["signage", "crosswalk", "sidewalk"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -170752,7 +170128,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["beach", "ocean", "waves", "cars", "road", "path", "volleyball"],
-    "genres": [],
     "places": [
       {
         "relation": "overlooking",
@@ -171022,7 +170397,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["skylights", "steel", "patterns", "symmetry", "minimalism", "interior", "glass"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -171294,7 +170668,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["rock-formations", "birds", "beach", "ocean", "sand", "humor", "mountains"],
-    "genres": [],
     "places": [
       {
         "relation": "across from",
@@ -171563,7 +170936,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["toro", "stones", "lichen", "carvings", "pine-trees"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -171832,7 +171204,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["bridges", "steel", "graffiti", "signage", "symmetry", "path", "fences"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -172104,7 +171475,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["street-art", "graffiti", "stickers", "typography", "alley", "walls"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -172380,7 +171750,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": [],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -172648,7 +172017,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": [],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -172914,7 +172282,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["wood", "goats", "farm-animals", "farm"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -173186,7 +172553,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["ruins", "desert", "tourists", "clouds", "dogs"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -173455,7 +172821,6 @@
     "customLens": null,
     "albums": ["japan", "2026-photo-book-candidates", "vertical-photos"],
     "tags": ["chochin", "alley", "power-lines", "cables", "signage", "storefronts", "pedestrians"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -173726,7 +173091,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["graffiti", "stickers", "doors", "walls", "urban-decay", "signage"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -174006,7 +173370,6 @@
       "cars",
       "street-lights"
     ],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -174279,7 +173642,6 @@
     "customLens": null,
     "albums": ["office-album"],
     "tags": ["storefronts", "graffiti", "stickers", "neon", "signage", "pedestrians", "sidewalk"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -174553,7 +173915,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": ["dancheong", "hanbok", "palace", "columns", "path", "repetition", "symmetry"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -174833,7 +174194,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["lanterns", "gates", "toro", "torii", "cemetery", "path", "forest"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -175104,7 +174464,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["palace", "cameras", "tourists", "humor", "gates", "skyscrapers", "windows"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -175388,7 +174747,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["pilings", "skyline", "skyscrapers", "river", "cameras", "tourists", "stones"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -175660,7 +175018,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hiking-trail", "signposts", "path", "forest", "trees"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -175934,7 +175291,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["rust", "steel", "bridges", "river"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -176208,7 +175564,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["footbridges", "bridges", "symmetry", "wood", "forest", "trees"],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -176484,7 +175839,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["insects", "wood", "leaves", "texture"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -176750,7 +176104,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hearts", "plants", "footbridges", "fences"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -177019,7 +176372,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["trains", "railway", "commuters", "power-lines", "platform", "train-station"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -177293,7 +176645,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["autumn", "fallen-leaves", "texture", "patterns"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -177564,7 +176915,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["trees", "branches", "forest", "autumn"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -177830,7 +177180,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["street-performers", "subway", "signage", "typography"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -178106,7 +177455,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["forest", "trees", "fallen-leaves", "autumn"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -178374,7 +177722,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["pine-trees", "branches", "forest", "autumn"],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -178640,7 +177987,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["footbridges", "pedestrians", "tourists", "water", "houses", "mountains", "fences"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -178921,7 +178267,6 @@
       "haze",
       "murals"
     ],
-    "genres": [],
     "places": [
       {
         "relation": "by",
@@ -179189,7 +178534,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["festivals", "flags", "repetition"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -179458,7 +178802,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["signage", "typography", "rust", "vintage", "cars"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -179728,7 +179071,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hanbok", "palace", "stones", "inscriptions", "repetition", "hanja"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -180010,7 +179352,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["necropolis", "desert", "tourists", "pyramids", "sand", "clouds", "skyline"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -180279,7 +179620,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hangul", "storefronts", "signage", "road", "stairs", "plants"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -180552,7 +179892,6 @@
       "office-album-verticals"
     ],
     "tags": ["city", "night", "road", "cars", "traffic", "skyscrapers", "city-lights"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": {
@@ -180833,7 +180172,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["rain", "umbrellas", "night", "bridges", "pedestrians", "city", "river"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -181104,7 +180442,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["koi", "fish", "water", "canal"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -181376,7 +180713,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["yeondeung", "buddhism", "temple", "prayers", "lanterns", "repetition", "patterns"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -181644,7 +180980,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["mushrooms", "fungi", "texture", "forest"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -181916,7 +181251,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["lanterns", "art-installations", "night", "city-lights", "repetition", "minimalism"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -182188,7 +181522,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["shinto", "senjafuda", "shimenawa", "shide", "shrine", "rope", "wood"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -182460,7 +181793,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["shinto", "shimenawa", "shide", "torii", "kawara", "rope", "pine-trees"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -182729,7 +182061,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["doors", "patterns", "symmetry", "repetition", "minimalism"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -183001,7 +182332,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["rust", "steel", "texture", "patterns", "urban-decay"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -183273,7 +182603,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["shide", "shimenawa", "shinto", "shrine", "rope"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -183541,7 +182870,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["plants", "park", "path", "trees", "stones", "pedestrians"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -183813,7 +183141,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["sports", "autumn", "fences", "trees", "typography"],
-    "genres": [],
     "places": [
       {
         "relation": "at",
@@ -184083,7 +183410,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["houses", "bay-windows", "cars", "power-lines", "repetition", "ocean", "shadows"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -184358,7 +183684,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["houses", "cars", "signposts", "road", "power-lines", "trees", "repetition"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -184633,7 +183958,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["crabs", "seaweed", "stones", "beach"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -184914,7 +184238,6 @@
       "repetition",
       "bay-windows"
     ],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -185182,7 +184505,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["shinto", "torii", "shimenawa", "toro", "sando", "shrine", "stairs", "pine-trees"],
-    "genres": [],
     "places": [
       {
         "relation": "in front of",
@@ -185451,7 +184773,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["fog", "skyline", "skyscrapers", "lake", "reflections", "trees"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -185723,7 +185044,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["toro", "garden", "sand", "patterns", "trees", "minimalism"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -185992,7 +185312,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["street-performers", "ironwork", "carvings", "walls", "park", "reptiles"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -186261,7 +185580,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["road", "snow", "winter", "forest", "trees", "power-lines"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -186528,7 +185846,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["snow", "winter", "stairs", "street-lights", "park", "smartphones", "repetition"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -186796,7 +186113,6 @@
     "customLens": null,
     "albums": ["office-album"],
     "tags": ["railway", "trains", "snow", "winter", "repetition", "numbers"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -187065,7 +186381,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["crowd", "tourists", "storefronts", "signage", "crosswalk"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -187337,7 +186652,6 @@
     "customLens": null,
     "albums": ["office-album"],
     "tags": ["railway", "subway", "platform", "steel", "beams", "minimalism"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -187611,7 +186925,6 @@
     "customLens": null,
     "albums": ["office-album"],
     "tags": ["street-art", "stickers", "fences", "padlocks", "signage", "alley"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -187885,7 +187198,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["snow", "winter", "pond", "park", "pedestrians", "street-lights", "trees"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -188153,7 +187465,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["autumn", "stream", "reflections", "fallen-leaves", "water", "forest"],
-    "genres": [],
     "places": [
       {
         "relation": "by",
@@ -188422,7 +187733,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["street-art", "artists", "faces", "sidewalk", "park"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -188694,7 +188004,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["art-installations", "museum", "minimalism", "patterns", "interior"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -188966,7 +188275,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["seagulls", "birds", "flight", "beach", "ocean", "sunrise", "silhouettes", "waves"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -189237,7 +188545,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["skyscrapers", "apartments", "reflections", "twilight"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -189509,7 +188816,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["signage", "typography", "humor", "urban-decay", "rust", "storefronts"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -189785,7 +189091,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["road", "cars", "rock-formations", "street-lights", "coastline", "pine-trees"],
-    "genres": [],
     "places": [
       {
         "relation": "by",
@@ -190054,7 +189359,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["birds", "flight", "apartments", "balconies", "repetition"],
-    "genres": [],
     "places": [],
     "spotlightZones": [],
     "spotlightFocus": null,
@@ -190318,7 +189622,6 @@
     "websiteSpotlight": null,
     "albums": ["office-album"],
     "tags": ["city", "storefronts", "signage", "crosswalk", "pedestrians", "skyscrapers"],
-    "genres": ["tilt-shift"],
     "places": [
       {
         "relation": "",
@@ -190609,7 +189912,6 @@
       "skyscrapers",
       "balconies"
     ],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -190877,7 +190179,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["houses", "mountains", "power-lines", "necropolis", "village", "desert"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -191145,7 +190446,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "office-album"],
     "tags": ["shinto", "torii", "shimenawa", "toro", "shrine", "pond", "reflections", "stairs"],
-    "genres": [],
     "places": [
       {
         "relation": "by",
@@ -191417,7 +190717,6 @@
     "customLens": null,
     "albums": ["grid-spotlight", "office-album"],
     "tags": ["subway", "platform", "commuters", "columns", "silhouettes", "railway", "pedestrians"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -191709,7 +191008,6 @@
       "reflections",
       "repetition"
     ],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -191981,7 +191279,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["kawara", "rooftops", "repetition", "patterns", "texture"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -192256,7 +191553,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["snow", "winter", "humor", "park", "fences"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -192528,7 +191824,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["hiking-trail", "stairs", "fences", "rope", "plants", "houses"],
-    "genres": [],
     "places": [
       {
         "relation": "by",
@@ -192797,7 +192092,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["shinto", "shimenawa", "shide", "shrine", "wood", "pine-trees", "prayers"],
-    "genres": [],
     "places": [
       {
         "relation": "in front of",
@@ -193069,7 +192363,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["torii", "toro", "lanterns", "cemetery", "gates", "path", "forest"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -193337,7 +192630,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["church", "windows", "inscriptions", "wood", "interior"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -193617,7 +192909,6 @@
       "symmetry",
       "minimalism"
     ],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -193898,7 +193189,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["carvings", "faces", "trees", "moss", "humor"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -194166,7 +193456,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["trees", "ocean", "coastline", "clouds", "branches", "cars", "road"],
-    "genres": [],
     "places": [
       {
         "relation": "on",
@@ -194435,7 +193724,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["artists", "mirrors", "faces", "night", "elderly", "sidewalk", "humor"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -194707,7 +193995,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["graffiti", "pedestrians", "shadows", "walls", "sidewalk", "fences"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -194979,7 +194266,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["power-lines", "road", "mountains", "crosswalk", "cars", "haze", "trees"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -195248,7 +194534,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["fire-escapes", "apartments", "windows", "facade", "balconies", "urban-decay"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -195520,7 +194805,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["silhouettes", "skyline", "skyscrapers", "twilight", "trees"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -195792,7 +195076,6 @@
     "customLens": null,
     "albums": ["office-album"],
     "tags": ["silhouettes", "windows", "river", "skyline", "interior", "tourists"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -196074,7 +195357,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos"],
     "tags": [],
-    "genres": [],
     "places": [],
     "noGps": false,
     "spotlightZones": [],
@@ -196342,7 +195624,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["volleyball", "beach", "crowd", "sand", "cars", "road", "promenade", "repetition"],
-    "genres": [],
     "places": [
       {
         "relation": "overlooking",
@@ -196611,7 +195892,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["platform", "railway", "trains", "subway", "commuters", "signage", "shadows"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -196887,7 +196167,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["subway", "platform", "commuters", "railway", "signage", "pedestrians"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -197159,7 +196438,6 @@
     "customLens": null,
     "albums": ["grid-spotlight"],
     "tags": ["bridges", "steel", "pedestrians", "bicycles", "commuters", "symmetry", "path"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -197440,7 +196718,6 @@
     "customLens": null,
     "albums": ["homepage-spotlight"],
     "tags": ["train-station", "commuters", "benches", "interior", "lamps", "clocks", "symmetry"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -197720,7 +196997,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["mosque", "windows", "pedestrians", "tourists", "facade", "carvings", "patterns"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -197992,7 +197268,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates", "vertical-photos", "office-album-verticals"],
     "tags": ["night", "pedestrians", "signage", "rain", "umbrellas", "alley"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -198263,7 +197538,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["platform", "train-station", "railway", "typography", "signage", "texture"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -198535,7 +197809,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["stream", "river", "water", "stones", "rock-formations"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -198803,7 +198076,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["windows", "facade", "patterns", "repetition", "skyscrapers", "minimalism"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -199079,7 +198351,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["birds", "pond", "reflections", "water", "stones", "park"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -199353,7 +198624,6 @@
     "customLens": null,
     "albums": ["2026-photo-book-candidates"],
     "tags": ["cars", "repetition", "humor", "palm-trees", "road", "street-lights", "trees"],
-    "genres": [],
     "places": [
       {
         "relation": "below",
@@ -199624,7 +198894,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["beach", "ocean", "waves", "sand", "coastline", "branches"],
-    "genres": [],
     "places": [
       {
         "relation": "overlooking",
@@ -199893,7 +199162,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["dancheong", "giwa", "palace", "office-buildings", "glass", "tourists", "figurines"],
-    "genres": [],
     "places": [
       {
         "relation": "",
@@ -200180,7 +199448,6 @@
       "cafe",
       "lanterns"
     ],
-    "genres": [],
     "places": [
       {
         "relation": "inside",
@@ -200449,7 +199716,6 @@
     "customLens": null,
     "albums": ["vertical-photos"],
     "tags": ["autumn", "boardwalk", "marsh", "path", "branches", "tall-grass", "wood"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -200721,7 +199987,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["koi", "fish", "water", "canal"],
-    "genres": [],
     "places": [
       {
         "relation": "in",
@@ -200993,7 +200258,6 @@
     "customLens": null,
     "albums": [],
     "tags": ["stickers", "street-art", "posters", "typography", "texture", "urban-decay"],
-    "genres": [],
     "places": [
       {
         "relation": "",

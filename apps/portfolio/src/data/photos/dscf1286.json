@@ -48,7 +48,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["city", "mountains", "houses", "rooftops", "haze"],
-  "genres": ["cityscape", "landscape"],
   "places": [
     {
       "relation": "from",

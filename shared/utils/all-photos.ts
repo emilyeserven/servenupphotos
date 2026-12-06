@@ -1,3 +1,5 @@
+import { withGroupMembers } from "#utils/group-members";
+import { genres } from "#utils/groups";
 import { shownTiers } from "#utils/lower-tier";
 import { type Photo, type PhotoEntry, photosFromData } from "#utils/photos";
 
@@ -10,7 +12,12 @@ const localData = Object.values(
   }),
 )[0];
 
-const localPhotos = localData ? photosFromData(localData) : [];
+/** entries, each with the genres whose files list it, as `genres` (`docs/photographic-genres.md`). */
+function photosWithGenres(entries: PhotoEntry[]): PhotoEntry[] {
+  return withGroupMembers(entries, genres, "genres");
+}
+
+const localPhotos = localData ? photosFromData(photosWithGenres(localData)) : [];
 
 /**
  * The committed ALLPHOTOS.json. It's imported on its own, rather than with this module, so the
@@ -29,5 +36,5 @@ async function committedData(): Promise<PhotoEntry[]> {
  * Tier photos are left out unless **Show Lower Tier photos** is on on the Settings page.
  */
 export const photos: Photo[] = shownTiers(
-  localPhotos.length > 0 ? localPhotos : photosFromData(await committedData()),
+  localPhotos.length > 0 ? localPhotos : photosFromData(photosWithGenres(await committedData())),
 );

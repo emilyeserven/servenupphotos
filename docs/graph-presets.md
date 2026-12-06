@@ -6,7 +6,7 @@
 
 ## The file
 
-Each preset and each group is one file, `graph/<id>.json`, and **Commit** combines them into `graph/GRAPH.json` the way it combines the [Trips](trips.md) into `TIMELINE.json`:
+Each preset and each group is one file, `graph/<id>.json`, and **Commit** combines them into `graph/GRAPH.json` the way it combines the [Trips](trips.md) into `TRIPS.json`:
 
 ```json
 {

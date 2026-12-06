@@ -2,56 +2,108 @@
   {
     "id": "abstract",
     "name": "Abstract",
-    "description": "Photos built around pattern, texture, line or repetition rather than a recognizable scene."
+    "description": "Photos built around pattern, texture, line or repetition rather than a recognizable scene.",
+    "photos": [
+      33, 35, 43, 45, 100, 117, 215, 256, 260, 261, 262, 271, 279, 284, 288, 290, 292, 298, 303,
+      309, 310, 379, 380, 382, 385, 390, 391, 397, 415, 421, 447, 451, 455, 470, 477, 478, 504, 519,
+      521, 523, 555, 556, 558, 561, 562, 564, 565, 570, 585, 589, 602, 604, 605, 606, 621, 627, 758,
+      760, 802, 809, 810, 811, 813, 820, 821, 826, 827, 828, 866, 867, 868, 870, 939, 941
+    ]
   },
   {
     "id": "architecture",
     "name": "Architecture",
-    "description": ""
+    "description": "",
+    "photos": [
+      33, 34, 35, 39, 41, 43, 44, 45, 117, 124, 126, 127, 130, 163, 167, 176, 209, 210, 211, 212,
+      216, 217, 220, 221, 225, 226, 243, 244, 252, 254, 255, 256, 259, 260, 271, 274, 275, 277, 278,
+      279, 281, 284, 288, 289, 290, 291, 292, 294, 297, 298, 301, 302, 309, 310, 357, 359, 376, 378,
+      381, 384, 385, 389, 390, 392, 393, 394, 397, 398, 400, 402, 413, 429, 435, 436, 440, 441, 442,
+      443, 448, 451, 452, 472, 480, 489, 494, 504, 511, 518, 520, 521, 522, 523, 531, 553, 559, 560,
+      561, 563, 570, 574, 577, 584, 586, 587, 601, 602, 603, 604, 607, 610, 611, 612, 616, 617, 619,
+      622, 624, 748, 751, 752, 754, 755, 756, 757, 759, 760, 762, 787, 788, 789, 790, 791, 792, 793,
+      794, 795, 796, 798, 799, 800, 801, 803, 804, 806, 807, 808, 809, 811, 812, 813, 814, 815, 816,
+      817, 818, 820, 821, 823, 829, 865, 868, 869, 870, 872, 873, 875, 876, 877, 878, 907, 938, 939,
+      940, 941
+    ]
   },
   {
     "id": "cityscape",
     "name": "Cityscape",
-    "description": "Wide views of a city or town as a whole, such as skylines, rooftops and urban sprawl."
+    "description": "Wide views of a city or town as a whole, such as skylines, rooftops and urban sprawl.",
+    "photos": [
+      44, 217, 244, 245, 246, 247, 248, 258, 267, 307, 386, 387, 388, 395, 396, 418, 419, 420, 424,
+      443, 456, 489, 490, 491, 492, 517, 566, 601, 617, 745, 747, 749, 766, 767, 768, 769, 944, 949
+    ]
   },
   {
     "id": "landscape",
     "name": "Landscape",
-    "description": "Wide views of natural or open scenery, such as deserts, seas, lakes and mountains."
+    "description": "Wide views of natural or open scenery, such as deserts, seas, lakes and mountains.",
+    "photos": [
+      153, 198, 211, 222, 223, 253, 264, 265, 266, 267, 291, 293, 365, 366, 367, 368, 386, 387, 388,
+      393, 394, 395, 396, 399, 402, 405, 417, 418, 419, 420, 425, 427, 446, 469, 471, 473, 474, 475,
+      476, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 511, 597, 598, 613, 614, 615, 618,
+      620, 745, 747, 749, 750, 764, 765, 766, 767, 768, 789, 795, 796, 798, 805, 807, 822, 823, 824,
+      829, 869, 871, 872, 873, 876, 944, 946, 947, 948, 949, 950, 951
+    ]
   },
   {
     "id": "macro",
     "name": "Macro",
-    "description": ""
+    "description": "",
+    "photos": [8, 95, 133, 286, 287, 753, 761, 810, 827, 828]
   },
   {
     "id": "nature",
     "name": "Nature",
-    "description": "Close looks at the natural world, such as plants, fungi, moss and forest floors."
+    "description": "Close looks at the natural world, such as plants, fungi, moss and forest floors.",
+    "photos": [
+      8, 95, 114, 215, 253, 264, 286, 287, 379, 380, 415, 447, 469, 470, 471, 472, 473, 474, 475,
+      476, 477, 478, 479, 485, 503, 621, 752, 753, 758, 761, 763, 797, 800, 805, 814, 815, 817, 818,
+      871
+    ]
   },
   {
     "id": "portrait",
     "name": "Portrait",
-    "description": "Photos centered on a person, posed or candid, where the subject is the point of the picture."
+    "description": "Photos centered on a person, posed or candid, where the subject is the point of the picture.",
+    "photos": [16, 197, 213]
   },
   {
     "id": "street",
     "name": "Street",
-    "description": ""
+    "description": "",
+    "photos": [
+      6, 7, 16, 23, 24, 34, 36, 37, 38, 39, 40, 41, 42, 46, 100, 124, 126, 127, 149, 163, 165, 167,
+      198, 210, 212, 213, 214, 216, 218, 219, 220, 221, 222, 223, 224, 225, 226, 243, 246, 249, 250,
+      251, 257, 261, 263, 265, 266, 274, 275, 278, 281, 282, 283, 294, 297, 299, 300, 301, 302, 303,
+      305, 306, 307, 357, 377, 383, 392, 399, 400, 406, 407, 413, 421, 424, 425, 426, 427, 429, 434,
+      435, 436, 439, 440, 441, 442, 446, 448, 449, 450, 452, 453, 454, 455, 482, 483, 486, 490, 492,
+      493, 494, 513, 514, 515, 516, 517, 520, 522, 524, 525, 526, 527, 528, 529, 530, 553, 554, 557,
+      559, 560, 562, 563, 566, 567, 568, 569, 571, 572, 573, 574, 575, 576, 577, 578, 579, 580, 581,
+      582, 583, 584, 587, 588, 589, 590, 591, 592, 593, 594, 595, 596, 598, 599, 600, 603, 605, 606,
+      607, 608, 609, 610, 611, 612, 613, 614, 615, 616, 618, 620, 623, 624, 625, 626, 628, 744, 788,
+      790, 791, 792, 801, 803, 804, 806, 808, 812, 819, 822, 824, 829, 864, 865, 866, 875, 877, 878,
+      907, 938, 945
+    ]
   },
   {
     "id": "tilt-shift",
     "name": "Tilt-Shift",
-    "description": ""
+    "description": "",
+    "photos": [131, 132]
   },
   {
     "id": "transportation",
     "name": "Transportation",
-    "description": "Photos centered on vehicles such as trains, buses and boats, and the journeys they make."
+    "description": "Photos centered on vehicles such as trains, buses and boats, and the journeys they make.",
+    "photos": [787, 825, 826, 864, 942, 943, 952, 953]
   },
   {
     "id": "wildlife",
     "name": "Wildlife",
-    "description": "Photos of animals, from birds in the city to creatures in the wild."
+    "description": "Photos of animals, from birds in the city to creatures in the wild.",
+    "photos": [9, 23, 95, 257, 402, 503, 761, 820, 874, 950]
   }
 ]

@@ -50,7 +50,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["trains", "platform", "train-station", "railway"],
-  "genres": ["transportation"],
   "places": [
     {
       "relation": "at",

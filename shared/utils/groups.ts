@@ -58,6 +58,11 @@ export interface Group {
    * at the top, under Spotlight Tags.
    */
   favorite?: boolean;
+  /**
+   * For a genre, the IDs of its photos, in order of ID. A photo's genres come from here, since its
+   * own JSON doesn't list them (`photosWithGenres` in `all-photos.ts`).
+   */
+  photos?: number[];
 }
 
 /** One row of an album's layout: Markdown text above, its photos side by side, and text below. */

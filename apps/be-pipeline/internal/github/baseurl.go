@@ -92,6 +92,9 @@ type photoFile struct {
 	content       []byte
 	leaves        []imageString
 	err           string
+	// listed is the IDs of the groups that list the photo, by the folder of
+	// their kind (see Kind.ListsPhotos), such as its genres.
+	listed map[string][]string
 }
 
 // baseURLScan is every photo file as the next Commit will have it.
@@ -413,9 +416,12 @@ func (c *Client) scanPhotos(ctx context.Context, gh settings.GitHub) (baseURLSca
 		return baseURLScan{}, perr
 	}
 	scan := baseURLScan{w: w, t: w.t, folder: folder, branch: w.branch(), pr: w.pr}
+	members := w.photoMembers()
 	for _, p := range w.paths(folder, AllPhotosFile) {
 		if !skippedDataFiles[strings.ToLower(path.Base(p))] {
-			scan.files = append(scan.files, w.readPhoto(p))
+			f := w.readPhoto(p)
+			f.listed = listedIn(members, f.content)
+			scan.files = append(scan.files, f)
 		}
 	}
 	return scan, nil

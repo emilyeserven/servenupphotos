@@ -234,7 +234,7 @@ async function fromPullRequest({ repo, pull }, kind) {
 /** Every entry in the kind's data folder, sorted by file name, and how many files there were. */
 async function readDataFolder(kind) {
   const dataDir = path.join(root, DATA_PATH, kind.folder);
-  // TRIPPAGES.json is baked by Commit next to TRIPLINES.json, and isn't a trip line.
+  // TRIPPAGES.json is baked by Commit next to TRIPSLINES.json, and isn't a trip line.
   const skipped = new Set([`${kind.all}.json`, `${kind.all}.local.json`, "TRIPPAGES.json"]);
   const files = (await readdir(dataDir, { withFileTypes: true }).catch(() => []))
     .filter(

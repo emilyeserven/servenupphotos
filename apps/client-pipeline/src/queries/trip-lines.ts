@@ -128,7 +128,7 @@ export type ViaBy = "road" | "foot";
 
 /**
  * A trip line file: the route of one day, which the portfolio's map draws. Commit combines them
- * into TRIPLINES.json, and bakes them with their photos' spots into TRIPLINES.geo.json.
+ * into TRIPSLINES.json, and bakes them with their photos' spots into TRIPLINES.geo.json.
  */
 export interface TripLine {
   /** The day, such as "2026-09-23". */
@@ -223,7 +223,7 @@ function isTripLine(value: unknown): value is TripLine {
   return typeof line?.day === "string" && Array.isArray(line.segments);
 }
 
-/** TRIPLINES.json with the changes since, at the pull request's head or else on the base branch. */
+/** TRIPSLINES.json with the changes since, at the pull request's head or else on the base branch. */
 function lineEntries(data: CombinedData): unknown[] {
   return (data.head ?? data.base).triplines?.data ?? [];
 }

@@ -6,7 +6,7 @@ name: Combine photo data
 # gear-photos/GEARPHOTOS.json), each every other JSON file in its folder as one array sorted by file name. Photos without a title, or set aside as Undecided, are drafts and are left out
 # of ALLPHOTOS.json, unless include_untitled is checked (see docs/drafts.md); photos that lost in a Compare group (in compare/) always are (see docs/compare-groups.md), and so are casual photos (see docs/trip-pages.md). The pipeline's Commit button
 # does the same itself (CommitCombined in apps/be-pipeline), and also bakes
-# triplines/TRIPLINES.geo.json and triplines/TRIPPAGES.json, which this leaves as they are, with the same
+# trips-lines/TRIPLINES.geo.json and trips-lines/TRIPPAGES.json, which this leaves as they are, with the same
 # commit message, so this only runs when started by hand from the Actions
 # tab, as a fallback.
 

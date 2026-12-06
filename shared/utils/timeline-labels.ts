@@ -1,5 +1,5 @@
 import { localFile } from "#utils/localize";
-import committedLabels from "@servenup/photo-data/timeline/TIMELINE.json";
+import committedLabels from "@servenup/photo-data/trips/TRIPS.json";
 
 /** A name for a run of days, which the Timeline shows beside them. */
 interface DayName {
@@ -11,7 +11,7 @@ interface DayName {
 }
 
 /**
- * A Trip from TIMELINE.json: a name for a run of days, such as "Japan", which the Timeline shows
+ * A Trip from TRIPS.json: a name for a run of days, such as "Japan", which the Timeline shows
  * beside the days it covers, unless one of its own labels covers the day.
  */
 export interface TimelineLabel extends DayName {
@@ -23,11 +23,11 @@ export interface TimelineLabel extends DayName {
   labels?: DayName[];
 }
 
-// Like ALLPHOTOS.local.json, TIMELINE.local.json is git-ignored and only there locally.
-/** Every timeline label, from TIMELINE.json. */
+// Like ALLPHOTOS.local.json, TRIPS.local.json is git-ignored and only there locally.
+/** Every timeline label, from TRIPS.json. */
 const timelineLabels: TimelineLabel[] =
   localFile(
-    import.meta.glob<TimelineLabel[]>("@servenup/photo-data/timeline/TIMELINE.local.json", {
+    import.meta.glob<TimelineLabel[]>("@servenup/photo-data/trips/TRIPS.local.json", {
       eager: true,
       import: "default",
     }),

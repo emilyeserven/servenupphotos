@@ -30,7 +30,7 @@ function counted(n: number, noun: string): string {
 
 /** A Trip whose lines the map can draw, as the Places menu's Trip tab lists it. */
 export interface MapTrip {
-  /** The Trip's ID from TIMELINE.json, or `NO_TRIP` for the days in none. */
+  /** The Trip's ID from TRIPS.json, or `NO_TRIP` for the days in none. */
   id: string;
   /** The Trip's name, or "Days in no trip". */
   name: string;

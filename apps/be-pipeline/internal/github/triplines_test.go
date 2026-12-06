@@ -36,7 +36,7 @@ func TestSaveTripLine(t *testing.T) {
 	if _, err := c.SaveTripLine(t.Context(), placesGH, line); err != nil {
 		t.Fatalf("SaveTripLine() error = %v", err)
 	}
-	saved := staged(t, c, dataRoot+"/triplines/2026-09-23.json")
+	saved := staged(t, c, dataRoot+"/trips-lines/2026-09-23.json")
 	if !strings.Contains(saved, `"day": "2026-09-23"`) || !strings.Contains(saved, `"label": "Hotel"`) {
 		t.Errorf("saved %s", saved)
 	}
@@ -63,19 +63,19 @@ func TestSaveTripLine(t *testing.T) {
 	if _, err := c.SaveTripLine(t.Context(), placesGH, TripLine{ID: "2026-09-24", Auto: true, Segments: line.Segments}); err != nil {
 		t.Fatalf("auto: SaveTripLine() error = %v", err)
 	}
-	if saved := staged(t, c, dataRoot+"/triplines/2026-09-24.json"); !strings.Contains(saved, `"segments": []`) {
+	if saved := staged(t, c, dataRoot+"/trips-lines/2026-09-24.json"); !strings.Contains(saved, `"segments": []`) {
 		t.Errorf("auto saved %s", saved)
 	}
 	if _, err := c.SaveTripLine(t.Context(), placesGH, TripLine{ID: "2026-09-23", Auto: true}); err != nil {
 		t.Fatalf("auto: SaveTripLine() error = %v", err)
 	}
-	if saved := staged(t, c, dataRoot+"/triplines/2026-09-23.json"); !strings.Contains(saved, `"mode": "walk"`) {
+	if saved := staged(t, c, dataRoot+"/trips-lines/2026-09-23.json"); !strings.Contains(saved, `"mode": "walk"`) {
 		t.Errorf("auto saved %s", saved)
 	}
 }
 
 func TestCommitCombinedRefreshesAutoLines(t *testing.T) {
-	file := dataRoot + "/triplines/2026-09-23.json"
+	file := dataRoot + "/trips-lines/2026-09-23.json"
 	stale := `{"id":"2026-09-23","day":"2026-09-23","auto":true,"segments":[]}`
 	f, c := newMainRepo(t, with(emptyLists, with(tripPhotos, map[string]string{file: stale})))
 	if _, err := c.CommitCombined(t.Context(), pullGH, nil); err != nil {
@@ -88,8 +88,8 @@ func TestCommitCombinedRefreshesAutoLines(t *testing.T) {
 	if got := tree[file]; got != string(formatJSONFile([]byte(got))) {
 		t.Errorf("committed line isn't formatted the way oxfmt does:\n%s", got)
 	}
-	if got := tree[dataRoot+"/triplines/TRIPLINES.json"]; !strings.Contains(got, `"walk"`) {
-		t.Errorf("TRIPLINES.json = %s", got)
+	if got := tree[dataRoot+"/trips-lines/TRIPSLINES.json"]; !strings.Contains(got, `"walk"`) {
+		t.Errorf("TRIPSLINES.json = %s", got)
 	}
 }
 
@@ -145,7 +145,7 @@ func TestCommitCombinedBakesTripLines(t *testing.T) {
 	if got.Counts["triplines"] != 2 || got.Counts["tripLineSegments"] != 2 {
 		t.Errorf("counts = %v", got.Counts)
 	}
-	baked := f.committedTree()[dataRoot+"/triplines/"+TripLinesMapFile]
+	baked := f.committedTree()[dataRoot+"/trips-lines/"+TripLinesMapFile]
 	for _, want := range []string{`"mode": "walk"`, `"start": "Hotel"`, `"mode": "subway"`, `[135.9, 35.1]`, `"photos": [11, 12]`} {
 		if !strings.Contains(baked, want) {
 			t.Errorf("baked map has no %s:\n%s", want, baked)
@@ -212,7 +212,7 @@ func TestRouteTripLine(t *testing.T) {
 		t.Errorf("routed %+v", got.Line.Segments)
 	}
 	// Nothing is saved until the routed line is.
-	if _, ok := stagedContent(t, c, dataRoot+"/triplines/2026-09-23.json"); ok {
+	if _, ok := stagedContent(t, c, dataRoot+"/trips-lines/2026-09-23.json"); ok {
 		t.Error("RouteTripLine() saved the line")
 	}
 	if _, err := c.SaveTripLine(t.Context(), placesGH, got.Line); err != nil {
@@ -221,7 +221,7 @@ func TestRouteTripLine(t *testing.T) {
 	if _, err := c.CommitCombined(t.Context(), pullGH, nil); err != nil {
 		t.Fatalf("CommitCombined() error = %v", err)
 	}
-	baked := f.committedTree()[dataRoot+"/triplines/"+TripLinesMapFile]
+	baked := f.committedTree()[dataRoot+"/trips-lines/"+TripLinesMapFile]
 	// The walk follows its path; the car, with none, goes straight to its end.
 	for _, want := range []string{"135.712346", "[135.9, 35.2]"} {
 		if !strings.Contains(baked, want) {

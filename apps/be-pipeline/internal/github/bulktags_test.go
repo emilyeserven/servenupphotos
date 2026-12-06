@@ -21,6 +21,12 @@ func bulkTagRepo(t *testing.T, photos map[string]string) (*fakeGitHub, *Client) 
 		dataRoot + "/metadata-groups/wide-angle.json": `{"id":"wide-angle","name":"Wide angle","field":"focalLength","values":[]}`,
 	}
 	for name, content := range photos {
+		// A name starting with "/" is a file in the data folder, such as a
+		// genre file that lists its photos.
+		if strings.HasPrefix(name, "/") {
+			files[dataRoot+name] = content
+			continue
+		}
 		files[photosDir+name] = content
 	}
 	f.openPull(prBranch, files)
@@ -34,7 +40,7 @@ func TestPickBulkTagPhotos(t *testing.T) {
 		"b.json": `{"tags":["temple"],"city":"Kyoto","createDate":"2024:04:01 12:00:00"}`,
 		"c.json": `{"tags":[],"city":"Kyoto","createDate":"2019:01:01 00:00:00"}`,
 		"g.json": `{"tags":[],"customCity":"Kyoto","createDate":"2024:04:01 18:00:00"}`,
-		"d.json": `{"tags":["temple","lanterns"],"customCity":"kyoto","genres":["street"]}`,
+		"d.json": `{"tags":["temple","lanterns"],"customCity":"kyoto"}`,
 		"e.json": `{"tags":[],"city":"Paris"}`,
 		"f.json": `{"file":`,
 	})

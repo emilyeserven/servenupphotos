@@ -23,8 +23,13 @@ type UpdatedFile struct {
 	// Before is the file's data before the save, at its old path when it was
 	// renamed.
 	Before json.RawMessage `json:"before"`
-	// Data is the file's data as saved.
+	// Data is the file's data as saved, without the photo's genres, which
+	// the genre files keep (see Kind.ListsPhotos).
 	Data json.RawMessage `json:"data"`
+	// Changes are the group files the save changed besides the photo's,
+	// before and after, such as the genres that now list it or don't; left
+	// out when there are none.
+	Changes []ScanChange `json:"changes,omitempty"`
 }
 
 // Update replaces the content of file, a photo JSON file in flight or already
@@ -47,7 +52,7 @@ func (c *Client) Update(ctx context.Context, gh settings.GitHub, file, newName s
 	if !isPhotoData(folder, file) {
 		return UpdatedFile{}, publishErr(http.StatusBadRequest, "Only photo JSON files in %s can be edited.", folder)
 	}
-	content, perr := photoContent(data)
+	content, edits, perr := storedPhotoContent(data)
 	if perr != nil {
 		return UpdatedFile{}, perr
 	}
@@ -64,17 +69,21 @@ func (c *Client) Update(ctx context.Context, gh settings.GitHub, file, newName s
 		return UpdatedFile{}, perr
 	}
 	content = w.stampAdded(content, c.now())
-	result := UpdatedFile{Path: dest, Before: json.RawMessage(current), Data: json.RawMessage(content)}
+	groups, perr := updatedMembers(w, edits)
+	if perr != nil {
+		return UpdatedFile{}, perr
+	}
+	result := UpdatedFile{Path: dest, Before: json.RawMessage(current), Data: json.RawMessage(content), Changes: groups}
 	if w.pr != nil {
 		result.PullRequestURL = w.pr.HTMLURL
 	}
-	changes := map[string][]byte{dest: content}
+	changes := withGroupFiles(map[string][]byte{dest: content}, groups)
 	if dest != file {
 		if perr := w.renamable(file, dest); perr != nil {
 			return UpdatedFile{}, perr
 		}
 		changes[file] = nil
-	} else if bytes.Equal(current, content) {
+	} else if bytes.Equal(current, content) && len(groups) == 0 {
 		return result, nil
 	}
 	if perr := c.save(w, changes); perr != nil {
@@ -137,4 +146,45 @@ func photoContent(data json.RawMessage) ([]byte, *PublishError) {
 	}
 	out.WriteByte('\n')
 	return out.Bytes(), nil
+}
+
+// storedPhotoContent is data, a photo file as a page sends it, as it's
+// saved, without its groups of the kinds that list their photos, and the
+// edits that give it those groups (see withoutMembers).
+func storedPhotoContent(data json.RawMessage) ([]byte, map[string]memberEdit, *PublishError) {
+	content, perr := photoContent(data)
+	if perr != nil {
+		return nil, nil, perr
+	}
+	content, edits, err := withoutMembers(content)
+	if err != nil {
+		return nil, nil, publishErr(http.StatusBadRequest, "The photo data must be a JSON object with lists of IDs.")
+	}
+	return content, edits, nil
+}
+
+// withGroupFiles is changes with each of groups' content after the save.
+func withGroupFiles(changes map[string][]byte, groups []ScanChange) map[string][]byte {
+	for _, g := range groups {
+		changes[g.Path] = g.After
+	}
+	return changes
+}
+
+// updatedMembers is the group files edits change, for each kind that lists
+// its photos, such as the genres an edited photo is now in or not.
+func updatedMembers(w *workspace, edits map[string]memberEdit) ([]ScanChange, *PublishError) {
+	var out []ScanChange
+	for _, k := range memberKinds() {
+		e, ok := edits[k.Folder]
+		if !ok {
+			continue
+		}
+		changes, perr := w.memberChanges(k, nil, []memberEdit{e})
+		if perr != nil {
+			return nil, perr
+		}
+		out = append(out, changes...)
+	}
+	return out, nil
 }

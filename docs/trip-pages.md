@@ -21,7 +21,7 @@ A photo added to the day later shows in the editor in its place, and joins the p
 
 ## The file
 
-Each day's story is `triplines/story-<YYYY-MM-DD>.json`, in the trip lines folder next to the days' lines, so it's listed, combined into `TRIPLINES.json` and committed with them (`PUT` and `DELETE /api/tripstories/story-<day>` → `/tripstories/{id}`, `be-pipeline/internal/github/tripstories.go`):
+Each day's story is `trips-lines/story-<YYYY-MM-DD>.json`, in the trip lines folder next to the days' lines, so it's listed, combined into `TRIPSLINES.json` and committed with them (`PUT` and `DELETE /api/tripstories/story-<day>` → `/tripstories/{id}`, `be-pipeline/internal/github/tripstories.go`):
 
 ```json
 {
@@ -55,7 +55,7 @@ A day's [trip stops](trip-lines/trip-stops.md), such as a restaurant, show in it
 
 ## The baked pages: `TRIPPAGES.json`
 
-Every Commit also writes `triplines/TRIPPAGES.json` from the story and Trip files (`trippages.go`), newest first, and counts its pages (`tripPages`). Like `TRIPLINES.geo.json`, it's left out of `TRIPLINES.json`, and the **Combine photo data** workflow leaves it as it is.
+Every Commit also writes `trips-lines/TRIPPAGES.json` from the story and Trip files (`trippages.go`), newest first, and counts its pages (`tripPages`). Like `TRIPLINES.geo.json`, it's left out of `TRIPSLINES.json`, and the **Combine photo data** workflow leaves it as it is.
 
 ```json
 [
@@ -89,7 +89,7 @@ Every Commit also writes `triplines/TRIPPAGES.json` from the story and Trip file
 
 A Trip with a story on any of its days is one page, with those days in order. A day with a story in no Trip is a page of its own, with the ID `day-` and the day and no name. The portfolio reads only this file, not every line's path.
 
-> **Frontend analogy:** `TRIPPAGES.json` is a derived selector baked ahead of time: the day files are normalized state, and this is the denormalized view the page needs, so the browser doesn't load `TRIPLINES.json` to group them.
+> **Frontend analogy:** `TRIPPAGES.json` is a derived selector baked ahead of time: the day files are normalized state, and this is the denormalized view the page needs, so the browser doesn't load `TRIPSLINES.json` to group them.
 
 ## On the portfolio
 

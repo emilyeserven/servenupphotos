@@ -50,7 +50,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["observation-towers", "skyscrapers", "road", "traffic", "hills", "trees"],
-  "genres": ["cityscape", "street"],
   "places": [
     {
       "relation": "on",

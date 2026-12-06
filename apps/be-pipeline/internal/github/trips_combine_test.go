@@ -16,7 +16,7 @@ func TestTripLabels(t *testing.T) {
 	if _, err := c.SaveTrip(t.Context(), placesGH, trip); err != nil {
 		t.Fatalf("SaveTrip() error = %v", err)
 	}
-	if saved := staged(t, c, dataRoot+"/timeline/kj.json"); !strings.Contains(saved, `"name": "Korea"`) {
+	if saved := staged(t, c, dataRoot+"/trips/kj.json"); !strings.Contains(saved, `"name": "Korea"`) {
 		t.Errorf("saved %s", saved)
 	}
 	bad := func(labels ...TripLabel) Trip {
@@ -38,11 +38,11 @@ func TestTripLabels(t *testing.T) {
 
 func TestCombineTrips(t *testing.T) {
 	_, c := newMainRepo(t, with(tripPhotos, map[string]string{
-		dataRoot + "/timeline/korea.json":       `{"id":"korea","name":"Korea","start":"2026-09-20","end":"2026-09-21"}`,
-		dataRoot + "/timeline/japan.json":       `{"id":"japan","name":"Japan","start":"2026-09-22","end":"2026-10-02"}`,
-		dataRoot + "/timeline/home.json":        `{"id":"home","name":"Home","start":"2026-10-03","end":"2026-10-05"}`,
-		dataRoot + "/timeline/later.json":       `{"id":"later","name":"Later","start":"2026-11-01","end":"2026-11-02"}`,
-		dataRoot + "/triplines/trip-osaka.json": `{"id":"trip-osaka","name":"Osaka","start":"2026-10-06","end":"2026-10-07","legs":[]}`,
+		dataRoot + "/trips/korea.json":            `{"id":"korea","name":"Korea","start":"2026-09-20","end":"2026-09-21"}`,
+		dataRoot + "/trips/japan.json":            `{"id":"japan","name":"Japan","start":"2026-09-22","end":"2026-10-02"}`,
+		dataRoot + "/trips/home.json":             `{"id":"home","name":"Home","start":"2026-10-03","end":"2026-10-05"}`,
+		dataRoot + "/trips/later.json":            `{"id":"later","name":"Later","start":"2026-11-01","end":"2026-11-02"}`,
+		dataRoot + "/trips-lines/trip-osaka.json": `{"id":"trip-osaka","name":"Osaka","start":"2026-10-06","end":"2026-10-07","legs":[]}`,
 	}))
 	combined := Trip{ID: "korea", Name: "Korea and Japan", Start: "2026-09-20", End: "2026-10-02", Labels: []TripLabel{
 		{Name: "Korea", Start: "2026-09-20", End: "2026-09-21"},
@@ -55,10 +55,10 @@ func TestCombineTrips(t *testing.T) {
 	if len(got.Changes) != 2 {
 		t.Errorf("changes = %+v, want the combined Trip saved and Japan removed", got.Changes)
 	}
-	if f, _ := stagedContent(t, c, dataRoot+"/timeline/japan.json"); !f.Deleted {
+	if f, _ := stagedContent(t, c, dataRoot+"/trips/japan.json"); !f.Deleted {
 		t.Error("Japan wasn't removed")
 	}
-	if saved := staged(t, c, dataRoot+"/timeline/korea.json"); !strings.Contains(saved, "Korea and Japan") {
+	if saved := staged(t, c, dataRoot+"/trips/korea.json"); !strings.Contains(saved, "Korea and Japan") {
 		t.Errorf("saved %s", saved)
 	}
 	// A Trip saved before in the trip lines folder can be combined too.
@@ -66,7 +66,7 @@ func TestCombineTrips(t *testing.T) {
 	if _, err := c.CombineTrips(t.Context(), placesGH, both, []string{"home", "trip-osaka"}); err != nil {
 		t.Fatalf("CombineTrips() with a Trip from before: error = %v", err)
 	}
-	if f, _ := stagedContent(t, c, dataRoot+"/triplines/trip-osaka.json"); !f.Deleted {
+	if f, _ := stagedContent(t, c, dataRoot+"/trips-lines/trip-osaka.json"); !f.Deleted {
 		t.Error("the Trip from before wasn't removed")
 	}
 	for name, tt := range map[string]struct {

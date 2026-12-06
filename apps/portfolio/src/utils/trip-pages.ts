@@ -1,7 +1,7 @@
 import { format, parseISO } from "date-fns";
 import type { PhotoText } from "#components/album-rows";
 import type { ImagePhoto } from "#utils/spotlight-zones";
-import committedPages from "@servenup/photo-data/triplines/TRIPPAGES.json";
+import committedPages from "@servenup/photo-data/trips-lines/TRIPPAGES.json";
 import type { StopNaming } from "@servenup/shared/utils/localize";
 
 /** One photo of a day's story on a Trip page, as the pipeline wrote it. */

@@ -71,7 +71,7 @@ type bulkPhoto struct {
 // readBulkPhoto reads what Bulk Tagging compares from f, a readable photo file.
 func readBulkPhoto(f photoFile) bulkPhoto {
 	var data struct {
-		Albums, Tags, Genres         []string
+		Albums, Tags                 []string
 		Places                       []struct{ ID string }
 		City, CustomCity             *string
 		Country, CustomCountry       *string
@@ -79,7 +79,7 @@ func readBulkPhoto(f photoFile) bulkPhoto {
 	}
 	_ = json.Unmarshal(f.content, &data)
 	p := bulkPhoto{
-		file: f, name: strings.TrimSuffix(path.Base(f.path), path.Ext(f.path)), albums: data.Albums, tags: data.Tags, genres: data.Genres,
+		file: f, name: strings.TrimSuffix(path.Base(f.path), path.Ext(f.path)), albums: data.Albums, tags: data.Tags, genres: f.listed[Genres.Folder],
 		city:    strings.ToLower(firstText(data.CustomCity, data.City)),
 		country: strings.ToLower(firstText(data.CustomCountry, data.Country)),
 		date:    firstText(data.CustomCreateDate, data.CreateDate),
@@ -292,5 +292,5 @@ func bulkTagPhoto(p bulkPhoto, related []string) BulkTagPhoto {
 	if related == nil {
 		related = []string{}
 	}
-	return BulkTagPhoto{Path: p.file.path, FileURL: p.file.fileURL, Name: p.name, Data: p.file.content, Related: related}
+	return BulkTagPhoto{Path: p.file.path, FileURL: p.file.fileURL, Name: p.name, Data: p.file.pageData(), Related: related}
 }
