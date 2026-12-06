@@ -106,12 +106,8 @@ func allReadable(scan plugin.PhotoScan, so string) error {
 	return nil
 }
 
-// failf is a failure the page shows, with status and the message format
-// makes, answered as {"message": …}.
-func failf(status int, format string, args ...any) error {
-	message := fmt.Sprintf(format, args...)
-	return &plugin.Failure{Status: status, Message: message, Body: map[string]string{"message": message}}
-}
+// failf is a failure the page shows (plugin.Failf).
+var failf = plugin.Failf
 
 // tagIDPattern is what a tag's ID looks like: lowercase kebab-case.
 var tagIDPattern = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)

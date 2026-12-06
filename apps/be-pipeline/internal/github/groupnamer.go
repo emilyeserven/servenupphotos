@@ -94,11 +94,3 @@ func pickedUpTo(scan baseURLScan, paths []string, limit int) ([]bulkPhoto, *Publ
 	}
 	return out, nil
 }
-
-// planNames is what names, the answer's names for p, add to it, where have
-// is the IDs it lists already. onFresh is told each new ID and the name it
-// was made from, every time one comes up.
-func (n *groupNamer) planNames(p bulkPhoto, have, names []string, onFresh func(id, name string)) BulkTagPhotoPlan {
-	plan := n.Plan(have, names, onFresh)
-	return BulkTagPhotoPlan{Path: p.file.path, Name: p.name, Add: plan.Add, Already: plan.Already, Skipped: plan.Skipped}
-}

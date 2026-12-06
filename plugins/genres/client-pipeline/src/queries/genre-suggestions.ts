@@ -82,16 +82,16 @@ interface GenreSuggestionsResult extends PendingSave {
  * ones already shown.
  */
 export const pickGenrePhotosMutation = mutationOptions({
-  mutationKey: ["data", "genre-suggestions", "pick"],
+  mutationKey: ["genres", "suggestions", "pick"],
   mutationFn: (body: { skip: string[]; count: number } & GenrePickWhich) =>
-    post<GenrePick>("/api/data/genre-suggestions/pick", body),
+    post<GenrePick>("/api/genres/suggestions/pick", body),
 });
 
 /** Reads the LLM's pasted answer for the picked photos and says what it would add, saving nothing. */
 export const previewGenreSuggestionsMutation = mutationOptions({
-  mutationKey: ["data", "genre-suggestions", "preview"],
+  mutationKey: ["genres", "suggestions", "preview"],
   mutationFn: (body: { paths: string[]; answer: string; reassign: boolean }) =>
-    post<GenreSuggestionsPreview>("/api/data/genre-suggestions/preview", body),
+    post<GenreSuggestionsPreview>("/api/genres/suggestions/preview", body),
 });
 
 /** The genre and photo files a Genre Suggestions save changed, as changes over the combined lists. */
@@ -107,8 +107,8 @@ function genreChanges(result: GenreSuggestionsResult) {
  * as changes waiting for Commit.
  */
 export const applyGenreSuggestionsMutation = mutationOptions({
-  mutationKey: ["data", "genre-suggestions", "apply"],
+  mutationKey: ["genres", "suggestions", "apply"],
   meta: { saves: true, changes: (result) => genreChanges(result as GenreSuggestionsResult) },
   mutationFn: (body: GenreSuggestions) =>
-    post<GenreSuggestionsResult>("/api/data/genre-suggestions", body),
+    post<GenreSuggestionsResult>("/api/genres/suggestions", body),
 });

@@ -44,17 +44,7 @@ func (s *server) addRoutes(r *plugin.Router) {
 	r.HandleFunc("PUT /tags/favorites", s.handleSetFavorites)
 }
 
-// step reads a T from the request's body, up to limit bytes (none when
-// limit is 0, for a step without a body), runs run with a context that ends
-// after toolTimeout, and answers its result, or failure when it fails
-// without a message for the page.
+// step runs one of the tag tools' steps, with toolTimeout (plugin.Step).
 func step[T any](w http.ResponseWriter, r *http.Request, limit int64, failure string, run func(ctx context.Context, req T) (any, error)) {
-	var req T
-	if limit > 0 && !plugin.ReadJSON(w, r, &req, limit) {
-		return
-	}
-	ctx, cancel := context.WithTimeout(r.Context(), toolTimeout)
-	defer cancel()
-	result, err := run(ctx, req)
-	plugin.WriteResult(w, result, err, failure)
+	plugin.Step(w, r, limit, toolTimeout, failure, run)
 }
