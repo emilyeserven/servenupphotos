@@ -1,4 +1,4 @@
-import { mutationOptions, queryOptions } from "@tanstack/react-query";
+import { type UseMutationResult, mutationOptions, queryOptions } from "@tanstack/react-query";
 import { post, requestBlob, requestJson } from "#queries/request";
 import type { Crop } from "#utils/crop";
 import { type FaceBox, roundedBox } from "#utils/face-boxes";
@@ -201,3 +201,14 @@ export const thumbnailCropQuery = (key: string) =>
     retry: false,
     staleTime: 0,
   });
+
+/**
+ * Pixelating an image's versions with the faces being edited, and saving the JSON that points at
+ * them: the photo's own on the Photo page, or its unedited original's. The face editor runs it.
+ */
+export interface PixelateSave {
+  /** Remakes the versions with the areas, then saves the JSON. */
+  mutation: UseMutationResult<void, Error, FaceBox[]>;
+  /** The versions were remade with the faces, but saving the JSON failed. */
+  remadeOnly: boolean;
+}

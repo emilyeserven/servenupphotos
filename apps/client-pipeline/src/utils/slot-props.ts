@@ -1,5 +1,10 @@
+import type { ReactNode } from "react";
+import type { Editable } from "#components/edit-in-flight/photo-json";
+import type { Edit, Save } from "#components/edit-in-flight/use-edit";
 import type { Group } from "#queries/organize";
 import type { InFlightFileRead, PublishedFile } from "#queries/photos";
+import type { PixelateSave } from "#queries/versions";
+import type { FaceBox } from "#utils/face-boxes";
 import type { PlannedPhoto } from "#utils/instagram-planned";
 import type { DayPhoto, PlannedShift } from "#utils/timezone-shift-plan";
 import type { GearKind } from "@servenup/shared/components/gear-info-slot";
@@ -98,6 +103,28 @@ export interface SlotProps {
     disabled: boolean;
     /** Puts the LLM's answer in the box, ready to review. */
     onAnswer: (answer: string) => void;
+  };
+  /** In the Photo page's Image section, under the Square Thumbnail: a card for the photo in R2, such as Pixelate faces. */
+  "photo-page.image": {
+    editable: Editable;
+    edit: Edit;
+    save: Save;
+    /** The rest of the Photo page is saving. */
+    disabled: boolean;
+  };
+  /** In the Raw vs Edited plugin's Pixelate the original card: the face editor on the unedited original. */
+  "raw-vs-edited.original-faces": {
+    /** The original JPEG in R2, drawn on and searched for faces. */
+    image: { key: string; url: string };
+    /** The areas saved for the original. */
+    saved: FaceBox[];
+    /** The areas to start editing from, such as the photo's own scaled into the edit's crop. */
+    initial: FaceBox[];
+    /** Remakes the original's versions with the areas and saves its file. */
+    pixelate: PixelateSave;
+    disabled: boolean;
+    /** More buttons for the editor's toolbar, given a way to add areas and whether it's locked. */
+    tools: (editor: { addAreas: (areas: FaceBox[]) => void }, locked: boolean) => ReactNode;
   };
   /** In the Photo page's Posts & related section, under the social media posts. */
   "photo-page.sharing": {

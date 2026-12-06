@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"image"
 	"image/color"
-	"os"
 	"testing"
 )
 
@@ -105,45 +104,6 @@ func TestEncodeOnlyRecordsItsFaces(t *testing.T) {
 		if e.Faces.String() != faces.String() {
 			t.Errorf("%s faces = %v, want %v", e.Name, e.Faces, faces)
 		}
-	}
-}
-
-func TestDetectFacesOnAPlainPhotoFindsNone(t *testing.T) {
-	faces, err := DetectFaces(stripes(300, 200))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if len(faces) != 0 {
-		t.Errorf("found %v on stripes", faces)
-	}
-}
-
-// testdata/face.jpg is Pigo's own sample photo (github.com/esimov/pigo,
-// testdata/sample.jpg, MIT): one person facing the camera.
-func TestDetectFacesFindsTheFace(t *testing.T) {
-	f, err := os.Open("testdata/face.jpg")
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer f.Close() //nolint:errcheck // read-only
-	img, err := Decode(f)
-	if err != nil {
-		t.Fatal(err)
-	}
-	faces, err := DetectFaces(img)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if len(faces) != 1 {
-		t.Fatalf("found %v, want one face", faces)
-	}
-	face := faces[0]
-	// The face is in the middle of the 320×400 photo.
-	if cx, cy := face.X+face.Width/2, face.Y+face.Height/2; cx < 120 || cx > 200 || cy < 150 || cy > 250 {
-		t.Errorf("face %+v isn't in the middle", face)
-	}
-	if face.Blocks != DefaultBlocks {
-		t.Errorf("blocks = %d, want %d", face.Blocks, DefaultBlocks)
 	}
 }
 
