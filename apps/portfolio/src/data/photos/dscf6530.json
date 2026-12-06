@@ -48,7 +48,6 @@
   "customLens": null,
   "albums": ["vertical-photos"],
   "tags": ["hangul", "alley", "cables", "power-lines", "signage", "urban-decay"],
-  "genres": ["street"],
   "places": [
     {
       "relation": "near",

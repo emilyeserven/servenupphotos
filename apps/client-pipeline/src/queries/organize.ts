@@ -1,7 +1,7 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
 import type { InFlightPullRequest, PublishResult } from "#queries/photos";
 import { del, post, put, requestJson } from "#queries/request";
-import { type PendingSave, changesByFolder, photoChanges } from "#queries/scan-changes";
+import { type PendingSave, changesByFolder, changesByKind } from "#queries/scan-changes";
 import { groupId } from "@servenup/shared/utils/entry-ids";
 
 /**
@@ -437,7 +437,7 @@ interface PhotoGroupsResult extends PendingSave {
 /** Adds albums, tags and genres to the photo files at `paths`, as changes waiting for Commit. */
 export const addPhotoGroupsMutation = mutationOptions({
   mutationKey: ["photos", "groups"],
-  meta: { saves: true, changes: (result) => photoChanges(result as PhotoGroupsResult) },
+  meta: { saves: true, changes: (result) => changesByKind(result as PhotoGroupsResult) },
   mutationFn: (add: PhotoGroups & { paths: string[] }) =>
     post<PhotoGroupsResult>("/api/photos/groups", add),
 });

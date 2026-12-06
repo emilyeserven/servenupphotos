@@ -48,7 +48,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["city-walls", "crowd", "skyline", "skyscrapers", "twilight", "city"],
-  "genres": ["cityscape", "street"],
   "places": [
     {
       "relation": "in",

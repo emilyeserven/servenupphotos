@@ -48,7 +48,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["city", "mountains", "apartments", "rooftops", "power-lines", "twilight", "haze"],
-  "genres": ["cityscape", "landscape"],
   "places": [
     {
       "relation": "from",

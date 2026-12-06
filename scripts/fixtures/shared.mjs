@@ -42,13 +42,25 @@ export function readFolder(kind, combined) {
   );
 }
 
-export const basePhotos = readFolder("photos", "ALLPHOTOS");
+export const baseGenres = readFolder("genres", "ALLGENRES");
+
+/**
+ * The committed photo files, each with its genres from the genre files that list it, as the
+ * backend answers with them (docs/photographic-genres.md#on-a-photo).
+ */
+export const basePhotos = readFolder("photos", "ALLPHOTOS").map((file) => ({
+  ...file,
+  data: {
+    ...file.data,
+    genres: baseGenres
+      .filter(({ data }) => (data.photos ?? []).includes(file.data.id))
+      .map(({ data }) => data.id),
+  },
+}));
 
 export const baseAlbums = readFolder("albums", "ALLALBUMS");
 
 export const baseTags = readFolder("tags", "ALLTAGS");
-
-export const baseGenres = readFolder("genres", "ALLGENRES");
 
 export const basePlaces = readFolder("places", "PLACES");
 
@@ -468,9 +480,10 @@ function metaGroupFile(id, name, field, { parent = "", order = 0, values = [], r
   };
 }
 
-/** A photographic genre file the pull request adds. */
+/** A photographic genre file the pull request adds or changes, with the photos it lists already. */
 function genreFile(id, name, description) {
-  return { path: `${FOLDER}/genres/${id}.json`, data: { id, name, description } };
+  const photos = baseGenres.find(({ data }) => data.id === id)?.data.photos ?? [];
+  return { path: `${FOLDER}/genres/${id}.json`, data: { id, name, description, photos } };
 }
 
 function placeFile(

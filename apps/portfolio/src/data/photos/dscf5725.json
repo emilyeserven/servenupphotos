@@ -50,7 +50,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["church", "park", "path", "crowd", "skyscrapers", "rain"],
-  "genres": ["street", "architecture"],
   "places": [
     {
       "relation": "in",

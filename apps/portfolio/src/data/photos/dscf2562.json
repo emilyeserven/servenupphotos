@@ -48,7 +48,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["coastline", "beach", "road", "city", "mountains", "haze", "waves"],
-  "genres": ["landscape", "cityscape"],
   "places": [
     {
       "relation": "overlooking",

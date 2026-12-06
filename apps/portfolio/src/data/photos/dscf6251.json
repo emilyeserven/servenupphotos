@@ -50,7 +50,6 @@
   "customLens": null,
   "albums": ["office-album"],
   "tags": ["night", "train-station", "silhouettes", "bicycles", "pedestrians"],
-  "genres": [],
   "places": [
     {
       "relation": "in front of",

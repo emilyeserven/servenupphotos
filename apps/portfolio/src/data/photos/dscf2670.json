@@ -48,7 +48,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["volleyball", "beach", "ocean", "waves", "cars", "crowd", "road"],
-  "genres": ["street", "landscape"],
   "places": [
     {
       "relation": "overlooking",

@@ -1,6 +1,8 @@
 package github
 
 import (
+	"cmp"
+	"encoding/json"
 	"slices"
 	"strings"
 	"testing"
@@ -8,14 +10,15 @@ import (
 
 // genreTreeRepo is bulkTagRepo's repository with Architecture, Temples under
 // it, and Street as genres, and photos in it.
-func genreTreeRepo(t *testing.T, photos map[string]string) *Client {
+// genres gives each genre's photos by ID.
+func genreTreeRepo(t *testing.T, photos map[string]string, genres map[string]string) *Client {
 	t.Helper()
 	f, c := newFakeGitHub(t)
 	files := map[string]string{
 		photosDir + "ALLPHOTOS.json":           "[]\n",
-		dataRoot + "/genres/street.json":       `{"id":"street","name":"Street","description":""}`,
-		dataRoot + "/genres/architecture.json": `{"id":"architecture","name":"Architecture","description":""}`,
-		dataRoot + "/genres/temples.json":      `{"id":"temples","name":"Temples","description":"","parent":"architecture"}`,
+		dataRoot + "/genres/street.json":       `{"id":"street","name":"Street","description":"","photos":` + cmp.Or(genres["street"], "[]") + `}`,
+		dataRoot + "/genres/architecture.json": `{"id":"architecture","name":"Architecture","description":"","photos":` + cmp.Or(genres["architecture"], "[]") + `}`,
+		dataRoot + "/genres/temples.json":      `{"id":"temples","name":"Temples","description":"","parent":"architecture","photos":` + cmp.Or(genres["temples"], "[]") + `}`,
 	}
 	for name, content := range photos {
 		files[photosDir+name] = content
@@ -26,11 +29,11 @@ func genreTreeRepo(t *testing.T, photos map[string]string) *Client {
 
 func TestPickGenrePhotosToReassign(t *testing.T) {
 	c := genreTreeRepo(t, map[string]string{
-		"a.json": `{"genres":["architecture"]}`,
-		"b.json": `{"genres":["temples","street"]}`,
-		"c.json": `{"genres":["street"]}`,
-		"d.json": `{"genres":[]}`,
-	})
+		"a.json": `{"id":1}`,
+		"b.json": `{"id":2}`,
+		"c.json": `{"id":3}`,
+		"d.json": `{"id":4}`,
+	}, map[string]string{"architecture": "[1]", "temples": "[2]", "street": "[2, 3]"})
 	names := func(o GenrePickOptions) []string {
 		got, err := c.PickGenrePhotos(t.Context(), baseURLSettings, o)
 		if err != nil {
@@ -55,9 +58,7 @@ func TestPickGenrePhotosToReassign(t *testing.T) {
 }
 
 func TestPreviewGenreReassignWithSubgenre(t *testing.T) {
-	c := genreTreeRepo(t, map[string]string{
-		"a.json": `{"genres":["architecture","street"]}`,
-	})
+	c := genreTreeRepo(t, map[string]string{"a.json": `{"id":1}`}, map[string]string{"architecture": "[1]", "street": "[1]"})
 	answer := `{
   "photos": [{"photo": "a", "genres": ["Traditional architecture", "Street"]}],
   "newGenres": [{"genre": "Traditional architecture", "parent": "Architecture", "description": "Old buildings."}]
@@ -77,9 +78,7 @@ func TestPreviewGenreReassignWithSubgenre(t *testing.T) {
 }
 
 func TestApplyGenreReassign(t *testing.T) {
-	c := genreTreeRepo(t, map[string]string{
-		"a.json": "{\n  \"genres\": [\n    \"architecture\",\n    \"street\"\n  ]\n}\n",
-	})
+	c := genreTreeRepo(t, map[string]string{"a.json": `{"id":1}`}, map[string]string{"architecture": "[1]", "street": "[1]"})
 	got, err := c.ApplyGenreSuggestions(t.Context(), baseURLSettings, GenreSuggestions{
 		NewGenres: []NewGroup{{ID: "traditional-architecture", Name: "Traditional architecture", Parent: "architecture"}},
 		Photos:    []GenrePhoto{{Path: photosDir + "a.json", Genres: []string{"traditional-architecture"}}},
@@ -91,13 +90,17 @@ func TestApplyGenreReassign(t *testing.T) {
 	if got.NewGenres != 1 || got.Photos != 1 {
 		t.Errorf("ApplyGenreSuggestions() = %+v, want 1 new genre and 1 photo", got)
 	}
-	a, _ := stagedContent(t, c, photosDir+"a.json")
-	if !strings.Contains(a.Content, `"traditional-architecture"`) || strings.Contains(a.Content, "street") {
-		t.Errorf("a.json = %s, want only traditional-architecture", a.Content)
-	}
 	genre, _ := stagedContent(t, c, dataRoot+"/genres/traditional-architecture.json")
-	if !strings.Contains(genre.Content, `"parent": "architecture"`) {
-		t.Errorf("traditional-architecture.json = %s, want it under architecture", genre.Content)
+	if !strings.Contains(genre.Content, `"parent": "architecture"`) || !strings.Contains(genre.Content, `"photos": [1]`) {
+		t.Errorf("traditional-architecture.json = %s, want it under architecture with a in it", genre.Content)
+	}
+	// Reassigning takes a out of the genres it had.
+	for _, id := range []string{"architecture", "street"} {
+		was, _ := stagedContent(t, c, dataRoot+"/genres/"+id+".json")
+		var g groupJSON
+		if json.Unmarshal([]byte(was.Content), &g) != nil || len(g.Photos) != 0 {
+			t.Errorf("%s.json = %s, want a taken out", id, was.Content)
+		}
 	}
 
 	empty := GenreSuggestions{Photos: []GenrePhoto{{Path: photosDir + "a.json"}}, Reassign: true}

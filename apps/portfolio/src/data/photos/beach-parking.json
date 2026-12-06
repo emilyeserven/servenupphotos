@@ -50,7 +50,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["beach", "road", "cars", "apartments", "coastline", "promenade", "crosswalk", "sand"],
-  "genres": ["street", "landscape"],
   "places": [
     {
       "relation": "overlooking",

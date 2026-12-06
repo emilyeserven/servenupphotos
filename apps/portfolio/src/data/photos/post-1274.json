@@ -48,7 +48,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["rust", "steel", "bridges", "river"],
-  "genres": [],
   "places": [
     {
       "relation": "in",

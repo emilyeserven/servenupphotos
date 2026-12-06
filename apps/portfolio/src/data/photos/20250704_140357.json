@@ -48,7 +48,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["graffiti", "rust", "steel", "road", "sidewalk", "crosswalk"],
-  "genres": ["street"],
   "places": [
     {
       "relation": "near",

@@ -1,5 +1,6 @@
 {
   "id": "transportation",
   "name": "Transportation",
-  "description": "Photos centered on vehicles such as trains, buses and boats, and the journeys they make."
+  "description": "Photos centered on vehicles such as trains, buses and boats, and the journeys they make.",
+  "photos": [787, 825, 826, 864, 942, 943, 952, 953]
 }

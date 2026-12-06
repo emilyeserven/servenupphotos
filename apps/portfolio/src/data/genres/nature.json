@@ -1,5 +1,9 @@
 {
   "id": "nature",
   "name": "Nature",
-  "description": "Close looks at the natural world, such as plants, fungi, moss and forest floors."
+  "description": "Close looks at the natural world, such as plants, fungi, moss and forest floors.",
+  "photos": [
+    8, 95, 114, 215, 253, 264, 286, 287, 379, 380, 415, 447, 469, 470, 471, 472, 473, 474, 475, 476,
+    477, 478, 479, 485, 503, 621, 752, 753, 758, 761, 763, 797, 800, 805, 814, 815, 817, 818, 871
+  ]
 }

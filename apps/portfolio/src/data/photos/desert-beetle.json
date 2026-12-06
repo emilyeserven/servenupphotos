@@ -48,7 +48,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["cars", "desert", "rock-formations", "clouds", "brick", "vintage"],
-  "genres": ["landscape"],
   "places": [
     {
       "relation": "in",

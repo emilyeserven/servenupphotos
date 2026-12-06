@@ -80,6 +80,9 @@ func (c *Client) saveGroupsOnPhotos(ctx context.Context, gh settings.GitHub, kin
 	if perr != nil {
 		return groupsSaved{}, perr
 	}
+	if kind.ListsPhotos {
+		return c.saveMembers(scan, kind, groupChanges, adds)
+	}
 	photoChanges, perr := groupedPhotos(scan, kind, groups[kind.Folder], adds)
 	if perr != nil {
 		return groupsSaved{}, perr
@@ -92,6 +95,58 @@ func (c *Client) saveGroupsOnPhotos(ctx context.Context, gh settings.GitHub, kin
 		return groupsSaved{}, perr
 	}
 	return groupsSaved{pendingSave: saved, made: len(groupChanges), photos: len(photoChanges)}, nil
+}
+
+// saveMembers saves made, new files of kind, a kind whose files list their
+// photos, with each of adds' photos added to the files of its IDs (or, when
+// it replaces, taken out of the others), all as one save in the pending
+// changes.
+func (c *Client) saveMembers(scan baseURLScan, kind Kind, made []ScanChange, adds []photoAdds) (groupsSaved, *PublishError) {
+	edits, perr := memberEditsOf(scan, adds)
+	if perr != nil {
+		return groupsSaved{}, perr
+	}
+	changes, perr := scan.w.memberChanges(kind, made, edits)
+	if perr != nil {
+		return groupsSaved{}, perr
+	}
+	moved := 0
+	for _, e := range edits {
+		if movesPhoto(e.photo, changes) {
+			moved++
+		}
+	}
+	if len(made)+moved == 0 {
+		return groupsSaved{}, publishErr(http.StatusConflict, "Those photos already have those %ss, so there's nothing to change.", kind.Name)
+	}
+	saved, perr := c.saveFiles(scan.w, changes)
+	if perr != nil {
+		return groupsSaved{}, perr
+	}
+	return groupsSaved{pendingSave: saved, made: len(made), photos: moved}, nil
+}
+
+// memberEditsOf is adds as edits to the group files that list their photos,
+// by each photo's ID, failing when a photo is listed twice or can't be read.
+func memberEditsOf(scan baseURLScan, adds []photoAdds) ([]memberEdit, *PublishError) {
+	edits := make([]memberEdit, 0, len(adds))
+	seen := map[string]bool{}
+	for _, p := range adds {
+		if seen[p.path] {
+			return nil, publishErr(http.StatusBadRequest, "%s is listed more than once.", p.path)
+		}
+		seen[p.path] = true
+		photos, perr := picked(scan, []string{p.path})
+		if perr != nil {
+			return nil, perr
+		}
+		id, ok := photoID(photos[0].file.content)
+		if !ok {
+			return nil, publishErr(http.StatusConflict, "%s has no photo ID, so nothing was changed. Fill in Missing fields on Update Data first.", p.path)
+		}
+		edits = append(edits, memberEdit{photo: id, ids: p.ids, replace: p.replace})
+	}
+	return edits, nil
 }
 
 // newGroupFiles is a new file of kind for each of made, as CreateGroup checks

@@ -105,7 +105,8 @@ type Data interface {
 	// after, and how many as "saved"), for WriteResult.
 	SaveAll(ctx context.Context, folder string, entries map[string]any) (any, error)
 	// Photos is every photo file that can be read, as the next Commit will
-	// have them, such as to compare their tags. It changes nothing.
+	// have them, such as to compare their tags, each with its genres under
+	// "genres" from the genre files that list it. It changes nothing.
 	Photos(ctx context.Context) ([]json.RawMessage, error)
 }
 

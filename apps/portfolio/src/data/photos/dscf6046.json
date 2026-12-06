@@ -50,7 +50,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["train-station", "subway", "signage"],
-  "genres": [],
   "places": [
     {
       "relation": "inside",

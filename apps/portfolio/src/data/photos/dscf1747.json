@@ -50,7 +50,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["road", "signposts", "hills", "street-lights", "sidewalk", "night"],
-  "genres": ["street"],
   "places": [
     {
       "relation": "on",
