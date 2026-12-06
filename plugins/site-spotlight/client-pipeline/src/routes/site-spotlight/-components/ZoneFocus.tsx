@@ -1,13 +1,13 @@
 import { useState } from "react";
-import { photoName } from "#components/group-photo-grid";
-import { PhotoFiles } from "#components/photo-files";
-import { SpotlightFocus } from "#components/spotlight-focus";
-import type { SocialCalendar, SocialPhoto } from "#queries/publish";
-import type { CombinedPhoto } from "#utils/group-photos";
-import { SPOTLIGHT_ZONE_FOCUS } from "#utils/photo-fields";
+import { SpotlightFocus } from "#routes/site-spotlight/-components/SpotlightFocus";
+import { wholePhoto } from "#routes/site-spotlight/-utils/spotlight-focus-edits";
 import type { SpotlightZone } from "#utils/site-spotlight";
-import { wholePhoto } from "#utils/spotlight-focus-edits";
-import { cn } from "#utils/utils";
+import { photoName } from "@servenup/client-pipeline/src/components/group-photo-grid";
+import { PhotoFiles } from "@servenup/client-pipeline/src/components/photo-files";
+import type { SocialCalendar, SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
+import type { CombinedPhoto } from "@servenup/client-pipeline/src/utils/group-photos";
+import { SPOTLIGHT_ZONE_FOCUS } from "@servenup/client-pipeline/src/utils/photo-fields";
+import { cn } from "@servenup/client-pipeline/src/utils/utils";
 
 interface ZoneFocusProps {
   zone: SpotlightZone;

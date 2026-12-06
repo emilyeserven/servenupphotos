@@ -1,12 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { Page } from "#components/page";
-import { QueryResult } from "#components/query-result";
-import { SiteSpotlight } from "#components/site-spotlight";
-import { settingsQuery } from "#queries/settings";
+import { SiteSpotlight } from "#routes/site-spotlight/-components/SiteSpotlight";
+import { Page } from "@servenup/client-pipeline/src/components/page";
+import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
+import { fixedCrumbs } from "@servenup/client-pipeline/src/components/sidebar/route-crumbs";
+import { settingsQuery } from "@servenup/client-pipeline/src/queries/settings";
 
-export const Route = createFileRoute("/site-spotlight")({
+export const Route = createFileRoute("/site-spotlight/")({
   component: SiteSpotlightPage,
+  staticData: { crumbs: fixedCrumbs("Publish", "Site Spotlight") },
 });
 
 /** The album each spotlight zone of the portfolio shows, saved as each album's `spotlightZones`. */

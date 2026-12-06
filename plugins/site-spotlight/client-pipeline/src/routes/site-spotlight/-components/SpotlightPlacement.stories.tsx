@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { SpotlightPlacement } from "#components/spotlight-placement";
+import { SpotlightPlacement } from "#routes/site-spotlight/-components/SpotlightPlacement";
 
 const meta = {
   component: SpotlightPlacement,

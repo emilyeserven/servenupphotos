@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { DecidedPhotoFiles } from "#components/photo-files";
-import { SpotlightFocus } from "#components/spotlight-focus";
+import { SpotlightFocus } from "#routes/site-spotlight/-components/SpotlightFocus";
 import { spotlightZones } from "#utils/site-spotlight";
+import { DecidedPhotoFiles } from "@servenup/client-pipeline/src/components/photo-files";
 
 /** Picking the focus of the first decided photo in the first spotlight zone. */
 function Focus() {

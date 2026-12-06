@@ -14,7 +14,6 @@ import {
   ScalingIcon,
   ScanTextIcon,
   SettingsIcon,
-  SparklesIcon,
 } from "lucide-react";
 import { type UpdateDataSection, updateDataSections } from "#components/update-data/sections";
 import type { FileRoutesByTo } from "#routeTree.gen";
@@ -107,7 +106,6 @@ export const navGroups: readonly NavGroup[] = [
           { title: "Describe my style", url: "/prompts/describe-style", icon: PaletteIcon },
         ],
       },
-      { title: "Site Spotlight", url: "/site-spotlight", icon: SparklesIcon },
     ],
   },
   {

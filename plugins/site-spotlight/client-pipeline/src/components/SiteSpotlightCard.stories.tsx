@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { SiteSpotlightCard } from "#components/dashboard/site-spotlight-card";
+import { SiteSpotlightCard } from "#components/SiteSpotlightCard";
 
 const meta = { component: SiteSpotlightCard } satisfies Meta<typeof SiteSpotlightCard>;
 
