@@ -160,6 +160,7 @@ const LUCKY = {
 const MAPS = {
   id: "maps",
   name: "Maps",
+  icon: "map",
   description:
     "Adds the portfolio's Map, which plots your photos by where they were taken, and a page for each place.",
   enabled: true,

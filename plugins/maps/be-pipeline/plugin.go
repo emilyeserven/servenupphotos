@@ -16,6 +16,7 @@ func init() {
 	plugin.Register(plugin.Plugin{
 		ID:          ID,
 		Name:        "Maps",
+		Icon:        "map",
 		Description: "Adds the portfolio's Map, which plots your photos by where they were taken, and a page for each place.",
 		// It was part of the portfolio before plugins, so it stays on until
 		// it's switched off.
