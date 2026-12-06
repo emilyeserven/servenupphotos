@@ -49,16 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "places": [
-    {
-      "relation": "near",
-      "id": "national-folk-museum-of-korea"
-    },
-    {
-      "relation": "in",
-      "id": "gyeongbokgung-palace"
-    }
-  ],
   "noGps": false,
   "spotlightZones": [],
   "spotlightFocus": null,

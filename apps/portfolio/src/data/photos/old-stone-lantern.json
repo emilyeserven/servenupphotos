@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "places": [
-    {
-      "relation": "at",
-      "id": "shoin-shrine"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "spotlightPlacement": null,

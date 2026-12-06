@@ -49,16 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "places": [
-    {
-      "relation": "at",
-      "id": "seidamari-torii"
-    },
-    {
-      "relation": "in",
-      "id": "izumo-shrine"
-    }
-  ],
   "noGps": false,
   "spotlightZones": [],
   "spotlightFocus": null,

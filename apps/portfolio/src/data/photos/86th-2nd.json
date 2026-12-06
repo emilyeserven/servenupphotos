@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["office-album"],
-  "places": [
-    {
-      "relation": "",
-      "id": "upper-east-side"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [],

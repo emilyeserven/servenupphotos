@@ -1,0 +1,13 @@
+{
+  "id": 800,
+  "places": [
+    {
+      "relation": "in front of",
+      "id": "statue-of-musubi"
+    },
+    {
+      "relation": "in",
+      "id": "izumo-shrine"
+    }
+  ]
+}

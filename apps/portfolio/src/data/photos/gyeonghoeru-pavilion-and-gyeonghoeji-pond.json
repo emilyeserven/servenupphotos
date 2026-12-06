@@ -47,16 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "places": [
-    {
-      "relation": "across from",
-      "id": "gyeonghoeru-pavilion"
-    },
-    {
-      "relation": "in",
-      "id": "gyeongbokgung-palace"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [

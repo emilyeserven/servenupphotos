@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "places": [
-    {
-      "relation": "in",
-      "id": "wadi-el-hitan"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [],

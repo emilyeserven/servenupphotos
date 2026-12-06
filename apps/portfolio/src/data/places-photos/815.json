@@ -1,0 +1,13 @@
+{
+  "id": 815,
+  "places": [
+    {
+      "relation": "below",
+      "id": "soga-no-yashiro-shrine"
+    },
+    {
+      "relation": "in",
+      "id": "izumo-shrine"
+    }
+  ]
+}

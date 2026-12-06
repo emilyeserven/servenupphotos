@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "places": [
-    {
-      "relation": "in",
-      "id": "crocker-park"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [],

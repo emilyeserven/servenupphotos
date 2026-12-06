@@ -49,12 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["2026-photo-book-candidates", "horizontal-prints", "office-album"],
-  "places": [
-    {
-      "relation": "",
-      "id": "seokbulsa-temple"
-    }
-  ],
   "noGps": false,
   "spotlightZones": [],
   "spotlightFocus": null,

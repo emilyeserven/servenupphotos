@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["2026-photo-book-candidates"],
-  "places": [
-    {
-      "relation": "",
-      "id": "step-pyramid-of-djoser"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [],

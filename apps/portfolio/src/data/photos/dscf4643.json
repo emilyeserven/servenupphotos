@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "places": [
-    {
-      "relation": "in",
-      "id": "new-canaan-nature-center"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "spotlightPlacement": null,

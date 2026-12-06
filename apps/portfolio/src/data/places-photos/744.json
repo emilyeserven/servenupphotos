@@ -1,0 +1,13 @@
+{
+  "id": 744,
+  "places": [
+    {
+      "relation": "at",
+      "id": "hagi-sightseeing-boat-pier"
+    },
+    {
+      "relation": "in",
+      "id": "hagi-castle-town"
+    }
+  ]
+}

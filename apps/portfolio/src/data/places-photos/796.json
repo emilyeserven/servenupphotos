@@ -1,0 +1,13 @@
+{
+  "id": 796,
+  "places": [
+    {
+      "relation": "at",
+      "id": "haraebashi-bridge"
+    },
+    {
+      "relation": "in",
+      "id": "izumo-shrine"
+    }
+  ]
+}

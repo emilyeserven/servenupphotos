@@ -1,0 +1,13 @@
+{
+  "id": 813,
+  "places": [
+    {
+      "relation": "at",
+      "id": "izumo-taisha-haiden"
+    },
+    {
+      "relation": "in",
+      "id": "izumo-shrine"
+    }
+  ]
+}

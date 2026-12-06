@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["2026-photo-book-candidates", "vertical-photos"],
-  "places": [
-    {
-      "relation": "",
-      "id": "engyoji-temple"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [],

@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "places": [
-    {
-      "relation": "",
-      "id": "the-oberoi"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": {
     "x": 61,

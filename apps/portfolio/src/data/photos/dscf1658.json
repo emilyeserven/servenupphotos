@@ -49,16 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["2026-photo-book-candidates"],
-  "places": [
-    {
-      "relation": "across from",
-      "id": "gwanghwamun"
-    },
-    {
-      "relation": "in",
-      "id": "gyeongbokgung-palace"
-    }
-  ],
   "noGps": false,
   "spotlightZones": [],
   "spotlightFocus": null,

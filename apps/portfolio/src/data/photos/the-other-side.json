@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["grid-spotlight", "office-album"],
-  "places": [
-    {
-      "relation": "in",
-      "id": "west-4th-street-washington-square-station"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [],

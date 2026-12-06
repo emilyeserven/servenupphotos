@@ -49,16 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "places": [
-    {
-      "relation": "at",
-      "id": "hagi-sightseeing-boat-pier"
-    },
-    {
-      "relation": "in",
-      "id": "hagi-castle-town"
-    }
-  ],
   "noGps": false,
   "spotlightZones": [],
   "spotlightFocus": null,

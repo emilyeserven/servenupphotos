@@ -47,16 +47,6 @@
   "customCity": "Seoul",
   "customState": null,
   "customCountry": null,
-  "places": [
-    {
-      "relation": "",
-      "id": "mirror-pond"
-    },
-    {
-      "relation": "in",
-      "id": "national-museum-of-korea"
-    }
-  ],
   "spotlightZones": ["homepage"],
   "spotlightFocus": null,
   "socialPosts": [

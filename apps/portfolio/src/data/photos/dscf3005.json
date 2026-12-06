@@ -49,16 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["2026-photo-book-candidates", "vertical-photos", "office-album-verticals"],
-  "places": [
-    {
-      "relation": "below",
-      "id": "soga-no-yashiro-shrine"
-    },
-    {
-      "relation": "in",
-      "id": "izumo-shrine"
-    }
-  ],
   "noGps": false,
   "spotlightZones": [],
   "spotlightFocus": null,

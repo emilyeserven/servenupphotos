@@ -1,0 +1,13 @@
+{
+  "id": 586,
+  "places": [
+    {
+      "relation": "near",
+      "id": "national-folk-museum-of-korea"
+    },
+    {
+      "relation": "in",
+      "id": "gyeongbokgung-palace"
+    }
+  ]
+}

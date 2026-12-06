@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["vertical-photos"],
-  "places": [
-    {
-      "relation": "on",
-      "id": "greenlink-trail"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "spotlightPlacement": null,

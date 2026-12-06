@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["2026-photo-book-candidates", "office-album"],
-  "places": [
-    {
-      "relation": "at",
-      "id": "shoin-shrine"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "spotlightPlacement": null,

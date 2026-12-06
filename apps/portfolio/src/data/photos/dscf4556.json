@@ -49,16 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "places": [
-    {
-      "relation": "near",
-      "id": "kitasomon-bridge"
-    },
-    {
-      "relation": "in",
-      "id": "matsue-castle"
-    }
-  ],
   "noGps": false,
   "spotlightZones": [],
   "spotlightFocus": null,

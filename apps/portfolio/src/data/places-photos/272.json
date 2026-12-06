@@ -1,0 +1,13 @@
+{
+  "id": 272,
+  "places": [
+    {
+      "relation": "",
+      "id": "muhammad-ali-mosque"
+    },
+    {
+      "relation": "in",
+      "id": "citadel-of-salah-al-din-al-ayyubi"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": 903,
+  "places": [
+    {
+      "relation": "in front of",
+      "id": "matsue-shrine"
+    },
+    {
+      "relation": "in",
+      "id": "matsue-castle"
+    }
+  ]
+}

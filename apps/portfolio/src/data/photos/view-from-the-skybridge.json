@@ -47,16 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["office-album"],
-  "places": [
-    {
-      "relation": "",
-      "id": "american-copper-building"
-    },
-    {
-      "relation": "in",
-      "id": "murray-hill"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [],

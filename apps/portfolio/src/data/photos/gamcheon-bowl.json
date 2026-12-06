@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["homepage-spotlight", "2026-photo-book-candidates", "office-album"],
-  "places": [
-    {
-      "relation": "",
-      "id": "gamcheon-culture-village"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [],

@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["2026-photo-book-candidates", "horizontal-prints", "office-album"],
-  "places": [
-    {
-      "relation": "near",
-      "id": "himeji-castle"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "spotlightPlacement": null,

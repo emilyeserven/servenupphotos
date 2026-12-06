@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["grid-spotlight"],
-  "places": [
-    {
-      "relation": "",
-      "id": "grand-central-station"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [],

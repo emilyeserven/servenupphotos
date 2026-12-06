@@ -49,16 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "places": [
-    {
-      "relation": "in front of",
-      "id": "shokokan-museum"
-    },
-    {
-      "relation": "in",
-      "id": "izumo-shrine"
-    }
-  ],
   "noGps": false,
   "spotlightZones": [],
   "spotlightFocus": null,
