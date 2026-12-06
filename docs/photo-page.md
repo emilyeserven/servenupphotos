@@ -7,7 +7,7 @@ The Photo page, editing a saved photo (`/exif?edit=<path>`, or `/exif?photo=<id>
 | **Details** | Title and comment (with date taken, alt text and [photographer notes](photo-notes.md)), Re-edit, [Lower Tier](lower-tier.md), [Delete photo](delete-photo.md) |
 | **Location** | Location: a map whose pin [can be dragged](../plugins/places/docs/a-photos-places.md#moving-the-pin) to a custom GPS position, then places, and custom city, state and country |
 | **Albums & tags** | Albums, tags and genres |
-| **Image** | Square Thumbnail, [Pixelate faces](face-pixelation.md), [Replace image](replace-image.md) |
+| **Image** | Square Thumbnail, [Pixelate faces](../plugins/face-pixelation/docs/README.md), [Replace image](replace-image.md) |
 | **Original** | [Unedited original](../plugins/raw-vs-edited/docs/README.md) (from the Raw vs Edited plugin): comparison, the edit's crop, its pixelation and upload |
 | **Camera & lens** | Lens and overrides: the [custom lens](custom-lenses.md) and the [camera overrides](../plugins/camera-overrides/docs/README.md) |
 | **Posts & related** | Social media posts ([Publish](publish.md)), [More like this](../plugins/related-photos/docs/README.md) (from the Related Photos plugin) |

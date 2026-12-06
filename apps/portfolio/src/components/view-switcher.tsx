@@ -10,8 +10,11 @@ export interface ViewChoice<T extends string> {
   Icon: LucideIcon;
 }
 
+/** A tile shape the Grid and the Lucky page offer. */
+type TileShape = "square" | "natural";
+
 /** The two tile shapes, shared by the Grid and the Lucky page. Square is the default. */
-export const TILE_SHAPES: ViewChoice<"square" | "natural">[] = [
+export const TILE_SHAPES: [ViewChoice<TileShape>, ViewChoice<TileShape>] = [
   { mode: "square", label: "Square", title: "Square thumbnails", Icon: Square },
   {
     mode: "natural",

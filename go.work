@@ -11,6 +11,7 @@ use (
 	./plugins/camera-overrides/be-pipeline
 	./plugins/changelog/be-pipeline
 	./plugins/compare/be-pipeline
+	./plugins/face-pixelation/be-pipeline
 	./plugins/gear-photos/be-pipeline
 	./plugins/genres/be-pipeline
 	./plugins/graph/be-pipeline
@@ -32,5 +33,6 @@ use (
 	./plugins/smart-albums/be-pipeline
 	./plugins/stats/be-pipeline
 	./plugins/tags/be-pipeline
+	./plugins/timeline/be-pipeline
 	./plugins/trips/be-pipeline
 )
