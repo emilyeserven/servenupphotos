@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ChangelogDayCard } from "#components/changelog/changelog-day";
+import { ChangelogDayCard } from "#routes/changelog/-components/ChangelogDayCard";
 
 const meta = {
   component: ChangelogDayCard,

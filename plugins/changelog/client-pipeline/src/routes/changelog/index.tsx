@@ -1,15 +1,17 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useId, useState } from "react";
-import { ChangelogDayCard } from "#components/changelog/changelog-day";
-import { type ChangelogDay, changelogDays } from "#components/changelog/days";
-import { Page } from "#components/page";
-import { QueryResult } from "#components/query-result";
-import { Button } from "#components/ui/button";
 import { type ChangelogPage, changelogQuery } from "#queries/changelog";
+import { ChangelogDayCard } from "#routes/changelog/-components/ChangelogDayCard";
+import { type ChangelogDay, changelogDays } from "#routes/changelog/-utils/days";
+import { Page } from "@servenup/client-pipeline/src/components/page";
+import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
+import { fixedCrumbs } from "@servenup/client-pipeline/src/components/sidebar/route-crumbs";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 
-export const Route = createFileRoute("/changelog")({
+export const Route = createFileRoute("/changelog/")({
+  staticData: { crumbs: fixedCrumbs("Configuration", "Changelog") },
   component: ChangelogView,
 });
 

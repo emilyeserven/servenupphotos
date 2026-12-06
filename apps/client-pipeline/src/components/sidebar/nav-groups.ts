@@ -4,7 +4,6 @@ import {
   RouteIcon,
   CameraIcon,
   DatabaseIcon,
-  HistoryIcon,
   ImageIcon,
   LanguagesIcon,
   LayoutGridIcon,
@@ -147,7 +146,6 @@ export const navGroups: readonly NavGroup[] = [
         icon: SettingsIcon,
         children: [
           { title: "Status", url: "/settings/status", icon: ActivityIcon },
-          { title: "Changelog", url: "/changelog", icon: HistoryIcon },
           // The pages about the R2 bucket, under a Storage header.
           { title: "Explore Bucket", url: "/bucket", icon: DatabaseIcon, heading: "Storage" },
           { title: "Manage Sizes", url: "/sizes", icon: ScalingIcon },

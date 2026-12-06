@@ -2,6 +2,7 @@ package plugin
 
 import (
 	"context"
+	"net/http"
 )
 
 // SettingsStore keeps a plugin's own settings, such as a token, as one JSON
@@ -42,4 +43,30 @@ type Photos interface {
 	// <folder>/<hash>-<name>.jpg. A failure's message says what went wrong,
 	// in words for the page.
 	CutOriginal(ctx context.Context, key, folder, name string, quality int, cut func(width, height int) Cut) (Image, error)
+}
+
+// Repo is the GitHub repository from Settings, as GitHub.Repo answers it.
+type Repo struct {
+	// Name is the repository as owner/name.
+	Name string
+	// Branch is its base branch: the one Settings names, or the repository's
+	// default branch when Settings names none.
+	Branch string
+	// PhotoDataTitle is the title of the photo data pull request, which
+	// Commit opens, so a plugin can tell its merges from code changes.
+	PhotoDataTitle string
+}
+
+// GitHub reads the GitHub repository from Settings with the token saved
+// there. A failure is a *Failure with a message for the page, such as a
+// repository not written as owner/name, no token, or GitHub's own answer.
+type GitHub interface {
+	// Repo is the repository from Settings and its base branch.
+	Repo(ctx context.Context) (Repo, error)
+	// Get reads path, under the repository's API URL (such as
+	// "/commits?sha=main"), into out, and answers GitHub's response headers,
+	// such as its Link to a next page. doing says what it read, for a
+	// failure's message, such as "reading the branch's commits". It only
+	// reads.
+	Get(ctx context.Context, path, doing string, out any) (http.Header, error)
 }
