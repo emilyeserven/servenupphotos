@@ -165,7 +165,7 @@ const MAPS = {
     "Adds the portfolio's Map, which plots your photos by where they were taken, and a page for each place.",
   enabled: true,
   switchedOn: true,
-  requires: [],
+  requires: ["places"],
 };
 
 /** The Metadata Groups plugin, switched on, as GET /api/plugins lists it. */
@@ -202,6 +202,18 @@ const POST_TO_INSTAGRAM = {
   enabled: true,
   switchedOn: true,
   requires: ["instagram"],
+};
+
+/** The Places plugin, switched on, as GET /api/plugins lists it. */
+const PLACES = {
+  id: "places",
+  name: "Places",
+  description:
+    "Names the places photos were taken, their cities, states and countries, their GPS positions and areas, and how each is written locally.",
+  icon: "map-pin",
+  enabled: true,
+  switchedOn: true,
+  requires: [],
 };
 
 /** The Printing plugin, switched on, as GET /api/plugins lists it. */
@@ -339,6 +351,7 @@ export function pluginsFixtures() {
         MAPS,
         METADATA_GROUPS,
         PHOTO_SETS,
+        PLACES,
         POST_TO_INSTAGRAM,
         PRINTING,
         QUALITY_CHECK,
@@ -368,6 +381,7 @@ export function pluginsFixtures() {
     "PUT /api/plugins/maps": ({ body }) => switched(MAPS, body),
     "PUT /api/plugins/metadata-groups": ({ body }) => switched(METADATA_GROUPS, body),
     "PUT /api/plugins/photo-sets": ({ body }) => switched(PHOTO_SETS, body),
+    "PUT /api/plugins/places": ({ body }) => switched(PLACES, body),
     "PUT /api/plugins/printing": ({ body }) => switched(PRINTING, body),
     "PUT /api/plugins/quality-check": ({ body }) => switched(QUALITY_CHECK, body),
     "PUT /api/plugins/raw-vs-edited": ({ body }) => switched(RAW_VS_EDITED, body),

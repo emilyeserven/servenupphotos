@@ -51,7 +51,7 @@ The thing about solo traveling…
 | `{albums}`, `{tags}`, `{genres}` | Their names, with commas between |
 | `{hashtags}` | The post's hashtags, each with its `#` |
 
-Each of `place`, `mainPlace`, `city`, `state` and `country` also has `…Local` (its own script, such as `경복궁`), `…Romanized` (`Gyeongbokgung`) and `…Localized` (`경복궁 (Gyeongbokgung)`, the romanization or else the English name after the local script), from [localizations](places-and-localizations.md). `…Local` and `…Romanized` are empty without a localization, and `…Localized` is then the English name.
+Each of `place`, `mainPlace`, `city`, `state` and `country` also has `…Local` (its own script, such as `경복궁`), `…Romanized` (`Gyeongbokgung`) and `…Localized` (`경복궁 (Gyeongbokgung)`, the romanization or else the English name after the local script), from [localizations](../plugins/places/docs/README.md). `…Local` and `…Romanized` are empty without a localization, and `…Localized` is then the English name.
 
 ## Smaller and italic text
 

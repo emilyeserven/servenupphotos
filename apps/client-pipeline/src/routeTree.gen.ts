@@ -28,7 +28,6 @@ import { Route as InstagramPlannedRouteImport } from './routes/instagram-planned
 import { Route as LocalizationsRouteImport } from './routes/localizations'
 import { Route as LocationNamesRouteImport } from './routes/location-names'
 import { Route as PhotoBookRouteImport } from './routes/photo-book'
-import { Route as PlacesRouteImport } from './routes/places'
 import { Route as QuickEditRouteImport } from './routes/quick-edit'
 import { Route as ReEditRouteImport } from './routes/re-edit'
 import { Route as ReorganizeGenresRouteImport } from './routes/reorganize-genres'
@@ -58,6 +57,7 @@ import { Route as MetadataGroupsIndexRouteImport } from './../../../plugins/meta
 import { Route as PhotoBooksDotindexRouteImport } from './routes/photo-books.index'
 import { Route as PhotoBooksDotsplatRouteImport } from './routes/photo-books.$'
 import { Route as PhotoSetsIndexRouteImport } from './../../../plugins/photo-sets/client-pipeline/src/routes/photo-sets/index'
+import { Route as PlacesIndexRouteImport } from './../../../plugins/places/client-pipeline/src/routes/places/index'
 import { Route as PrintingIndexRouteImport } from './../../../plugins/printing/client-pipeline/src/routes/printing/index'
 import { Route as PromptsDotindexRouteImport } from './routes/prompts.index'
 import { Route as PromptsDotdescribeStyleRouteImport } from './routes/prompts.describe-style'
@@ -87,6 +87,9 @@ import { Route as GenresSuggestionsIndexRouteImport } from './../../../plugins/g
 import { Route as InstagramPlannedIndexRouteImport } from './../../../plugins/instagram/client-pipeline/src/routes/instagram/planned/index'
 import { Route as LightroomAlbumsImportIndexRouteImport } from './../../../plugins/lightroom-albums/client-pipeline/src/routes/lightroom-albums/import/index'
 import { Route as LikesSharedIndexRouteImport } from './../../../plugins/likes/client-pipeline/src/routes/likes/shared/index'
+import { Route as PlacesBulkPlacesIndexRouteImport } from './../../../plugins/places/client-pipeline/src/routes/places/bulk-places/index'
+import { Route as PlacesLocalizationsIndexRouteImport } from './../../../plugins/places/client-pipeline/src/routes/places/localizations/index'
+import { Route as PlacesLocationNamesIndexRouteImport } from './../../../plugins/places/client-pipeline/src/routes/places/location-names/index'
 import { Route as PrintingQueueIndexRouteImport } from './../../../plugins/printing/client-pipeline/src/routes/printing/queue/index'
 import { Route as TagsSmallTagsIndexRouteImport } from './../../../plugins/tags/client-pipeline/src/routes/tags/small-tags/index'
 import { Route as TagsToolsSectionRouteImport } from './../../../plugins/tags/client-pipeline/src/routes/tags/tools/$section'
@@ -187,11 +190,6 @@ const LocationNamesRoute = LocationNamesRouteImport.update({
 const PhotoBookRoute = PhotoBookRouteImport.update({
   id: '/photo-book',
   path: '/photo-book',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PlacesRoute = PlacesRouteImport.update({
-  id: '/places',
-  path: '/places',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QuickEditRoute = QuickEditRouteImport.update({
@@ -337,6 +335,11 @@ const PhotoBooksDotsplatRoute = PhotoBooksDotsplatRouteImport.update({
 const PhotoSetsIndexRoute = PhotoSetsIndexRouteImport.update({
   id: '/photo-sets/',
   path: '/photo-sets/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlacesIndexRoute = PlacesIndexRouteImport.update({
+  id: '/places/',
+  path: '/places/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrintingIndexRoute = PrintingIndexRouteImport.update({
@@ -485,6 +488,23 @@ const LikesSharedIndexRoute = LikesSharedIndexRouteImport.update({
   path: '/likes/shared/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlacesBulkPlacesIndexRoute = PlacesBulkPlacesIndexRouteImport.update({
+  id: '/places/bulk-places/',
+  path: '/places/bulk-places/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlacesLocalizationsIndexRoute =
+  PlacesLocalizationsIndexRouteImport.update({
+    id: '/places/localizations/',
+    path: '/places/localizations/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PlacesLocationNamesIndexRoute =
+  PlacesLocationNamesIndexRouteImport.update({
+    id: '/places/location-names/',
+    path: '/places/location-names/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PrintingQueueIndexRoute = PrintingQueueIndexRouteImport.update({
   id: '/printing/queue/',
   path: '/printing/queue/',
@@ -536,7 +556,6 @@ export interface FileRoutesByFullPath {
   '/localizations': typeof LocalizationsRoute
   '/location-names': typeof LocationNamesRoute
   '/photo-book': typeof PhotoBookRoute
-  '/places': typeof PlacesRoute
   '/quick-edit': typeof QuickEditRoute
   '/re-edit': typeof ReEditRoute
   '/reorganize-genres': typeof ReorganizeGenresRoute
@@ -574,6 +593,7 @@ export interface FileRoutesByFullPath {
   '/metadata-groups/': typeof MetadataGroupsIndexRoute
   '/photo-books/': typeof PhotoBooksDotindexRoute
   '/photo-sets/': typeof PhotoSetsIndexRoute
+  '/places/': typeof PlacesIndexRoute
   '/printing/': typeof PrintingIndexRoute
   '/prompts/': typeof PromptsDotindexRoute
   '/related-photos/': typeof RelatedPhotosIndexRoute
@@ -598,6 +618,9 @@ export interface FileRoutesByFullPath {
   '/instagram/planned/': typeof InstagramPlannedIndexRoute
   '/lightroom-albums/import/': typeof LightroomAlbumsImportIndexRoute
   '/likes/shared/': typeof LikesSharedIndexRoute
+  '/places/bulk-places/': typeof PlacesBulkPlacesIndexRoute
+  '/places/localizations/': typeof PlacesLocalizationsIndexRoute
+  '/places/location-names/': typeof PlacesLocationNamesIndexRoute
   '/printing/queue/': typeof PrintingQueueIndexRoute
   '/tags/small-tags/': typeof TagsSmallTagsIndexRoute
   '/trips/$day/': typeof TripsDayIndexRoute
@@ -622,7 +645,6 @@ export interface FileRoutesByTo {
   '/localizations': typeof LocalizationsRoute
   '/location-names': typeof LocationNamesRoute
   '/photo-book': typeof PhotoBookRoute
-  '/places': typeof PlacesRoute
   '/quick-edit': typeof QuickEditRoute
   '/re-edit': typeof ReEditRoute
   '/reorganize-genres': typeof ReorganizeGenresRoute
@@ -657,6 +679,7 @@ export interface FileRoutesByTo {
   '/metadata-groups': typeof MetadataGroupsIndexRoute
   '/photo-books': typeof PhotoBooksDotindexRoute
   '/photo-sets': typeof PhotoSetsIndexRoute
+  '/places': typeof PlacesIndexRoute
   '/printing': typeof PrintingIndexRoute
   '/prompts': typeof PromptsDotindexRoute
   '/related-photos': typeof RelatedPhotosIndexRoute
@@ -681,6 +704,9 @@ export interface FileRoutesByTo {
   '/instagram/planned': typeof InstagramPlannedIndexRoute
   '/lightroom-albums/import': typeof LightroomAlbumsImportIndexRoute
   '/likes/shared': typeof LikesSharedIndexRoute
+  '/places/bulk-places': typeof PlacesBulkPlacesIndexRoute
+  '/places/localizations': typeof PlacesLocalizationsIndexRoute
+  '/places/location-names': typeof PlacesLocationNamesIndexRoute
   '/printing/queue': typeof PrintingQueueIndexRoute
   '/tags/small-tags': typeof TagsSmallTagsIndexRoute
   '/trips/$day': typeof TripsDayIndexRoute
@@ -706,7 +732,6 @@ export interface FileRoutesById {
   '/localizations': typeof LocalizationsRoute
   '/location-names': typeof LocationNamesRoute
   '/photo-book': typeof PhotoBookRoute
-  '/places': typeof PlacesRoute
   '/quick-edit': typeof QuickEditRoute
   '/re-edit': typeof ReEditRoute
   '/reorganize-genres': typeof ReorganizeGenresRoute
@@ -744,6 +769,7 @@ export interface FileRoutesById {
   '/metadata-groups/': typeof MetadataGroupsIndexRoute
   '/photo-books/': typeof PhotoBooksDotindexRoute
   '/photo-sets/': typeof PhotoSetsIndexRoute
+  '/places/': typeof PlacesIndexRoute
   '/printing/': typeof PrintingIndexRoute
   '/prompts/': typeof PromptsDotindexRoute
   '/related-photos/': typeof RelatedPhotosIndexRoute
@@ -768,6 +794,9 @@ export interface FileRoutesById {
   '/instagram/planned/': typeof InstagramPlannedIndexRoute
   '/lightroom-albums/import/': typeof LightroomAlbumsImportIndexRoute
   '/likes/shared/': typeof LikesSharedIndexRoute
+  '/places/bulk-places/': typeof PlacesBulkPlacesIndexRoute
+  '/places/localizations/': typeof PlacesLocalizationsIndexRoute
+  '/places/location-names/': typeof PlacesLocationNamesIndexRoute
   '/printing/queue/': typeof PrintingQueueIndexRoute
   '/tags/small-tags/': typeof TagsSmallTagsIndexRoute
   '/trips/$day/': typeof TripsDayIndexRoute
@@ -794,7 +823,6 @@ export interface FileRouteTypes {
     | '/localizations'
     | '/location-names'
     | '/photo-book'
-    | '/places'
     | '/quick-edit'
     | '/re-edit'
     | '/reorganize-genres'
@@ -832,6 +860,7 @@ export interface FileRouteTypes {
     | '/metadata-groups/'
     | '/photo-books/'
     | '/photo-sets/'
+    | '/places/'
     | '/printing/'
     | '/prompts/'
     | '/related-photos/'
@@ -856,6 +885,9 @@ export interface FileRouteTypes {
     | '/instagram/planned/'
     | '/lightroom-albums/import/'
     | '/likes/shared/'
+    | '/places/bulk-places/'
+    | '/places/localizations/'
+    | '/places/location-names/'
     | '/printing/queue/'
     | '/tags/small-tags/'
     | '/trips/$day/'
@@ -880,7 +912,6 @@ export interface FileRouteTypes {
     | '/localizations'
     | '/location-names'
     | '/photo-book'
-    | '/places'
     | '/quick-edit'
     | '/re-edit'
     | '/reorganize-genres'
@@ -915,6 +946,7 @@ export interface FileRouteTypes {
     | '/metadata-groups'
     | '/photo-books'
     | '/photo-sets'
+    | '/places'
     | '/printing'
     | '/prompts'
     | '/related-photos'
@@ -939,6 +971,9 @@ export interface FileRouteTypes {
     | '/instagram/planned'
     | '/lightroom-albums/import'
     | '/likes/shared'
+    | '/places/bulk-places'
+    | '/places/localizations'
+    | '/places/location-names'
     | '/printing/queue'
     | '/tags/small-tags'
     | '/trips/$day'
@@ -963,7 +998,6 @@ export interface FileRouteTypes {
     | '/localizations'
     | '/location-names'
     | '/photo-book'
-    | '/places'
     | '/quick-edit'
     | '/re-edit'
     | '/reorganize-genres'
@@ -1001,6 +1035,7 @@ export interface FileRouteTypes {
     | '/metadata-groups/'
     | '/photo-books/'
     | '/photo-sets/'
+    | '/places/'
     | '/printing/'
     | '/prompts/'
     | '/related-photos/'
@@ -1025,6 +1060,9 @@ export interface FileRouteTypes {
     | '/instagram/planned/'
     | '/lightroom-albums/import/'
     | '/likes/shared/'
+    | '/places/bulk-places/'
+    | '/places/localizations/'
+    | '/places/location-names/'
     | '/printing/queue/'
     | '/tags/small-tags/'
     | '/trips/$day/'
@@ -1050,7 +1088,6 @@ export interface RootRouteChildren {
   LocalizationsRoute: typeof LocalizationsRoute
   LocationNamesRoute: typeof LocationNamesRoute
   PhotoBookRoute: typeof PhotoBookRoute
-  PlacesRoute: typeof PlacesRoute
   QuickEditRoute: typeof QuickEditRoute
   ReEditRoute: typeof ReEditRoute
   ReorganizeGenresRoute: typeof ReorganizeGenresRoute
@@ -1086,6 +1123,7 @@ export interface RootRouteChildren {
   MetadataGroupsIndexRoute: typeof MetadataGroupsIndexRoute
   PhotoBooksDotindexRoute: typeof PhotoBooksDotindexRoute
   PhotoSetsIndexRoute: typeof PhotoSetsIndexRoute
+  PlacesIndexRoute: typeof PlacesIndexRoute
   PrintingIndexRoute: typeof PrintingIndexRoute
   PromptsDotindexRoute: typeof PromptsDotindexRoute
   RelatedPhotosIndexRoute: typeof RelatedPhotosIndexRoute
@@ -1105,6 +1143,9 @@ export interface RootRouteChildren {
   InstagramPlannedIndexRoute: typeof InstagramPlannedIndexRoute
   LightroomAlbumsImportIndexRoute: typeof LightroomAlbumsImportIndexRoute
   LikesSharedIndexRoute: typeof LikesSharedIndexRoute
+  PlacesBulkPlacesIndexRoute: typeof PlacesBulkPlacesIndexRoute
+  PlacesLocalizationsIndexRoute: typeof PlacesLocalizationsIndexRoute
+  PlacesLocationNamesIndexRoute: typeof PlacesLocationNamesIndexRoute
   PrintingQueueIndexRoute: typeof PrintingQueueIndexRoute
   TagsSmallTagsIndexRoute: typeof TagsSmallTagsIndexRoute
   TripsDayIndexRoute: typeof TripsDayIndexRoute
@@ -1243,13 +1284,6 @@ declare module '@tanstack/react-router' {
       path: '/photo-book'
       fullPath: '/photo-book'
       preLoaderRoute: typeof PhotoBookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/places': {
-      id: '/places'
-      path: '/places'
-      fullPath: '/places'
-      preLoaderRoute: typeof PlacesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/quick-edit': {
@@ -1455,6 +1489,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PhotoSetsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/places/': {
+      id: '/places/'
+      path: '/places'
+      fullPath: '/places/'
+      preLoaderRoute: typeof PlacesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/printing/': {
       id: '/printing/'
       path: '/printing'
@@ -1658,6 +1699,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LikesSharedIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/places/bulk-places/': {
+      id: '/places/bulk-places/'
+      path: '/places/bulk-places'
+      fullPath: '/places/bulk-places/'
+      preLoaderRoute: typeof PlacesBulkPlacesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/places/localizations/': {
+      id: '/places/localizations/'
+      path: '/places/localizations'
+      fullPath: '/places/localizations/'
+      preLoaderRoute: typeof PlacesLocalizationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/places/location-names/': {
+      id: '/places/location-names/'
+      path: '/places/location-names'
+      fullPath: '/places/location-names/'
+      preLoaderRoute: typeof PlacesLocationNamesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/printing/queue/': {
       id: '/printing/queue/'
       path: '/printing/queue'
@@ -1767,7 +1829,6 @@ const rootRouteChildren: RootRouteChildren = {
   LocalizationsRoute: LocalizationsRoute,
   LocationNamesRoute: LocationNamesRoute,
   PhotoBookRoute: PhotoBookRoute,
-  PlacesRoute: PlacesRoute,
   QuickEditRoute: QuickEditRoute,
   ReEditRoute: ReEditRoute,
   ReorganizeGenresRoute: ReorganizeGenresRoute,
@@ -1803,6 +1864,7 @@ const rootRouteChildren: RootRouteChildren = {
   MetadataGroupsIndexRoute: MetadataGroupsIndexRoute,
   PhotoBooksDotindexRoute: PhotoBooksDotindexRoute,
   PhotoSetsIndexRoute: PhotoSetsIndexRoute,
+  PlacesIndexRoute: PlacesIndexRoute,
   PrintingIndexRoute: PrintingIndexRoute,
   PromptsDotindexRoute: PromptsDotindexRoute,
   RelatedPhotosIndexRoute: RelatedPhotosIndexRoute,
@@ -1822,6 +1884,9 @@ const rootRouteChildren: RootRouteChildren = {
   InstagramPlannedIndexRoute: InstagramPlannedIndexRoute,
   LightroomAlbumsImportIndexRoute: LightroomAlbumsImportIndexRoute,
   LikesSharedIndexRoute: LikesSharedIndexRoute,
+  PlacesBulkPlacesIndexRoute: PlacesBulkPlacesIndexRoute,
+  PlacesLocalizationsIndexRoute: PlacesLocalizationsIndexRoute,
+  PlacesLocationNamesIndexRoute: PlacesLocationNamesIndexRoute,
   PrintingQueueIndexRoute: PrintingQueueIndexRoute,
   TagsSmallTagsIndexRoute: TagsSmallTagsIndexRoute,
   TripsDayIndexRoute: TripsDayIndexRoute,

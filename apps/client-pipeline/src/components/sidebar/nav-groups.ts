@@ -4,12 +4,9 @@ import {
   CameraIcon,
   DatabaseIcon,
   ImageIcon,
-  LanguagesIcon,
   LayoutGridIcon,
   LightbulbIcon,
   type LucideIcon,
-  MapPinIcon,
-  MapPinnedIcon,
   MessageSquareQuoteIcon,
   MessageSquareTextIcon,
   PaletteIcon,
@@ -19,7 +16,6 @@ import {
   ScalingIcon,
   ScanTextIcon,
   SettingsIcon,
-  SignpostIcon,
   SparklesIcon,
 } from "lucide-react";
 import { type UpdateDataSection, updateDataSections } from "#components/update-data/sections";
@@ -104,16 +100,6 @@ export const navGroups: readonly NavGroup[] = [
         url: "/albums",
         icon: BookImageIcon,
         children: [{ title: "Album Suggestions", url: "/album-suggestions", icon: LightbulbIcon }],
-      },
-      {
-        title: "Places",
-        url: "/places",
-        icon: MapPinIcon,
-        children: [
-          { title: "Location Names", url: "/location-names", icon: SignpostIcon },
-          { title: "Bulk Places", url: "/bulk-places", icon: MapPinnedIcon },
-          { title: "Localizations", url: "/localizations", icon: LanguagesIcon },
-        ],
       },
     ],
   },

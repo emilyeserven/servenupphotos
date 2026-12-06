@@ -1,19 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { BulkPlacesCard } from "#components/bulk-places/bulk-places-card";
-import { CardPage } from "#components/update-data/card-page";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+/** The old Bulk Places address, `/bulk-places`, opens the Places plugin's Bulk Places page. */
 export const Route = createFileRoute("/bulk-places")({
-  component: BulkPlacesPage,
+  beforeLoad: () => {
+    throw redirect({ to: "/places/bulk-places", replace: true });
+  },
 });
-
-/** The Bulk Places page, under Places in the sidebar. */
-function BulkPlacesPage() {
-  return (
-    <CardPage
-      title="Bulk Places"
-      description="Asks an LLM where photos without places were taken, then reviews each place before it's saved."
-    >
-      <BulkPlacesCard />
-    </CardPage>
-  );
-}

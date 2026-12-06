@@ -17,14 +17,14 @@ Below them every page is listed under its section, with the pages in its submenu
   - Albums
     - Album Suggestions
     - Shared Likes
-  - Places
-    - Location Names
-    - Bulk Places
-    - Localizations
   - Genres (from the Genres plugin, while it's on)
     - Reorganize Genres
     - Genre Suggestions
   - Photo Sets (from the Photo Sets plugin, while it's on)
+  - Places (from the Places plugin, while it's on)
+    - Location Names
+    - Bulk Places
+    - Localizations
   - Related Photos (from the Related Photos plugin, while it's on)
   - Tags (from the Tags plugin, while it's on)
     - Small Tags

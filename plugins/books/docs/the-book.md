@@ -40,7 +40,7 @@ The **Places Index** lists every place the photos on the pages in the book show,
 Its options button (the sliders, in the drawer beside its bin) sets:
 
 - **Heading**, which starts as "Places"; an empty one leaves the page without one, and **Show page titles** on **Info** doesn't hide it.
-- **Names**, from each name's [localization](../../../docs/places-and-localizations.md): **As named** (as photos and places have it), **Romanized** (Gyeongbokgung), **Romanized (local)** (Gyeongbokgung (경복궁)), **Local (romanized)** (경복궁 (Gyeongbokgung), as captions' `{placeLocalized}` writes it), **Local script** (경복궁) or **As named (local script)** (Gyeongbokgung Palace (경복궁), the name as photos and places have it with its local script after). A name whose localization has no local script is written romanized in every style but the two **As named** ones, which write it as named. Alphabetical order sorts by the name as written.
+- **Names**, from each name's [localization](../../places/docs/README.md): **As named** (as photos and places have it), **Romanized** (Gyeongbokgung), **Romanized (local)** (Gyeongbokgung (경복궁)), **Local (romanized)** (경복궁 (Gyeongbokgung), as captions' `{placeLocalized}` writes it), **Local script** (경복궁) or **As named (local script)** (Gyeongbokgung Palace (경복궁), the name as photos and places have it with its local script after). A name whose localization has no local script is written romanized in every style but the two **As named** ones, which write it as named. Alphabetical order sorts by the name as written.
 - **Abbreviate US states**, such as CA for California.
 - **List down to** every place, cities, states or countries.
 - **Order**: alphabetical at every level, or the order the book first shows each place.

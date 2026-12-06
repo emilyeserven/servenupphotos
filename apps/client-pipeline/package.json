@@ -98,6 +98,7 @@
     "@servenup/metadata-groups-client-pipeline": "workspace:*",
     "@servenup/photo-data": "workspace:*",
     "@servenup/photo-sets-client-pipeline": "workspace:*",
+    "@servenup/places-client-pipeline": "workspace:*",
     "@servenup/post-to-instagram-client-pipeline": "workspace:*",
     "@servenup/printing-client-pipeline": "workspace:*",
     "@servenup/quality-check-client-pipeline": "workspace:*",
