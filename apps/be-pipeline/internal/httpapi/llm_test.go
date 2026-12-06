@@ -30,11 +30,15 @@ func TestLLMRoutesAreRefusedWhileTheSwitchIsOff(t *testing.T) {
 	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"llm":{"enabled":false}`) {
 		t.Fatalf("PUT /settings/llm: status %d, body %s; want the switch off", rec.Code, rec.Body)
 	}
-	for _, route := range []string{"/data/alt-text/pick", "/data/alt-text/preview", "/data/alt-text", "/data/album-suggestions", "/photos/bucket/contact-sheets"} {
+	for _, route := range []string{"/data/alt-text/pick", "/data/alt-text/preview", "/data/alt-text", "/photos/bucket/contact-sheets"} {
 		rec := do(http.MethodPost, route, `{}`)
 		if rec.Code != http.StatusForbidden || !strings.Contains(rec.Body.String(), "LLM features are off") {
 			t.Errorf("POST %s with LLM off: status %d, body %s; want 403", route, rec.Code, rec.Body)
 		}
+	}
+	// Saving reviewed albums isn't an LLM feature: Shared Likes saves through it too.
+	if rec := do(http.MethodPost, "/data/album-suggestions", `{}`); rec.Code == http.StatusForbidden {
+		t.Errorf("POST /data/album-suggestions with LLM off: answered 403: %s", rec.Body)
 	}
 	// A route that isn't an LLM feature still answers.
 	if rec := do(http.MethodGet, "/settings", ""); rec.Code != http.StatusOK {

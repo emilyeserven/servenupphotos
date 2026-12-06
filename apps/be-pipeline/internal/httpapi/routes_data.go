@@ -6,7 +6,7 @@ import (
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/storage"
 )
 
-// registerDataRoutes adds the Update Data routes: bulk changes to the photo JSON. Alt Text and Album Suggestions are LLM features, refused while they're off (requireLLM).
+// registerDataRoutes adds the Update Data routes: bulk changes to the photo JSON. Alt Text is an LLM feature, refused while they're off (requireLLM). POST /data/album-suggestions isn't one: it saves albums already reviewed, for Shared Likes as well as Import Book, so it answers either way.
 func registerDataRoutes(mux *http.ServeMux, d routeDeps) {
 	mux.HandleFunc("POST /data/image-base-url/preview", handlePreviewBaseURL(d.store, d.gh))
 	mux.HandleFunc("POST /data/image-base-url", handleReplaceBaseURL(d.store, d.gh))
@@ -17,7 +17,7 @@ func registerDataRoutes(mux *http.ServeMux, d routeDeps) {
 	mux.HandleFunc("POST /data/alt-text/pick", requireLLM(d.store, handlePickAltTextPhotos(d.store, d.gh)))
 	mux.HandleFunc("POST /data/alt-text/preview", requireLLM(d.store, handlePreviewAltText(d.store, d.gh)))
 	mux.HandleFunc("POST /data/alt-text", requireLLM(d.store, handleApplyAltText(d.store, d.gh)))
-	mux.HandleFunc("POST /data/album-suggestions", requireLLM(d.store, handleApplyAlbumSuggestions(d.store, d.gh)))
+	mux.HandleFunc("POST /data/album-suggestions", handleApplyAlbumSuggestions(d.store, d.gh))
 	exifs := newExifCache()
 	progress := newReadProgress()
 	mux.HandleFunc("GET /data/progress/{task}", handleReadProgress(progress))

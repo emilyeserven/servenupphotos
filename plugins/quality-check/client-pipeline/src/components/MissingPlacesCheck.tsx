@@ -5,6 +5,7 @@ import { PhotoRow } from "@servenup/client-pipeline/src/components/photo-parts";
 import { PluginLink } from "@servenup/client-pipeline/src/components/plugin-link";
 import { SectionTitle } from "@servenup/client-pipeline/src/components/section-title";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import { useLlmEnabled } from "@servenup/client-pipeline/src/hooks/use-llm-enabled";
 import { usePluginPageOn } from "@servenup/client-pipeline/src/hooks/use-plugin-page-on";
 import { useNoPlaceFoundStore } from "@servenup/client-pipeline/src/stores/no-place-found";
 import type { AutogroupPhoto } from "@servenup/client-pipeline/src/utils/compare-autogroup";
@@ -52,9 +53,14 @@ function foundText(missing: number, total: number): string {
   return `${count(missing, "photo")} of ${total} ${missing === 1 ? "has" : "have"} no place.`;
 }
 
-/** Opens Bulk Places, which picks photos with a GPS position and no place. */
+/**
+ * Opens Bulk Places, which picks photos with a GPS position and no place. Nothing while the page
+ * can't open: its plugin is off, or the LLM features are (Bulk Places is one).
+ */
 function BulkPlacesLink({ count: n }: { count: number }) {
-  if (!usePluginPageOn("/places/bulk-places")) return null;
+  const pageOn = usePluginPageOn("/places/bulk-places");
+  const llmOn = useLlmEnabled();
+  if (!pageOn || !llmOn) return null;
   return (
     <Button variant="outline" className="self-start" asChild>
       <PluginLink to="/places/bulk-places">
