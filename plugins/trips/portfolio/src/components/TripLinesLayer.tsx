@@ -1,7 +1,8 @@
 import { Layer, Source } from "@vis.gl/react-maplibre";
-import { TripFlowLayer } from "#components/trip-flow-layer";
-import type { PlacedPhoto } from "#utils/map-photos";
+import { TripFlowLayer } from "#components/TripFlowLayer";
 import { type TripLinesMap, useShownTripLines } from "#utils/trip-lines-map";
+import type { MapLayerProps } from "@servenup/portfolio/src/utils/map-layer-extension";
+import type { PlacedPhoto } from "@servenup/portfolio/src/utils/map-photos";
 import { useIsDark } from "@servenup/shared/utils/map-theme";
 import { tripLineLayers } from "@servenup/shared/utils/trip-line-layers";
 
@@ -27,6 +28,18 @@ export function TripLinesLayer({
   const data = useShownTripLines(photos, show, hidden);
   const dark = useIsDark();
   return data ? <TripLinesSource data={data} dark={dark} flow={flow} /> : null;
+}
+
+/** The trip lines as the Maps plugin's map draws them, following its display options. */
+export function TripMapLayer({ photos, display }: MapLayerProps) {
+  return (
+    <TripLinesLayer
+      photos={photos}
+      show={display.tripLines}
+      flow={display.tripFlow}
+      hidden={display.hiddenTrips}
+    />
+  );
 }
 
 interface TripLinesSourceProps {

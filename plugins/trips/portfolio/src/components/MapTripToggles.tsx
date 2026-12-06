@@ -1,8 +1,8 @@
-import { TripRow } from "#components/map-trip-row";
-import type { MapDisplay } from "#utils/map-display";
-import type { PlacedPhoto } from "#utils/map-photos";
+import { TripRow } from "#components/MapTripRow";
 import { type MapTrip, mapTrips } from "#utils/map-trips";
 import { useTripLinesOnDays } from "#utils/trip-lines-map";
+import type { MapDisplay } from "@servenup/portfolio/src/utils/map-display";
+import type { PlacedPhoto } from "@servenup/portfolio/src/utils/map-photos";
 import { PickerPart } from "@servenup/shared/components/section-picker";
 import { Button } from "@servenup/shared/components/ui/button";
 

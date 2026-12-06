@@ -1,9 +1,8 @@
-import { ChevronsUpDown, Globe, MapPin, Route } from "lucide-react";
+import { ChevronsUpDown, Globe, MapPin } from "lucide-react";
 import { useState } from "react";
-import { MapTripToggles } from "@servenup/portfolio/src/components/map-trip-toggles";
 import type { MapDisplay } from "@servenup/portfolio/src/utils/map-display";
 import type { PlacedPhoto } from "@servenup/portfolio/src/utils/map-photos";
-import { hiddenText } from "@servenup/portfolio/src/utils/map-trips";
+import { mapLayers } from "@servenup/portfolio/src/utils/map-plugins";
 import { PlacesBody } from "@servenup/shared/components/place-columns";
 import { SectionPicker } from "@servenup/shared/components/section-picker";
 import { Button } from "@servenup/shared/components/ui/button";
@@ -11,17 +10,17 @@ import { Popover, PopoverContent, PopoverTrigger } from "@servenup/shared/compon
 import { locationOptions } from "@servenup/shared/utils/filter-options";
 import { filterPhotos, locationFilters } from "@servenup/shared/utils/photo-filters";
 
-/** The Places menu's tabs: going to a country's places, or each Trip's trip lines. */
-type PlacesTab = "country" | "trip";
+/** The Places menu's tabs added by the plugins' map layers, such as Trips' **Trip** tab. */
+const pluginTabs = mapLayers.flatMap(({ placesTab }) => (placesTab ? [placesTab] : []));
 
 /**
- * The map's **Places** button, whose menu has two tabs, like **Groups**. **Country** has the same
+ * The map's **Places** button, whose menu has tabs, like **Groups**. **Country** has the same
  * searchable columns of countries, regions, cities and places as the Places filter, but picking one
  * moves the map to its photos and closes them, rather than filtering the photos. `photos` are the
  * ones the map's filters leave, which the tree lists and counts, and `onPick` gets the picked
  * place's photos. Pointing at a place with an area shades it on the map (see place-areas.ts).
- * **Trip** lists the Trips with trip lines on those photos' days, each with a checkbox showing or
- * hiding its lines (see `MapTripToggles`).
+ * The plugins' map layers add tabs after it, such as Trips' **Trip**, which shows or hides each
+ * Trip's lines.
  */
 export function MapPlacePicker({
   photos,
@@ -91,28 +90,34 @@ interface MenuProps {
   onDisplayChange: (change: Partial<MapDisplay>) => void;
 }
 
-/** The menu's Country and Trip tabs on the left, and the chosen tab's contents. */
+/** The menu's Country tab and the plugins' tabs on the left, and the chosen tab's contents. */
 function PlacesMenu({ onPick, ...props }: MenuProps & { onPick: (value: string) => void }) {
-  const [tab, setTab] = useState<PlacesTab>("country");
-  const hidden = props.display.hiddenTrips;
+  const [tab, setTab] = useState("country");
+  const plugin = pluginTabs.find(({ key }) => key === tab);
   return (
     <SectionPicker
       label="Places"
       sections={[
         { key: "country", label: "Country", text: "Go to a place", Icon: Globe },
-        {
-          key: "trip",
-          label: "Trip",
-          text: hiddenText(hidden),
-          set: hidden.length > 0,
-          Icon: Route,
-        },
+        ...pluginTabs.map(({ key, label, Icon, text, set }) => ({
+          key,
+          label,
+          Icon,
+          text: text(props.display),
+          set: set(props.display),
+        })),
       ]}
       chosen={tab}
       onChoose={setTab}
       width="sm:w-[38rem]"
     >
-      {tab === "country" ? (
+      {plugin ? (
+        <plugin.Panel
+          photos={props.photos}
+          display={props.display}
+          onDisplayChange={props.onDisplayChange}
+        />
+      ) : (
         <div className="-m-3 flex flex-col">
           <PlacesBody
             options={locationOptions(props.photos, props.photos)}
@@ -120,8 +125,6 @@ function PlacesMenu({ onPick, ...props }: MenuProps & { onPick: (value: string) 
             onHover={props.onHover}
           />
         </div>
-      ) : (
-        <MapTripToggles {...props} />
       )}
     </SectionPicker>
   );

@@ -23,7 +23,8 @@ Trips, with [Trip Lines](trip-lines.md) and [Trip pages](trip-pages.md), is a [p
 - The old pages under `/trip-lines` open the same page under `/trips` (`routes/trip-lines.index.tsx` and `routes/trip-lines.$.tsx` in the pipeline).
 - The look-ups on OpenStreetMap's Overpass servers, Transitland and Photon stay in the BFF at `/api/transit/…` ([BFF routes](../../../docs/bff-routes.md)), which relays a look-up on a rail or bus map to `/trips/transit/…`.
 - `plugins/trips/portfolio/`: each [Trip page](trip-pages.md) at `/albums/trips/<id>`, a path it claims in its `package.json` so the URLs stay as they were (`src/routes/albums/trips/$id.tsx`), the Albums page's **Trips** section (`TripStrips`, its manifest's `albums`), and on the [Timeline](../../../docs/portfolio-timeline.md) each Trip's name beside its days, a sketch of each day's route and each month's **Trip lines** maps (`TimelineRouteSketch`, `TimelineMonthMaps`, its manifest's `timeline`). Off, a Trip page is **Not Found**, the Albums page has no Trips section and the Timeline has no Trip names, sketches or month maps.
-- The map's trip lines and the Smart Albums' Trip rule still read the Trips' files from the host for now.
+- On the [Map](../../maps/docs/map.md) (which is why Trips requires the Maps plugin), the days' trip lines, their rows in the key, the **Trip lines** display options and the **Places** menu's **Trip** tab (`TripLinesLayer`, `TripMapLegend`, `TripLinesOptions`, `MapTripToggles`, its manifest's `mapLayer`).
+- The Smart Albums' Trip rule reads the Trips through `shared/utils/timeline-labels.ts`, which stays in root `shared/` since another plugin uses it.
 
 The Trips' files moved from `timeline/` and `triplines/` to `trips/` and `trips-lines/` to be named for the plugin. Trips saved in the trip lines folder before Trips and timeline labels merged (`trip-<slug>.json`) are no longer read; none were left in the photo data.
 
