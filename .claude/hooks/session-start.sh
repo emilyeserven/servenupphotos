@@ -19,6 +19,9 @@ echo "session-start: setting up $(pwd)" >&2
 
 pnpm install
 
+# The git-ignored reference docs (docs/reference-docs.md), so a session can read them from the start.
+pnpm docs:gen
+
 if ! command -v exiftool >/dev/null 2>&1; then
   apt-get update -q
   apt-get install -y -q --no-install-recommends libimage-exiftool-perl

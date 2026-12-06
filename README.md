@@ -249,7 +249,7 @@ Two things keep deleting safe:
 
 #### Adding a plugin
 
-Follow the `add-plugin` skill (`.claude/skills/add-plugin/SKILL.md`): it walks through the plugin's parts, pages, slots, settings, generated lists, screenshot fixtures, docs and checks in order. [Plugin architecture](docs/plugin-architecture.md) lists the slots and extension points a plugin can fill.
+Follow the `add-plugin` skill (`.claude/skills/add-plugin/SKILL.md`): it walks through the plugin's parts, pages, slots, settings, generated lists, screenshot fixtures, docs and checks in order. [Plugin architecture](docs/plugin-architecture.md) explains how plugins load, and the generated [Reference docs](docs/reference-docs.md) (`pnpm docs:gen`) list every slot, manifest field and Go plugin field a plugin can fill.
 
 ## Development
 
