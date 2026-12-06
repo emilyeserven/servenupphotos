@@ -52,7 +52,7 @@ type CombinedCommit struct {
 }
 
 // FieldEdit sets top-level fields of the data file at Path, such as a photo's
-// socialMediaPublishDate, to JSON values: scalars, or lists such as its
+// lowerTier, to JSON values: scalars, or lists such as its
 // spotlightZones, which replace the list whole. Only those fields change, so
 // the rest of the file keeps its formatting.
 type FieldEdit struct {

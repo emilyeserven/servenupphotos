@@ -111,8 +111,6 @@ type InFlightResult struct {
 	Timeline      InFlightGroups `json:"timeline"`
 	// TripLines are the trip line files in the pull request.
 	TripLines InFlightGroups `json:"triplines"`
-	// NotStored are the Not Stored post files in the pull request.
-	NotStored InFlightGroups `json:"notstored"`
 	// PluginSwitches are the plugin switch files in the pull request.
 	PluginSwitches InFlightGroups `json:"plugins"`
 	// PluginKinds is each plugin's files in the pull request, by kind key

@@ -52,7 +52,7 @@ func TestAttention(t *testing.T) {
 	if _, ok := data["images"]; ok || string(data["title"]) != `"Bee"` {
 		t.Errorf("B's data = %s, want it without images", b.Data)
 	}
-	if b.Image == nil || *b.Image != "https://cdn.example.com/B-small.webp" || *b.SocialMediaPublishDate != "2026-10-22" {
-		t.Errorf("B = %+v, want its image and publish date read from the whole file", b)
+	if b.Image == nil || *b.Image != "https://cdn.example.com/B-small.webp" {
+		t.Errorf("B = %+v, want its image read from the whole file", b)
 	}
 }

@@ -51,9 +51,9 @@ A photo's `spotlightZones` and `websiteSpotlight` are left from when spotlight z
 
 A photo's `socialPosts` lists its posts on social media, each with its platform, status (`planned` or `scheduled`), date, link, caption and hashtags; see [Publish](publish/social-media-posts.md). Older files may be missing it, which means none.
 
-The photo that is the Grid Anchor on the Instagram calendar has `socialGridAnchor: true`, and a photo can hold its row's optional name as `socialGridGroupName`; other photos leave both out; see [Publish](publish/instagram-calendar.md#grid-anchors).
+Each photo's day on the Instagram calendar, whether it's the Grid Anchor and its row's name are `instagram/<photo ID>.json`, combined into `instagram/INSTAGRAM.json`, a kind of the Instagram plugin's own; see [Instagram](instagram.md#its-files).
 
-A day posted to Instagram with a photo that isn't in the portfolio is a Not Stored post, `notstored/<day>.json`, combined into `notstored/NOTSTORED.json`; see [Publish](publish/instagram-calendar.md#not-stored-days).
+A day posted to Instagram with a photo that isn't in the portfolio is a Not Stored post, `instagram-notstored/<day>.json`, combined into `instagram-notstored/INSTAGRAMNOTSTORED.json`, also the Instagram plugin's; see [Publish](publish/instagram-calendar.md#not-stored-days).
 
 Each mockup on the Photo Book page is `books/<id>.json`, combined into `books/BOOKS.json`, a kind of the Photo Books plugin's own; see [Photo Book](photo-book.md).
 

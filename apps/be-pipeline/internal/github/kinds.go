@@ -45,7 +45,6 @@ var dataKinds = []combinedKind{
 	{name: "captions", folder: Captions.Folder, allFile: Captions.AllFile},
 	{name: "timeline", folder: Trips.Folder, allFile: Trips.AllFile},
 	{name: "triplines", folder: TripLines.Folder, allFile: TripLines.AllFile},
-	{name: "notstored", folder: NotStoredKind.Folder, allFile: NotStoredKind.AllFile},
 	{name: "plugins", folder: PluginSwitches.Folder, allFile: PluginSwitches.AllFile},
 }
 

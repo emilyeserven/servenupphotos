@@ -8,8 +8,8 @@ import {
   setsByPhoto,
 } from "#routes/photo-sets/-utils/photo-sets";
 import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
-import { PhotoDrawerToggle } from "@servenup/client-pipeline/src/components/instagram-picker/photo-drawer";
 import { PhotoDrawerPanel } from "@servenup/client-pipeline/src/components/photo-drawer-panel";
+import { PhotoDrawerToggle } from "@servenup/client-pipeline/src/components/photo-drawer-toggle";
 import { SaveState } from "@servenup/client-pipeline/src/components/save-state";
 import { Input } from "@servenup/client-pipeline/src/components/ui/input";
 import { useDelayedDraft } from "@servenup/client-pipeline/src/hooks/use-delayed-draft";

@@ -28,9 +28,6 @@ export const CUSTOM_GPS_POSITION = "customGpsPosition";
 /** The photo JSON field naming the custom lens chosen for the photo on the Photo page, by its ID. */
 export const CUSTOM_LENS = "customLens";
 
-/** The photo JSON field that holds the day a photo is posted, as YYYY-MM-DD. */
-export const PUBLISH_DATE = "socialMediaPublishDate";
-
 /**
  * The photo JSON field that holds its focus point and placement for each spotlight zone, by zone
  * ID, such as `{ "grid-header": { "focus": { "x": 30, "y": 70 }, "placement": null } }`.
@@ -39,15 +36,6 @@ export const SPOTLIGHT_ZONE_FOCUS = "spotlightZoneFocus";
 
 /** The photo JSON field marking a photo as Undecided: `true`, or left out (or `null`) when it isn't. */
 export const UNDECIDED = "undecided";
-
-/**
- * The photo JSON field marking a Grid Anchor on the Instagram calendar: `true`, or left out (or
- * `null`). The anchor and the photos just before it on the calendar make one row of the feed.
- */
-export const GRID_ANCHOR = "socialGridAnchor";
-
-/** The photo JSON field holding the optional name of a Grid Anchor's group, on the anchor; left out when it has none. */
-export const GRID_GROUP_NAME = "socialGridGroupName";
 
 /**
  * The photo JSON field listing the areas pixelated on its versions, each `{ x, y, width, height,

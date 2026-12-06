@@ -14,9 +14,7 @@ interface SocialPhotoRead {
   /** The Square Thumbnail, or else the smallest resized version; null when there's none. */
   image: string | null;
   isSocialMediaEligible: boolean;
-  /** YYYY-MM-DD, or null when the photo isn't scheduled. */
-  socialMediaPublishDate: string | null;
-  /** The whole file, so a date change shows in ALLPHOTOS.json before it's committed. */
+  /** The whole file, so a change shows in ALLPHOTOS.json before it's committed. */
   data: Record<string, unknown>;
 }
 

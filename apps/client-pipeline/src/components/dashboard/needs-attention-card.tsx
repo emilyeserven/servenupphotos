@@ -7,18 +7,15 @@ import {
 } from "#components/dashboard/needs-attention-table";
 import { PhotoFiles } from "#components/photo-files";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
-import { useScheduledInstagramDays } from "#hooks/use-social-queue";
+import { useAttentionRows } from "#hooks/use-attention-rows";
 import { type SocialCalendar, attentionQuery } from "#queries/publish";
 import { useChangedPhotoFiles, useCombinedData, useCombinedDataStore } from "#stores/combined-data";
 import { useNoPlaceFoundStore } from "#stores/no-place-found";
 import {
-  INSTAGRAM_DAYS_WANTED,
   TRIP_LINES_URGENCY,
   type PhotoProblem,
   type ProblemCount,
   URGENCY,
-  instagramShortBy,
-  instagramUrgency,
   photoProblems,
 } from "#utils/needs-attention";
 import { type StaleTripLine, staleTripLines } from "#utils/stale-trip-lines";
@@ -84,8 +81,8 @@ const PROBLEMS: Record<PhotoProblem, { label: string; fix: (first: string) => Re
 
 /**
  * What needs fixing across the photo files, each problem with how many photos have it and a link to
- * the page that fixes it, and fewer than a week of Instagram posts scheduled, in a table sorted most urgent
- * first.
+ * the page that fixes it, and the rows switched-on plugins add (their manifests' `attentionRows`), such
+ * as Instagram's fewer than a week of posts scheduled, in a table sorted most urgent first.
  */
 export function NeedsAttentionCard() {
   const lastCommit = useCombinedDataStore((state) => state.lastCommit);
@@ -111,10 +108,7 @@ function Problems({ calendar }: { calendar: SocialCalendar }) {
     () => photoProblems(calendar.photos, changed, new Set(noPlaceFound)),
     [calendar.photos, changed, noPlaceFound],
   );
-  const scheduledDays = useScheduledInstagramDays(calendar);
-  const short = instagramShortBy(scheduledDays);
-  const rows = [...useTripLineRows(), ...problems.map(problemRow)];
-  if (short > 0) rows.push(instagramRow(scheduledDays, short));
+  const rows = [...useTripLineRows(), ...problems.map(problemRow), ...useAttentionRows(calendar)];
   if (rows.length === 0) return <AllClear />;
   return <NeedsAttentionTable rows={rows} />;
 }
@@ -139,37 +133,6 @@ function problemRow(found: ProblemCount): AttentionRow {
     count: found.count,
     countText: count(found.count, "photo"),
     fix: fix(found.first),
-  };
-}
-
-/**
- * Fewer than a week of days from today with an Instagram post scheduled on the site, and how many
- * more days need one. Planned posts don't count until they're marked scheduled.
- */
-function instagramRow(scheduledDays: number, short: number): AttentionRow {
-  const days = count(scheduledDays, "day");
-  const label =
-    scheduledDays === 0
-      ? "Nothing is scheduled on Instagram for today"
-      : `Instagram posts are scheduled for only ${days}`;
-  return {
-    id: "instagram",
-    urgency: instagramUrgency(short),
-    label: (
-      <span
-        title={`The next ${INSTAGRAM_DAYS_WANTED} days should each have a post scheduled on Instagram, not only planned.`}
-      >
-        {label}
-      </span>
-    ),
-    labelText: label,
-    count: short,
-    countText: `${count(short, "day")} to schedule`,
-    fix: (
-      <FixLink>
-        <Link to="/instagram">Instagram calendar</Link>
-      </FixLink>
-    ),
   };
 }
 
@@ -210,8 +173,8 @@ function tripLinesRow(stale: StaleTripLine[]): AttentionRow {
   };
 }
 
-/** A link to the page that fixes a problem, with an arrow after it. */
-function FixLink({ children }: { children: ReactNode }) {
+/** A link to the page that fixes a problem, with an arrow after it, for the card's rows and plugins'. */
+export function FixLink({ children }: { children: ReactNode }) {
   return (
     <span className="[&>a]:text-foreground inline-flex items-center gap-1 [&>a]:underline [&>a]:underline-offset-4 [&>a]:hover:no-underline">
       {children}

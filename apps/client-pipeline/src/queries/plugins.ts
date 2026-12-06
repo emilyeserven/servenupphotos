@@ -9,8 +9,12 @@ export interface PluginInfo {
   name: string;
   /** One sentence saying what the plugin adds. */
   description: string;
-  /** Whether the plugin's switch is on. */
+  /** Whether the plugin is on: its switch is on, and so is every plugin it requires. */
   enabled: boolean;
+  /** Whether the plugin's own switch is on, which Settings shows, even while a plugin it requires is off. */
+  switchedOn: boolean;
+  /** The IDs of the plugins it needs on, such as "instagram"; empty when it needs none. */
+  requires: string[];
 }
 
 /** The answer of GET /api/plugins: every plugin with its switch. */

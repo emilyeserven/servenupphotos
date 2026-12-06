@@ -11,7 +11,7 @@ import { usePhotoBookDraft } from "#routes/books/$id/-hooks/use-photo-book";
 import { useBookTemplate } from "#routes/books/$id/-utils/book-captions";
 import type { PageLook } from "#routes/books/$id/-utils/page-actions";
 import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
-import { PhotoDrawerToggle } from "@servenup/client-pipeline/src/components/instagram-picker/photo-drawer";
+import { PhotoDrawerToggle } from "@servenup/client-pipeline/src/components/photo-drawer-toggle";
 import { SaveState } from "@servenup/client-pipeline/src/components/save-state";
 import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
 import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";

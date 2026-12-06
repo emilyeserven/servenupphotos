@@ -24,8 +24,15 @@ type pluginInfo struct {
 	Name string `json:"name"`
 	// Description is one sentence saying what the plugin adds.
 	Description string `json:"description"`
-	// Enabled is whether the plugin's switch is on.
+	// Enabled is whether the plugin is on: its switch is on, and so is
+	// every plugin it requires.
 	Enabled bool `json:"enabled"`
+	// SwitchedOn is whether the plugin's own switch is on, which Settings
+	// shows; it's off while a plugin it requires is off, whatever this says.
+	SwitchedOn bool `json:"switchedOn"`
+	// Requires are the IDs of the plugins it needs on, such as "instagram";
+	// empty when it needs none.
+	Requires []string `json:"requires"`
 }
 
 // pluginSwitch is the body of PUT /plugins/{id}.
@@ -34,19 +41,34 @@ type pluginSwitch struct {
 }
 
 // handlePlugins lists every plugin compiled into the backend, with whether
-// each is switched on.
+// each is switched on and whether it's on, which also needs the plugins it
+// requires on.
 func handlePlugins(store *settings.Store, plugins []plugin.Plugin) http.HandlerFunc {
 	return func(w http.ResponseWriter, _ *http.Request) {
+		// Read the switches once first, so a settings file that can't be read
+		// is an error rather than every plugin off.
+		if _, err := store.PluginOn("", false); err != nil {
+			writeError(w, http.StatusInternalServerError, "Couldn't read the plugin switches from Settings ("+err.Error()+").")
+			return
+		}
 		out := make([]pluginInfo, 0, len(plugins))
 		for _, p := range plugins {
-			on, err := store.PluginOn(p.ID, p.OnByDefault)
-			if err != nil {
-				writeError(w, http.StatusInternalServerError, "Couldn't read the plugin switches from Settings ("+err.Error()+").")
-				return
-			}
-			out = append(out, pluginInfo{ID: p.ID, Name: p.Name, Description: p.Description, Enabled: on})
+			out = append(out, infoOf(store, p))
 		}
 		writeJSON(w, http.StatusOK, map[string]any{"plugins": out})
+	}
+}
+
+// infoOf is the plugin p as GET /plugins lists it, with its switches as
+// store has them.
+func infoOf(store *settings.Store, p plugin.Plugin) pluginInfo {
+	requires := p.Requires
+	if requires == nil {
+		requires = []string{}
+	}
+	return pluginInfo{
+		ID: p.ID, Name: p.Name, Description: p.Description,
+		Enabled: pluginOn(store)(p), SwitchedOn: switchedOn(store)(p), Requires: requires,
 	}
 }
 
@@ -72,7 +94,7 @@ func handleSwitchPlugin(store *settings.Store, gh *github.Client, plugins []plug
 			return
 		}
 		saveSwitchForPortfolio(r.Context(), store, gh, p.ID, body.Enabled)
-		writeJSON(w, http.StatusOK, pluginInfo{ID: p.ID, Name: p.Name, Description: p.Description, Enabled: body.Enabled})
+		writeJSON(w, http.StatusOK, infoOf(store, p))
 	}
 }
 
@@ -208,10 +230,21 @@ func runPlugins(ctx context.Context, d routeDeps) {
 	}
 }
 
-// pluginOn reports whether a plugin is switched on in store's settings, for
-// the host's own code that asks a plugin for something, such as its field
-// rules. With no store, every plugin is off.
+// pluginOn reports whether a plugin is on in store's settings: its own switch
+// and those of the plugins it requires (plugin.On). It's what the plugin's
+// routes and background work check, and the host's own code that asks a
+// plugin for something, such as its field rules. With no store, every plugin
+// is off.
 func pluginOn(store *settings.Store) github.PluginOn {
+	return func(p plugin.Plugin) bool {
+		return plugin.On(p, switchedOn(store))
+	}
+}
+
+// switchedOn reports whether a plugin's own switch is on in store's
+// settings, whatever the plugins it requires are. With no store, every
+// plugin is off.
+func switchedOn(store *settings.Store) func(plugin.Plugin) bool {
 	return func(p plugin.Plugin) bool {
 		if store == nil {
 			return false
