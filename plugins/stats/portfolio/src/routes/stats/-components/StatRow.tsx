@@ -1,7 +1,7 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { gridOn } from "@servenup/portfolio/src/components/grid-link";
+import { PluginLink } from "@servenup/portfolio/src/components/plugin-link";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@servenup/shared/components/ui/tooltip";
 import type { StatRow } from "@servenup/shared/utils/stat-groups";
 import { cn } from "@servenup/shared/utils/utils";
@@ -24,14 +24,14 @@ export function GridRow({ row, max, hideHint }: { row: StatRow; max: number; hid
     );
   return (
     <WithHint hint={hideHint ? undefined : row.hint}>
-      <Link
+      <PluginLink
         to="/grid"
         search={row.filter}
         className={ROW}
         aria-label={`${row.label}: see its ${row.count} photos on the Grid`}
       >
         <RowBody row={row} max={max} count={<SeeMore count={row.count} />} />
-      </Link>
+      </PluginLink>
     </WithHint>
   );
 }

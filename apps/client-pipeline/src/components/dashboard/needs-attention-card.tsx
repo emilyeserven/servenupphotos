@@ -6,8 +6,10 @@ import {
   NeedsAttentionTable,
 } from "#components/dashboard/needs-attention-table";
 import { PhotoFiles } from "#components/photo-files";
+import { PluginLink, type PluginLinkProps } from "#components/plugin-link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { useAttentionRows } from "#hooks/use-attention-rows";
+import { usePluginPageOn } from "#hooks/use-plugin-page-on";
 import { type SocialCalendar, attentionQuery } from "#queries/publish";
 import { useChangedPhotoFiles, useCombinedDataStore } from "#stores/combined-data";
 import { useNoPlaceFoundStore } from "#stores/no-place-found";
@@ -34,36 +36,22 @@ const PROBLEMS: Record<PhotoProblem, { label: string; fix: (first: string) => Re
   untagged: {
     label: "Photos without tags",
     fix: () => (
-      <FixLink>
-        <Link to="/tags/tools/$section" params={{ section: "bulk-tagging" }}>
-          Bulk tagging
-        </Link>
-      </FixLink>
+      <PluginFixLink to="/tags/tools/$section" params={{ section: "bulk-tagging" }}>
+        Bulk tagging
+      </PluginFixLink>
     ),
   },
   noGenres: {
     label: "Photos without a genre",
-    fix: () => (
-      <FixLink>
-        <Link to="/genres/suggestions">Genre Suggestions</Link>
-      </FixLink>
-    ),
+    fix: () => <PluginFixLink to="/genres/suggestions">Genre Suggestions</PluginFixLink>,
   },
   noAlbums: {
     label: "Photos that aren't in an album",
-    fix: () => (
-      <FixLink>
-        <Link to="/albums/suggestions">Album Suggestions</Link>
-      </FixLink>
-    ),
+    fix: () => <PluginFixLink to="/albums/suggestions">Album Suggestions</PluginFixLink>,
   },
   noPlaces: {
     label: "Photos without a place",
-    fix: () => (
-      <FixLink>
-        <Link to="/places/bulk-places">Bulk Places</Link>
-      </FixLink>
-    ),
+    fix: () => <PluginFixLink to="/places/bulk-places">Bulk Places</PluginFixLink>,
   },
   noColors: {
     label: "Photos without color data",
@@ -141,5 +129,15 @@ export function FixLink({ children }: { children: ReactNode }) {
       {children}
       <ArrowRightIcon className="size-3.5" aria-hidden />
     </span>
+  );
+}
+
+/** A fix on a plugin's page, such as Bulk Places, left out while the plugin is off or deleted. */
+function PluginFixLink(props: PluginLinkProps) {
+  if (!usePluginPageOn(props.to)) return null;
+  return (
+    <FixLink>
+      <PluginLink {...props} />
+    </FixLink>
   );
 }

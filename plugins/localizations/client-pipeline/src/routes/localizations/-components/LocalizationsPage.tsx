@@ -1,5 +1,4 @@
 import { useIsMutating } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
 import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
 import { FloatingAction } from "@servenup/client-pipeline/src/components/floating-actions";
 import {
@@ -10,6 +9,7 @@ import {
 import { LocalizationRowForms } from "@servenup/client-pipeline/src/components/localization-row";
 import { GitHubGate } from "@servenup/client-pipeline/src/components/organize-page";
 import { Page } from "@servenup/client-pipeline/src/components/page";
+import { PluginLink } from "@servenup/client-pipeline/src/components/plugin-link";
 import { ReadingNote } from "@servenup/client-pipeline/src/components/query-result";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import {
@@ -159,9 +159,13 @@ function EmptyRows({ type }: { type: LocalizationType }) {
   return (
     <EmptyNote>
       No places yet. Add them on the{" "}
-      <Link to="/places" className="text-foreground underline underline-offset-4">
+      <PluginLink
+        to="/places"
+        className="text-foreground underline underline-offset-4"
+        fallback="Places"
+      >
         Places
-      </Link>{" "}
+      </PluginLink>{" "}
       page.
     </EmptyNote>
   );

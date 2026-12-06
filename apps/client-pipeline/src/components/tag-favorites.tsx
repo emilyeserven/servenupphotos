@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
 import { StarIcon } from "lucide-react";
 import { ErrorNote } from "#components/error-note";
+import { PluginLink } from "#components/plugin-link";
 import { Button } from "#components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import {
@@ -98,13 +98,14 @@ export function FavoriteTagsCard({ organize }: { organize?: OrganizeResponse }) 
 function FavoriteChip({ tag }: { tag: Group }) {
   return (
     <li className="bg-muted/50 flex items-center gap-1 rounded-full border py-0.5 pr-1 pl-3 text-sm">
-      <Link
+      <PluginLink
         to="/tags/$id"
         params={{ id: tag.id }}
         className="font-medium underline-offset-4 hover:underline"
+        fallback={<span className="font-medium">{groupLabel(tag)}</span>}
       >
         {groupLabel(tag)}
-      </Link>
+      </PluginLink>
       <StarButton tag={tag} />
     </li>
   );

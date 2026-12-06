@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { PluginLink } from "#components/plugin-link";
 import { coverPhotos } from "#utils/album-layout";
 import { albumSpots, type ImagePhoto } from "#utils/spotlight-zones";
 import type { Group } from "@servenup/shared/utils/groups";
@@ -29,14 +29,14 @@ export function AlbumStrip({
       <div>
         <h2 id={`album-${album.id}`} className="text-xl font-semibold tracking-tight">
           {parent && <span className="text-muted-foreground">{parent.name} › </span>}
-          <Link
+          <PluginLink
             to="/albums/$id"
             params={{ id: album.id }}
             className="inline-flex items-center gap-1.5 underline-offset-4 hover:underline"
           >
             {album.name}
             <ArrowRight className="size-4 text-muted-foreground" aria-hidden />
-          </Link>
+          </PluginLink>
         </h2>
         <p className="text-sm text-muted-foreground">
           {album.description} {count(photos.length, "photo")}.
@@ -60,14 +60,14 @@ function SeeAll({ album, count: n, shown }: { album: Group; count: number; shown
   if (n <= shown) return null;
   return (
     <li className="shrink-0 snap-start">
-      <Link
+      <PluginLink
         to="/albums/$id"
         params={{ id: album.id }}
         className="flex h-48 w-40 flex-col items-center justify-center gap-2 rounded-md border text-sm font-medium hover:bg-muted sm:h-64"
       >
         <ArrowRight className="size-5" aria-hidden />
         See all {n} photos
-      </Link>
+      </PluginLink>
     </li>
   );
 }

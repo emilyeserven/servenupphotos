@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { PluginLink } from "#components/plugin-link";
 import { isPageOn } from "#utils/plugin-pages";
 import { cn } from "@servenup/shared/utils/utils";
 
@@ -23,8 +23,8 @@ interface GridLinkProps {
 export function GridLink({ search, className, children, ...rest }: GridLinkProps) {
   if (!gridOn) return <div className={cn(className, "pointer-events-none")}>{children}</div>;
   return (
-    <Link to="/grid" search={search} className={className} {...rest}>
+    <PluginLink to="/grid" search={search} className={className} {...rest}>
       {children}
-    </Link>
+    </PluginLink>
   );
 }

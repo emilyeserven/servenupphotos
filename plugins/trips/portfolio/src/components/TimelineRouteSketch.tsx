@@ -1,6 +1,6 @@
-import { Link } from "@tanstack/react-router";
 import { createContext, type ReactNode, use, useMemo } from "react";
 import { type TripMapFeature, useTripLinesMap } from "#utils/trip-lines-map";
+import { PluginLink } from "@servenup/portfolio/src/components/plugin-link";
 import { SketchDrawing } from "@servenup/shared/components/sketch-drawing";
 import { fitView } from "@servenup/shared/utils/fit-view";
 import { type RoutePlace, routePlaces } from "@servenup/shared/utils/route-places";
@@ -90,7 +90,7 @@ export function TimelineRouteSketch({ day }: { day: string }) {
   const sketch = use(SketchesContext).sketches.get(day);
   if (!sketch) return null;
   return (
-    <Link
+    <PluginLink
       to="/map"
       search={{
         start: day,
@@ -102,6 +102,6 @@ export function TimelineRouteSketch({ day }: { day: string }) {
       className="-my-1 ml-auto shrink-0 rounded-sm bg-muted/60 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring max-[359px]:hidden"
     >
       <SketchDrawing sketch={sketch} />
-    </Link>
+    </PluginLink>
   );
 }

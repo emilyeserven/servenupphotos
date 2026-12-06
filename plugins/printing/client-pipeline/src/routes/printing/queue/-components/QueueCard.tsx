@@ -1,8 +1,8 @@
-import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { photoKey } from "#routes/printing/-utils/print-queue";
 import { QueueItem } from "#routes/printing/queue/-components/QueueItem";
 import { printPicks } from "#stores/printing";
+import { PluginLink } from "@servenup/client-pipeline/src/components/plugin-link";
 import {
   Card,
   CardContent,
@@ -34,13 +34,13 @@ export function QueueCard({ album, photos }: { album: BookAlbum; photos: Combine
         <CardTitle>{album.name || album.id}</CardTitle>
         <CardDescription>
           {count(photos.length, "photo")} in the queue, {hearted.length} hearted to print.{" "}
-          <Link
+          <PluginLink
             to="/albums/$id"
             params={{ id: album.id }}
             className="text-foreground underline underline-offset-4"
           >
             Open the album
-          </Link>
+          </PluginLink>
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">

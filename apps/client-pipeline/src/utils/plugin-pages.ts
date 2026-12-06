@@ -22,3 +22,19 @@ export async function guardPluginPage(pathname: string, queryClient: QueryClient
   const { plugins } = await queryClient.ensureQueryData(pluginsQuery);
   if (!plugins.some((p) => p.id === id && p.enabled)) throw notFound();
 }
+
+/**
+ * Whether the page with the route path to (such as `/tags/$id`) can open: it's one of routes (the
+ * route tree's paths, which a deleted plugin's pages aren't in) and, for a plugin's page, the plugin
+ * is in enabled, the IDs of the plugins switched on, or enabled isn't read yet.
+ */
+export function pluginPageOn(
+  to: string,
+  routes: object,
+  enabled: readonly string[] | undefined,
+): boolean {
+  // An index page is in the tree as `/tags/`, so a link to `/tags` checks both.
+  if (!Object.hasOwn(routes, to) && !Object.hasOwn(routes, `${to}/`)) return false;
+  const id = pluginOfPage(to, pluginPages);
+  return !id || !enabled || enabled.includes(id);
+}

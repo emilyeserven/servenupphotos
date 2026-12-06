@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
 import { FieldLabel } from "#components/field-label";
+import { PluginLink } from "#components/plugin-link";
 import { cn } from "#utils/utils";
 import type { Place } from "@servenup/shared/utils/place-entries";
 import { JOIN_WORDS, chainPhrase, childJoin, joinLabel } from "@servenup/shared/utils/place-joins";
@@ -157,13 +157,17 @@ function PreviewLine({ term, text }: { term: string; text: string }) {
 
 /** A photo place row's connecting word when it comes from the places, in place of the relation menu. */
 export function PlacesJoinWord({ word }: { word: string }) {
+  const className =
+    "border-input text-muted-foreground flex h-9 w-32 shrink-0 items-center rounded-md border border-dashed px-2 text-sm";
+  const text = word === "," ? "(comma)" : word;
   return (
-    <Link
+    <PluginLink
       to="/places"
       title="Set on the Places page, since this place is one the place above is in"
-      className="border-input text-muted-foreground flex h-9 w-32 shrink-0 items-center rounded-md border border-dashed px-2 text-sm"
+      className={className}
+      fallback={<span className={className}>{text}</span>}
     >
-      {word === "," ? "(comma)" : word}
-    </Link>
+      {text}
+    </PluginLink>
   );
 }

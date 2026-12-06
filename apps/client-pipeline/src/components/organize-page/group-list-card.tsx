@@ -1,10 +1,10 @@
 import type { UseQueryResult } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
 import { CornerDownRightIcon } from "lucide-react";
 import { AlbumMoveButtons } from "#components/album-move-buttons";
 import { HiddenMark } from "#components/album-visibility-card";
 import { ErrorNote } from "#components/error-note";
 import { GroupStatus } from "#components/group-status";
+import { PluginLink } from "#components/plugin-link";
 import { QueryResult } from "#components/query-result";
 import { Slot } from "#components/slot";
 import { FavoriteTagButton } from "#components/tag-favorites";
@@ -181,13 +181,14 @@ const GROUP_ROUTES = { albums: "/albums/$id", tags: "/tags/$id", genres: "/genre
 function GroupName({ kind, group }: { kind: GroupKind; group: Group }) {
   if (group.error) return <span className="font-medium">{group.id}</span>;
   return (
-    <Link
+    <PluginLink
       to={GROUP_ROUTES[kind]}
       params={{ id: group.id }}
       className="font-medium underline-offset-4 hover:underline"
+      fallback={<span className="font-medium">{groupLabel(group)}</span>}
     >
       {groupLabel(group)}
-    </Link>
+    </PluginLink>
   );
 }
 

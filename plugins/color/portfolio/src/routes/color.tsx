@@ -48,7 +48,11 @@ export const Route = createFileRoute("/color")({
   // While the Grid plugin is off, such a link shows the wheel instead.
   beforeLoad: ({ search }) => {
     if (search.view !== "grid" || !gridOn) return;
-    throw redirect({ to: "/grid", search: { ...parseColorFilters(search), sort: "color" } });
+    // The Grid plugin's page, by a plain path, since its folder may be deleted (gridOn is false then).
+    throw redirect({
+      to: "/grid" as never,
+      search: { ...parseColorFilters(search), sort: "color" } as never,
+    });
   },
   component: ColorView,
 });
