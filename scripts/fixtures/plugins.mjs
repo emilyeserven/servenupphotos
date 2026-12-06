@@ -78,6 +78,16 @@ const GEAR_PHOTOS = {
   requires: [],
 };
 
+/** The Genres plugin, switched on, as GET /api/plugins lists it. */
+const GENRES = {
+  id: "genres",
+  name: "Genres",
+  description: "The Genres pages, Reorganize Genres and Genre Suggestions in the pipeline.",
+  enabled: true,
+  switchedOn: true,
+  requires: [],
+};
+
 /** The Graph plugin, switched on, as GET /api/plugins lists it. */
 const GRAPH = {
   id: "graph",
@@ -260,6 +270,7 @@ export function pluginsFixtures() {
         CHANGELOG,
         COMPARE,
         GEAR_PHOTOS,
+        GENRES,
         GRAPH,
         HERMES,
         INSTAGRAM,
@@ -289,6 +300,7 @@ export function pluginsFixtures() {
     "PUT /api/plugins/post-to-instagram": ({ body }) => switched(POST_TO_INSTAGRAM, body),
     "PUT /api/plugins/lightroom-albums": ({ body }) => switched(LIGHTROOM_ALBUMS, body),
     "PUT /api/plugins/gear-photos": ({ body }) => switched(GEAR_PHOTOS, body),
+    "PUT /api/plugins/genres": ({ body }) => switched(GENRES, body),
     "PUT /api/plugins/likes": ({ body }) => switched(LIKES, body),
     "PUT /api/plugins/lucky": ({ body }) => switched(LUCKY, body),
     "PUT /api/plugins/metadata-groups": ({ body }) => switched(METADATA_GROUPS, body),
