@@ -8,6 +8,7 @@ import { colorDisplay, type ColorDisplaySearch, parseColorDisplay } from "#utils
 import { colorView } from "#utils/color-view";
 import { lightnessExtent } from "#utils/lightness-range";
 import { FloatingHeader } from "@servenup/portfolio/src/components/floating-header";
+import { gridOn } from "@servenup/portfolio/src/components/grid-link";
 import { PhotoLightbox } from "@servenup/portfolio/src/components/photo-lightbox";
 import { ViewPlaceholderCard } from "@servenup/portfolio/src/components/view-placeholder";
 import {
@@ -44,8 +45,9 @@ export const Route = createFileRoute("/color")({
     ...parseShownPhoto(search),
   }),
   // The Color page's grid moved to the Grid page, sorted by color, with the same color filters.
+  // While the Grid plugin is off, such a link shows the wheel instead.
   beforeLoad: ({ search }) => {
-    if (search.view !== "grid") return;
+    if (search.view !== "grid" || !gridOn) return;
     throw redirect({ to: "/grid", search: { ...parseColorFilters(search), sort: "color" } });
   },
   component: ColorView,

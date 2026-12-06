@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { DistanceFromControl } from "#components/distance-from-control";
+import { DistanceFromControl } from "#components/DistanceFromControl";
 
 const meta = { component: DistanceFromControl } satisfies Meta<typeof DistanceFromControl>;
 

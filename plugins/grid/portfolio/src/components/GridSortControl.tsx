@@ -1,8 +1,8 @@
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp, ArrowUpDown, Check, ChevronDown } from "lucide-react";
 import { useState } from "react";
-import { ORDER_TITLES } from "#components/color-order-controls";
 import { defaultOrder, type GridSort } from "#utils/grid-sort";
+import { ORDER_TITLES } from "@servenup/portfolio/src/components/color-order-controls";
 import { Popover, PopoverContent, PopoverTrigger } from "@servenup/shared/components/ui/popover";
 import type { ColorOrder } from "@servenup/shared/utils/color-sort";
 import { cn } from "@servenup/shared/utils/utils";

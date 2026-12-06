@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { PhotoTable } from "#components/photo-table";
+import { PhotoTable } from "#components/PhotoTable";
 import { parseTableSearch } from "#utils/table-search";
 import { storyPhotos } from "@servenup/shared/utils/story-photos";
 

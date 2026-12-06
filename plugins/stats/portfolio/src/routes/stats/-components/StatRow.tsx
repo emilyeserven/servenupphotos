@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
+import { gridOn } from "@servenup/portfolio/src/components/grid-link";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@servenup/shared/components/ui/tooltip";
 import type { StatRow } from "@servenup/shared/utils/stat-groups";
 import { cn } from "@servenup/shared/utils/utils";
@@ -12,10 +13,10 @@ const ROW =
  * A row that opens its photos on the Grid: its label over a bar as long as its share of the
  * group's biggest, and its count, which reads "See More (37) →" on hover without moving. A row's
  * hint, such as a city's country, shows as a tooltip, unless `hideHint`, as when the card already
- * says it.
+ * says it. While the Grid plugin is off, the row is shown without the link.
  */
 export function GridRow({ row, max, hideHint }: { row: StatRow; max: number; hideHint: boolean }) {
-  if (!row.filter)
+  if (!row.filter || !gridOn)
     return (
       <div className="px-2 py-1.5">
         <RowBody row={row} max={max} count={<span>{row.count}</span>} />

@@ -18,6 +18,6 @@ const local = localFile(
 
 /**
  * Which of the Grid's views the site offers, from the switches in the pipeline's Settings → Grid
- * views (GRIDVIEWS.json). A view with no switch saved is on (docs/portfolio-grid.md#switching-views-off).
+ * views (GRIDVIEWS.json). A view with no switch saved is on (plugins/grid/docs/grid.md#switching-views-off).
  */
 export const GRID_VIEWS_ON = gridViewsOn(local ?? committed ?? []);

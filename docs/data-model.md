@@ -44,7 +44,7 @@ Plugins keep kinds of photo data of their own, such as the Instagram plugin's ca
 
 Each plugin switched in **Settings → Plugins** is `plugins/<id>.json`, `{ "id": "bio", "enabled": false }`, combined into `plugins/PLUGINS.json`, which the portfolio's build reads to leave out the plugins that are off; a plugin with no file is on. See [Plugin architecture](plugin-architecture.md#the-portfolio).
 
-Each Grid view switched in **Settings → Grid views** is `grid-views/<view>.json`, `{ "id": "natural", "enabled": false }`, combined into `grid-views/GRIDVIEWS.json`, which the portfolio reads to leave out the views that are off; a view with no file is on. See [Portfolio Grid](portfolio-grid.md#switching-views-off).
+Each Grid view switched in **Settings → Grid views** is `grid-views/<view>.json`, `{ "id": "natural", "enabled": false }`, combined into `grid-views/GRIDVIEWS.json`, which the portfolio reads to leave out the views that are off; a view with no file is on. See [Portfolio Grid](../plugins/grid/docs/grid.md#switching-views-off).
 
 A photo's `reEdit` marks it to edit again, with a reason and the day it was marked, or is `null`; see [Re-editing a photo](replace-image.md).
 

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { DistanceBandTiles } from "#components/distance-band-tiles";
+import { DistanceBandTiles } from "#components/DistanceBandTiles";
 import { distanceKm } from "@servenup/shared/utils/distance";
 import { storyPhotos } from "@servenup/shared/utils/story-photos";
 

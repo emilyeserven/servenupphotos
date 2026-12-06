@@ -1,5 +1,5 @@
-import type { TileMode } from "#components/photo-tiles";
-import type { ViewChoice } from "#components/view-switcher";
+import type { TileMode } from "@servenup/portfolio/src/components/photo-tiles";
+import type { ViewChoice } from "@servenup/portfolio/src/components/view-switcher";
 
 /** The Grid's views, by the `?view=` each is kept as: Square and Natural tiles, and the Table. */
 export type GridViewMode = TileMode | "table";

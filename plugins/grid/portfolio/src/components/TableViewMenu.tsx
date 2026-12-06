@@ -1,10 +1,10 @@
 import { Eye } from "lucide-react";
-import { type CommonSize, sizeChoices } from "#utils/grid-size";
+import { type CommonSize, sizeChoices } from "@servenup/portfolio/src/utils/grid-size";
 import {
   LOCATION_DETAIL_LABELS,
   LOCATION_DETAILS,
   type LocationDetail,
-} from "#utils/location-detail";
+} from "@servenup/portfolio/src/utils/location-detail";
 import { Button } from "@servenup/shared/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@servenup/shared/components/ui/popover";
 

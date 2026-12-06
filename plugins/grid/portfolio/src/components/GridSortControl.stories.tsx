@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { GridSortControl } from "#components/grid-sort-control";
+import { GridSortControl } from "#components/GridSortControl";
 
 const meta = { component: GridSortControl, args: { sort: "newest", order: "desc" } } satisfies Meta<
   typeof GridSortControl
