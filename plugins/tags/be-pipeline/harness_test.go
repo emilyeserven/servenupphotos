@@ -36,16 +36,7 @@ func newFixture(t *testing.T, tags []string, photos map[string]string) fixture {
 		data.Files = append(data.Files, json.RawMessage(raw))
 		data.Taken[tag.ID], data.Taken[strings.ToLower(tag.Name)] = "a tag has that name", "a tag has that name"
 	}
-	scan := plugin.PhotoScan{Branch: "photo-data", PullRequest: &plugin.PullRequest{Number: 1, URL: "https://github.com/o/r/pull/1"}}
-	for _, name := range sortedKeys(photos) {
-		f := plugin.PhotoFile{Path: photosDir + name + ".json", Name: name}
-		if json.Valid([]byte(photos[name])) {
-			f.Data = json.RawMessage(photos[name])
-		} else {
-			f.Error = "The file isn't valid JSON."
-		}
-		scan.Files = append(scan.Files, f)
-	}
+	scan := plugintest.Scan(photosDir, photos)
 	groups := &plugintest.PhotoGroups{Photos: scan, Saved: plugin.GroupsSaved{Saved: plugin.Saved{Changes: []plugin.Change{{Path: "x"}}}, Files: 1, Photos: 1}}
 	return fixture{s: &server{data: data, groups: groups}, data: data, groups: groups}
 }

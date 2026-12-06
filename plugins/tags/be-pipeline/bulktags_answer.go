@@ -109,7 +109,7 @@ func planBulkTags(scan plugin.PhotoScan, picked []photo, parsed bulkTagAnswer, n
 		preview.Photos = append(preview.Photos, names.plan(p, parsed, defs))
 	}
 	for _, p := range photos[len(picked):] {
-		preview.Others = append(preview.Others, plugin.PickedPhoto{Path: p.Path, FileURL: p.FileURL, Name: p.Name, Data: p.Data, Related: []string{}})
+		preview.Others = append(preview.Others, plugin.PickedPhotoOf(p.PhotoFile))
 	}
 	preview.NewTags = append([]BulkTagNew{}, names.newTags()...)
 	return preview
@@ -132,46 +132,27 @@ func (a bulkTagAnswer) definitions() map[string]BulkTagNew {
 }
 
 // pickedPhotos is the readable photo files at paths, in that order, at least
-// one of them.
+// one of them (plugin.PickedFiles).
 func pickedPhotos(scan plugin.PhotoScan, paths []string) ([]photo, error) {
-	if len(paths) == 0 {
-		return nil, failf(http.StatusBadRequest, "Pick at least 1 photo.")
-	}
-	out := make([]photo, 0, len(paths))
-	for _, p := range paths {
-		i := slices.IndexFunc(scan.Files, func(f plugin.PhotoFile) bool { return f.Path == p })
-		if i < 0 {
-			return nil, failf(http.StatusNotFound, "%s isn't a photo file on %s. Pick the photos again.", p, scan.Branch)
-		}
-		if f := scan.Files[i]; f.Error != "" {
-			return nil, failf(http.StatusConflict, "%s couldn't be read (%s).", p, f.Error)
-		}
-		out = append(out, readPhoto(scan.Files[i]))
-	}
-	return out, nil
+	files, err := plugin.PickedFiles(scan, paths)
+	return readPhotos(files), err
 }
 
 // answeredPhotos is picked followed by every other readable photo file that
-// names (the photos the answer lists) calls by its name, each once, so an
-// answer written for another batch of photos still applies to the photos it
-// names. unknown is the names that aren't any photo file's, each once, as
-// the answer wrote them.
+// names (the photos the answer lists) calls by its name, and the names that
+// aren't any photo file's (plugin.AnsweredFiles).
 func answeredPhotos(scan plugin.PhotoScan, picked []photo, names []string) (all []photo, unknown []string) {
-	all = slices.Clone(picked)
-	unknown = []string{}
-	for _, name := range names {
-		if plugin.MatchName(name) == "" || slices.ContainsFunc(all, func(p photo) bool { return plugin.SameName(name, p.Name) }) {
-			continue
-		}
-		i := slices.IndexFunc(scan.Files, func(f plugin.PhotoFile) bool { return f.Error == "" && plugin.SameName(name, f.Name) })
-		switch {
-		case i >= 0:
-			all = append(all, readPhoto(scan.Files[i]))
-		case !slices.Contains(unknown, name):
-			unknown = append(unknown, name)
-		}
+	files := make([]plugin.PhotoFile, 0, len(picked))
+	for _, p := range picked {
+		files = append(files, p.PhotoFile)
 	}
-	return all, unknown
+	more, unknown := plugin.AnsweredFiles(scan, files, names)
+	return append(slices.Clone(picked), readPhotos(more[len(picked):])...), unknown
+}
+
+// readPhotos is readPhoto of each of files.
+func readPhotos(files []plugin.PhotoFile) []photo {
+	return plugin.ReadEach(files, readPhoto)
 }
 
 // bulkTagNamer sorts the names in an answer into existing tags, new ones and
