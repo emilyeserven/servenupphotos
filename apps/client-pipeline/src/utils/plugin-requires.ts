@@ -63,12 +63,31 @@ export function requiresNotes(
   };
 }
 
-/**
- * The plugins in the tree's order, each followed by the plugins nested under it, so the Plugins
- * card's tiles put a plugin's dependents right after it.
- */
-export function treeOrder<T>(nodes: readonly PluginNode<T>[]): T[] {
+/** The plugins in the tree's order, each followed by the plugins nested under it. */
+function treeOrder<T>(nodes: readonly PluginNode<T>[]): T[] {
   return nodes.flatMap((node) => [node.plugin, ...treeOrder(node.children)]);
+}
+
+/** The Plugins card's tiles, split into the plugins on their own and the groups that depend on each other. */
+export interface PluginGroups<T> {
+  /** The plugins that need no other and that no other needs, in their order. */
+  alone: T[];
+  /**
+   * Each plugin that others need, followed by those plugins (and the ones that need them), such as
+   * Instagram then Post Directly to Instagram, in the order of their first plugin.
+   */
+  groups: T[][];
+}
+
+/**
+ * The tree's plugins split for the Plugins card: each top plugin with plugins nested under it is
+ * a group of its own, with the plugins under it, and the rest are listed alone.
+ */
+export function pluginGroups<T>(nodes: readonly PluginNode<T>[]): PluginGroups<T> {
+  return {
+    alone: nodes.filter((n) => n.children.length === 0).map((n) => n.plugin),
+    groups: nodes.filter((n) => n.children.length > 0).map((n) => treeOrder([n])),
+  };
 }
 
 /** A plugin in the Plugins card's list, with the plugins that require it nested under it. */

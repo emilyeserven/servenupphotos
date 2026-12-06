@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { pluginTree, requiredOff, requiresNotes, treeOrder } from "#utils/plugin-requires";
+import { pluginGroups, pluginTree, requiredOff, requiresNotes } from "#utils/plugin-requires";
 
 const plugins = [
   { id: "instagram", name: "Instagram", switchedOn: false },
@@ -81,15 +81,21 @@ test("warns instead while a plugin is on and one it needs is off", () => {
   );
 });
 
-test("lists the tree's plugins with each one's dependents right after it", () => {
+test("groups each plugin others need with them, and lists the rest alone", () => {
   const plugins = [
     plugin("instagram"),
     plugin("bio"),
     plugin("post-to-instagram", ["instagram"]),
     plugin("reels", ["post-to-instagram"]),
+    plugin("stats"),
   ];
+  const { alone, groups } = pluginGroups(pluginTree(plugins));
   assert.deepEqual(
-    treeOrder(pluginTree(plugins)).map((p) => p.id),
-    ["instagram", "post-to-instagram", "reels", "bio"],
+    alone.map((p) => p.id),
+    ["bio", "stats"],
+  );
+  assert.deepEqual(
+    groups.map((g) => g.map((p) => p.id)),
+    [["instagram", "post-to-instagram", "reels"]],
   );
 });

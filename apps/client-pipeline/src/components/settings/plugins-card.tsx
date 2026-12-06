@@ -10,7 +10,12 @@ import {
   pluginsQuery,
   switchPluginMutation,
 } from "#queries/plugins";
-import { type RequiresNotes, pluginTree, requiresNotes, treeOrder } from "#utils/plugin-requires";
+import {
+  type RequiresNotes,
+  pluginGroups,
+  pluginTree,
+  requiresNotes,
+} from "#utils/plugin-requires";
 import { cn } from "#utils/utils";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 
@@ -104,11 +109,44 @@ function PluginTile({ plugin, plugins }: { plugin: PluginInfo; plugins: PluginIn
   );
 }
 
+/** The tiles of some plugins, three across on wide screens. */
+function TileGrid({ shown, plugins }: { shown: PluginInfo[]; plugins: PluginInfo[] }) {
+  return (
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      {shown.map((plugin) => (
+        <PluginTile key={plugin.id} plugin={plugin} plugins={plugins} />
+      ))}
+    </div>
+  );
+}
+
+/**
+ * The plugins' tiles: the plugins on their own first, then each plugin that others need in a
+ * box of its own with those plugins, headed by its name.
+ */
+function PluginGrids({ plugins }: { plugins: PluginInfo[] }) {
+  const { alone, groups } = pluginGroups(pluginTree(plugins));
+  return (
+    <div className="flex flex-col gap-6">
+      <TileGrid shown={alone} plugins={plugins} />
+      {groups.map((group) => (
+        <section
+          key={group[0]?.id}
+          aria-label={`${group[0]?.name} group`}
+          className="bg-muted/40 flex flex-col gap-3 rounded-xl border border-dashed p-4"
+        >
+          <h3 className="text-sm font-medium">{group[0]?.name} and the plugins that need it</h3>
+          <TileGrid shown={group} plugins={plugins} />
+        </section>
+      ))}
+    </div>
+  );
+}
+
 /**
  * Settings' Plugins card: a grid of tiles, one for each plugin the backend has, each with its icon
  * and a switch that turns its pages and its backend routes on or off without a restart
- * (`docs/plugin-architecture.md`). A plugin's tile comes right after the tile of the plugin it
- * requires.
+ * (`docs/plugin-architecture.md`). Plugins that depend on each other are boxed together.
  */
 export function PluginsCard() {
   const plugins = useQuery(pluginsQuery);
@@ -127,11 +165,7 @@ export function PluginsCard() {
             data.plugins.length === 0 ? (
               <EmptyNote>No plugins are installed yet.</EmptyNote>
             ) : (
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                {treeOrder(pluginTree(data.plugins)).map((plugin) => (
-                  <PluginTile key={plugin.id} plugin={plugin} plugins={data.plugins} />
-                ))}
-              </div>
+              <PluginGrids plugins={data.plugins} />
             )
           }
         </QueryResult>
