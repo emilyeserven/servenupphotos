@@ -176,6 +176,8 @@ function combinedFiles(
     smartalbums: combinedFile("smart-albums", "SMARTALBUMS.json", smartalbums, branch),
     // No plugin has been switched off, so the switches' combined list is empty.
     plugins: combinedFile("plugins", "PLUGINS.json", [], branch),
+    // Every Grid view is on, so their switches' combined list is empty.
+    gridviews: combinedFile("grid-views", "GRIDVIEWS.json", [], branch),
   };
 }
 

@@ -50,9 +50,11 @@ While sorting by Distance, **Display Options** also has **Group by distance** (`
 
 ## Switching views off
 
-`GRID_VIEWS_ON` in `apps/portfolio/src/utils/grid-view-switches.ts` says which views the site offers, each `true` (the default) or `false`. A view set to `false` has no button at the top right after the next deploy, and a link or remembered setting that asks for it (`?view=table`) opens the first view still on instead. The first view on is the default and is left out of the URL, so with Square off, Natural is what `/grid` opens and `?view=natural` links still work. With only one view on, the view buttons are hidden. With every view off, the Grid still shows Square tiles with no buttons, since it needs some way to show its photos (`switchedOnViews` in `utils/grid-views.ts`). It's a setting in the portfolio's code rather than in the pipeline, as it rarely changes. The Lucky page's own Square and Natural buttons aren't affected.
+The pipeline's **Settings → Grid views** (`/settings/grid-views`, `components/settings/grid-views-card.tsx`) has a checkbox for each view, all ticked by default. Unticking one saves `grid-views/<view>.json` with `"enabled": false` as a [change waiting for Commit](pending-changes.md) (`PUT /api/grid-views/{view}`, read back with `GET /api/grid-views`; `internal/github/gridviews.go`), and Commit combines the switches into `grid-views/GRIDVIEWS.json`. A view with no file is on.
 
-> **Frontend analogy:** it's a build-time feature flag object, like `const FLAGS = { natural: false }` read when the page's buttons are listed, so changing it means a new deploy rather than a settings request.
+The portfolio reads `GRIDVIEWS.json` (or `GRIDVIEWS.local.json` from `pnpm photos:local`) in `utils/grid-view-switches.ts`. Once the change is committed and deployed, a view that's off has no button at the top right, and a link or remembered setting that asks for it (`?view=table`) opens the first view still on instead. The first view on is the default and is left out of the URL, so with Square off, Natural is what `/grid` opens and `?view=natural` links still work. With only one view on, the view buttons are hidden. With every view off, the Grid still shows Square tiles with no buttons, since it needs some way to show its photos (`switchedOnViews` in `utils/grid-views.ts`). The Lucky page's own Square and Natural buttons aren't affected.
+
+> **Frontend analogy:** it works like a feature flag that ships with the build: the pipeline writes a small JSON file of flags, and the portfolio imports it and filters its list of view buttons, so a change reaches visitors on the next deploy rather than through a request.
 
 ## Square
 

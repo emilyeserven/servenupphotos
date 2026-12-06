@@ -4,6 +4,20 @@ import type { ViewChoice } from "#components/view-switcher";
 /** The Grid's views, by the `?view=` each is kept as: Square and Natural tiles, and the Table. */
 export type GridViewMode = TileMode | "table";
 
+/** One view's switch from the pipeline's Settings → Grid views, as GRIDVIEWS.json lists it. */
+export interface GridViewSwitch {
+  /** The view's `?view=` value. */
+  id: string;
+  /** Whether the Grid offers it. */
+  enabled: boolean;
+}
+
+/** Whether each view is on, from the saved switches; a view with no switch is on. */
+export function gridViewsOn(switches: readonly GridViewSwitch[]): Record<GridViewMode, boolean> {
+  const off = new Set(switches.filter((s) => !s.enabled).map((s) => s.id));
+  return { square: !off.has("square"), natural: !off.has("natural"), table: !off.has("table") };
+}
+
 /** A list of views with at least one in it, as the Grid always has. */
 export type SomeViews<T extends GridViewMode> = [ViewChoice<T>, ...ViewChoice<T>[]];
 

@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { ViewChoice } from "#components/view-switcher";
-import { type GridViewMode, gridViewFor, type SomeViews, switchedOnViews } from "#utils/grid-views";
+import {
+  type GridViewMode,
+  gridViewFor,
+  gridViewsOn,
+  type SomeViews,
+  switchedOnViews,
+} from "#utils/grid-views";
 
 const Icon = (() => null) as unknown as ViewChoice<GridViewMode>["Icon"];
 const view = (mode: GridViewMode): ViewChoice<GridViewMode> => ({
@@ -39,4 +45,12 @@ test("shows the first view when the URL names none", () => {
 
 test("shows the first view when the URL's view is switched off", () => {
   assert.equal(gridViewFor(NO_SQUARE, "square"), "natural");
+});
+
+test("counts a view with no switch saved as on", () => {
+  assert.deepEqual(gridViewsOn([{ id: "natural", enabled: false }]), {
+    square: true,
+    natural: false,
+    table: true,
+  });
 });
