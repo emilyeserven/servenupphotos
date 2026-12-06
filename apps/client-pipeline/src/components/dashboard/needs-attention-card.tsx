@@ -9,6 +9,7 @@ import { PhotoFiles } from "#components/photo-files";
 import { PluginLink, type PluginLinkProps } from "#components/plugin-link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { useAttentionRows } from "#hooks/use-attention-rows";
+import { useLlmEnabled } from "#hooks/use-llm-enabled";
 import { usePluginPageOn } from "#hooks/use-plugin-page-on";
 import { type SocialCalendar, attentionQuery } from "#queries/publish";
 import { useChangedPhotoFiles, useCombinedDataStore } from "#stores/combined-data";
@@ -36,22 +37,34 @@ const PROBLEMS: Record<PhotoProblem, { label: string; fix: (first: string) => Re
   untagged: {
     label: "Photos without tags",
     fix: () => (
-      <PluginFixLink to="/tags/tools/$section" params={{ section: "bulk-tagging" }}>
+      <PluginFixLink llm to="/tags/tools/$section" params={{ section: "bulk-tagging" }}>
         Bulk tagging
       </PluginFixLink>
     ),
   },
   noGenres: {
     label: "Photos without a genre",
-    fix: () => <PluginFixLink to="/genres/suggestions">Genre Suggestions</PluginFixLink>,
+    fix: () => (
+      <PluginFixLink llm to="/genres/suggestions">
+        Genre Suggestions
+      </PluginFixLink>
+    ),
   },
   noAlbums: {
     label: "Photos that aren't in an album",
-    fix: () => <PluginFixLink to="/albums/suggestions">Album Suggestions</PluginFixLink>,
+    fix: () => (
+      <PluginFixLink llm to="/albums/suggestions">
+        Album Suggestions
+      </PluginFixLink>
+    ),
   },
   noPlaces: {
     label: "Photos without a place",
-    fix: () => <PluginFixLink to="/places/bulk-places">Bulk Places</PluginFixLink>,
+    fix: () => (
+      <PluginFixLink llm to="/places/bulk-places">
+        Bulk Places
+      </PluginFixLink>
+    ),
   },
   noColors: {
     label: "Photos without color data",
@@ -132,9 +145,14 @@ export function FixLink({ children }: { children: ReactNode }) {
   );
 }
 
-/** A fix on a plugin's page, such as Bulk Places, left out while the plugin is off or deleted. */
-function PluginFixLink(props: PluginLinkProps) {
-  if (!usePluginPageOn(props.to)) return null;
+/**
+ * A fix on a plugin's page, such as Bulk Places, left out while the plugin is off or deleted, and,
+ * for a page that's an LLM feature (`llm`), while the LLM features are off.
+ */
+function PluginFixLink({ llm, ...props }: PluginLinkProps & { llm?: boolean }) {
+  const pageOn = usePluginPageOn(props.to);
+  const llmOn = useLlmEnabled();
+  if (!pageOn || (llm && !llmOn)) return null;
   return (
     <FixLink>
       <PluginLink {...props} />

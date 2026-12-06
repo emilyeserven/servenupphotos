@@ -179,6 +179,7 @@ const HERMES = {
   enabled: true,
   switchedOn: true,
   requires: [],
+  needsLlm: true,
 };
 
 /** The Instagram plugin, switched on, as GET /api/plugins lists it. */

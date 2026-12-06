@@ -12,7 +12,7 @@ export function PlacesNavItem({ onNavigate }: PropsOf<"sidebar.organize">) {
         icon: MapPinIcon,
         children: [
           { title: "Location Names", url: "/places/location-names", icon: SignpostIcon },
-          { title: "Bulk Places", url: "/places/bulk-places", icon: MapPinnedIcon },
+          { title: "Bulk Places", url: "/places/bulk-places", icon: MapPinnedIcon, llm: true },
         ],
       }}
       onNavigate={onNavigate}

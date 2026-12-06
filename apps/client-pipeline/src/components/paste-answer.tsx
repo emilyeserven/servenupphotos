@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
 import { ErrorNote } from "#components/error-note";
+import { LlmOffNote } from "#components/llm-gate";
 import { Slot } from "#components/slot";
 import { Button } from "#components/ui/button";
 import { Spinner } from "#components/ui/spinner";
 import { Textarea } from "#components/ui/textarea";
+import { useLlmEnabled } from "#hooks/use-llm-enabled";
 import type { PastedAnswer } from "#hooks/use-pasted-answer";
 import { canReview } from "#utils/pasted-json";
 
@@ -30,21 +32,33 @@ interface PasteAnswerProps {
   children?: ReactNode;
   /** The prompt this box answers, so a plugin can send it and fill the box with the answer. */
   send?: PromptToSend;
+  /**
+   * True for a box that takes more than an LLM's answer, such as Lightroom Albums' exported file, so
+   * it stays while the LLM features are off; every other box is then only a note saying they're off.
+   */
+  notOnlyLlm?: boolean;
 }
 
 /**
  * The box to paste an LLM's JSON answer into, the button that reviews it, and why the last review
  * couldn't read it. Every answer box is this, with its state from `usePastedAnswer`; the review
- * goes under it, keyed by `pasted.reviews`.
+ * goes under it, keyed by `pasted.reviews`. While the LLM features are off it's only a note saying
+ * so, so an answer box on any page, the host's or a plugin's, follows the switch on its own.
  */
-export function PasteAnswer({
+export function PasteAnswer({ notOnlyLlm, ...props }: PasteAnswerProps) {
+  if (!useLlmEnabled() && !notOnlyLlm) return <LlmOffNote />;
+  return <AnswerBox {...props} />;
+}
+
+/** The answer box itself: the text area, the review button and why the last review failed. */
+function AnswerBox({
   pasted,
   label,
   placeholder,
   disabled,
   children,
   send,
-}: PasteAnswerProps) {
+}: Omit<PasteAnswerProps, "notOnlyLlm">) {
   const { typed, setTyped, pending, review, error } = pasted;
   return (
     <>

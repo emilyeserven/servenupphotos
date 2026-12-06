@@ -1,8 +1,9 @@
-import { AppWindowIcon, CableIcon, PuzzleIcon } from "lucide-react";
+import { AppWindowIcon, CableIcon, PuzzleIcon, SparklesIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import type { NavSection } from "#components/section-nav";
 import { ChromeExtensionCard } from "#components/settings/chrome-extension-card";
 import { ConnectionCards } from "#components/settings/connection-cards";
+import { LlmCard } from "#components/settings/llm-card";
 import { PluginsCard } from "#components/settings/plugins-card";
 import { usePluginManifests } from "#hooks/use-plugin-manifests";
 import { PluginBoundary } from "@servenup/shared/components/plugin-boundary";
@@ -22,6 +23,8 @@ const HOST_PAGES: readonly SettingsPage[] = [
     icon: AppWindowIcon,
     render: () => <ChromeExtensionCard />,
   },
+  // The switch for every LLM feature, the host's and the plugins'.
+  { slug: "llm", title: "LLM features", icon: SparklesIcon, render: () => <LlmCard /> },
   // Under a Plugins header, with each switched-on plugin's own page after it.
   {
     slug: "plugins",

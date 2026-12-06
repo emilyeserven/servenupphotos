@@ -36,12 +36,14 @@ type server struct {
 }
 
 // addRoutes adds Album Suggestions' pick, preview and save to r, answered
-// with the host's data, photo files and album files.
+// with the host's data, photo files and album files. Album Suggestions is an
+// LLM feature (HandleLLM), refused while the LLM features are off in
+// Settings.
 func addRoutes(r *plugin.Router, s plugin.Services) {
 	sv := &server{data: s.Data, groups: s.PhotoGroups, albums: s.Albums}
-	r.HandleFunc("POST /albums/suggestions/pick", sv.handlePick)
-	r.HandleFunc("POST /albums/suggestions/preview", sv.handlePreview)
-	r.HandleFunc("POST /albums/suggestions", sv.handleApply)
+	r.HandleLLM("POST /albums/suggestions/pick", sv.handlePick)
+	r.HandleLLM("POST /albums/suggestions/preview", sv.handlePreview)
+	r.HandleLLM("POST /albums/suggestions", sv.handleApply)
 }
 
 // handleApply makes the reviewed new albums and puts each photo in its

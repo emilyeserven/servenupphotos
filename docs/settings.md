@@ -6,6 +6,10 @@ The R2 secret access key and the GitHub token are **write-only**: `GET /settings
 
 > **Frontend analogy:** it works like the "Change password" field on an account page. You can set a new password, but the site never shows you the current one. The real value exists only on the backend.
 
+## LLM features
+
+**LLM features** (`/settings/llm`, `components/settings/llm-card.tsx`), after Chrome extension, has one switch that turns every LLM feature in the pipeline and its plugins on or off, saved as soon as it's flipped with `PUT /settings/llm`. See [LLM features](llm-features.md).
+
 ## Plugin pages
 
 A plugin with settings names its page in its manifest's `settings` (`title`, `icon` and the `component` that draws it, `utils/plugin-manifest.ts`), and Settings lists it after the pipeline's own pages while the plugin is switched on; switched off, its page says so. The page draws inside an error boundary, so a broken plugin can't take Settings down. **Post Directly to Instagram** holds the access token the [Instagram queue](../plugins/post-to-instagram/docs/README.md) posts with, write-only like the others (`PUT /api/post-to-instagram/settings`); **Test connection** asks Instagram which account it's for. Saving a new token records when (`tokenSavedAt`), so the backend can refresh it a week later. A plugin's card can be a `SettingsCard` with its own `save` (`components/settings/sections.tsx`), as that one is, or anything else: **Printing** edits its print sizes ([Printing › Print size](../plugins/printing/docs/README.md#print-size)).
