@@ -1,3 +1,4 @@
+import { onAlbumPickers, withPickedAlbums } from "#utils/album-pickers";
 import { shownTiers } from "#utils/lower-tier";
 import { type Photo, type PhotoEntry, photosFromData } from "#utils/photos";
 
@@ -31,3 +32,20 @@ async function committedData(): Promise<PhotoEntry[]> {
 export const photos: Photo[] = shownTiers(
   localPhotos.length > 0 ? localPhotos : photosFromData(await committedData()),
 );
+
+/** Each photo's albums as its own file lists them, before any plugin picked it for more. */
+const ownAlbums = new Map(photos.map((photo) => [photo, photo.albums]));
+
+/**
+ * Puts each photo in the albums the switched-on plugins pick it for, such as Smart Albums, when the
+ * portfolio sets them at load (`registerPlugins` in main.tsx), after this list was read. It changes
+ * each photo's `albums` in place, so every module that already holds the list or one of its photos
+ * sees them too.
+ */
+onAlbumPickers(() => {
+  const own = photos.map((photo) => ({ ...photo, albums: ownAlbums.get(photo) ?? photo.albums }));
+  const picked = withPickedAlbums(own);
+  photos.forEach((photo, index) => {
+    photo.albums = picked[index]?.albums ?? photo.albums;
+  });
+});

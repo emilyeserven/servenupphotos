@@ -16,11 +16,13 @@ import {
 import { squareImages, tileImageUrl } from "#utils/offline-thumbnails";
 import { FILE, TITLE } from "#utils/photo-fields";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { useAlbumPickers } from "@servenup/shared/utils/album-pickers";
 
 /** ALLPHOTOS.json from the combined data store, and its photos listing any of ids under kind. */
 export function useGroupPhotos(kind: GroupKind, ids: ReadonlySet<string>) {
   const combined = useCombinedData();
-  const current = combined.data ? currentPhotos(combined.data) : undefined;
+  const pickers = useAlbumPickers();
+  const current = combined.data ? currentPhotos(combined.data, pickers) : undefined;
   const photos = current ? current.photos.filter((photo) => photoIn(photo, kind, ids)) : undefined;
   return { combined, current, photos };
 }

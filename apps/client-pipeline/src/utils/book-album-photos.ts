@@ -4,7 +4,7 @@ import type { SocialPhoto } from "#queries/publish";
 import { albumPhotoOrder } from "#utils/album-photo-order";
 import { currentLists, currentPhotos, photoIn } from "#utils/group-photos";
 import { albumAndInside, type BookAlbum, filesInOrder } from "#utils/photo-book-album";
-import { albumsOf } from "#utils/smart-album-photos";
+import { albumsOf } from "#utils/read-entries";
 
 /** The albums a photo book can take its photos from, with the changes waiting for Commit. */
 export function bookAlbums(data: CombinedData): BookAlbum[] {

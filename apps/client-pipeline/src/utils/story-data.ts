@@ -22,11 +22,10 @@ export const storyCombinedPhotos = committedPhotos as unknown as StoryEntry[];
 
 /** A committed album or tag as the Organize pages read it, from its file in `folder`. */
 function organizeGroup(group: object, folder: string): Group {
-  const read = group as Group & { parent?: string | null; rules?: Group["rules"] | null };
+  const read = group as Group & { parent?: string | null };
   return {
     ...read,
     parent: read.parent ?? undefined,
-    rules: read.rules ?? undefined,
     path: `apps/portfolio/src/data/${folder}/${read.id}.json`,
     fileUrl: "",
     inFlight: false,

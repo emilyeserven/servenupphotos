@@ -1,4 +1,4 @@
-import type { Group } from "#utils/groups";
+import { type AlbumPicker, withPickedAlbums } from "#utils/album-pickers";
 import type { BookRef } from "#utils/in-book";
 import type { Liker } from "#utils/liked-by";
 import {
@@ -23,8 +23,6 @@ import {
   withCityCountries,
 } from "#utils/photo-places";
 import { type CameraSettings, cameraSettings } from "#utils/photo-settings";
-import { withSmartAlbums } from "#utils/smart-albums";
-import type { TimelineLabel } from "#utils/timeline-labels";
 
 export type { PhotoImage } from "#utils/photo-image";
 export type { LocalizedLocation, PhotoLocation, PhotoLocationParts } from "#utils/photo-places";
@@ -304,14 +302,10 @@ function fromPhotoData(data: PhotoEntry[]): Photo[] {
 
 /**
  * Photo JSON entries as the portfolio reads them, leaving out the ones with no date, each in the
- * Smart Albums its rules match too. The pipeline's Gallery reads its photos this way so the
- * portfolio's filters can narrow them, and its album pages pass the albums and timeline labels on
- * GitHub, which may be newer than the portfolio's own.
+ * albums a plugin picks it for too, such as the Smart Albums whose rules it matches (`pickers`, the
+ * switched-on plugins' when left out; see `utils/album-pickers.ts`). The pipeline's Gallery reads
+ * its photos this way so the portfolio's filters can narrow them.
  */
-export function photosFromData(
-  data: PhotoEntry[],
-  albums?: Group[],
-  labels?: TimelineLabel[],
-): Photo[] {
-  return withSmartAlbums(withCityCountries(fromPhotoData(data)), albums, labels);
+export function photosFromData(data: PhotoEntry[], pickers?: readonly AlbumPicker[]): Photo[] {
+  return withPickedAlbums(withCityCountries(fromPhotoData(data)), pickers);
 }

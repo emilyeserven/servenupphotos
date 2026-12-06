@@ -58,6 +58,8 @@ const basePhotoSets = readFolder("photo-sets", "PHOTOSETS");
 
 const baseRelatedPhotos = readFolder("related-photos", "RELATEDPHOTOS");
 
+const baseSmartAlbums = readFolder("smart-albums", "SMARTALBUMS");
+
 // No committed photo has an unedited original yet; the open pull request adds one.
 const headOriginals = [sampleOriginal];
 
@@ -131,6 +133,7 @@ function combinedFiles(
     photosets,
     rawvsedited,
     relatedphotos,
+    smartalbums,
   ],
   branch,
 ) {
@@ -170,6 +173,7 @@ function combinedFiles(
     photosets: combinedFile("photo-sets", "PHOTOSETS.json", photosets, branch),
     rawvsedited: combinedFile("raw-vs-edited", "RAWVSEDITED.json", rawvsedited, branch),
     relatedphotos: combinedFile("related-photos", "RELATEDPHOTOS.json", relatedphotos, branch),
+    smartalbums: combinedFile("smart-albums", "SMARTALBUMS.json", smartalbums, branch),
     // No plugin has been switched off, so the switches' combined list is empty.
     plugins: combinedFile("plugins", "PLUGINS.json", [], branch),
   };
@@ -220,6 +224,7 @@ export function photosFixtures() {
           basePhotoSets,
           [],
           baseRelatedPhotos,
+          baseSmartAlbums,
         ]),
         branch: BASE_BRANCH,
       },
@@ -251,6 +256,7 @@ export function photosFixtures() {
             headPhotoSets,
             headOriginals,
             baseRelatedPhotos,
+            baseSmartAlbums,
           ],
           PULL_REQUEST.branch,
         ),
