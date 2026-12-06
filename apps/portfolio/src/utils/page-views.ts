@@ -13,7 +13,7 @@ interface Umami {
 
 declare global {
   interface Window {
-    /** Umami's tracker, set by its script in index.html. */
+    /** Umami's tracker, set by its script, which the Analytics plugin adds to index.html. */
     umami?: Umami;
   }
 }
@@ -32,7 +32,10 @@ let settling: ReturnType<typeof setTimeout> | undefined;
 /** The location whose query event is waiting to be sent. */
 let unsentQuery: ParsedLocation | undefined;
 
-/** The id of Umami's script tag in index.html. It isn't `umami`, which would block the tracker. */
+/**
+ * The id of Umami's script tag, which the Analytics plugin adds to index.html
+ * (`plugins/analytics/portfolio/vite.ts`). It isn't `umami`, which would block the tracker.
+ */
 export const UMAMI_SCRIPT_ID = "umami-script";
 
 /** Umami's tracker once its script has loaded; empty until then and when an ad blocker stops it. */
@@ -40,11 +43,14 @@ function loadedUmami(): Umami | undefined {
   return typeof window.umami?.track === "function" ? window.umami : undefined;
 }
 
-/** Runs the send now, or once Umami's script has loaded. */
+/**
+ * Runs the send now, or once Umami's script has loaded. With no script tag, as when the Analytics
+ * plugin is switched off, the send is dropped rather than kept waiting for a load that never comes.
+ */
 function withUmami(sendTo: (umami: Umami) => void) {
   const umami = loadedUmami();
   if (umami) sendTo(umami);
-  else waiting.push(sendTo);
+  else if (document.getElementById(UMAMI_SCRIPT_ID)) waiting.push(sendTo);
 }
 
 /** Runs the sends that came before Umami's script finished loading. */
@@ -73,7 +79,8 @@ function flushQuery() {
 
 /**
  * Sends a custom Umami event, such as `like` with the photo's id, now or once Umami's script has
- * loaded. Off the real site, where the script stays quiet, nothing is counted.
+ * loaded. Off the real site, where the script stays quiet, or with the Analytics plugin off,
+ * nothing is counted.
  */
 export function sendEvent(name: string, data: Record<string, string>) {
   withUmami((umami) => umami.track(name, data));

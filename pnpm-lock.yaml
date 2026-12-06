@@ -376,6 +376,9 @@ importers:
       '@fontsource-variable/manrope':
         specifier: 'catalog:'
         version: 5.3.0
+      '@servenup/analytics-portfolio':
+        specifier: workspace:*
+        version: link:../../plugins/analytics/portfolio
       '@servenup/bio-portfolio':
         specifier: workspace:*
         version: link:../../plugins/bio/portfolio
@@ -511,6 +514,22 @@ importers:
         version: 8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
 
   apps/portfolio/src/data: {}
+
+  plugins/analytics/portfolio:
+    dependencies:
+      '@servenup/portfolio':
+        specifier: workspace:*
+        version: link:../../../apps/portfolio
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: 'catalog:'
+        version: 8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
 
   plugins/bio/client-pipeline:
     dependencies:

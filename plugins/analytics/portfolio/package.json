@@ -1,0 +1,22 @@
+{
+  "name": "@servenup/analytics-portfolio",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#vite": "./vite.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=dot vite.test.ts"
+  },
+  "dependencies": {
+    "@servenup/portfolio": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}
