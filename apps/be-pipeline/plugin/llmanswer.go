@@ -25,10 +25,10 @@ const UnreadableAnswer = "The answer has no JSON object that can be read. Paste 
 func ParseLLMAnswer(text string, answer any) error {
 	start, end := strings.Index(text, "{"), strings.LastIndex(text, "}")
 	if start < 0 || end < start {
-		return errors.New(UnreadableAnswer)
+		return errors.New(UnreadableAnswer) //nolint:staticcheck,revive // A sentence for the page.
 	}
 	if err := unmarshalPasted(text[start:end+1], answer); err != nil {
-		return fmt.Errorf("The answer isn't the JSON the prompt asks for (%v). Ask the LLM to answer with only that JSON.", err) //nolint:staticcheck // A sentence for the page.
+		return fmt.Errorf("The answer isn't the JSON the prompt asks for (%v). Ask the LLM to answer with only that JSON.", err) //nolint:staticcheck,revive // A sentence for the page.
 	}
 	return nil
 }
