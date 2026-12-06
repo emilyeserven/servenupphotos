@@ -41,12 +41,6 @@ export const AlbumCrumbs: RouteCrumbs = ({ children }) => {
   return children(useGroupCrumbs("albums", id));
 };
 
-/** A genre's breadcrumb: its name. */
-export const GenreCrumbs: RouteCrumbs = ({ children }) => {
-  const { id } = useParams({ from: "/genres/$id" });
-  return children(useGroupCrumbs("genres", id));
-};
-
 /** Each kind's page for one album, tag or genre. */
 const GROUP_PAGES = { albums: "/albums/$id", tags: "/tags/$id", genres: "/genres/$id" } as const;
 

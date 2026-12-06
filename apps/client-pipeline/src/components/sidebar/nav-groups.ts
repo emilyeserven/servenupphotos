@@ -8,7 +8,6 @@ import {
   LanguagesIcon,
   LayoutGridIcon,
   LightbulbIcon,
-  ListTreeIcon,
   type LucideIcon,
   MapPinIcon,
   MapPinnedIcon,
@@ -21,7 +20,6 @@ import {
   ScalingIcon,
   ScanTextIcon,
   SettingsIcon,
-  ShapesIcon,
   SignpostIcon,
   SparklesIcon,
 } from "lucide-react";
@@ -107,15 +105,6 @@ export const navGroups: readonly NavGroup[] = [
         url: "/albums",
         icon: BookImageIcon,
         children: [{ title: "Album Suggestions", url: "/album-suggestions", icon: LightbulbIcon }],
-      },
-      {
-        title: "Genres",
-        url: "/genres",
-        icon: ShapesIcon,
-        children: [
-          { title: "Reorganize Genres", url: "/reorganize-genres", icon: ListTreeIcon },
-          { title: "Genre Suggestions", url: "/genre-suggestions", icon: LightbulbIcon },
-        ],
       },
       {
         title: "Places",

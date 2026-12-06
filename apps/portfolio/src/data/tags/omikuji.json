@@ -2,5 +2,6 @@
   "id": "omikuji",
   "name": "omikuji",
   "description": "paper fortunes drawn at Japanese temples and shrines, tied to branches or racks to leave bad luck behind",
-  "parent": "prayers"
+  "parent": "prayers",
+  "photos": [379, 380, 382, 802, 812, 817]
 }

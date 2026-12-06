@@ -48,19 +48,13 @@ export interface Group {
    */
   hidden?: boolean;
   /**
-   * For a Smart Album, the portfolio Grid's filters that pick its photos, by their URL names, such
-   * as `{ "tag": "night", "orientation": "vertical" }`, set on the pipeline's album page; missing
-   * or null for an album of chosen photos. See `lib/smart-albums.ts`.
-   */
-  rules?: Record<string, unknown> | null;
-  /**
    * For a tag, true when it's a favorite, set on the pipeline's Tags page: the Tags page shows it
    * at the top, under Spotlight Tags.
    */
   favorite?: boolean;
   /**
-   * For a genre, the IDs of its photos, in order of ID. A photo's genres come from here, since its
-   * own JSON doesn't list them (`photosWithGenres` in `all-photos.ts`).
+   * For a tag or genre, the IDs of its photos, in order of ID. A photo's tags and genres come from
+   * here, since its own JSON doesn't list them (`photosWithGroups` in `all-photos.ts`).
    */
   photos?: number[];
 }

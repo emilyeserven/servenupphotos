@@ -2,5 +2,6 @@
   "id": "calligraphy",
   "name": "calligraphy",
   "description": "brush-written characters on signs, walls, lanterns and lamps",
-  "parent": "typography"
+  "parent": "typography",
+  "photos": [269, 277, 303, 390, 451, 565]
 }

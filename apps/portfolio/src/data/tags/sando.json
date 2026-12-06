@@ -2,5 +2,6 @@
   "id": "sando",
   "name": "sando",
   "description": "the approach path leading to a Japanese shrine or temple",
-  "parent": "path"
+  "parent": "path",
+  "photos": [333, 348, 392, 505, 790, 791, 792, 793, 795, 796, 798, 801, 819, 840]
 }

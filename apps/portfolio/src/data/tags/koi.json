@@ -2,5 +2,6 @@
   "id": "koi",
   "name": "koi",
   "description": "ornamental colored carp bred in Japan and kept in ponds and canals",
-  "parent": "fish"
+  "parent": "fish",
+  "photos": [501, 502, 503, 776]
 }

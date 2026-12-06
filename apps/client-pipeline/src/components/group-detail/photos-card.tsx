@@ -29,7 +29,7 @@ import { type Group, type GroupKind, albumDescendants } from "#queries/organize"
 import type { PhotoShape } from "#utils/photo-shapes";
 import { photosOfShape } from "#utils/photo-shapes";
 import { EmptyNote, NO_PHOTOS_MATCH } from "@servenup/shared/components/empty-note";
-import { isSmartAlbum } from "@servenup/shared/utils/smart-albums";
+import { isPickedAlbum } from "@servenup/shared/utils/album-pickers";
 
 /** Whether the group is an album whose file could be read. */
 export function isReadableAlbum(kind: GroupKind, group: Group): boolean {
@@ -125,11 +125,12 @@ function canRemove(kind: GroupKind, group: Group, photos: unknown[] = []): boole
 }
 
 /**
- * Whether the group is a readable album whose photos are chosen by hand, not a Smart Album, whose
- * photos, covers and layout only its rules decide.
+ * Whether the group is a readable album whose photos are chosen by hand, not one whose photos a
+ * plugin picks (`utils/album-pickers.ts`), such as a Smart Album, whose photos, covers and layout
+ * only its rules decide.
  */
 export function byHand(kind: GroupKind, group: Group): boolean {
-  return isReadableAlbum(kind, group) && !isSmartAlbum(group);
+  return isReadableAlbum(kind, group) && !isPickedAlbum(group.id);
 }
 
 interface PhotosOrReorderProps extends Pick<GroupPhotos, "combined" | "photos"> {

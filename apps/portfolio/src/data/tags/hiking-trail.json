@@ -2,5 +2,8 @@
   "id": "hiking-trail",
   "name": "hiking-trail",
   "description": "marked trails through forests and hills",
-  "parent": "path"
+  "parent": "path",
+  "photos": [
+    82, 111, 114, 264, 265, 266, 286, 287, 313, 431, 469, 470, 471, 473, 476, 495, 496, 714
+  ]
 }

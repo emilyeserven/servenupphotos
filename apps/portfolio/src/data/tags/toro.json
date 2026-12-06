@@ -2,5 +2,9 @@
   "id": "toro",
   "name": "toro",
   "description": "Japanese stone or metal lanterns lining temple and shrine grounds",
-  "parent": "lanterns"
+  "parent": "lanterns",
+  "photos": [
+    157, 309, 310, 324, 331, 332, 348, 505, 508, 510, 511, 751, 752, 763, 789, 792, 796, 818, 819,
+    841, 871, 903
+  ]
 }

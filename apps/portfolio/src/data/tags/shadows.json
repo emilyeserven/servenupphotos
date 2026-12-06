@@ -1,5 +1,9 @@
 {
   "id": "shadows",
   "name": "shadows",
-  "description": "strong shadows that shape the composition"
+  "description": "strong shadows that shape the composition",
+  "photos": [
+    14, 22, 26, 40, 46, 55, 148, 163, 167, 184, 213, 214, 221, 233, 262, 264, 275, 278, 295, 346,
+    368, 380, 382, 414, 421, 426, 430, 465, 479, 483, 519, 623, 739, 918
+  ]
 }

@@ -1,5 +1,10 @@
 {
   "id": "mountains",
   "name": "mountains",
-  "description": "mountains and mountain ranges, near or on the horizon"
+  "description": "mountains and mountain ranges, near or on the horizon",
+  "photos": [
+    81, 126, 217, 236, 240, 252, 258, 268, 285, 318, 333, 341, 342, 356, 361, 375, 386, 387, 388,
+    393, 395, 396, 399, 402, 403, 405, 406, 407, 409, 417, 419, 433, 452, 458, 767, 769, 785, 786,
+    787, 789, 790, 791, 807, 829, 887, 919, 921, 922, 923, 937, 938, 951, 956, 957, 959, 960
+  ]
 }

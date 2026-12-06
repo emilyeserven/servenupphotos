@@ -2,5 +2,6 @@
   "id": "washitsu",
   "name": "washitsu",
   "description": "a traditional Japanese room with tatami floors and sliding doors",
-  "parent": "interior"
+  "parent": "interior",
+  "photos": [343, 344, 345]
 }

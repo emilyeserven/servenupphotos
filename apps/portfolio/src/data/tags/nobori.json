@@ -2,5 +2,6 @@
   "id": "nobori",
   "name": "nobori",
   "description": "a tall, narrow Japanese banner hung on a vertical pole, used for shops, festivals and shrines",
-  "parent": "flags"
+  "parent": "flags",
+  "photos": [324, 384, 744, 877]
 }

@@ -89,6 +89,7 @@ export function inflightFixtures() {
       photosets: { folder: `${FOLDER}/photo-sets`, files: added.photosets.map(groupFile) },
       rawvsedited: { folder: `${FOLDER}/raw-vs-edited`, files: [groupFile(sampleOriginal)] },
       relatedphotos: { folder: `${FOLDER}/related-photos`, files: [] },
+      smartalbums: { folder: `${FOLDER}/smart-albums`, files: [] },
       plugins: { folder: `${FOLDER}/plugins`, files: [] },
       images: imagesByPath([added.photo]),
     },

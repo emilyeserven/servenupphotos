@@ -1,5 +1,9 @@
 {
   "id": "stairs",
   "name": "stairs",
-  "description": "staircases and steps, indoors or out"
+  "description": "staircases and steps, indoors or out",
+  "photos": [
+    99, 106, 120, 130, 243, 249, 265, 266, 282, 284, 289, 290, 339, 357, 358, 401, 431, 446, 472,
+    505, 510, 522, 551, 568, 572, 577, 624, 631, 635, 636, 674, 759, 779, 780, 782, 804, 815, 864
+  ]
 }

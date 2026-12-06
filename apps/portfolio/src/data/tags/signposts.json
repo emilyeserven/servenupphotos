@@ -2,5 +2,6 @@
   "id": "signposts",
   "name": "signposts",
   "description": "posts with direction or trail signs",
-  "parent": "signage"
+  "parent": "signage",
+  "photos": [82, 111, 200, 364, 412, 464, 567, 569, 588, 630, 666, 712]
 }

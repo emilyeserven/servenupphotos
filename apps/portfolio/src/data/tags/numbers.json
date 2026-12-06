@@ -2,5 +2,6 @@
   "id": "numbers",
   "name": "numbers",
   "description": "painted, printed or stenciled numbers on signs, machines and surfaces",
-  "parent": "typography"
+  "parent": "typography",
+  "photos": [64, 227, 718, 828]
 }

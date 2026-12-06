@@ -2,5 +2,6 @@
   "id": "rowhouses",
   "name": "rowhouses",
   "description": "attached houses sharing side walls, built in a continuous row",
-  "parent": "houses"
+  "parent": "houses",
+  "photos": [642, 645, 646, 657]
 }

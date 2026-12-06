@@ -1,5 +1,6 @@
 {
   "id": "artists",
   "name": "artists",
-  "description": "painters, sketchers and other artists at work, often creating in streets, parks or studios"
+  "description": "painters, sketchers and other artists at work, often creating in streets, parks or studios",
+  "photos": [66, 72, 191]
 }

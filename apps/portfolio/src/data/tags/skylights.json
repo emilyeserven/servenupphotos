@@ -2,5 +2,6 @@
   "id": "skylights",
   "name": "skylights",
   "description": "windows set into roofs and ceilings, including round oculi",
-  "parent": "windows"
+  "parent": "windows",
+  "photos": [45, 150, 280, 302]
 }

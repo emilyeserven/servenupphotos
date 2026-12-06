@@ -2,5 +2,6 @@
   "id": "shoji",
   "name": "shoji",
   "description": "Japanese sliding doors and screens of paper on a wooden lattice",
-  "parent": "doors"
+  "parent": "doors",
+  "photos": [343, 344, 345, 346, 347]
 }

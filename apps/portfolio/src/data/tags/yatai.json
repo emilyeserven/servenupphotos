@@ -2,5 +2,6 @@
   "id": "yatai",
   "name": "yatai",
   "description": "a small mobile Japanese food stall, common at festivals",
-  "parent": "street-food"
+  "parent": "street-food",
+  "photos": [897, 898, 899]
 }

@@ -1,5 +1,8 @@
 {
   "id": "benches",
   "name": "benches",
-  "description": "benches in parks, streets and plazas, whether occupied by people resting or standing empty"
+  "description": "benches in parks, streets and plazas, whether occupied by people resting or standing empty",
+  "photos": [
+    40, 42, 104, 118, 159, 163, 182, 186, 187, 191, 192, 194, 209, 371, 477, 481, 482, 614, 658, 717
+  ]
 }

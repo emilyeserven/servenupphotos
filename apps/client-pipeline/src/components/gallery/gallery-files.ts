@@ -11,7 +11,7 @@ import { isHidden, isSetAside, titleOf } from "#utils/drafts";
 import { shownImageUrl } from "#utils/face-json";
 import type { CombinedPhoto } from "#utils/group-photos";
 import { isLowerTier } from "#utils/lower-tier";
-import { readEntries } from "#utils/smart-album-photos";
+import { readEntries } from "#utils/read-entries";
 import { editedData } from "#utils/undecided";
 // The photos the Gallery lists: the base branch's with the photo data pull request's and the
 // changes waiting for Commit over them, each marked published, draft, Undecided or Lower Tier.

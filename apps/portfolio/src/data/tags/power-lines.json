@@ -2,5 +2,10 @@
   "id": "power-lines",
   "name": "power-lines",
   "description": "overhead electrical lines strung between utility poles along streets",
-  "parent": "cables"
+  "parent": "cables",
+  "photos": [
+    93, 116, 124, 232, 250, 304, 319, 320, 321, 337, 338, 340, 341, 342, 357, 361, 372, 373, 374,
+    395, 400, 406, 407, 408, 409, 412, 413, 414, 430, 436, 449, 454, 527, 530, 573, 601, 771, 772,
+    788, 822, 865, 885, 887, 915, 919, 938, 949, 951
+  ]
 }

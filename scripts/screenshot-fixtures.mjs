@@ -39,6 +39,7 @@ import { relatedPhotosFixtures } from "./fixtures/related-photos.mjs";
 import { routerFixtures } from "./fixtures/router.mjs";
 import { settingsFixtures } from "./fixtures/settings.mjs";
 import { headPhotos, imagesOf } from "./fixtures/shared.mjs";
+import { smartAlbumsFixtures } from "./fixtures/smart-albums.mjs";
 import { triplinesFixtures } from "./fixtures/triplines.mjs";
 import { tripsFixtures } from "./fixtures/trips.mjs";
 
@@ -85,6 +86,7 @@ export function defaultFixtures() {
     relatedPhotosFixtures(),
     routerFixtures(),
     settingsFixtures(),
+    smartAlbumsFixtures(),
     triplinesFixtures(),
     tripsFixtures(),
   ]);

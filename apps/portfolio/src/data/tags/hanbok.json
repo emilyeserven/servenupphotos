@@ -2,5 +2,6 @@
   "id": "hanbok",
   "name": "hanbok",
   "description": "traditional Korean clothing, with a high-waisted, full skirt or loose trousers and a short jacket",
-  "parent": "traditional-clothing"
+  "parent": "traditional-clothing",
+  "photos": [12, 126, 128, 129, 213, 603]
 }

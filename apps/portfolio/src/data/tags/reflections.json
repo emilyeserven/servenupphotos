@@ -1,5 +1,11 @@
 {
   "id": "reflections",
   "name": "reflections",
-  "description": "scenes mirrored in water, glass or other shiny surfaces"
+  "description": "scenes mirrored in water, glass or other shiny surfaces",
+  "photos": [
+    1, 7, 10, 31, 51, 68, 78, 94, 125, 134, 173, 174, 175, 176, 179, 185, 195, 202, 204, 211, 220,
+    221, 222, 223, 224, 253, 285, 295, 307, 326, 334, 337, 353, 354, 481, 484, 485, 487, 488, 497,
+    510, 511, 578, 579, 580, 581, 596, 659, 677, 683, 701, 719, 724, 726, 731, 732, 750, 868, 869,
+    872, 876, 877, 881, 882, 891, 895, 906, 914, 920, 927, 930, 935
+  ]
 }

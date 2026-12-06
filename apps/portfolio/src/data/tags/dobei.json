@@ -2,5 +2,6 @@
   "id": "dobei",
   "name": "dobei",
   "description": "Japanese earthen walls with plaster and tiled tops, typical of old samurai districts",
-  "parent": "walls"
+  "parent": "walls",
+  "photos": [330, 338, 451]
 }

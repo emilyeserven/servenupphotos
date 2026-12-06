@@ -1,5 +1,9 @@
 {
   "id": "traffic",
   "name": "traffic",
-  "description": "streams of cars and buses on busy roads"
+  "description": "streams of cars and buses on busy roads",
+  "photos": [
+    132, 226, 270, 319, 355, 456, 517, 563, 566, 575, 596, 642, 643, 648, 708, 709, 711, 725, 726,
+    771, 844, 926, 956, 958
+  ]
 }

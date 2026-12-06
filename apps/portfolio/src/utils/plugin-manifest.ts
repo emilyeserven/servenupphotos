@@ -5,6 +5,7 @@ import type { MapExtension } from "#utils/map-extension";
 import type { PhotoViewerExtension } from "#utils/photo-viewer-extension";
 import type { PropsOf } from "#utils/slot-props";
 import type { SlotId } from "#utils/slots.gen";
+import type { AlbumPicker } from "@servenup/shared/utils/album-pickers";
 import type { MetaGroup } from "@servenup/shared/utils/metadata-groups";
 
 /**
@@ -24,7 +25,7 @@ export interface PluginView {
 
 /**
  * What a plugin's portfolio part (`plugins/<id>/portfolio/src/index.ts`) adds to the portfolio:
- * its ID, the pages it lists in the site menu and what it adds to the portfolio's slots, the map and the photo viewer. Its pages themselves are file routes in its
+ * its ID, the pages it lists in the site menu and what it adds to the portfolio's slots, the map, the photo viewer and the albums. Its pages themselves are file routes in its
  * `src/routes/<id>/`, merged into the portfolio's route tree by `vite.config.ts`
  * (docs/plugin-architecture.md).
  */
@@ -38,6 +39,11 @@ export interface PortfolioPluginManifest {
    * pages marked `<Slot id="…" />`; `SlotId` lists them all, and `SlotProps` what each passes.
    */
   slots?: { [K in SlotId]?: ComponentType<PropsOf<K>>[] };
+  /**
+   * The albums whose photos it picks, such as Smart Albums', which every view, filter and count
+   * sees the photos in; those albums have no covers or layout of their own.
+   */
+  albumPicker?: AlbumPicker;
   /** The metadata groups the Grid's filters and Numbers list, such as Metadata Groups' own. */
   metaGroups?: MetaGroup[];
   /** The groups of photos it keeps together on the map, with their marker and key row. */

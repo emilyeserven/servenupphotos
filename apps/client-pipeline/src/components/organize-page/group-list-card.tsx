@@ -6,7 +6,7 @@ import { HiddenMark } from "#components/album-visibility-card";
 import { ErrorNote } from "#components/error-note";
 import { GroupStatus } from "#components/group-status";
 import { QueryResult } from "#components/query-result";
-import { SmartMark } from "#components/smart-album/smart-album-card";
+import { Slot } from "#components/slot";
 import { FavoriteTagButton } from "#components/tag-favorites";
 import { Button } from "#components/ui/button";
 import {
@@ -158,7 +158,7 @@ function GroupRow({
           <div className="min-w-0 flex-1">
             <GroupName kind={kind} group={group} />
             <HiddenMark album={group} />
-            <SmartMark album={group} />
+            {kind === "albums" && <Slot id="albums-list.marks" album={group} />}
             <GroupNote group={group} />
           </div>
           <FavoriteTagButton kind={kind} tag={group} />

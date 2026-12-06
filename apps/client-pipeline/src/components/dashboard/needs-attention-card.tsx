@@ -47,7 +47,7 @@ const PROBLEMS: Record<PhotoProblem, { label: string; fix: (first: string) => Re
     label: "Photos without a genre",
     fix: () => (
       <FixLink>
-        <Link to="/genre-suggestions">Genre Suggestions</Link>
+        <Link to="/genres/suggestions">Genre Suggestions</Link>
       </FixLink>
     ),
   },

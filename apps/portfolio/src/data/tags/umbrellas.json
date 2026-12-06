@@ -1,5 +1,9 @@
 {
   "id": "umbrellas",
   "name": "umbrellas",
-  "description": "umbrellas and parasols, against rain or sun"
+  "description": "umbrellas and parasols, against rain or sun",
+  "photos": [
+    48, 126, 127, 216, 250, 282, 301, 351, 352, 353, 401, 527, 578, 579, 580, 582, 611, 620, 729,
+    771, 889, 896
+  ]
 }

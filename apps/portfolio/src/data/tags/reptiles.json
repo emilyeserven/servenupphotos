@@ -1,5 +1,6 @@
 {
   "id": "reptiles",
   "name": "reptiles",
-  "description": "lizards, snakes and other reptiles"
+  "description": "lizards, snakes and other reptiles",
+  "photos": [139, 155, 166]
 }
