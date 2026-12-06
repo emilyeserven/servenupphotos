@@ -22,8 +22,6 @@ func registerDataRoutes(mux *http.ServeMux, d routeDeps) {
 	mux.HandleFunc("POST /data/alt-text/pick", handlePickAltTextPhotos(d.store, d.gh))
 	mux.HandleFunc("POST /data/alt-text/preview", handlePreviewAltText(d.store, d.gh))
 	mux.HandleFunc("POST /data/alt-text", handleApplyAltText(d.store, d.gh))
-	mux.HandleFunc("POST /data/album-suggestions/pick", handlePickAlbumPhotos(d.store, d.gh))
-	mux.HandleFunc("POST /data/album-suggestions/preview", handlePreviewAlbumSuggestions(d.store, d.gh))
 	mux.HandleFunc("POST /data/album-suggestions", handleApplyAlbumSuggestions(d.store, d.gh))
 	exifs := newExifCache()
 	progress := newReadProgress()

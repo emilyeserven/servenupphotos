@@ -118,12 +118,31 @@ func (p pluginData) own(folder string) plugin.DataKind {
 	return p.kinds[i]
 }
 
-// pluginAlbums sets one plugin's own fields (its AlbumFields) in the album
-// files, with the GitHub settings from Settings.
+// pluginAlbums changes the album files for one plugin, with the GitHub
+// settings from Settings: its own fields (its AlbumFields), and which photos
+// are in which albums.
 type pluginAlbums struct {
 	store *settings.Store
 	gh    *github.Client
 	keys  []string
+}
+
+// AddPhotos makes save's new albums and puts each photo in its albums, in one
+// step (github.ApplyAlbumSuggestions).
+func (p pluginAlbums) AddPhotos(ctx context.Context, save plugin.AlbumsSave) (any, error) {
+	cfg, err := p.store.GitHub()
+	if err != nil {
+		return nil, pluginFailure(settingsFailed(err))
+	}
+	suggestions := github.AlbumSuggestions{}
+	for _, a := range save.NewAlbums {
+		suggestions.NewAlbums = append(suggestions.NewAlbums, github.NewGroup(a))
+	}
+	for _, ph := range save.Photos {
+		suggestions.Photos = append(suggestions.Photos, github.AlbumSuggestionsPhoto(ph))
+	}
+	result, err := p.gh.ApplyAlbumSuggestions(ctx, cfg, suggestions)
+	return result, pluginFailure(err)
 }
 
 // SetFields makes each of fields in its album's file as changes waiting for
@@ -163,11 +182,11 @@ func (p pluginGroups) Scan(ctx context.Context) (plugin.PhotoScan, error) {
 	return scan, pluginFailure(err)
 }
 
-// Pick picks photos in none of the groups kept in folder, any kind whose
-// files list their photos (github.PickGroupPhotos).
+// Pick picks photos in none of the groups kept in folder: any kind whose
+// files list their photos, or the albums (github.PickGroupPhotos).
 func (p pluginGroups) Pick(ctx context.Context, folder string, opts plugin.PickOptions) (plugin.Pick, error) {
 	kind, ok := github.KindByFolder(folder)
-	if !ok || !kind.ListsPhotos {
+	if !ok || (!kind.ListsPhotos && kind.Folder != github.Albums.Folder) {
 		return plugin.Pick{}, groupsFailure("Couldn't pick the photos.")
 	}
 	cfg, err := p.store.GitHub()

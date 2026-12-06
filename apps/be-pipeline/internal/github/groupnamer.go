@@ -1,10 +1,8 @@
 package github
 
 import (
-	"maps"
 	"net/http"
 	"slices"
-	"strings"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
@@ -24,44 +22,6 @@ type BulkTagPhotoPlan struct {
 	Already []string         `json:"already"`
 	Skipped []BulkTagSkipped `json:"skipped"`
 }
-
-// groupNamer sorts the names in an answer into existing groups of one kind
-// (albums, genres), new ones and ones that can't be used (plugin.GroupNames).
-type groupNamer struct {
-	*plugin.GroupNames
-}
-
-// newGroupNamer is a groupNamer for kind, among groups and the names
-// switched-on plugins keep taken (see Client.takenNames), lowercased, with
-// why.
-func newGroupNamer(kind Kind, groups map[string][]Group, pluginNames map[string]string) *groupNamer {
-	own := map[string]string{}
-	for _, g := range groups[kind.Folder] {
-		if g.Error == "" {
-			own[g.ID] = g.Name
-		}
-	}
-	taken := map[string]string{}
-	for _, k := range organizeKinds() {
-		if k == kind {
-			continue
-		}
-		for _, g := range groups[k.Folder] {
-			taken[g.ID], taken[strings.ToLower(strings.TrimSpace(g.Name))] = "a "+k.Name+" has that name", "a "+k.Name+" has that name"
-		}
-	}
-	maps.Copy(taken, pluginNames)
-	return &groupNamer{GroupNames: plugin.NewGroupNames(own, taken)}
-}
-
-// sort says what name is: an existing group's ID, a new one's ID, or why it
-// can't be one.
-func (n *groupNamer) sort(name string) (id string, fresh bool, reason string) {
-	return n.Sort(name)
-}
-
-// cleanTagName is plugin.CleanGroupName.
-var cleanTagName = plugin.CleanGroupName
 
 // tagID is plugin.GroupID: name as a tag ID.
 var tagID = plugin.GroupID

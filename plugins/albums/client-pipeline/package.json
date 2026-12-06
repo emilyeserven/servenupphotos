@@ -12,6 +12,15 @@
       ],
       "default": "./src/components/*"
     },
+    "#queries/*": {
+      "types": [
+        "./src/queries/*.ts",
+        "./src/queries/*.tsx",
+        "./src/queries/*/index.ts",
+        "./src/queries/*"
+      ],
+      "default": "./src/queries/*"
+    },
     "#routes/*": {
       "types": [
         "./src/routes/*.ts",

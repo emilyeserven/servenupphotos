@@ -39,14 +39,19 @@ func (c *Client) PhotoScan(ctx context.Context, gh settings.GitHub) (plugin.Phot
 // PickGroupPhotos picks photos in none of kind's groups, as Bulk tagging
 // picks them (plugin.PhotoGroups' Pick): the first by path and the ones most
 // like it (sharing its places, city or country, genres and date), or with
-// opts.Any the first ones by path, leaving out opts.Skip's paths. It changes
-// nothing.
+// opts.Any the first ones by path, leaving out opts.Skip's paths. For albums,
+// which each photo file lists itself, it picks photos in no album, and a
+// shared tag counts most (relateForAlbum). It changes nothing.
 func (c *Client) PickGroupPhotos(ctx context.Context, gh settings.GitHub, kind Kind, opts plugin.PickOptions) (plugin.Pick, error) {
 	scan, perr := c.scanPhotos(ctx, gh)
 	if perr != nil {
 		return plugin.Pick{}, perr
 	}
-	photos, without := photosWhere(scan, opts.Skip, func(p bulkPhoto) bool { return len(p.file.listed[kind.Folder]) == 0 })
+	in, score := func(p bulkPhoto) bool { return len(p.file.listed[kind.Folder]) == 0 }, relate
+	if kind.Folder == Albums.Folder {
+		in, score = func(p bulkPhoto) bool { return len(p.albums) == 0 }, relateForAlbum
+	}
+	photos, without := photosWhere(scan, opts.Skip, in)
 	pick := plugin.Pick{Branch: scan.branch, PullRequest: scanPullRequest(scan), PhotoFiles: len(scan.files), Without: without, Photos: []plugin.PickedPhoto{}}
 	if len(photos) == 0 {
 		return pick, nil
@@ -58,7 +63,7 @@ func (c *Client) PickGroupPhotos(ctx context.Context, gh settings.GitHub, kind K
 	if opts.Any {
 		pick.Photos = pickFirst(photos, count)
 	} else {
-		pick.Photos = pickRelated(photos, count, relate)
+		pick.Photos = pickRelated(photos, count, score)
 	}
 	return pick, nil
 }

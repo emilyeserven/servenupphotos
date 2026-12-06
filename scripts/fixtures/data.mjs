@@ -1,6 +1,4 @@
 import {
-  albumPick,
-  albumSuggestionsPreview,
   altTextPick,
   altTextPreview,
   bulkTagPick,
@@ -112,8 +110,6 @@ export function dataFixtures() {
     "POST /api/data/alt-text/pick": ({ body }) => altTextPick(body?.count),
     "POST /api/data/alt-text/preview": () => altTextPreview(),
     "POST /api/data/alt-text": () => ({ ...pendingSave(), photos: 3 }),
-    "POST /api/data/album-suggestions/pick": ({ body }) => albumPick(body?.count),
-    "POST /api/data/album-suggestions/preview": () => albumSuggestionsPreview(),
     "POST /api/data/album-suggestions": () => ({ ...pendingSave(), newAlbums: 1, photos: 5 }),
     "POST /api/data/colors/preview": ({ body }) => ({
       repo: REPO,

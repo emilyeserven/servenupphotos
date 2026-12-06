@@ -6,6 +6,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
 // albumRepo starts a fake repo whose photo data pull request has photos, by
@@ -28,7 +30,7 @@ func albumRepo(t *testing.T, photos map[string]string) (*fakeGitHub, *Client) {
 	return f, c
 }
 
-func TestPickAlbumPhotos(t *testing.T) {
+func TestPickPhotosWithoutAnAlbum(t *testing.T) {
 	_, c := albumRepo(t, map[string]string{
 		"a.json": `{"albums":[],"tags":["temple","lanterns"],"city":"Kyoto"}`,
 		"b.json": `{"albums":["kyoto"],"tags":["temple"],"city":"Kyoto"}`,
@@ -36,9 +38,9 @@ func TestPickAlbumPhotos(t *testing.T) {
 		"d.json": `{"tags":["temple","lanterns"],"city":"Osaka"}`,
 		"e.json": `{"albums":[],"city":"Paris"}`,
 	})
-	got, err := c.PickAlbumPhotos(t.Context(), baseURLSettings, nil, 0)
+	got, err := c.PickGroupPhotos(t.Context(), baseURLSettings, Albums, plugin.PickOptions{})
 	if err != nil {
-		t.Fatalf("PickAlbumPhotos() error = %v", err)
+		t.Fatalf("PickGroupPhotos(albums) error = %v", err)
 	}
 	var names []string
 	for _, p := range got.Photos {
@@ -50,55 +52,11 @@ func TestPickAlbumPhotos(t *testing.T) {
 	if want := []string{"a", "d", "c"}; !slices.Equal(names, want) {
 		t.Errorf("picked %v, want %v", names, want)
 	}
-	if got.WithoutAlbum != 4 || got.PhotoFiles != 5 {
-		t.Errorf("PickAlbumPhotos() = %+v, want 4 without an album of 5 photo files", got)
+	if got.Without != 4 || got.PhotoFiles != 5 {
+		t.Errorf("PickGroupPhotos(albums) = %+v, want 4 without an album of 5 photo files", got)
 	}
 	if r := got.Photos[1].Related; !slices.Equal(r, []string{"same tag: lanterns", "same tag: temple"}) {
 		t.Errorf("d related = %v", r)
-	}
-}
-
-const albumAnswerText = "```json\n" + `{
-  "albums": [
-    {"album": "Kyoto", "photos": ["a", "zzz"]},
-    {"album": "Osaka at Night", "description": "Neon and food stalls", "parent": "Japan", "photos": ["b"]},
-    {"album": "kyoto", "photos": ["b"]},
-    {"album": "Street", "photos": ["a"]},
-    {"album": "Nowhere", "parent": "Atlantis", "photos": []}
-  ]
-}` + "\n```"
-
-func TestPreviewAlbumSuggestions(t *testing.T) {
-	_, c := albumRepo(t, map[string]string{"a.json": `{"albums":[]}`, "b.json": `{"albums":[]}`})
-	a, b := photosDir+"a.json", photosDir+"b.json"
-	got, err := c.PreviewAlbumSuggestions(t.Context(), baseURLSettings, []string{a, b}, albumAnswerText)
-	if err != nil {
-		t.Fatalf("PreviewAlbumSuggestions() error = %v", err)
-	}
-	if len(got.Albums) != 4 {
-		t.Fatalf("Albums = %+v, want kyoto (merged), osaka-at-night, Street and nowhere", got.Albums)
-	}
-	kyoto, osaka, street, nowhere := got.Albums[0], got.Albums[1], got.Albums[2], got.Albums[3]
-	if kyoto.ID != "kyoto" || kyoto.New || !slices.Equal(kyoto.Photos, []string{a, b}) {
-		t.Errorf("kyoto = %+v, want the existing album with a and b", kyoto)
-	}
-	if osaka.ID != "osaka-at-night" || !osaka.New || osaka.Name != "Osaka at Night" || osaka.Parent != "japan" || osaka.Description != "Neon and food stalls" {
-		t.Errorf("osaka = %+v, want a new album inside japan", osaka)
-	}
-	if street.Reason == "" || !strings.Contains(street.Reason, "genre") {
-		t.Errorf("street = %+v, want left out as a genre's name", street)
-	}
-	if nowhere.Parent != "" || !nowhere.New {
-		t.Errorf("nowhere = %+v, want a new album with no parent", nowhere)
-	}
-	if !slices.Equal(got.Unknown, []string{"zzz"}) {
-		t.Errorf("Unknown = %v, want zzz", got.Unknown)
-	}
-
-	for _, bad := range []string{"no json", `{"albums": []}`} {
-		if _, err := c.PreviewAlbumSuggestions(t.Context(), baseURLSettings, []string{a}, bad); err == nil {
-			t.Errorf("PreviewAlbumSuggestions(%q) error = nil", bad)
-		}
 	}
 }
 
