@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { DateRules } from "#components/smart-album/date-rules";
-import { useRuleParams } from "#components/smart-album/rule-params";
+import { DateRules } from "#components/DateRules";
+import { useRuleParams } from "#hooks/use-rule-params";
 
 /** The date rules, kept in the story's URL. */
 function Rules() {

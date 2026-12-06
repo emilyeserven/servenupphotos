@@ -1,9 +1,21 @@
-import type { CombinedData } from "#queries/photos";
-import { type CombinedPhoto, currentListedPhotos, currentLists } from "#utils/group-photos";
-import { labelsOf, readEntries } from "#utils/smart-album-photos";
+import type { CombinedData, CombinedFiles } from "@servenup/client-pipeline/src/queries/photos";
+import {
+  type CombinedPhoto,
+  currentListedPhotos,
+  currentLists,
+} from "@servenup/client-pipeline/src/utils/group-photos";
+import { readEntries } from "@servenup/client-pipeline/src/utils/read-entries";
 import type { Photo } from "@servenup/shared/utils/photos";
-import { matchesRules, type SmartRules } from "@servenup/shared/utils/smart-albums";
 import type { TimelineLabel } from "@servenup/shared/utils/timeline-labels";
+import { type SmartRules } from "@servenup/smart-albums-shared/src/utils/smart-album-files";
+import { matchesRules } from "@servenup/smart-albums-shared/src/utils/smart-albums";
+
+/** The Trips (TRIPS.json) in the combined lists, for the Smart Albums' Trip rules. */
+export function labelsOf(files: Pick<CombinedFiles, "timeline">): TimelineLabel[] {
+  return (files.timeline.data ?? []).filter(
+    (item): item is TimelineLabel => typeof item === "object" && item !== null,
+  );
+}
 
 /**
  * The photos a Smart Album's rules are tried on: ALLPHOTOS.json as the portfolio reads it, with
@@ -20,7 +32,7 @@ export function rulePhotos(data: CombinedData | undefined): RulePhotos | undefin
   const current = data && currentListedPhotos(data);
   if (!data || !current) return undefined;
   const labels = labelsOf(currentLists(data));
-  const { photos, ids } = readEntries(current.photos, [], labels);
+  const { photos, ids } = readEntries(current.photos, []);
   const entries = new Map(ids.map((id, index) => [id, current.photos[index] as CombinedPhoto]));
   return { photos, entries, labels };
 }

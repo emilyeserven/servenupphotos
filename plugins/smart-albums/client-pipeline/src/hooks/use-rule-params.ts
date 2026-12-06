@@ -1,9 +1,9 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
+import { type SmartRules } from "@servenup/smart-albums-shared/src/utils/smart-album-files";
 import {
   parseSmartRules,
   SMART_RULE_KEYS,
-  type SmartRules,
-} from "@servenup/shared/utils/smart-albums";
+} from "@servenup/smart-albums-shared/src/utils/smart-albums";
 
 /** The search params with every Smart Album rule cleared. */
 function withoutRules(search: Record<string, unknown>): Record<string, unknown> {

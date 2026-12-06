@@ -23,6 +23,7 @@ use (
 	./plugins/printing/be-pipeline
 	./plugins/raw-vs-edited/be-pipeline
 	./plugins/related-photos/be-pipeline
+	./plugins/smart-albums/be-pipeline
 	./plugins/stats/be-pipeline
 	./plugins/tags/be-pipeline
 )

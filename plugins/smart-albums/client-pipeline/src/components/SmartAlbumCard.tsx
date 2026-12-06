@@ -1,25 +1,32 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { PencilIcon, SparklesIcon, Undo2Icon } from "lucide-react";
 import { useMemo, useState } from "react";
-import { ErrorNote } from "#components/error-note";
-import { GridFilterBar } from "#components/gallery/grid-filters";
-import { PhotoTile } from "#components/group-photo-grid";
-import { QueryResult } from "#components/query-result";
-import { DateRules } from "#components/smart-album/date-rules";
-import { RuleList } from "#components/smart-album/rule-list";
-import { type RuleParams, useRuleParams } from "#components/smart-album/rule-params";
-import { Button } from "#components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
-import { Spinner } from "#components/ui/spinner";
-import { SavedInApp } from "#components/waiting-for-commit";
-import { type Group, organizeQuery, setAlbumRulesMutation } from "#queries/organize";
-import { useCombinedData } from "#stores/combined-data";
-import { type CombinedPhoto, currentLists } from "#utils/group-photos";
-import { labelsOf } from "#utils/smart-album-photos";
-import { entriesMatching, type RulePhotos, rulePhotos } from "#utils/smart-album-rules";
-import { isSmartAlbum, ruleCount, type SmartRules } from "@servenup/shared/utils/smart-albums";
+import { DateRules } from "#components/DateRules";
+import { RuleList } from "#components/RuleList";
+import { type RuleParams, useRuleParams } from "#hooks/use-rule-params";
+import { setSmartRulesMutation, smartAlbumFor } from "#queries/smart-albums";
+import { entriesMatching, labelsOf, type RulePhotos, rulePhotos } from "#utils/rule-photos";
+import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
+import { GridFilterBar } from "@servenup/client-pipeline/src/components/gallery/grid-filters";
+import { PhotoTile } from "@servenup/client-pipeline/src/components/group-photo-grid";
+import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import { Spinner } from "@servenup/client-pipeline/src/components/ui/spinner";
+import { SavedInApp } from "@servenup/client-pipeline/src/components/waiting-for-commit";
+import type { Group } from "@servenup/client-pipeline/src/queries/organize";
+import { useCombinedData } from "@servenup/client-pipeline/src/stores/combined-data";
+import { type CombinedPhoto, currentLists } from "@servenup/client-pipeline/src/utils/group-photos";
 import type { TimelineLabel } from "@servenup/shared/utils/timeline-labels";
 import { count } from "@servenup/shared/utils/words";
+import { type SmartRules } from "@servenup/smart-albums-shared/src/utils/smart-album-files";
+import { ruleCount } from "@servenup/smart-albums-shared/src/utils/smart-albums";
 
 /** How many of the matching photos the editor shows. */
 const PREVIEW_PHOTOS = 12;
@@ -31,6 +38,7 @@ const PREVIEW_PHOTOS = 12;
  */
 export function SmartAlbumCard({ album }: { album: Group }) {
   const [editing, setEditing] = useState(false);
+  const saved = useSavedRules(album.id);
   const rules = useRuleParams();
   const save = useRulesSave(() => {
     rules.clear();
@@ -38,7 +46,7 @@ export function SmartAlbumCard({ album }: { album: Group }) {
   });
   const edit = () => {
     save.reset();
-    rules.start(album.rules);
+    rules.start(saved);
     setEditing(true);
   };
   return (
@@ -66,7 +74,7 @@ export function SmartAlbumCard({ album }: { album: Group }) {
             }}
           />
         ) : (
-          <SavedRules album={album} save={save} onEdit={edit} />
+          <SavedRules album={album} saved={saved} save={save} onEdit={edit} />
         )}
         <RulesOutcome save={save} />
       </CardContent>
@@ -74,16 +82,16 @@ export function SmartAlbumCard({ album }: { album: Group }) {
   );
 }
 
-/** Saves the album's rules, reading the albums again after, then calls onSaved. */
+/** The album's saved rules, as the next Commit will have them; undefined for an album of chosen photos. */
+function useSavedRules(id: string): SmartRules | undefined {
+  const { data } = useCombinedData();
+  const rules = smartAlbumFor(data, id)?.rules;
+  return ruleCount(rules) > 0 ? rules : undefined;
+}
+
+/** Saves or removes the album's rules, then calls onSaved. */
 function useRulesSave(onSaved: () => void) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    ...setAlbumRulesMutation,
-    onSuccess: () => {
-      onSaved();
-      return queryClient.invalidateQueries({ queryKey: organizeQuery.queryKey });
-    },
-  });
+  return useMutation({ ...setSmartRulesMutation, onSuccess: onSaved });
 }
 
 type RulesSave = ReturnType<typeof useRulesSave>;
@@ -91,15 +99,17 @@ type RulesSave = ReturnType<typeof useRulesSave>;
 /** The album's saved rules and the buttons to edit or drop them, or to give it some. */
 function SavedRules({
   album,
+  saved,
   save,
   onEdit,
 }: {
   album: Group;
+  saved: SmartRules | undefined;
   save: RulesSave;
   onEdit: () => void;
 }) {
   const labels = useCombinedLabels();
-  if (!isSmartAlbum(album)) {
+  if (!saved) {
     return (
       <div className="flex flex-col items-start gap-3">
         <p>This album's photos are chosen by hand.</p>
@@ -112,7 +122,7 @@ function SavedRules({
   }
   return (
     <div className="flex flex-col items-start gap-3">
-      <RuleList rules={album.rules ?? {}} labels={labels} />
+      <RuleList rules={saved} labels={labels} />
       <div className="flex flex-wrap gap-2">
         <Button variant="outline" onClick={onEdit}>
           <PencilIcon />
@@ -234,17 +244,6 @@ function PreviewTiles({ photos }: { photos: CombinedPhoto[] }) {
 /** What saving did, or why it failed. */
 function RulesOutcome({ save }: { save: RulesSave }) {
   if (save.isError) return <ErrorNote error={save.error} />;
-  if (!save.data?.files) return null;
-  return <SavedInApp what="the rules" pullRequestUrl={save.data.pullRequestUrl} />;
-}
-
-/** A note after a Smart Album's name in the Albums list. */
-export function SmartMark({ album }: { album: Group }) {
-  if (!isSmartAlbum(album)) return null;
-  return (
-    <span className="text-muted-foreground ml-2 inline-flex items-center gap-1 text-xs">
-      <SparklesIcon className="size-3" aria-hidden />
-      Smart Album
-    </span>
-  );
+  if (!save.data?.changed) return null;
+  return <SavedInApp what="the rules" />;
 }

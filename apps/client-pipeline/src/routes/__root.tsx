@@ -1,6 +1,7 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { createRootRouteWithContext, Link, Outlet } from "@tanstack/react-router";
 import type * as React from "react";
+import { AlbumPickersSync } from "#components/album-pickers-sync";
 import { AppSidebar } from "#components/app-sidebar";
 import { CombinedDataSync } from "#components/combined-data-sync";
 import { ConfirmDialog } from "#components/confirm-dialog";
@@ -70,6 +71,7 @@ function RootLayout() {
           style={{ "--sidebar-width": "13rem" } as React.CSSProperties}
         >
           <CombinedDataSync />
+          <AlbumPickersSync />
           <MetaGroupsSync />
           <InFlightBackupKeeper />
           <SyncStatus />

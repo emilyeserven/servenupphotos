@@ -5,9 +5,8 @@ import { AlbumVisibilityCard } from "#components/album-visibility-card";
 import { AboutCard, GroupLink } from "#components/group-detail/about-card";
 import { ParentCard } from "#components/group-detail/parent-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { usePhotoCounts } from "#hooks/use-photo-counts";
 import { type Group, albumDescendants, albumTree } from "#queries/organize";
-import { useCombinedData } from "#stores/combined-data";
-import { currentPhotos, photoCounts } from "#utils/group-photos";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 import { count } from "@servenup/shared/utils/words";
 
@@ -49,7 +48,7 @@ function SubAlbumsCard({ album, albums }: { album: Group; albums: Group[] }) {
   const inside = albumDescendants(albums, album.id);
   // The album's own row comes first; the rest are its sub-albums, one level less deep.
   const rows = albumTree(albums.filter((a) => a.id === album.id || inside.has(a.id))).slice(1);
-  const countOf = useAlbumPhotoCounts();
+  const countOf = usePhotoCounts("albums");
   return (
     <Card>
       <CardHeader>
@@ -80,17 +79,8 @@ function SubAlbumsCard({ album, albums }: { album: Group; albums: Group[] }) {
 
 /** The album's Delete album card, with how many photos list it. */
 function AlbumDelete({ album, albums }: { album: Group; albums: Group[] }) {
-  const countOf = useAlbumPhotoCounts();
+  const countOf = usePhotoCounts("albums");
   return <AlbumDeleteCard album={album} albums={albums} photoCount={countOf?.(album.id)} />;
-}
-
-/** How many photos in ALLPHOTOS.json list an album, by ID; undefined until it's read. */
-function useAlbumPhotoCounts(): ((id: string) => number) | undefined {
-  const combined = useCombinedData();
-  const current = combined.data ? currentPhotos(combined.data) : undefined;
-  if (!current) return undefined;
-  const counts = photoCounts(current.photos, "albums");
-  return (id) => counts.get(id) ?? 0;
 }
 
 function SubAlbumRow({ album, depth, count: n }: { album: Group; depth: number; count?: number }) {

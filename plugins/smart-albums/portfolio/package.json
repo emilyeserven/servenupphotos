@@ -1,0 +1,30 @@
+{
+  "name": "@servenup/smart-albums-portfolio",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#utils/*": {
+      "types": [
+        "./src/utils/*.ts",
+        "./src/utils/*.tsx",
+        "./src/utils/*/index.ts",
+        "./src/utils/*"
+      ],
+      "default": "./src/utils/*"
+    }
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@servenup/photo-data": "workspace:*",
+    "@servenup/portfolio": "workspace:*",
+    "@servenup/shared": "workspace:*",
+    "@servenup/smart-albums-shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}
