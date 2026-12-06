@@ -17,7 +17,7 @@ const FADE = "transition-opacity duration-2000 motion-reduce:transition-none";
 /**
  * A backdrop photo's title at the bottom left, on frosted glass, with a button before it that
  * opens the Map zoomed in on where the photo was taken. Photos the map can't place get the title
- * alone. It fades in and out with its photo, and can't be reached while it's hidden.
+ * alone, as every photo does while the Maps plugin is off. It fades in and out with its photo, and can't be reached while it's hidden.
  */
 export function BackdropCaption({ photo, seen }: { photo: Photo; seen: boolean }) {
   const view = mapViewOf(photo);

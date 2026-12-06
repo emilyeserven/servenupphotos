@@ -20,7 +20,7 @@ The README covers setup and commands. Each feature's behavior is in `docs/<featu
 - `apps/client-pipeline/src/components`: Page parts. `app-sidebar.tsx` has the nav; `page.tsx` is the page shell; `components/ui` is shadcn/ui (generated, don't edit)
 - `shared/utils/photos.ts`: Turns the photo JSON into the portfolio's `Photo` type; every view (`routes/grid.tsx`, `timeline.tsx`, `map.tsx`, `color.tsx`, …) reads the list from `shared/utils/all-photos.ts`, which loads the data as its own file (`docs/local-photo-data.md`)
 - `shared/`, imported as `@servenup/shared/*`: Code both apps use, such as the Grid filters the pipeline's Gallery shows too (`docs/gallery.md`). Its files import each other with `#utils/…` and `#components/…`, and read the committed photo data as `@servenup/photo-data/*` (`docs/plugin-architecture.md`)
-- `apps/portfolio/map-preview`: Build step that writes the map's place pages (`/maps/<kind>/<place>/`) and draws their link preview images when `MAP_PREVIEWS=1` (`docs/map-link-previews.md`). `pnpm --filter @servenup/portfolio test`
+- `plugins/maps/portfolio/map-preview`: The Maps plugin's build step that writes the map's place pages (`/maps/<kind>/<place>/`) and draws their link preview images when `MAP_PREVIEWS=1` (`plugins/maps/docs/map-link-previews.md`). `pnpm --filter @servenup/maps-portfolio test`
 - `apps/portfolio/src/data`: Committed photo, album and tag JSON (`docs/data-model.md`). `.ignore` keeps it out of repo-wide searches; name the folder to search it. `ALLPHOTOS.local.json` is git-ignored and made by `pnpm photos:local`
 - `scripts/`: `combine-photo-data.mjs` (`pnpm photos:local`), `screenshot.mjs` (`pnpm shot`)
 
@@ -34,7 +34,7 @@ Everything here is fast; run the narrowest check while working and `pnpm check` 
 pnpm check                         # oxlint, oxfmt --check, typecheck, fallow and every file in scripts/checks/ (~6s); `pnpm fmt` fixes formatting
 pnpm check fixtures                # one check by name: every backend route has a fixture in scripts/fixtures/ and follows the route shape rules
 pnpm build                         # all three TS apps (~5s); CI runs it too
-pnpm test                          # node --test: the portfolio's map-preview and both apps' src/lib (~5s); CI runs it too
+pnpm test                          # node --test: both apps' src/lib, the plugins' tests and Maps' map-preview (~5s); CI runs it too
 pnpm fallow:coverage               # fallow health with exact CRAP scores from the tests' coverage (docs/code-health.md)
 cd apps/be-pipeline && go test ./internal/github/   # one package (~3s); `./...` takes ~20s, most of it internal/storage and internal/versions
 cd apps/be-pipeline && golangci-lint run
@@ -44,7 +44,7 @@ Passing checks print only a few lines, so a failure is easy to spot: oxlint show
 
 `fallow` fails on dead code (unused exports, files and dependencies, duplicate exports), on any function over its health thresholds (cyclomatic 20, cognitive 15, CRAP 30, 60 lines; the "refactoring targets" it prints are advice only), and on any duplicate code block not in the committed baseline `fallow-baseline/dupes.json`. The two clone groups there today pass; a new one fails `pnpm check` (and CI, which runs the same script). Split or share the code instead of adding to the baseline. Only when a PR deliberately accepts a duplicate, run `pnpm check:fallow-baseline` and commit the changed file.
 
-**Tests:** `pnpm test` runs `node --test` on `*.test.ts` files: `shared/utils/`, the portfolio's `map-preview/` and the portfolio's `src/utils/`, the BFF's `src/utils/`, and the pipeline's `src/utils/`, `src/queries/` and `src/stores/` (next to the module they test), with no test framework. `scripts/test-aliases-register.mjs` lets Node find the files that `#…` and `@servenup/…` imports name without their `.ts` ending, load the data JSON and stub Vite's `import.meta.glob`; a module that imports React components (`.tsx`) can't be tested this way. Tests assert behavior with small hand-built objects.
+**Tests:** `pnpm test` runs `node --test` on `*.test.ts` files: `shared/utils/`, the portfolio's `src/utils/`, each plugin part's own tests (such as Maps' `map-preview/`), the BFF's `src/utils/`, and the pipeline's `src/utils/`, `src/queries/` and `src/stores/` (next to the module they test), with no test framework. `scripts/test-aliases-register.mjs` lets Node find the files that `#…` and `@servenup/…` imports name without their `.ts` ending, load the data JSON and stub Vite's `import.meta.glob`; a module that imports React components (`.tsx`) can't be tested this way. Tests assert behavior with small hand-built objects.
 
 ## Conventions
 

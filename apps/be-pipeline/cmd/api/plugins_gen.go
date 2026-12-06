@@ -18,6 +18,7 @@ import (
 	_ "github.com/emilyeserven/servenupphotos/plugins/lightroom-albums/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/likes/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/lucky/be-pipeline"
+	_ "github.com/emilyeserven/servenupphotos/plugins/maps/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/metadata-groups/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/photo-sets/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/post-to-instagram/be-pipeline"

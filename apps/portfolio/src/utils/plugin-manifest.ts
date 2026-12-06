@@ -15,7 +15,7 @@ import type { MetaGroup } from "@servenup/shared/utils/metadata-groups";
  * big tiles. The homepage leaves it out.
  */
 export interface PluginView {
-  /** The plugin's page, under `/<plugin ID>`. */
+  /** The plugin's page, under `/<plugin ID>` or a path it claims. */
   to: keyof FileRoutesByTo;
   label: string;
   /** One sentence on what the page shows. */
@@ -23,6 +23,11 @@ export interface PluginView {
   icon: LucideIcon;
   /** False while the page has nothing to show, such as a bio with no text or photos; the menu then leaves it out. */
   hasContent: boolean;
+  /**
+   * True for a main view, such as the Maps plugin's Map: a big icon tile in the site menu and on
+   * the homepage, before the portfolio's own, rather than a lesser view listed under them.
+   */
+  main?: boolean;
 }
 
 /**

@@ -7,7 +7,11 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "../..");
-const FOLDERS = ["apps/client-pipeline/src", "apps/portfolio/src", "apps/portfolio/map-preview"];
+const FOLDERS = [
+  "apps/client-pipeline/src",
+  "apps/portfolio/src",
+  "plugins/maps/portfolio/map-preview",
+];
 const WORDS = "shared/utils/words.ts";
 
 /** The shapes of a count written by hand. */

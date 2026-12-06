@@ -143,6 +143,17 @@ const LUCKY = {
   requires: [],
 };
 
+/** The Maps plugin, switched on, as GET /api/plugins lists it. */
+const MAPS = {
+  id: "maps",
+  name: "Maps",
+  description:
+    "Adds the portfolio's Map, which plots your photos by where they were taken, and a page for each place.",
+  enabled: true,
+  switchedOn: true,
+  requires: [],
+};
+
 /** The Metadata Groups plugin, switched on, as GET /api/plugins lists it. */
 const METADATA_GROUPS = {
   id: "metadata-groups",
@@ -260,7 +271,7 @@ const TRIPS = {
     "Marks each day's route on the map, names trips on the Timeline with the legs between their days, and writes their Trip pages.",
   enabled: true,
   switchedOn: true,
-  requires: [],
+  requires: ["maps"],
 };
 
 /** The Lightroom Albums plugin, switched on, as GET /api/plugins lists it. */
@@ -299,6 +310,7 @@ export function pluginsFixtures() {
         LIGHTROOM_ALBUMS,
         LIKES,
         LUCKY,
+        MAPS,
         METADATA_GROUPS,
         PHOTO_SETS,
         POST_TO_INSTAGRAM,
@@ -327,6 +339,7 @@ export function pluginsFixtures() {
     "PUT /api/plugins/genres": ({ body }) => switched(GENRES, body),
     "PUT /api/plugins/likes": ({ body }) => switched(LIKES, body),
     "PUT /api/plugins/lucky": ({ body }) => switched(LUCKY, body),
+    "PUT /api/plugins/maps": ({ body }) => switched(MAPS, body),
     "PUT /api/plugins/metadata-groups": ({ body }) => switched(METADATA_GROUPS, body),
     "PUT /api/plugins/photo-sets": ({ body }) => switched(PHOTO_SETS, body),
     "PUT /api/plugins/printing": ({ body }) => switched(PRINTING, body),

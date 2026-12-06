@@ -1,6 +1,7 @@
 import { Link, useMatchRoute } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import type { ReactNode } from "react";
+import { isPageOn } from "#utils/plugin-pages";
 import { parseFilters } from "@servenup/shared/utils/photo-filters";
 import type { Photo } from "@servenup/shared/utils/photos";
 
@@ -9,8 +10,19 @@ const EXACT_ZOOM = 17;
 /** How close it zooms to a photo placed at one of its places, which is only near where it was taken. */
 const APPROXIMATE_ZOOM = 15;
 
+/** Whether the Map is in this build, which it is while the Maps plugin is on. */
+const mapOn = isPageOn("/map");
+
+/**
+ * Where the map should look to show the photo, or null for a photo it can't place, or for every
+ * photo while the Maps plugin is off.
+ */
+export function mapViewOf(photo: Photo) {
+  return mapOn ? viewOf(photo) : null;
+}
+
 /** Where the map should look to show the photo, or null for a photo it can't place. */
-export function mapViewOf({ latitude, longitude, approximatePosition }: Photo) {
+function viewOf({ latitude, longitude, approximatePosition }: Photo) {
   if (latitude === null || longitude === null) return null;
   return {
     lat: Number(latitude.toFixed(5)),
@@ -26,7 +38,8 @@ type MapView = NonNullable<ReturnType<typeof mapViewOf>>;
  * A **View on map** link for the photo viewer's place tooltip, opening the Map zoomed in on where
  * the photo was taken, as `/map?lat=…&lng=…&zoom=…`. On the Map it keeps the filters; from other
  * views it opens the Map with none, as the Map doesn't keep filters set before.
- * Null for a photo the map can't place, so the tooltip isn't shown just for it.
+ * Null for a photo the map can't place, or while the Maps plugin is off, so the tooltip isn't shown
+ * just for it.
  */
 export function viewOnMapLink(photo: Photo): ReactNode {
   const view = mapViewOf(photo);
