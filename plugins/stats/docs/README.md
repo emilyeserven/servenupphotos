@@ -2,7 +2,7 @@
 
 The portfolio's Numbers page (`/stats`, `plugins/stats/portfolio/src/routes/stats/index.tsx`), once called Stats, counts the photos by gear, place and time. It's the [Stats plugin](#the-stats-plugin), so it's in the site menu after the other small views while the plugin is on, and like them the homepage doesn't link to it. [Graph](../../graph/docs/portfolio-graph.md) draws its counts as a graph of your own. The page still lives at `/stats`, and its spotlight zone is still called **Stats Header**.
 
-When an album is picked for the **Stats Header** zone on the pipeline's [Site Spotlight](../../../docs/publish/site-spotlight.md) page, its photos fade in and out across the top of the page, up to 30% of the screen's height, with the title under them (see [Header spotlights](../../../docs/publish/site-spotlight.md#header-spotlights)). There's no Jump to Cover Image button here, since the page lists no photos to jump to.
+When an album is picked for the **Stats Header** zone on the pipeline's [Site Spotlight](../../site-spotlight/docs/README.md) page, its photos fade in and out across the top of the page, up to 30% of the screen's height, with the title under them (see [Header spotlights](../../site-spotlight/docs/README.md#header-spotlights)). There's no Jump to Cover Image button here, since the page lists no photos to jump to.
 
 At the top are six headline numbers: photos, countries, regions, cities, cameras and years. Each but photos is a link that jumps to its card, such as **Cities** to the Cities card, and shows a down arrow on hover. Under them, **Places**, **Gear** and **Time** jump to their sections.
 

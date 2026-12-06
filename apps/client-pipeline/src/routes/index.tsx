@@ -3,7 +3,6 @@ import { UploadQueueCard } from "#components/bulk-upload/upload-queue-card";
 import { BulkUploadCard } from "#components/dashboard/bulk-upload-card";
 import { DraftsCard } from "#components/dashboard/drafts-card";
 import { NeedsAttentionCard } from "#components/dashboard/needs-attention-card";
-import { SiteSpotlightCard } from "#components/dashboard/site-spotlight-card";
 import { Page } from "#components/page";
 import { fixedCrumbs } from "#components/sidebar/route-crumbs";
 import { Slot } from "#components/slot";
@@ -30,7 +29,6 @@ function DashboardPage() {
         </div>
         <div className="flex flex-col gap-6">
           <BulkUploadCard />
-          <SiteSpotlightCard />
         </div>
       </div>
     </Page>

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { SpotlightPreview } from "#components/spotlight-preview";
+import { SpotlightPreview } from "#routes/site-spotlight/-components/SpotlightPreview";
 import { storyPhoto } from "@servenup/shared/utils/story-photos";
 
 const meta = {
