@@ -6,7 +6,6 @@ The portfolio's data lives in `apps/portfolio/src/data` (the **Data folder** in 
 | ----------------- | ---------------------------- | ---------------------------------- |
 | Photos            | `photos/<PHOTONAME>.json`    | `photos/ALLPHOTOS.json`            |
 | Albums            | `albums/<ALBUM_ID>.json`     | `albums/ALLALBUMS.json`            |
-| Tags              | `tags/<TAG_ID>.json`         | `tags/ALLTAGS.json`                |
 | Places            | `places/<PLACE_ID>.json`     | `places/PLACES.json`               |
 | Place areas       | `places/<PLACE_ID>.geo.json` | Not combined: loaded one by one    |
 | Localizations     | `localizations/<ID>.json`    | `localizations/LOCALIZATIONS.json` |

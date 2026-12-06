@@ -10,7 +10,7 @@ The Tags plugin (`plugins/tags/`) holds the pipeline's Tags pages, [Small Tags](
   - `/tags/small-tags`: [Small Tags](small-tags.md).
   - `/tags/tools/<name>`: [Bulk tagging](bulk-tagging.md), [Tag library](tag-library.md), [Tag pruning](tag-pruning.md) and [Tag descriptions](tag-descriptions.md), listed in `utils/tag-tools.ts`.
 - **`portfolio`** (`@servenup/tags-portfolio`): the portfolio's `/tags` page, listed in the site menu with the other plugins' pages.
-- **`be-pipeline`**: only registers the plugin, for its switch. The tag files (`tags/`, `ALLTAGS.json`) and the tag routes (`/api/organize/tags/…`, `/api/data/bulk-tags/…`, `/api/data/tag-library/…`, `/api/data/prune-tags/…`) are still the host's.
+- **`be-pipeline`**: registers the plugin and its data kind, the tag files (`tags/<id>.json`, combined into `ALLTAGS.json`), which list their photos (`ListsPhotos`, [plugin architecture](../../../docs/plugin-architecture.md)). The tag routes (`/api/organize/tags/…`, `/api/data/bulk-tags/…`, `/api/data/tag-library/…`, `/api/data/prune-tags/…`) are still the host's until they move into the plugin.
 
 The old addresses still open the pages: `/small-tags`, `/tag-tools/<name>`, `/tag-data/<name>` and `/update-data/<name>` redirect to the plugin's.
 
@@ -26,7 +26,7 @@ The photo files were rewritten once by `node scripts/migrations/groups-list-phot
 
 ## With the plugin off
 
-The sidebar has no **Tags** entry, the plugin's pages say **Page not found**, and the portfolio's build leaves out its Tags page and menu link. The tags themselves are untouched: the tag files keep their photos, the Photo page's and the Gallery's **Tags** fields still show and save them, and the portfolio's filters still filter by them, until the tag files and the tag routes move into the plugin in a later change.
+The sidebar has no **Tags** entry, the plugin's pages say **Page not found**, and the portfolio's build leaves out its Tags page and menu link. The tags themselves are untouched: the tag files keep their photos, the Photo page's and the Gallery's **Tags** fields still show and save them, the portfolio's filters still filter by them, and Commit still combines the tag files, until the tag routes move into the plugin in a later change.
 
 ## Hermes
 

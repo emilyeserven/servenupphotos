@@ -37,7 +37,6 @@ type combinedKind struct {
 var dataKinds = []combinedKind{
 	{name: "photos", folder: PhotosFolder, allFile: AllPhotosFile},
 	{name: "albums", folder: Albums.Folder, allFile: Albums.AllFile},
-	{name: "tags", folder: Tags.Folder, allFile: Tags.AllFile},
 	{name: "places", folder: Places.Folder, allFile: Places.AllFile},
 	{name: "localizations", folder: Localizations.Folder, allFile: Localizations.AllFile},
 	{name: "lenses", folder: Lenses.Folder, allFile: Lenses.AllFile},

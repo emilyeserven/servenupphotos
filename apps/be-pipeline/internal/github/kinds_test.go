@@ -132,6 +132,11 @@ func init() {
 		},
 		OriginalImage: testOriginalOf,
 	}}})
+	// A stand-in for the Tags plugin's kind, whose files list their
+	// photos, so the tag tests here run as they did before it moved.
+	plugin.Register(plugin.Plugin{ID: "tags", DataKinds: []plugin.DataKind{{
+		Key: "tags", Name: "tag", Folder: "tags", AllFile: "ALLTAGS.json", ListsPhotos: true,
+	}}})
 	plugin.Register(plugin.Plugin{
 		ID: "trips",
 		DataKinds: []plugin.DataKind{
