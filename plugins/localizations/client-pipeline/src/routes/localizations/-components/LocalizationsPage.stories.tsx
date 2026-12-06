@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { LocalizationsPage } from "#routes/places/localizations/-components/LocalizationsPage";
+import { LocalizationsPage } from "#routes/localizations/-components/LocalizationsPage";
 
 const meta = { component: LocalizationsPage } satisfies Meta<typeof LocalizationsPage>;
 

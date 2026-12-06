@@ -13,5 +13,5 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Places in the sidebar, with Location Names, Bulk Places and Localizations in its submenu. */
+/** Places in the sidebar, with Location Names and Bulk Places in its submenu. */
 export const Default: Story = {};

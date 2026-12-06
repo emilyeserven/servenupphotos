@@ -1,8 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { LocalizationsPage } from "#routes/places/localizations/-components/LocalizationsPage";
-import { placesPageCrumbs } from "#utils/places-crumbs";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+/** The Localizations page's address while it was part of Places opens the Localizations plugin's page. */
 export const Route = createFileRoute("/places/localizations/")({
-  component: LocalizationsPage,
-  staticData: { crumbs: placesPageCrumbs("Localizations") },
+  beforeLoad: () => {
+    throw redirect({ to: "/localizations", replace: true });
+  },
 });

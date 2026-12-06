@@ -1,5 +1,5 @@
-import { FIELDS, savedFields } from "#components/localization-row";
-import type { LocalizationRow } from "#utils/place-seeds";
+import { FIELDS, savedFields } from "@servenup/client-pipeline/src/components/localization-row";
+import type { LocalizationRow } from "@servenup/client-pipeline/src/utils/place-seeds";
 import { localizationId, type Place } from "@servenup/shared/utils/place-entries";
 
 /** Whether a row still needs its romanization or local script: the two every name has. */
