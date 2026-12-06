@@ -17,10 +17,42 @@ type AlbumField struct {
 	Value json.RawMessage
 }
 
-// Albums changes the fields of the host's album files that a plugin's pages
-// fill (its Plugin.AlbumFields). The album files themselves are read with
-// Data.List("albums").
+// NewAlbum is an album to make.
+type NewAlbum struct {
+	// ID is its file name and what photos list it by.
+	ID          string `json:"id"`
+	Name        string `json:"name"`
+	Description string `json:"description"`
+	// Parent is the ID of the album it goes inside; empty for none.
+	Parent string `json:"parent,omitempty"`
+	// Hidden makes it hidden on the portfolio from the start.
+	Hidden bool `json:"hidden,omitempty"`
+}
+
+// AlbumPhoto is the albums to put one photo file in, by ID.
+type AlbumPhoto struct {
+	Path   string   `json:"path"`
+	Albums []string `json:"albums"`
+}
+
+// AlbumsSave is new albums to make and the albums to put each photo in, as
+// a review of Album Suggestions leaves them.
+type AlbumsSave struct {
+	NewAlbums []NewAlbum   `json:"newAlbums"`
+	Photos    []AlbumPhoto `json:"photos"`
+}
+
+// Albums changes the host's album files for a plugin: the fields its pages
+// fill (its Plugin.AlbumFields), and which photos are in which albums. The
+// album files themselves are read with Data.List("albums").
 type Albums interface {
+	// AddPhotos makes save's new albums and puts each photo in its albums,
+	// all as one change waiting for Commit, or none of it: a *Failure says
+	// why, such as an album that can't be made or a photo that can't be
+	// read. The result is what the host's album saves answer, with how many
+	// albums were made as "newAlbums" and how many photo files changed as
+	// "photos", for WriteResult.
+	AddPhotos(ctx context.Context, save AlbumsSave) (any, error)
 	// SetFields makes each of fields in its album's file, in order, as
 	// changes waiting for Commit, leaving alone the files that already have
 	// them. The result is what the host's album saves answer (the files that

@@ -17,21 +17,6 @@ func TestPreviewAltTextOutsideThePick(t *testing.T) {
 	}
 }
 
-func TestPreviewAlbumSuggestionsOutsideThePick(t *testing.T) {
-	_, c := bulkTagRepo(t, map[string]string{"a.json": `{}`, "b.json": `{}`})
-	answer := `{"albums":[{"album":"Kyoto Nights","photos":["a","b","zzz"]}]}`
-	got, err := c.PreviewAlbumSuggestions(t.Context(), baseURLSettings, []string{photosDir + "a.json"}, answer)
-	if err != nil {
-		t.Fatalf("PreviewAlbumSuggestions() error = %v", err)
-	}
-	if len(got.Albums) != 1 || !slices.Equal(got.Albums[0].Photos, []string{photosDir + "a.json", photosDir + "b.json"}) {
-		t.Errorf("Albums = %+v, want a and b in Kyoto Nights", got.Albums)
-	}
-	if !slices.Equal(got.Unknown, []string{"zzz"}) || len(got.Others) != 1 {
-		t.Errorf("Unknown = %v, Others = %+v, want zzz unknown and b found", got.Unknown, got.Others)
-	}
-}
-
 func TestFindPhotosByName(t *testing.T) {
 	_, c := bulkTagRepo(t, map[string]string{"a.json": `{"city":"Kyoto"}`, "b.json": `{}`})
 	got, err := c.FindPhotosByName(t.Context(), baseURLSettings, []string{"b", "a", "b", "", "zzz"})

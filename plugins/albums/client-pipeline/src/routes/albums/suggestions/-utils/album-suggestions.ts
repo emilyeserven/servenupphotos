@@ -1,8 +1,5 @@
-import type {
-  AlbumSuggestion,
-  AlbumSuggestions,
-  AlbumSuggestionsPreview,
-} from "@servenup/client-pipeline/src/queries/album-suggestions";
+import type { AlbumSuggestion, AlbumSuggestionsPreview } from "#queries/album-suggestions";
+import type { AlbumSuggestions } from "@servenup/client-pipeline/src/queries/album-suggestions";
 import { type BulkTagChoices, photoTagKey } from "@servenup/client-pipeline/src/utils/bulk-tags";
 
 /**
