@@ -1,6 +1,6 @@
 # Portfolio Grid
 
-The portfolio's Grid (`/grid`, `routes/grid.tsx`) shows every photo with resized versions in R2, newest first, in one of three views picked at the top right (`?view=`): **Square** tiles (the default), **Natural** tiles, or a **Table**. Its **Show filters** panel has the filters in [Portfolio Filters](portfolio-filters.md), including the camera filters, and a **Visuals** button for colors and orientation (see [Portfolio Color](portfolio-color.md#on-the-grid-page)); they apply to every view. Clicking a photo opens the [photo viewer](photo-viewer.md).
+The portfolio's Grid (`/grid`, `routes/grid.tsx`) shows every photo with resized versions in R2, newest first, in one of three views picked at the top right (`?view=`): **Square** tiles (the default), **Natural** tiles, or a **Table**. Any of them can be switched off for the whole site (see [Switching views off](#switching-views-off)). Its **Show filters** panel has the filters in [Portfolio Filters](portfolio-filters.md), including the camera filters, and a **Visuals** button for colors and orientation (see [Portfolio Color](portfolio-color.md#on-the-grid-page)); they apply to every view. Clicking a photo opens the [photo viewer](photo-viewer.md).
 
 When an album is picked for the **Grid Header** zone on the pipeline's [Site Spotlight](publish/site-spotlight.md) page, its photos fade in and out across the top of the page, up to 30% of the screen's height, fading into the background, with the title and filters under them (see [Header spotlights](publish/site-spotlight.md#header-spotlights)).
 
@@ -47,6 +47,12 @@ While sorting by Distance, **Display Options** also has **Group by distance** (`
 **Show distance** (`&distances=true`), next to it, puts each photo's distance from the spot over its tile's bottom left corner: meters under 1 km ("350 m"), one decimal under 10 km ("4.2 km"), and whole km after that ("1,234 km"). Photos the map can't place have none. It's off by default too.
 
 > **Frontend analogy:** like `photos.toSorted((a, b) => dist(here, a) - dist(here, b))`, where `dist` is the haversine formula, the distance between two latitude/longitude pairs on a sphere rather than a flat map.
+
+## Switching views off
+
+`GRID_VIEWS_ON` in `apps/portfolio/src/utils/grid-view-switches.ts` says which views the site offers, each `true` (the default) or `false`. A view set to `false` has no button at the top right after the next deploy, and a link or remembered setting that asks for it (`?view=table`) opens the first view still on instead. The first view on is the default and is left out of the URL, so with Square off, Natural is what `/grid` opens and `?view=natural` links still work. With only one view on, the view buttons are hidden. With every view off, the Grid still shows Square tiles with no buttons, since it needs some way to show its photos (`switchedOnViews` in `utils/grid-views.ts`). It's a setting in the portfolio's code rather than in the pipeline, as it rarely changes. The Lucky page's own Square and Natural buttons aren't affected.
+
+> **Frontend analogy:** it's a build-time feature flag object, like `const FLAGS = { natural: false }` read when the page's buttons are listed, so changing it means a new deploy rather than a settings request.
 
 ## Square
 
