@@ -14,6 +14,7 @@ Accounts:
 
 - **A GitHub account**, with your own copy of this repository. The portfolio is published with GitHub Pages and the photo data is committed to the repository. Pages from a private repository needs a paid GitHub plan ([GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages)), so a free account needs the repository public.
 - **A Cloudflare account** with R2 turned on, which keeps the photo files themselves. R2 has a free tier and no egress (download bandwidth) fees ([R2 pricing](https://developers.cloudflare.com/r2/pricing/)).
+- **A domain on Cloudflare for the images** (greatly recommended), such as `cdn.example.com`, so photos load from a cached CDN address instead of the rate-limited `r2.dev` one ([why](#6-connect-cloudflare-r2)).
 
 On the computer that runs the pipeline:
 
@@ -149,18 +150,23 @@ Open <http://localhost:8080>. The first build takes a few minutes. For a Raspber
 In the [Cloudflare dashboard](https://dash.cloudflare.com/?to=/:account/r2/overview):
 
 1. Create an R2 bucket for the photos.
-2. Make it public: connect a custom domain to it (such as `cdn.example.com`), or turn on its `r2.dev` address, which Cloudflare limits and suggests only for testing ([Public buckets](https://developers.cloudflare.com/r2/buckets/public-buckets/)).
+2. Make it public by connecting a custom domain to it, such as `cdn.example.com`, in the bucket's settings. The domain has to be on Cloudflare ([Public buckets](https://developers.cloudflare.com/r2/buckets/public-buckets/)).
+
+   > **A custom CDN domain is greatly recommended.** The bucket's `r2.dev` address is meant for testing: Cloudflare rate-limits it (requests over its limit get `429` errors, and a page like the Grid loads many images at once) and doesn't cache it, while a custom domain gets Cloudflare's cache and features such as WAF rules ([R2 limits](https://developers.cloudflare.com/r2/platform/limits/)). It also matters later: every photo's JSON stores its image URLs in full, so moving from `r2.dev` to a domain afterwards means rewriting them all with **Update Data › Image base URL** ([Photo file changes](docs/update-data/photo-files.md)). Start with the domain and that's never needed.
+   >
+   > **Frontend analogy:** `r2.dev` is like a Vercel preview URL: fine for checking a build, but not the address you hand out. The custom domain is your production domain, with the CDN in front of it.
+
 3. Under **Manage API tokens**, create a token with **Object Read & Write** for that bucket only ([R2 API tokens](https://developers.cloudflare.com/r2/api/tokens/)). Cloudflare shows its secret access key only once.
 
 In the pipeline, open **Settings › Connections** and fill in the **Cloudflare R2** card:
 
-| Field | Where it comes from |
-| --- | --- |
-| Account ID | Your Cloudflare account ID, shown on the R2 overview page |
-| Access key ID | From the token you created |
+| Field             | Where it comes from                                                        |
+| ----------------- | -------------------------------------------------------------------------- |
+| Account ID        | Your Cloudflare account ID, shown on the R2 overview page                  |
+| Access key ID     | From the token you created                                                 |
 | Secret access key | From the token you created (write-only: the pipeline never shows it again) |
-| Bucket | The bucket's name |
-| Public URL | The bucket's custom domain or `r2.dev` address, such as `https://cdn.example.com` |
+| Bucket            | The bucket's name                                                          |
+| Public URL        | The bucket's custom domain, such as `https://cdn.example.com`              |
 
 ### 7. Connect GitHub
 
