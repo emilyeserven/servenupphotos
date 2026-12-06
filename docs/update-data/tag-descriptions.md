@@ -19,7 +19,7 @@ Paste the answer and **Review the descriptions**. It's read in the page, from th
 
 ## Rewrite and Judge
 
-**Describe new**, **Rewrite** and **Judge** above the batch (`components/tag-descriptions/description-mode.tsx`) pick what the page does. Describe new is the flow above. Rewrite and Judge take their batch from the tags that _have_ a description instead (`describedTags`), by ID, with the same batch size and skip buttons, and the prompt shows each tag's description now ("Now described as …"). Each mode keeps its own skips; switching modes starts over.
+**Describe new**, **Rewrite** and **Judge** above the batch (`DescriptionMode.tsx`) pick what the page does. Describe new is the flow above. Rewrite and Judge take their batch from the tags that _have_ a description instead (`describedTags`), by ID, with the same batch size and skip buttons, and the prompt shows each tag's description now ("Now described as …"). Each mode keeps its own skips; switching modes starts over.
 
 - **Rewrite** copies the description prompt asking for a new description to replace each one, keeping what's right in it. The answer has the same JSON, and in the review every new description starts ticked, so saving overwrites the old ones (each row still shows "Has … already").
 - **Judge** copies the judging prompt (`utils/tag-description-judge.ts`), which gives the same rules for a good description and asks, for each tag, whether its description is good, and for one that isn't, why and 1 to 3 new descriptions, best first:

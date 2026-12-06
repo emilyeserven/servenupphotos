@@ -70,6 +70,7 @@
     "@servenup/related-photos-portfolio": "workspace:*",
     "@servenup/shared": "workspace:*",
     "@servenup/stats-portfolio": "workspace:*",
+    "@servenup/tags-portfolio": "workspace:*",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-table": "catalog:",

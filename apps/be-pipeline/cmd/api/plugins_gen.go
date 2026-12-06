@@ -24,4 +24,5 @@ import (
 	_ "github.com/emilyeserven/servenupphotos/plugins/raw-vs-edited/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/related-photos/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/stats/be-pipeline"
+	_ "github.com/emilyeserven/servenupphotos/plugins/tags/be-pipeline"
 )
