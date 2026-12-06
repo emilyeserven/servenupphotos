@@ -36,20 +36,22 @@ func (c *Client) PhotoScan(ctx context.Context, gh settings.GitHub) (plugin.Phot
 	return out, nil
 }
 
-// PickGroupPhotos picks photos in none of kind's groups, as Bulk tagging
+// PickGroupPhotos picks photos with nothing from folder, as Bulk tagging
 // picks them (plugin.PhotoGroups' Pick): the first by path and the ones most
 // like it (sharing its places, city or country, genres and date), or with
-// opts.Any the first ones by path, leaving out opts.Skip's paths. For albums,
-// which each photo file lists itself, it picks photos in no album, and a
-// shared tag counts most (relateForAlbum). It changes nothing.
-func (c *Client) PickGroupPhotos(ctx context.Context, gh settings.GitHub, kind Kind, opts plugin.PickOptions) (plugin.Pick, error) {
+// opts.Any the first ones by path, leaving out opts.Skip's paths. folder is a
+// kind whose files list their photos, for photos none of them lists;
+// "albums", for photos in no album, where a shared tag counts most
+// (relateForAlbum); or "places", for photos without places. It changes
+// nothing, and fails for any other folder.
+func (c *Client) PickGroupPhotos(ctx context.Context, gh settings.GitHub, folder string, opts plugin.PickOptions) (plugin.Pick, error) {
+	in, score, ok := pickRule(folder)
+	if !ok {
+		return plugin.Pick{}, publishErr(http.StatusInternalServerError, "Photos can't be picked by %q.", folder)
+	}
 	scan, perr := c.scanPhotos(ctx, gh)
 	if perr != nil {
 		return plugin.Pick{}, perr
-	}
-	in, score := func(p bulkPhoto) bool { return len(p.file.listed[kind.Folder]) == 0 }, relate
-	if kind.Folder == Albums.Folder {
-		in, score = func(p bulkPhoto) bool { return len(p.albums) == 0 }, relateForAlbum
 	}
 	photos, without := photosWhere(scan, opts.Skip, in)
 	pick := plugin.Pick{Branch: scan.branch, PullRequest: scanPullRequest(scan), PhotoFiles: len(scan.files), Without: without, Photos: []plugin.PickedPhoto{}}
@@ -66,6 +68,21 @@ func (c *Client) PickGroupPhotos(ctx context.Context, gh settings.GitHub, kind K
 		pick.Photos = pickRelated(photos, count, score)
 	}
 	return pick, nil
+}
+
+// pickRule is which photos a pick by folder picks from, the ones with
+// nothing from it, and how alike it counts two of them; false when photos
+// can't be picked by folder.
+func pickRule(folder string) (in func(bulkPhoto) bool, score func(seed, other bulkPhoto) relation, ok bool) {
+	switch kind, known := KindByFolder(folder); {
+	case folder == Albums.Folder:
+		return func(p bulkPhoto) bool { return len(p.albums) == 0 }, relateForAlbum, true
+	case folder == Places.Folder:
+		return func(p bulkPhoto) bool { return len(p.places) == 0 }, relate, true
+	case known && kind.ListsPhotos:
+		return func(p bulkPhoto) bool { return len(p.file.listed[folder]) == 0 }, relate, true
+	}
+	return nil, nil, false
 }
 
 // SaveGroupChanges makes save's changes to kind's files and the photo files,

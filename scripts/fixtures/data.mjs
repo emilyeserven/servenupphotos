@@ -8,7 +8,6 @@ import {
   genrePick,
   genreSuggestionsPreview,
   imageNamesPreview,
-  photosByName,
   pruneTagsPreview,
   r2ExifPhotos,
   scannedPhotos,
@@ -16,16 +15,7 @@ import {
   tagLibraryPreview,
 } from "./data-helpers.mjs";
 // Sample answers for the routes in routes_data.go.
-import {
-  CDN,
-  FOLDER,
-  PULL_REQUEST,
-  REPO,
-  added,
-  headPhotos,
-  headPlaces,
-  pendingSave,
-} from "./shared.mjs";
+import { CDN, FOLDER, PULL_REQUEST, REPO, added, headPhotos, pendingSave } from "./shared.mjs";
 
 /** The sample answers for the data routes, keyed "METHOD /api/path". */
 export function dataFixtures() {
@@ -57,37 +47,12 @@ export function dataFixtures() {
       ],
     },
     "POST /api/data/camera-overrides": () => ({ ...pendingSave(), files: 1, fields: 4 }),
-    "POST /api/data/location-names/preview": {
-      repo: REPO,
-      folder: `${FOLDER}/photos`,
-      branch: PULL_REQUEST.branch,
-      pullRequest: { number: PULL_REQUEST.number, url: PULL_REQUEST.url },
-      photoFiles: headPhotos.length,
-      placeFiles: headPlaces.length,
-      otherNames: 1,
-      unreadable: [],
-      files: headPhotos
-        .filter(({ data }) => data.country === "United States")
-        .map(({ path }) => ({
-          path,
-          fileUrl: "",
-          kind: "photo",
-          changes: [{ field: "country", from: "United States", to: "United States of America" }],
-        })),
-    },
-    "POST /api/data/location-names": () => ({ ...pendingSave(), files: 9, fields: 9 }),
     "POST /api/data/image-names/preview": () => imageNamesPreview(),
     "POST /api/data/image-names": () => ({ ...pendingSave(), files: 6, fields: 66 }),
     "POST /api/tags/bulk/untagged": () => ({ ...bulkTagPick(), photos: [] }),
     "POST /api/tags/bulk/pick": ({ body }) => bulkTagPickFor(body),
     "POST /api/tags/bulk/preview": () => bulkTagsPreview(),
     "POST /api/tags/bulk": () => ({ ...pendingSave(), newTags: 2, photos: 5 }),
-    "POST /api/data/bulk-places/pick": ({ body }) => {
-      const { untagged, ...pick } = bulkTagPick(body?.count);
-      return { ...pick, unplaced: untagged, noPlaceFound: body?.noPlaceFound?.length ?? 0 };
-    },
-    "POST /api/data/photos-by-name": ({ body }) => photosByName(body?.names ?? []),
-    "POST /api/data/bulk-places": () => ({ ...pendingSave(), newPlaces: 1, photos: 4 }),
     "POST /api/tags/prune/preview": () => pruneTagsPreview(),
     "POST /api/tags/prune": () => ({
       ...pendingSave(),

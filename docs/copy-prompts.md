@@ -41,7 +41,7 @@ An answer copied out of a chat app often has curly double quotes (“ ”) aroun
 
 An answer doesn't have to be about the photos the page picked. On Bulk Tagging, Bulk Places, album and genre suggestions, alt text, Autogroup and the pixelation check, a photo the answer names that wasn't picked (or isn't in the prompt) is looked up by its JSON file's name (with `matchName`) among every photo and reviewed after the picked ones, so an answer copied for an earlier batch still applies to the photos it names. A picked photo the answer doesn't name is left as it is, and a name that isn't any photo's is listed as skipped rather than failing the whole answer.
 
-The backend previews use `answeredPhotos` (`github/answered.go`), which add the photos they find to the preview's `photos` and return them in `others` for the review's titles and images (`withOthers` in `utils/answered-photos.ts`). Bulk Places reads its answer in the page, so it asks `POST /api/data/photos-by-name` for the photos it didn't pick; Autogroup and the pixelation check already have every photo in the page.
+The backend previews use `answeredPhotos` (`github/answered.go`), which add the photos they find to the preview's `photos` and return them in `others` for the review's titles and images (`withOthers` in `utils/answered-photos.ts`). Bulk Places reads its answer in the page, so it asks the Places plugin's `POST /api/places/photos-by-name` for the photos it didn't pick; Autogroup and the pixelation check already have every photo in the page.
 
 > **Frontend analogy:** it's like a form that accepts a pasted JSON patch keyed by ID: instead of rejecting the patch when it mentions rows that aren't on the current page, it fetches those rows and shows them in the diff too.
 

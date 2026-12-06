@@ -123,6 +123,10 @@ type Services struct {
 	// Albums sets the plugin's AlbumFields in the host's album files, as
 	// changes waiting for Commit.
 	Albums Albums
+	// Places makes places, gives photos their places and writes location
+	// names in the host's place and photo files, as changes waiting for
+	// Commit.
+	Places Places
 	// PhotoGroups reads the photo files and saves the plugin's groups that
 	// list their photos, such as tags.
 	PhotoGroups PhotoGroups

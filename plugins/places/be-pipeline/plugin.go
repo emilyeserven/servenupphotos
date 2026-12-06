@@ -1,10 +1,13 @@
 // Package places registers the Places plugin: the pipeline's Places, Location Names and Bulk
 // Places pages (plugins/places/docs/README.md), and each photo's places, one file per photo in
-// places-photos/<photo id>.json, combined into PLACESPHOTOS.json. Its routes and the place files
-// are still the host's for now. Maps, which plots the photos by their places, requires it.
+// places-photos/<photo id>.json, combined into PLACESPHOTOS.json. Bulk Places' and Location Names'
+// routes are its own (tools.go); the place files and the routes the Places pages and the Photo page
+// save them with are still the host's. Maps, which plots the photos by their places, requires it.
 package places
 
 import (
+	"time"
+
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
@@ -29,5 +32,11 @@ func init() {
 		DataKinds:   []plugin.DataKind{PhotosKind},
 		// The place files are the host's, but its pages fill them.
 		DataFolders: []string{"places"},
+		Routes:      addRoutes,
+		// Bulk Places and Location Names read every photo file, so the BFF
+		// waits as long as they may take.
+		Timeouts: map[string]time.Duration{
+			"/places/bulk-places": toolTimeout, "/places/photos-by-name": toolTimeout, "/places/location-names": toolTimeout,
+		},
 	})
 }

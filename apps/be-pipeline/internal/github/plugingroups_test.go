@@ -48,7 +48,7 @@ func TestPickGroupPhotos(t *testing.T) {
 	})
 	pick := func(opts plugin.PickOptions) (plugin.Pick, []string) {
 		t.Helper()
-		got, err := c.PickGroupPhotos(t.Context(), baseURLSettings, Tags, opts)
+		got, err := c.PickGroupPhotos(t.Context(), baseURLSettings, Tags.Folder, opts)
 		if err != nil {
 			t.Fatalf("PickGroupPhotos(%+v) error = %v", opts, err)
 		}

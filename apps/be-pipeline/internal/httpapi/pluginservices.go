@@ -162,6 +162,46 @@ func (p pluginAlbums) SetFields(ctx context.Context, fields []plugin.AlbumField)
 	return result, pluginFailure(err)
 }
 
+// pluginPlaces changes the place files and the photos' places for a plugin,
+// with the GitHub settings from Settings.
+type pluginPlaces struct {
+	store *settings.Store
+	gh    *github.Client
+}
+
+// GivePhotos makes save's new places and gives each photo its places, in one
+// step (github.ApplyBulkPlaces). save is JSON as the Bulk Places page sends
+// it.
+func (p pluginPlaces) GivePhotos(ctx context.Context, save json.RawMessage) (any, error) {
+	var bulk github.BulkPlaces
+	if err := json.Unmarshal(save, &bulk); err != nil {
+		const failed = "The places to save aren't valid JSON."
+		return nil, &plugin.Failure{Status: http.StatusBadRequest, Message: failed, Body: errorBody(failed)}
+	}
+	cfg, err := p.store.GitHub()
+	if err != nil {
+		return nil, pluginFailure(settingsFailed(err))
+	}
+	result, err := p.gh.ApplyBulkPlaces(ctx, cfg, bulk)
+	return result, pluginFailure(err)
+}
+
+// LocationNames lists the countries, states and cities in the photo and
+// place files that are another name of one (github.PreviewLocationNames), or
+// with apply writes each as the name that wins (github.ApplyLocationNames).
+func (p pluginPlaces) LocationNames(ctx context.Context, apply bool) (any, error) {
+	cfg, err := p.store.GitHub()
+	if err != nil {
+		return nil, pluginFailure(settingsFailed(err))
+	}
+	if apply {
+		result, err := p.gh.ApplyLocationNames(ctx, cfg)
+		return result, pluginFailure(err)
+	}
+	preview, err := p.gh.PreviewLocationNames(ctx, cfg)
+	return preview, pluginFailure(err)
+}
+
 // pluginGroups reads the photo files and saves one plugin's groups that list
 // their photos (its DataKinds with ListsPhotos), with the GitHub settings
 // from Settings.
@@ -182,18 +222,14 @@ func (p pluginGroups) Scan(ctx context.Context) (plugin.PhotoScan, error) {
 	return scan, pluginFailure(err)
 }
 
-// Pick picks photos in none of the groups kept in folder: any kind whose
-// files list their photos, or the albums (github.PickGroupPhotos).
+// Pick picks photos with nothing from folder: a kind whose files list their
+// photos, the albums or the places (github.PickGroupPhotos).
 func (p pluginGroups) Pick(ctx context.Context, folder string, opts plugin.PickOptions) (plugin.Pick, error) {
-	kind, ok := github.KindByFolder(folder)
-	if !ok || (!kind.ListsPhotos && kind.Folder != github.Albums.Folder) {
-		return plugin.Pick{}, groupsFailure("Couldn't pick the photos.")
-	}
 	cfg, err := p.store.GitHub()
 	if err != nil {
 		return plugin.Pick{}, pluginFailure(settingsFailed(err))
 	}
-	pick, err := p.gh.PickGroupPhotos(ctx, cfg, kind, opts)
+	pick, err := p.gh.PickGroupPhotos(ctx, cfg, folder, opts)
 	return pick, pluginFailure(err)
 }
 
