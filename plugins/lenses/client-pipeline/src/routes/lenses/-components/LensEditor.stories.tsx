@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { LensEditor } from "#components/custom-lenses/editor";
+import { LensEditor } from "#routes/lenses/-components/LensEditor";
 
 const meta = {
   component: LensEditor,

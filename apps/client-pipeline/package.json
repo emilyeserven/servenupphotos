@@ -95,6 +95,7 @@
     "@servenup/graph-client-pipeline": "workspace:*",
     "@servenup/hermes-client-pipeline": "workspace:*",
     "@servenup/instagram-client-pipeline": "workspace:*",
+    "@servenup/lenses-client-pipeline": "workspace:*",
     "@servenup/lightroom-albums-client-pipeline": "workspace:*",
     "@servenup/likes-client-pipeline": "workspace:*",
     "@servenup/localizations-client-pipeline": "workspace:*",

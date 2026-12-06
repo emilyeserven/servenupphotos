@@ -1,24 +1,30 @@
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { LensEditor } from "#components/custom-lenses/editor";
-import { GitHubGate } from "#components/organize-page";
-import { Page } from "#components/page";
-import { QueryResult } from "#components/query-result";
-import { Button } from "#components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
-import { type CustomLens, customLenses } from "#queries/lenses";
-import type { CombinedData } from "#queries/photos";
-import { useCombinedData } from "#stores/combined-data";
-import { chosenLens } from "#utils/custom-lens";
-import type { CombinedPhoto } from "#utils/group-photos";
-import { shownPhotos } from "#utils/place-seeds";
-import { cn } from "#utils/utils";
+import { LensEditor } from "#routes/lenses/-components/LensEditor";
+import { GitHubGate } from "@servenup/client-pipeline/src/components/organize-page";
+import { Page } from "@servenup/client-pipeline/src/components/page";
+import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import { type CustomLens, customLenses } from "@servenup/client-pipeline/src/queries/lenses";
+import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
+import { useCombinedData } from "@servenup/client-pipeline/src/stores/combined-data";
+import { chosenLens } from "@servenup/client-pipeline/src/utils/custom-lens";
+import type { CombinedPhoto } from "@servenup/client-pipeline/src/utils/group-photos";
+import { shownPhotos } from "@servenup/client-pipeline/src/utils/place-seeds";
+import { cn } from "@servenup/client-pipeline/src/utils/utils";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 /**
  * The Custom Lenses page: lenses the EXIF doesn't name well, such as manual ones, to pick on the
- * Photo page, listed on the left and the chosen one, or a new one, edited on the right. Gear in the
- * sidebar opens it.
+ * Photo page, listed on the left and the chosen one, or a new one, edited on the right. Custom
+ * Lenses in the sidebar's Configuration section opens it.
  */
 export function CustomLensesPage() {
   return (
