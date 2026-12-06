@@ -14,11 +14,15 @@ const LISTED_KINDS = ["albums", "tags", "genres"] as const;
 
 /**
  * The keys a photo's value of is kept in a file of its own, named by the photo's ID, rather than in
- * the photo file, by the kind that keeps them: a photo's places are its `places-photos/<id>.json`
- * (`plugins/places/docs/a-photos-places.md`). `withListedGroups` adds them to every photo in the
- * lists, and the backend to the photo files it answers with.
+ * the photo file, by the kind that keeps them, with what a photo without a file has: a photo's
+ * places are its `places-photos/<id>.json` (`plugins/places/docs/a-photos-places.md`), and its
+ * custom lens its `lenses-photos/<id>.json` (`plugins/lenses/docs/README.md`). `withListedGroups`
+ * adds them to every photo in the lists, and the backend to the photo files it answers with.
  */
-const PHOTO_KEYS = [{ key: "places", kind: "placesphotos" }] as const;
+const PHOTO_KEYS = [
+  { key: "customLens", kind: "lensesphotos", empty: null },
+  { key: "places", kind: "placesphotos", empty: [] },
+] as const;
 
 /** The keys `withoutListedGroups` takes back out of a photo file. */
 const ADDED_KEYS: readonly string[] = [...LISTED_KINDS, ...PHOTO_KEYS.map(({ key }) => key)];
@@ -41,8 +45,13 @@ function withMembers<T extends CombinedFiles>(files: T): T {
     photos.data,
   );
   const data = PHOTO_KEYS.reduce(
-    (entries, { key, kind }) =>
-      withPhotoKey(entries as { id?: number }[], (files[kind]?.data ?? []) as PhotoKeyEntry[], key),
+    (entries, { key, kind, empty }) =>
+      withPhotoKey(
+        entries as { id?: number }[],
+        (files[kind]?.data ?? []) as PhotoKeyEntry[],
+        key,
+        empty,
+      ),
     grouped,
   );
   return { ...files, photos: { ...photos, data } };

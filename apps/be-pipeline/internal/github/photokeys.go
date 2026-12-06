@@ -21,9 +21,20 @@ import (
 // keyed by the record's ID, with a selector that joins it back, so components
 // still read photo.places.
 
-// photoKeyKind is a plugin's kind whose files hold one photo's value of key.
+// photoKeyKind is a plugin's kind whose files hold one photo's value of key:
+// a list, or one value when one is set (plugin.DataKind.PhotoValue).
 type photoKeyKind struct {
 	key, folder, allFile string
+	one                  bool
+}
+
+// empty is what a photo with no file of k has under k's key: null for a kind
+// of one value, or else an empty list.
+func (k photoKeyKind) empty() json.RawMessage {
+	if k.one {
+		return json.RawMessage("null")
+	}
+	return json.RawMessage("[]")
 }
 
 // photoKeyKinds are the plugins' kinds with a photo key, in plugin order,
@@ -34,7 +45,7 @@ func photoKeyKinds() []photoKeyKind {
 	for _, p := range plugin.All() {
 		for _, k := range p.DataKinds {
 			if k.PhotoKey != "" {
-				out = append(out, photoKeyKind{key: k.PhotoKey, folder: k.Folder, allFile: k.AllFile})
+				out = append(out, photoKeyKind{key: k.PhotoKey, folder: k.Folder, allFile: k.AllFile, one: k.PhotoValue})
 			}
 		}
 	}
@@ -58,7 +69,7 @@ func (w *workspace) photoKeyValues() map[string]map[int]json.RawMessage {
 			if !ok || w.readErr(p) != "" {
 				continue
 			}
-			if id, value, ok := photoKeyValue(content, k.key); ok {
+			if id, value, ok := photoKeyValue(content, k); ok {
 				byPhoto[id] = value
 			}
 		}
@@ -67,20 +78,30 @@ func (w *workspace) photoKeyValues() map[string]map[int]json.RawMessage {
 	return out
 }
 
-// photoKeyValue is the photo ID and the value of key in content, one file of
-// a kind with a photo key, and false when it has no ID or the key's value
-// isn't a list.
-func photoKeyValue(content []byte, key string) (int, json.RawMessage, bool) {
+// photoKeyValue is the photo ID and the value of k's key in content, one of
+// k's files, and false when it has no ID, or the key's value isn't a list (or,
+// for a kind of one value, is missing or null).
+func photoKeyValue(content []byte, k photoKeyKind) (int, json.RawMessage, bool) {
 	var file photoKeyFile
 	var fields map[string]json.RawMessage
 	if json.Unmarshal(content, &file) != nil || file.ID == nil || json.Unmarshal(content, &fields) != nil {
 		return 0, nil, false
 	}
-	value := bytes.TrimSpace(fields[key])
-	if len(value) == 0 || value[0] != '[' {
+	value := bytes.TrimSpace(fields[k.key])
+	if len(value) == 0 || isEmptyValue(k, value) || (!k.one && value[0] != '[') {
 		return 0, nil, false
 	}
 	return *file.ID, value, true
+}
+
+// isEmptyValue reports a value of k's key that a photo needs no file for: null,
+// or an empty list for a kind of lists.
+func isEmptyValue(k photoKeyKind, value json.RawMessage) bool {
+	if string(compactOrNull(value)) == "null" {
+		return true
+	}
+	var list []json.RawMessage
+	return !k.one && json.Unmarshal(value, &list) == nil && len(list) == 0
 }
 
 // photoKeysOf is the photo whose file is content's value of each photo key,
@@ -100,7 +121,8 @@ func photoKeysOf(values map[string]map[int]json.RawMessage, content []byte) map[
 }
 
 // withPhotoKeys is content, a photo file, with each photo key set to its
-// value in keys, or an empty list, for the pages to read. A file without an
+// value in keys, or else an empty list (null for a kind of one value), for the
+// pages to read. A file without an
 // ID, or that isn't an object, is left as it is.
 func withPhotoKeys(content []byte, keys map[string]json.RawMessage) json.RawMessage {
 	if _, ok := photoID(content); !ok {
@@ -110,7 +132,7 @@ func withPhotoKeys(content []byte, keys map[string]json.RawMessage) json.RawMess
 	for _, k := range photoKeyKinds() {
 		value := keys[k.key]
 		if value == nil {
-			value = json.RawMessage("[]")
+			value = k.empty()
 		}
 		next, err := setTopLevelList(out, k.key, value)
 		if err != nil {
@@ -137,7 +159,7 @@ func withoutPhotoKeys(content []byte) ([]byte, map[string]json.RawMessage, error
 			continue
 		}
 		var list []json.RawMessage
-		if string(raw) != "null" && json.Unmarshal(raw, &list) != nil {
+		if !k.one && string(raw) != "null" && json.Unmarshal(raw, &list) != nil {
 			return nil, nil, errors.New("its " + k.key + " aren't a list")
 		}
 		var err error
@@ -151,7 +173,8 @@ func withoutPhotoKeys(content []byte) ([]byte, map[string]json.RawMessage, error
 
 // photoKeyChanges is the files of the kinds with a photo key that saving
 // given, the values a page gave by key, on the photo with id changes: each
-// written as { "id", "<key>": [...] }, or removed when its list is empty.
+// written as { "id", "<key>": ... }, or removed when its list is empty (or its
+// value null).
 func (w *workspace) photoKeyChanges(id int, given map[string]json.RawMessage) ([]ScanChange, *PublishError) {
 	var out []ScanChange
 	for _, k := range photoKeyKinds() {
@@ -161,7 +184,7 @@ func (w *workspace) photoKeyChanges(id int, given map[string]json.RawMessage) ([
 		}
 		p := w.root + "/" + k.folder + "/" + strconv.Itoa(id) + ".json"
 		before, had := w.file(p)
-		after, perr := photoKeyContent(id, k.key, value)
+		after, perr := photoKeyContent(id, k, value)
 		if perr != nil {
 			return nil, perr
 		}
@@ -180,14 +203,18 @@ func (w *workspace) photoKeyChanges(id int, given map[string]json.RawMessage) ([
 	return out, nil
 }
 
-// photoKeyContent is the file of a kind with a photo key that holds value,
-// a list, as the photo with id's key, or nil when the list is empty.
-func photoKeyContent(id int, key string, value json.RawMessage) ([]byte, *PublishError) {
+// photoKeyContent is the file of k that holds value, a list (or one value),
+// as the photo with id's key, or nil when it needs none (see isEmptyValue).
+func photoKeyContent(id int, k photoKeyKind, value json.RawMessage) ([]byte, *PublishError) {
+	key := k.key
 	var list []json.RawMessage
-	if string(value) != "null" && json.Unmarshal(value, &list) != nil {
+	if !k.one && string(value) != "null" && json.Unmarshal(value, &list) != nil {
 		return nil, publishErr(http.StatusBadRequest, "The photo's %s must be a list.", key)
 	}
-	if len(list) == 0 {
+	if !json.Valid(value) {
+		return nil, publishErr(http.StatusBadRequest, "The photo's %s isn't JSON.", key)
+	}
+	if isEmptyValue(k, value) {
 		return nil, nil
 	}
 	var buf bytes.Buffer
@@ -197,7 +224,7 @@ func photoKeyContent(id int, key string, value json.RawMessage) ([]byte, *Publis
 	buf.WriteString(": ")
 	var indented bytes.Buffer
 	if err := json.Indent(&indented, value, "  ", "  "); err != nil {
-		return nil, publishErr(http.StatusBadRequest, "The photo's %s must be a list.", key)
+		return nil, publishErr(http.StatusBadRequest, "The photo's %s isn't JSON.", key)
 	}
 	buf.Write(indented.Bytes())
 	buf.WriteString("\n}\n")

@@ -146,8 +146,12 @@ export interface SanitizedExif {
   exifOriginals: Record<string, string | number | boolean | null> | null;
   /** Whether the photo has no aperture because it was set on the lens by hand or isn't known. */
   manualAperture: boolean;
-  /** The ID of the custom lens chosen for the photo on the Photo page, or null for none. */
-  customLens: string | null;
+  /**
+   * The ID of the custom lens chosen for the photo on the Photo page, or null for none: never from
+   * the backend, but put here by the page, and sent as one of the photo's keys (`photoData`), since
+   * the Custom Lenses plugin keeps it in `lenses-photos`.
+   */
+  customLens?: string | null;
 }
 
 export interface ExifResponse {

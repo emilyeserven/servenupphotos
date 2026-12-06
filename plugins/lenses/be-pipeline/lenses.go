@@ -14,9 +14,15 @@ import (
 // which Commit combines into LENSES.json. Two lenses can't share a name, ignoring case.
 var Kind = plugin.DataKind{Key: "lenses", Name: "custom lens", Folder: ID, AllFile: "LENSES.json", Clash: clash}
 
-// photoField is the photo JSON field that holds the ID of the custom lens picked for the photo
-// on the Photo page, or null.
+// photoField is the photo key that holds the ID of the custom lens picked for the photo on the
+// Photo page, or null.
 const photoField = "customLens"
+
+// PhotosKind is each photo's custom lens, one file per photo named by its ID, such as
+// lenses-photos/281.json: { "id": 281, "customLens": "ttartisan-50" }. The host gives every photo
+// it answers with its "customLens" from here (null without a file), and saves a page's change to
+// it here (plugin.DataKind.PhotoValue). A photo with no custom lens has no file.
+var PhotosKind = plugin.PhotoValueKind("lensesphotos", "photo's custom lens", ID+"-photos", "LENSESPHOTOS.json", photoField)
 
 // The longest name, description and ID a lens can have, as the host's other photo data files
 // allow.

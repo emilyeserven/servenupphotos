@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"net/http"
 	pathpkg "path"
 	"regexp"
@@ -46,6 +47,11 @@ type Photo struct {
 	// none when they're left out. They're saved in the photo's file of the
 	// Places plugin's places-photos (see plugin.DataKind.PhotoKey).
 	Places []PhotoPlace `json:"places,omitempty"`
+	// PhotoKeys are the photo's values of the plugins' other photo keys, by
+	// key, such as its "customLens" (the Custom Lenses plugin's); none when
+	// left out. Each is saved in the photo's file of the kind that keeps it
+	// (see plugin.DataKind.PhotoKey).
+	PhotoKeys map[string]json.RawMessage `json:"photoKeys,omitempty"`
 	// NoGPS marks a photo that won't have a GPS position on purpose, as
 	// ticked on the Photo page; saved as the file's "noGps".
 	NoGPS bool `json:"noGps,omitempty"`
@@ -274,15 +280,26 @@ func (c *Client) Publish(ctx context.Context, gh settings.GitHub, photo Photo) (
 	if perr != nil {
 		return PublishResult{}, perr
 	}
-	if len(photo.Places) > 0 {
-		rows, _ := json.Marshal(photo.Places)
-		places, perr := w.photoKeyChanges(id, map[string]json.RawMessage{photoPlacesKey: rows})
-		if perr != nil {
-			return PublishResult{}, perr
-		}
-		groups = append(groups, places...)
+	keyed, perr := newPhotoKeys(w, id, photo)
+	if perr != nil {
+		return PublishResult{}, perr
 	}
+	groups = append(groups, keyed...)
 	return c.saveNewFile(w, path, w.stampAdded(append(content, '\n'), c.now()), groups...)
+}
+
+// newPhotoKeys is the files of the kinds with a photo key that hold a new
+// photo's places and its other photo keys (Photo.PhotoKeys), with id.
+func newPhotoKeys(w *workspace, id int, photo Photo) ([]ScanChange, *PublishError) {
+	keys := maps.Clone(photo.PhotoKeys)
+	if keys == nil {
+		keys = map[string]json.RawMessage{}
+	}
+	delete(keys, photoPlacesKey)
+	if len(photo.Places) > 0 {
+		keys[photoPlacesKey], _ = json.Marshal(photo.Places)
+	}
+	return w.photoKeyChanges(id, keys)
 }
 
 // newPhotoMembers is the album, tag and genre files that list a new photo,

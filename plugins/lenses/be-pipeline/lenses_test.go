@@ -86,9 +86,9 @@ func TestFieldRules(t *testing.T) {
 	}
 }
 
-// TestKindIsInTheScriptsList keeps Kind and its line in scripts/data-kinds.json, which the
-// "Combine photo data" workflow and `pnpm photos:local` read, the same.
-func TestKindIsInTheScriptsList(t *testing.T) {
+// TestKindsAreInTheScriptsList keeps Kind, PhotosKind and their lines in scripts/data-kinds.json,
+// which the "Combine photo data" workflow and `pnpm photos:local` read, the same.
+func TestKindsAreInTheScriptsList(t *testing.T) {
 	b, err := os.ReadFile("../../../scripts/data-kinds.json")
 	if err != nil {
 		t.Fatal(err)
@@ -97,10 +97,14 @@ func TestKindIsInTheScriptsList(t *testing.T) {
 	if err := json.Unmarshal(b, &kinds); err != nil {
 		t.Fatal(err)
 	}
-	for _, k := range kinds {
-		if k == (struct{ Folder, All, Plugin string }{Kind.Folder, Kind.AllFile, ID}) {
-			return
+	type line = struct{ Folder, All, Plugin string }
+	for _, want := range []line{{Kind.Folder, Kind.AllFile, ID}, {PhotosKind.Folder, PhotosKind.AllFile, ID}} {
+		found := false
+		for _, k := range kinds {
+			found = found || k == want
+		}
+		if !found {
+			t.Errorf("scripts/data-kinds.json lists no %s/%s for the %s plugin", want.Folder, want.All, ID)
 		}
 	}
-	t.Errorf("scripts/data-kinds.json lists no %s/%s for the %s plugin", Kind.Folder, Kind.AllFile, ID)
 }

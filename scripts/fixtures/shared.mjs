@@ -56,6 +56,14 @@ function listing(files, id) {
 /** The committed places-photos files: each photo's places (plugins/places/docs/a-photos-places.md). */
 export const basePhotoPlaces = readFolder("places-photos", "PLACESPHOTOS");
 
+/** The committed lenses-photos files: each photo's custom lens (plugins/lenses/docs/README.md). */
+export const basePhotoLenses = readFolder("lenses-photos", "LENSESPHOTOS");
+
+/** The custom lens of the photo with id, from its lenses-photos file, or null. */
+function customLensOf(id) {
+  return basePhotoLenses.find(({ data }) => data.id === id)?.data.customLens ?? null;
+}
+
 /** The places of the photo with id, from its places-photos file, or none. */
 function placesOf(id) {
   return basePhotoPlaces.find(({ data }) => data.id === id)?.data.places ?? [];
@@ -63,7 +71,8 @@ function placesOf(id) {
 
 /**
  * The committed photo files, each with its albums, tags and genres from the album, tag and genre
- * files that list it (plugins/genres/docs/README.md#on-a-photo) and its places from its places-photos file, as the
+ * files that list it (plugins/genres/docs/README.md#on-a-photo), its places from its places-photos file and its custom
+ * lens from its lenses-photos file, as the
  * backend answers with them.
  */
 export const basePhotos = readFolder("photos", "ALLPHOTOS").map((file) => ({
@@ -74,6 +83,7 @@ export const basePhotos = readFolder("photos", "ALLPHOTOS").map((file) => ({
     tags: listing(baseTags, file.data.id),
     genres: listing(baseGenres, file.data.id),
     places: placesOf(file.data.id),
+    customLens: customLensOf(file.data.id),
   },
 }));
 

@@ -40,7 +40,6 @@ var oldPhotoGaps = []string{
 	"websiteSpotlight",
 	"exifOriginals",
 	"manualAperture",
-	"customLens",
 	"noGps",
 	"spotlightZones",
 	"spotlightFocus",

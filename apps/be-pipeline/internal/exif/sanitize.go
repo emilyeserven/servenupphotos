@@ -84,10 +84,6 @@ type Sanitized struct {
 	// such as with a manual lens, which the portfolio shows as manual rather
 	// than leaving out. Its Aperture is nil. Sanitize leaves it false.
 	ManualAperture bool `json:"manualAperture"`
-	// CustomLens is the ID of the custom lens picked for the photo on the
-	// Photo page, from LENSES.json, whose name, focal length and aperture
-	// are written over its EXIF; nil for none. Sanitize leaves it nil.
-	CustomLens *string `json:"customLens"`
 }
 
 // Images are the links to a photo's published copies. Sanitize leaves them
