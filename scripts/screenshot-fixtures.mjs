@@ -22,6 +22,7 @@ import { dataFixtures } from "./fixtures/data.mjs";
 import { facePixelationFixtures } from "./fixtures/face-pixelation.mjs";
 import { gearPhotosFixtures } from "./fixtures/gear-photos.mjs";
 import { graphFixtures } from "./fixtures/graph.mjs";
+import { gridviewsFixtures } from "./fixtures/gridviews.mjs";
 import { hermesFixtures } from "./fixtures/hermes.mjs";
 import { inflightFixtures } from "./fixtures/inflight.mjs";
 import { instagramFixtures } from "./fixtures/instagram.mjs";
@@ -71,6 +72,7 @@ export function defaultFixtures() {
     facePixelationFixtures(),
     gearPhotosFixtures(),
     graphFixtures(),
+    gridviewsFixtures(),
     hermesFixtures(),
     inflightFixtures(),
     instagramFixtures(),
