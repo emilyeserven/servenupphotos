@@ -24,7 +24,7 @@ func albumRepo(t *testing.T, photos map[string]string) (*fakeGitHub, *Client) {
 	for name, content := range photos {
 		files[photosDir+name] = content
 	}
-	f.openPull(prBranch, files)
+	f.openPull(prBranch, withTagFiles(t, files))
 	return f, c
 }
 
@@ -44,7 +44,8 @@ func TestPickAlbumPhotos(t *testing.T) {
 	for _, p := range got.Photos {
 		names = append(names, p.Name)
 	}
-	// b is in an album, so it's never picked. d shares two tags with a, which
+	// b is in an album, so it's never picked. A photo's tags are in the tag
+	// files' order (see withTagFiles). d shares two tags with a, which
 	// counts more than c's city; e shares nothing.
 	if want := []string{"a", "d", "c"}; !slices.Equal(names, want) {
 		t.Errorf("picked %v, want %v", names, want)
@@ -52,7 +53,7 @@ func TestPickAlbumPhotos(t *testing.T) {
 	if got.WithoutAlbum != 4 || got.PhotoFiles != 5 {
 		t.Errorf("PickAlbumPhotos() = %+v, want 4 without an album of 5 photo files", got)
 	}
-	if r := got.Photos[1].Related; !slices.Equal(r, []string{"same tag: temple", "same tag: lanterns"}) {
+	if r := got.Photos[1].Related; !slices.Equal(r, []string{"same tag: lanterns", "same tag: temple"}) {
 		t.Errorf("d related = %v", r)
 	}
 }

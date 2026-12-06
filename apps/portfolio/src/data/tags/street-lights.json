@@ -2,5 +2,9 @@
   "id": "street-lights",
   "name": "street-lights",
   "description": "lamps on poles lighting streets, paths and parks",
-  "parent": "lamps"
+  "parent": "lamps",
+  "photos": [
+    24, 40, 104, 105, 106, 171, 193, 283, 299, 313, 363, 371, 372, 399, 408, 415, 432, 438, 440,
+    444, 445, 566, 567, 569, 572, 575, 587, 597, 615, 617, 618, 637, 700, 724, 729, 730
+  ]
 }

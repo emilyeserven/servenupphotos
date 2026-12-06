@@ -1,5 +1,9 @@
 {
   "id": "gates",
   "name": "gates",
-  "description": "gates and gateways into palaces, temples, shrines and grounds"
+  "description": "gates and gateways into palaces, temples, shrines and grounds",
+  "photos": [
+    4, 58, 124, 127, 209, 210, 212, 226, 252, 259, 260, 330, 331, 332, 339, 389, 440, 452, 518, 534,
+    553, 563, 584, 608, 727, 754, 756, 795, 834, 837
+  ]
 }

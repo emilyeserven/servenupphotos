@@ -1,5 +1,9 @@
 {
   "id": "ocean",
   "name": "ocean",
-  "description": "the open sea and its horizon"
+  "description": "the open sea and its horizon",
+  "photos": [
+    134, 135, 136, 138, 198, 199, 206, 293, 314, 316, 318, 414, 416, 423, 427, 428, 429, 433, 764,
+    765, 766, 768, 824, 937, 946, 947, 948, 950
+  ]
 }

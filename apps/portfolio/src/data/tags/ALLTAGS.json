@@ -2,1396 +2,2016 @@
   {
     "id": "aerial-view",
     "name": "aerial-view",
-    "description": "scenes seen from high above, such as cities, roads, forests and mountains from a tower, plane or peak"
+    "description": "scenes seen from high above, such as cities, roads, forests and mountains from a tower, plane or peak",
+    "photos": [261, 268, 311, 314, 317, 456, 457, 458, 459, 460, 461, 462, 573, 849, 850, 852]
   },
   {
     "id": "alley",
     "name": "alley",
-    "description": "narrow lanes and passageways between buildings, often lined with signs, power lines and street art"
+    "description": "narrow lanes and passageways between buildings, often lined with signs, power lines and street art",
+    "photos": [
+      13, 47, 57, 60, 216, 249, 283, 304, 321, 338, 342, 351, 353, 354, 357, 377, 442, 449, 450,
+      454, 524, 528, 529, 568, 572, 573, 610, 629, 772
+    ]
   },
   {
     "id": "andon",
     "name": "andon",
     "description": "a traditional Japanese lantern with a paper shade on a wood frame, often freestanding",
-    "parent": "lanterns"
+    "parent": "lanterns",
+    "photos": [335, 908, 913]
   },
   {
     "id": "apartments",
     "name": "apartments",
-    "description": "residential buildings divided into many units, often showing repeating windows and balconies"
+    "description": "residential buildings divided into many units, often showing repeating windows and balconies",
+    "photos": [
+      21, 35, 67, 94, 107, 158, 217, 225, 245, 247, 267, 321, 326, 373, 387, 395, 400, 420, 424,
+      425, 429, 435, 443, 444, 456, 461, 462, 490, 491, 523, 703, 741, 742, 915, 916, 920, 922, 923,
+      924
+    ]
   },
   {
     "id": "arches",
     "name": "arches",
-    "description": "curved structures spanning an opening, found in doorways, windows, bridges and colonnades"
+    "description": "curved structures spanning an opening, found in doorways, windows, bridges and colonnades",
+    "photos": [2, 165, 259, 273, 274, 275, 651, 655, 703, 902]
   },
   {
     "id": "art-installations",
     "name": "art-installations",
-    "description": "large-scale or site-specific artworks placed in public or gallery spaces, often playful or immersive"
+    "description": "large-scale or site-specific artworks placed in public or gallery spaces, often playful or immersive",
+    "photos": [27, 29, 32, 46, 162, 694, 879, 894, 900, 901, 902, 909, 910, 911, 912, 917]
   },
   {
     "id": "artists",
     "name": "artists",
-    "description": "painters, sketchers and other artists at work, often creating in streets, parks or studios"
+    "description": "painters, sketchers and other artists at work, often creating in streets, parks or studios",
+    "photos": [66, 72, 191]
   },
   {
     "id": "autumn",
     "name": "autumn",
-    "description": "the fall season, with changing red and gold leaves, falling foliage and cooler light"
+    "description": "the fall season, with changing red and gold leaves, falling foliage and cooler light",
+    "photos": [
+      41, 48, 119, 322, 469, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484,
+      485, 486, 487, 488, 495, 496, 497, 498, 499, 588, 597, 598, 605, 606, 613, 614, 617, 619, 620,
+      621, 630, 632, 634, 635, 636, 637, 643, 644, 647, 649, 650, 656, 658, 659, 660, 662, 665, 666,
+      668, 691, 692, 693, 740, 741, 743, 961
+    ]
   },
   {
     "id": "balconies",
     "name": "balconies",
-    "description": "platforms projecting from building facades, enclosed by railings, often repeating across apartment blocks"
+    "description": "platforms projecting from building facades, enclosed by railings, often repeating across apartment blocks",
+    "photos": [21, 67, 107, 173, 442, 449, 622, 710]
   },
   {
     "id": "bay-windows",
     "name": "bay-windows",
     "description": "windows projecting outward from a building's wall, forming a bay, common on row houses",
-    "parent": "windows"
+    "parent": "windows",
+    "photos": [372, 373, 400, 408, 413, 414, 429, 430, 435, 436, 494, 657, 668, 743]
   },
   {
     "id": "beach",
     "name": "beach",
-    "description": "sandy or pebbly shores along the sea, with waves, seabirds and washed-up seaweed"
+    "description": "sandy or pebbly shores along the sea, with waves, seabirds and washed-up seaweed",
+    "photos": [
+      95, 96, 97, 98, 134, 135, 137, 140, 141, 142, 143, 144, 145, 147, 198, 199, 206, 207, 318,
+      417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 433, 434, 824
+    ]
   },
   {
     "id": "beams",
     "name": "beams",
-    "description": "exposed structural beams of wood, steel or concrete supporting ceilings, roofs and canopies"
+    "description": "exposed structural beams of wood, steel or concrete supporting ceilings, roofs and canopies",
+    "photos": [26, 65, 159, 269, 376, 468, 521, 539, 540, 739, 836, 939]
   },
   {
     "id": "bells",
     "name": "bells",
-    "description": "temple bells and other bells, hanging or mounted"
+    "description": "temple bells and other bells, hanging or mounted",
+    "photos": [859, 860, 862]
   },
   {
     "id": "benches",
     "name": "benches",
-    "description": "benches in parks, streets and plazas, whether occupied by people resting or standing empty"
+    "description": "benches in parks, streets and plazas, whether occupied by people resting or standing empty",
+    "photos": [
+      40, 42, 104, 118, 159, 163, 182, 186, 187, 191, 192, 194, 209, 371, 477, 481, 482, 614, 658,
+      717
+    ]
   },
   {
     "id": "bicycles",
     "name": "bicycles",
-    "description": "people riding bicycles, or bicycles parked along sidewalks, racks and storefronts"
+    "description": "people riding bicycles, or bicycles parked along sidewalks, racks and storefronts",
+    "photos": [38, 54, 75, 168, 201, 203, 281, 283, 297, 608, 728]
   },
   {
     "id": "birds",
     "name": "birds",
-    "description": "wild and urban birds perched, foraging or in flight, from seagulls to pigeons"
+    "description": "wild and urban birds perched, foraging or in flight, from seagulls to pigeons",
+    "photos": [
+      1, 9, 23, 46, 78, 83, 107, 108, 109, 134, 135, 136, 137, 138, 152, 160, 187, 190, 206, 207,
+      402, 433, 619, 661, 672, 673, 706, 774, 820, 874, 881, 895, 950
+    ]
   },
   {
     "id": "boardwalk",
     "name": "boardwalk",
     "description": "raised wooden walkways over marshes, forests and sand",
-    "parent": "path"
+    "parent": "path",
+    "photos": [197, 264, 265, 266, 471, 473, 476, 478, 479, 499]
   },
   {
     "id": "boats",
     "name": "boats",
-    "description": "boats of all kinds, moored in harbors or out on the water"
+    "description": "boats of all kinds, moored in harbors or out on the water",
+    "photos": [
+      202, 204, 228, 229, 230, 307, 317, 733, 864, 886, 888, 891, 893, 928, 932, 933, 934, 935
+    ]
   },
   {
     "id": "branches",
     "name": "branches",
-    "description": "tree branches, bare or leafy, often reaching across the sky"
+    "description": "tree branches, bare or leafy, often reaching across the sky",
+    "photos": [
+      77, 142, 239, 264, 379, 380, 415, 416, 418, 423, 474, 475, 499, 561, 606, 671, 672, 673, 686,
+      691, 693, 741
+    ]
   },
   {
     "id": "brick",
     "name": "brick",
-    "description": "walls, buildings and paving made of brick"
+    "description": "walls, buildings and paving made of brick",
+    "photos": [
+      18, 56, 99, 124, 177, 178, 182, 183, 201, 323, 365, 439, 443, 482, 523, 587, 604, 605, 610,
+      611, 621, 622, 629, 630, 631, 632, 633, 637, 638, 648, 657, 665, 667, 668, 674, 677, 730, 740,
+      742, 743
+    ]
   },
   {
     "id": "bridges",
     "name": "bridges",
-    "description": "bridges spanning rivers, roads, rail lines and valleys"
+    "description": "bridges spanning rivers, roads, rail lines and valleys",
+    "photos": [
+      39, 59, 75, 112, 113, 117, 223, 237, 242, 305, 334, 352, 375, 394, 399, 402, 405, 448, 456,
+      489, 504, 707, 750, 754, 756, 796, 864, 869, 870, 875, 876, 886, 889, 892, 896, 906, 920, 921,
+      930, 936, 960
+    ]
   },
   {
     "id": "buddhism",
     "name": "buddhism",
-    "description": "Buddhist temples, statues, lanterns, offerings and rituals"
+    "description": "Buddhist temples, statues, lanterns, offerings and rituals",
+    "photos": [
+      261, 262, 308, 309, 310, 312, 315, 324, 328, 339, 349, 350, 376, 378, 384, 385, 455, 464, 465,
+      534, 537, 538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 553, 554, 555, 556, 557, 559, 560,
+      591, 854, 855, 856, 857, 858, 859, 860, 861, 862, 863
+    ]
   },
   {
     "id": "cables",
     "name": "cables",
-    "description": "cables and wires strung between poles, towers, bridges and buildings"
+    "description": "cables and wires strung between poles, towers, bridges and buildings",
+    "photos": [39, 49, 249, 304, 320, 342, 375, 402, 405, 454, 489, 530, 532, 602, 920, 930, 936]
   },
   {
     "id": "cafe",
     "name": "cafe",
-    "description": "cafes and coffee shops, seen inside or from the street"
+    "description": "cafes and coffee shops, seen inside or from the street",
+    "photos": [263, 296, 441, 611]
   },
   {
     "id": "calligraphy",
     "name": "calligraphy",
     "description": "brush-written characters on signs, walls, lanterns and lamps",
-    "parent": "typography"
+    "parent": "typography",
+    "photos": [269, 277, 303, 390, 451, 565]
   },
   {
     "id": "cameras",
     "name": "cameras",
-    "description": "cameras in the frame, often photographers taking photos"
+    "description": "cameras in the frame, often photographers taking photos",
+    "photos": [4, 25, 61, 179, 652, 929]
   },
   {
     "id": "canal",
     "name": "canal",
-    "description": "man-made waterways running through towns and cities"
+    "description": "man-made waterways running through towns and cities",
+    "photos": [281, 307, 337, 501, 502, 503]
   },
   {
     "id": "cars",
     "name": "cars",
-    "description": "cars parked along or driving down streets and roads"
+    "description": "cars parked along or driving down streets and roads",
+    "photos": [
+      24, 54, 110, 132, 201, 218, 225, 226, 235, 250, 261, 270, 299, 323, 355, 365, 368, 372, 373,
+      374, 400, 404, 406, 407, 408, 409, 410, 412, 413, 414, 416, 417, 420, 422, 424, 425, 426, 427,
+      428, 429, 430, 432, 436, 438, 444, 445, 453, 455, 490, 492, 493, 494, 515, 530, 574, 576, 590,
+      591, 600, 622, 632, 642, 645, 646, 648, 667, 668, 709, 711, 724, 726, 730, 739, 740, 771, 807,
+      926
+    ]
   },
   {
     "id": "carvings",
     "name": "carvings",
-    "description": "figures, text and designs carved into wood or stone"
+    "description": "figures, text and designs carved into wood or stone",
+    "photos": [
+      55, 82, 103, 114, 166, 257, 271, 272, 292, 298, 359, 376, 468, 508, 543, 546, 564, 619, 663,
+      716, 755, 757, 762, 781, 821, 835, 854, 858, 859, 860, 863
+    ]
   },
   {
     "id": "castle",
     "name": "castle",
-    "description": "castles and their keeps, gates, walls and moats"
+    "description": "castles and their keeps, gates, walls and moats",
+    "photos": [284, 334, 335, 389, 393, 394, 748, 775, 785, 866, 873, 888]
   },
   {
     "id": "cemetery",
     "name": "cemetery",
-    "description": "graveyards and burial grounds with tombs and grave markers"
+    "description": "graveyards and burial grounds with tombs and grave markers",
+    "photos": [309, 310, 331, 332]
   },
   {
     "id": "chains",
     "name": "chains",
-    "description": "metal chains hanging, linking or locking things"
+    "description": "metal chains hanging, linking or locking things",
+    "photos": [58, 277, 279, 385, 437, 860]
   },
   {
     "id": "children",
     "name": "children",
-    "description": "children playing, watching or exploring"
+    "description": "children playing, watching or exploring",
+    "photos": [99, 164, 165, 191, 192, 212, 542]
   },
   {
     "id": "chinatown",
     "name": "chinatown",
-    "description": "Chinese neighborhoods in cities outside China, with lanterns and bilingual signs"
+    "description": "Chinese neighborhoods in cities outside China, with lanterns and bilingual signs",
+    "photos": [16, 132, 437, 438, 439, 440, 467, 590, 591, 592, 594, 595, 606, 607, 608, 609, 611]
   },
   {
     "id": "chochin",
     "name": "chochin",
     "description": "Japanese collapsible paper lanterns hung outside shops, bars and temples",
-    "parent": "lanterns"
+    "parent": "lanterns",
+    "photos": [303, 304, 377, 450, 803, 804, 813, 890]
   },
   {
     "id": "church",
     "name": "church",
-    "description": "churches, with their towers, attics and windows"
+    "description": "churches, with their towers, attics and windows",
+    "photos": [26, 70, 240, 616, 617]
   },
   {
     "id": "city-lights",
     "name": "city-lights",
-    "description": "the glow of a city's windows, streets and signs after dark"
+    "description": "the glow of a city's windows, streets and signs after dark",
+    "photos": [
+      162, 247, 248, 307, 326, 355, 370, 723, 725, 732, 735, 768, 769, 833, 908, 914, 927, 930, 933,
+      934, 936
+    ]
   },
   {
     "id": "city-walls",
     "name": "city-walls",
     "description": "historic defensive walls and gates around a city",
-    "parent": "walls"
+    "parent": "walls",
+    "photos": [226, 243, 244, 246, 259, 452]
   },
   {
     "id": "city",
     "name": "city",
-    "description": "dense urban scenes of streets, buildings and traffic"
+    "description": "dense urban scenes of streets, buildings and traffic",
+    "photos": [
+      24, 28, 39, 44, 131, 132, 158, 217, 246, 258, 263, 267, 268, 270, 276, 352, 355, 356, 386,
+      387, 388, 395, 396, 418, 419, 420, 424, 456, 458, 459, 461, 489, 490, 491, 492, 601, 767, 769,
+      783, 785, 786, 830, 832, 849, 852, 916, 923, 956, 957, 958
+    ]
   },
   {
     "id": "clocks",
     "name": "clocks",
-    "description": "clocks on walls, towers and in stations"
+    "description": "clocks on walls, towers and in stations",
+    "photos": [43, 52, 118, 148]
   },
   {
     "id": "clouds",
     "name": "clouds",
-    "description": "clouds filling or drifting across the sky"
+    "description": "clouds filling or drifting across the sky",
+    "photos": [
+      44, 54, 81, 126, 138, 153, 190, 194, 196, 241, 294, 341, 362, 365, 366, 367, 369, 375, 386,
+      388, 393, 415, 416, 434, 657, 696, 699, 700, 701, 733, 749, 764, 765, 766, 767, 786, 789, 829,
+      851, 922
+    ]
   },
   {
     "id": "coastline",
     "name": "coastline",
-    "description": "where land meets the sea, along shores, cliffs and coastal roads"
+    "description": "where land meets the sea, along shores, cliffs and coastal roads",
+    "photos": [293, 314, 387, 416, 417, 418, 419, 420, 423, 425, 432, 764, 765, 944, 948, 949]
   },
   {
     "id": "cobblestones",
     "name": "cobblestones",
-    "description": "streets and squares paved with cobblestones"
+    "description": "streets and squares paved with cobblestones",
+    "photos": [54, 282, 283, 299, 629, 866]
   },
   {
     "id": "columns",
     "name": "columns",
-    "description": "columns and pillars holding up buildings, halls and porches"
+    "description": "columns and pillars holding up buildings, halls and porches",
+    "photos": [128, 129, 151, 159, 242, 273, 274, 359, 480, 518, 539, 540, 550, 631, 655, 739, 918]
   },
   {
     "id": "commuters",
     "name": "commuters",
-    "description": "people traveling to and from work, especially by train and subway"
+    "description": "people traveling to and from work, especially by train and subway",
+    "photos": [6, 7, 22, 51, 52, 71, 74, 75, 116, 118, 148, 151, 383, 623, 624, 628, 830, 831, 955]
   },
   {
     "id": "confucianism",
     "name": "confucianism",
-    "description": "Confucian shrines and rites, such as Korea's royal ancestral shrines"
+    "description": "Confucian shrines and rites, such as Korea's royal ancestral shrines",
+    "photos": [252, 254, 255]
   },
   {
     "id": "countryside",
     "name": "countryside",
-    "description": "rural landscapes of fields, farms, woods and quiet roads"
+    "description": "rural landscapes of fields, farms, woods and quiet roads",
+    "photos": [194, 196, 234, 236, 238, 239, 241, 360, 938, 943, 951]
   },
   {
     "id": "covered-street",
     "name": "covered-street",
-    "description": "shopping streets and market lanes roofed over from end to end"
+    "description": "shopping streets and market lanes roofed over from end to end",
+    "photos": [219, 302, 303]
   },
   {
     "id": "crabs",
     "name": "crabs",
-    "description": "crabs among rocks, sand and seaweed"
+    "description": "crabs among rocks, sand and seaweed",
+    "photos": [95, 96, 97, 98, 336]
   },
   {
     "id": "crosswalk",
     "name": "crosswalk",
-    "description": "marked pedestrian crossings on streets"
+    "description": "marked pedestrian crossings on streets",
+    "photos": [
+      131, 161, 169, 218, 300, 401, 406, 409, 425, 444, 452, 494, 516, 587, 607, 630, 643, 664, 725,
+      853, 916
+    ]
   },
   {
     "id": "crowd",
     "name": "crowd",
-    "description": "large groups of people packed together"
+    "description": "large groups of people packed together",
+    "photos": [
+      16, 40, 52, 164, 168, 169, 170, 205, 216, 243, 246, 251, 294, 305, 306, 307, 421, 422, 426,
+      427, 452, 527, 534, 553, 582, 598, 599, 616, 624, 628, 649, 651, 704, 729, 736, 737, 834, 897
+    ]
   },
   {
     "id": "daldongne",
     "name": "daldongne",
     "description": "Korean hillside neighborhoods of small, closely packed houses, literally 'moon villages'",
-    "parent": "village"
+    "parent": "village",
+    "photos": [245, 247, 248, 323, 356, 357, 458, 460, 461, 568]
   },
   {
     "id": "dancheong",
     "name": "dancheong",
     "description": "colorful painted patterns decorating traditional Korean wooden buildings",
-    "parent": "patterns"
+    "parent": "patterns",
+    "photos": [
+      1, 5, 127, 128, 129, 130, 210, 254, 256, 260, 269, 468, 518, 521, 522, 539, 540, 545, 547,
+      550, 551, 584, 586, 855, 861
+    ]
   },
   {
     "id": "desert",
     "name": "desert",
-    "description": "dry sandy or rocky desert landscapes"
+    "description": "dry sandy or rocky desert landscapes",
+    "photos": [361, 362, 365, 366, 367, 368, 369]
   },
   {
     "id": "dobei",
     "name": "dobei",
     "description": "Japanese earthen walls with plaster and tiled tops, typical of old samurai districts",
-    "parent": "walls"
+    "parent": "walls",
+    "photos": [330, 338, 451]
   },
   {
     "id": "dogs",
     "name": "dogs",
-    "description": "dogs out on walks, in streets or wandering ruins"
+    "description": "dogs out on walks, in streets or wandering ruins",
+    "photos": [369, 406, 643]
   },
   {
     "id": "doors",
     "name": "doors",
-    "description": "doors of all kinds, from carved wooden doors to sliding paper panels"
+    "description": "doors of all kinds, from carved wooden doors to sliding paper panels",
+    "photos": [
+      30, 53, 62, 178, 203, 256, 284, 298, 330, 339, 344, 397, 531, 546, 631, 633, 635, 636, 639,
+      663, 677, 689, 837, 848, 868
+    ]
   },
   {
     "id": "doorways",
     "name": "doorways",
-    "description": "open entrances and passages through walls"
+    "description": "open entrances and passages through walls",
+    "photos": [210, 212, 275, 278, 289, 610, 631, 929]
   },
   {
     "id": "elderly",
     "name": "elderly",
-    "description": "older people going about their day"
+    "description": "older people going about their day",
+    "photos": [42, 72, 184, 224, 520, 522, 525]
   },
   {
     "id": "facade",
     "name": "facade",
-    "description": "the outer faces of buildings, often seen straight on"
+    "description": "the outer faces of buildings, often seen straight on",
+    "photos": [
+      21, 35, 54, 67, 76, 172, 173, 174, 175, 176, 185, 243, 272, 281, 301, 327, 372, 374, 398, 408,
+      523, 547, 548, 549, 583, 587, 607, 631, 633, 665, 710, 835, 842
+    ]
   },
   {
     "id": "faces",
     "name": "faces",
-    "description": "human faces, real or depicted in art, carvings and posters"
+    "description": "human faces, real or depicted in art, carvings and posters",
+    "photos": [27, 29, 36, 38, 47, 51, 57, 66, 72, 103, 214, 376, 538, 591, 652]
   },
   {
     "id": "fallen-leaves",
     "name": "fallen-leaves",
     "description": "leaves lying on the ground, paths and water",
-    "parent": "leaves"
+    "parent": "leaves",
+    "photos": [
+      119, 139, 146, 191, 322, 471, 473, 476, 477, 478, 479, 481, 483, 486, 495, 496, 497, 588, 595,
+      598, 605, 613, 619, 620, 621, 632, 633, 638, 641, 644, 647, 656, 658, 662, 669, 692, 741, 781
+    ]
   },
   {
     "id": "farm-animals",
     "name": "farm-animals",
-    "description": "goats, chickens, donkeys and other livestock"
+    "description": "goats, chickens, donkeys and other livestock",
+    "photos": [80, 679, 681, 688, 689]
   },
   {
     "id": "farm",
     "name": "farm",
-    "description": "farms and farmland, with fields, barns, fences and livestock"
+    "description": "farms and farmland, with fields, barns, fences and livestock",
+    "photos": [80, 238, 360, 679, 681, 688, 689, 918]
   },
   {
     "id": "fences",
     "name": "fences",
-    "description": "fences and railings of wood, metal or chain-link"
+    "description": "fences and railings of wood, metal or chain-link",
+    "photos": [
+      13, 14, 27, 28, 41, 58, 59, 69, 115, 171, 195, 196, 197, 201, 231, 234, 264, 267, 281, 289,
+      297, 325, 403, 431, 476, 486, 496, 498, 585, 594, 620, 622, 644, 662, 665, 666, 670, 681, 688,
+      744, 779, 805, 814, 878
+    ]
   },
   {
     "id": "ferry",
     "name": "ferry",
     "description": "ferries and the views from on board them",
-    "parent": "boats"
+    "parent": "boats",
+    "photos": [928, 929, 931, 932, 933, 934, 935, 936, 937]
   },
   {
     "id": "festivals",
     "name": "festivals",
-    "description": "festivals, holidays and parades, with their processions, costumes and decorations"
+    "description": "festivals, holidays and parades, with their processions, costumes and decorations",
+    "photos": [
+      16, 19, 262, 328, 335, 413, 437, 562, 897, 898, 899, 900, 904, 905, 908, 909, 910, 911, 912,
+      913, 917
+    ]
   },
   {
     "id": "figurines",
     "name": "figurines",
-    "description": "small figures, toys and models of people and animals"
+    "description": "small figures, toys and models of people and animals",
+    "photos": [3, 5, 46, 83, 757, 799, 900]
   },
   {
     "id": "fire-escapes",
     "name": "fire-escapes",
     "description": "metal exterior stairways zigzagging down apartment buildings",
-    "parent": "stairs"
+    "parent": "stairs",
+    "photos": [21, 408, 442, 629, 657]
   },
   {
     "id": "fish",
     "name": "fish",
-    "description": "fish swimming in ponds, canals and the sea"
+    "description": "fish swimming in ponds, canals and the sea",
+    "photos": [501, 502, 503, 609, 781, 879]
   },
   {
     "id": "flags",
     "name": "flags",
-    "description": "flags and banners flown from poles and buildings"
+    "description": "flags and banners flown from poles and buildings",
+    "photos": [19, 324, 384, 607, 622, 668, 709, 744, 937]
   },
   {
     "id": "flight",
     "name": "flight",
     "description": "birds caught in flight",
-    "parent": "birds"
+    "parent": "birds",
+    "photos": [107, 109, 135, 136, 206, 402, 706]
   },
   {
     "id": "flowers",
     "name": "flowers",
     "description": "blooming flowers in gardens, fields and along paths",
-    "parent": "plants"
+    "parent": "plants",
+    "photos": [676, 678, 684, 778, 797, 848, 871]
   },
   {
     "id": "fog",
     "name": "fog",
-    "description": "thick mist and fog hiding part of the scene"
+    "description": "thick mist and fog hiding part of the scene",
+    "photos": [31, 207, 313, 316, 723, 789, 959, 960]
   },
   {
     "id": "footbridges",
     "name": "footbridges",
     "description": "bridges for people on foot, from small wooden crossings to skybridges",
-    "parent": "bridges"
+    "parent": "bridges",
+    "photos": [41, 113, 115, 117, 211, 237, 402, 403, 446, 479, 495, 496, 511, 659, 941]
   },
   {
     "id": "forest",
     "name": "forest",
-    "description": "woods and forests, from dense trees to forest floors"
+    "description": "woods and forests, from dense trees to forest floors",
+    "photos": [
+      81, 82, 83, 85, 86, 87, 88, 89, 90, 91, 92, 93, 111, 113, 114, 194, 235, 236, 241, 254, 264,
+      265, 266, 286, 287, 311, 313, 314, 315, 331, 332, 460, 469, 471, 472, 473, 476, 479, 485, 486,
+      495, 496, 497, 671, 673, 682, 683, 691, 692, 693, 714, 747, 763, 782, 805, 815, 818, 850
+    ]
   },
   {
     "id": "fountains",
     "name": "fountains",
-    "description": "decorative fountains and flowing water basins"
+    "description": "decorative fountains and flowing water basins",
+    "photos": [23, 164, 167, 312, 675, 704]
   },
   {
     "id": "framing",
     "name": "framing",
-    "description": "a composition that uses a foreground structure, such as a window, posts or beams, to frame the main scene"
+    "description": "a composition that uses a foreground structure, such as a window, posts or beams, to frame the main scene",
+    "photos": [474, 480, 492, 702, 742, 783, 939, 940, 956, 957, 958]
   },
   {
     "id": "fungi",
     "name": "fungi",
-    "description": "mushrooms, bracket fungi and other fungi"
+    "description": "mushrooms, bracket fungi and other fungi",
+    "photos": [8, 85, 86, 87, 88, 91, 92, 286, 287]
   },
   {
     "id": "garden",
     "name": "garden",
-    "description": "planned gardens of plants, stones, paths and water"
+    "description": "planned gardens of plants, stones, paths and water",
+    "photos": [153, 157, 253, 296, 360, 363, 364, 370, 398, 464, 660, 674, 676, 678, 752, 800, 871]
   },
   {
     "id": "gates",
     "name": "gates",
-    "description": "gates and gateways into palaces, temples, shrines and grounds"
+    "description": "gates and gateways into palaces, temples, shrines and grounds",
+    "photos": [
+      4, 58, 124, 127, 209, 210, 212, 226, 252, 259, 260, 330, 331, 332, 339, 389, 440, 452, 518,
+      534, 553, 563, 584, 608, 727, 754, 756, 795, 834, 837
+    ]
   },
   {
     "id": "gears",
     "name": "gears",
     "description": "interlocking toothed wheels in machines and clocks",
-    "parent": "machinery"
+    "parent": "machinery",
+    "photos": [43, 49, 50]
   },
   {
     "id": "giwa",
     "name": "giwa",
     "description": "traditional Korean clay roof tiles on curved, upturned roofs",
-    "parent": "rooftops"
+    "parent": "rooftops",
+    "photos": [
+      3, 5, 10, 126, 127, 128, 130, 209, 210, 211, 212, 216, 226, 252, 254, 255, 259, 452, 468, 518,
+      520, 522, 550, 551, 561, 570, 584, 586, 601, 603, 857, 862
+    ]
   },
   {
     "id": "glass",
     "name": "glass",
-    "description": "glass facades, windows and objects"
+    "description": "glass facades, windows and objects",
+    "photos": [
+      5, 45, 150, 173, 174, 175, 176, 185, 233, 275, 295, 549, 677, 696, 699, 701, 735, 811
+    ]
   },
   {
     "id": "goats",
     "name": "goats",
     "description": "goats in pens, barns and fields",
-    "parent": "farm-animals"
+    "parent": "farm-animals",
+    "photos": [80, 679, 688]
   },
   {
     "id": "graffiti",
     "name": "graffiti",
     "description": "spray-painted tags and pieces on walls, signs and doors",
-    "parent": "street-art"
+    "parent": "street-art",
+    "photos": [
+      11, 14, 18, 30, 36, 47, 57, 59, 60, 100, 133, 189, 300, 532, 568, 571, 572, 589, 590, 592,
+      594, 611, 716
+    ]
   },
   {
     "id": "grass",
     "name": "grass",
     "description": "lawns, meadows and grassy ground",
-    "parent": "plants"
+    "parent": "plants",
+    "photos": [8, 9, 194, 255, 482, 483, 597, 669, 712, 763, 797, 874, 882, 915, 917, 961]
   },
   {
     "id": "hanbok",
     "name": "hanbok",
     "description": "traditional Korean clothing, with a high-waisted, full skirt or loose trousers and a short jacket",
-    "parent": "traditional-clothing"
+    "parent": "traditional-clothing",
+    "photos": [12, 126, 128, 129, 213, 603]
   },
   {
     "id": "hangul",
     "name": "hangul",
     "description": "the Korean alphabet on signs, posters and street art",
-    "parent": "letters"
+    "parent": "letters",
+    "photos": [
+      120, 214, 218, 225, 250, 251, 319, 325, 327, 453, 454, 513, 514, 515, 516, 524, 525, 526, 527,
+      528, 529, 533, 552, 556, 565, 567, 571, 575, 576, 579, 581, 582, 599, 600
+    ]
   },
   {
     "id": "hanja",
     "name": "hanja",
     "description": "Chinese characters as used in Korean writing, seen on older signs, monuments and inscriptions",
-    "parent": "letters"
+    "parent": "letters",
+    "photos": [12, 325, 533, 543, 547, 550, 565, 854, 859]
   },
   {
     "id": "hanok",
     "name": "hanok",
     "description": "a traditional Korean house with a wooden frame, tiled roof and earth-and-stone walls",
-    "parent": "houses"
+    "parent": "houses",
+    "photos": [216, 217, 603, 604]
   },
   {
     "id": "harbor",
     "name": "harbor",
-    "description": "sheltered waters where boats are moored"
+    "description": "sheltered waters where boats are moored",
+    "photos": [
+      202, 204, 207, 228, 229, 230, 317, 326, 356, 375, 399, 732, 733, 852, 927, 930, 932, 933, 934,
+      935
+    ]
   },
   {
     "id": "haze",
     "name": "haze",
-    "description": "hazy air softening distant cities, coasts and mountains"
+    "description": "hazy air softening distant cities, coasts and mountains",
+    "photos": [
+      217, 228, 258, 268, 276, 318, 342, 371, 395, 396, 404, 409, 417, 419, 424, 458, 459, 461, 786,
+      832, 937
+    ]
   },
   {
     "id": "hearts",
     "name": "hearts",
-    "description": "heart shapes in art, locks and decorations"
+    "description": "heart shapes in art, locks and decorations",
+    "photos": [100, 115, 463, 716]
   },
   {
     "id": "hieroglyphs",
     "name": "hieroglyphs",
     "description": "ancient Egyptian picture writing carved into stone",
-    "parent": "inscriptions"
+    "parent": "inscriptions",
+    "photos": [271, 292, 359]
   },
   {
     "id": "hiking-trail",
     "name": "hiking-trail",
     "description": "marked trails through forests and hills",
-    "parent": "path"
+    "parent": "path",
+    "photos": [
+      82, 111, 114, 264, 265, 266, 286, 287, 313, 431, 469, 470, 471, 473, 476, 495, 496, 714
+    ]
   },
   {
     "id": "hills",
     "name": "hills",
-    "description": "hilly terrain and steep streets"
+    "description": "hilly terrain and steep streets",
+    "photos": [
+      490, 491, 492, 493, 494, 517, 569, 601, 745, 747, 749, 822, 832, 849, 852, 919, 925, 926, 946,
+      948
+    ]
   },
   {
     "id": "hotel",
     "name": "hotel",
-    "description": "hotels and inns, with their gardens, rooms and grounds"
+    "description": "hotels and inns, with their gardens, rooms and grounds",
+    "photos": [296, 363, 364, 370]
   },
   {
     "id": "houses",
     "name": "houses",
-    "description": "single-family homes and townhouses"
+    "description": "single-family homes and townhouses",
+    "photos": [
+      124, 195, 202, 216, 232, 234, 236, 240, 242, 245, 247, 248, 281, 311, 323, 337, 340, 341, 342,
+      356, 357, 361, 372, 373, 386, 388, 396, 398, 403, 408, 412, 413, 414, 430, 431, 435, 436, 443,
+      457, 460, 490, 491, 492, 494, 648, 743, 745, 747, 749, 772, 822, 849, 865, 872, 877, 882, 885,
+      887, 893, 906, 925, 944, 949, 959, 960
+    ]
   },
   {
     "id": "humor",
     "name": "humor",
-    "description": "funny, ironic or absurd scenes"
+    "description": "funny, ironic or absurd scenes",
+    "photos": [
+      4, 20, 29, 46, 56, 69, 72, 99, 103, 109, 187, 214, 229, 231, 257, 306, 325, 433, 435, 437,
+      445, 664, 669, 734, 883
+    ]
   },
   {
     "id": "inscriptions",
     "name": "inscriptions",
-    "description": "text carved or written on stone, wood or metal"
+    "description": "text carved or written on stone, wood or metal",
+    "photos": [12, 70, 271, 292, 389, 390, 391, 504, 519, 565, 717, 751, 757, 859, 880]
   },
   {
     "id": "insects",
     "name": "insects",
-    "description": "bees, dragonflies and other insects"
+    "description": "bees, dragonflies and other insects",
+    "photos": [143, 676, 678, 690]
   },
   {
     "id": "interior",
     "name": "interior",
-    "description": "scenes inside buildings"
+    "description": "scenes inside buildings",
+    "photos": [
+      26, 32, 33, 34, 52, 70, 73, 118, 148, 150, 177, 179, 182, 263, 275, 295, 296, 343, 344, 345,
+      346, 347, 560, 651, 653, 929, 941
+    ]
   },
   {
     "id": "ironwork",
     "name": "ironwork",
-    "description": "decorative wrought or cast iron in gates, doors, railings and grates"
+    "description": "decorative wrought or cast iron in gates, doors, railings and grates",
+    "photos": [53, 166, 322, 397, 442, 531, 577, 585, 610, 622, 644, 654, 662, 663, 665, 698, 727]
   },
   {
     "id": "ishigaki",
     "name": "ishigaki",
     "description": "the dry-stacked stone walls of a Japanese castle",
-    "parent": "walls"
+    "parent": "walls",
+    "photos": [389, 393, 394, 748, 751, 754, 756, 758, 775, 868, 874, 877, 888, 892]
   },
   {
     "id": "islands",
     "name": "islands",
-    "description": "islands seen from shore or from above"
+    "description": "islands seen from shore or from above",
+    "photos": [211, 230, 253, 316, 318, 764, 765, 766, 768, 946, 947, 948]
   },
   {
     "id": "ivy",
     "name": "ivy",
     "description": "ivy and other climbing vines covering walls, trees and fences",
-    "parent": "plants"
+    "parent": "plants",
+    "photos": [41, 222, 231, 330, 470, 602, 650, 666, 758]
   },
   {
     "id": "kamon",
     "name": "kamon",
-    "description": "a Japanese family or shrine crest, a stylized emblem used on curtains, lanterns and buildings"
+    "description": "a Japanese family or shrine crest, a stylized emblem used on curtains, lanterns and buildings",
+    "photos": [759, 760, 811, 813]
   },
   {
     "id": "kanji",
     "name": "kanji",
     "description": "the Chinese-derived characters used in written Japanese",
-    "parent": "letters"
+    "parent": "letters",
+    "photos": [390, 391, 466, 751, 788, 816, 821, 828, 838, 843, 870, 880, 890, 945]
   },
   {
     "id": "kawara",
     "name": "kawara",
     "description": "traditional Japanese fired-clay roof tiles laid in interlocking wavy rows",
-    "parent": "rooftops"
+    "parent": "rooftops",
+    "photos": [311, 451, 464, 500, 506, 745, 748, 775, 779, 788, 808, 949]
   },
   {
     "id": "koi",
     "name": "koi",
     "description": "ornamental colored carp bred in Japan and kept in ponds and canals",
-    "parent": "fish"
+    "parent": "fish",
+    "photos": [501, 502, 503, 776]
   },
   {
     "id": "koshi",
     "name": "koshi",
     "description": "Japanese wooden lattice screens on windows and storefronts",
-    "parent": "windows"
+    "parent": "windows",
+    "photos": [345, 346, 347, 378, 381, 788, 811]
   },
   {
     "id": "lake",
     "name": "lake",
-    "description": "lakes and reservoirs"
+    "description": "lakes and reservoirs",
+    "photos": [31, 152, 153, 285, 367, 371]
   },
   {
     "id": "lamps",
     "name": "lamps",
-    "description": "lamps and light fixtures, from hanging lamps to street lights"
+    "description": "lamps and light fixtures, from hanging lamps to street lights",
+    "photos": [7, 34, 118, 178, 275, 277, 278, 279, 655]
   },
   {
     "id": "lanterns",
     "name": "lanterns",
-    "description": "lanterns of paper, stone, metal or glass, hung or standing"
+    "description": "lanterns of paper, stone, metal or glass, hung or standing",
+    "photos": [
+      2, 16, 162, 261, 262, 296, 303, 308, 328, 331, 332, 335, 437, 438, 450, 455, 467, 524, 528,
+      533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 544, 545, 546, 553, 554, 555, 556, 557, 558,
+      559, 560, 562, 570, 606, 782, 836, 878, 894, 900, 901, 902, 904, 905, 908, 909, 910, 911, 912,
+      913, 917
+    ]
   },
   {
     "id": "leaves",
     "name": "leaves",
-    "description": "leaves on branches and plants, green or turning"
+    "description": "leaves on branches and plants, green or turning",
+    "photos": [671, 672, 685, 690, 718, 753, 945]
   },
   {
     "id": "letters",
     "name": "letters",
     "description": "individual letters and characters of any script",
-    "parent": "typography"
+    "parent": "typography",
+    "photos": [84, 101, 391, 720, 928]
   },
   {
     "id": "library",
     "name": "library",
-    "description": "libraries, with their reading rooms, shelves and halls"
+    "description": "libraries, with their reading rooms, shelves and halls",
+    "photos": [651, 653, 655]
   },
   {
     "id": "lichen",
     "name": "lichen",
-    "description": "crusty lichen growing on wood, stone and bark"
+    "description": "crusty lichen growing on wood, stone and bark",
+    "photos": [470, 477, 508, 715, 758]
   },
   {
     "id": "machinery",
     "name": "machinery",
-    "description": "machines and their moving parts"
+    "description": "machines and their moving parts",
+    "photos": [43, 49, 50, 627, 720, 825, 826, 827, 828]
   },
   {
     "id": "machiya",
     "name": "machiya",
     "description": "a traditional Japanese wooden townhouse, often with a shop at the front",
-    "parent": "houses"
+    "parent": "houses",
+    "photos": [345, 347, 865, 885]
   },
   {
     "id": "manhole-covers",
     "name": "manhole-covers",
-    "description": "patterned or worn manhole covers set into streets and sidewalks"
+    "description": "patterned or worn manhole covers set into streets and sidewalks",
+    "photos": [322, 493, 595, 605, 641, 774, 866, 867]
   },
   {
     "id": "market",
     "name": "market",
-    "description": "markets and market halls with stalls and shops"
+    "description": "markets and market halls with stalls and shops",
+    "photos": [177, 178, 180, 182, 219, 578]
   },
   {
     "id": "marsh",
     "name": "marsh",
-    "description": "wetlands of reeds, tall grass and shallow water"
+    "description": "wetlands of reeds, tall grass and shallow water",
+    "photos": [474, 480, 499]
   },
   {
     "id": "minimalism",
     "name": "minimalism",
-    "description": "simple, sparse compositions with lots of empty space"
+    "description": "simple, sparse compositions with lots of empty space",
+    "photos": [
+      3, 25, 32, 45, 55, 62, 65, 71, 76, 100, 108, 110, 146, 150, 157, 162, 172, 175, 181, 183, 184,
+      195, 215, 238, 280, 285, 316, 320, 346, 371, 382, 467, 548, 820, 867, 928
+    ]
   },
   {
     "id": "mirrors",
     "name": "mirrors",
-    "description": "mirrors and the reflections they hold"
+    "description": "mirrors and the reflections they hold",
+    "photos": [72, 125, 179, 683, 719, 929]
   },
   {
     "id": "moat",
     "name": "moat",
     "description": "water-filled ditches around a castle",
-    "parent": "castle"
+    "parent": "castle",
+    "photos": [
+      334, 393, 394, 748, 776, 864, 868, 869, 871, 872, 874, 876, 877, 881, 882, 886, 888, 889, 891,
+      892, 893, 896, 906
+    ]
   },
   {
     "id": "monuments",
     "name": "monuments",
-    "description": "monuments, memorials and landmark structures"
+    "description": "monuments, memorials and landmark structures",
+    "photos": [55, 149, 190, 291, 294, 519, 619, 647, 699, 703, 751, 799, 880]
   },
   {
     "id": "mosque",
     "name": "mosque",
-    "description": "mosques, with their halls, courtyards, lamps and minarets"
+    "description": "mosques, with their halls, courtyards, lamps and minarets",
+    "photos": [272, 273, 274, 275, 276, 277, 278, 279, 288]
   },
   {
     "id": "moss",
     "name": "moss",
     "description": "moss covering stones, wood and the forest floor",
-    "parent": "plants"
+    "parent": "plants",
+    "photos": [
+      83, 89, 90, 103, 114, 215, 286, 287, 309, 310, 315, 324, 394, 448, 753, 763, 784, 802, 814
+    ]
   },
   {
     "id": "motion-blur",
     "name": "motion-blur",
-    "description": "moving people or vehicles blurred by a slow shutter"
+    "description": "moving people or vehicles blurred by a slow shutter",
+    "photos": [52, 179, 226, 383, 563, 566]
   },
   {
     "id": "mountains",
     "name": "mountains",
-    "description": "mountains and mountain ranges, near or on the horizon"
+    "description": "mountains and mountain ranges, near or on the horizon",
+    "photos": [
+      81, 126, 217, 236, 240, 252, 258, 268, 285, 318, 333, 341, 342, 356, 361, 375, 386, 387, 388,
+      393, 395, 396, 399, 402, 403, 405, 406, 407, 409, 417, 419, 433, 452, 458, 767, 769, 785, 786,
+      787, 789, 790, 791, 807, 829, 887, 919, 921, 922, 923, 937, 938, 951, 956, 957, 959, 960
+    ]
   },
   {
     "id": "murals",
     "name": "murals",
     "description": "large paintings on walls and buildings",
-    "parent": "street-art"
+    "parent": "street-art",
+    "photos": [18, 38, 371, 439, 442, 547, 590, 591, 592, 773, 855]
   },
   {
     "id": "museum",
     "name": "museum",
-    "description": "museums and the exhibits inside them"
+    "description": "museums and the exhibits inside them",
+    "photos": [32, 84, 295, 586, 710, 816]
   },
   {
     "id": "mushrooms",
     "name": "mushrooms",
     "description": "capped mushrooms and toadstools",
-    "parent": "fungi"
+    "parent": "fungi",
+    "photos": [8, 85, 91, 92, 286, 287]
   },
   {
     "id": "necropolis",
     "name": "necropolis",
     "description": "ancient burial grounds and city-like clusters of tombs",
-    "parent": "cemetery"
+    "parent": "cemetery",
+    "photos": [289, 291, 294, 361, 362]
   },
   {
     "id": "neon",
     "name": "neon",
-    "description": "glowing neon signs and lights"
+    "description": "glowing neon signs and lights",
+    "photos": [11, 251, 307, 353, 576, 578, 579, 580, 599, 600, 612, 833, 853]
   },
   {
     "id": "night-sky",
     "name": "night-sky",
-    "description": "the moon, stars and Milky Way seen in the sky"
+    "description": "the moon, stars and Milky Way seen in the sky",
+    "photos": [196, 320, 363, 561, 570]
   },
   {
     "id": "night",
     "name": "night",
-    "description": "scenes after dark"
+    "description": "scenes after dark",
+    "photos": [
+      72, 110, 162, 196, 205, 248, 249, 251, 280, 283, 307, 326, 327, 335, 351, 352, 353, 354, 355,
+      370, 377, 438, 439, 440, 441, 442, 467, 553, 554, 557, 558, 562, 563, 566, 567, 569, 571, 572,
+      573, 574, 575, 576, 577, 578, 579, 580, 581, 582, 599, 600, 723, 724, 725, 726, 727, 728, 729,
+      730, 731, 732, 733, 735, 736, 737, 768, 769, 833, 853, 897, 898, 900, 901, 902, 903, 904, 905,
+      908, 909, 910, 911, 912, 913, 914, 917, 927, 930, 932, 933, 934, 935, 936
+    ]
   },
   {
     "id": "nobori",
     "name": "nobori",
     "description": "a tall, narrow Japanese banner hung on a vertical pole, used for shops, festivals and shrines",
-    "parent": "flags"
+    "parent": "flags",
+    "photos": [324, 384, 744, 877]
   },
   {
     "id": "numbers",
     "name": "numbers",
     "description": "painted, printed or stenciled numbers on signs, machines and surfaces",
-    "parent": "typography"
+    "parent": "typography",
+    "photos": [64, 227, 718, 828]
   },
   {
     "id": "observation-towers",
     "name": "observation-towers",
-    "description": "towers built for viewing, and the views from them"
+    "description": "towers built for viewing, and the views from them",
+    "photos": [258, 320, 443, 459, 472, 474, 517, 566, 603]
   },
   {
     "id": "ocean",
     "name": "ocean",
-    "description": "the open sea and its horizon"
+    "description": "the open sea and its horizon",
+    "photos": [
+      134, 135, 136, 138, 198, 199, 206, 293, 314, 316, 318, 414, 416, 423, 427, 428, 429, 433, 764,
+      765, 766, 768, 824, 937, 946, 947, 948, 950
+    ]
   },
   {
     "id": "office-buildings",
     "name": "office-buildings",
-    "description": "office towers and commercial buildings"
+    "description": "office towers and commercial buildings",
+    "photos": [5, 172, 175, 243, 453, 513, 549, 694, 699, 702, 723, 740]
   },
   {
     "id": "omikuji",
     "name": "omikuji",
     "description": "paper fortunes drawn at Japanese temples and shrines, tied to branches or racks to leave bad luck behind",
-    "parent": "prayers"
+    "parent": "prayers",
+    "photos": [379, 380, 382, 802, 812, 817]
   },
   {
     "id": "padlocks",
     "name": "padlocks",
-    "description": "padlocks on fences, gates and chains"
+    "description": "padlocks on fences, gates and chains",
+    "photos": [13, 28, 58, 463, 531]
   },
   {
     "id": "pagoda",
     "name": "pagoda",
-    "description": "tiered towers of East Asian temples and palaces"
+    "description": "tiered towers of East Asian temples and palaces",
+    "photos": [217, 586, 601]
   },
   {
     "id": "palace",
     "name": "palace",
-    "description": "royal palaces, with their halls, gates and courtyards"
+    "description": "royal palaces, with their halls, gates and courtyards",
+    "photos": [
+      3, 4, 5, 10, 12, 126, 127, 128, 129, 130, 209, 210, 211, 212, 213, 217, 452, 563, 584
+    ]
   },
   {
     "id": "palm-trees",
     "name": "palm-trees",
     "description": "palm trees lining streets, gardens and beaches",
-    "parent": "trees"
+    "parent": "trees",
+    "photos": [293, 296, 360, 363, 364, 370, 445, 489, 491]
   },
   {
     "id": "paper",
     "name": "paper",
-    "description": "paper slips, sheets and objects"
+    "description": "paper slips, sheets and objects",
+    "photos": [379, 380, 382, 562, 606, 802, 817, 909, 912]
   },
   {
     "id": "park",
     "name": "park",
-    "description": "city parks and their lawns, paths and benches"
+    "description": "city parks and their lawns, paths and benches",
+    "photos": [
+      9, 23, 40, 42, 46, 55, 66, 69, 78, 102, 104, 105, 106, 152, 159, 163, 164, 165, 166, 167, 168,
+      171, 186, 187, 191, 192, 193, 244, 399, 405, 475, 481, 482, 483, 484, 487, 518, 520, 522, 597,
+      598, 613, 614, 615, 616, 617, 618, 620, 647, 658, 659, 660, 661, 703, 704, 705, 706, 707, 731,
+      921, 961
+    ]
   },
   {
     "id": "path",
     "name": "path",
-    "description": "paths and walkways for people on foot"
+    "description": "paths and walkways for people on foot",
+    "photos": [
+      59, 75, 82, 102, 111, 129, 197, 222, 223, 237, 244, 255, 264, 313, 324, 331, 332, 363, 389,
+      392, 428, 429, 486, 499, 598, 603, 613, 614, 615, 616, 618, 620, 621, 647, 658, 714, 744, 752,
+      777, 782, 795, 796, 798, 805, 807, 816, 818, 878, 894
+    ]
   },
   {
     "id": "patterns",
     "name": "patterns",
-    "description": "repeating shapes, lines and motifs"
+    "description": "repeating shapes, lines and motifs",
+    "photos": [
+      1, 17, 25, 27, 32, 33, 35, 39, 45, 53, 62, 63, 67, 71, 76, 86, 88, 89, 119, 144, 145, 146,
+      150, 157, 172, 173, 174, 175, 176, 183, 185, 256, 260, 261, 262, 269, 272, 279, 280, 288, 298,
+      308, 322, 328, 346, 397, 421, 457, 463, 465, 468, 478, 500, 521, 535, 536, 537, 538, 539, 540,
+      548, 555, 558, 564, 609, 640, 695, 697, 698, 702, 713, 727, 774, 810, 811, 847, 861, 894, 901,
+      931
+    ]
   },
   {
     "id": "pavilion",
     "name": "pavilion",
-    "description": "open-sided garden and palace buildings, including gazebos"
+    "description": "open-sided garden and palace buildings, including gazebos",
+    "photos": [1, 10, 163, 211, 468, 480, 520, 521, 522, 550, 551, 857, 862]
   },
   {
     "id": "pedestrians",
     "name": "pedestrians",
-    "description": "people walking through streets and public spaces"
+    "description": "people walking through streets and public spaces",
+    "photos": [
+      2, 6, 11, 14, 18, 40, 41, 42, 54, 74, 75, 102, 104, 105, 125, 127, 131, 148, 151, 158, 159,
+      167, 179, 181, 184, 186, 210, 219, 220, 221, 222, 223, 244, 250, 254, 259, 265, 266, 272, 274,
+      282, 301, 302, 304, 306, 319, 333, 351, 352, 377, 392, 394, 399, 400, 401, 403, 404, 434, 444,
+      448, 449, 453, 483, 486, 488, 493, 513, 515, 516, 520, 525, 526, 527, 528, 529, 530, 533, 535,
+      547, 552, 571, 573, 576, 578, 579, 580, 581, 582, 583, 587, 588, 599, 600, 607, 612, 613, 615,
+      620, 634, 638, 643, 648, 649, 656, 667, 694, 719, 724, 725, 728, 729, 736, 770, 772, 801, 806,
+      808, 819, 840, 875, 884, 885, 889, 908, 913
+    ]
   },
   {
     "id": "pier",
     "name": "pier",
-    "description": "piers and docks reaching out over the water"
+    "description": "piers and docks reaching out over the water",
+    "photos": [68, 202, 204, 317, 399, 481, 484, 488]
   },
   {
     "id": "pigeons",
     "name": "pigeons",
     "description": "pigeons in streets, parks and plazas",
-    "parent": "birds"
+    "parent": "birds",
+    "photos": [23, 46, 152, 187, 257, 524]
   },
   {
     "id": "pilings",
     "name": "pilings",
-    "description": "wooden or concrete posts standing in water, often remains of old piers"
+    "description": "wooden or concrete posts standing in water, often remains of old piers",
+    "photos": [61, 68, 108, 109, 204]
   },
   {
     "id": "pine-trees",
     "name": "pine-trees",
     "description": "pine trees in forests, gardens and temple grounds",
-    "parent": "trees"
+    "parent": "trees",
+    "photos": [
+      10, 213, 253, 267, 333, 334, 337, 379, 380, 398, 402, 432, 464, 472, 473, 505, 506, 507, 508,
+      520, 686, 693, 748, 793, 795, 796, 798, 800, 823, 872, 888, 896, 950
+    ]
   },
   {
     "id": "pipes",
     "name": "pipes",
-    "description": "exposed pipes running along walls, machines and stations"
+    "description": "exposed pipes running along walls, machines and stations",
+    "photos": [593, 602, 721, 827]
   },
   {
     "id": "plants",
     "name": "plants",
-    "description": "plants of all kinds, from moss and grass to trees"
+    "description": "plants of all kinds, from moss and grass to trees",
+    "photos": [
+      8, 37, 89, 102, 115, 120, 139, 149, 153, 155, 287, 343, 431, 542, 546, 611, 636, 673, 675,
+      680, 685, 718, 753, 780, 883, 924
+    ]
   },
   {
     "id": "plaques",
     "name": "plaques",
-    "description": "wooden or metal plaques with names, prayers or dedications"
+    "description": "wooden or metal plaques with names, prayers or dedications",
+    "photos": [717, 762, 812, 870]
   },
   {
     "id": "platform",
     "name": "platform",
     "description": "train and subway platforms",
-    "parent": "train-station"
+    "parent": "train-station",
+    "photos": [
+      2, 6, 7, 22, 25, 65, 74, 116, 125, 151, 156, 383, 623, 625, 626, 738, 830, 831, 846, 851, 938,
+      939, 940, 942, 943, 952, 953, 954, 955
+    ]
   },
   {
     "id": "plaza",
     "name": "plaza",
-    "description": "open public squares and plazas"
+    "description": "open public squares and plazas",
+    "photos": [130, 167, 170, 401, 694, 704, 841]
   },
   {
     "id": "pond",
     "name": "pond",
-    "description": "ponds in parks, gardens and palaces"
+    "description": "ponds in parks, gardens and palaces",
+    "photos": [
+      1, 10, 78, 105, 160, 211, 253, 481, 484, 485, 487, 488, 510, 511, 659, 660, 661, 670, 675,
+      680, 706, 707
+    ]
   },
   {
     "id": "posters",
     "name": "posters",
-    "description": "posters and paste-ups on walls and storefronts"
+    "description": "posters and paste-ups on walls and storefronts",
+    "photos": [15, 36, 47, 57, 182, 514, 879]
   },
   {
     "id": "power-lines",
     "name": "power-lines",
     "description": "overhead electrical lines strung between utility poles along streets",
-    "parent": "cables"
+    "parent": "cables",
+    "photos": [
+      93, 116, 124, 232, 250, 304, 319, 320, 321, 337, 338, 340, 341, 342, 357, 361, 372, 373, 374,
+      395, 400, 406, 407, 408, 409, 412, 413, 414, 430, 436, 449, 454, 527, 530, 573, 601, 771, 772,
+      788, 822, 865, 885, 887, 915, 919, 938, 949, 951
+    ]
   },
   {
     "id": "prayers",
     "name": "prayers",
-    "description": "prayers, offerings and wishes left at temples and shrines"
+    "description": "prayers, offerings and wishes left at temples and shrines",
+    "photos": [308, 328, 379, 380, 507, 541, 545, 546, 556, 802, 803, 812]
   },
   {
     "id": "promenade",
     "name": "promenade",
     "description": "wide walkways along a waterfront",
-    "parent": "path"
+    "parent": "path",
+    "photos": [371, 422, 425, 426, 434, 446, 447, 700, 878]
   },
   {
     "id": "pumpkins",
     "name": "pumpkins",
-    "description": "pumpkins on stoops, stands and market displays"
+    "description": "pumpkins on stoops, stands and market displays",
+    "photos": [48, 635, 636]
   },
   {
     "id": "pyramids",
     "name": "pyramids",
-    "description": "the pyramids of ancient Egypt"
+    "description": "the pyramids of ancient Egypt",
+    "photos": [276, 289, 290, 291, 294, 295, 362, 363]
   },
   {
     "id": "railway",
     "name": "railway",
-    "description": "railway tracks and the trains on them"
+    "description": "railway tracks and the trains on them",
+    "photos": [
+      7, 22, 24, 44, 64, 65, 74, 116, 151, 156, 314, 340, 738, 739, 825, 846, 847, 848, 851, 918,
+      919, 924, 938, 940, 942, 943, 944, 952, 954
+    ]
   },
   {
     "id": "rain",
     "name": "rain",
-    "description": "rainy scenes with wet streets and umbrellas"
+    "description": "rainy scenes with wet streets and umbrellas",
+    "photos": [
+      351, 352, 353, 354, 578, 579, 580, 581, 582, 596, 614, 615, 616, 618, 724, 726, 729, 731, 735,
+      787, 788, 889
+    ]
   },
   {
     "id": "reflections",
     "name": "reflections",
-    "description": "scenes mirrored in water, glass or other shiny surfaces"
+    "description": "scenes mirrored in water, glass or other shiny surfaces",
+    "photos": [
+      1, 7, 10, 31, 51, 68, 78, 94, 125, 134, 173, 174, 175, 176, 179, 185, 195, 202, 204, 211, 220,
+      221, 222, 223, 224, 253, 285, 295, 307, 326, 334, 337, 353, 354, 481, 484, 485, 487, 488, 497,
+      510, 511, 578, 579, 580, 581, 596, 659, 677, 683, 701, 719, 724, 726, 731, 732, 750, 868, 869,
+      872, 876, 877, 881, 882, 891, 895, 906, 914, 920, 927, 930, 935
+    ]
   },
   {
     "id": "repetition",
     "name": "repetition",
-    "description": "the same element repeated many times in the frame"
+    "description": "the same element repeated many times in the frame",
+    "photos": [
+      12, 17, 19, 35, 45, 48, 56, 62, 64, 67, 68, 76, 84, 87, 89, 91, 92, 101, 106, 107, 108, 117,
+      125, 129, 145, 162, 172, 175, 228, 229, 256, 261, 262, 308, 309, 310, 317, 372, 412, 414, 421,
+      422, 430, 436, 438, 445, 455, 457, 462, 463, 467, 500, 523, 535, 536, 537, 538, 541, 544, 548,
+      549, 555, 556, 558, 695, 702, 802, 831, 838, 839, 843, 904, 905, 911, 931
+    ]
   },
   {
     "id": "reptiles",
     "name": "reptiles",
-    "description": "lizards, snakes and other reptiles"
+    "description": "lizards, snakes and other reptiles",
+    "photos": [139, 155, 166]
   },
   {
     "id": "river",
     "name": "river",
-    "description": "rivers and the land along them"
+    "description": "rivers and the land along them",
+    "photos": [34, 61, 68, 73, 79, 81, 112, 240, 241, 352, 456, 458, 700, 744, 750, 767, 920, 960]
   },
   {
     "id": "road",
     "name": "road",
-    "description": "streets and roads, in cities or out in the country"
+    "description": "streets and roads, in cities or out in the country",
+    "photos": [
+      93, 120, 124, 158, 194, 201, 218, 225, 226, 235, 242, 270, 300, 311, 314, 321, 323, 333, 340,
+      341, 355, 371, 404, 406, 407, 409, 412, 416, 417, 418, 419, 420, 422, 424, 425, 427, 428, 430,
+      432, 444, 445, 453, 462, 490, 492, 493, 494, 515, 517, 566, 567, 569, 596, 632, 634, 642, 646,
+      667, 709, 711, 741, 790, 791, 822, 829, 844, 865, 885, 887, 916, 926, 948, 951, 956, 957, 958,
+      959
+    ]
   },
   {
     "id": "rock-formations",
     "name": "rock-formations",
-    "description": "striking natural rocks, cliffs and outcrops"
+    "description": "striking natural rocks, cliffs and outcrops",
+    "photos": [
+      79, 192, 230, 235, 245, 314, 336, 365, 366, 368, 432, 433, 705, 823, 824, 850, 856, 857, 863,
+      950
+    ]
   },
   {
     "id": "romance",
     "name": "romance",
-    "description": "couples, proposals, love locks and other signs of love"
+    "description": "couples, proposals, love locks and other signs of love",
+    "photos": [28, 463, 705, 717]
   },
   {
     "id": "rooftops",
     "name": "rooftops",
-    "description": "roofs seen from above or along a skyline"
+    "description": "roofs seen from above or along a skyline",
+    "photos": [
+      3, 44, 217, 245, 247, 248, 276, 311, 323, 356, 357, 370, 386, 387, 388, 395, 396, 443, 444,
+      457, 460, 461, 462, 491, 500, 561, 570, 601, 711, 745, 766, 783, 786, 787, 830, 831, 835, 944,
+      949
+    ]
   },
   {
     "id": "roots",
     "name": "roots",
-    "description": "tree roots spreading over the ground and stones"
+    "description": "tree roots spreading over the ground and stones",
+    "photos": [286, 640, 687]
   },
   {
     "id": "rope",
     "name": "rope",
-    "description": "ropes and cords, hanging, tied or coiled"
+    "description": "ropes and cords, hanging, tied or coiled",
+    "photos": [329, 378, 384, 385, 431, 506, 509, 512, 670, 760, 794, 809, 810, 907]
   },
   {
     "id": "rowhouses",
     "name": "rowhouses",
     "description": "attached houses sharing side walls, built in a continuous row",
-    "parent": "houses"
+    "parent": "houses",
+    "photos": [642, 645, 646, 657]
   },
   {
     "id": "ruins",
     "name": "ruins",
-    "description": "the remains of ancient or abandoned structures"
+    "description": "the remains of ancient or abandoned structures",
+    "photos": [68, 292, 358, 359, 369, 389, 393]
   },
   {
     "id": "rust",
     "name": "rust",
-    "description": "rusted metal surfaces"
+    "description": "rusted metal surfaces",
+    "photos": [20, 53, 58, 63, 101, 112, 180, 227, 300, 410, 531, 585, 593, 602, 610, 641, 654, 827]
   },
   {
     "id": "sailboats",
     "name": "sailboats",
     "description": "boats with masts and sails",
-    "parent": "boats"
+    "parent": "boats",
+    "photos": [204, 207, 228, 229, 230, 375, 399, 405, 733]
   },
   {
     "id": "sand",
     "name": "sand",
-    "description": "sandy ground on beaches, deserts and gardens"
+    "description": "sandy ground on beaches, deserts and gardens",
+    "photos": [
+      134, 137, 140, 141, 142, 143, 144, 147, 157, 318, 362, 366, 367, 368, 421, 422, 423, 425, 426,
+      433, 879
+    ]
   },
   {
     "id": "sando",
     "name": "sando",
     "description": "the approach path leading to a Japanese shrine or temple",
-    "parent": "path"
+    "parent": "path",
+    "photos": [333, 348, 392, 505, 790, 791, 792, 793, 795, 796, 798, 801, 819, 840]
   },
   {
     "id": "scaffolding",
     "name": "scaffolding",
-    "description": "temporary frames of poles and planks put up around buildings for work or repairs"
+    "description": "temporary frames of poles and planks put up around buildings for work or repairs",
+    "photos": [290, 358, 719]
   },
   {
     "id": "scale",
     "name": "scale",
-    "description": "people or objects dwarfed by their surroundings, showing their size"
+    "description": "people or objects dwarfed by their surroundings, showing their size",
+    "photos": [236, 285, 291, 493, 701]
   },
   {
     "id": "sculpture",
     "name": "sculpture",
-    "description": "sculptures and statues in public spaces"
+    "description": "sculptures and statues in public spaces",
+    "photos": [37, 55, 99, 153, 190, 257, 318, 554, 619, 674, 755, 757, 781, 883]
   },
   {
     "id": "seagulls",
     "name": "seagulls",
     "description": "gulls on beaches, piers and in flight",
-    "parent": "birds"
+    "parent": "birds",
+    "photos": [108, 109, 134, 135, 136, 137, 206, 207, 706]
   },
   {
     "id": "seaweed",
     "name": "seaweed",
-    "description": "seaweed washed up or clinging to rocks"
+    "description": "seaweed washed up or clinging to rocks",
+    "photos": [95, 96, 98, 141, 142]
   },
   {
     "id": "seigaiha",
     "name": "seigaiha",
     "description": "a traditional Japanese pattern of overlapping concentric arcs that look like waves",
-    "parent": "patterns"
+    "parent": "patterns",
+    "photos": [846, 847, 848, 851]
   },
   {
     "id": "senjafuda",
     "name": "senjafuda",
     "description": "name slips pasted by pilgrims on Japanese temple and shrine buildings",
-    "parent": "prayers"
+    "parent": "prayers",
+    "photos": [350, 466, 509]
   },
   {
     "id": "shadows",
     "name": "shadows",
-    "description": "strong shadows that shape the composition"
+    "description": "strong shadows that shape the composition",
+    "photos": [
+      14, 22, 26, 40, 46, 55, 148, 163, 167, 184, 213, 214, 221, 233, 262, 264, 275, 278, 295, 346,
+      368, 380, 382, 414, 421, 426, 430, 465, 479, 483, 519, 623, 739, 918
+    ]
   },
   {
     "id": "shells",
     "name": "shells",
-    "description": "seashells on sand and rocks"
+    "description": "seashells on sand and rocks",
+    "photos": [97, 140, 141, 142, 143, 144, 145, 147, 233]
   },
   {
     "id": "shide",
     "name": "shide",
     "description": "zigzag paper streamers hung at Shinto shrines to mark sacred spaces",
-    "parent": "shrine"
+    "parent": "shrine",
+    "photos": [329, 381, 506, 507, 509, 794, 809, 821]
   },
   {
     "id": "shimenawa",
     "name": "shimenawa",
     "description": "sacred straw ropes marking holy places at Shinto shrines",
-    "parent": "shrine"
+    "parent": "shrine",
+    "photos": [329, 381, 505, 506, 507, 509, 510, 511, 784, 794, 803, 806, 809, 810, 813, 821, 907]
   },
   {
     "id": "shinto",
     "name": "shinto",
-    "description": "Shinto shrines, gates, ropes and rituals"
+    "description": "Shinto shrines, gates, ropes and rituals",
+    "photos": [
+      329, 333, 381, 390, 392, 505, 506, 507, 509, 510, 511, 755, 759, 760, 762, 777, 779, 780, 784,
+      790, 791, 792, 793, 794, 795, 796, 798, 799, 800, 801, 802, 803, 804, 806, 807, 808, 809, 810,
+      811, 812, 813, 814, 815, 817, 818, 819, 820, 821, 823, 824, 829, 834, 835, 836, 837, 838, 839,
+      840, 841, 842, 843, 844, 845, 903, 907
+    ]
   },
   {
     "id": "shoji",
     "name": "shoji",
     "description": "Japanese sliding doors and screens of paper on a wooden lattice",
-    "parent": "doors"
+    "parent": "doors",
+    "photos": [343, 344, 345, 346, 347]
   },
   {
     "id": "shotengai",
     "name": "shotengai",
     "description": "a Japanese shopping street, often under a covered arcade",
-    "parent": "covered-street"
+    "parent": "covered-street",
+    "photos": [302, 303, 770]
   },
   {
     "id": "shrine",
     "name": "shrine",
-    "description": "shrines of any faith, such as Shinto shrines and Korean royal ancestral shrines"
+    "description": "shrines of any faith, such as Shinto shrines and Korean royal ancestral shrines",
+    "photos": [
+      252, 254, 255, 329, 348, 381, 505, 507, 509, 510, 511, 512, 759, 760, 762, 779, 780, 803, 804,
+      806, 807, 808, 814, 815, 817, 823, 824, 834, 835, 836, 837, 838, 841, 842, 843, 845, 903, 907
+    ]
   },
   {
     "id": "sidewalk",
     "name": "sidewalk",
-    "description": "sidewalks and the life along them"
+    "description": "sidewalks and the life along them",
+    "photos": [
+      11, 14, 38, 40, 46, 66, 72, 161, 201, 203, 205, 214, 270, 297, 299, 300, 341, 436, 439, 441,
+      453, 513, 514, 516, 526, 530, 552, 569, 583, 588, 592, 595, 605, 608, 609, 630, 634, 637, 638,
+      644, 649, 656, 666, 719, 724, 737, 845, 884
+    ]
   },
   {
     "id": "signage",
     "name": "signage",
-    "description": "shop signs, street signs, notices and labels"
+    "description": "shop signs, street signs, notices and labels",
+    "photos": [
+      6, 11, 13, 16, 17, 20, 22, 30, 46, 48, 59, 74, 120, 131, 132, 156, 161, 169, 177, 180, 200,
+      203, 205, 208, 219, 225, 231, 232, 250, 251, 282, 297, 299, 302, 303, 304, 305, 306, 307, 319,
+      321, 325, 327, 348, 351, 353, 354, 364, 373, 377, 383, 384, 401, 404, 406, 407, 410, 436, 437,
+      441, 450, 453, 454, 469, 470, 513, 514, 515, 516, 525, 526, 527, 528, 529, 530, 533, 552, 574,
+      575, 576, 579, 580, 581, 582, 583, 594, 599, 600, 612, 626, 630, 664, 718, 722, 736, 737, 770,
+      771, 788, 798, 816, 833, 853, 883, 884, 890, 898, 945, 953, 957
+    ]
   },
   {
     "id": "signposts",
     "name": "signposts",
     "description": "posts with direction or trail signs",
-    "parent": "signage"
+    "parent": "signage",
+    "photos": [82, 111, 200, 364, 412, 464, 567, 569, 588, 630, 666, 712]
   },
   {
     "id": "silhouettes",
     "name": "silhouettes",
-    "description": "people or objects seen as dark shapes against light"
+    "description": "people or objects seen as dark shapes against light",
+    "photos": [
+      3, 34, 68, 71, 73, 135, 136, 138, 148, 151, 154, 158, 168, 196, 212, 220, 221, 263, 275, 278,
+      288, 295, 296, 302, 316, 363, 415, 418, 489, 493, 707, 728, 792, 793, 820, 873, 913, 934, 935,
+      936
+    ]
   },
   {
     "id": "skylights",
     "name": "skylights",
     "description": "windows set into roofs and ceilings, including round oculi",
-    "parent": "windows"
+    "parent": "windows",
+    "photos": [45, 150, 280, 302]
   },
   {
     "id": "skyline",
     "name": "skyline",
-    "description": "a city's outline of buildings against the sky"
+    "description": "a city's outline of buildings against the sky",
+    "photos": [
+      31, 34, 39, 41, 44, 61, 73, 154, 244, 246, 258, 263, 267, 268, 276, 362, 458, 700, 707, 832,
+      915, 923
+    ]
   },
   {
     "id": "skyscrapers",
     "name": "skyscrapers",
-    "description": "very tall towers"
+    "description": "very tall towers",
+    "photos": [
+      4, 31, 34, 35, 39, 41, 44, 61, 67, 76, 94, 131, 154, 174, 209, 244, 246, 258, 268, 316, 326,
+      355, 459, 514, 517, 612, 616, 617, 643, 667, 696, 699, 701, 708, 709, 711, 723, 735, 738, 832,
+      916, 924
+    ]
   },
   {
     "id": "smartphones",
     "name": "smartphones",
-    "description": "people using their phones"
+    "description": "people using their phones",
+    "photos": [29, 106, 181, 182]
   },
   {
     "id": "snow",
     "name": "snow",
-    "description": "snow-covered scenes and falling snow"
+    "description": "snow-covered scenes and falling snow",
+    "photos": [
+      64, 69, 93, 104, 105, 106, 110, 235, 236, 237, 238, 239, 240, 241, 242, 285, 685, 686
+    ]
   },
   {
     "id": "sports",
     "name": "sports",
-    "description": "people playing or watching sports, and the courts, fields and gear they use"
+    "description": "people playing or watching sports, and the courts, fields and gear they use",
+    "photos": [171, 421, 498, 921, 961]
   },
   {
     "id": "stairs",
     "name": "stairs",
-    "description": "staircases and steps, indoors or out"
+    "description": "staircases and steps, indoors or out",
+    "photos": [
+      99, 106, 120, 130, 243, 249, 265, 266, 282, 284, 289, 290, 339, 357, 358, 401, 431, 446, 472,
+      505, 510, 522, 551, 568, 572, 577, 624, 631, 635, 636, 674, 759, 779, 780, 782, 804, 815, 864
+    ]
   },
   {
     "id": "statues",
     "name": "statues",
     "description": "statues of people and animals",
-    "parent": "sculpture"
+    "parent": "sculpture",
+    "photos": [
+      55, 99, 190, 293, 301, 315, 324, 512, 534, 542, 557, 560, 674, 755, 781, 800, 839, 856, 863
+    ]
   },
   {
     "id": "steam",
     "name": "steam",
-    "description": "steam and vapor rising from streets, vents and food stalls"
+    "description": "steam and vapor rising from streets, vents and food stalls",
+    "photos": [708, 725, 726, 899]
   },
   {
     "id": "steel",
     "name": "steel",
-    "description": "steel structures, beams and surfaces"
+    "description": "steel structures, beams and surfaces",
+    "photos": [
+      39, 43, 45, 49, 50, 59, 63, 65, 75, 112, 117, 150, 173, 176, 180, 242, 300, 459, 549, 627,
+      710, 825, 826, 931
+    ]
   },
   {
     "id": "stickers",
     "name": "stickers",
     "description": "stickers layered on signs, poles and walls",
-    "parent": "street-art"
+    "parent": "street-art",
+    "photos": [11, 13, 15, 30, 47, 60, 100, 133, 189, 299, 589, 592, 593]
   },
   {
     "id": "stones",
     "name": "stones",
-    "description": "stones and rocks, natural or worked"
+    "description": "stones and rocks, natural or worked",
+    "photos": [
+      12, 37, 55, 61, 78, 79, 81, 83, 95, 96, 97, 98, 102, 143, 153, 155, 160, 215, 220, 221, 222,
+      223, 224, 233, 257, 259, 271, 284, 285, 289, 290, 291, 293, 294, 309, 310, 315, 336, 337, 348,
+      389, 390, 435, 446, 447, 448, 451, 495, 504, 508, 512, 519, 543, 544, 650, 654, 663, 682, 684,
+      687, 713, 752, 753, 754, 756, 757, 758, 764, 765, 779, 784, 799, 856, 871, 880
+    ]
   },
   {
     "id": "storefronts",
     "name": "storefronts",
-    "description": "shop fronts, windows and displays"
+    "description": "shop fronts, windows and displays",
+    "photos": [
+      11, 17, 20, 38, 48, 120, 131, 132, 169, 171, 177, 184, 203, 205, 219, 250, 251, 282, 283, 304,
+      305, 306, 319, 400, 437, 438, 441, 449, 450, 513, 514, 515, 516, 524, 525, 526, 529, 533, 552,
+      567, 571, 574, 575, 577, 581, 583, 607, 611, 730, 736, 770, 773, 853, 865, 890
+    ]
   },
   {
     "id": "stream",
     "name": "stream",
-    "description": "small streams and creeks"
+    "description": "small streams and creeks",
+    "photos": [79, 220, 221, 222, 223, 224, 239, 446, 447, 448, 496, 497, 682]
   },
   {
     "id": "street-art",
     "name": "street-art",
-    "description": "art made in public spaces, such as murals, paste-ups, stencils and stickers"
+    "description": "art made in public spaces, such as murals, paste-ups, stencils and stickers",
+    "photos": [
+      13, 15, 18, 36, 38, 46, 47, 57, 60, 66, 100, 189, 214, 439, 442, 532, 589, 590, 591, 592, 608,
+      773
+    ]
   },
   {
     "id": "street-food",
     "name": "street-food",
-    "description": "food cooked and sold at stalls, carts and market lanes"
+    "description": "food cooked and sold at stalls, carts and market lanes",
+    "photos": [219, 578, 897, 898, 899]
   },
   {
     "id": "street-lights",
     "name": "street-lights",
     "description": "lamps on poles lighting streets, paths and parks",
-    "parent": "lamps"
+    "parent": "lamps",
+    "photos": [
+      24, 40, 104, 105, 106, 171, 193, 283, 299, 313, 363, 371, 372, 399, 408, 415, 432, 438, 440,
+      444, 445, 566, 567, 569, 572, 575, 587, 597, 615, 617, 618, 637, 700, 724, 729, 730
+    ]
   },
   {
     "id": "street-performers",
     "name": "street-performers",
-    "description": "buskers and performers entertaining crowds in public"
+    "description": "buskers and performers entertaining crowds in public",
+    "photos": [40, 164, 165, 166, 170, 186, 188, 192, 193, 208]
   },
   {
     "id": "string-lights",
     "name": "string-lights",
     "description": "strands of small lights or lanterns strung overhead",
-    "parent": "lamps"
+    "parent": "lamps",
+    "photos": [249, 283, 438, 442, 467, 525, 528, 573, 577, 731]
   },
   {
     "id": "subway",
     "name": "subway",
-    "description": "subway stations, platforms and trains"
+    "description": "subway stations, platforms and trains",
+    "photos": [
+      2, 6, 7, 22, 25, 27, 29, 45, 51, 65, 74, 125, 151, 208, 383, 623, 624, 625, 626, 627, 628,
+      698, 721, 722, 735, 738
+    ]
   },
   {
     "id": "sunrise",
     "name": "sunrise",
-    "description": "the sun rising, and the light of early morning"
+    "description": "the sun rising, and the light of early morning",
+    "photos": [135, 136, 138, 363]
   },
   {
     "id": "symmetry",
     "name": "symmetry",
-    "description": "compositions balanced around a central line"
+    "description": "compositions balanced around a central line",
+    "photos": [
+      1, 2, 45, 50, 53, 59, 62, 71, 75, 113, 117, 118, 129, 150, 178, 237, 269, 270, 385, 521, 543,
+      550, 585, 604, 618, 633, 727, 837, 841, 842, 903, 941
+    ]
   },
   {
     "id": "tall-grass",
     "name": "tall-grass",
     "description": "tall grasses and reeds",
-    "parent": "grass"
+    "parent": "grass",
+    "photos": [194, 197, 234, 405, 499, 712]
   },
   {
     "id": "tatami",
     "name": "tatami",
-    "description": "Japanese woven straw floor mats"
+    "description": "Japanese woven straw floor mats",
+    "photos": [343, 344, 345]
   },
   {
     "id": "temple",
     "name": "temple",
-    "description": "temples and their halls, gates and grounds"
+    "description": "temples and their halls, gates and grounds",
+    "photos": [
+      308, 309, 311, 312, 313, 315, 324, 328, 339, 348, 349, 350, 358, 359, 378, 384, 455, 464, 466,
+      534, 545, 547, 553, 557, 559, 560, 854, 855, 857, 858, 861, 862, 863
+    ]
   },
   {
     "id": "tenshu",
     "name": "tenshu",
     "description": "the main keep or tower of a Japanese castle",
-    "parent": "castle"
+    "parent": "castle",
+    "photos": [334, 335, 775, 785, 873, 888]
   },
   {
     "id": "texture",
     "name": "texture",
-    "description": "close views of rough, worn or detailed surfaces"
+    "description": "close views of rough, worn or detailed surfaces",
+    "photos": [
+      15, 33, 37, 55, 63, 77, 85, 86, 87, 88, 89, 114, 119, 133, 140, 145, 146, 147, 156, 180, 181,
+      183, 189, 215, 227, 233, 260, 271, 280, 284, 292, 322, 330, 336, 350, 382, 391, 397, 447, 466,
+      470, 477, 478, 500, 504, 519, 531, 548, 564, 593, 595, 602, 605, 621, 627, 640, 641, 654, 690,
+      695, 697, 713, 715, 721, 758, 761, 809, 810, 867, 880
+    ]
   },
   {
     "id": "tiles",
     "name": "tiles",
-    "description": "tiled floors and walls, from ceramic subway tiles to paving"
+    "description": "tiled floors and walls, from ceramic subway tiles to paving",
+    "photos": [695, 698, 770]
   },
   {
     "id": "torii",
     "name": "torii",
     "description": "the gate marking the entrance to a Shinto shrine",
-    "parent": "shrine"
+    "parent": "shrine",
+    "photos": [
+      310, 331, 332, 333, 348, 381, 392, 505, 506, 510, 511, 777, 780, 784, 790, 791, 792, 793, 801,
+      818, 820, 823, 829, 834, 838, 839, 840, 844
+    ]
   },
   {
     "id": "toro",
     "name": "toro",
     "description": "Japanese stone or metal lanterns lining temple and shrine grounds",
-    "parent": "lanterns"
+    "parent": "lanterns",
+    "photos": [
+      157, 309, 310, 324, 331, 332, 348, 505, 508, 510, 511, 751, 752, 763, 789, 792, 796, 818, 819,
+      841, 871, 903
+    ]
   },
   {
     "id": "tourists",
     "name": "tourists",
-    "description": "visitors sightseeing, posing and taking photos"
+    "description": "visitors sightseeing, posing and taking photos",
+    "photos": [
+      4, 5, 61, 73, 126, 127, 128, 130, 159, 165, 167, 168, 169, 170, 210, 212, 213, 216, 252, 267,
+      272, 289, 291, 294, 301, 305, 306, 359, 362, 366, 369, 403, 449, 452, 584, 603, 661, 801, 803,
+      804, 812, 815, 824, 907
+    ]
   },
   {
     "id": "traditional-clothing",
     "name": "traditional-clothing",
-    "description": "people wearing their culture's traditional dress"
+    "description": "people wearing their culture's traditional dress",
+    "photos": [16, 128, 213]
   },
   {
     "id": "traffic-lights",
     "name": "traffic-lights",
-    "description": "traffic lights and pedestrian crossing signals"
+    "description": "traffic lights and pedestrian crossing signals",
+    "photos": [374, 400, 664]
   },
   {
     "id": "traffic",
     "name": "traffic",
-    "description": "streams of cars and buses on busy roads"
+    "description": "streams of cars and buses on busy roads",
+    "photos": [
+      132, 226, 270, 319, 355, 456, 517, 563, 566, 575, 596, 642, 643, 648, 708, 709, 711, 725, 726,
+      771, 844, 926, 956, 958
+    ]
   },
   {
     "id": "train-station",
     "name": "train-station",
-    "description": "train stations, their halls and platforms"
+    "description": "train stations, their halls and platforms",
+    "photos": [
+      2, 52, 71, 116, 117, 118, 148, 156, 623, 624, 625, 626, 722, 728, 787, 830, 831, 938, 939,
+      940, 941, 942, 943, 952, 953, 954, 955
+    ]
   },
   {
     "id": "trains",
     "name": "trains",
-    "description": "trains and subway cars"
+    "description": "trains and subway cars",
+    "photos": [
+      7, 22, 24, 51, 64, 116, 340, 383, 625, 626, 628, 738, 787, 825, 826, 846, 847, 848, 851, 942,
+      943, 952, 953, 954, 955
+    ]
   },
   {
     "id": "trees",
     "name": "trees",
     "description": "trees of all kinds, alone or in groups",
-    "parent": "plants"
+    "parent": "plants",
+    "photos": [
+      10, 24, 31, 40, 41, 81, 93, 102, 103, 104, 105, 111, 113, 114, 128, 152, 153, 154, 157, 158,
+      163, 167, 168, 192, 193, 197, 200, 209, 211, 218, 220, 221, 222, 223, 231, 232, 234, 237, 238,
+      239, 243, 248, 252, 253, 255, 257, 259, 264, 265, 266, 270, 282, 312, 313, 338, 347, 373, 374,
+      387, 392, 401, 404, 409, 412, 415, 416, 418, 430, 435, 436, 440, 443, 444, 445, 462, 468, 469,
+      470, 471, 474, 475, 480, 481, 482, 483, 484, 485, 486, 487, 488, 490, 492, 493, 494, 496, 498,
+      517, 526, 551, 559, 586, 587, 588, 597, 598, 613, 614, 615, 617, 618, 634, 637, 638, 640, 642,
+      644, 645, 646, 647, 649, 656, 658, 659, 660, 662, 665, 667, 668, 670, 671, 682, 683, 691, 692,
+      694, 699, 705, 706, 707, 710, 714, 715, 716, 740, 741, 742, 750, 752, 754, 756, 775, 777, 783,
+      785, 790, 791, 805, 812, 817, 819, 862, 873, 875, 878, 884, 891, 918, 922, 925, 926, 945, 946,
+      947, 961
+    ]
   },
   {
     "id": "twilight",
     "name": "twilight",
-    "description": "the soft light around sunset and dusk"
+    "description": "the soft light around sunset and dusk",
+    "photos": [
+      94, 134, 154, 204, 246, 247, 305, 341, 342, 363, 372, 373, 374, 375, 395, 489, 491, 559, 596,
+      612, 766, 767, 768, 769
+    ]
   },
   {
     "id": "typography",
     "name": "typography",
-    "description": "lettering and type on signs, objects and walls"
+    "description": "lettering and type on signs, objects and walls",
+    "photos": [
+      15, 20, 25, 46, 60, 84, 100, 101, 156, 180, 200, 208, 218, 227, 231, 232, 270, 321, 325, 327,
+      391, 401, 410, 439, 441, 466, 498, 589, 594, 612, 641, 720, 866, 870, 928, 931, 932
+    ]
   },
   {
     "id": "umbrellas",
     "name": "umbrellas",
-    "description": "umbrellas and parasols, against rain or sun"
+    "description": "umbrellas and parasols, against rain or sun",
+    "photos": [
+      48, 126, 127, 216, 250, 282, 301, 351, 352, 353, 401, 527, 578, 579, 580, 582, 611, 620, 729,
+      771, 889, 896
+    ]
   },
   {
     "id": "urban-decay",
     "name": "urban-decay",
-    "description": "worn, grimy and neglected city surfaces"
+    "description": "worn, grimy and neglected city surfaces",
+    "photos": [
+      15, 20, 21, 30, 36, 57, 58, 63, 133, 177, 225, 227, 234, 454, 532, 568, 593, 610, 627, 695
+    ]
   },
   {
     "id": "village",
     "name": "village",
-    "description": "small towns and villages"
+    "description": "small towns and villages",
+    "photos": [238, 240, 337, 338, 341, 342, 361, 919, 925, 944, 949, 951, 959, 960]
   },
   {
     "id": "vintage",
     "name": "vintage",
-    "description": "old objects and fixtures from past decades"
+    "description": "old objects and fixtures from past decades",
+    "photos": [84, 101, 178, 365, 410, 720, 734, 825, 826, 827, 828]
   },
   {
     "id": "volleyball",
     "name": "volleyball",
     "description": "people playing volleyball, often on the beach",
-    "parent": "sports"
+    "parent": "sports",
+    "photos": [421, 422, 426, 427, 428, 434]
   },
   {
     "id": "wabi-sabi",
     "name": "wabi-sabi",
-    "description": "the Japanese beauty of weathered, imperfect and aging things"
+    "description": "the Japanese beauty of weathered, imperfect and aging things",
+    "photos": [309, 310, 330, 350, 397, 753, 763, 814]
   },
   {
     "id": "walls",
     "name": "walls",
-    "description": "walls of stone, brick, plaster or concrete"
+    "description": "walls of stone, brick, plaster or concrete",
+    "photos": [
+      14, 18, 24, 30, 36, 47, 55, 57, 60, 108, 124, 166, 181, 183, 189, 209, 210, 212, 214, 216,
+      220, 221, 222, 249, 252, 255, 277, 278, 279, 284, 285, 290, 297, 330, 337, 338, 360, 364, 434,
+      448, 451, 519, 532, 563, 564, 565, 568, 584, 589, 590, 593, 629, 650, 666, 698, 721, 734, 806,
+      808, 858
+    ]
   },
   {
     "id": "washitsu",
     "name": "washitsu",
     "description": "a traditional Japanese room with tatami floors and sliding doors",
-    "parent": "interior"
+    "parent": "interior",
+    "photos": [343, 344, 345]
   },
   {
     "id": "water-sports",
     "name": "water-sports",
     "description": "surfing, swimming, paddleboarding and other sports in the water",
-    "parent": "sports"
+    "parent": "sports",
+    "photos": [138, 198, 199]
   },
   {
     "id": "water",
     "name": "water",
-    "description": "water of all kinds, still or moving"
+    "description": "water of all kinds, still or moving",
+    "photos": [
+      23, 68, 78, 79, 81, 155, 160, 195, 198, 202, 215, 224, 228, 229, 312, 317, 326, 393, 394, 402,
+      403, 447, 485, 487, 489, 497, 501, 502, 503, 670, 675, 680, 700, 732, 745, 747, 749, 776, 864,
+      868, 876, 881, 886, 892, 895, 914, 927
+    ]
   },
   {
     "id": "waves",
     "name": "waves",
-    "description": "waves breaking on shores and rocks"
+    "description": "waves breaking on shores and rocks",
+    "photos": [134, 135, 137, 198, 199, 206, 293, 314, 417, 419, 423, 427, 428, 564, 893]
   },
   {
     "id": "windows",
     "name": "windows",
-    "description": "windows of all kinds, seen from inside or out"
+    "description": "windows of all kinds, seen from inside or out",
+    "photos": [
+      4, 21, 26, 34, 35, 51, 52, 56, 67, 70, 71, 73, 76, 117, 128, 159, 172, 173, 174, 175, 176,
+      185, 203, 232, 233, 243, 256, 263, 272, 273, 274, 281, 288, 295, 296, 297, 301, 316, 327, 339,
+      347, 374, 398, 441, 523, 574, 604, 628, 633, 650, 651, 654, 677, 740, 742, 743, 811, 847, 939,
+      940, 941, 956, 957, 958
+    ]
   },
   {
     "id": "winter",
     "name": "winter",
-    "description": "the winter season, with snow, bare trees and cold light"
+    "description": "the winter season, with snow, bare trees and cold light",
+    "photos": [64, 69, 77, 93, 104, 105, 106, 110, 235, 236, 237, 238, 239, 240, 241, 242, 685, 686]
   },
   {
     "id": "wood",
     "name": "wood",
-    "description": "wooden structures, surfaces and objects"
+    "description": "wooden structures, surfaces and objects",
+    "photos": [
+      33, 70, 80, 82, 90, 113, 114, 163, 200, 201, 202, 203, 205, 234, 256, 260, 288, 290, 298, 339,
+      349, 350, 376, 381, 391, 397, 466, 472, 474, 477, 495, 499, 507, 509, 531, 602, 604, 639, 663,
+      689, 690, 697, 759, 761, 762, 794, 814, 816, 821, 845, 854, 869, 875, 941
+    ]
   },
   {
     "id": "yatai",
     "name": "yatai",
     "description": "a small mobile Japanese food stall, common at festivals",
-    "parent": "street-food"
+    "parent": "street-food",
+    "photos": [897, 898, 899]
   },
   {
     "id": "yeondeung",
     "name": "yeondeung",
     "description": "Korean lotus lanterns hung for Buddha's Birthday",
-    "parent": "lanterns"
+    "parent": "lanterns",
+    "photos": [
+      261, 262, 308, 328, 455, 524, 534, 535, 536, 537, 538, 539, 540, 541, 542, 544, 545, 546, 553,
+      554, 555, 556, 557, 558, 559, 560, 570
+    ]
   },
   {
     "id": "yokocho",
     "name": "yokocho",
     "description": "narrow Japanese alleys packed with small bars and eateries",
-    "parent": "alley"
+    "parent": "alley",
+    "photos": [353, 354, 377]
   }
 ]

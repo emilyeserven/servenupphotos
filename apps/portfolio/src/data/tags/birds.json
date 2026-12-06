@@ -1,5 +1,9 @@
 {
   "id": "birds",
   "name": "birds",
-  "description": "wild and urban birds perched, foraging or in flight, from seagulls to pigeons"
+  "description": "wild and urban birds perched, foraging or in flight, from seagulls to pigeons",
+  "photos": [
+    1, 9, 23, 46, 78, 83, 107, 108, 109, 134, 135, 136, 137, 138, 152, 160, 187, 190, 206, 207, 402,
+    433, 619, 661, 672, 673, 706, 774, 820, 874, 881, 895, 950
+  ]
 }

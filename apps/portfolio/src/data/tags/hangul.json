@@ -2,5 +2,9 @@
   "id": "hangul",
   "name": "hangul",
   "description": "the Korean alphabet on signs, posters and street art",
-  "parent": "letters"
+  "parent": "letters",
+  "photos": [
+    120, 214, 218, 225, 250, 251, 319, 325, 327, 453, 454, 513, 514, 515, 516, 524, 525, 526, 527,
+    528, 529, 533, 552, 556, 565, 567, 571, 575, 576, 579, 581, 582, 599, 600
+  ]
 }

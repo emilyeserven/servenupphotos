@@ -1,5 +1,8 @@
 {
   "id": "urban-decay",
   "name": "urban-decay",
-  "description": "worn, grimy and neglected city surfaces"
+  "description": "worn, grimy and neglected city surfaces",
+  "photos": [
+    15, 20, 21, 30, 36, 57, 58, 63, 133, 177, 225, 227, 234, 454, 532, 568, 593, 610, 627, 695
+  ]
 }

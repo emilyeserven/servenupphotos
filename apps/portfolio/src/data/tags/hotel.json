@@ -1,5 +1,6 @@
 {
   "id": "hotel",
   "name": "hotel",
-  "description": "hotels and inns, with their gardens, rooms and grounds"
+  "description": "hotels and inns, with their gardens, rooms and grounds",
+  "photos": [296, 363, 364, 370]
 }

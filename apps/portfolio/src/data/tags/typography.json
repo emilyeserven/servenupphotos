@@ -1,5 +1,9 @@
 {
   "id": "typography",
   "name": "typography",
-  "description": "lettering and type on signs, objects and walls"
+  "description": "lettering and type on signs, objects and walls",
+  "photos": [
+    15, 20, 25, 46, 60, 84, 100, 101, 156, 180, 200, 208, 218, 227, 231, 232, 270, 321, 325, 327,
+    391, 401, 410, 439, 441, 466, 498, 589, 594, 612, 641, 720, 866, 870, 928, 931, 932
+  ]
 }

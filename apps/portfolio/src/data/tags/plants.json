@@ -1,5 +1,9 @@
 {
   "id": "plants",
   "name": "plants",
-  "description": "plants of all kinds, from moss and grass to trees"
+  "description": "plants of all kinds, from moss and grass to trees",
+  "photos": [
+    8, 37, 89, 102, 115, 120, 139, 149, 153, 155, 287, 343, 431, 542, 546, 611, 636, 673, 675, 680,
+    685, 718, 753, 780, 883, 924
+  ]
 }

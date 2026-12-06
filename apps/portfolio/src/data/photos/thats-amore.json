@@ -44,7 +44,6 @@
   "isSocialMediaEligible": false,
   "websiteSpotlight": null,
   "albums": ["office-album"],
-  "tags": ["city", "storefronts", "signage", "crosswalk", "pedestrians", "skyscrapers"],
   "places": [
     {
       "relation": "",

@@ -1,5 +1,10 @@
 {
   "id": "bridges",
   "name": "bridges",
-  "description": "bridges spanning rivers, roads, rail lines and valleys"
+  "description": "bridges spanning rivers, roads, rail lines and valleys",
+  "photos": [
+    39, 59, 75, 112, 113, 117, 223, 237, 242, 305, 334, 352, 375, 394, 399, 402, 405, 448, 456, 489,
+    504, 707, 750, 754, 756, 796, 864, 869, 870, 875, 876, 886, 889, 892, 896, 906, 920, 921, 930,
+    936, 960
+  ]
 }

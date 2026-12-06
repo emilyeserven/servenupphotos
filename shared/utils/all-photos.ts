@@ -1,6 +1,6 @@
 import { onAlbumPickers, withPickedAlbums } from "#utils/album-pickers";
 import { withGroupMembers } from "#utils/group-members";
-import { genres } from "#utils/groups";
+import { genres, tags } from "#utils/groups";
 import { shownTiers } from "#utils/lower-tier";
 import { type Photo, type PhotoEntry, photosFromData } from "#utils/photos";
 
@@ -13,12 +13,15 @@ const localData = Object.values(
   }),
 )[0];
 
-/** entries, each with the genres whose files list it, as `genres` (`docs/photographic-genres.md`). */
-function photosWithGenres(entries: PhotoEntry[]): PhotoEntry[] {
-  return withGroupMembers(entries, genres, "genres");
+/**
+ * entries, each with the tags and genres whose files list it, as `tags` and `genres`
+ * (`docs/tags-plugin.md`, `docs/photographic-genres.md`).
+ */
+function photosWithGroups(entries: PhotoEntry[]): PhotoEntry[] {
+  return withGroupMembers(withGroupMembers(entries, tags, "tags"), genres, "genres");
 }
 
-const localPhotos = localData ? photosFromData(photosWithGenres(localData)) : [];
+const localPhotos = localData ? photosFromData(photosWithGroups(localData)) : [];
 
 /**
  * The committed ALLPHOTOS.json. It's imported on its own, rather than with this module, so the
@@ -37,7 +40,7 @@ async function committedData(): Promise<PhotoEntry[]> {
  * Tier photos are left out unless **Show Lower Tier photos** is on on the Settings page.
  */
 export const photos: Photo[] = shownTiers(
-  localPhotos.length > 0 ? localPhotos : photosFromData(photosWithGenres(await committedData())),
+  localPhotos.length > 0 ? localPhotos : photosFromData(photosWithGroups(await committedData())),
 );
 
 /** Each photo's albums as its own file lists them, before any plugin picked it for more. */

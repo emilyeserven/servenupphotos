@@ -1,5 +1,10 @@
 {
   "id": "fences",
   "name": "fences",
-  "description": "fences and railings of wood, metal or chain-link"
+  "description": "fences and railings of wood, metal or chain-link",
+  "photos": [
+    13, 14, 27, 28, 41, 58, 59, 69, 115, 171, 195, 196, 197, 201, 231, 234, 264, 267, 281, 289, 297,
+    325, 403, 431, 476, 486, 496, 498, 585, 594, 620, 622, 644, 662, 665, 666, 670, 681, 688, 744,
+    779, 805, 814, 878
+  ]
 }

@@ -1,5 +1,9 @@
 {
   "id": "hills",
   "name": "hills",
-  "description": "hilly terrain and steep streets"
+  "description": "hilly terrain and steep streets",
+  "photos": [
+    490, 491, 492, 493, 494, 517, 569, 601, 745, 747, 749, 822, 832, 849, 852, 919, 925, 926, 946,
+    948
+  ]
 }

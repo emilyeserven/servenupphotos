@@ -47,16 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": [
-    "crosswalk",
-    "pedestrians",
-    "signage",
-    "typography",
-    "stairs",
-    "plaza",
-    "trees",
-    "umbrellas"
-  ],
   "places": [
     {
       "relation": "in front of",

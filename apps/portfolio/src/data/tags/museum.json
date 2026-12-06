@@ -1,5 +1,6 @@
 {
   "id": "museum",
   "name": "museum",
-  "description": "museums and the exhibits inside them"
+  "description": "museums and the exhibits inside them",
+  "photos": [32, 84, 295, 586, 710, 816]
 }

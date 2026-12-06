@@ -2,5 +2,6 @@
   "id": "city-walls",
   "name": "city-walls",
   "description": "historic defensive walls and gates around a city",
-  "parent": "walls"
+  "parent": "walls",
+  "photos": [226, 243, 244, 246, 259, 452]
 }

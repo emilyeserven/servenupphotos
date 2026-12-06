@@ -25,7 +25,7 @@ func pruneTagRepo(t *testing.T, photos map[string]string) (*fakeGitHub, *Client)
 	for name, content := range photos {
 		files[photosDir+name] = content
 	}
-	f.openPull(prBranch, files)
+	f.openPull(prBranch, withTagFiles(t, files))
 	return f, c
 }
 
@@ -115,16 +115,21 @@ func TestApplyPruneTags(t *testing.T) {
 	}
 	wantParent(t, c, "chochin", "lamps")
 	wantParent(t, c, "torii", "temple")
-	a, _ := stagedContent(t, c, photosDir+"a.json")
-	if a.Content != "{\n  \"tags\": [\n    \"lamps\"\n  ]\n}\n" {
-		t.Errorf("a.json = %q, want only lamps", a.Content)
+	// a (101) and c (103) now have lamps, in lamps.json; b (102) keeps
+	// torii, and no photo file changes.
+	if got := photoTags(t, c, 101); !slices.Equal(got, []string{"lamps"}) {
+		t.Errorf("a's tags = %v, want only lamps", got)
 	}
-	cc, _ := stagedContent(t, c, photosDir+"c.json")
-	if !strings.Contains(cc.Content, `"lamps"`) {
-		t.Errorf("c.json = %q, want lamps", cc.Content)
+	if got := photoTags(t, c, 103); !slices.Equal(got, []string{"lamps"}) {
+		t.Errorf("c's tags = %v, want lamps", got)
 	}
-	if _, ok := stagedContent(t, c, photosDir+"b.json"); ok {
-		t.Error("b.json changed, want it kept")
+	if got := photoTags(t, c, 102); !slices.Equal(got, []string{"torii"}) {
+		t.Errorf("b's tags = %v, want torii kept", got)
+	}
+	for _, name := range []string{"a", "b", "c"} {
+		if _, ok := stagedContent(t, c, photosDir+name+".json"); ok {
+			t.Errorf("%s.json changed, want its tags in the tag files", name)
+		}
 	}
 }
 
@@ -180,9 +185,8 @@ func TestApplyPruneTagsChains(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ApplyPruneTags() error = %v", err)
 	}
-	a, _ := stagedContent(t, c, photosDir+"a.json")
-	if a.Content != "{\n  \"tags\": [\n    \"temple\",\n    \"shrine\"\n  ]\n}\n" {
-		t.Errorf("a.json = %q, want temple and shrine", a.Content)
+	if got := photoTags(t, c, 101); !slices.Equal(got, []string{"shrine", "temple"}) {
+		t.Errorf("a's tags = %v, want temple and shrine", got)
 	}
 	wantParent(t, c, "chochin", "temple")
 }
@@ -202,7 +206,7 @@ func TestPruneTagsNotes(t *testing.T) {
 		t.Fatalf("ApplyPruneTags() error = %v", err)
 	}
 	b, _ := stagedContent(t, c, photosDir+"b.json")
-	if !strings.Contains(b.Content, `"notes": "Shows a torii gate`) || strings.Contains(b.Content, `"torii"`) {
+	if !strings.Contains(b.Content, `"notes": "Shows a torii gate`) || len(photoTags(t, c, 102)) != 0 {
 		t.Errorf("b.json = %q, want the note and torii taken off", b.Content)
 	}
 }

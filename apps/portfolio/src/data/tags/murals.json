@@ -2,5 +2,6 @@
   "id": "murals",
   "name": "murals",
   "description": "large paintings on walls and buildings",
-  "parent": "street-art"
+  "parent": "street-art",
+  "photos": [18, 38, 371, 439, 442, 547, 590, 591, 592, 773, 855]
 }

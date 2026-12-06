@@ -2,5 +2,6 @@
   "id": "daldongne",
   "name": "daldongne",
   "description": "Korean hillside neighborhoods of small, closely packed houses, literally 'moon villages'",
-  "parent": "village"
+  "parent": "village",
+  "photos": [245, 247, 248, 323, 356, 357, 458, 460, 461, 568]
 }

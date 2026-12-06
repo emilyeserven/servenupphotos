@@ -1,5 +1,9 @@
 {
   "id": "carvings",
   "name": "carvings",
-  "description": "figures, text and designs carved into wood or stone"
+  "description": "figures, text and designs carved into wood or stone",
+  "photos": [
+    55, 82, 103, 114, 166, 257, 271, 272, 292, 298, 359, 376, 468, 508, 543, 546, 564, 619, 663,
+    716, 755, 757, 762, 781, 821, 835, 854, 858, 859, 860, 863
+  ]
 }

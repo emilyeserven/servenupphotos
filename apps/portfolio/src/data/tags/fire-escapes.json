@@ -2,5 +2,6 @@
   "id": "fire-escapes",
   "name": "fire-escapes",
   "description": "metal exterior stairways zigzagging down apartment buildings",
-  "parent": "stairs"
+  "parent": "stairs",
+  "photos": [21, 408, 442, 629, 657]
 }

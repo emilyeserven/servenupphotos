@@ -50,20 +50,65 @@ func (c *Client) ApplyTagLibrary(ctx context.Context, gh settings.GitHub, req Ta
 	if perr := l.run(l.steps(req, photoNames(scan))); perr != nil {
 		return TagLibraryResult{}, perr
 	}
-	tagChanges, counts, perr := l.tagFileChanges(scan.w)
+	changes, counts, perr := l.changes(scan)
 	if perr != nil {
 		return TagLibraryResult{}, perr
+	}
+	saved, perr := c.saveFiles(scan.w, changes)
+	if perr != nil {
+		return TagLibraryResult{}, perr
+	}
+	counts.pendingSave = saved
+	return counts, nil
+}
+
+// changes is every file the changes change, tag files then photo files,
+// counted in a TagLibraryResult: each tag file made, deleted or edited, with
+// the photos whose tags changed added to or taken out of its "photos" (see
+// Kind.ListsPhotos), and each photo file that gets a note.
+func (l *tagLibrarian) changes(scan baseURLScan) ([]ScanChange, TagLibraryResult, *PublishError) {
+	tagChanges, counts, perr := l.tagFileChanges(scan.w)
+	if perr != nil {
+		return nil, counts, perr
+	}
+	edits, retagged, perr := l.memberEdits(scan)
+	if perr != nil {
+		return nil, counts, perr
+	}
+	tagChanges, perr = scan.w.memberEditsOver(Tags, tagChanges, edits)
+	if perr != nil {
+		return nil, counts, perr
 	}
 	photoChanges, perr := l.photoFileChanges(scan)
 	if perr != nil {
-		return TagLibraryResult{}, perr
+		return nil, counts, perr
 	}
-	saved, perr := c.saveFiles(scan.w, slices.Concat(tagChanges, photoChanges))
-	if perr != nil {
-		return TagLibraryResult{}, perr
+	for _, ch := range photoChanges {
+		retagged[ch.Path] = true
 	}
-	counts.pendingSave, counts.Photos = saved, len(photoChanges)
-	return counts, nil
+	counts.Photos = len(retagged)
+	return slices.Concat(tagChanges, photoChanges), counts, nil
+}
+
+// memberEdits is an edit for each photo whose tags the changes change, making
+// them its tags after the changes, and the paths of those photos. It fails
+// when such a photo has no ID.
+func (l *tagLibrarian) memberEdits(scan baseURLScan) ([]memberEdit, map[string]bool, *PublishError) {
+	var edits []memberEdit
+	retagged := map[string]bool{}
+	for _, f := range scan.files {
+		tags := l.tagsOf(f.path)
+		if slices.Equal(tags, l.photos[f.path]) {
+			continue
+		}
+		id, ok := photoID(f.content)
+		if !ok {
+			return nil, nil, publishErr(http.StatusConflict, "%s has no photo ID, so its tags can't change. Fill in Missing fields on Update Data first.", f.path)
+		}
+		edits = append(edits, memberEdit{photo: id, ids: tags, replace: true})
+		retagged[f.path] = true
+	}
+	return edits, retagged, nil
 }
 
 // photoNames is each photo file's name, its file name without .json, by
@@ -162,8 +207,7 @@ func (l *tagLibrarian) editedTagFile(current []byte, g Group) ([]byte, error) {
 	return after, nil
 }
 
-// photoFileChanges is each photo file whose tags or notes the changes
-// change.
+// photoFileChanges is each photo file whose notes the changes change.
 func (l *tagLibrarian) photoFileChanges(scan baseURLScan) ([]ScanChange, *PublishError) {
 	var changes []ScanChange
 	for _, f := range scan.files {
@@ -178,22 +222,15 @@ func (l *tagLibrarian) photoFileChanges(scan baseURLScan) ([]ScanChange, *Publis
 	return changes, nil
 }
 
-// photoFile is f's content with its tags and notes after the changes.
+// photoFile is f's content with its notes after the changes. Its tags are
+// in the tag files (see tagLibrarian.memberEdits).
 func (l *tagLibrarian) photoFile(f photoFile) ([]byte, error) {
-	after := f.content
-	if tags := l.tagsOf(f.path); !slices.Equal(tags, l.photos[f.path]) {
-		value, _ := json.MarshalIndent(tags, "  ", "  ")
-		var err error
-		if after, err = setTopLevelList(after, "tags", value); err != nil {
-			return nil, err
-		}
-	}
 	notes := l.notes[f.path]
 	if len(notes) == 0 {
-		return after, nil
+		return f.content, nil
 	}
 	text := strings.Join(slices.Concat(nonEmpty(photoNotes(f.content)), notes), "\n\n")
-	return setTopLevel(after, PhotoNotesKey, []byte(quoteJSON(text)))
+	return setTopLevel(f.content, PhotoNotesKey, []byte(quoteJSON(text)))
 }
 
 // photoNotes is the notes in content, a photo file, or "" when it has none.

@@ -2,5 +2,8 @@
   "id": "moss",
   "name": "moss",
   "description": "moss covering stones, wood and the forest floor",
-  "parent": "plants"
+  "parent": "plants",
+  "photos": [
+    83, 89, 90, 103, 114, 215, 286, 287, 309, 310, 315, 324, 394, 448, 753, 763, 784, 802, 814
+  ]
 }

@@ -2,5 +2,6 @@
   "id": "gears",
   "name": "gears",
   "description": "interlocking toothed wheels in machines and clocks",
-  "parent": "machinery"
+  "parent": "machinery",
+  "photos": [43, 49, 50]
 }

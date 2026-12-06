@@ -2,5 +2,9 @@
   "id": "torii",
   "name": "torii",
   "description": "the gate marking the entrance to a Shinto shrine",
-  "parent": "shrine"
+  "parent": "shrine",
+  "photos": [
+    310, 331, 332, 333, 348, 381, 392, 505, 506, 510, 511, 777, 780, 784, 790, 791, 792, 793, 801,
+    818, 820, 823, 829, 834, 838, 839, 840, 844
+  ]
 }

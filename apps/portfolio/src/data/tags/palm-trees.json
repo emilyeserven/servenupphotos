@@ -2,5 +2,6 @@
   "id": "palm-trees",
   "name": "palm-trees",
   "description": "palm trees lining streets, gardens and beaches",
-  "parent": "trees"
+  "parent": "trees",
+  "photos": [293, 296, 360, 363, 364, 370, 445, 489, 491]
 }

@@ -2,5 +2,6 @@
   "id": "hanok",
   "name": "hanok",
   "description": "a traditional Korean house with a wooden frame, tiled roof and earth-and-stone walls",
-  "parent": "houses"
+  "parent": "houses",
+  "photos": [216, 217, 603, 604]
 }

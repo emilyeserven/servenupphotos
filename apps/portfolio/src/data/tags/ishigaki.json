@@ -2,5 +2,6 @@
   "id": "ishigaki",
   "name": "ishigaki",
   "description": "the dry-stacked stone walls of a Japanese castle",
-  "parent": "walls"
+  "parent": "walls",
+  "photos": [389, 393, 394, 748, 751, 754, 756, 758, 775, 868, 874, 877, 888, 892]
 }

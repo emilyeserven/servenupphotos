@@ -1,5 +1,9 @@
 {
   "id": "interior",
   "name": "interior",
-  "description": "scenes inside buildings"
+  "description": "scenes inside buildings",
+  "photos": [
+    26, 32, 33, 34, 52, 70, 73, 118, 148, 150, 177, 179, 182, 263, 275, 295, 296, 343, 344, 345,
+    346, 347, 560, 651, 653, 929, 941
+  ]
 }

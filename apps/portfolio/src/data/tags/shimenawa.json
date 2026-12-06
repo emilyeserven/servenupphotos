@@ -2,5 +2,6 @@
   "id": "shimenawa",
   "name": "shimenawa",
   "description": "sacred straw ropes marking holy places at Shinto shrines",
-  "parent": "shrine"
+  "parent": "shrine",
+  "photos": [329, 381, 505, 506, 507, 509, 510, 511, 784, 794, 803, 806, 809, 810, 813, 821, 907]
 }

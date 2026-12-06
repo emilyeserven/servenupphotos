@@ -1,5 +1,6 @@
 {
   "id": "elderly",
   "name": "elderly",
-  "description": "older people going about their day"
+  "description": "older people going about their day",
+  "photos": [42, 72, 184, 224, 520, 522, 525]
 }

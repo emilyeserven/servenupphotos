@@ -1,5 +1,9 @@
 {
   "id": "apartments",
   "name": "apartments",
-  "description": "residential buildings divided into many units, often showing repeating windows and balconies"
+  "description": "residential buildings divided into many units, often showing repeating windows and balconies",
+  "photos": [
+    21, 35, 67, 94, 107, 158, 217, 225, 245, 247, 267, 321, 326, 373, 387, 395, 400, 420, 424, 425,
+    429, 435, 443, 444, 456, 461, 462, 490, 491, 523, 703, 741, 742, 915, 916, 920, 922, 923, 924
+  ]
 }

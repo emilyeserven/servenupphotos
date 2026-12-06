@@ -2,5 +2,6 @@
   "id": "hieroglyphs",
   "name": "hieroglyphs",
   "description": "ancient Egyptian picture writing carved into stone",
-  "parent": "inscriptions"
+  "parent": "inscriptions",
+  "photos": [271, 292, 359]
 }

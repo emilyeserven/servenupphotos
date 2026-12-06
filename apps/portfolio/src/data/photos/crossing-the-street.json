@@ -49,16 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["office-album-verticals"],
-  "tags": [
-    "hills",
-    "road",
-    "pedestrians",
-    "silhouettes",
-    "cars",
-    "trees",
-    "scale",
-    "manhole-covers"
-  ],
   "places": [
     {
       "relation": "on",

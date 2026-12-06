@@ -29,7 +29,7 @@ func bulkTagRepo(t *testing.T, photos map[string]string) (*fakeGitHub, *Client) 
 		}
 		files[photosDir+name] = content
 	}
-	f.openPull(prBranch, files)
+	f.openPull(prBranch, withTagFiles(t, files))
 	c.PluginOn = allOn
 	return f, c
 }
@@ -166,7 +166,9 @@ func TestApplyBulkTags(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ApplyBulkTags() error = %v", err)
 	}
-	if got.NewTags != 2 || got.Photos != 2 || len(got.Changes) != 4 {
+	// The new covered-street.json and shotengai.json (listing a), and
+	// lanterns.json, now listing b.
+	if got.NewTags != 2 || got.Photos != 2 || len(got.Changes) != 3 {
 		t.Errorf("ApplyBulkTags() = %+v, want 2 new tags and 2 photos", got)
 	}
 	if w := f.writes(); len(w) != 0 {
@@ -177,9 +179,16 @@ func TestApplyBulkTags(t *testing.T) {
 	if json.Unmarshal([]byte(shotengai.Content), &tag) != nil || tag.Parent == nil || *tag.Parent != "covered-street" || tag.Description == "" {
 		t.Errorf("shotengai.json = %s", shotengai.Content)
 	}
-	a, _ := stagedContent(t, c, photosDir+"a.json")
-	if !strings.Contains(a.Content, "\"temple\",\n    \"shotengai\"") {
-		t.Errorf("a.json = %s, want shotengai after temple", a.Content)
+	// a (101) gets shotengai beside temple, b (102) lanterns, in the tag
+	// files; the photo files stay as they are.
+	if got := photoTags(t, c, 101); !slices.Equal(got, []string{"shotengai", "temple"}) {
+		t.Errorf("a's tags = %v, want shotengai and temple", got)
+	}
+	if got := photoTags(t, c, 102); !slices.Equal(got, []string{"lanterns"}) {
+		t.Errorf("b's tags = %v, want lanterns", got)
+	}
+	if _, ok := stagedContent(t, c, photosDir+"a.json"); ok {
+		t.Error("a.json changed, want its tags in the tag files")
 	}
 }
 

@@ -1,5 +1,9 @@
 {
   "id": "alley",
   "name": "alley",
-  "description": "narrow lanes and passageways between buildings, often lined with signs, power lines and street art"
+  "description": "narrow lanes and passageways between buildings, often lined with signs, power lines and street art",
+  "photos": [
+    13, 47, 57, 60, 216, 249, 283, 304, 321, 338, 342, 351, 353, 354, 357, 377, 442, 449, 450, 454,
+    524, 528, 529, 568, 572, 573, 610, 629, 772
+  ]
 }

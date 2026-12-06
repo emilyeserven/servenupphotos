@@ -2,5 +2,6 @@
   "id": "koshi",
   "name": "koshi",
   "description": "Japanese wooden lattice screens on windows and storefronts",
-  "parent": "windows"
+  "parent": "windows",
+  "photos": [345, 346, 347, 378, 381, 788, 811]
 }

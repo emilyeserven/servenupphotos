@@ -1,5 +1,10 @@
 {
   "id": "silhouettes",
   "name": "silhouettes",
-  "description": "people or objects seen as dark shapes against light"
+  "description": "people or objects seen as dark shapes against light",
+  "photos": [
+    3, 34, 68, 71, 73, 135, 136, 138, 148, 151, 154, 158, 168, 196, 212, 220, 221, 263, 275, 278,
+    288, 295, 296, 302, 316, 363, 415, 418, 489, 493, 707, 728, 792, 793, 820, 873, 913, 934, 935,
+    936
+  ]
 }

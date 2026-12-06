@@ -1,5 +1,9 @@
 {
   "id": "doors",
   "name": "doors",
-  "description": "doors of all kinds, from carved wooden doors to sliding paper panels"
+  "description": "doors of all kinds, from carved wooden doors to sliding paper panels",
+  "photos": [
+    30, 53, 62, 178, 203, 256, 284, 298, 330, 339, 344, 397, 531, 546, 631, 633, 635, 636, 639, 663,
+    677, 689, 837, 848, 868
+  ]
 }

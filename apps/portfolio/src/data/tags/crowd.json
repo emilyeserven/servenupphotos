@@ -1,5 +1,9 @@
 {
   "id": "crowd",
   "name": "crowd",
-  "description": "large groups of people packed together"
+  "description": "large groups of people packed together",
+  "photos": [
+    16, 40, 52, 164, 168, 169, 170, 205, 216, 243, 246, 251, 294, 305, 306, 307, 421, 422, 426, 427,
+    452, 527, 534, 553, 582, 598, 599, 616, 624, 628, 649, 651, 704, 729, 736, 737, 834, 897
+  ]
 }

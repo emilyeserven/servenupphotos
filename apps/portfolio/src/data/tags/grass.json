@@ -2,5 +2,6 @@
   "id": "grass",
   "name": "grass",
   "description": "lawns, meadows and grassy ground",
-  "parent": "plants"
+  "parent": "plants",
+  "photos": [8, 9, 194, 255, 482, 483, 597, 669, 712, 763, 797, 874, 882, 915, 917, 961]
 }

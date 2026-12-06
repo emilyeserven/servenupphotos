@@ -1,5 +1,10 @@
 {
   "id": "brick",
   "name": "brick",
-  "description": "walls, buildings and paving made of brick"
+  "description": "walls, buildings and paving made of brick",
+  "photos": [
+    18, 56, 99, 124, 177, 178, 182, 183, 201, 323, 365, 439, 443, 482, 523, 587, 604, 605, 610, 611,
+    621, 622, 629, 630, 631, 632, 633, 637, 638, 648, 657, 665, 667, 668, 674, 677, 730, 740, 742,
+    743
+  ]
 }

@@ -1,5 +1,9 @@
 {
   "id": "skyline",
   "name": "skyline",
-  "description": "a city's outline of buildings against the sky"
+  "description": "a city's outline of buildings against the sky",
+  "photos": [
+    31, 34, 39, 41, 44, 61, 73, 154, 244, 246, 258, 263, 267, 268, 276, 362, 458, 700, 707, 832,
+    915, 923
+  ]
 }

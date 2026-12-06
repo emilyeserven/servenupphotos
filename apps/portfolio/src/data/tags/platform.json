@@ -2,5 +2,9 @@
   "id": "platform",
   "name": "platform",
   "description": "train and subway platforms",
-  "parent": "train-station"
+  "parent": "train-station",
+  "photos": [
+    2, 6, 7, 22, 25, 65, 74, 116, 125, 151, 156, 383, 623, 625, 626, 738, 830, 831, 846, 851, 938,
+    939, 940, 942, 943, 952, 953, 954, 955
+  ]
 }

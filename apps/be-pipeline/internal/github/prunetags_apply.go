@@ -44,19 +44,15 @@ func (c *Client) ApplyPruneTags(ctx context.Context, gh settings.GitHub, req Pru
 	if perr := l.run(l.steps(TagLibrary{PruneTags: req, Notes: notes}, photoNames(scan))); perr != nil {
 		return PruneTagsResult{}, perr
 	}
-	tagChanges, counts, perr := l.tagFileChanges(scan.w)
+	changes, counts, perr := l.changes(scan)
 	if perr != nil {
 		return PruneTagsResult{}, perr
 	}
-	photoChanges, perr := l.photoFileChanges(scan)
+	saved, perr := c.saveFiles(scan.w, changes)
 	if perr != nil {
 		return PruneTagsResult{}, perr
 	}
-	saved, perr := c.saveFiles(scan.w, slices.Concat(tagChanges, photoChanges))
-	if perr != nil {
-		return PruneTagsResult{}, perr
-	}
-	return PruneTagsResult{pendingSave: saved, Deleted: counts.Deleted, Reparented: counts.Edited, Photos: len(photoChanges)}, nil
+	return PruneTagsResult{pendingSave: saved, Deleted: counts.Deleted, Reparented: counts.Edited, Photos: counts.Photos}, nil
 }
 
 // allReadable fails when a photo file in scan couldn't be read, since it may
