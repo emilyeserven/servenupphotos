@@ -8,7 +8,7 @@ Each name links to its page (`/albums/<id>` or `/tags/<id>`), which shows its fi
 
 An album's page splits its cards into three tabs under its name, each its own address, so a link or a reload opens the same one (`routes/albums.$id.*.tsx`, `components/album-page/`):
 
-- **Photos** (`/albums/<id>`, where every link to the album opens): the **Smart Album** card and the **Photos** card.
+- **Photos** (`/albums/<id>`, where every link to the album opens): the **Smart Album** card, while the [Smart Albums](smart-albums.md#the-plugin) plugin is on, and the **Photos** card.
 - **Info** (`/albums/<id>/info`): **About this album** and **Parent album**, beside **On the portfolio**, **Sub-albums** and **Delete album**.
 - **Layout** (`/albums/<id>/layout`): the **Layout and covers** card, or a note saying why a Smart Album, or an album whose file couldn't be read, has none.
 

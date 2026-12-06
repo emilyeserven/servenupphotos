@@ -103,6 +103,7 @@
     "@servenup/raw-vs-edited-client-pipeline": "workspace:*",
     "@servenup/related-photos-client-pipeline": "workspace:*",
     "@servenup/shared": "workspace:*",
+    "@servenup/smart-albums-client-pipeline": "workspace:*",
     "@servenup/tags-client-pipeline": "workspace:*",
     "@tanstack/react-form": "catalog:",
     "@tanstack/react-query": "catalog:",

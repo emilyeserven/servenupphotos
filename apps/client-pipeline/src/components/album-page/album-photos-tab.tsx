@@ -1,13 +1,13 @@
 import { useAlbumPage } from "#components/album-page/album-page";
 import { GroupPhotosCard, isReadableAlbum } from "#components/group-detail/photos-card";
-import { SmartAlbumCard } from "#components/smart-album/smart-album-card";
+import { Slot } from "#components/slot";
 
-/** An album's Photos tab: its Smart Album rules, then the photos in it. */
+/** An album's Photos tab: what plugins add for the album, such as its Smart Album rules, then the photos in it. */
 export function AlbumPhotosTab() {
   const { kind, group, organize } = useAlbumPage();
   return (
     <>
-      {isReadableAlbum(kind, group) && <SmartAlbumCard album={group} />}
+      {isReadableAlbum(kind, group) && <Slot id="album-page.photos" album={group} />}
       <GroupPhotosCard kind={kind} group={group} albums={organize.albums} />
     </>
   );

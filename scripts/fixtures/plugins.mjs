@@ -208,6 +208,17 @@ const RELATED_PHOTOS = {
   requires: [],
 };
 
+/** The Smart Albums plugin, switched on, as GET /api/plugins lists it. */
+const SMART_ALBUMS = {
+  id: "smart-albums",
+  name: "Smart Albums",
+  description:
+    "Fills an album with every photo its saved rules match, such as every vertical photo from a Trip, rather than photos picked by hand.",
+  enabled: true,
+  switchedOn: true,
+  requires: [],
+};
+
 /** The Stats plugin (the portfolio's Numbers page), switched on, as GET /api/plugins lists it. */
 const STATS = {
   id: "stats",
@@ -272,6 +283,7 @@ export function pluginsFixtures() {
         PRINTING,
         RAW_VS_EDITED,
         RELATED_PHOTOS,
+        SMART_ALBUMS,
         STATS,
         TAGS,
       ],
@@ -296,6 +308,7 @@ export function pluginsFixtures() {
     "PUT /api/plugins/printing": ({ body }) => switched(PRINTING, body),
     "PUT /api/plugins/raw-vs-edited": ({ body }) => switched(RAW_VS_EDITED, body),
     "PUT /api/plugins/related-photos": ({ body }) => switched(RELATED_PHOTOS, body),
+    "PUT /api/plugins/smart-albums": ({ body }) => switched(SMART_ALBUMS, body),
     "PUT /api/plugins/stats": ({ body }) => switched(STATS, body),
     "PUT /api/plugins/tags": ({ body }) => switched(TAGS, body),
   };

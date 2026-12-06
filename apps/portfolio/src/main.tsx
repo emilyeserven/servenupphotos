@@ -5,6 +5,7 @@ import { createRoot } from "react-dom/client";
 import { PageError } from "#components/page-error";
 import { ThemeProvider } from "#components/theme-provider";
 import { routeTree } from "#routeTree.gen";
+import { registerAlbumPickers } from "#utils/album-picker-plugins";
 import { registerMetaGroups } from "#utils/meta-group-plugins";
 import { trackPageViews } from "#utils/page-views";
 import { ScriptDisplayProvider } from "@servenup/shared/components/script-display-provider";
@@ -24,6 +25,7 @@ const router = createRouter({
 });
 
 registerMetaGroups();
+registerAlbumPickers();
 trackPageViews(router);
 
 declare module "@tanstack/react-router" {
