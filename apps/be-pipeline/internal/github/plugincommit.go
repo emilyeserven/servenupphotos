@@ -39,11 +39,14 @@ func (w *workspace) pluginCommits(changes map[string][]byte, counts map[string]i
 	return baked, nil
 }
 
-// commitView is w's photo data as a plugin's Commit reads it.
+// commitView is w's photo data as a plugin's Commit reads it, each photo
+// with its photo keys, such as its places (see withPhotoKeys).
 func (w *workspace) commitView() plugin.CommitView {
 	var photos []plugin.CommitPhoto
+	keys := w.photoKeyValues()
 	for _, p := range w.paths(w.root+"/"+PhotosFolder, AllPhotosFile) {
 		if data, msg := w.json(p); msg == "" {
+			data = withPhotoKeys(data, photoKeysOf(keys, data))
 			photos = append(photos, plugin.CommitPhoto{Data: data, OnPortfolio: w.onPortfolio(data)})
 		}
 	}

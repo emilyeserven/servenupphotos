@@ -246,8 +246,8 @@ func withMembers(content []byte, members map[string]map[int][]string) json.RawMe
 }
 
 // pageData is f's content with its groups of each kind that lists its
-// photos under the kind's key, as withMembers gives them, for the pages to
-// read.
+// photos under the kind's key, as withMembers gives them, and its photo keys,
+// as withPhotoKeys gives them, for the pages to read.
 func (f photoFile) pageData() json.RawMessage {
 	id, ok := photoID(f.content)
 	if !ok {
@@ -257,7 +257,7 @@ func (f photoFile) pageData() json.RawMessage {
 	for folder, ids := range f.listed {
 		members[folder] = map[int][]string{id: ids}
 	}
-	return withMembers(f.content, members)
+	return withPhotoKeys(withMembers(f.content, members), f.keys)
 }
 
 // withoutMembers is content, a photo file as a page sends it, with the key of

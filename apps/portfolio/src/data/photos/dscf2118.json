@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "places": [
-    {
-      "relation": "in",
-      "id": "aquatic-park"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "spotlightPlacement": null,

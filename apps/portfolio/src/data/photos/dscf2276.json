@@ -49,12 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["2026-photo-book-candidates"],
-  "places": [
-    {
-      "relation": "at",
-      "id": "izumo-taisha-mae-station"
-    }
-  ],
   "noGps": false,
   "spotlightZones": [],
   "spotlightFocus": null,

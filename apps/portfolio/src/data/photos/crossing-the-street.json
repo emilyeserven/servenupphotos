@@ -49,12 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["office-album-verticals"],
-  "places": [
-    {
-      "relation": "on",
-      "id": "telegraph-hill"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "spotlightPlacement": null,

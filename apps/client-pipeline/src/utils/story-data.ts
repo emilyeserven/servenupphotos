@@ -7,8 +7,10 @@ import type { CombinedPhoto } from "#utils/group-photos";
 import type { DayPost } from "#utils/social-post-days";
 import committedAlbums from "@servenup/photo-data/albums/ALLALBUMS.json";
 import committedPhotos from "@servenup/photo-data/photos/ALLPHOTOS.json";
+import committedPhotoPlaces from "@servenup/photo-data/places-photos/PLACESPHOTOS.json";
 import committedPlaces from "@servenup/photo-data/places/PLACES.json";
 import committedTags from "@servenup/photo-data/tags/ALLTAGS.json";
+import { type PhotoKeyEntry, withPhotoKey } from "@servenup/shared/utils/photo-keys";
 import type { Place } from "@servenup/shared/utils/place-entries";
 
 // Sample data for the pipeline's Storybook stories (docs/storybook.md), from the committed photo
@@ -17,8 +19,12 @@ import type { Place } from "@servenup/shared/utils/place-entries";
 /** One committed photo's entry in ALLPHOTOS.json, as the pipeline reads it. */
 type StoryEntry = CombinedPhoto & { id: number; file: string; title: string | null };
 
-/** Every committed ALLPHOTOS.json entry. */
-export const storyCombinedPhotos = committedPhotos as unknown as StoryEntry[];
+/** Every committed ALLPHOTOS.json entry, each with its places from PLACESPHOTOS.json. */
+export const storyCombinedPhotos = withPhotoKey(
+  committedPhotos as unknown as StoryEntry[],
+  committedPhotoPlaces as PhotoKeyEntry[],
+  "places",
+);
 
 /** A committed album or tag as the Organize pages read it, from its file in `folder`. */
 function organizeGroup(group: object, folder: string): Group {

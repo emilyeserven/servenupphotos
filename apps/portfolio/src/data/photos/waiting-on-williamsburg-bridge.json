@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["grid-spotlight"],
-  "places": [
-    {
-      "relation": "",
-      "id": "williamsburg-bridge"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [],

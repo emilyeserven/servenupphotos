@@ -52,12 +52,6 @@
     "vertical-photos",
     "office-album-verticals"
   ],
-  "places": [
-    {
-      "relation": "",
-      "id": "komfortabel-coffee-namsan"
-    }
-  ],
   "spotlightZones": ["homepage"],
   "spotlightFocus": null,
   "socialPosts": [],

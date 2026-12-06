@@ -1,0 +1,13 @@
+{
+  "id": 45,
+  "places": [
+    {
+      "relation": "",
+      "id": "fulton-center-subway-station"
+    },
+    {
+      "relation": "in",
+      "id": "financial-district"
+    }
+  ]
+}

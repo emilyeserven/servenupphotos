@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "places": [
-    {
-      "relation": "from",
-      "id": "hagi-honjin"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "spotlightPlacement": null,

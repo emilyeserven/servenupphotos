@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["2026-photo-book-candidates", "vertical-photos", "office-album-verticals"],
-  "places": [
-    {
-      "relation": "in",
-      "id": "sannomiya"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [],

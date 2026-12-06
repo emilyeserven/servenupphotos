@@ -1,0 +1,13 @@
+{
+  "id": 130,
+  "places": [
+    {
+      "relation": "by",
+      "id": "geunjeongmun-gate"
+    },
+    {
+      "relation": "in",
+      "id": "gyeongbokgung-palace"
+    }
+  ]
+}

@@ -47,16 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "places": [
-    {
-      "relation": "",
-      "id": "fulton-center-subway-station"
-    },
-    {
-      "relation": "in",
-      "id": "financial-district"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [],

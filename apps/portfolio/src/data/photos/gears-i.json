@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["horizontal-prints"],
-  "places": [
-    {
-      "relation": "",
-      "id": "fifth-avenue-presbyterian-church"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [],

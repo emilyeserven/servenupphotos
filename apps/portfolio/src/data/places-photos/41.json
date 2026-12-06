@@ -1,0 +1,13 @@
+{
+  "id": 41,
+  "places": [
+    {
+      "relation": "",
+      "id": "squibb-park-bridge"
+    },
+    {
+      "relation": "in",
+      "id": "brooklyn-heights"
+    }
+  ]
+}

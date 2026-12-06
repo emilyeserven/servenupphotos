@@ -47,16 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "places": [
-    {
-      "relation": "",
-      "id": "geunjeongjeon"
-    },
-    {
-      "relation": "in",
-      "id": "gyeongbokgung-palace"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [

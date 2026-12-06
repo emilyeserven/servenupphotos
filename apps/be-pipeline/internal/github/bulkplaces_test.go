@@ -7,7 +7,8 @@ import (
 )
 
 // bulkPlaceRepo starts a fake repo whose photo data pull request has photos,
-// by file name, and the places Gyeongbokgung Palace and Gwangjang Market.
+// by file name (and each photo's places, by "places-photos/<id>.json"), and
+// the places Gyeongbokgung Palace and Gwangjang Market.
 func bulkPlaceRepo(t *testing.T, photos map[string]string) (*fakeGitHub, *Client) {
 	t.Helper()
 	f, c := newFakeGitHub(t)
@@ -17,7 +18,11 @@ func bulkPlaceRepo(t *testing.T, photos map[string]string) (*fakeGitHub, *Client
 		dataRoot + "/places/gwangjang-market.json":     `{"id":"gwangjang-market","name":"Gwangjang Market","description":"","parent":"","city":"Seoul","country":"South Korea"}`,
 	}
 	for name, content := range photos {
-		files[photosDir+name] = content
+		if strings.HasPrefix(name, "places-photos/") {
+			files[dataRoot+"/"+name] = content
+		} else {
+			files[photosDir+name] = content
+		}
 	}
 	f.openPull(prBranch, files)
 	return f, c
@@ -25,10 +30,12 @@ func bulkPlaceRepo(t *testing.T, photos map[string]string) (*fakeGitHub, *Client
 
 func TestPickBulkPlacePhotos(t *testing.T) {
 	_, c := bulkPlaceRepo(t, map[string]string{
-		"a.json": `{"places":[],"city":"Seoul","createDate":"2024:04:01 10:00:00"}`,
-		"b.json": `{"places":[{"relation":"in","id":"gwangjang-market"}],"city":"Seoul"}`,
-		"c.json": `{"places":[{"relation":"","id":""}],"city":"Seoul","createDate":"2024:04:01 12:00:00"}`,
-		"d.json": `{"city":"Busan"}`,
+		"a.json":               `{"id":1,"city":"Seoul","createDate":"2024:04:01 10:00:00"}`,
+		"b.json":               `{"id":2,"city":"Seoul"}`,
+		"places-photos/2.json": `{"id":2,"places":[{"relation":"in","id":"gwangjang-market"}]}`,
+		"c.json":               `{"id":3,"city":"Seoul","createDate":"2024:04:01 12:00:00"}`,
+		"places-photos/3.json": `{"id":3,"places":[{"relation":"","id":""}]}`,
+		"d.json":               `{"id":4,"city":"Busan"}`,
 	})
 	got, err := c.PickBulkPlacePhotos(t.Context(), baseURLSettings, BulkPlacePickOptions{})
 	if err != nil {
@@ -50,9 +57,10 @@ func TestPickBulkPlacePhotos(t *testing.T) {
 
 func TestPickBulkPlacePhotosLeavesOutNoPlaceFound(t *testing.T) {
 	_, c := bulkPlaceRepo(t, map[string]string{
-		"a.json": `{"places":[],"city":"Seoul"}`,
-		"b.json": `{"places":[{"relation":"in","id":"gwangjang-market"}],"city":"Seoul"}`,
-		"c.json": `{"places":[],"city":"Seoul"}`,
+		"a.json":               `{"id":1,"city":"Seoul"}`,
+		"b.json":               `{"id":2,"city":"Seoul"}`,
+		"places-photos/2.json": `{"id":2,"places":[{"relation":"in","id":"gwangjang-market"}]}`,
+		"c.json":               `{"id":3,"city":"Seoul"}`,
 	})
 	// b has a place, so remembering it changes nothing.
 	opts := BulkPlacePickOptions{NoPlaceFound: []string{photosDir + "a.json", photosDir + "b.json"}}
@@ -74,8 +82,8 @@ func TestPickBulkPlacePhotosLeavesOutNoPlaceFound(t *testing.T) {
 
 func TestApplyBulkPlaces(t *testing.T) {
 	f, c := bulkPlaceRepo(t, map[string]string{
-		"a.json": "{\n  \"placeName\": null,\n  \"places\": [],\n  \"customCity\": \"\"\n}\n",
-		"b.json": "{\n  \"places\": []\n}\n",
+		"a.json": "{\n  \"id\": 1,\n  \"placeName\": null,\n  \"customCity\": \"\"\n}\n",
+		"b.json": "{\n  \"id\": 2\n}\n",
 	})
 	lat, lng := 37.5796, 126.977
 	got, err := c.ApplyBulkPlaces(t.Context(), baseURLSettings, BulkPlaces{
@@ -88,8 +96,8 @@ func TestApplyBulkPlaces(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ApplyBulkPlaces() error = %v", err)
 	}
-	if got.NewPlaces != 1 || got.Photos != 2 || len(got.Changes) != 3 {
-		t.Errorf("ApplyBulkPlaces() = %+v, want 1 new place and 2 photos", got)
+	if got.NewPlaces != 1 || got.Photos != 2 || len(got.Changes) != 5 {
+		t.Errorf("ApplyBulkPlaces() = %+v, want 1 new place and 2 photos, each with its places file", got)
 	}
 	if w := f.writes(); len(w) != 0 {
 		t.Errorf("wrote to GitHub: %v", w)
@@ -99,10 +107,14 @@ func TestApplyBulkPlaces(t *testing.T) {
 		t.Errorf("geunjeongmun-gate.json = %s", gate.Content)
 	}
 	a, _ := stagedContent(t, c, photosDir+"a.json")
-	for _, want := range []string{`"placeName": "Geunjeongmun Gate"`, `"customCity": "Seoul"`, `"relation": "by",` + "\n      \"id\": \"geunjeongmun-gate\""} {
-		if !strings.Contains(a.Content, want) {
-			t.Errorf("a.json = %s, want %s", a.Content, want)
+	for _, want := range []string{`"placeName": "Geunjeongmun Gate"`, `"customCity": "Seoul"`} {
+		if !strings.Contains(a.Content, want) || strings.Contains(a.Content, `"places"`) {
+			t.Errorf("a.json = %s, want %s and no places", a.Content, want)
 		}
+	}
+	aPlaces, _ := stagedContent(t, c, dataRoot+"/places-photos/1.json")
+	if want := "{\n  \"id\": 1,\n  \"places\": [\n    {\n      \"relation\": \"by\",\n      \"id\": \"geunjeongmun-gate\"\n    },\n    {\n      \"relation\": \"in\",\n      \"id\": \"gyeongbokgung-palace\"\n    }\n  ]\n}\n"; aPlaces.Content != want {
+		t.Errorf("places-photos/1.json = %q, want %q", aPlaces.Content, want)
 	}
 	b, _ := stagedContent(t, c, photosDir+"b.json")
 	if !strings.Contains(b.Content, `"placeName": "Gwangjang Market"`) || strings.Contains(b.Content, "customCity") {
@@ -111,7 +123,10 @@ func TestApplyBulkPlaces(t *testing.T) {
 }
 
 func TestApplyBulkPlacesErrors(t *testing.T) {
-	_, c := bulkPlaceRepo(t, map[string]string{"a.json": `{"places":[{"relation":"at","id":"gwangjang-market"}],"placeName":"Gwangjang Market"}`})
+	_, c := bulkPlaceRepo(t, map[string]string{
+		"a.json":               `{"id":1,"placeName":"Gwangjang Market"}`,
+		"places-photos/1.json": "{\n  \"id\": 1,\n  \"places\": [\n    {\n      \"relation\": \"at\",\n      \"id\": \"gwangjang-market\"\n    }\n  ]\n}\n",
+	})
 	a := photosDir + "a.json"
 	market := []PhotoPlace{{Relation: "at", ID: "gwangjang-market"}}
 	tests := []struct {

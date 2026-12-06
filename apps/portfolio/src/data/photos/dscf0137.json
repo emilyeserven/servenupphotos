@@ -49,12 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["2026-photo-book-candidates"],
-  "places": [
-    {
-      "relation": "in front of",
-      "id": "tapgol-park"
-    }
-  ],
   "noGps": false,
   "spotlightZones": [],
   "spotlightFocus": null,

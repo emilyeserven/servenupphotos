@@ -2,6 +2,23 @@
 
 On the Photo page and in Edit Photo, the title and comment are in one card and the photo's location in another: **Place**, then **City, state and country**. Under the **Place** title, a line says where the photo goes on the portfolio's map: a checkmark with its custom GPS position when one is written (see below), or else with the GPS position when its EXIF has one; else the place whose fallback GPS position it uses (its first place with one, or a place that place is in), with that position; else a warning that it isn't on the map. Either position ends with **Open in Google Maps**, which opens it in a new tab (`https://www.google.com/maps/search/?api=1&query=lat,lng`, see [Google Maps URLs](https://developers.google.com/maps/documentation/urls/get-started#search-action)); the EXIF one is read from exiftool's `40 deg 46' 46.20" N, …` into decimal degrees by `parseExifGps` in `client-pipeline/src/utils/google-maps.ts`.
 
+## Where a photo's places are kept
+
+A photo's places aren't in its JSON: each photo with places has its own file in the Places plugin's folder, `places-photos/<photo id>.json`, and **Commit** combines them into `places-photos/PLACESPHOTOS.json`. A photo with no places has no file.
+
+```json
+{
+  "id": 281,
+  "places": [{ "relation": "on", "id": "prinsengracht" }]
+}
+```
+
+The backend gives every photo file it answers with a `places` key from its file (or `[]`), and when a page saves a photo with `places` (the Photo page, Edit Photo, a new photo, [Bulk places](bulk-places.md)), it saves the photo's places file instead, removing it when the list is empty; a save without `places` leaves them as they are. Deleting a photo removes its file. The pipeline's combined lists and the portfolio give each photo its `places` from `PLACESPHOTOS.json` (`withPhotoKey` in `shared/utils/photo-keys.ts`), so pages, filters, captions and the map read a photo's places as before. The backend does this for any plugin data kind with a `PhotoKey` ([plugin architecture](../../../docs/plugin-architecture.md)). With the Places plugin off, the files stay and photos keep their places.
+
+The photo files were rewritten once by `node scripts/migrations/places-photos.mjs`, which can be run again: after a merge that brings back photo files with `places`, take the other side's files and run it.
+
+> **Frontend analogy:** it's a field split out of a record into a table of its own keyed by the record's ID, like normalizing `photo.places` into `placesByPhotoId`, with a selector that joins it back so components still read `photo.places`.
+
 ## Custom GPS position
 
 The Location card's **GPS position**, under the places, shows what the map uses (the custom position or the EXIF one) and opens to a **Custom GPS position** field, written as `latitude, longitude` in decimal degrees like a place's (`40.7795, -73.9634`, which right-clicking a spot in Google Maps copies). It starts open when the EXIF has no GPS position. It's saved as `"customGpsPosition": "40.7795, -73.9634"` next to `gpsPosition`, which keeps the EXIF value, and `null` when empty; a field it can't read as a position on the globe is marked in red. The portfolio's map and the photo's info use it instead of the EXIF position, and instead of its places', and it counts as the photo's own position for the Places page's (!) warning, so a photo with one is never missing from the map. New photos get `"customGpsPosition": null`, and **Update Data → Missing fields** adds it to older ones.

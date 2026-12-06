@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["horizontal-prints"],
-  "places": [
-    {
-      "relation": "in",
-      "id": "san-francisco-chinatown"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "spotlightPlacement": null,

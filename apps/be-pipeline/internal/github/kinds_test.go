@@ -125,6 +125,10 @@ func init() {
 			return likes, len(likes.Photos) != n
 		},
 	}}})
+	// The Places plugin's places-photos, each photo's places (plugin.DataKind.PhotoKey).
+	plugin.Register(plugin.Plugin{ID: "places", DataKinds: []plugin.DataKind{
+		plugin.PhotoKeyKind("placesphotos", "photo's places", "places-photos", "PLACESPHOTOS.json", "places"),
+	}})
 	plugin.Register(plugin.Plugin{ID: "raw-vs-edited", DataKinds: []plugin.DataKind{{
 		Key: "rawvsedited", Name: "unedited original", Folder: "raw-vs-edited", AllFile: "RAWVSEDITED.json",
 		WithoutPhoto: func(entry json.RawMessage, photo plugin.DeletedPhoto) (any, bool) {

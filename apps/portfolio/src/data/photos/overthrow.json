@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["office-album"],
-  "places": [
-    {
-      "relation": "",
-      "id": "noho"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [],

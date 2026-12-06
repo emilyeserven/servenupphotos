@@ -1,0 +1,13 @@
+{
+  "id": 760,
+  "places": [
+    {
+      "relation": "at",
+      "id": "shizuki-shrine"
+    },
+    {
+      "relation": "in",
+      "id": "hagi-castle"
+    }
+  ]
+}

@@ -47,16 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["2026-photo-book-candidates", "vertical-photos", "office-album-verticals"],
-  "places": [
-    {
-      "relation": "",
-      "id": "muhammad-ali-mosque"
-    },
-    {
-      "relation": "in",
-      "id": "citadel-of-salah-al-din-al-ayyubi"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [],

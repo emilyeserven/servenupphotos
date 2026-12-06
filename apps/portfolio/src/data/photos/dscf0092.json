@@ -49,12 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["2026-photo-book-candidates"],
-  "places": [
-    {
-      "relation": "on",
-      "id": "jonggak-avenue-of-youth"
-    }
-  ],
   "noGps": false,
   "spotlightZones": [],
   "spotlightFocus": null,

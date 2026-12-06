@@ -1,0 +1,13 @@
+{
+  "id": 10,
+  "places": [
+    {
+      "relation": "across from",
+      "id": "gyeonghoeru-pavilion"
+    },
+    {
+      "relation": "in",
+      "id": "gyeongbokgung-palace"
+    }
+  ]
+}

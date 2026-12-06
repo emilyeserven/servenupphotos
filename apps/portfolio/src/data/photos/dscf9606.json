@@ -47,16 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "places": [
-    {
-      "relation": "inside",
-      "id": "former-kubota-family-residence"
-    },
-    {
-      "relation": "in",
-      "id": "hagi-castle-town"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [],

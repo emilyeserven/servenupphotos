@@ -47,16 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "places": [
-    {
-      "relation": "",
-      "id": "squibb-park-bridge"
-    },
-    {
-      "relation": "in",
-      "id": "brooklyn-heights"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [],

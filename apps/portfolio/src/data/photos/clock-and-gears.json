@@ -47,12 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["timeline-spotlight"],
-  "places": [
-    {
-      "relation": "",
-      "id": "fifth-avenue-presbyterian-church"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [],

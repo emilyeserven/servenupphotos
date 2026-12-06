@@ -1,0 +1,13 @@
+{
+  "id": 896,
+  "places": [
+    {
+      "relation": "across from",
+      "id": "kitasomon-bridge"
+    },
+    {
+      "relation": "in",
+      "id": "matsue-castle"
+    }
+  ]
+}

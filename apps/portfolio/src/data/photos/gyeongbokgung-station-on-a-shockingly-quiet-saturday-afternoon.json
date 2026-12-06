@@ -47,12 +47,6 @@
   "customCity": "Seoul",
   "customState": null,
   "customCountry": null,
-  "places": [
-    {
-      "relation": "",
-      "id": "gyeongbokgung-station"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [

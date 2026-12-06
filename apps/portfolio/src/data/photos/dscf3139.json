@@ -49,16 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "places": [
-    {
-      "relation": "on",
-      "id": "matsu-no-sando"
-    },
-    {
-      "relation": "in",
-      "id": "izumo-shrine"
-    }
-  ],
   "noGps": false,
   "spotlightZones": [],
   "spotlightFocus": null,

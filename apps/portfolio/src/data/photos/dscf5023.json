@@ -54,12 +54,6 @@
     "vertical-photos",
     "office-album-verticals"
   ],
-  "places": [
-    {
-      "relation": "in",
-      "id": "matsue-castle"
-    }
-  ],
   "noGps": false,
   "spotlightZones": [],
   "spotlightFocus": null,

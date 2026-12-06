@@ -1,0 +1,13 @@
+{
+  "id": 791,
+  "places": [
+    {
+      "relation": "overlooking",
+      "id": "shinmon-dori"
+    },
+    {
+      "relation": "in",
+      "id": "izumo-shrine"
+    }
+  ]
+}

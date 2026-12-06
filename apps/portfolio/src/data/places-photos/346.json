@@ -1,0 +1,13 @@
+{
+  "id": 346,
+  "places": [
+    {
+      "relation": "inside",
+      "id": "former-kubota-family-residence"
+    },
+    {
+      "relation": "in",
+      "id": "hagi-castle-town"
+    }
+  ]
+}

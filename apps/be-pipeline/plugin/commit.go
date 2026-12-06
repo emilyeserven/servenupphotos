@@ -19,7 +19,8 @@ type CommitView struct {
 
 // CommitPhoto is one photo file, as a plugin's Commit sees it.
 type CommitPhoto struct {
-	// Data is the file's JSON.
+	// Data is the file's JSON, with its photo keys from their kinds' files, such
+	// as its places (DataKind.PhotoKey).
 	Data json.RawMessage
 	// OnPortfolio is whether the photo goes in ALLPHOTOS.json: it isn't a
 	// draft, a casual photo, or kept off the portfolio by a plugin's file.

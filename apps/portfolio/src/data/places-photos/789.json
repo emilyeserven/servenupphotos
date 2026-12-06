@@ -1,0 +1,13 @@
+{
+  "id": 789,
+  "places": [
+    {
+      "relation": "near",
+      "id": "seidamari-torii"
+    },
+    {
+      "relation": "in",
+      "id": "izumo-shrine"
+    }
+  ]
+}

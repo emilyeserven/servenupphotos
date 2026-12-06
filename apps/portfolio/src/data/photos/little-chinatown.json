@@ -44,12 +44,6 @@
   "isSocialMediaEligible": false,
   "websiteSpotlight": null,
   "albums": ["2026-photo-book-candidates", "office-album"],
-  "places": [
-    {
-      "relation": "",
-      "id": "manhattan-bridge"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [],
