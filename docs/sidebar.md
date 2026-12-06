@@ -45,6 +45,7 @@ Below them every page is listed under its section, with the pages in its submenu
 - **Configuration**
   - Settings
     - Status
+    - Plugins (Settings' All plugins page, `/settings/plugins`)
     - Storage: Explore Bucket, Manage Sizes
   - Update Data (each of its subpages)
   - Camera Overrides (from the Camera Overrides plugin)
