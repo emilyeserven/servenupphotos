@@ -1,5 +1,9 @@
 {
   "id": "minimalism",
   "name": "minimalism",
-  "description": "simple, sparse compositions with lots of empty space"
+  "description": "simple, sparse compositions with lots of empty space",
+  "photos": [
+    3, 25, 32, 45, 55, 62, 65, 71, 76, 100, 108, 110, 146, 150, 157, 162, 172, 175, 181, 183, 184,
+    195, 215, 238, 280, 285, 316, 320, 346, 371, 382, 467, 548, 820, 867, 928
+  ]
 }

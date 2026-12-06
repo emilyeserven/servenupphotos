@@ -1,5 +1,10 @@
 {
   "id": "city",
   "name": "city",
-  "description": "dense urban scenes of streets, buildings and traffic"
+  "description": "dense urban scenes of streets, buildings and traffic",
+  "photos": [
+    24, 28, 39, 44, 131, 132, 158, 217, 246, 258, 263, 267, 268, 270, 276, 352, 355, 356, 386, 387,
+    388, 395, 396, 418, 419, 420, 424, 456, 458, 459, 461, 489, 490, 491, 492, 601, 767, 769, 783,
+    785, 786, 830, 832, 849, 852, 916, 923, 956, 957, 958
+  ]
 }

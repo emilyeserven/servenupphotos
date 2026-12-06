@@ -1,5 +1,9 @@
 {
   "id": "trains",
   "name": "trains",
-  "description": "trains and subway cars"
+  "description": "trains and subway cars",
+  "photos": [
+    7, 22, 24, 51, 64, 116, 340, 383, 625, 626, 628, 738, 787, 825, 826, 846, 847, 848, 851, 942,
+    943, 952, 953, 954, 955
+  ]
 }

@@ -2,5 +2,6 @@
   "id": "hanja",
   "name": "hanja",
   "description": "Chinese characters as used in Korean writing, seen on older signs, monuments and inscriptions",
-  "parent": "letters"
+  "parent": "letters",
+  "photos": [12, 325, 533, 543, 547, 550, 565, 854, 859]
 }

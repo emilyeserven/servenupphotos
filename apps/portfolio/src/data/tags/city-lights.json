@@ -1,5 +1,9 @@
 {
   "id": "city-lights",
   "name": "city-lights",
-  "description": "the glow of a city's windows, streets and signs after dark"
+  "description": "the glow of a city's windows, streets and signs after dark",
+  "photos": [
+    162, 247, 248, 307, 326, 355, 370, 723, 725, 732, 735, 768, 769, 833, 908, 914, 927, 930, 933,
+    934, 936
+  ]
 }

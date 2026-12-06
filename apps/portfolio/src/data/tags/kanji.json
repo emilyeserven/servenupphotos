@@ -2,5 +2,6 @@
   "id": "kanji",
   "name": "kanji",
   "description": "the Chinese-derived characters used in written Japanese",
-  "parent": "letters"
+  "parent": "letters",
+  "photos": [390, 391, 466, 751, 788, 816, 821, 828, 838, 843, 870, 880, 890, 945]
 }

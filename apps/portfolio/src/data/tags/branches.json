@@ -1,5 +1,9 @@
 {
   "id": "branches",
   "name": "branches",
-  "description": "tree branches, bare or leafy, often reaching across the sky"
+  "description": "tree branches, bare or leafy, often reaching across the sky",
+  "photos": [
+    77, 142, 239, 264, 379, 380, 415, 416, 418, 423, 474, 475, 499, 561, 606, 671, 672, 673, 686,
+    691, 693, 741
+  ]
 }

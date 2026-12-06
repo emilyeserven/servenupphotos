@@ -1,5 +1,6 @@
 {
   "id": "fish",
   "name": "fish",
-  "description": "fish swimming in ponds, canals and the sea"
+  "description": "fish swimming in ponds, canals and the sea",
+  "photos": [501, 502, 503, 609, 781, 879]
 }

@@ -2,5 +2,6 @@
   "id": "chochin",
   "name": "chochin",
   "description": "Japanese collapsible paper lanterns hung outside shops, bars and temples",
-  "parent": "lanterns"
+  "parent": "lanterns",
+  "photos": [303, 304, 377, 450, 803, 804, 813, 890]
 }

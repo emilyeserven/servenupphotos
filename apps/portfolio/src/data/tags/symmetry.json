@@ -1,5 +1,9 @@
 {
   "id": "symmetry",
   "name": "symmetry",
-  "description": "compositions balanced around a central line"
+  "description": "compositions balanced around a central line",
+  "photos": [
+    1, 2, 45, 50, 53, 59, 62, 71, 75, 113, 117, 118, 129, 150, 178, 237, 269, 270, 385, 521, 543,
+    550, 585, 604, 618, 633, 727, 837, 841, 842, 903, 941
+  ]
 }

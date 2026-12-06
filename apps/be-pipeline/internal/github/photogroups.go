@@ -34,9 +34,9 @@ type PhotoGroupsResult struct {
 // maxGroupsPerSave caps how many albums or tags one save adds.
 const maxGroupsPerSave = 100
 
-// AddPhotoGroups adds each of add's albums and tags that a photo file in
-// add.Paths doesn't list yet to its "albums" and "tags", and each photo to
-// the genre files of add's genres that don't list it yet, in the pending
+// AddPhotoGroups adds each of add's albums that a photo file in add.Paths
+// doesn't list yet to its "albums", and each photo to the tag and genre files
+// of add's tags and genres that don't list it yet, in the pending
 // changes as ReplaceBaseURL saves them. Nothing else in the files changes, and
 // nothing is saved when one of them can't be read.
 func (c *Client) AddPhotoGroups(ctx context.Context, gh settings.GitHub, add PhotoGroups) (PhotoGroupsResult, error) {
@@ -53,7 +53,7 @@ func (c *Client) AddPhotoGroups(ctx context.Context, gh settings.GitHub, add Pho
 	}
 
 	var photoChanges []ScanChange
-	var genreEdits []memberEdit
+	var ids []int
 	for _, f := range scan.files {
 		if !want[f.path] {
 			continue
@@ -70,11 +70,11 @@ func (c *Client) AddPhotoGroups(ctx context.Context, gh settings.GitHub, add Pho
 		if !bytes.Equal(content, f.content) {
 			photoChanges = append(photoChanges, ScanChange{Path: f.path, Before: f.content, After: content})
 		}
-		if id, ok := photoID(f.content); ok && len(add.Genres) > 0 {
-			genreEdits = append(genreEdits, memberEdit{photo: id, ids: add.Genres})
-		} else if len(add.Genres) > 0 {
-			return PhotoGroupsResult{}, publishErr(http.StatusConflict, "%s has no photo ID, so it can't get genres. Fill in Missing fields on Update Data first.", f.path)
+		id, ok := photoID(f.content)
+		if !ok && len(add.Tags)+len(add.Genres) > 0 {
+			return PhotoGroupsResult{}, publishErr(http.StatusConflict, "%s has no photo ID, so it can't get tags or genres. Fill in Missing fields on Update Data first.", f.path)
 		}
+		ids = append(ids, id)
 	}
 	if len(want) > 0 {
 		missing := make([]string, 0, len(want))
@@ -85,7 +85,7 @@ func (c *Client) AddPhotoGroups(ctx context.Context, gh settings.GitHub, add Pho
 		return PhotoGroupsResult{}, publishErr(http.StatusNotFound,
 			"%s isn't a photo file on %s, so nothing was changed.", strings.Join(missing, ", "), scan.branch)
 	}
-	groupChanges, perr := scan.w.memberChanges(Genres, nil, genreEdits)
+	memberEdits, groupChanges, perr := addedMembers(scan.w, add, ids)
 	if perr != nil {
 		return PhotoGroupsResult{}, perr
 	}
@@ -97,14 +97,41 @@ func (c *Client) AddPhotoGroups(ctx context.Context, gh settings.GitHub, add Pho
 	if perr != nil {
 		return PhotoGroupsResult{}, perr
 	}
-	return PhotoGroupsResult{pendingSave: saved, Files: changedPhotos(photoChanges, genreEdits, groupChanges)}, nil
+	return PhotoGroupsResult{pendingSave: saved, Files: changedPhotos(photoChanges, memberEdits, groupChanges)}, nil
+}
+
+// addedMembers is the edits that add each of the photos with ids to add's
+// tags and genres, whose files list their photos (see Kind.ListsPhotos), and
+// the tag and genre files they change.
+func addedMembers(w *workspace, add PhotoGroups, ids []int) ([]memberEdit, []ScanChange, *PublishError) {
+	var edits []memberEdit
+	var changes []ScanChange
+	for _, k := range []struct {
+		kind Kind
+		ids  []string
+	}{{Tags, add.Tags}, {Genres, add.Genres}} {
+		if len(k.ids) == 0 {
+			continue
+		}
+		kindEdits := make([]memberEdit, 0, len(ids))
+		for _, id := range ids {
+			kindEdits = append(kindEdits, memberEdit{photo: id, ids: k.ids})
+		}
+		kindChanges, perr := w.memberChanges(k.kind, nil, kindEdits)
+		if perr != nil {
+			return nil, nil, perr
+		}
+		edits, changes = append(edits, kindEdits...), append(changes, kindChanges...)
+	}
+	return edits, changes, nil
 }
 
 // changedPhotos is how many photos a save of photoChanges, the photo files
-// it changed, and groupChanges, the genre files it changed for genreEdits,
+// it changed, and groupChanges, the tag and genre files it changed for
+// memberEdits,
 // gave something new: each changed photo file, and each photo a changed
 // genre file now lists that wasn't among those.
-func changedPhotos(photoChanges []ScanChange, genreEdits []memberEdit, groupChanges []ScanChange) int {
+func changedPhotos(photoChanges []ScanChange, memberEdits []memberEdit, groupChanges []ScanChange) int {
 	if len(groupChanges) == 0 {
 		return len(photoChanges)
 	}
@@ -115,7 +142,7 @@ func changedPhotos(photoChanges []ScanChange, genreEdits []memberEdit, groupChan
 		}
 	}
 	n := len(photoChanges)
-	for _, e := range genreEdits {
+	for _, e := range memberEdits {
 		if !counted[e.photo] && movesPhoto(e.photo, groupChanges) {
 			counted[e.photo] = true
 			n++
@@ -167,35 +194,25 @@ func validPhotoGroups(add PhotoGroups) *PublishError {
 	return nil
 }
 
-// withGroups is content, a photo file, with add's albums and tags added to
-// its "albums" and "tags" lists after the IDs they already have. Its genres
-// go in the genre files instead (see Kind.ListsPhotos).
+// withGroups is content, a photo file, with add's albums added to its
+// "albums" list after the IDs it already has. Its tags and genres go in the
+// tag and genre files instead (see Kind.ListsPhotos).
 func withGroups(content []byte, add PhotoGroups) ([]byte, error) {
 	var current struct {
 		Albums []string `json:"albums"`
-		Tags   []string `json:"tags"`
 	}
 	if err := json.Unmarshal(content, &current); err != nil {
-		return nil, fmt.Errorf("its albums and tags aren't lists of IDs")
+		return nil, fmt.Errorf("its albums aren't a list of IDs")
 	}
-	out := content
-	for _, list := range []struct {
-		key        string
-		have, more []string
-	}{{"albums", current.Albums, add.Albums}, {"tags", current.Tags, add.Tags}} {
-		merged := appendMissing(list.have, list.more)
-		if len(list.more) == 0 || len(merged) == len(list.have) {
-			continue
-		}
-		value, err := json.MarshalIndent(merged, "  ", "  ")
-		if err != nil {
-			return nil, err
-		}
-		if out, err = setTopLevelList(out, list.key, value); err != nil {
-			return nil, err
-		}
+	merged := appendMissing(current.Albums, add.Albums)
+	if len(add.Albums) == 0 || len(merged) == len(current.Albums) {
+		return content, nil
 	}
-	return out, nil
+	value, err := json.MarshalIndent(merged, "  ", "  ")
+	if err != nil {
+		return nil, err
+	}
+	return setTopLevelList(content, "albums", value)
 }
 
 // appendMissing is have with each of more it doesn't contain added, in order.

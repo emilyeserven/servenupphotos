@@ -1,5 +1,8 @@
 {
   "id": "boats",
   "name": "boats",
-  "description": "boats of all kinds, moored in harbors or out on the water"
+  "description": "boats of all kinds, moored in harbors or out on the water",
+  "photos": [
+    202, 204, 228, 229, 230, 307, 317, 733, 864, 886, 888, 891, 893, 928, 932, 933, 934, 935
+  ]
 }

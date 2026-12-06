@@ -2,5 +2,6 @@
   "id": "boardwalk",
   "name": "boardwalk",
   "description": "raised wooden walkways over marshes, forests and sand",
-  "parent": "path"
+  "parent": "path",
+  "photos": [197, 264, 265, 266, 471, 473, 476, 478, 479, 499]
 }

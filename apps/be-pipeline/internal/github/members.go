@@ -106,6 +106,39 @@ func (w *workspace) memberChanges(kind Kind, made []ScanChange, edits []memberEd
 	return out, nil
 }
 
+// memberEditsOver is changes, files of kind a save already changes (a new
+// one with no Before, a deleted one with no After), and every other readable
+// file of kind, with edits made to their "photos", keeping only the files
+// the save changes. A deleted file is left deleted.
+func (w *workspace) memberEditsOver(kind Kind, changes []ScanChange, edits []memberEdit) ([]ScanChange, *PublishError) {
+	byPath := map[string]int{}
+	files, _ := w.memberFiles(kind, nil)
+	for i, f := range files {
+		byPath[f.Path] = i
+	}
+	for _, ch := range changes {
+		if i, ok := byPath[ch.Path]; ok {
+			files[i] = ch
+		} else {
+			files = append(files, ch)
+		}
+	}
+	var out []ScanChange
+	for _, f := range files {
+		if f.After != nil {
+			after, err := withMemberEdits(f.After, groupFileID(f.Path), edits)
+			if err != nil {
+				return nil, publishErr(http.StatusConflict, "%s: %s, so nothing was changed.", f.Path, err)
+			}
+			f.After = after
+		}
+		if f.Before == nil || f.After == nil || !bytes.Equal(f.Before, f.After) {
+			out = append(out, f)
+		}
+	}
+	return out, nil
+}
+
 // memberFiles is each readable file of kind as the next Commit will have
 // it, then made, each unchanged so far, and the IDs of kind's groups whose
 // files are named for another ID.

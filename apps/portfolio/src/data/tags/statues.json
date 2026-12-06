@@ -2,5 +2,8 @@
   "id": "statues",
   "name": "statues",
   "description": "statues of people and animals",
-  "parent": "sculpture"
+  "parent": "sculpture",
+  "photos": [
+    55, 99, 190, 293, 301, 315, 324, 512, 534, 542, 557, 560, 674, 755, 781, 800, 839, 856, 863
+  ]
 }

@@ -1,5 +1,6 @@
 {
   "id": "traffic-lights",
   "name": "traffic-lights",
-  "description": "traffic lights and pedestrian crossing signals"
+  "description": "traffic lights and pedestrian crossing signals",
+  "photos": [374, 400, 664]
 }

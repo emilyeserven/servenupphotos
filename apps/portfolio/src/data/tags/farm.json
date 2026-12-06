@@ -1,5 +1,6 @@
 {
   "id": "farm",
   "name": "farm",
-  "description": "farms and farmland, with fields, barns, fences and livestock"
+  "description": "farms and farmland, with fields, barns, fences and livestock",
+  "photos": [80, 238, 360, 679, 681, 688, 689, 918]
 }

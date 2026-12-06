@@ -49,7 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["train-station", "subway", "signage"],
   "places": [
     {
       "relation": "inside",

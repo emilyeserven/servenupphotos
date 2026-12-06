@@ -59,8 +59,8 @@ export interface Group {
    */
   favorite?: boolean;
   /**
-   * For a genre, the IDs of its photos, in order of ID. A photo's genres come from here, since its
-   * own JSON doesn't list them (`photosWithGenres` in `all-photos.ts`).
+   * For a tag or genre, the IDs of its photos, in order of ID. A photo's tags and genres come from
+   * here, since its own JSON doesn't list them (`photosWithGroups` in `all-photos.ts`).
    */
   photos?: number[];
 }

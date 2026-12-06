@@ -1,5 +1,9 @@
 {
   "id": "train-station",
   "name": "train-station",
-  "description": "train stations, their halls and platforms"
+  "description": "train stations, their halls and platforms",
+  "photos": [
+    2, 52, 71, 116, 117, 118, 148, 156, 623, 624, 625, 626, 722, 728, 787, 830, 831, 938, 939, 940,
+    941, 942, 943, 952, 953, 954, 955
+  ]
 }

@@ -1,5 +1,11 @@
 {
   "id": "lanterns",
   "name": "lanterns",
-  "description": "lanterns of paper, stone, metal or glass, hung or standing"
+  "description": "lanterns of paper, stone, metal or glass, hung or standing",
+  "photos": [
+    2, 16, 162, 261, 262, 296, 303, 308, 328, 331, 332, 335, 437, 438, 450, 455, 467, 524, 528, 533,
+    534, 535, 536, 537, 538, 539, 540, 541, 542, 544, 545, 546, 553, 554, 555, 556, 557, 558, 559,
+    560, 562, 570, 606, 782, 836, 878, 894, 900, 901, 902, 904, 905, 908, 909, 910, 911, 912, 913,
+    917
+  ]
 }

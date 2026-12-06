@@ -1,5 +1,6 @@
 {
   "id": "dogs",
   "name": "dogs",
-  "description": "dogs out on walks, in streets or wandering ruins"
+  "description": "dogs out on walks, in streets or wandering ruins",
+  "photos": [369, 406, 643]
 }

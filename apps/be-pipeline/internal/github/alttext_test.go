@@ -94,7 +94,7 @@ func TestApplyAltText(t *testing.T) {
 		t.Errorf("wrote to GitHub: %v", w)
 	}
 	a, _ := stagedContent(t, c, photosDir+"a.json")
-	if want := "{\n  \"title\": null,\n  \"altText\": \"A \\\"quiet\\\" street <at> dawn.\",\n  \"tags\": []\n}\n"; a.Content != want {
+	if want := "{\n  \"title\": null,\n  \"altText\": \"A \\\"quiet\\\" street <at> dawn.\",\n  \"id\": 101\n}\n"; a.Content != want {
 		t.Errorf("a.json = %q, want %q", a.Content, want)
 	}
 	b, _ := stagedContent(t, c, photosDir+"b.json")

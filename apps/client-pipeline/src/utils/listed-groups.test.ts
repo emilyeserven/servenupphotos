@@ -10,29 +10,40 @@ const file = (data: unknown[]): CombinedFile => ({
   data,
 });
 
-/** Combined lists with only photos and genres in them, which is all withListedGroups reads. */
-function lists(photos: unknown[], genres: unknown[]) {
-  return { photos: file(photos), genres: file(genres) } as unknown as CombinedData["base"];
+/** Combined lists with only photos, tags and genres in them, which is all withListedGroups reads. */
+function lists(photos: unknown[], tags: unknown[], genres: unknown[]) {
+  return {
+    photos: file(photos),
+    tags: file(tags),
+    genres: file(genres),
+  } as unknown as CombinedData["base"];
 }
 
-test("withListedGroups gives each photo the genres whose files list it, at each ref", () => {
+test("withListedGroups gives each photo the tags and genres whose files list it, at each ref", () => {
   const data = {
     repo: "",
     folder: "",
-    base: { ...lists([{ id: 1 }, { id: 2 }], [{ id: "street", photos: [1] }]), branch: "main" },
+    base: {
+      ...lists(
+        [{ id: 1 }, { id: 2 }],
+        [{ id: "night", photos: [2] }],
+        [{ id: "street", photos: [1] }],
+      ),
+      branch: "main",
+    },
     head: null,
   } as CombinedData;
   const photos = withListedGroups(data).base.photos.data;
   assert.deepEqual(photos, [
-    { id: 1, genres: ["street"] },
-    { id: 2, genres: [] },
+    { id: 1, tags: [], genres: ["street"] },
+    { id: 2, tags: ["night"], genres: [] },
   ]);
 });
 
-test("withoutListedGroups takes the genres back out of a photo file", () => {
-  assert.deepEqual(withoutListedGroups({ id: 1, genres: ["street"], tags: [] }), {
+test("withoutListedGroups takes the tags and genres back out of a photo file", () => {
+  assert.deepEqual(withoutListedGroups({ id: 1, genres: ["street"], tags: [], albums: [] }), {
     id: 1,
-    tags: [],
+    albums: [],
   });
   assert.equal(withoutListedGroups(undefined), undefined);
 });

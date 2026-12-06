@@ -1,5 +1,9 @@
 {
   "id": "steel",
   "name": "steel",
-  "description": "steel structures, beams and surfaces"
+  "description": "steel structures, beams and surfaces",
+  "photos": [
+    39, 43, 45, 49, 50, 59, 63, 65, 75, 112, 117, 150, 173, 176, 180, 242, 300, 459, 549, 627, 710,
+    825, 826, 931
+  ]
 }

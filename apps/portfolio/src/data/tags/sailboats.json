@@ -2,5 +2,6 @@
   "id": "sailboats",
   "name": "sailboats",
   "description": "boats with masts and sails",
-  "parent": "boats"
+  "parent": "boats",
+  "photos": [204, 207, 228, 229, 230, 375, 399, 405, 733]
 }

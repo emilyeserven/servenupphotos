@@ -1,5 +1,10 @@
 {
   "id": "sidewalk",
   "name": "sidewalk",
-  "description": "sidewalks and the life along them"
+  "description": "sidewalks and the life along them",
+  "photos": [
+    11, 14, 38, 40, 46, 66, 72, 161, 201, 203, 205, 214, 270, 297, 299, 300, 341, 436, 439, 441,
+    453, 513, 514, 516, 526, 530, 552, 569, 583, 588, 592, 595, 605, 608, 609, 630, 634, 637, 638,
+    644, 649, 656, 666, 719, 724, 737, 845, 884
+  ]
 }

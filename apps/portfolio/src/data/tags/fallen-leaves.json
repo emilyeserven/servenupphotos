@@ -2,5 +2,9 @@
   "id": "fallen-leaves",
   "name": "fallen-leaves",
   "description": "leaves lying on the ground, paths and water",
-  "parent": "leaves"
+  "parent": "leaves",
+  "photos": [
+    119, 139, 146, 191, 322, 471, 473, 476, 477, 478, 479, 481, 483, 486, 495, 496, 497, 588, 595,
+    598, 605, 613, 619, 620, 621, 632, 633, 638, 641, 644, 647, 656, 658, 662, 669, 692, 741, 781
+  ]
 }
