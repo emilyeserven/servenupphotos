@@ -64,4 +64,9 @@ export interface PortfolioPluginManifest {
   mapLayer?: MapLayerExtension;
   /** What a double tap on the photo and its keys do in the photo viewer, such as a like. */
   photoViewer?: PhotoViewerExtension;
+  /**
+   * True for the plugin that lets visitors choose how place, city and country names are written
+   * (Localizations' Script display). With no plugin saying so, every name shows in English.
+   */
+  scriptDisplay?: boolean;
 }
