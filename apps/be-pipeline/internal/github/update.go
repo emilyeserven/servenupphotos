@@ -69,16 +69,9 @@ func (c *Client) Update(ctx context.Context, gh settings.GitHub, file, newName s
 		return UpdatedFile{}, perr
 	}
 	content = w.stampAdded(content, c.now())
-	groups, perr := updatedMembers(w, edits)
+	groups, perr := updatedGroupsAndKeys(w, content, edits, keys)
 	if perr != nil {
 		return UpdatedFile{}, perr
-	}
-	if id, ok := photoID(content); ok {
-		keyed, perr := w.photoKeyChanges(id, keys)
-		if perr != nil {
-			return UpdatedFile{}, perr
-		}
-		groups = append(groups, keyed...)
 	}
 	result := UpdatedFile{Path: dest, Before: json.RawMessage(current), Data: json.RawMessage(content), Changes: groups}
 	if w.pr != nil {
@@ -173,6 +166,25 @@ func storedPhotoContent(data json.RawMessage) ([]byte, map[string]memberEdit, ma
 		return nil, nil, nil, publishErr(http.StatusBadRequest, "The photo data must be a JSON object with lists of IDs.")
 	}
 	return content, edits, keys, nil
+}
+
+// updatedGroupsAndKeys is the group files edits change (see updatedMembers)
+// and the files of the photo keys keys gives the photo whose file is content
+// (see photoKeyChanges), such as its places file.
+func updatedGroupsAndKeys(w *workspace, content []byte, edits map[string]memberEdit, keys map[string]json.RawMessage) ([]ScanChange, *PublishError) {
+	groups, perr := updatedMembers(w, edits)
+	if perr != nil {
+		return nil, perr
+	}
+	id, ok := photoID(content)
+	if !ok {
+		return groups, nil
+	}
+	keyed, perr := w.photoKeyChanges(id, keys)
+	if perr != nil {
+		return nil, perr
+	}
+	return append(groups, keyed...), nil
 }
 
 // withGroupFiles is changes with each of groups' content after the save.
