@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { PhotoLink, PhotoName, PhotoRow } from "#components/quality-check/photo-parts";
+import { PhotoLink, PhotoName, PhotoRow } from "#components/photo-parts";
 import { useStoryAutogroupPhotos } from "#utils/story-compare";
 
 /** The first photo's row, with its link. */

@@ -100,6 +100,7 @@
     "@servenup/photo-sets-client-pipeline": "workspace:*",
     "@servenup/post-to-instagram-client-pipeline": "workspace:*",
     "@servenup/printing-client-pipeline": "workspace:*",
+    "@servenup/quality-check-client-pipeline": "workspace:*",
     "@servenup/raw-vs-edited-client-pipeline": "workspace:*",
     "@servenup/related-photos-client-pipeline": "workspace:*",
     "@servenup/shared": "workspace:*",

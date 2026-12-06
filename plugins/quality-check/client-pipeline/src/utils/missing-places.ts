@@ -1,6 +1,10 @@
-import type { AutogroupPhoto } from "#utils/compare-autogroup";
-import { isCasual } from "#utils/drafts";
-import { hasOwnGps, hasPlace, isMarkedNoGps } from "#utils/needs-attention";
+import type { AutogroupPhoto } from "@servenup/client-pipeline/src/utils/compare-autogroup";
+import { isCasual } from "@servenup/client-pipeline/src/utils/drafts";
+import {
+  hasOwnGps,
+  hasPlace,
+  isMarkedNoGps,
+} from "@servenup/client-pipeline/src/utils/needs-attention";
 
 /**
  * Why a photo has no place, which says how to give it one: it has a GPS position, so Bulk Places

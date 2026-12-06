@@ -1,16 +1,26 @@
 import { useMemo } from "react";
-import { CopyPromptButton } from "#components/bulk-tagging/pick-controls";
-import { ContactSheetsButton, useContactSheets } from "#components/contact-sheets-button";
-import { PasteAnswer, type PromptToSend, UnknownPhotos } from "#components/paste-answer";
-import { type FlagItem, FlagList } from "#components/quality-check/flag-list";
-import { SectionTitle } from "#components/section-title";
-import { usePastedAnswer } from "#hooks/use-pasted-answer";
-import { type AutogroupPhoto, autogroupSheetPhotos } from "#utils/compare-autogroup";
+import { type FlagItem, FlagList } from "#components/FlagList";
 import {
   type PixelationAnswer,
   pixelationPrompt,
   readPixelationAnswer,
 } from "#utils/pixelation-prompt";
+import { CopyPromptButton } from "@servenup/client-pipeline/src/components/bulk-tagging/pick-controls";
+import {
+  ContactSheetsButton,
+  useContactSheets,
+} from "@servenup/client-pipeline/src/components/contact-sheets-button";
+import {
+  PasteAnswer,
+  type PromptToSend,
+  UnknownPhotos,
+} from "@servenup/client-pipeline/src/components/paste-answer";
+import { SectionTitle } from "@servenup/client-pipeline/src/components/section-title";
+import { usePastedAnswer } from "@servenup/client-pipeline/src/hooks/use-pasted-answer";
+import {
+  type AutogroupPhoto,
+  autogroupSheetPhotos,
+} from "@servenup/client-pipeline/src/utils/compare-autogroup";
 import { count } from "@servenup/shared/utils/words";
 
 /**

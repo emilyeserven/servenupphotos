@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { PhotoRow } from "#components/quality-check/photo-parts";
+import { PhotoRow } from "#components/photo-parts";
 import { ReadingNote } from "#components/query-result";
 import { ReadProblems } from "#components/read-problems";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";

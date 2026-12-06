@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { QualityCheckCard } from "#components/quality-check/quality-check-card";
+import { QualityCheckCard } from "#components/QualityCheckCard";
 
 const meta = { component: QualityCheckCard } satisfies Meta<typeof QualityCheckCard>;
 

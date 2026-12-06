@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { PixelationCheck } from "#components/quality-check/pixelation-check";
-import { useStoryAutogroupPhotos } from "#utils/story-compare";
+import { PixelationCheck } from "#components/PixelationCheck";
+import { useStoryAutogroupPhotos } from "@servenup/client-pipeline/src/utils/story-compare";
 
 /** The pixelation check over every photo. */
 function Check() {

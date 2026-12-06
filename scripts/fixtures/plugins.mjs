@@ -186,6 +186,17 @@ const PRINTING = {
   requires: [],
 };
 
+/** The Quality Check plugin, switched on, as GET /api/plugins lists it. */
+const QUALITY_CHECK = {
+  id: "quality-check",
+  name: "Quality Check",
+  description:
+    "Checks photos' crops, license plates, faces and places before they're posted, flagging the ones that fail for re-edit.",
+  enabled: true,
+  switchedOn: true,
+  requires: [],
+};
+
 /** The Raw vs Edited plugin, switched on, as GET /api/plugins lists it. */
 const RAW_VS_EDITED = {
   id: "raw-vs-edited",
@@ -292,6 +303,7 @@ export function pluginsFixtures() {
         PHOTO_SETS,
         POST_TO_INSTAGRAM,
         PRINTING,
+        QUALITY_CHECK,
         RAW_VS_EDITED,
         RELATED_PHOTOS,
         SMART_ALBUMS,
@@ -318,6 +330,7 @@ export function pluginsFixtures() {
     "PUT /api/plugins/metadata-groups": ({ body }) => switched(METADATA_GROUPS, body),
     "PUT /api/plugins/photo-sets": ({ body }) => switched(PHOTO_SETS, body),
     "PUT /api/plugins/printing": ({ body }) => switched(PRINTING, body),
+    "PUT /api/plugins/quality-check": ({ body }) => switched(QUALITY_CHECK, body),
     "PUT /api/plugins/raw-vs-edited": ({ body }) => switched(RAW_VS_EDITED, body),
     "PUT /api/plugins/related-photos": ({ body }) => switched(RELATED_PHOTOS, body),
     "PUT /api/plugins/smart-albums": ({ body }) => switched(SMART_ALBUMS, body),

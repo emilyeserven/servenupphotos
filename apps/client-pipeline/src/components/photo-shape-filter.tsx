@@ -1,6 +1,6 @@
 import { Button } from "#components/ui/button";
-import type { PhotoShape } from "#utils/aspect-ratio";
 import type { CombinedPhoto } from "#utils/group-photos";
+import type { PhotoShape } from "#utils/photo-shapes";
 import { PHOTO_SHAPES, shapeCounts } from "#utils/photo-shapes";
 
 /** What the quick filter calls each shape. */

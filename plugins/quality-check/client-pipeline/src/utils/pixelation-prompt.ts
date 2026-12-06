@@ -1,10 +1,13 @@
-import type { ContactSheet } from "#queries/contact-sheets";
-import { type AutogroupPhoto, photoFinder } from "#utils/compare-autogroup";
-import { lookAtPhotos, tileNote } from "#utils/contact-sheets";
-import { titleOf } from "#utils/drafts";
-import { readPastedList } from "#utils/pasted-json";
-import { FACES } from "#utils/photo-fields";
 import type { QualityFlag } from "#utils/quality-flags";
+import type { ContactSheet } from "@servenup/client-pipeline/src/queries/contact-sheets";
+import {
+  type AutogroupPhoto,
+  photoFinder,
+} from "@servenup/client-pipeline/src/utils/compare-autogroup";
+import { lookAtPhotos, tileNote } from "@servenup/client-pipeline/src/utils/contact-sheets";
+import { titleOf } from "@servenup/client-pipeline/src/utils/drafts";
+import { readPastedList } from "@servenup/client-pipeline/src/utils/pasted-json";
+import { FACES } from "@servenup/client-pipeline/src/utils/photo-fields";
 import { textOf } from "@servenup/shared/utils/values";
 
 /** Whether the photo has areas pixelated already, so its Small version shows blocks there. */
