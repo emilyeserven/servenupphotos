@@ -40,6 +40,10 @@ type pluginInfo struct {
 	// (plugin.Plugin.FieldRules), so the pages know to keep what its rules
 	// already wrote while it's off; left out when it doesn't.
 	FieldRules bool `json:"fieldRules,omitempty"`
+	// NeedsLLM is whether the plugin is an LLM feature as a whole
+	// (plugin.Plugin.NeedsLLM), off while the LLM features are off in
+	// Settings, so its tile can say so; left out when it isn't.
+	NeedsLLM bool `json:"needsLlm,omitempty"`
 }
 
 // pluginSwitch is the body of PUT /plugins/{id}.
@@ -76,7 +80,7 @@ func infoOf(store *settings.Store, p plugin.Plugin) pluginInfo {
 	return pluginInfo{
 		ID: p.ID, Name: p.Name, Description: p.Description, Icon: p.Icon,
 		Enabled: pluginOn(store)(p), SwitchedOn: switchedOn(store)(p), Requires: requires,
-		FieldRules: p.FieldRules != nil,
+		FieldRules: p.FieldRules != nil, NeedsLLM: p.NeedsLLM,
 	}
 }
 
@@ -144,6 +148,7 @@ func pluginServices(d routeDeps, p plugin.Plugin) plugin.Services {
 	}
 	return plugin.Services{
 		Enabled:     func() bool { return pluginOn(store)(p) },
+		LLMEnabled:  llmOn(store),
 		Logger:      slog.Default().With("plugin", p.ID),
 		Settings:    pluginSettings{store: store, id: p.ID},
 		Photos:      pluginPhotos{store: store},
@@ -227,7 +232,7 @@ func addPluginRoutes(mux *http.ServeMux, d routeDeps) {
 			continue
 		}
 		s := pluginServices(d, p)
-		p.Routes(plugin.NewRouter(mux, p.ID, s.Enabled), s)
+		p.Routes(plugin.NewRouter(mux, p.ID, s.Enabled).WithLLM(s.LLMEnabled), s)
 	}
 }
 
@@ -243,13 +248,18 @@ func runPlugins(ctx context.Context, d routeDeps) {
 }
 
 // pluginOn reports whether a plugin is on in store's settings: its own switch
-// and those of the plugins it requires (plugin.On). It's what the plugin's
+// and those of the plugins it requires (plugin.On), and the LLM features'
+// switch for a plugin that needs them (plugin.Plugin.NeedsLLM). It's what the plugin's
 // routes and background work check, and the host's own code that asks a
 // plugin for something, such as its field rules. With no store, every plugin
 // is off.
 func pluginOn(store *settings.Store) github.PluginOn {
 	return func(p plugin.Plugin) bool {
-		return plugin.On(p, switchedOn(store))
+		own := switchedOn(store)
+		llm := llmOn(store)
+		return plugin.On(p, func(q plugin.Plugin) bool {
+			return own(q) && (!q.NeedsLLM || llm())
+		})
 	}
 }
 

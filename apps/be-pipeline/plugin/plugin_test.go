@@ -28,6 +28,34 @@ func TestRouterAnswersOnlyWhileOn(t *testing.T) {
 	}
 }
 
+func TestHandleLLMAnswersOnlyWhileTheLLMFeaturesAreOn(t *testing.T) {
+	llm := false
+	mux := http.NewServeMux()
+	r := NewRouter(mux, "demo", func() bool { return true }).WithLLM(func() bool { return llm })
+	r.HandleLLM("POST /demo/preview", func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = w.Write([]byte("read"))
+	})
+	r.HandleFunc("GET /demo/plain", func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = w.Write([]byte("plain"))
+	})
+
+	call := func(method, path string) *httptest.ResponseRecorder {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequestWithContext(t.Context(), method, path, nil))
+		return rec
+	}
+	if rec := call(http.MethodPost, "/demo/preview"); rec.Code != http.StatusForbidden || !strings.Contains(rec.Body.String(), "LLM features are off") {
+		t.Fatalf("LLM off: status %d, body %q; want 403 saying they're off", rec.Code, rec.Body.String())
+	}
+	if rec := call(http.MethodGet, "/demo/plain"); rec.Code != http.StatusOK {
+		t.Fatalf("a route that isn't an LLM feature answered %d while they're off", rec.Code)
+	}
+	llm = true
+	if rec := call(http.MethodPost, "/demo/preview"); rec.Code != http.StatusOK || rec.Body.String() != "read" {
+		t.Fatalf("LLM on: status %d, body %q; want 200 read", rec.Code, rec.Body.String())
+	}
+}
+
 func TestRouterRefusesAnotherPluginsPath(t *testing.T) {
 	for _, pattern := range []string{"GET /other/x", "GET /demox", "GET /", "/demo/x"} {
 		t.Run(pattern, func(t *testing.T) {

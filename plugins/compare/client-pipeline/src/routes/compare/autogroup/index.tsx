@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AutogroupCard } from "#routes/compare/autogroup/-components/AutogroupCard";
+import { LlmPage } from "@servenup/client-pipeline/src/components/llm-gate";
 import { Page } from "@servenup/client-pipeline/src/components/page";
 import type { RouteCrumbs } from "@servenup/client-pipeline/src/components/sidebar/route-crumbs";
 
@@ -16,14 +17,16 @@ export const Route = createFileRoute("/compare/autogroup/")({
   staticData: { crumbs: autogroupCrumbs },
 });
 
-/** The Autogroup page, under Compare in the sidebar. */
+/** The Autogroup page, under Compare in the sidebar: an LLM feature, so only a note while they're off. */
 function AutogroupPage() {
   return (
     <Page
       title="Autogroup"
       description="Asks an LLM which photos are too similar to all be posted, then puts them in compare groups."
     >
-      <AutogroupCard />
+      <LlmPage>
+        <AutogroupCard />
+      </LlmPage>
     </Page>
   );
 }

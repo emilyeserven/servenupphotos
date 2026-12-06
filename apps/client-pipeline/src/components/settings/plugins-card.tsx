@@ -1,11 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { DatabaseIcon, LinkIcon } from "lucide-react";
+import { DatabaseIcon, LinkIcon, SparklesIcon } from "lucide-react";
 import { useState } from "react";
 import { ErrorNote } from "#components/error-note";
 import { QueryResult } from "#components/query-result";
 import { PluginIcon } from "#components/settings/plugin-icon";
 import { Button } from "#components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { useLlmEnabled } from "#hooks/use-llm-enabled";
 import {
   type PluginInfo,
   type PluginUsage,
@@ -14,6 +15,7 @@ import {
   pluginsQuery,
   switchPluginMutation,
 } from "#queries/plugins";
+import { llmPluginNote } from "#utils/llm";
 import {
   type RequiresNotes,
   pluginGroups,
@@ -60,6 +62,23 @@ function RequiresLines({ notes }: { notes: RequiresNotes }) {
         </p>
       ))}
     </>
+  );
+}
+
+/** The line on a plugin's tile saying it needs the LLM features, in amber while that keeps it off. */
+function LlmLine({ plugin, on }: { plugin: PluginInfo; on: boolean }) {
+  const note = llmPluginNote(plugin.needsLlm, on, useLlmEnabled());
+  if (!note) return null;
+  return (
+    <p
+      className={cn(
+        "flex items-center gap-1.5 text-xs",
+        note.warning ? "text-amber-700 dark:text-amber-400" : "text-muted-foreground",
+      )}
+    >
+      <SparklesIcon aria-hidden className="size-3.5 shrink-0" />
+      {note.text}
+    </p>
   );
 }
 
@@ -142,6 +161,7 @@ function PluginTile({
         {plugin.description}
       </p>
       <RequiresLines notes={requiresNotes(plugins, plugin, shown)} />
+      <LlmLine plugin={plugin} on={shown} />
       <UsageLine usage={usage?.get(plugin.id)} />
       {flip.isError && <ErrorNote error={flip.error} />}
     </div>

@@ -46,6 +46,7 @@ The Go `Name` is what Settings → Plugins shows, so it's the feature's name as 
 ## 6. Backend routes (only when it needs them)
 
 - Add `Routes: func(r *plugin.Router, s plugin.Services) { … }` to the `Register` call. Paths start with `/<id>/`. `s.Settings` reads and updates the plugin's saved settings (`plugins/printing/be-pipeline/presets.go` is the example, with `presets_test.go`).
+- A route that's an LLM feature (it picks photos for a prompt, reads an LLM's answer or saves what one suggested) is added with `r.HandleLLM`, and its page wraps its body in `<LlmPage>` and marks its sidebar entry `llm: true`; a plugin that's only an LLM feature sets `NeedsLLM: true` (`docs/llm-features.md`, `pnpm check llm-switch`).
 - Don't copy a sibling plugin's handlers or tests: `pnpm check go-dupes` fails on Go copied between the backend and a plugin or between plugins (`docs/go-duplicate-check.md`). Answer with `plugin.WriteJSON`, `ReadJSON`, `WriteError` and `WriteResult`, test with `plugintest`, and put a helper two plugins need in `apps/be-pipeline/plugin` (a test stand-in in `plugin/plugintest`).
 - On the client, put the queries in `src/queries/<area>.ts` with `requestJson`, `put` and friends from `@servenup/client-pipeline/src/queries/request`.
 - Add fixtures: `scripts/fixtures/<id>.mjs`, merged in `scripts/screenshot-fixtures.mjs`.

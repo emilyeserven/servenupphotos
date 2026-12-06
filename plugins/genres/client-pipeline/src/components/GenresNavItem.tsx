@@ -12,7 +12,12 @@ export function GenresNavItem({ onNavigate }: PropsOf<"sidebar.organize">) {
         icon: ShapesIcon,
         children: [
           { title: "Reorganize Genres", url: "/genres/reorganize", icon: ListTreeIcon },
-          { title: "Genre Suggestions", url: "/genres/suggestions", icon: LightbulbIcon },
+          {
+            title: "Genre Suggestions",
+            url: "/genres/suggestions",
+            icon: LightbulbIcon,
+            llm: true,
+          },
         ],
       }}
       onNavigate={onNavigate}

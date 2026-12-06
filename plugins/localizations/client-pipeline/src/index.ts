@@ -20,6 +20,8 @@ const manifest: PluginManifest = {
       slug: "localizations",
       title: "Localizations",
       icon: LanguagesIcon,
+      // It asks an LLM to fill in the missing names, so it's hidden while the LLM features are off.
+      llm: true,
       render: () => createElement(LocalizationFillCard),
     },
   ],

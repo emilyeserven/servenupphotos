@@ -12,13 +12,17 @@ export interface TagTool extends UpdateDataSection {
   description: string;
 }
 
-/** Every tag tool, in the order the Tags submenu lists them under its Tools header. */
+/**
+ * Every tag tool, in the order the Tags submenu lists them under its Tools header. Each asks an LLM
+ * (`llm`), so the submenu leaves them out while the LLM features are off.
+ */
 export const tagTools: readonly TagTool[] = [
   {
     slug: "bulk-tagging",
     title: "Bulk tagging",
     description: "Tags photos that have none, with an LLM's suggestions you review.",
     icon: TagsIcon,
+    llm: true,
     render: () => createElement(BulkTaggingCard),
   },
   {
@@ -26,6 +30,7 @@ export const tagTools: readonly TagTool[] = [
     title: "Tag library",
     description: "Reworks the whole tag library at once, with an LLM's suggestions you review.",
     icon: LibraryIcon,
+    llm: true,
     render: () => createElement(TagLibraryCard),
   },
   {
@@ -33,6 +38,7 @@ export const tagTools: readonly TagTool[] = [
     title: "Tag pruning",
     description: "Merges, removes or regroups tags with too few photos.",
     icon: ScissorsIcon,
+    llm: true,
     render: () => createElement(PruneTagsCard),
   },
   {
@@ -41,6 +47,7 @@ export const tagTools: readonly TagTool[] = [
     description:
       "Writes descriptions for the tags that have none, or rewrites and judges the ones they have.",
     icon: FileTextIcon,
+    llm: true,
     render: () => createElement(TagDescriptionsCard),
   },
 ];

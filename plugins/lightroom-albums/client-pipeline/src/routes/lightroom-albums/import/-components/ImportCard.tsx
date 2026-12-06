@@ -66,6 +66,7 @@ export function ImportCard() {
           pasted={pasted}
           label="Read the list"
           placeholder='{ "source": "lightroom-classic", "items": [ … ] }'
+          notOnlyLlm
         >
           <ListButtons />
         </PasteAnswer>

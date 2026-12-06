@@ -25,6 +25,11 @@ export interface PluginInfo {
    * Overrides'), so the pages keep what its rules already wrote while it's off; left out when not.
    */
   fieldRules?: boolean;
+  /**
+   * Whether the plugin is an LLM feature as a whole, such as Hermes, so it's off while the LLM
+   * features are off in Settings, whatever its own switch says; left out when not.
+   */
+  needsLlm?: boolean;
 }
 
 /** The answer of GET /api/plugins: every plugin with its switch. */
