@@ -10,7 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ColorRouteImport } from './routes/color'
+import { Route as ColorRouteImport } from './../../../plugins/color/portfolio/src/routes/color'
 import { Route as GridRouteImport } from './routes/grid'
 import { Route as MapRouteImport } from './../../../plugins/maps/portfolio/src/routes/map'
 import { Route as SettingsRouteImport } from './routes/settings'

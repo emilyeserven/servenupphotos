@@ -44,6 +44,7 @@ var emptyLists = map[string]string{
 	dataRoot + "/books-layouts/BOOKSLAYOUTS.json":       "[]\n",
 	dataRoot + "/bio/ALLBIO.json":                       "[]\n",
 	dataRoot + "/plugins/PLUGINS.json":                  "[]\n",
+	dataRoot + "/grid-views/GRIDVIEWS.json":             "[]\n",
 }
 
 // with is files with more over them.
@@ -107,6 +108,7 @@ func TestCommitCombined(t *testing.T) {
 		dataRoot + "/books-layouts/BOOKSLAYOUTS.json":       "[]\n",
 		dataRoot + "/bio/ALLBIO.json":                       "[]\n",
 		dataRoot + "/plugins/PLUGINS.json":                  "[]\n",
+		dataRoot + "/grid-views/GRIDVIEWS.json":             "[]\n",
 	}
 	if tree := f.committedTree(); !maps.Equal(tree, want) {
 		t.Errorf("committed %q, want %q", tree, want)

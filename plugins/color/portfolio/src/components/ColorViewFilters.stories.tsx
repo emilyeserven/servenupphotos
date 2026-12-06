@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ColorViewFilters } from "#components/color-view-filters";
+import { ColorViewFilters } from "#components/ColorViewFilters";
 
 const meta = { component: ColorViewFilters, args: { vivid: 30 } } satisfies Meta<
   typeof ColorViewFilters

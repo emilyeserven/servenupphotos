@@ -10,7 +10,7 @@ import { PhotoTable } from "#components/photo-table";
 import { GridTiles, type ImagePhoto, type TileMode } from "#components/photo-tiles";
 import { SiteHomeLink } from "#components/site-home-link";
 import { ViewPlaceholder } from "#components/view-placeholder";
-import { TILE_SHAPES, type ViewChoice, ViewSwitcher } from "#components/view-switcher";
+import { TILE_SHAPES, ViewSwitcher } from "#components/view-switcher";
 import { DEFAULT_NEAR, nearPoint, parseNear, photoDistanceText } from "#utils/distance-sort";
 import { type GridSize, naturalSize, parseGridSize, squareSize, tableSize } from "#utils/grid-size";
 import {
@@ -20,6 +20,8 @@ import {
   parseDateOrder,
   sortGrid,
 } from "#utils/grid-sort";
+import { GRID_VIEWS_ON } from "#utils/grid-view-switches";
+import { type GridViewMode, gridViewFor, type SomeViews, switchedOnViews } from "#utils/grid-views";
 import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "#utils/shown-photo";
 import { parseTableSearch, type TableSearch } from "#utils/table-search";
 import { useRememberViewOptions } from "#utils/view-options";
@@ -44,14 +46,11 @@ import { parseFilters, type PhotoFilters } from "@servenup/shared/utils/photo-fi
 import type { Photo } from "@servenup/shared/utils/photos";
 import { parseTextSearch, searchPhotos } from "@servenup/shared/utils/text-search";
 
-/** How the Grid shows its photos: as tiles of either shape, or as a table. */
-type ViewMode = TileMode | "table";
-
 interface GridSearch extends ColorFilters, ColorOrderSearch, TableSearch {
   /** The text search: the words each photo's title, location or camera model has to have. */
   q?: string;
-  /** Left out for the default, square tiles. */
-  view?: Exclude<ViewMode, "square">;
+  /** Left out for the default, the first of the views switched on: Square tiles unless they're off. */
+  view?: GridViewMode;
   /** Set when each tile shows its title, place and comment under it. Left out for the default, hidden. */
   info?: true;
   /**
@@ -112,9 +111,9 @@ function gridViewOptions(search: Record<string, unknown>): GridSearch {
   };
 }
 
-/** The view from the URL, left out for square tiles. */
+/** The view from the URL, left out for the default; the Grid shows the default for one switched off. */
 function viewOf(view: unknown): GridSearch {
-  return view === "natural" || view === "table" ? { view } : {};
+  return view === "square" || view === "natural" || view === "table" ? { view } : {};
 }
 
 /** The sorts the URL can ask for by date, besides newest first, which have no order of their own. */
@@ -203,7 +202,7 @@ function gridPhotosFor(search: GridSearch & Record<string, unknown>, sort: GridS
 
 function GridView() {
   const search = Route.useSearch();
-  const mode: ViewMode = search.view ?? "square";
+  const mode = gridViewFor(VIEW_MODES, search.view);
   useRememberViewOptions("/grid", gridViewOptions(search));
   if (newestFirst.length === 0) return <ViewPlaceholder to="/grid" />;
   const shownPhotos = photosFor(search, mode);
@@ -220,7 +219,7 @@ function GridView() {
         </h1>
         <p className="text-sm text-muted-foreground">{shownPhotos.length} photos</p>
         <div className="ml-auto self-center">
-          <ViewSwitcher choices={VIEW_MODES} mode={mode} />
+          {VIEW_MODES.length > 1 && <ViewSwitcher choices={VIEW_MODES} mode={mode} />}
         </div>
         <div className="mt-3 w-full">
           <CameraFilterBar
@@ -243,7 +242,7 @@ function GridView() {
  * The photos the view shows: what every filter leaves, as tiles in the URL's sort, or for the
  * table, every photo (even those without resized versions in R2), which the table sorts itself.
  */
-function photosFor(search: GridSearch & Record<string, unknown>, mode: ViewMode): Photo[] {
+function photosFor(search: GridSearch & Record<string, unknown>, mode: GridViewMode): Photo[] {
   if (mode === "table") return filteredPhotos(allPhotos, search);
   return gridPhotosFor(search, search.sort ?? "newest");
 }
@@ -259,7 +258,7 @@ function GridBody({
   photos,
   search,
 }: {
-  mode: ViewMode;
+  mode: GridViewMode;
   photos: Photo[];
   search: GridSearch;
 }) {
@@ -352,13 +351,19 @@ function ColorOrder({ sort, search }: { sort?: GridSort; search: GridSearch }) {
   );
 }
 
-/** The Grid's views: the two tile shapes and the table. */
-const VIEW_MODES: ViewChoice<ViewMode>[] = [
-  ...TILE_SHAPES,
-  {
-    mode: "table",
-    label: "Table",
-    title: "A sortable table of the photos and their details",
-    Icon: Table,
-  },
-];
+/**
+ * The Grid's views the site offers: the two tile shapes and the table, less those switched off in
+ * `GRID_VIEWS_ON`. The first is the default.
+ */
+const VIEW_MODES: SomeViews<GridViewMode> = switchedOnViews(
+  [
+    ...TILE_SHAPES,
+    {
+      mode: "table",
+      label: "Table",
+      title: "A sortable table of the photos and their details",
+      Icon: Table,
+    },
+  ],
+  GRID_VIEWS_ON,
+);

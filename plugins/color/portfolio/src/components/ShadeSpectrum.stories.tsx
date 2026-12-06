@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { ShadeSpectrum } from "#components/shade-spectrum";
+import { ShadeSpectrum } from "#components/ShadeSpectrum";
 import { DEFAULT_COLOR_DISPLAY } from "#utils/color-display";
 import { storyPhotos } from "@servenup/shared/utils/story-photos";
 

@@ -1,10 +1,10 @@
 import type { LucideIcon } from "lucide-react";
-import { BookImage, Grid3x3, Palette } from "lucide-react";
+import { BookImage, Grid3x3 } from "lucide-react";
 import type { PluginView } from "#utils/plugin-manifest";
 import { portfolioPlugins } from "#utils/plugins.gen";
 
 export interface PortfolioView {
-  to: "/albums" | "/grid" | "/color";
+  to: "/albums" | "/grid";
   label: string;
   description: string;
   icon: LucideIcon;
@@ -21,21 +21,13 @@ export interface PortfolioView {
 
 /**
  * Where each main view's tile sits, lowest first, so the plugins' main views can sit between the
- * portfolio's own: the Maps plugin's Map first, the Timeline plugin's Timeline at 20, Color at 30
- * and the Grid at 40.
+ * portfolio's own: the Maps plugin's Map first, the Timeline plugin's Timeline at 20, the Color
+ * plugin's Color at 30 and the Grid at 40.
  */
-const MAIN_VIEW_ORDER = { color: 30, grid: 40 };
+const MAIN_VIEW_ORDER = { grid: 40 };
 
-// Color and the Grid are big tiles, placed among the plugins' main views by their order.
+// The Grid is a big tile, placed among the plugins' main views by their order.
 const portfolioViews: PortfolioView[] = [
-  {
-    to: "/color",
-    label: "Color",
-    description: "Photos browsed by color and vividness.",
-    icon: Palette,
-    enabled: true,
-    order: MAIN_VIEW_ORDER.color,
-  },
   {
     to: "/grid",
     label: "Grid",

@@ -1,7 +1,7 @@
 import { type CSSProperties, type ReactNode, useMemo } from "react";
-import { MarkerPin, type PinPhoto } from "#components/marker-pin";
-import { WheelMinimap } from "#components/wheel-minimap";
-import { WheelZoomControls } from "#components/wheel-zoom-controls";
+import { MarkerPin, type PinPhoto } from "#components/MarkerPin";
+import { WheelMinimap } from "#components/WheelMinimap";
+import { WheelZoomControls } from "#components/WheelZoomControls";
 import type { ColorDisplay } from "#utils/color-display";
 import type { KeepInside, WheelPoint } from "#utils/color-wheel";
 import { clusterSpan, pinMarkers } from "#utils/pin-markers";

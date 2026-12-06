@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { ColorWheel } from "#components/color-wheel";
+import { ColorWheel } from "#components/ColorWheel";
 import { DEFAULT_COLOR_DISPLAY } from "#utils/color-display";
 import { storyPhotos } from "@servenup/shared/utils/story-photos";
 

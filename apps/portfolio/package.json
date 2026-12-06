@@ -49,6 +49,7 @@
     "@servenup/analytics-portfolio": "workspace:*",
     "@servenup/bio-portfolio": "workspace:*",
     "@servenup/books-portfolio": "workspace:*",
+    "@servenup/color-portfolio": "workspace:*",
     "@servenup/gear-photos-portfolio": "workspace:*",
     "@servenup/graph-portfolio": "workspace:*",
     "@servenup/likes-portfolio": "workspace:*",

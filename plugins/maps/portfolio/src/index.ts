@@ -16,6 +16,7 @@ const manifest: PortfolioPluginManifest = {
       icon: MapPin,
       hasContent: true,
       main: true,
+      order: 10,
     },
   ],
 };

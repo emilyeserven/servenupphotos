@@ -107,6 +107,8 @@ type InFlightResult struct {
 	Captions      InFlightGroups `json:"captions"`
 	// PluginSwitches are the plugin switch files in the pull request.
 	PluginSwitches InFlightGroups `json:"plugins"`
+	// GridViews are the Grid view switch files in the pull request.
+	GridViews InFlightGroups `json:"gridviews"`
 	// PluginKinds is each plugin's files in the pull request, by kind key
 	// (plugin.DataKind), written beside the host's in the answer.
 	PluginKinds map[string]InFlightGroups `json:"-"`

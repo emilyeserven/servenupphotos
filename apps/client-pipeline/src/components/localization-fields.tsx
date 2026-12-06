@@ -3,6 +3,7 @@ import { useState } from "react";
 import { FieldLabel } from "#components/field-label";
 import { FIELDS, type Fields, savedFields } from "#components/localization-row";
 import { Input } from "#components/ui/input";
+import { useNamesLocalized } from "#hooks/use-names-localized";
 import { optimisticEntry, saveLocalizationMutation } from "#queries/places";
 import { type Localization, type LocalizationType } from "@servenup/shared/utils/place-entries";
 
@@ -54,8 +55,12 @@ interface LocalizationFieldsProps {
   disabled: boolean;
 }
 
-/** Romanization, local pronunciation and local script, each with how to fill it in beside its title. */
+/**
+ * Romanization, local pronunciation and local script, each with how to fill it in beside its title;
+ * nothing while the Localizations plugin is off.
+ */
 export function LocalizationFields({ draft, idPrefix, disabled }: LocalizationFieldsProps) {
+  if (!useNamesLocalized()) return null;
   return (
     <fieldset className="flex flex-col gap-4">
       <legend className="mb-2 text-sm font-semibold">Localization</legend>
