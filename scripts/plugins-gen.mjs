@@ -190,6 +190,23 @@ function pagePlugins(plugins, host = "client-pipeline") {
     .filter((id) => existsSync(path.join(root, "plugins", id, host, "src/routes")));
 }
 
+/**
+ * The site paths each plugin's portfolio part claims besides `/<plugin ID>`, from the `claimedPaths`
+ * of its package.json (such as Trips' `/albums/trips`), as [path, plugin ID] pairs sorted by path.
+ */
+async function claimedPaths(plugins) {
+  const pairs = await Promise.all(plugins.map(([id]) => claimsOf(id)));
+  return pairs.flat().toSorted(([a], [b]) => a.localeCompare(b));
+}
+
+/** The [path, plugin ID] pairs one plugin's portfolio part claims; none without a package.json. */
+async function claimsOf(id) {
+  const file = path.join(root, "plugins", id, "portfolio/package.json");
+  if (!existsSync(file)) return [];
+  const { claimedPaths = [] } = JSON.parse(await readFile(file, "utf8"));
+  return claimedPaths.map((claimed) => [claimed, id]);
+}
+
 /** The text of plugins.gen.ts for these [plugin ID, package name] pairs. */
 function clientSource(plugins) {
   const lines = plugins.map(([id, name]) => `  "${id}": () => import("${name}"),\n`);
@@ -208,7 +225,7 @@ function clientSource(plugins) {
  * The text of the portfolio's plugins.gen.ts for these [plugin ID, package name] pairs, importing
  * only the plugins that aren't in off.
  */
-function portfolioSource(plugins, off) {
+function portfolioSource(plugins, off, claimed) {
   const on = plugins.filter(([id]) => !off.has(id));
   const imports = on.map(([, name], i) => `import plugin${i} from "${name}";\n`);
   const pages = pagePlugins(plugins, "portfolio").map((id) => `"${id}"`);
@@ -219,7 +236,9 @@ function portfolioSource(plugins, off) {
     "\n/** The portfolio part of each plugin switched on in the pipeline, which this build includes. */\n",
     `export const portfolioPlugins: PortfolioPluginManifest[] = [${on.map((_, i) => `plugin${i}`).join(", ")}];\n\n`,
     "/** The plugins with portfolio pages, each under `/<plugin ID>`, which `__root.tsx` turns away while it's off. */\n",
-    `export const pluginPages: readonly string[] = [${pages.join(", ")}];\n`,
+    `export const pluginPages: readonly string[] = [${pages.join(", ")}];\n\n`,
+    "/** The other site paths a plugin's pages are at, as [path, plugin ID], such as Trips' `/albums/trips`. */\n",
+    `export const claimedPaths: readonly (readonly [string, string])[] = [${claimed.map(([p, id]) => `["${p}", "${id}"]`).join(", ")}];\n`,
   ].join("");
 }
 
@@ -262,7 +281,10 @@ export async function generatedFiles() {
     [CLIENT_PLUGINS_FILE, clientSource(plugins)],
     [CLIENT_PACKAGE_FILE, await packageSource(CLIENT_PACKAGE_FILE, "client-pipeline", plugins)],
     [SLOTS_FILE, slotsSource(await slotIds(CLIENT_SRC))],
-    [PORTFOLIO_PLUGINS_FILE, portfolioSource(portfolio, await switchedOff())],
+    [
+      PORTFOLIO_PLUGINS_FILE,
+      portfolioSource(portfolio, await switchedOff(), await claimedPaths(portfolio)),
+    ],
     [PORTFOLIO_PACKAGE_FILE, await packageSource(PORTFOLIO_PACKAGE_FILE, "portfolio", portfolio)],
     [PORTFOLIO_SLOTS_FILE, slotsSource(await slotIds(PORTFOLIO_SRC), "portfolio")],
   ];

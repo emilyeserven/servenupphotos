@@ -8,7 +8,7 @@ The sidebar's **Quick Edit** button, under **Bulk Upload** (`components/quick-ed
 | --- | --- |
 | Any page with `?photo=<id>`, or a photo's own `/photos/<id>/` | The Photo page's editor for that photo (`/exif?photo=<id>`) |
 | `/albums/trips/<id>` | The Trip's page in Trip Lines (`/trips/trip/<id>`) |
-| `/albums/trips/day-<date>` (a day in no Trip) | That day in Trip Lines (`/trip-lines/<date>`) |
+| `/albums/trips/day-<date>` (a day in no Trip) | That day in Trip Lines (`/trips/<date>`) |
 | `/albums/<id>` | The album's page (`/albums/<id>`) |
 | `/maps/<kind>/<slug>/` (a country, state, city or place) | Places with that row open (`/places?edit=<kind>/<slug>`) |
 | A view filtered on `?album=`, `?tag=` or `?genre=` | That album's, tag's or genre's page |

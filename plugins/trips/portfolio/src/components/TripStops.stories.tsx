@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { TripStops } from "#components/trip-stops";
+import { TripStops } from "#components/TripStops";
 
 const meta = {
   component: TripStops,

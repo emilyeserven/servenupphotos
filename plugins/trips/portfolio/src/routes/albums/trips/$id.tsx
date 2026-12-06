@@ -1,10 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
-import { PhotoLightbox } from "#components/photo-lightbox";
-import { SiteHomeLink } from "#components/site-home-link";
-import { TripStory } from "#components/trip-story";
-import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "#utils/shown-photo";
-import { newestWithImages } from "#utils/spotlight-zones";
+import { TripStory } from "#components/TripStory";
 import {
   pageDates,
   pageTexts,
@@ -14,6 +10,14 @@ import {
   type TripPage,
   tripPages,
 } from "#utils/trip-pages";
+import { PhotoLightbox } from "@servenup/portfolio/src/components/photo-lightbox";
+import { SiteHomeLink } from "@servenup/portfolio/src/components/site-home-link";
+import {
+  parseShownPhoto,
+  type ShownPhotoSearch,
+  useShownPhoto,
+} from "@servenup/portfolio/src/utils/shown-photo";
+import { newestWithImages } from "@servenup/portfolio/src/utils/spotlight-zones";
 import { photos } from "@servenup/shared/utils/all-photos";
 import { count } from "@servenup/shared/utils/words";
 
