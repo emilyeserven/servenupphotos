@@ -27,5 +27,7 @@ func init() {
 		// it's switched off.
 		OnByDefault: true,
 		DataKinds:   []plugin.DataKind{PhotosKind},
+		// The place files are the host's, but its pages fill them.
+		DataFolders: []string{"places"},
 	})
 }

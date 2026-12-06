@@ -1,5 +1,5 @@
 // Sample answers for the routes in routes_plugins.go: the plugins compiled into the backend and
-// their switches.
+// their switches and how much data each has.
 
 /** The Album Layouts plugin, switched on, as GET /api/plugins lists it. */
 const ALBUM_LAYOUTS = {
@@ -433,6 +433,57 @@ const LIGHTROOM_ALBUMS = {
   requires: [],
 };
 
+/**
+ * How much data each plugin has, as GET /api/plugins/usage answers: a mix of plugins with data,
+ * plugins that keep data but have none yet, and plugins that keep none of their own.
+ */
+const USAGE = [
+  ["album-layouts", true, 3],
+  ["albums", true, 42],
+  ["analytics", false],
+  ["bio", true, 1],
+  ["books", true, 0],
+  ["camera-overrides", true, 4],
+  ["changelog", false],
+  ["color", false],
+  ["compare", true, 0],
+  ["face-pixelation", false],
+  ["gear-photos", true, 0],
+  ["genres", true, 9],
+  ["graph", true, 0],
+  ["grid", false],
+  ["hermes", false, 0, { settings: true }],
+  ["instagram", true, 12],
+  ["lenses", true, 2],
+  ["lightroom-albums", false],
+  ["likes", true, 6],
+  ["localizations", true, 31],
+  ["lucky", false],
+  ["maps", false],
+  ["metadata-groups", true, 0],
+  ["photo-sets", true, 0],
+  ["places", true, 120],
+  ["post-to-instagram", false, 0, { settings: true, localFiles: 1 }],
+  ["printing", false],
+  ["quality-check", true, 0, { photos: 5 }],
+  ["raw-vs-edited", true, 0],
+  ["related-photos", true, 80],
+  ["site-spotlight", true, 0, { photos: 4 }],
+  ["smart-albums", true, 0],
+  ["stats", false],
+  ["tags", true, 25],
+  ["timeline", false],
+  ["trips", true, 7],
+].map(([id, keepsData, files = 0, more = {}]) => ({
+  id,
+  keepsData,
+  files,
+  photos: 0,
+  settings: false,
+  localFiles: 0,
+  ...more,
+}));
+
 /** A plugin as PUT /api/plugins/<id> answers it once its switch is flipped to body's. */
 function switched(plugin, body) {
   const on = Boolean(body?.enabled);
@@ -482,6 +533,7 @@ export function pluginsFixtures() {
         TRIPS,
       ],
     },
+    "GET /api/plugins/usage": { plugins: USAGE },
     "PUT /api/plugins/album-layouts": ({ body }) => switched(ALBUM_LAYOUTS, body),
     "PUT /api/plugins/albums": ({ body }) => switched(ALBUMS, body),
     "PUT /api/plugins/analytics": ({ body }) => switched(ANALYTICS, body),

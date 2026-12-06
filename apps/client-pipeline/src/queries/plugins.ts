@@ -47,3 +47,37 @@ export const switchPluginMutation = mutationOptions({
   mutationFn: ({ id, enabled }: { id: string; enabled: boolean }) =>
     put<PluginInfo>(`/api/plugins/${encodeURIComponent(id)}`, { enabled }),
 });
+
+/** How much data one plugin has, as Settings' Plugins card shows it to find the unused ones. */
+export interface PluginUsage {
+  /** The plugin's folder name under plugins/, such as "trips". */
+  id: string;
+  /**
+   * Whether the plugin keeps data of its own in the photo data (its data folders or photo fields).
+   * A plugin that keeps none, such as a portfolio view, can still have settings or local files.
+   */
+  keepsData: boolean;
+  /** How many files its data folders have, as the next Commit will have them. */
+  files: number;
+  /** How many photos have a value in one of its photo fields, such as a spotlight zone. */
+  photos: number;
+  /** Whether it has settings saved in Settings. */
+  settings: boolean;
+  /** How many files are in its own folder next to the settings file, such as a posting queue. */
+  localFiles: number;
+}
+
+/** The answer of GET /api/plugins/usage: how much data each plugin has. */
+interface PluginUsageResponse {
+  plugins: PluginUsage[];
+}
+
+/**
+ * How much data each plugin has, from the photo data as the next Commit will have it, its saved
+ * settings and its local files. It needs GitHub set up, so the Plugins card asks for it apart from
+ * the switches.
+ */
+export const pluginUsageQuery = queryOptions({
+  queryKey: ["plugins", "usage"],
+  queryFn: () => requestJson<PluginUsageResponse>("/api/plugins/usage"),
+});
