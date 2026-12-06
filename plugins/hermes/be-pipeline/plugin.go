@@ -27,6 +27,7 @@ func init() {
 		ID:          ID,
 		Name:        "Hermes",
 		Description: "Sends the pipeline's prompts to Hermes Agent and puts its answer in the answer box, with the model you pick.",
+		Icon:        "bot",
 		Timeouts:    map[string]time.Duration{"/" + ID + "/send": sendTimeout},
 		Routes: func(r *plugin.Router, s plugin.Services) {
 			(&server{settings: s.Settings, http: &http.Client{}, now: time.Now}).addRoutes(r)

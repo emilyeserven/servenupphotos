@@ -33,6 +33,7 @@ func init() {
 		ID:          ID,
 		Name:        "Compare",
 		Description: "Weighs similar photos head-to-head in compare groups to pick which to post, finds near duplicates, and keeps the photos that didn't win off the portfolio.",
+		Icon:        "scale",
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,

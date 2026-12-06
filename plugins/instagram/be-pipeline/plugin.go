@@ -20,6 +20,7 @@ func init() {
 		ID:          ID,
 		Name:        "Instagram",
 		Description: "Plans one photo a day for Instagram on a calendar, with a preview of the feed's grid and the posts still to put up.",
+		Icon:        "calendar-days",
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,

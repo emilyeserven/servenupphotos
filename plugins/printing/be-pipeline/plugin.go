@@ -13,6 +13,7 @@ func init() {
 		ID:          ID,
 		Name:        "Printing",
 		Description: "Checks how clear a photo prints at a size, and keeps a print queue from one album.",
+		Icon:        "printer",
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,

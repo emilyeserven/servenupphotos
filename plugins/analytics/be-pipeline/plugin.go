@@ -16,6 +16,7 @@ func init() {
 		ID:          ID,
 		Name:        "Analytics",
 		Description: "Counts visits to the published portfolio with Umami, one page view per page, plus events for likes and filter changes.",
+		Icon:        "chart-line",
 		// It was part of the portfolio before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,

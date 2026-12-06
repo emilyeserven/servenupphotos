@@ -1,7 +1,7 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
 import { put, requestJson } from "#queries/request";
 
-/** One plugin compiled into the backend, as the Plugins card in Settings lists it. */
+/** One plugin compiled into the backend, as a tile in Settings' Plugins card. */
 export interface PluginInfo {
   /** The plugin's folder name under plugins/, such as "instagram". */
   id: string;
@@ -9,6 +9,11 @@ export interface PluginInfo {
   name: string;
   /** One sentence saying what the plugin adds. */
   description: string;
+  /**
+   * The Lucide icon on the plugin's tile, by its kebab-case name, such as "book-open", as the
+   * plugin's Go part names it; empty when it names none.
+   */
+  icon: string;
   /** Whether the plugin is on: its switch is on, and so is every plugin it requires. */
   enabled: boolean;
   /** Whether the plugin's own switch is on, which Settings shows, even while a plugin it requires is off. */

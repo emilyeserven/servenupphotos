@@ -25,6 +25,7 @@ func init() {
 		ID:          ID,
 		Name:        "Related Photos",
 		Description: "Finds the photos like each one, or picks them by hand, for the portfolio's More like this drawer.",
+		Icon:        "gallery-horizontal",
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,

@@ -18,5 +18,7 @@ var Kind = plugin.GroupKind(ID, "genre", "ALLGENRES.json")
 func init() {
 	// Genre Suggestions reads every photo file, so the BFF waits as long as
 	// it may take.
-	plugin.Register(plugin.GroupToolsPlugin("Genres", "The Genres pages, Reorganize Genres and Genre Suggestions in the pipeline.", Kind, toolTimeout, addRoutes))
+	p := plugin.GroupToolsPlugin("Genres", "The Genres pages, Reorganize Genres and Genre Suggestions in the pipeline.", Kind, toolTimeout, addRoutes)
+	p.Icon = "shapes"
+	plugin.Register(p)
 }

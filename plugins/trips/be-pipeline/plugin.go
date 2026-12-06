@@ -55,6 +55,7 @@ func init() {
 		ID:          ID,
 		Name:        "Trips",
 		Description: "Marks each day's route on the map, names trips on the Timeline with the legs between their days, and writes their Trip pages.",
+		Icon:        "route",
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,

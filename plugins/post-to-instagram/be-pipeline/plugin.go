@@ -20,13 +20,14 @@ func init() {
 		ID:          ID,
 		Name:        "Post Directly to Instagram",
 		Description: "Queues planned posts and posts them to Instagram at their time, with the token saved here.",
+		Icon:        "send",
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,
 		// Its queue is a tab of the Instagram plugin's page, and it queues
 		// the photos that plugin plans, so it's off while that one is.
 		Requires: []string{"instagram"},
-		Timeouts:    map[string]time.Duration{"/" + ID + "/queue/": queueTimeout},
+		Timeouts: map[string]time.Duration{"/" + ID + "/queue/": queueTimeout},
 		Routes: func(r *plugin.Router, s plugin.Services) {
 			shared(s).addRoutes(r)
 		},

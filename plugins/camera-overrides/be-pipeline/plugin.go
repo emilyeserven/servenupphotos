@@ -20,6 +20,7 @@ func init() {
 		ID:          ID,
 		Name:        "Camera Overrides",
 		Description: "Writes better names and values over what a camera's or a lens's EXIF says, such as a lens's real name for an adapted manual lens.",
+		Icon:        "sliders-horizontal",
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,
