@@ -1,0 +1,19 @@
+{
+  "id": 118,
+  "spotlight": {
+    "focus": {
+      "x": 54,
+      "y": 56
+    },
+    "placement": null,
+    "zones": {
+      "homepage": {
+        "focus": {
+          "x": 52,
+          "y": 78
+        },
+        "placement": null
+      }
+    }
+  }
+}

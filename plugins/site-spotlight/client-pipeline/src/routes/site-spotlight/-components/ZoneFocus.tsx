@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { SpotlightFocus } from "#routes/site-spotlight/-components/SpotlightFocus";
 import { wholePhoto } from "#routes/site-spotlight/-utils/spotlight-focus-edits";
+import { hasOwnFocus } from "#routes/site-spotlight/-utils/spotlight-focus-edits";
 import type { SpotlightZone } from "#utils/site-spotlight";
 import { photoName } from "@servenup/client-pipeline/src/components/group-photo-grid";
 import { PhotoFiles } from "@servenup/client-pipeline/src/components/photo-files";
 import type { SocialCalendar, SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
 import type { CombinedPhoto } from "@servenup/client-pipeline/src/utils/group-photos";
-import { SPOTLIGHT_ZONE_FOCUS } from "@servenup/client-pipeline/src/utils/photo-fields";
 import { cn } from "@servenup/client-pipeline/src/utils/utils";
 
 interface ZoneFocusProps {
@@ -80,10 +80,4 @@ function Thumb({ file, zone, on, onPick }: ThumbProps) {
       )}
     </button>
   );
-}
-
-/** Whether the saved photo file has its own focus point for the zone. */
-function hasOwnFocus(data: Record<string, unknown>, zone: string): boolean {
-  const saved = data[SPOTLIGHT_ZONE_FOCUS];
-  return typeof saved === "object" && saved !== null && zone in saved;
 }

@@ -1,7 +1,8 @@
 // Package sitespotlight registers the Site Spotlight plugin: the pipeline's Site Spotlight page,
 // which picks the album each spotlight zone of the portfolio shows, and its Dashboard card
 // (plugins/site-spotlight/docs/README.md). The zones are saved in the album files through the
-// host's spotlight route, so the backend only lists it, for its switch in Settings.
+// host's spotlight route, and each photo's focus points for the zones in the plugin's own files
+// (photos.go).
 package sitespotlight
 
 import "github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
@@ -14,10 +15,9 @@ func init() {
 		ID:   ID,
 		Name: "Site Spotlight",
 		// A zone shows an album, so there's nothing to pick without Albums.
-		Requires: []string{"albums"},
-		Icon:     "sparkles",
-		// The fields its page saves in the photo files.
-		PhotoFields: []string{"spotlightZones", "spotlightFocus", "spotlightPlacement", "spotlightZoneFocus"},
+		Requires:    []string{"albums"},
+		Icon:        "sparkles",
+		DataKinds:   []plugin.DataKind{PhotosKind},
 		Description: "Pick the album each spotlight zone of the portfolio shows, such as behind the homepage, and where each photo is cropped.",
 		// The page was in the pipeline before plugins, so nobody loses it.
 		OnByDefault: true,

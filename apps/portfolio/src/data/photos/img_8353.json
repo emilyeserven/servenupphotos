@@ -46,7 +46,6 @@
   "exifOriginals": {},
   "manualAperture": false,
   "spotlightZones": [],
-  "spotlightFocus": null,
   "socialPosts": [],
   "reEdit": null,
   "colors": {
@@ -256,15 +255,6 @@
     "samples": 9216
   },
   "notes": null,
-  "spotlightZoneFocus": {
-    "timeline-header": {
-      "focus": {
-        "x": 28,
-        "y": 72
-      },
-      "placement": null
-    }
-  },
   "noGps": false,
   "altText": null
 }

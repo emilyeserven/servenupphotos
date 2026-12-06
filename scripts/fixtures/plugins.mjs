@@ -468,7 +468,7 @@ const USAGE = [
   ["quality-check", true, 0, { photos: 5 }],
   ["raw-vs-edited", true, 0],
   ["related-photos", true, 80],
-  ["site-spotlight", true, 0, { photos: 4 }],
+  ["site-spotlight", true, 16],
   ["smart-albums", true, 0],
   ["stats", false],
   ["tags", true, 25],

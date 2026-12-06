@@ -193,6 +193,10 @@ func (w *workspace) applyEdits(edits map[string]FieldEdit, changes map[string][]
 		if msg := w.readErr(p); msg != "" {
 			return nil, publishErr(http.StatusBadGateway, "%s couldn't be read from GitHub (%s), so nothing was committed. Try again.", p, msg)
 		}
+		edit, perr := w.editPhotoKeys(p, content, edit, changes)
+		if perr != nil {
+			return nil, perr
+		}
 		edited, err := applyEdit(content, edit)
 		if err != nil {
 			return nil, publishErr(http.StatusConflict, "%s: %s, so nothing was committed.", p, err)
@@ -200,6 +204,37 @@ func (w *workspace) applyEdits(edits map[string]FieldEdit, changes map[string][]
 		changes[p] = w.stampAdded(edited, now)
 	}
 	return missing, nil
+}
+
+// editPhotoKeys is edit, of the file at p with content, without the fields
+// that are photo keys (plugin.DataKind.PhotoKey), such as a photo's
+// "spotlight": those aren't in the photo file, so the files of the kinds that
+// keep them are added to changes instead (see photoKeyChanges). An edit of a
+// file that isn't a photo's, or with no such field, is returned as it is.
+func (w *workspace) editPhotoKeys(p string, content []byte, edit FieldEdit, changes map[string][]byte) (FieldEdit, *PublishError) {
+	id, ok := photoID(content)
+	if !ok || !strings.HasPrefix(p, w.root+"/"+PhotosFolder+"/") {
+		return edit, nil
+	}
+	given := map[string]json.RawMessage{}
+	rest := FieldEdit{Path: edit.Path, Fields: map[string]json.RawMessage{}}
+	for key, value := range edit.Fields {
+		rest.Fields[key] = value
+	}
+	for _, k := range photoKeyKinds() {
+		if value, has := rest.Fields[k.key]; has {
+			given[k.key] = value
+			delete(rest.Fields, k.key)
+		}
+	}
+	keyed, perr := w.photoKeyChanges(id, given)
+	if perr != nil {
+		return edit, perr
+	}
+	for _, change := range keyed {
+		changes[change.Path] = change.After
+	}
+	return rest, nil
 }
 
 // addCombined builds kind's combined list from its data files with changes

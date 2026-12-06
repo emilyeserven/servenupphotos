@@ -42,8 +42,6 @@ var oldPhotoGaps = []string{
 	"manualAperture",
 	"noGps",
 	"spotlightZones",
-	"spotlightFocus",
-	"spotlightPlacement",
 	"socialPosts",
 	"reEdit",
 }

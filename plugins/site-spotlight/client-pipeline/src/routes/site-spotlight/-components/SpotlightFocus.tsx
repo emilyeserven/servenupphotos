@@ -14,7 +14,7 @@ import type { SpotlightZone } from "#utils/site-spotlight";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
 import { useLocalEditsStore } from "@servenup/client-pipeline/src/stores/local-edits";
-import { SPOTLIGHT_ZONE_FOCUS } from "@servenup/client-pipeline/src/utils/photo-fields";
+import { SPOTLIGHT } from "@servenup/client-pipeline/src/utils/photo-fields";
 import type { ZoneFocus } from "@servenup/shared/utils/photos";
 
 /**
@@ -29,9 +29,7 @@ export function SpotlightFocus({ photo, zone }: { photo: SocialPhoto; zone: Spot
   const data = editedData(edits, photo);
   const current = zoneFocusOf(data, zone.id);
   const save = (next: Partial<ZoneFocus>) =>
-    setField(SPOTLIGHT_ZONE_FOCUS, [
-      zoneFocusChange(photo, data, zone.id, { ...current, ...next }),
-    ]);
+    setField(SPOTLIGHT, [zoneFocusChange(photo, data, zone.id, { ...current, ...next })]);
   const src = wholePhoto(photo);
   if (!src) return null;
   const preview = previewOf(photo.data, src, current.focus, current.placement);

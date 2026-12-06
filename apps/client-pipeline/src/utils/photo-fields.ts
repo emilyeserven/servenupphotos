@@ -29,10 +29,12 @@ export const CUSTOM_GPS_POSITION = "customGpsPosition";
 export const CUSTOM_LENS = "customLens";
 
 /**
- * The photo JSON field that holds its focus point and placement for each spotlight zone, by zone
- * ID, such as `{ "grid-header": { "focus": { "x": 30, "y": 70 }, "placement": null } }`.
+ * The photo key that holds its spotlight focus points, which the Site Spotlight plugin keeps in
+ * `site-spotlight/<photo id>.json`: `zones`, its focus point and placement for each spotlight zone
+ * by zone ID, such as `{ "grid-header": { "focus": { "x": 30, "y": 70 }, "placement": null } }`,
+ * and the older `focus` and `placement` a zone without its own uses.
  */
-export const SPOTLIGHT_ZONE_FOCUS = "spotlightZoneFocus";
+export const SPOTLIGHT = "spotlight";
 
 /** The photo JSON field marking a photo as Undecided: `true`, or left out (or `null`) when it isn't. */
 export const UNDECIDED = "undecided";

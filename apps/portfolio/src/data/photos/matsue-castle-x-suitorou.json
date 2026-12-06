@@ -46,7 +46,6 @@
   "exifOriginals": {},
   "manualAperture": false,
   "spotlightZones": [],
-  "spotlightFocus": null,
   "socialPosts": [],
   "reEdit": null,
   "colors": {
@@ -256,15 +255,6 @@
     "samples": 10115
   },
   "notes": "Shows the castle keep (tenshu), andon lanterns and the Suitoro festival; 'tenshu', 'andon', 'matsuri' and 'suitorou' aren't tags, since each is on only 1–2 photos.\n\nShows the castle keep and andon lanterns, now tagged 'tenshu' and 'andon'; 'matsuri' and 'suitorou' still aren't tags.",
-  "spotlightZoneFocus": {
-    "homepage": {
-      "focus": {
-        "x": 31,
-        "y": 27
-      },
-      "placement": null
-    }
-  },
   "noGps": false,
   "altText": null
 }
