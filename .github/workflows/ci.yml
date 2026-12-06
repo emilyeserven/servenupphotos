@@ -79,8 +79,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      # Keeps the layers in the GitHub Actions cache, so a run with unchanged package manifests skips the install.
+      # With no output the image stays in the builder instead of being copied into Docker (about 35 seconds).
       - name: docker build
-        run: docker build --file apps/bff-pipeline/Dockerfile --target build .
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: apps/bff-pipeline/Dockerfile
+          target: build
+          cache-from: type=gha,scope=pipeline-image
+          cache-to: type=gha,scope=pipeline-image,mode=max
 
   # Builds the backend's whole Docker image the way Coolify does on the Raspberry Pi: from the
   # repository root, so the build sees go.work and every plugin's Go part, and through the runtime
@@ -93,8 +102,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      # Keeps the layers in the GitHub Actions cache, so the runtime stage's apk install (Chromium and the fonts)
+      # and go mod download are reused while their inputs are unchanged. With no output the image stays in the
+      # builder instead of being copied into Docker (about 35 seconds).
       - name: docker build
-        run: docker build --file apps/be-pipeline/Dockerfile .
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: apps/be-pipeline/Dockerfile
+          cache-from: type=gha,scope=backend-image
+          cache-to: type=gha,scope=backend-image,mode=max
 
   go:
     name: Go (be-pipeline)
