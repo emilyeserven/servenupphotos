@@ -77,7 +77,8 @@ func entryChange(file string, before json.RawMessage, entry any, kind EntryKind)
 
 // PhotoFiles is every photo file that can be read, as the next Commit will
 // have them: for plugins that work from the photos, such as Related Photos
-// comparing them (plugin.Data's Photos). It changes nothing.
+// comparing them (plugin.Data's Photos), each with its genres added as the
+// pages get them (see Kind.ListsPhotos). It changes nothing.
 func (c *Client) PhotoFiles(ctx context.Context, gh settings.GitHub) ([]json.RawMessage, error) {
 	scan, perr := c.scanPhotos(ctx, gh)
 	if perr != nil {
@@ -86,7 +87,7 @@ func (c *Client) PhotoFiles(ctx context.Context, gh settings.GitHub) ([]json.Raw
 	var out []json.RawMessage
 	for _, f := range scan.files {
 		if f.err == "" {
-			out = append(out, f.content)
+			out = append(out, f.pageData())
 		}
 	}
 	return out, nil

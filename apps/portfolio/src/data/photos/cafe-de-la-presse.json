@@ -48,7 +48,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["cafe", "storefronts", "night", "signage", "typography", "windows", "sidewalk"],
-  "genres": ["street", "architecture"],
   "places": [
     {
       "relation": "in front of",

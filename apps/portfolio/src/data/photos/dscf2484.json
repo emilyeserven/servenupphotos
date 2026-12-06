@@ -48,7 +48,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["festivals", "houses", "bay-windows", "cars", "power-lines"],
-  "genres": ["street", "architecture"],
   "places": [
     {
       "relation": "in",

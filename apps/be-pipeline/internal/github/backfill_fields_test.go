@@ -43,7 +43,6 @@ var oldPhotoGaps = []string{
 	"customLens",
 	"albums",
 	"tags",
-	"genres",
 	"places",
 	"noGps",
 	"spotlightZones",

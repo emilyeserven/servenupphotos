@@ -48,7 +48,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["houses", "brick", "road", "power-lines", "gates", "walls"],
-  "genres": ["street", "architecture"],
   "places": [
     {
       "relation": "in",

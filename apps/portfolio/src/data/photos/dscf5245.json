@@ -50,7 +50,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["brick", "facade", "street-lights", "pedestrians", "crosswalk", "trees"],
-  "genres": ["street", "architecture"],
   "places": [
     {
       "relation": "by",

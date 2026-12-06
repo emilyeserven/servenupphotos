@@ -11,6 +11,7 @@ import {
   readCombinedData,
 } from "#queries/photos";
 import { editChanges, fieldEdits, useLocalEditsStore } from "#stores/local-edits";
+import { withListedGroups } from "#utils/listed-groups";
 import { type FileChange, pendingText, summarizeChanges, withChanges } from "#utils/optimistic";
 import { changedPhotoFiles } from "#utils/social-post-days";
 
@@ -323,7 +324,8 @@ export function useCombinedSync() {
 /**
  * The combined lists, read the first time a page asks for them and kept after that. `data` has the
  * changes waiting for Commit made over the lists at the pull request's head, or over the base
- * branch's when none is open; `synced` is the lists as GitHub has them.
+ * branch's when none is open, with each photo given its genres from the genre lists
+ * (`withListedGroups`); `synced` is the lists as GitHub has them.
  */
 export function useCombinedData(enabled = true) {
   const state = useCombinedDataStore(
@@ -341,7 +343,10 @@ export function useCombinedData(enabled = true) {
   }, [enabled, state.status, load]);
   const changes = useAllChanges(state.changes);
   const { synced } = state;
-  const data = useMemo(() => synced && withChanges(synced, changes), [synced, changes]);
+  const data = useMemo(
+    () => synced && withListedGroups(withChanges(synced, changes)),
+    [synced, changes],
+  );
   return {
     ...state,
     data,

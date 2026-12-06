@@ -50,7 +50,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["flowers", "grass"],
-  "genres": ["nature"],
   "places": [
     {
       "relation": "on",

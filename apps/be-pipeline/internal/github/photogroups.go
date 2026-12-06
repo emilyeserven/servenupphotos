@@ -26,15 +26,17 @@ type PhotoGroups struct {
 // changes, for the next Commit.
 type PhotoGroupsResult struct {
 	pendingSave
-	// Files is how many photo files changed; the others already had them.
+	// Files is how many photos got something new; the others already had
+	// it all.
 	Files int `json:"files"`
 }
 
 // maxGroupsPerSave caps how many albums or tags one save adds.
 const maxGroupsPerSave = 100
 
-// AddPhotoGroups adds each of add's albums, tags and genres that a photo file
-// in add.Paths doesn't list yet to its "albums", "tags" and "genres", in the pending
+// AddPhotoGroups adds each of add's albums and tags that a photo file in
+// add.Paths doesn't list yet to its "albums" and "tags", and each photo to
+// the genre files of add's genres that don't list it yet, in the pending
 // changes as ReplaceBaseURL saves them. Nothing else in the files changes, and
 // nothing is saved when one of them can't be read.
 func (c *Client) AddPhotoGroups(ctx context.Context, gh settings.GitHub, add PhotoGroups) (PhotoGroupsResult, error) {
@@ -50,7 +52,8 @@ func (c *Client) AddPhotoGroups(ctx context.Context, gh settings.GitHub, add Pho
 		return PhotoGroupsResult{}, perr
 	}
 
-	var entries []map[string]string
+	var photoChanges []ScanChange
+	var genreEdits []memberEdit
 	for _, f := range scan.files {
 		if !want[f.path] {
 			continue
@@ -65,7 +68,12 @@ func (c *Client) AddPhotoGroups(ctx context.Context, gh settings.GitHub, add Pho
 			return PhotoGroupsResult{}, publishErr(http.StatusConflict, "%s: %s, so nothing was changed.", f.path, err)
 		}
 		if !bytes.Equal(content, f.content) {
-			entries = append(entries, map[string]string{"path": f.path, "mode": "100644", "type": "blob", "content": string(content)})
+			photoChanges = append(photoChanges, ScanChange{Path: f.path, Before: f.content, After: content})
+		}
+		if id, ok := photoID(f.content); ok && len(add.Genres) > 0 {
+			genreEdits = append(genreEdits, memberEdit{photo: id, ids: add.Genres})
+		} else if len(add.Genres) > 0 {
+			return PhotoGroupsResult{}, publishErr(http.StatusConflict, "%s has no photo ID, so it can't get genres. Fill in Missing fields on Update Data first.", f.path)
 		}
 	}
 	if len(want) > 0 {
@@ -77,15 +85,58 @@ func (c *Client) AddPhotoGroups(ctx context.Context, gh settings.GitHub, add Pho
 		return PhotoGroupsResult{}, publishErr(http.StatusNotFound,
 			"%s isn't a photo file on %s, so nothing was changed.", strings.Join(missing, ", "), scan.branch)
 	}
-	if len(entries) == 0 {
-		return PhotoGroupsResult{}, publishErr(http.StatusConflict, "Those photos already have those albums, tags and genres, so there's nothing to change.")
-	}
-
-	saved, perr := c.saveScan(scan, entries)
+	groupChanges, perr := scan.w.memberChanges(Genres, nil, genreEdits)
 	if perr != nil {
 		return PhotoGroupsResult{}, perr
 	}
-	return PhotoGroupsResult{pendingSave: saved, Files: len(entries)}, nil
+	if len(photoChanges)+len(groupChanges) == 0 {
+		return PhotoGroupsResult{}, publishErr(http.StatusConflict, "Those photos already have those albums, tags and genres, so there's nothing to change.")
+	}
+
+	saved, perr := c.saveFiles(scan.w, slices.Concat(photoChanges, groupChanges))
+	if perr != nil {
+		return PhotoGroupsResult{}, perr
+	}
+	return PhotoGroupsResult{pendingSave: saved, Files: changedPhotos(photoChanges, genreEdits, groupChanges)}, nil
+}
+
+// changedPhotos is how many photos a save of photoChanges, the photo files
+// it changed, and groupChanges, the genre files it changed for genreEdits,
+// gave something new: each changed photo file, and each photo a changed
+// genre file now lists that wasn't among those.
+func changedPhotos(photoChanges []ScanChange, genreEdits []memberEdit, groupChanges []ScanChange) int {
+	if len(groupChanges) == 0 {
+		return len(photoChanges)
+	}
+	counted := map[int]bool{}
+	for _, ch := range photoChanges {
+		if id, ok := photoID(ch.Before); ok {
+			counted[id] = true
+		}
+	}
+	n := len(photoChanges)
+	for _, e := range genreEdits {
+		if !counted[e.photo] && movesPhoto(e.photo, groupChanges) {
+			counted[e.photo] = true
+			n++
+		}
+	}
+	return n
+}
+
+// movesPhoto is whether one of changes, group files that list their photos,
+// lists the photo with id after the save and not before, or the other way
+// round.
+func movesPhoto(id int, changes []ScanChange) bool {
+	for _, ch := range changes {
+		var before, after struct{ Photos []int }
+		_ = json.Unmarshal(ch.Before, &before)
+		_ = json.Unmarshal(ch.After, &after)
+		if slices.Contains(after.Photos, id) != slices.Contains(before.Photos, id) {
+			return true
+		}
+	}
+	return false
 }
 
 // validPhotoGroups checks there are photos, and albums, tags or genres with
@@ -116,23 +167,22 @@ func validPhotoGroups(add PhotoGroups) *PublishError {
 	return nil
 }
 
-// withGroups is content, a photo file, with add's albums, tags and genres
-// added to its "albums", "tags" and "genres" lists after the IDs they
-// already have.
+// withGroups is content, a photo file, with add's albums and tags added to
+// its "albums" and "tags" lists after the IDs they already have. Its genres
+// go in the genre files instead (see Kind.ListsPhotos).
 func withGroups(content []byte, add PhotoGroups) ([]byte, error) {
 	var current struct {
 		Albums []string `json:"albums"`
 		Tags   []string `json:"tags"`
-		Genres []string `json:"genres"`
 	}
 	if err := json.Unmarshal(content, &current); err != nil {
-		return nil, fmt.Errorf("its albums, tags and genres aren't lists of IDs")
+		return nil, fmt.Errorf("its albums and tags aren't lists of IDs")
 	}
 	out := content
 	for _, list := range []struct {
 		key        string
 		have, more []string
-	}{{"albums", current.Albums, add.Albums}, {"tags", current.Tags, add.Tags}, {"genres", current.Genres, add.Genres}} {
+	}{{"albums", current.Albums, add.Albums}, {"tags", current.Tags, add.Tags}} {
 		merged := appendMissing(list.have, list.more)
 		if len(list.more) == 0 || len(merged) == len(list.have) {
 			continue

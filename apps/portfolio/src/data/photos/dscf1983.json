@@ -59,7 +59,6 @@
     "night",
     "street-food"
   ],
-  "genres": ["street"],
   "places": [
     {
       "relation": "on",

@@ -50,7 +50,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["hills", "road", "cars", "trees", "houses", "apartments", "city"],
-  "genres": ["cityscape", "street"],
   "places": [
     {
       "relation": "on",

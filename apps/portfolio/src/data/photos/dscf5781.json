@@ -50,7 +50,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["park", "path", "trees", "street-lights", "rain", "symmetry"],
-  "genres": ["landscape", "street"],
   "places": [
     {
       "relation": "in",

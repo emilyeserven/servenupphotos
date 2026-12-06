@@ -57,7 +57,6 @@
     "storefronts",
     "cars"
   ],
-  "genres": [],
   "places": [
     {
       "relation": "in",

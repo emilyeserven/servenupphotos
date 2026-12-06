@@ -48,7 +48,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["road", "crosswalk", "power-lines", "signage", "cars", "mountains", "dogs"],
-  "genres": ["street"],
   "places": [
     {
       "relation": "in",

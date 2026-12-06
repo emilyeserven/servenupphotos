@@ -1,5 +1,9 @@
 {
   "id": "cityscape",
   "name": "Cityscape",
-  "description": "Wide views of a city or town as a whole, such as skylines, rooftops and urban sprawl."
+  "description": "Wide views of a city or town as a whole, such as skylines, rooftops and urban sprawl.",
+  "photos": [
+    44, 217, 244, 245, 246, 247, 248, 258, 267, 307, 386, 387, 388, 395, 396, 418, 419, 420, 424,
+    443, 456, 489, 490, 491, 492, 517, 566, 601, 617, 745, 747, 749, 766, 767, 768, 769, 944, 949
+  ]
 }

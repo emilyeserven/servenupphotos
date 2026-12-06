@@ -50,7 +50,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["storefronts", "facade", "signage", "sidewalk", "pedestrians"],
-  "genres": ["street"],
   "places": [
     {
       "relation": "in",

@@ -50,7 +50,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["chinatown", "murals", "street-art", "graffiti", "cars", "walls"],
-  "genres": ["street"],
   "places": [
     {
       "relation": "in",

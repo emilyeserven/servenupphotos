@@ -32,10 +32,9 @@ func TestWithGroups(t *testing.T) {
 		t.Error("withGroups() error = nil, want one for albums that isn't a list")
 	}
 
-	// Genres go in their own list, after the ones the photo already has.
-	got, err = withGroups([]byte(`{"genres":["street"]}`), PhotoGroups{Genres: []string{"street", "architecture"}})
-	if err != nil || !strings.Contains(string(got), "\"street\",\n    \"architecture\"") {
-		t.Errorf("withGroups() = %s, %v; want architecture added to genres", got, err)
+	// Genres go in the genre files, so the photo file is left as it is.
+	if got, _ := withGroups([]byte(content), PhotoGroups{Genres: []string{"street"}}); string(got) != content {
+		t.Errorf("withGroups() = %s, want genres left out of the photo file", got)
 	}
 }
 

@@ -18,6 +18,7 @@ import {
   byKind,
 } from "#utils/data-kinds";
 import { leftOffPortfolio } from "#utils/drafts";
+import { withoutListedGroups } from "#utils/listed-groups";
 import { count } from "@servenup/shared/utils/words";
 
 /**
@@ -46,13 +47,16 @@ function publishedFiles(read: PublishedResponse | undefined): CachedFile[] {
   return read ? read.files : [];
 }
 
-/** The data the pages last read for the photo, album, tag or genre file at path, if any did. */
+/**
+ * The data the pages last read for the photo, album, tag or genre file at path, if any did, as the
+ * backend keeps it: a photo without the genres the backend added to it.
+ */
 export function cachedFile(queryClient: QueryClient, path: string): unknown {
   const files = [
     ...inFlightFiles(queryClient.getQueryData<InFlightRead>(photosInFlightQuery.queryKey)),
     ...publishedFiles(queryClient.getQueryData<PublishedResponse>(publishedPhotosQuery.queryKey)),
   ];
-  return files.find((file) => file.path === path)?.data;
+  return withoutListedGroups(files.find((file) => file.path === path)?.data);
 }
 
 /** Where the entry equal to before (ignoring key order) is in list; -1 when it isn't, or unknown. */
