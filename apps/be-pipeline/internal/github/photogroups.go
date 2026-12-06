@@ -1,10 +1,8 @@
 package github
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
-	"fmt"
 	"net/http"
 	"slices"
 	"sort"
@@ -34,11 +32,11 @@ type PhotoGroupsResult struct {
 // maxGroupsPerSave caps how many albums or tags one save adds.
 const maxGroupsPerSave = 100
 
-// AddPhotoGroups adds each of add's albums that a photo file in add.Paths
-// doesn't list yet to its "albums", and each photo to the tag and genre files
-// of add's tags and genres that don't list it yet, in the pending
-// changes as ReplaceBaseURL saves them. Nothing else in the files changes, and
-// nothing is saved when one of them can't be read.
+// AddPhotoGroups adds each photo file in add.Paths to the album, tag and
+// genre files of add's albums, tags and genres that don't list it yet (see
+// Kind.ListsPhotos), in the pending changes as ReplaceBaseURL saves them.
+// The photo files don't change, and nothing is saved when one of them can't
+// be read.
 func (c *Client) AddPhotoGroups(ctx context.Context, gh settings.GitHub, add PhotoGroups) (PhotoGroupsResult, error) {
 	if perr := validPhotoGroups(add); perr != nil {
 		return PhotoGroupsResult{}, perr
@@ -52,7 +50,6 @@ func (c *Client) AddPhotoGroups(ctx context.Context, gh settings.GitHub, add Pho
 		return PhotoGroupsResult{}, perr
 	}
 
-	var photoChanges []ScanChange
 	var ids []int
 	for _, f := range scan.files {
 		if !want[f.path] {
@@ -63,16 +60,9 @@ func (c *Client) AddPhotoGroups(ctx context.Context, gh settings.GitHub, add Pho
 			return PhotoGroupsResult{}, publishErr(http.StatusConflict,
 				"%s couldn't be read (%s), so nothing was changed.", f.path, f.err)
 		}
-		content, err := withGroups(f.content, add)
-		if err != nil {
-			return PhotoGroupsResult{}, publishErr(http.StatusConflict, "%s: %s, so nothing was changed.", f.path, err)
-		}
-		if !bytes.Equal(content, f.content) {
-			photoChanges = append(photoChanges, ScanChange{Path: f.path, Before: f.content, After: content})
-		}
 		id, ok := photoID(f.content)
-		if !ok && len(add.Tags)+len(add.Genres) > 0 {
-			return PhotoGroupsResult{}, publishErr(http.StatusConflict, "%s has no photo ID, so it can't get tags or genres. Fill in Missing fields on Update Data first.", f.path)
+		if !ok {
+			return PhotoGroupsResult{}, publishErr(http.StatusConflict, "%s has no photo ID, so it can't get albums, tags or genres. Fill in Missing fields on Update Data first.", f.path)
 		}
 		ids = append(ids, id)
 	}
@@ -89,27 +79,27 @@ func (c *Client) AddPhotoGroups(ctx context.Context, gh settings.GitHub, add Pho
 	if perr != nil {
 		return PhotoGroupsResult{}, perr
 	}
-	if len(photoChanges)+len(groupChanges) == 0 {
+	if len(groupChanges) == 0 {
 		return PhotoGroupsResult{}, publishErr(http.StatusConflict, "Those photos already have those albums, tags and genres, so there's nothing to change.")
 	}
 
-	saved, perr := c.saveFiles(scan.w, slices.Concat(photoChanges, groupChanges))
+	saved, perr := c.saveFiles(scan.w, groupChanges)
 	if perr != nil {
 		return PhotoGroupsResult{}, perr
 	}
-	return PhotoGroupsResult{pendingSave: saved, Files: changedPhotos(photoChanges, memberEdits, groupChanges)}, nil
+	return PhotoGroupsResult{pendingSave: saved, Files: changedPhotos(memberEdits, groupChanges)}, nil
 }
 
 // addedMembers is the edits that add each of the photos with ids to add's
-// tags and genres, whose files list their photos (see Kind.ListsPhotos), and
-// the tag and genre files they change.
+// albums, tags and genres, whose files list their photos (see
+// Kind.ListsPhotos), and the album, tag and genre files they change.
 func addedMembers(w *workspace, add PhotoGroups, ids []int) ([]memberEdit, []ScanChange, *PublishError) {
 	var edits []memberEdit
 	var changes []ScanChange
 	for _, k := range []struct {
 		kind Kind
 		ids  []string
-	}{{Tags, add.Tags}, {Genres, add.Genres}} {
+	}{{Albums, add.Albums}, {Tags, add.Tags}, {Genres, add.Genres}} {
 		if len(k.ids) == 0 {
 			continue
 		}
@@ -126,29 +116,16 @@ func addedMembers(w *workspace, add PhotoGroups, ids []int) ([]memberEdit, []Sca
 	return edits, changes, nil
 }
 
-// changedPhotos is how many photos a save of photoChanges, the photo files
-// it changed, and groupChanges, the tag and genre files it changed for
-// memberEdits,
-// gave something new: each changed photo file, and each photo a changed
-// genre file now lists that wasn't among those.
-func changedPhotos(photoChanges []ScanChange, memberEdits []memberEdit, groupChanges []ScanChange) int {
-	if len(groupChanges) == 0 {
-		return len(photoChanges)
-	}
+// changedPhotos is how many of memberEdits' photos a save of groupChanges,
+// the album, tag and genre files it changed for them, gave something new.
+func changedPhotos(memberEdits []memberEdit, groupChanges []ScanChange) int {
 	counted := map[int]bool{}
-	for _, ch := range photoChanges {
-		if id, ok := photoID(ch.Before); ok {
-			counted[id] = true
-		}
-	}
-	n := len(photoChanges)
 	for _, e := range memberEdits {
 		if !counted[e.photo] && movesPhoto(e.photo, groupChanges) {
 			counted[e.photo] = true
-			n++
 		}
 	}
-	return n
+	return len(counted)
 }
 
 // movesPhoto is whether one of changes, group files that list their photos,
@@ -192,27 +169,6 @@ func validPhotoGroups(add PhotoGroups) *PublishError {
 		}
 	}
 	return nil
-}
-
-// withGroups is content, a photo file, with add's albums added to its
-// "albums" list after the IDs it already has. Its tags and genres go in the
-// tag and genre files instead (see Kind.ListsPhotos).
-func withGroups(content []byte, add PhotoGroups) ([]byte, error) {
-	var current struct {
-		Albums []string `json:"albums"`
-	}
-	if err := json.Unmarshal(content, &current); err != nil {
-		return nil, fmt.Errorf("its albums aren't a list of IDs")
-	}
-	merged := appendMissing(current.Albums, add.Albums)
-	if len(add.Albums) == 0 || len(merged) == len(current.Albums) {
-		return content, nil
-	}
-	value, err := json.MarshalIndent(merged, "  ", "  ")
-	if err != nil {
-		return nil, err
-	}
-	return setTopLevelList(content, "albums", value)
 }
 
 // appendMissing is have with each of more it doesn't contain added, in order.

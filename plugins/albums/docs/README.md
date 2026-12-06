@@ -15,6 +15,14 @@ The [Smart Albums](../../smart-albums/docs/README.md) plugin requires this one: 
 
 > **Frontend analogy:** like moving a group of routes into a lazily loaded feature module: the URLs and the screens stay the same, but the module, its sidebar link and its code chunk are only there while its feature flag is on.
 
+## Where albums are kept
+
+A photo's albums aren't in its JSON: each album file lists its photos by ID in `photos`, in order of ID, such as `"photos": [13, 47, 57]`, the way each tag and genre file does ([On a photo](../../genres/docs/README.md#on-a-photo)). Its `photoOrder` still says the order the portfolio shows them in. The backend gives each photo file it answers with an `albums` key from the album files, and when a page saves a photo's albums (the Photo page, the Gallery's **Add albums, tags and genres**, an album's **Add photos** and **Remove photos**, Album Suggestions, Shared Likes and Import Book), it saves the album files that change instead of the photo's. Deleting an album deletes its file and changes no photo file. The pipeline's combined lists and the portfolio give each photo its `albums` from `ALLALBUMS.json` (`withListedGroups`, `withGroupMembers`), so pages and filters read a photo's albums as before. A photo's albums are listed in the order of the album files, by ID, rather than the order they were added in.
+
+The photo files were rewritten once by `node scripts/migrations/groups-list-photos.mjs --kind albums`, which can be run again: after a merge that brings back photo files with `albums`, take the other side's files and run it.
+
+> **Frontend analogy:** it's a normalized store where the join lives on the album: like a playlist listing its songs rather than each song listing its playlists, with a selector that hands every photo its albums so components don't notice.
+
 ## With the plugin off
 
 The sidebar has no **Albums** entry, the plugin's pages say **Page not found**, and the portfolio's build leaves out its Albums pages and their menu link; the portfolio's old `/spotlight` address goes to the homepage instead of Albums. A Trip's page (`/albums/trips/<id>`, from the [Trips plugin](../../trips/docs/README.md)) stays, without its link back to Albums.

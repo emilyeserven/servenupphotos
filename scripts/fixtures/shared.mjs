@@ -46,7 +46,9 @@ export const baseGenres = readFolder("genres", "ALLGENRES");
 
 export const baseTags = readFolder("tags", "ALLTAGS");
 
-/** The IDs of the groups in files, tag or genre files, that list the photo with id. */
+export const baseAlbums = readFolder("albums", "ALLALBUMS");
+
+/** The IDs of the groups in files, album, tag or genre files, that list the photo with id. */
 function listing(files, id) {
   return files.filter(({ data }) => (data.photos ?? []).includes(id)).map(({ data }) => data.id);
 }
@@ -60,21 +62,20 @@ function placesOf(id) {
 }
 
 /**
- * The committed photo files, each with its tags and genres from the tag and genre files that list
- * it (plugins/genres/docs/README.md#on-a-photo) and its places from its places-photos file, as the
+ * The committed photo files, each with its albums, tags and genres from the album, tag and genre
+ * files that list it (plugins/genres/docs/README.md#on-a-photo) and its places from its places-photos file, as the
  * backend answers with them.
  */
 export const basePhotos = readFolder("photos", "ALLPHOTOS").map((file) => ({
   ...file,
   data: {
     ...file.data,
+    albums: listing(baseAlbums, file.data.id),
     tags: listing(baseTags, file.data.id),
     genres: listing(baseGenres, file.data.id),
     places: placesOf(file.data.id),
   },
 }));
-
-export const baseAlbums = readFolder("albums", "ALLALBUMS");
 
 export const basePlaces = readFolder("places", "PLACES");
 

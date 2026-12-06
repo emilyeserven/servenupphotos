@@ -2,5 +2,6 @@
   "id": "japan",
   "name": "Japan",
   "description": "",
-  "parent": null
+  "parent": null,
+  "photos": [304, 338]
 }

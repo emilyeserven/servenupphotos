@@ -9,20 +9,21 @@ import (
 
 // albumTreeRepo starts a fake repo whose photo data pull request has the albums
 // asia, korea (in asia, with an order, covers and a layout) and seoul (in
-// korea), and photos 1 and 2 in korea and 3 in seoul.
+// korea), and photos 1 and 2 in korea, 1 in asia too and 3 in seoul, each
+// album file listing its photos.
 func albumTreeRepo(t *testing.T) (*fakeGitHub, *Client) {
 	t.Helper()
 	f, c := newFakeGitHub(t)
 	f.openPull(prBranch, map[string]string{
 		photosDir + "ALLPHOTOS.json":   "[]\n",
-		photosDir + "a.json":           "{\n  \"id\": 1,\n  \"albums\": [\n    \"korea\",\n    \"asia\"\n  ]\n}\n",
-		photosDir + "b.json":           "{\n  \"id\": 2,\n  \"albums\": [\n    \"korea\"\n  ]\n}\n",
-		photosDir + "c.json":           "{\n  \"id\": 3,\n  \"albums\": [\n    \"seoul\"\n  ]\n}\n",
-		dataRoot + "/albums/asia.json": "{\n  \"id\": \"asia\",\n  \"name\": \"Asia\",\n  \"parent\": null\n}\n",
-		dataRoot + "/albums/korea.json": "{\n  \"id\": \"korea\",\n  \"name\": \"Korea\",\n  \"parent\": \"asia\",\n" +
+		photosDir + "a.json":           "{\n  \"id\": 1\n}\n",
+		photosDir + "b.json":           "{\n  \"id\": 2\n}\n",
+		photosDir + "c.json":           "{\n  \"id\": 3\n}\n",
+		dataRoot + "/albums/asia.json": "{\n  \"id\": \"asia\",\n  \"name\": \"Asia\",\n  \"parent\": null,\n  \"photos\": [1]\n}\n",
+		dataRoot + "/albums/korea.json": "{\n  \"id\": \"korea\",\n  \"name\": \"Korea\",\n  \"parent\": \"asia\",\n  \"photos\": [1, 2],\n" +
 			"  \"photoOrder\": [2, 1],\n  \"covers\": [1],\n" +
 			"  \"layout\": [{\"textAbove\":\"\",\"photos\":[1],\"textBelow\":\"\"},{\"textAbove\":\"Day two\",\"photos\":[1,2],\"textBelow\":\"\"}]\n}\n",
-		dataRoot + "/albums/seoul.json": "{\n  \"id\": \"seoul\",\n  \"name\": \"Seoul\",\n  \"parent\": \"korea\"\n}\n",
+		dataRoot + "/albums/seoul.json": "{\n  \"id\": \"seoul\",\n  \"name\": \"Seoul\",\n  \"parent\": \"korea\",\n  \"photos\": [3]\n}\n",
 	})
 	return f, c
 }
@@ -45,14 +46,13 @@ func TestDeleteAlbum(t *testing.T) {
 	if seoul, _ := stagedContent(t, c, dataRoot+"/albums/seoul.json"); !strings.Contains(seoul.Content, `"parent": "asia"`) {
 		t.Errorf("seoul.json = %q, want it moved up into asia", seoul.Content)
 	}
-	if a, _ := stagedContent(t, c, photosDir+"a.json"); a.Content != "{\n  \"id\": 1,\n  \"albums\": [\n    \"asia\"\n  ]\n}\n" {
-		t.Errorf("a.json = %q, want only asia", a.Content)
+	for _, name := range []string{"a.json", "b.json", "c.json"} {
+		if _, ok := stagedContent(t, c, photosDir+name); ok {
+			t.Errorf("%s changed, want the photo files left alone", name)
+		}
 	}
-	if b, _ := stagedContent(t, c, photosDir+"b.json"); !strings.Contains(b.Content, `"albums": []`) {
-		t.Errorf("b.json = %q, want no albums", b.Content)
-	}
-	if _, ok := stagedContent(t, c, photosDir+"c.json"); ok {
-		t.Error("c.json changed, want it kept in seoul")
+	if _, ok := stagedContent(t, c, dataRoot+"/albums/asia.json"); ok {
+		t.Error("asia.json changed, want photo 1 kept in asia")
 	}
 
 	_, err = c.DeleteAlbum(t.Context(), baseURLSettings, "korea")
@@ -74,11 +74,11 @@ func TestRemoveAlbumPhotos(t *testing.T) {
 	if w := f.writes(); len(w) != 0 {
 		t.Errorf("RemoveAlbumPhotos() wrote to GitHub: %v", w)
 	}
-	if a, _ := stagedContent(t, c, photosDir+"a.json"); !strings.Contains(a.Content, "\"albums\": [\n    \"asia\"\n  ]") {
-		t.Errorf("a.json = %q, want it kept in asia only", a.Content)
+	if _, ok := stagedContent(t, c, photosDir+"a.json"); ok {
+		t.Error("a.json changed, want the photo files left alone")
 	}
 	korea, _ := stagedContent(t, c, dataRoot+"/albums/korea.json")
-	for _, want := range []string{`"photoOrder": [2]`, `"covers": []`, `"layout": [{"textAbove":"Day two","photos":[2],"textBelow":""}]`} {
+	for _, want := range []string{`"photos": [2]`, `"photoOrder": [2]`, `"covers": []`, `"layout": [{"textAbove":"Day two","photos":[2],"textBelow":""}]`} {
 		if !strings.Contains(korea.Content, want) {
 			t.Errorf("korea.json = %q, want %s", korea.Content, want)
 		}

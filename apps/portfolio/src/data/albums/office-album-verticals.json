@@ -3,5 +3,9 @@
   "name": "Office Album Verticals",
   "description": "",
   "parent": null,
-  "hidden": true
+  "hidden": true,
+  "photos": [
+    262, 276, 277, 302, 307, 311, 326, 333, 335, 351, 353, 355, 493, 580, 768, 815, 833, 836, 846,
+    851, 854, 863, 902, 908, 935, 957, 960
+  ]
 }
