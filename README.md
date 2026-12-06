@@ -18,7 +18,7 @@ Accounts:
 
 On the computer that runs the pipeline:
 
-- **Docker** with the Compose plugin: [Docker Desktop](https://docs.docker.com/desktop/) on macOS and Windows, or Docker Engine on Linux and a Raspberry Pi. The pipeline runs in Docker, so nothing else is needed just to use it.
+- **Docker** with the Compose plugin: [Docker Desktop](https://docs.docker.com/desktop/) on macOS and Windows, or Docker Engine on Linux and a Raspberry Pi. The pipeline runs in Docker, so nothing else is needed just to use it. On Windows, set it up inside WSL 2 as [Windows setup](docs/windows-setup.md) describes.
 - **Git**, to clone the repository.
 
 Only for changing the code (see [Development](#development)):
