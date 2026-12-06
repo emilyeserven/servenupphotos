@@ -14,6 +14,8 @@ func init() {
 		Name:        "Albums",
 		Description: "The Albums pages and Album Suggestions in the pipeline, and the Albums pages on the portfolio.",
 		Icon:        "book-image",
+		// The album files are the host's, but its pages fill them.
+		DataFolders: []string{"albums"},
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,

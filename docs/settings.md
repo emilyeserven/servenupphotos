@@ -16,6 +16,10 @@ The GitHub card also has **Keep untitled photos as drafts**, on by default, save
 
 Below them, **Plugins** has a switch for each plugin the backend has (`components/settings/plugins-card.tsx`, from `GET /api/plugins`). Flipping one saves it at once with `PUT /api/plugins/{id}`, and the backend's routes for that plugin follow it from the next request, with no restart ([plugin architecture](plugin-architecture.md)). Once GitHub is set up, the switch is also saved as a change waiting for Commit (`plugins/<id>.json`), so the portfolio's next build follows it too ([The portfolio](plugin-architecture.md#the-portfolio)). With no plugins yet, the card says so.
 
+Each tile ends with how much data the plugin has (`GET /api/plugins/usage`, `utils/plugin-usage.ts`): its files in the photo data as the next Commit will have them, the photos with its fields filled in, whether it has settings saved and its local files, such as "12 files · 4 photos". A plugin with none says **No saved data**, in amber, or **Keeps no data of its own** for one, such as a portfolio view, that never keeps any. **Without data (N)** above the tiles shows only those plugins in one grid, to find the ones nobody uses before switching them off or [deleting their folders](plugin-removal.md); **All plugins** goes back to the grouped grid. What counts as each plugin's data is in [Counting a plugin's data](plugin-architecture.md#how-plugins-load). The count needs GitHub set up; when it can't be read, the card says why and the tiles and switches still work.
+
+> **Frontend analogy:** it's like a bundle analyzer's "unused modules" view: each plugin reports which folders and fields are its own, and the page sums them, so a zero means nothing in the photo data would miss the plugin.
+
 **Grid views** (`/settings/grid-views`) has a checkbox for each of the portfolio Grid's views (Square, Natural and Table), saved as a change waiting for Commit; see [Portfolio Grid](../plugins/grid/docs/grid.md#switching-views-off).
 
 Next, **Edit in Pipeline (Chrome extension)** downloads the [Chrome extension](chrome-extension.md) made for the pipeline's own address, with the steps to install it.

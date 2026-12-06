@@ -61,6 +61,15 @@ type Plugin struct {
 	// DataKinds are the kinds of photo data file the plugin keeps, which
 	// Commit combines like the host's own (see DataKind). May be nil.
 	DataKinds []DataKind
+	// DataFolders are folders of the photo data the host keeps but the
+	// plugin's pages fill, such as "albums" for the Albums plugin, whose
+	// files count as the plugin's data on the Plugins settings page next to
+	// its DataKinds' files. May be nil.
+	DataFolders []string
+	// PhotoFields are the keys of a photo file the plugin's pages fill, such
+	// as Site Spotlight's "spotlightZones": a photo with a value under one
+	// counts as the plugin's data on the Plugins settings page. May be nil.
+	PhotoFields []string
 	// FieldRules writes over the EXIF values of the photos' fields, such as a
 	// camera's full name, from the plugin's own data files: on new photos as
 	// their EXIF is read, and on saved ones through Update Data and the Photo

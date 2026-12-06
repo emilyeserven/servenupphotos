@@ -1,12 +1,16 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { LinkIcon } from "lucide-react";
+import { DatabaseIcon, LinkIcon } from "lucide-react";
+import { useState } from "react";
 import { ErrorNote } from "#components/error-note";
 import { QueryResult } from "#components/query-result";
 import { PluginIcon } from "#components/settings/plugin-icon";
+import { Button } from "#components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import {
   type PluginInfo,
+  type PluginUsage,
   type PluginsResponse,
+  pluginUsageQuery,
   pluginsQuery,
   switchPluginMutation,
 } from "#queries/plugins";
@@ -16,6 +20,7 @@ import {
   pluginTree,
   requiresNotes,
 } from "#utils/plugin-requires";
+import { unusedPluginIds, usageNote } from "#utils/plugin-usage";
 import { cn } from "#utils/utils";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 
@@ -58,11 +63,44 @@ function RequiresLines({ notes }: { notes: RequiresNotes }) {
   );
 }
 
+/** Each plugin's usage by ID, or undefined while it's being read or couldn't be. */
+type UsageById = ReadonlyMap<string, PluginUsage> | undefined;
+
+/**
+ * The line at the bottom of a tile saying how much data the plugin has, such as "12 files", or that
+ * it has none, in amber when it keeps data but has none yet. Nothing until the usage is read.
+ */
+function UsageLine({ usage }: { usage: PluginUsage | undefined }) {
+  if (!usage) return null;
+  const note = usageNote(usage);
+  return (
+    <p
+      className={cn(
+        "flex items-center gap-1.5 text-xs",
+        note.unused && usage.keepsData
+          ? "text-amber-700 dark:text-amber-400"
+          : "text-muted-foreground",
+      )}
+    >
+      <DatabaseIcon aria-hidden className="size-3.5 shrink-0" />
+      {note.label}
+    </p>
+  );
+}
+
 /**
  * One plugin's tile: its icon, name and what it adds, with its switch. Clicking anywhere on the
- * tile flips it. A plugin that's on has its icon filled in.
+ * tile flips it. A plugin that's on has its icon filled in. The last line says how much data it has.
  */
-function PluginTile({ plugin, plugins }: { plugin: PluginInfo; plugins: PluginInfo[] }) {
+function PluginTile({
+  plugin,
+  plugins,
+  usage,
+}: {
+  plugin: PluginInfo;
+  plugins: PluginInfo[];
+  usage: UsageById;
+}) {
   const { flip, shown } = usePluginSwitch(plugin);
   const id = `plugin-${plugin.id}`;
   return (
@@ -104,17 +142,26 @@ function PluginTile({ plugin, plugins }: { plugin: PluginInfo; plugins: PluginIn
         {plugin.description}
       </p>
       <RequiresLines notes={requiresNotes(plugins, plugin, shown)} />
+      <UsageLine usage={usage?.get(plugin.id)} />
       {flip.isError && <ErrorNote error={flip.error} />}
     </div>
   );
 }
 
 /** The tiles of some plugins, three across on wide screens. */
-function TileGrid({ shown, plugins }: { shown: PluginInfo[]; plugins: PluginInfo[] }) {
+function TileGrid({
+  shown,
+  plugins,
+  usage,
+}: {
+  shown: PluginInfo[];
+  plugins: PluginInfo[];
+  usage: UsageById;
+}) {
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
       {shown.map((plugin) => (
-        <PluginTile key={plugin.id} plugin={plugin} plugins={plugins} />
+        <PluginTile key={plugin.id} plugin={plugin} plugins={plugins} usage={usage} />
       ))}
     </div>
   );
@@ -124,11 +171,11 @@ function TileGrid({ shown, plugins }: { shown: PluginInfo[]; plugins: PluginInfo
  * The plugins' tiles: the plugins on their own first, then each plugin that others need in a
  * box of its own with those plugins, headed by its name.
  */
-function PluginGrids({ plugins }: { plugins: PluginInfo[] }) {
+function PluginGrids({ plugins, usage }: { plugins: PluginInfo[]; usage: UsageById }) {
   const { alone, groups } = pluginGroups(pluginTree(plugins));
   return (
     <div className="flex flex-col gap-6">
-      <TileGrid shown={alone} plugins={plugins} />
+      <TileGrid shown={alone} plugins={plugins} usage={usage} />
       {groups.map((group) => (
         <section
           key={group[0]?.id}
@@ -136,17 +183,100 @@ function PluginGrids({ plugins }: { plugins: PluginInfo[] }) {
           className="bg-muted/40 flex flex-col gap-3 rounded-xl border border-dashed p-4"
         >
           <h3 className="text-sm font-medium">{group[0]?.name} and the plugins that need it</h3>
-          <TileGrid shown={group} plugins={plugins} />
+          <TileGrid shown={group} plugins={plugins} usage={usage} />
         </section>
       ))}
     </div>
   );
 }
 
+/** The buttons that show every plugin or only the ones without data, with how many there are. */
+function UsageFilter({
+  onlyUnused,
+  setOnlyUnused,
+  unused,
+}: {
+  onlyUnused: boolean;
+  setOnlyUnused: (only: boolean) => void;
+  unused: number | undefined;
+}) {
+  return (
+    <div role="group" aria-label="Which plugins to show" className="flex flex-wrap gap-2">
+      <Button
+        size="sm"
+        variant={onlyUnused ? "outline" : "default"}
+        aria-pressed={!onlyUnused}
+        onClick={() => setOnlyUnused(false)}
+      >
+        All plugins
+      </Button>
+      <Button
+        size="sm"
+        variant={onlyUnused ? "default" : "outline"}
+        aria-pressed={onlyUnused}
+        disabled={unused === undefined}
+        onClick={() => setOnlyUnused(true)}
+      >
+        Without data{unused === undefined ? "" : ` (${unused})`}
+      </Button>
+    </div>
+  );
+}
+
 /**
- * Settings' Plugins card: a grid of tiles, one for each plugin the backend has, each with its icon
- * and a switch that turns its pages and its backend routes on or off without a restart
- * (`docs/plugin-architecture.md`). Plugins that depend on each other are boxed together.
+ * Each plugin's usage by ID, the IDs of the plugins without data and how many there are, once
+ * they're read.
+ */
+function usageById(usage: PluginUsage[] | undefined) {
+  if (!usage) return { byId: undefined, unused: undefined, count: undefined };
+  const unused = unusedPluginIds(usage);
+  return { byId: new Map(usage.map((u) => [u.id, u])), unused, count: unused.size };
+}
+
+/** The tiles of only the plugins without data, in one grid, or a note when every plugin has some. */
+function UnusedTiles({
+  plugins,
+  unused,
+  usage,
+}: {
+  plugins: PluginInfo[];
+  unused: ReadonlySet<string>;
+  usage: UsageById;
+}) {
+  if (unused.size === 0) return <EmptyNote>Every plugin has data.</EmptyNote>;
+  return (
+    <TileGrid shown={plugins.filter((p) => unused.has(p.id))} plugins={plugins} usage={usage} />
+  );
+}
+
+/**
+ * The plugins' tiles with the filter above them: every plugin, boxed by what they require, or only
+ * the plugins without data in one grid, so the ones nobody uses are easy to find and switch off.
+ */
+function FilteredPlugins({ plugins }: { plugins: PluginInfo[] }) {
+  const [onlyUnused, setOnlyUnused] = useState(false);
+  const usage = useQuery(pluginUsageQuery);
+  const { byId, unused, count } = usageById(usage.data?.plugins);
+  // Only the plugins without data, once they're known; every plugin until then.
+  const shownUnused = onlyUnused ? unused : undefined;
+  return (
+    <div className="flex flex-col gap-4">
+      <UsageFilter onlyUnused={Boolean(shownUnused)} setOnlyUnused={setOnlyUnused} unused={count} />
+      <ErrorNote error={usage.error} />
+      {shownUnused ? (
+        <UnusedTiles plugins={plugins} unused={shownUnused} usage={byId} />
+      ) : (
+        <PluginGrids plugins={plugins} usage={byId} />
+      )}
+    </div>
+  );
+}
+
+/**
+ * Settings' Plugins card: a grid of tiles, one for each plugin the backend has, each with its icon,
+ * a switch that turns its pages and its backend routes on or off without a restart
+ * (`docs/plugin-architecture.md`) and how much data it has. Plugins that depend on each other are
+ * boxed together; **Without data** shows only the plugins with none.
  */
 export function PluginsCard() {
   const plugins = useQuery(pluginsQuery);
@@ -156,7 +286,8 @@ export function PluginsCard() {
         <CardTitle>Plugins</CardTitle>
         <CardDescription>
           Features that can be turned on or off. A plugin that's off keeps its saved data, but its
-          pages and its backend routes are hidden until it's turned on again.
+          pages and its backend routes are hidden until it's turned on again. Each tile says how
+          much data the plugin has, so you can find the ones nobody uses.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
@@ -165,7 +296,7 @@ export function PluginsCard() {
             data.plugins.length === 0 ? (
               <EmptyNote>No plugins are installed yet.</EmptyNote>
             ) : (
-              <PluginGrids plugins={data.plugins} />
+              <FilteredPlugins plugins={data.plugins} />
             )
           }
         </QueryResult>
