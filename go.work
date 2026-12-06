@@ -11,6 +11,7 @@ use (
 	./plugins/changelog/be-pipeline
 	./plugins/compare/be-pipeline
 	./plugins/gear-photos/be-pipeline
+	./plugins/genres/be-pipeline
 	./plugins/graph/be-pipeline
 	./plugins/hermes/be-pipeline
 	./plugins/instagram/be-pipeline

@@ -89,6 +89,7 @@
     "@servenup/changelog-client-pipeline": "workspace:*",
     "@servenup/compare-client-pipeline": "workspace:*",
     "@servenup/gear-photos-client-pipeline": "workspace:*",
+    "@servenup/genres-client-pipeline": "workspace:*",
     "@servenup/graph-client-pipeline": "workspace:*",
     "@servenup/hermes-client-pipeline": "workspace:*",
     "@servenup/instagram-client-pipeline": "workspace:*",

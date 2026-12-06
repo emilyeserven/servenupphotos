@@ -93,7 +93,8 @@ export const updateDataSections: readonly UpdateDataSection[] = [
 export const movedSections: Readonly<Record<string, string>> = {
   "location-names": "/location-names",
   "bulk-places": "/bulk-places",
-  "genre-suggestions": "/genre-suggestions",
+  // Genre Suggestions, now in the Genres plugin.
+  "genre-suggestions": "/genres/suggestions",
   "album-suggestions": "/album-suggestions",
   // The tag tools, now in the Tags plugin.
   "bulk-tagging": "/tags/tools/bulk-tagging",

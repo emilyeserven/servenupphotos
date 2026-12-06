@@ -1,21 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ReorganizeGenresCard } from "#components/genre-tree/reorganize-genres-card";
-import { GitHubGate } from "#components/organize-page";
-import { Page } from "#components/page";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+/** The old Reorganize Genres address, `/reorganize-genres`, opens the Genres plugin's page. */
 export const Route = createFileRoute("/reorganize-genres")({
-  component: ReorganizeGenresPage,
+  beforeLoad: () => {
+    throw redirect({ to: "/genres/reorganize", replace: true });
+  },
 });
-
-/** The Reorganize Genres page, under Genres in the sidebar. */
-function ReorganizeGenresPage() {
-  return (
-    <Page
-      title="Reorganize Genres"
-      description="Renames, reorders and nests the photographic genres, with subgenres under a broader genre."
-      wide
-    >
-      <GitHubGate>{() => <ReorganizeGenresCard />}</GitHubGate>
-    </Page>
-  );
-}

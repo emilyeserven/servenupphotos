@@ -49,8 +49,8 @@ import { Route as CameraOverridesIndexRouteImport } from './../../../plugins/cam
 import { Route as ChangelogIndexRouteImport } from './../../../plugins/changelog/client-pipeline/src/routes/changelog/index'
 import { Route as CompareIndexRouteImport } from './../../../plugins/compare/client-pipeline/src/routes/compare/index'
 import { Route as GearPhotosIndexRouteImport } from './../../../plugins/gear-photos/client-pipeline/src/routes/gear-photos/index'
-import { Route as GenresDotindexRouteImport } from './routes/genres.index'
-import { Route as GenresDotidRouteImport } from './routes/genres.$id'
+import { Route as GenresIndexRouteImport } from './../../../plugins/genres/client-pipeline/src/routes/genres/index'
+import { Route as GenresIdRouteImport } from './../../../plugins/genres/client-pipeline/src/routes/genres/$id'
 import { Route as GraphIndexRouteImport } from './../../../plugins/graph/client-pipeline/src/routes/graph/index'
 import { Route as InstagramIndexRouteImport } from './../../../plugins/instagram/client-pipeline/src/routes/instagram/index'
 import { Route as LightroomAlbumsIndexRouteImport } from './../../../plugins/lightroom-albums/client-pipeline/src/routes/lightroom-albums/index'
@@ -81,6 +81,8 @@ import { Route as BooksIdIndexRouteImport } from './../../../plugins/books/clien
 import { Route as BooksIdPartRouteImport } from './../../../plugins/books/client-pipeline/src/routes/books/$id/$part'
 import { Route as BooksImportIndexRouteImport } from './../../../plugins/books/client-pipeline/src/routes/books/import/index'
 import { Route as CompareAutogroupIndexRouteImport } from './../../../plugins/compare/client-pipeline/src/routes/compare/autogroup/index'
+import { Route as GenresReorganizeIndexRouteImport } from './../../../plugins/genres/client-pipeline/src/routes/genres/reorganize/index'
+import { Route as GenresSuggestionsIndexRouteImport } from './../../../plugins/genres/client-pipeline/src/routes/genres/suggestions/index'
 import { Route as InstagramPlannedIndexRouteImport } from './../../../plugins/instagram/client-pipeline/src/routes/instagram/planned/index'
 import { Route as LightroomAlbumsImportIndexRouteImport } from './../../../plugins/lightroom-albums/client-pipeline/src/routes/lightroom-albums/import/index'
 import { Route as LikesSharedIndexRouteImport } from './../../../plugins/likes/client-pipeline/src/routes/likes/shared/index'
@@ -291,12 +293,12 @@ const GearPhotosIndexRoute = GearPhotosIndexRouteImport.update({
   path: '/gear-photos/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GenresDotindexRoute = GenresDotindexRouteImport.update({
+const GenresIndexRoute = GenresIndexRouteImport.update({
   id: '/genres/',
   path: '/genres/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GenresDotidRoute = GenresDotidRouteImport.update({
+const GenresIdRoute = GenresIdRouteImport.update({
   id: '/genres/$id',
   path: '/genres/$id',
   getParentRoute: () => rootRouteImport,
@@ -451,6 +453,16 @@ const CompareAutogroupIndexRoute = CompareAutogroupIndexRouteImport.update({
   path: '/compare/autogroup/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GenresReorganizeIndexRoute = GenresReorganizeIndexRouteImport.update({
+  id: '/genres/reorganize/',
+  path: '/genres/reorganize/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GenresSuggestionsIndexRoute = GenresSuggestionsIndexRouteImport.update({
+  id: '/genres/suggestions/',
+  path: '/genres/suggestions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InstagramPlannedIndexRoute = InstagramPlannedIndexRouteImport.update({
   id: '/instagram/planned/',
   path: '/instagram/planned/',
@@ -532,7 +544,7 @@ export interface FileRoutesByFullPath {
   '/update-data': typeof UpdateDataRouteWithChildren
   '/viewer-likes': typeof ViewerLikesRoute
   '/albums/$id': typeof AlbumsDotidRouteWithChildren
-  '/genres/$id': typeof GenresDotidRoute
+  '/genres/$id': typeof GenresIdRoute
   '/photo-books/$': typeof PhotoBooksDotsplatRoute
   '/prompts/describe-style': typeof PromptsDotdescribeStyleRoute
   '/settings/$section': typeof SettingsDotsectionRoute
@@ -548,7 +560,7 @@ export interface FileRoutesByFullPath {
   '/changelog/': typeof ChangelogIndexRoute
   '/compare/': typeof CompareIndexRoute
   '/gear-photos/': typeof GearPhotosIndexRoute
-  '/genres/': typeof GenresDotindexRoute
+  '/genres/': typeof GenresIndexRoute
   '/graph/': typeof GraphIndexRoute
   '/instagram/': typeof InstagramIndexRoute
   '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
@@ -574,6 +586,8 @@ export interface FileRoutesByFullPath {
   '/books/$id/': typeof BooksIdIndexRoute
   '/books/import/': typeof BooksImportIndexRoute
   '/compare/autogroup/': typeof CompareAutogroupIndexRoute
+  '/genres/reorganize/': typeof GenresReorganizeIndexRoute
+  '/genres/suggestions/': typeof GenresSuggestionsIndexRoute
   '/instagram/planned/': typeof InstagramPlannedIndexRoute
   '/lightroom-albums/import/': typeof LightroomAlbumsImportIndexRoute
   '/likes/shared/': typeof LikesSharedIndexRoute
@@ -612,7 +626,7 @@ export interface FileRoutesByTo {
   '/timeline-labels': typeof TimelineLabelsRoute
   '/trips': typeof TripsRoute
   '/viewer-likes': typeof ViewerLikesRoute
-  '/genres/$id': typeof GenresDotidRoute
+  '/genres/$id': typeof GenresIdRoute
   '/photo-books/$': typeof PhotoBooksDotsplatRoute
   '/prompts/describe-style': typeof PromptsDotdescribeStyleRoute
   '/settings/$section': typeof SettingsDotsectionRoute
@@ -628,7 +642,7 @@ export interface FileRoutesByTo {
   '/changelog': typeof ChangelogIndexRoute
   '/compare': typeof CompareIndexRoute
   '/gear-photos': typeof GearPhotosIndexRoute
-  '/genres': typeof GenresDotindexRoute
+  '/genres': typeof GenresIndexRoute
   '/graph': typeof GraphIndexRoute
   '/instagram': typeof InstagramIndexRoute
   '/lightroom-albums': typeof LightroomAlbumsIndexRoute
@@ -654,6 +668,8 @@ export interface FileRoutesByTo {
   '/books/$id': typeof BooksIdIndexRoute
   '/books/import': typeof BooksImportIndexRoute
   '/compare/autogroup': typeof CompareAutogroupIndexRoute
+  '/genres/reorganize': typeof GenresReorganizeIndexRoute
+  '/genres/suggestions': typeof GenresSuggestionsIndexRoute
   '/instagram/planned': typeof InstagramPlannedIndexRoute
   '/lightroom-albums/import': typeof LightroomAlbumsImportIndexRoute
   '/likes/shared': typeof LikesSharedIndexRoute
@@ -696,7 +712,7 @@ export interface FileRoutesById {
   '/update-data': typeof UpdateDataRouteWithChildren
   '/viewer-likes': typeof ViewerLikesRoute
   '/albums/$id': typeof AlbumsDotidRouteWithChildren
-  '/genres/$id': typeof GenresDotidRoute
+  '/genres/$id': typeof GenresIdRoute
   '/photo-books/$': typeof PhotoBooksDotsplatRoute
   '/prompts/describe-style': typeof PromptsDotdescribeStyleRoute
   '/settings/$section': typeof SettingsDotsectionRoute
@@ -712,7 +728,7 @@ export interface FileRoutesById {
   '/changelog/': typeof ChangelogIndexRoute
   '/compare/': typeof CompareIndexRoute
   '/gear-photos/': typeof GearPhotosIndexRoute
-  '/genres/': typeof GenresDotindexRoute
+  '/genres/': typeof GenresIndexRoute
   '/graph/': typeof GraphIndexRoute
   '/instagram/': typeof InstagramIndexRoute
   '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
@@ -738,6 +754,8 @@ export interface FileRoutesById {
   '/books/$id/': typeof BooksIdIndexRoute
   '/books/import/': typeof BooksImportIndexRoute
   '/compare/autogroup/': typeof CompareAutogroupIndexRoute
+  '/genres/reorganize/': typeof GenresReorganizeIndexRoute
+  '/genres/suggestions/': typeof GenresSuggestionsIndexRoute
   '/instagram/planned/': typeof InstagramPlannedIndexRoute
   '/lightroom-albums/import/': typeof LightroomAlbumsImportIndexRoute
   '/likes/shared/': typeof LikesSharedIndexRoute
@@ -823,6 +841,8 @@ export interface FileRouteTypes {
     | '/books/$id/'
     | '/books/import/'
     | '/compare/autogroup/'
+    | '/genres/reorganize/'
+    | '/genres/suggestions/'
     | '/instagram/planned/'
     | '/lightroom-albums/import/'
     | '/likes/shared/'
@@ -903,6 +923,8 @@ export interface FileRouteTypes {
     | '/books/$id'
     | '/books/import'
     | '/compare/autogroup'
+    | '/genres/reorganize'
+    | '/genres/suggestions'
     | '/instagram/planned'
     | '/lightroom-albums/import'
     | '/likes/shared'
@@ -986,6 +1008,8 @@ export interface FileRouteTypes {
     | '/books/$id/'
     | '/books/import/'
     | '/compare/autogroup/'
+    | '/genres/reorganize/'
+    | '/genres/suggestions/'
     | '/instagram/planned/'
     | '/lightroom-albums/import/'
     | '/likes/shared/'
@@ -1028,7 +1052,7 @@ export interface RootRouteChildren {
   UpdateDataRoute: typeof UpdateDataRouteWithChildren
   ViewerLikesRoute: typeof ViewerLikesRoute
   AlbumsDotidRoute: typeof AlbumsDotidRouteWithChildren
-  GenresDotidRoute: typeof GenresDotidRoute
+  GenresIdRoute: typeof GenresIdRoute
   PhotoBooksDotsplatRoute: typeof PhotoBooksDotsplatRoute
   PromptsDotdescribeStyleRoute: typeof PromptsDotdescribeStyleRoute
   Settings_DotstatusRoute: typeof Settings_DotstatusRoute
@@ -1042,7 +1066,7 @@ export interface RootRouteChildren {
   ChangelogIndexRoute: typeof ChangelogIndexRoute
   CompareIndexRoute: typeof CompareIndexRoute
   GearPhotosIndexRoute: typeof GearPhotosIndexRoute
-  GenresDotindexRoute: typeof GenresDotindexRoute
+  GenresIndexRoute: typeof GenresIndexRoute
   GraphIndexRoute: typeof GraphIndexRoute
   InstagramIndexRoute: typeof InstagramIndexRoute
   LightroomAlbumsIndexRoute: typeof LightroomAlbumsIndexRoute
@@ -1063,6 +1087,8 @@ export interface RootRouteChildren {
   BooksIdIndexRoute: typeof BooksIdIndexRoute
   BooksImportIndexRoute: typeof BooksImportIndexRoute
   CompareAutogroupIndexRoute: typeof CompareAutogroupIndexRoute
+  GenresReorganizeIndexRoute: typeof GenresReorganizeIndexRoute
+  GenresSuggestionsIndexRoute: typeof GenresSuggestionsIndexRoute
   InstagramPlannedIndexRoute: typeof InstagramPlannedIndexRoute
   LightroomAlbumsImportIndexRoute: typeof LightroomAlbumsImportIndexRoute
   LikesSharedIndexRoute: typeof LikesSharedIndexRoute
@@ -1357,14 +1383,14 @@ declare module '@tanstack/react-router' {
       id: '/genres/'
       path: '/genres'
       fullPath: '/genres/'
-      preLoaderRoute: typeof GenresDotindexRouteImport
+      preLoaderRoute: typeof GenresIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/genres/$id': {
       id: '/genres/$id'
       path: '/genres/$id'
       fullPath: '/genres/$id'
-      preLoaderRoute: typeof GenresDotidRouteImport
+      preLoaderRoute: typeof GenresIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/graph/': {
@@ -1577,6 +1603,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompareAutogroupIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/genres/reorganize/': {
+      id: '/genres/reorganize/'
+      path: '/genres/reorganize'
+      fullPath: '/genres/reorganize/'
+      preLoaderRoute: typeof GenresReorganizeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/genres/suggestions/': {
+      id: '/genres/suggestions/'
+      path: '/genres/suggestions'
+      fullPath: '/genres/suggestions/'
+      preLoaderRoute: typeof GenresSuggestionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/instagram/planned/': {
       id: '/instagram/planned/'
       path: '/instagram/planned'
@@ -1721,7 +1761,7 @@ const rootRouteChildren: RootRouteChildren = {
   UpdateDataRoute: UpdateDataRouteWithChildren,
   ViewerLikesRoute: ViewerLikesRoute,
   AlbumsDotidRoute: AlbumsDotidRouteWithChildren,
-  GenresDotidRoute: GenresDotidRoute,
+  GenresIdRoute: GenresIdRoute,
   PhotoBooksDotsplatRoute: PhotoBooksDotsplatRoute,
   PromptsDotdescribeStyleRoute: PromptsDotdescribeStyleRoute,
   Settings_DotstatusRoute: Settings_DotstatusRoute,
@@ -1735,7 +1775,7 @@ const rootRouteChildren: RootRouteChildren = {
   ChangelogIndexRoute: ChangelogIndexRoute,
   CompareIndexRoute: CompareIndexRoute,
   GearPhotosIndexRoute: GearPhotosIndexRoute,
-  GenresDotindexRoute: GenresDotindexRoute,
+  GenresIndexRoute: GenresIndexRoute,
   GraphIndexRoute: GraphIndexRoute,
   InstagramIndexRoute: InstagramIndexRoute,
   LightroomAlbumsIndexRoute: LightroomAlbumsIndexRoute,
@@ -1756,6 +1796,8 @@ const rootRouteChildren: RootRouteChildren = {
   BooksIdIndexRoute: BooksIdIndexRoute,
   BooksImportIndexRoute: BooksImportIndexRoute,
   CompareAutogroupIndexRoute: CompareAutogroupIndexRoute,
+  GenresReorganizeIndexRoute: GenresReorganizeIndexRoute,
+  GenresSuggestionsIndexRoute: GenresSuggestionsIndexRoute,
   InstagramPlannedIndexRoute: InstagramPlannedIndexRoute,
   LightroomAlbumsImportIndexRoute: LightroomAlbumsImportIndexRoute,
   LikesSharedIndexRoute: LikesSharedIndexRoute,
