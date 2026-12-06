@@ -50,11 +50,6 @@ func EntryKindByFolder(folder string) (EntryKind, bool) {
 
 const maxEntryTextLength = 200
 
-// tooLongEntryText reports whether s is longer than an entry's text can be.
-func tooLongEntryText(s string) bool {
-	return utf8.RuneCountInString(s) > maxEntryTextLength
-}
-
 // Place is a place file: somewhere a photo was taken, more exactly than its
 // city, such as Gyeongbokgung Palace.
 type Place struct {
