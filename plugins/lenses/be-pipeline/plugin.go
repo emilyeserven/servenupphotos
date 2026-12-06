@@ -1,7 +1,8 @@
 // Package lenses registers the Custom Lenses plugin: the page that adds lenses the photos' EXIF
 // doesn't name well, such as a manual lens adapted to the camera, to pick on the Photo page
 // (plugins/lenses/docs/README.md). Each lens is one photo data file, lenses/<id>.json, combined
-// by Commit into LENSES.json. The host applies a photo's lens through the plugin's FieldRules,
+// by Commit into LENSES.json, and each photo's lens is one in lenses-photos/, combined into
+// LENSESPHOTOS.json. The host applies a photo's lens through the plugin's FieldRules,
 // after Camera Overrides'. While the plugin is off, the files stay as they are and saved photos
 // keep what their lens already wrote.
 package lenses
@@ -21,7 +22,7 @@ func init() {
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,
-		DataKinds:   []plugin.DataKind{Kind},
+		DataKinds:   []plugin.DataKind{Kind, PhotosKind},
 		FieldRules:  fieldRules,
 		Routes: func(r *plugin.Router, s plugin.Services) {
 			addRoutes(r, s.Data)

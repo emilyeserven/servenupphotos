@@ -11,8 +11,8 @@ const file = (data: unknown[]): CombinedFile => ({
 });
 
 /**
- * Combined lists with only photos, albums, tags, genres and the photos' places in them, which is all
- * withListedGroups reads.
+ * Combined lists with only photos, albums, tags, genres and the photos' places and custom lenses in
+ * them, which is all withListedGroups reads.
  */
 function lists(
   photos: unknown[],
@@ -20,6 +20,7 @@ function lists(
   tags: unknown[],
   genres: unknown[],
   places: unknown[] = [],
+  lenses: unknown[] = [],
 ) {
   return {
     photos: file(photos),
@@ -27,6 +28,7 @@ function lists(
     tags: file(tags),
     genres: file(genres),
     placesphotos: file(places),
+    lensesphotos: file(lenses),
   } as unknown as CombinedData["base"];
 }
 
@@ -41,6 +43,7 @@ test("withListedGroups gives each photo the albums, tags and genres whose files 
         [{ id: "night", photos: [2] }],
         [{ id: "street", photos: [1] }],
         [{ id: 2, places: [{ relation: "in", id: "seoul-station" }] }],
+        [{ id: 1, customLens: "ttartisan-50" }],
       ),
       branch: "main",
     },
@@ -48,24 +51,33 @@ test("withListedGroups gives each photo the albums, tags and genres whose files 
   } as CombinedData;
   const photos = withListedGroups(data).base.photos.data;
   assert.deepEqual(photos, [
-    { id: 1, albums: ["japan"], tags: [], genres: ["street"], places: [] },
+    {
+      id: 1,
+      albums: ["japan"],
+      tags: [],
+      genres: ["street"],
+      customLens: "ttartisan-50",
+      places: [],
+    },
     {
       id: 2,
       albums: ["japan"],
       tags: ["night"],
       genres: [],
+      customLens: null,
       places: [{ relation: "in", id: "seoul-station" }],
     },
   ]);
 });
 
-test("withoutListedGroups takes the albums, tags, genres and places back out of a photo file", () => {
+test("withoutListedGroups takes the albums, tags, genres, places and custom lens back out of a photo file", () => {
   assert.deepEqual(
     withoutListedGroups({
       id: 1,
       genres: ["street"],
       tags: [],
       places: [],
+      customLens: null,
       albums: [],
       title: "B",
     }),

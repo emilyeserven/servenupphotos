@@ -19,6 +19,11 @@ export interface PhotoData {
   places: PhotoPlace[];
   /** Whether the photo won't have a GPS position on purpose, such as a studio photo. */
   noGps: boolean;
+  /**
+   * The photo's values of the plugins' other keys kept outside its JSON, such as its custom lens
+   * (`lenses-photos`); left out when it has none.
+   */
+  photoKeys?: Record<string, unknown>;
 }
 
 /** Where a photo's data was saved: as a change waiting for Commit, nothing on GitHub yet. */

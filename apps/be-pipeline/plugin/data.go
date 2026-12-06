@@ -89,6 +89,11 @@ type DataKind struct {
 	// own keyed by the record's ID, with a selector that joins it back, so
 	// components still read photo.places.
 	PhotoKey string
+	// PhotoValue makes a PhotoKey kind's files hold one value under the key,
+	// such as a photo's "customLens", the ID of the custom lens picked for it,
+	// rather than a list: a photo with no file reads as null, and saving null
+	// removes its file.
+	PhotoValue bool
 	// HidesPhoto is the IDs of the photos one of the kind's files keeps off
 	// the portfolio, or none, such as the photos that lost in a compare
 	// group, whose images may be gone from R2. Commit leaves every photo a

@@ -10,8 +10,8 @@ export interface PhotoKeyEntry {
 
 /**
  * entries, photo entries, each with its value of key from files (such as `places` from
- * `PLACESPHOTOS.json`), for code that reads it off the photo. A photo with no file gets an empty
- * list.
+ * `PLACESPHOTOS.json`), for code that reads it off the photo. A photo with no file gets `empty`: an
+ * empty list, or null for a key of one value such as `customLens`.
  *
  * > Frontend analogy: a join on the photo's ID, like a selector that adds a slice keyed by ID back
  * onto each record.
@@ -20,7 +20,8 @@ export function withPhotoKey<T extends { id?: number | null }>(
   entries: readonly T[],
   files: readonly PhotoKeyEntry[],
   key: string,
+  empty: unknown = [],
 ): T[] {
   const byPhoto = new Map(files.map((file) => [file.id, file[key]]));
-  return entries.map((entry) => ({ ...entry, [key]: byPhoto.get(entry.id ?? -1) ?? [] }));
+  return entries.map((entry) => ({ ...entry, [key]: byPhoto.get(entry.id ?? -1) ?? empty }));
 }

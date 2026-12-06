@@ -114,13 +114,15 @@ func init() {
 		Key: "genres", Name: "genre", Folder: "genres", AllFile: "ALLGENRES.json", ListsPhotos: true,
 	}}})
 	// A stand-in for the Custom Lenses plugin, so Commit still combines
-	// LENSES.json in the tests here: a photo whose customLens is a lens's ID
-	// gets its name as its lens, from a rule that reads the photo's own fields.
+	// LENSES.json in the tests here, and keeps each photo's customLens in
+	// lenses-photos (plugin.DataKind.PhotoValue): a photo whose customLens is a
+	// lens's ID gets its name as its lens, from a rule that reads the photo.
 	plugin.Register(plugin.Plugin{
 		ID: "lenses",
-		DataKinds: []plugin.DataKind{{
-			Key: "lenses", Name: "custom lens", Folder: "lenses", AllFile: "LENSES.json",
-		}},
+		DataKinds: []plugin.DataKind{
+			{Key: "lenses", Name: "custom lens", Folder: "lenses", AllFile: "LENSES.json"},
+			plugin.PhotoValueKind("lensesphotos", "photo's custom lens", "lenses-photos", "LENSESPHOTOS.json", "customLens"),
+		},
 		FieldRules: func(files map[string][]json.RawMessage) func(exif, photo map[string]json.RawMessage) map[string]json.RawMessage {
 			names := map[string]json.RawMessage{}
 			for _, f := range files["lenses"] {

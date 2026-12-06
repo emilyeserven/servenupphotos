@@ -74,14 +74,16 @@ func TestReapplyFieldRules(t *testing.T) {
 	}
 }
 
-// A rule can go by the photo's own fields: the stand-in Custom Lenses plugin
-// names the lens of a photo whose customLens is one of its lenses, after the
-// camera overrides, and the EXIF lens is kept in exifOriginals.
+// A rule can go by the photo's own fields, its photo keys included: the
+// stand-in Custom Lenses plugin names the lens of a photo whose customLens, in
+// its lenses-photos file, is one of its lenses, and the EXIF lens is kept in
+// exifOriginals.
 func TestReapplyFieldRulesReadThePhoto(t *testing.T) {
 	photos := dataRoot + "/photos/"
 	_, c := newMainRepo(t, map[string]string{
 		dataRoot + "/lenses/ttartisan-50.json": `{"id":"ttartisan-50","name":"TTArtisan 50mm"}`,
-		photos + "a.json":                      "{\n  \"camera\": \"X-T5\",\n  \"lens\": null,\n  \"customLens\": \"ttartisan-50\"\n}\n",
+		dataRoot + "/lenses-photos/1.json":     `{"id":1,"customLens":"ttartisan-50"}`,
+		photos + "a.json":                      "{\n  \"id\": 1,\n  \"camera\": \"X-T5\",\n  \"lens\": null\n}\n",
 	})
 	if _, err := c.ReapplyOverrides(t.Context(), placesGH, allOn); err != nil {
 		t.Fatalf("ReapplyOverrides() error = %v", err)

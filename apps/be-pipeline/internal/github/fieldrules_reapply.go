@@ -121,12 +121,13 @@ func (c *Client) ReapplyOverrides(ctx context.Context, gh settings.GitHub, on Pl
 	return result, nil
 }
 
-// overrideFile is the fields the field rules change in f, and whether they
+// overrideFile is the fields the field rules change in f, given its photo
+// keys too (such as its customLens, see withPhotoKeys) for the rules to read, and whether they
 // change any. A field the file doesn't have is only added when it gets a
 // value, so files from before exifOriginals aren't changed just to add it.
 func overrideFile(overrides FieldRules, f photoFile) (OverrideFile, bool) {
 	var fields map[string]json.RawMessage
-	if json.Unmarshal(f.content, &fields) != nil {
+	if json.Unmarshal(withPhotoKeys(f.content, f.keys), &fields) != nil {
 		return OverrideFile{}, false
 	}
 	next := overriddenFields(overrides, fields)

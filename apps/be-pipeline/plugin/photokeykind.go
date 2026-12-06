@@ -12,6 +12,16 @@ func PhotoKeyKind(kindKey, name, folder, allFile, key string) DataKind {
 	return DataKind{Key: kindKey, Name: name, Folder: folder, AllFile: allFile, PhotoKey: key, WithoutPhoto: photoKeyWithoutPhoto}
 }
 
+// PhotoValueKind is a PhotoKeyKind whose files hold one value of each photo
+// under key rather than a list, such as the Custom Lenses plugin's
+// lenses-photos/<photo id>.json with the photo's "customLens"
+// (DataKind.PhotoValue). A photo with none has no file.
+func PhotoValueKind(kindKey, name, folder, allFile, key string) DataKind {
+	k := PhotoKeyKind(kindKey, name, folder, allFile, key)
+	k.PhotoValue = true
+	return k
+}
+
 // photoKeyWithoutPhoto is a PhotoKeyKind's WithoutPhoto: the file of the
 // photo being deleted goes, and every other file stays.
 func photoKeyWithoutPhoto(entry json.RawMessage, photo DeletedPhoto) (any, bool) {

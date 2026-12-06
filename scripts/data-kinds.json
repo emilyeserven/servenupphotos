@@ -27,6 +27,7 @@
     "plugin": "instagram"
   },
   { "folder": "lenses", "all": "LENSES.json", "plugin": "lenses" },
+  { "folder": "lenses-photos", "all": "LENSESPHOTOS.json", "plugin": "lenses" },
   { "folder": "likes", "all": "LIKES.json", "plugin": "likes" },
   { "folder": "metadata-groups", "all": "METADATAGROUPS.json", "plugin": "metadata-groups" },
   { "folder": "photo-sets", "all": "PHOTOSETS.json", "plugin": "photo-sets" },
