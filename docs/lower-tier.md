@@ -1,6 +1,6 @@
 # Lower Tier photos
 
-A **Lower Tier** photo is one you like and may put in an album or a [trip line](trip-lines.md), but that shouldn't be shown unless you choose to show it. The mark is only set and read in the pipeline for now: the portfolio doesn't hide Lower Tier photos yet.
+A **Lower Tier** photo is one you like and may put in an album or a [trip line](../plugins/trips/docs/trip-lines.md), but that shouldn't be shown unless you choose to show it. The mark is only set and read in the pipeline for now: the portfolio doesn't hide Lower Tier photos yet.
 
 ## The field
 

@@ -7,6 +7,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/jsonfmt"
+
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 )
 
@@ -148,12 +150,12 @@ func genreTreeEdits(genre Group, e GenreTreeEntry, order int) []albumEdit {
 	if e.Parent != genre.Parent {
 		value := []byte("null")
 		if e.Parent != "" {
-			value = []byte(quoteJSON(e.Parent))
+			value = []byte(jsonfmt.Quote(e.Parent))
 		}
 		edits = append(edits, albumEdit{album: genre, key: parentKey, value: value})
 	}
 	if e.Name != genre.Name {
-		edits = append(edits, albumEdit{album: genre, key: groupNameKey, value: []byte(quoteJSON(e.Name))})
+		edits = append(edits, albumEdit{album: genre, key: groupNameKey, value: []byte(jsonfmt.Quote(e.Name))})
 	}
 	return edits
 }

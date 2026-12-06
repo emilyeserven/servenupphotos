@@ -21,10 +21,10 @@ test("a photo's own page and a view with a photo open open the photo editor", ()
 
 test("albums, Trips and a day's page open their pipeline pages", () => {
   assert.equal(hrefOf("https://servenupphotos.net/albums/japan-2026"), "/albums/japan-2026");
-  assert.equal(hrefOf("https://servenupphotos.net/albums/trips/korea"), "/trip-lines/trips/korea");
+  assert.equal(hrefOf("https://servenupphotos.net/albums/trips/korea"), "/trips/trip/korea");
   assert.equal(
     hrefOf("https://servenupphotos.net/albums/trips/day-2026-10-01/"),
-    "/trip-lines/2026-10-01",
+    "/trips/2026-10-01",
   );
 });
 

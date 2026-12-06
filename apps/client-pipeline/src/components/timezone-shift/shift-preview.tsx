@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
-import { CalendarClockIcon, RouteIcon } from "lucide-react";
+import { CalendarClockIcon } from "lucide-react";
+import { Slot } from "#components/slot";
 import {
   Table,
   TableBody,
@@ -10,17 +10,18 @@ import {
 } from "#components/ui/table";
 import { readableDate } from "#utils/photo-date";
 import { dayOf, readableDay, readableShift } from "#utils/timezone-shift";
-import { type PlannedShift, type TripLineEffect, movesDay } from "#utils/timezone-shift-plan";
+import { type DayPhoto, type PlannedShift, movesDay } from "#utils/timezone-shift-plan";
 import { cn } from "#utils/utils";
 import { count } from "@servenup/shared/utils/words";
 
 interface ShiftPreviewProps {
   plans: PlannedShift[];
-  effects: TripLineEffect[];
+  /** Every photo with a date, for what plugins say the change touches. */
+  photos: DayPhoto[];
 }
 
 /** Each photo's time now and after the fix, then what else the change touches. */
-export function ShiftPreview({ plans, effects }: ShiftPreviewProps) {
+export function ShiftPreview({ plans, photos }: ShiftPreviewProps) {
   if (plans.length === 0) {
     return (
       <p className="text-muted-foreground rounded-md border border-dashed p-3 text-center">
@@ -45,7 +46,7 @@ export function ShiftPreview({ plans, effects }: ShiftPreviewProps) {
           ))}
         </TableBody>
       </Table>
-      <KnockOnNotes plans={plans} effects={effects} />
+      <KnockOnNotes plans={plans} photos={photos} />
     </div>
   );
 }
@@ -80,56 +81,20 @@ function dayNote(moves: number): string {
     return "Every photo stays on its day; only the order the portfolio's Timeline and the Grid's date sort show them in can change.";
   }
   const photos = count(moves, "photo moves", "photos move");
-  return `${photos} to another day, so the portfolio's Timeline, the Grid's date sort and Trip Lines put them on the new day.`;
+  return `${photos} to another day, so the portfolio's Timeline and the Grid's date sort put them on the new day.`;
 }
 
-/** What else changing the times touches: the days photos are grouped by, and trip lines. */
-function KnockOnNotes({ plans, effects }: ShiftPreviewProps) {
+/** What else changing the times touches: the days photos are grouped by, and what plugins add, such as trip lines. */
+function KnockOnNotes({ plans, photos }: ShiftPreviewProps) {
   const changed = plans.filter((plan) => plan.minutes !== 0);
   if (changed.length === 0) return null;
   return (
     <ul className="text-muted-foreground flex flex-col gap-2 text-xs">
       <li className="flex gap-2">
         <CalendarClockIcon className="mt-0.5 size-3.5 shrink-0" />
-        <span>
-          {dayNote(changed.filter(movesDay).length)} Automatic trip lines are redrawn in the new
-          order at the next Commit.
-        </span>
+        <span>{dayNote(changed.filter(movesDay).length)}</span>
       </li>
-      {effects.map((effect) => (
-        <TripLineNote key={effect.day} effect={effect} />
-      ))}
+      <Slot id="timezone-shift.notes" plans={plans} photos={photos} />
     </ul>
-  );
-}
-
-/** What the fix does to a hand-marked trip line, by how its day changes. */
-const TRIP_LINE_NOTES: Record<TripLineEffect["kind"], string> = {
-  leaves:
-    "Photos it goes through move off that day, so Needs Attention will list it as out of date until it's redone.",
-  joins:
-    "Photos move onto that day; any with an exact spot aren't on the line, so Needs Attention will list it until it's redone.",
-  order:
-    "Its photos would be taken in another order, which Needs Attention doesn't catch, so check the line by hand.",
-};
-
-/** A hand-marked trip line the fix leaves out of date, with a link to redo it. */
-function TripLineNote({ effect }: { effect: TripLineEffect }) {
-  const what = TRIP_LINE_NOTES[effect.kind];
-  return (
-    <li className="flex gap-2 text-amber-700 dark:text-amber-400">
-      <RouteIcon className="mt-0.5 size-3.5 shrink-0" />
-      <span>
-        The trip line for{" "}
-        <Link
-          to="/trip-lines/$day/$part"
-          params={{ day: effect.day, part: "route" }}
-          className="underline"
-        >
-          {readableDay(effect.day)}
-        </Link>{" "}
-        was marked by hand. {what}
-      </span>
-    </li>
   );
 }

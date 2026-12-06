@@ -9,6 +9,8 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/jsonfmt"
+
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 )
 
@@ -202,7 +204,7 @@ func (l *tagLibrarian) editedTagFile(current []byte, g Group) ([]byte, error) {
 		}
 	}
 	if d, ok := l.described[g.ID]; ok {
-		return setTopLevel(after, groupDescriptionKey, []byte(quoteJSON(d)))
+		return setTopLevel(after, groupDescriptionKey, []byte(jsonfmt.Quote(d)))
 	}
 	return after, nil
 }
@@ -230,7 +232,7 @@ func (l *tagLibrarian) photoFile(f photoFile) ([]byte, error) {
 		return f.content, nil
 	}
 	text := strings.Join(slices.Concat(nonEmpty(photoNotes(f.content)), notes), "\n\n")
-	return setTopLevel(f.content, PhotoNotesKey, []byte(quoteJSON(text)))
+	return setTopLevel(f.content, PhotoNotesKey, []byte(jsonfmt.Quote(text)))
 }
 
 // photoNotes is the notes in content, a photo file, or "" when it has none.

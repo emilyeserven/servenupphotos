@@ -13,7 +13,7 @@ Each list belongs to a **person**. Importing a new list for someone who already 
 
 ## The file
 
-Each person is one file, `likes/<id>.json`, and **Commit** combines them into `likes/LIKES.json` the way it combines the [Trips](../../../docs/trips.md) into `TRIPS.json`:
+Each person is one file, `likes/<id>.json`, and **Commit** combines them into `likes/LIKES.json` the way it combines the [Trips](../../trips/docs/README.md) into `TRIPS.json`:
 
 ```json
 {

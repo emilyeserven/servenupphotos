@@ -53,7 +53,7 @@ Over the top left corner, beside the title on wider screens and under it on phon
 
 ## Trip lines
 
-Under the photos, the map draws the trip lines of the days its photos were taken, so the date range and the other filters narrow them too (`components/trip-lines-layer.tsx`). They come from `trips-lines/TRIPLINES.geo.json`, which the pipeline's Commit bakes (see [Trip lines](trip-lines/baked-map.md)), loaded the first time the map draws them (`utils/trip-lines-map.ts`):
+Under the photos, the map draws the trip lines of the days its photos were taken, so the date range and the other filters narrow them too (`components/trip-lines-layer.tsx`). They come from `trips-lines/TRIPLINES.geo.json`, which the pipeline's Commit bakes (see [Trip lines](../plugins/trips/docs/trip-lines/baked-map.md)), loaded the first time the map draws them (`utils/trip-lines-map.ts`):
 
 - Walks are solid blue (lighter in dark mode).
 - A hop along the bus, subway or train line it rode is solid in that line's color, or a deep blue (`tripColors().ride`) when the line has no color of its own, such as one from Japan's rail map: a feature with a `line` name is a ride even without a `colour`.
@@ -62,9 +62,9 @@ Under the photos, the map draws the trip lines of the days its photos were taken
 
   > **Frontend analogy:** like laying out overlapping calendar events in columns: each later event takes the first column none of the events it overlaps is in.
 
-- A [Trip](trips.md)'s ferry is a line of teal dots, and its flight a dashed pink arc. A leg shows with the photos of either the day it left or the day it arrived. The Timeline's route sketches leave legs out.
+- A [Trip](../plugins/trips/docs/README.md)'s ferry is a line of teal dots, and its flight a dashed pink arc. A leg shows with the photos of either the day it left or the day it arrived. The Timeline's route sketches leave legs out.
 - Any other hop, with no line picked, is dashed purple.
-- Trip stops aren't drawn: they show on the [Trip pages](trip-pages.md#trip-stops), with their casual photos.
+- Trip stops aren't drawn: they show on the [Trip pages](../plugins/trips/docs/trip-pages.md#trip-stops), with their casual photos.
 - Areas that photos without an exact spot were taken in are shaded light blue, like a place's area.
 
 **Show trip lines** in the display options turns them off, and takes them out of the [key](#key) too. The lines, stations and areas come from OpenStreetMap data, under the [ODbL](https://www.openstreetmap.org/copyright); the basemap's attribution (the ⓘ in the corner) already credits OpenStreetMap's contributors, which covers them.
@@ -73,7 +73,7 @@ Under the photos, the map draws the trip lines of the days its photos were taken
 
 ### Showing or hiding a Trip's lines
 
-The **Trip** tab of **Places** (`components/map-trip-toggles.tsx`, `utils/map-trips.ts`) lists the [Trips](trips.md) with trip lines on the days of the photos on the map, newest first, each with its days and a checkbox, and **Days in no trip** last when any of those days has lines but no Trip covers it. A line belongs to the Trip whose dates cover its day, and a leg between days (a train or flight from one day's end to the next) to the Trip it names. Unticking a Trip takes all its lines, legs and areas off the map and out of the key; **Show all** and **Hide all** set every one at once. The arrow beside a Trip opens a checkbox for each of its days with lines (`components/map-trip-row.tsx`), so one day can be hidden on its own; a leg between days counts as the day it arrived. The Trip's checkbox is half ticked while any of its days are hidden, and its days can't be changed while the whole Trip is hidden. The tab's name says how many Trips and days are hidden, such as "1 trip, 2 days hidden", with a dot while any are. The choice is kept with the display options in this browser (`hiddenTrips` in `utils/map-display.ts`, holding Trip IDs and `day:2026-09-22` entries), but their **Reset to defaults** leaves it. While **Show trip lines** is off, the tab says so above the list, with a **Turn on** button.
+The **Trip** tab of **Places** (`components/map-trip-toggles.tsx`, `utils/map-trips.ts`) lists the [Trips](../plugins/trips/docs/README.md) with trip lines on the days of the photos on the map, newest first, each with its days and a checkbox, and **Days in no trip** last when any of those days has lines but no Trip covers it. A line belongs to the Trip whose dates cover its day, and a leg between days (a train or flight from one day's end to the next) to the Trip it names. Unticking a Trip takes all its lines, legs and areas off the map and out of the key; **Show all** and **Hide all** set every one at once. The arrow beside a Trip opens a checkbox for each of its days with lines (`components/map-trip-row.tsx`), so one day can be hidden on its own; a leg between days counts as the day it arrived. The Trip's checkbox is half ticked while any of its days are hidden, and its days can't be changed while the whole Trip is hidden. The tab's name says how many Trips and days are hidden, such as "1 trip, 2 days hidden", with a dot while any are. The choice is kept with the display options in this browser (`hiddenTrips` in `utils/map-display.ts`, holding Trip IDs and `day:2026-09-22` entries), but their **Reset to defaults** leaves it. While **Show trip lines** is off, the tab says so above the list, with a **Turn on** button.
 
 > **Frontend analogy:** it's a per-item visibility filter applied in a `useMemo` before the GeoJSON goes to the map's `<Source>`, like filtering a list's rows before rendering them, rather than toggling each layer's style.
 
@@ -83,7 +83,7 @@ The other lines on the map, the shading and the photos stay as they are.
 
 Right-clicking anywhere on the map (a long press on Android) opens a small menu above that spot with its latitude and longitude, such as `35.681236, 139.767125`, and a **Copy coordinates** button, instead of the browser's own menu (`components/map-coordinates-menu.tsx`). That's latitude first with six decimals (about 10 cm), the way Google Maps and most map apps take a pasted position, with the longitude brought back between -180 and 180 when the map has been scrolled around the world (`utils/map-coordinates.ts`). The button shows **Copied** for a moment and the menu closes; clicking the map closes it too. When the browser won't copy, the menu says so, and the numbers can be selected and copied by hand. iOS Safari doesn't send a right-click for a long press, so there it doesn't open.
 
-The pipeline's [Trip](trips.md) map and [trip line](trip-lines.md) map have the same menu (`client-pipeline/src/components/map-coordinates.tsx`). The pipeline is often opened over plain HTTP (such as a Raspberry Pi over Tailscale), where the browser won't copy, so there the coordinates open in the same copy modal as the prompts, ready to copy by hand.
+The pipeline's [Trip](../plugins/trips/docs/README.md) map and [trip line](../plugins/trips/docs/trip-lines.md) map have the same menu (`client-pipeline/src/components/map-coordinates.tsx`). The pipeline is often opened over plain HTTP (such as a Raspberry Pi over Tailscale), where the browser won't copy, so there the coordinates open in the same copy modal as the prompts, ready to copy by hand.
 
 > **Frontend analogy:** like a custom `onContextMenu` handler on any element: the map hands it the click's position already turned into a place on the globe, so the menu only has to show and copy it.
 

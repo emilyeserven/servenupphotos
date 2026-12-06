@@ -49,7 +49,7 @@ function pendingCount(data: InFlightResponse): number {
     data.cameras,
     data.lenses,
     data.captions,
-    data.timeline,
+    data.trips,
     data.likes,
   ];
   const files = [...data.files, ...groups.flatMap((group) => group.files)];

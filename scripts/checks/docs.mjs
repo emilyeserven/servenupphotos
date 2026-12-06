@@ -1,4 +1,4 @@
-// Checks that every doc in docs/ (and a folder of it such as docs/trip-lines/) and in each plugin's
+// Checks that every doc in docs/ (and a folder of it such as docs/publish/) and in each plugin's
 // plugins/<id>/docs/ says what it is about at its top: a `# Title` on the first line, a blank line,
 // then a sentence that says what the feature is (`.claude/rules/docs.md`). The docs folders are their
 // own index, so a new doc edits no shared list. Exits 1 and lists each problem.

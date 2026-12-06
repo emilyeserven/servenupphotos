@@ -126,7 +126,7 @@ function hiddenPhotos(entriesOf) {
 
 /**
  * Whether a photo is a casual photo of a place visited, shown only on its day's Trip page, so the
- * pipeline's Commit always leaves it out of ALLPHOTOS.json (see docs/trip-pages.md).
+ * pipeline's Commit always leaves it out of ALLPHOTOS.json (see plugins/trips/docs/trip-pages.md).
  */
 function isCasual(photo) {
   return photo?.casual === true;

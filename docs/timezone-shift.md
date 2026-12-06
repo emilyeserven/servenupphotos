@@ -27,11 +27,11 @@ They're kept as [local edits](combined-data-store.md#local-edits), counted by th
 
 Changing a time can move a photo to another day or change the order of a day's photos, so the preview says:
 
-- How many photos move to another day: the portfolio's Timeline and the Grid's date sort put them on the new day, and [Trip Lines](trip-lines.md) lists them under it.
-- Automatic trip lines are redrawn in the new order at the next Commit, so they need nothing.
-- Each day with a trip line marked by hand that the fix touches, with a link to it on Trip Lines:
+- How many photos move to another day: the portfolio's Timeline and the Grid's date sort put them on the new day.
+- While the [Trips plugin](../plugins/trips/docs/README.md#the-trips-plugin) is on (its `TripLineShiftNotes`, in the `timezone-shift.notes` slot): [Trip Lines](../plugins/trips/docs/trip-lines.md) lists the photos under their new day, and automatic trip lines are redrawn in the new order at the next Commit, so they need nothing.
+- Also from Trips, each day with a trip line marked by hand that the fix touches, with a link to it on Trip Lines (`tripLineEffects` in the plugin's `utils/time-shift-lines.ts`):
   - photos it goes through move off that day: the Dashboard's [Needs Attention](dashboard.md) lists it as out of date until it's redone;
   - other photos move onto that day: any with an exact spot aren't on the line, so Needs Attention lists it too;
   - only the order of its photos changes: Needs Attention doesn't catch that, so check the line by hand.
 
-The work is in `utils/timezone-shift.ts` (timezone arithmetic with `Intl.DateTimeFormat`), `utils/clock-setting.ts` (what the camera's clock kept) and `utils/timezone-shift-plan.ts` (which photos are on the day, what each becomes, and the trip line effects); the dialog is in `components/timezone-shift/`.
+The work is in `utils/timezone-shift.ts` (timezone arithmetic with `Intl.DateTimeFormat`), `utils/clock-setting.ts` (what the camera's clock kept) and `utils/timezone-shift-plan.ts` (which photos are on the day, and what each becomes); the dialog is in `components/timezone-shift/`.

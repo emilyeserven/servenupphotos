@@ -12,6 +12,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/jsonfmt"
+
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 )
 
@@ -35,10 +37,10 @@ type CombinedCommit struct {
 	// Counts are how many entries each combined list has: photos, albums,
 	// tags, genres, places, localizations, metadata groups (metainfo), camera
 	// overrides (cameras), custom lenses (lenses), caption templates
-	// (captions), Trips (timeline), viewer likes (likes), trip
-	// lines (triplines), how many lines the trip lines map has (tripLineSegments), how many
-	// Trip pages there are (tripPages), and how
-	// many photos were left out of ALLPHOTOS.json as drafts (drafts).
+	// (captions), each plugin's kinds by key, what plugins' Commit counts
+	// (plugin.CommitResult), such as the Trips plugin's trip lines map's
+	// lines (tripLineSegments), and how many photos were left out of
+	// ALLPHOTOS.json as drafts (drafts).
 	Counts map[string]int `json:"counts"`
 	// NewPullRequest is true when the commit opened the photo data pull
 	// request, which happens when none is open.
@@ -84,7 +86,8 @@ func (c *Client) CommitCombined(ctx context.Context, gh settings.GitHub, edits [
 		return CombinedCommit{}, perr
 	}
 	result := CombinedCommit{Files: []string{}, Counts: map[string]int{}, Skipped: skipped}
-	if perr := w.refreshAutoLines(changes); perr != nil {
+	baked, perr := w.pluginCommits(changes, result.Counts)
+	if perr != nil {
 		return CombinedCommit{}, perr
 	}
 	for _, kind := range combinedKinds() {
@@ -92,12 +95,7 @@ func (c *Client) CommitCombined(ctx context.Context, gh settings.GitHub, edits [
 			return CombinedCommit{}, perr
 		}
 	}
-	if perr := w.addTripLinesMap(changes, result.Counts); perr != nil {
-		return CombinedCommit{}, perr
-	}
-	if perr := w.addTripPages(changes, result.Counts); perr != nil {
-		return CombinedCommit{}, perr
-	}
+	w.addBaked(baked, changes)
 	result.Files, result.Edited = changedPaths(changes)
 	// With nothing in flight, a stale list on the base branch isn't worth a new pull request.
 	if w.catchUp == nil && (len(changes) == 0 || (w.pr == nil && result.Edited == 0)) {
@@ -170,7 +168,7 @@ func (w *workspace) commitChanges(edits map[string]FieldEdit, now time.Time) (ma
 	}
 	for p, content := range changes {
 		if content != nil && strings.HasSuffix(p, ".json") {
-			content = formatJSONFile(content)
+			content = jsonfmt.File(content)
 			changes[p] = content
 		}
 		head, onHead := w.head.files[p]
@@ -214,7 +212,7 @@ func (w *workspace) addCombined(kind combinedKind, changes map[string][]byte, co
 	if perr != nil {
 		return perr
 	}
-	content, err := formatJSONArray(contents)
+	content, err := jsonfmt.Array(contents)
 	if err != nil {
 		return publishErr(http.StatusInternalServerError, "Couldn't format %s.", kind.allFile)
 	}
@@ -284,7 +282,7 @@ func changedPaths(changes map[string][]byte) ([]string, int) {
 // isCombinedFile reports one of the combined lists, by its name.
 func isCombinedFile(p string) bool {
 	name := p[strings.LastIndex(p, "/")+1:]
-	if name == TripLinesMapFile || name == TripPagesFile {
+	if isBakedFile(name) {
 		return true
 	}
 	for _, k := range combinedKinds() {

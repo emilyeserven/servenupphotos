@@ -12,8 +12,6 @@ The portfolio's data lives in `apps/portfolio/src/data` (the **Data folder** in 
 | Localizations     | `localizations/<ID>.json`    | `localizations/LOCALIZATIONS.json` |
 | Custom lenses     | `lenses/<ID>.json`           | `lenses/LENSES.json`               |
 | Caption templates | `captions/<ID>.json`         | `captions/CAPTIONS.json`           |
-| Trips             | `trips/<ID>.json`            | `trips/TRIPS.json`                 |
-| Trip lines        | `trips-lines/<DAY>.json`     | `trips-lines/TRIPSLINES.json`      |
 
 The pipeline reads a photo's JSON untyped, by field name. The names it uses are constants, each with a note on what the field holds, in `apps/client-pipeline/src/utils/photo-fields.ts`; import them rather than typing a name again.
 

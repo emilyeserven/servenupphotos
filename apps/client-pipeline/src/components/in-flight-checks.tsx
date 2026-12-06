@@ -94,7 +94,7 @@ export function FileChecks({ data }: { data: InFlightResponse }) {
         <dt className="text-muted-foreground">Caption template files</dt>
         <dd>{groupsSummary(data.captions)}</dd>
         <dt className="text-muted-foreground">Trip files</dt>
-        <dd>{groupsSummary(data.timeline)}</dd>
+        <dd>{groupsSummary(data.trips)}</dd>
         <dt className="text-muted-foreground">User likes files</dt>
         <dd>{groupsSummary(data.likes)}</dd>
       </dl>

@@ -12,7 +12,7 @@ The Photo page (`/exif?edit=<path>`) has a **Delete photo** card at the end of *
 | The bio | It comes off the bio's photos, which name it by path ([Bio](../plugins/bio/docs/README.md)) |
 | Viewer likes | Its ID comes out of each viewer's `photos` ([Viewer Likes](../plugins/likes/docs/README.md)) |
 | Photo books | A place on a page that held it is left empty, with its caption ([Photo Book](../plugins/books/docs/README.md)) |
-| Trip lines | It comes out of the day's segments, hand-made order, trip stops' casual photos and areas. A spot or stop that came after it comes after the photo before it instead (a stop after the day's first photo becomes first). A segment left with fewer than two points, or an area with no photos, goes ([Trip Lines](trip-lines.md)) |
+| Trip lines | It comes out of the day's segments, hand-made order, trip stops' casual photos and areas. A spot or stop that came after it comes after the photo before it instead (a stop after the day's first photo becomes first). A segment left with fewer than two points, or an area with no photos, goes ([Trip Lines](../plugins/trips/docs/trip-lines.md)) |
 
 A photo's compare group and its other marks are in its own file, so they go with it. A file without an `id` has nothing pointing at it by ID, so only the bio and photo books are looked at. Nothing is saved when the photo's file, or any photo file whose `unselected` names it, can't be read.
 
