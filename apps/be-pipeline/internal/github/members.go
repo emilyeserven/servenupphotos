@@ -8,9 +8,12 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
-// A kind whose files list their photos (Kind.ListsPhotos), such as genres,
+// A kind whose files list their photos (Kind.ListsPhotos, or a plugin's
+// plugin.DataKind.ListsPhotos), such as genres,
 // keeps which photos are in each group in the group's file, in "photos", and
 // not in the photo files. The pipeline's pages still read and save a photo's
 // groups of that kind under the photo's key named for the kind's folder, such
@@ -22,12 +25,29 @@ import (
 // joins two slices, but the stored data keeps the list on the genre, the way
 // a playlist lists its songs rather than each song listing its playlists.
 
-// memberKinds are the kinds whose files list their photos.
+// memberKinds are the kinds whose files list their photos: the host's,
+// then each plugin's (pluginMemberKinds).
 func memberKinds() []Kind {
 	var out []Kind
 	for _, k := range kinds {
 		if k.ListsPhotos {
 			out = append(out, k)
+		}
+	}
+	return append(out, pluginMemberKinds()...)
+}
+
+// pluginMemberKinds are the plugins' kinds whose files list their photos
+// (plugin.DataKind.ListsPhotos), as host Kinds, in plugin order. They're
+// read and saved like the host's whether the plugin is on or off, so a
+// photo keeps its groups while the plugin is off.
+func pluginMemberKinds() []Kind {
+	var out []Kind
+	for _, p := range plugin.All() {
+		for _, k := range p.DataKinds {
+			if k.ListsPhotos {
+				out = append(out, Kind{Name: k.Name, Folder: k.Folder, AllFile: k.AllFile, ListsPhotos: true})
+			}
 		}
 	}
 	return out

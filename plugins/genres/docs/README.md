@@ -43,10 +43,10 @@ The Timeline, Map and Grid have **Genres** in their filters' **Groups** picker, 
 The Genres pages are the Genres plugin (`plugins/genres/`), so **Settings → Plugins → Genres** can switch them off. It's on by default, since it was part of the pipeline before plugins.
 
 - **`client-pipeline`** (`@servenup/genres-client-pipeline`): the **Genres** entry in the sidebar's **Organize** section (`components/GenresNavItem.tsx`, in the `sidebar.organize` slot) with its submenu, and the pages, as file routes in `src/routes/genres/`: `/genres` (the host's shared `GroupPage`), `/genres/<id>` (the host's `GroupDetailPage`), `/genres/reorganize` and `/genres/suggestions`.
-- **`be-pipeline`**: only registers the plugin, for its switch. The genre files (`genres/`, `ALLGENRES.json`) and the genre routes (`/api/organize/genres/…`, `/api/data/genre-suggestions/…`) are still the host's.
+- **`be-pipeline`**: registers the plugin and its data kind, the genre files (`genres/<id>.json`, combined into `ALLGENRES.json`), which list their photos (`ListsPhotos`, [plugin architecture](../../../docs/plugin-architecture.md)). The genre routes (`/api/organize/genres/…`, `/api/data/genre-suggestions/…`) are still the host's until they move into the plugin.
 
 The old addresses `/reorganize-genres`, `/genre-suggestions` and `/update-data/genre-suggestions` redirect to the plugin's pages.
 
 > **Frontend analogy:** like moving a group of routes into a lazily loaded feature module: the URLs and the screens stay the same, but the module and its sidebar link are only loaded while its feature flag is on.
 
-With the plugin off, the sidebar has no **Genres** entry and the plugin's pages say **Page not found**. The genres themselves are untouched: genre files keep their photos, the Photo page's and the Gallery's **Photographic genres** fields still show and save them, and the portfolio's **Genres** filter still filters by them, until the genre routes move into the plugin in a later change.
+With the plugin off, the sidebar has no **Genres** entry and the plugin's pages say **Page not found**. The genres themselves are untouched: genre files keep their photos, the Photo page's and the Gallery's **Photographic genres** fields still show and save them, and the portfolio's **Genres** filter still filters by them, and Commit still combines the genre files.

@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
 // bulkTagAnswer is the JSON the Bulk Tagging prompt asks the LLM for.
@@ -46,12 +47,8 @@ func (a bulkTagAnswer) names() []string {
 	return out
 }
 
-// BulkTagSkipped is a name in the answer that can't be a tag (or, for Genre
-// Suggestions, a genre), with why.
-type BulkTagSkipped struct {
-	Name   string `json:"name"`
-	Reason string `json:"reason"`
-}
+// BulkTagSkipped is a name in the answer that can't be a tag, with why.
+type BulkTagSkipped = plugin.SkippedName
 
 // BulkTagPhotoPlan is what the answer adds to one photo: tags for Bulk
 // Tagging, genres for Genre Suggestions.
@@ -90,12 +87,11 @@ type BulkTagsPreview struct {
 	Others []BulkTagPhoto `json:"others"`
 }
 
-// groupNamer sorts the names in an answer into existing tags (or genres), new
-// ones and ones that can't be used, as pasting into a photo's Tags field does.
-// The new tags and their definitions are kept for Bulk Tagging.
+// groupNamer sorts the names in an answer into existing tags, new ones and
+// ones that can't be used (plugin.GroupNames). The new tags and their
+// definitions are kept for Bulk Tagging.
 type groupNamer struct {
-	own      map[string]string // ID or lowercase name → ID, of the kind being named
-	taken    map[string]string // ID or lowercase name of another kind's group or a name a plugin keeps → why
+	*plugin.GroupNames
 	defs     map[string]BulkTagNew
 	newOrder []string
 }
@@ -104,85 +100,36 @@ type groupNamer struct {
 // switched-on plugins keep taken (see Client.takenNames), lowercased, with
 // why.
 func newGroupNamer(kind Kind, groups map[string][]Group, pluginNames map[string]string) *groupNamer {
-	n := &groupNamer{own: map[string]string{}, taken: map[string]string{}, defs: map[string]BulkTagNew{}}
+	own := map[string]string{}
 	for _, g := range groups[kind.Folder] {
 		if g.Error == "" {
-			n.own[g.ID], n.own[strings.ToLower(strings.TrimSpace(g.Name))] = g.ID, g.ID
+			own[g.ID] = g.Name
 		}
 	}
-	for _, k := range kinds {
+	taken := map[string]string{}
+	for _, k := range organizeKinds() {
 		if k == kind {
 			continue
 		}
 		for _, g := range groups[k.Folder] {
-			n.taken[g.ID], n.taken[strings.ToLower(strings.TrimSpace(g.Name))] = "a "+k.Name+" has that name", "a "+k.Name+" has that name"
+			taken[g.ID], taken[strings.ToLower(strings.TrimSpace(g.Name))] = "a "+k.Name+" has that name", "a "+k.Name+" has that name"
 		}
 	}
-	maps.Copy(n.taken, pluginNames)
-	return n
+	maps.Copy(taken, pluginNames)
+	return &groupNamer{GroupNames: plugin.NewGroupNames(own, taken), defs: map[string]BulkTagNew{}}
 }
 
-// sort says what name is: an existing tag's (or genre's) ID, a new one's ID,
-// or why it can't be one.
+// sort says what name is: an existing tag's ID, a new one's ID, or why it
+// can't be one.
 func (n *groupNamer) sort(name string) (id string, fresh bool, reason string) {
-	name = cleanTagName(name)
-	if id, ok := n.own[strings.ToLower(name)]; ok {
-		return id, false, ""
-	}
-	id = tagID(name)
-	if existing, ok := n.own[id]; ok {
-		return existing, false, ""
-	}
-	if id == "" {
-		return "", false, "it has no letter or number from a to z or 0 to 9 to make an ID from"
-	}
-	if why, ok := n.taken[strings.ToLower(name)]; ok {
-		return "", false, why
-	}
-	if why, ok := n.taken[id]; ok {
-		return "", false, why
-	}
-	return id, true, ""
+	return n.Sort(name)
 }
 
-// cleanTagName is name with its surrounding spaces, quotes and "#" taken off.
-func cleanTagName(name string) string {
-	return strings.Trim(strings.TrimSpace(name), "\"'“”‘’#. ")
-}
+// cleanTagName is plugin.CleanGroupName.
+var cleanTagName = plugin.CleanGroupName
 
-// accents turns the accented Latin letters an LLM might write into plain ones,
-// as the app's groupId drops accents.
-var accents = strings.NewReplacer(
-	"à", "a", "á", "a", "â", "a", "ã", "a", "ä", "a", "å", "a", "ā", "a",
-	"ç", "c", "è", "e", "é", "e", "ê", "e", "ë", "e", "ē", "e",
-	"ì", "i", "í", "i", "î", "i", "ï", "i", "ī", "i", "ñ", "n",
-	"ò", "o", "ó", "o", "ô", "o", "õ", "o", "ö", "o", "ō", "o",
-	"ù", "u", "ú", "u", "û", "u", "ü", "u", "ū", "u", "ý", "y", "ÿ", "y",
-)
-
-// tagID is name as a tag ID, in lowercase kebab-case, as the app's groupId
-// makes one: accents dropped and runs of anything else turned into one dash.
-// It's "" when name has no letter or number from a to z or 0 to 9.
-func tagID(name string) string {
-	var b strings.Builder
-	dash := false
-	for _, r := range accents.Replace(strings.ToLower(name)) {
-		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') {
-			if dash && b.Len() > 0 {
-				b.WriteByte('-')
-			}
-			b.WriteRune(r)
-			dash = false
-			continue
-		}
-		dash = true
-	}
-	id := b.String()
-	if len(id) > maxGroupIDLength {
-		id = strings.TrimRight(id[:maxGroupIDLength], "-")
-	}
-	return id
-}
+// tagID is plugin.GroupID: name as a tag ID.
+var tagID = plugin.GroupID
 
 // addNew lists id as a new tag, once, with the answer's definition of it.
 func (n *groupNamer) addNew(id string, def BulkTagNew) {
@@ -223,7 +170,7 @@ func (n *groupNamer) newTags() []BulkTagNew {
 
 // isMissing is whether id, a parent's ID, is neither a tag nor a new one.
 func (n *groupNamer) isMissing(id string) bool {
-	_, isTag := n.own[id]
+	_, isTag := n.Own[id]
 	_, isNew := n.defs[id]
 	return id != "" && !isTag && !isNew
 }
@@ -320,20 +267,6 @@ func (n *groupNamer) plan(p bulkPhoto, answer bulkTagAnswer, defs map[string]Bul
 // is the IDs it lists already. onFresh is told each new ID and the name it
 // was made from, every time one comes up.
 func (n *groupNamer) planNames(p bulkPhoto, have, names []string, onFresh func(id, name string)) BulkTagPhotoPlan {
-	plan := BulkTagPhotoPlan{Path: p.file.path, Name: p.name, Add: []string{}, Already: []string{}, Skipped: []BulkTagSkipped{}}
-	for _, name := range names {
-		id, fresh, reason := n.sort(name)
-		switch {
-		case reason != "":
-			plan.Skipped = append(plan.Skipped, BulkTagSkipped{Name: cleanTagName(name), Reason: reason})
-		case slices.Contains(have, id):
-			plan.Already = appendMissing(plan.Already, []string{id})
-		default:
-			plan.Add = appendMissing(plan.Add, []string{id})
-		}
-		if fresh {
-			onFresh(id, cleanTagName(name))
-		}
-	}
-	return plan
+	plan := n.Plan(have, names, onFresh)
+	return BulkTagPhotoPlan{Path: p.file.path, Name: p.name, Add: plan.Add, Already: plan.Already, Skipped: plan.Skipped}
 }
