@@ -3,7 +3,7 @@ import type { PortfolioPluginManifest } from "@servenup/portfolio/src/utils/plug
 
 /**
  * Tags on the portfolio: the Tags page (`src/routes/tags/`), every tag with a few of its photos,
- * each under its parent tag, with its link in the site menu (`docs/portfolio-tags.md`).
+ * each under its parent tag, with its link in the site menu (`plugins/tags/docs/portfolio-tags.md`).
  */
 const manifest: PortfolioPluginManifest = {
   id: "tags",

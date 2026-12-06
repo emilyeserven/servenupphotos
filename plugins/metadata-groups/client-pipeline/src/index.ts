@@ -4,7 +4,7 @@ import type { PluginManifest } from "@servenup/client-pipeline/src/utils/plugin-
 
 /**
  * Metadata Groups: named groups of the photos' camera, lens, focal length, aperture, exposure and
- * ISO values (`src/routes/metadata-groups/`, `docs/metadata-groups.md`), linked from the sidebar's
+ * ISO values (`src/routes/metadata-groups/`, `plugins/metadata-groups/docs/README.md`), linked from the sidebar's
  * Configuration section. The Gallery's Grid filters list its groups, and the tag and album prompts
  * keep their names from being suggested.
  */

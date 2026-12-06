@@ -1,5 +1,5 @@
 // The Analytics plugin's build step for the portfolio: adds Umami's script tag to the head of
-// index.html, so every page the portfolio serves counts visits (docs/portfolio-analytics.md).
+// index.html, so every page the portfolio serves counts visits (plugins/analytics/docs/README.md).
 import type { HtmlTagDescriptor, Plugin } from "vite";
 
 /**

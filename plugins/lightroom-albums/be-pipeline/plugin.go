@@ -1,5 +1,5 @@
 // Package lightroomalbums registers the Lightroom Albums plugin: the page that plans Lightroom
-// albums by stage and its Next up albums card on the Dashboard (docs/lightroom-albums.md). Its
+// albums by stage and its Next up albums card on the Dashboard (plugins/lightroom-albums/docs/README.md). Its
 // albums are kept in the browser, so the backend only lists it, for its switch in Settings.
 package lightroomalbums
 

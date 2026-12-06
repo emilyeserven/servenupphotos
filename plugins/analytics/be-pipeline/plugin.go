@@ -1,6 +1,6 @@
 // Package analytics registers the Analytics plugin: Umami's visit counting on the published
 // portfolio, whose script tag the plugin's portfolio part adds to every page
-// (docs/portfolio-analytics.md). It has no routes and no photo data of its own; it's registered
+// (plugins/analytics/docs/README.md). It has no routes and no photo data of its own; it's registered
 // so its switch shows in Settings → Plugins.
 package analytics
 

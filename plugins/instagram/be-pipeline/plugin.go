@@ -1,6 +1,6 @@
 // Package instagram registers the Instagram plugin: the pipeline's Instagram page, which plans one
 // photo a day on a calendar and previews the feed's grid, its Planned Posts page, and the
-// Dashboard's Instagram card (docs/instagram.md). Each photo's day on the calendar and its Grid
+// Dashboard's Instagram card (plugins/instagram/docs/README.md). Each photo's day on the calendar and its Grid
 // Anchor are one photo data file, instagram/<photo ID>.json, combined into INSTAGRAM.json, and the
 // days something went up whose photo isn't stored are instagram-notstored/<day>.json, combined
 // into INSTAGRAMNOTSTORED.json, so the photo files never name them. The files stay as they are

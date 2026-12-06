@@ -3,8 +3,8 @@ import { type ListingGroup, withGroupMembers } from "@servenup/shared/utils/grou
 
 /**
  * The kinds whose files list their photos, rather than each photo file listing them: a photo's
- * tags and genres are the tag and genre files that list it (`docs/photographic-genres.md`,
- * `docs/tags-plugin.md`). Pages still read a photo's tags and genres under its `tags` and `genres`
+ * tags and genres are the tag and genre files that list it (`plugins/genres/docs/README.md`,
+ * `plugins/tags/docs/README.md`). Pages still read a photo's tags and genres under its `tags` and `genres`
  * keys, which `withListedGroups` adds to every photo in the lists and the backend adds to the photo
  * files it answers with.
  */

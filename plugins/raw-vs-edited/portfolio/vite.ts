@@ -1,7 +1,7 @@
 // The Raw vs Edited plugin's build step for the portfolio: `virtual:raw-vs-edited`, the unedited
 // originals the portfolio may show, read from the committed photo data when the site is built, with
 // only their size, crop and resized versions, never the JPEG's address or R2 key
-// (docs/unedited-originals.md).
+// (plugins/raw-vs-edited/docs/README.md).
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { Plugin } from "vite";

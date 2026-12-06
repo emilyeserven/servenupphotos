@@ -14,7 +14,7 @@ The Photo page for a saved photo has a **Re-edit** card: **Marked for re-editing
 
 ### The Re-Edit page
 
-**Re-Edit** under **Images** in the sidebar (`/re-edit`) lists every marked photo in one place: the photos from the Gallery and Photos in Flight with their [local edits](combined-data-store.md#local-edits), so marks waiting for Commit (such as [Quality Check](quality-check.md)'s flags) show at once. Unselected photos and photos without an image are left out, as Quality Check leaves them out. Each row has the photo's Small version, its title and file name, the reason (or "No reason given"), whether it's in the portfolio or in the pull request, the day it was marked, and **Open the photo**, which opens its Image section on the Photo page to [replace the image](#replace-image). The most recently marked come first. The page is `components/re-edit-list.tsx`; the list's order is `markedPhotos` in `utils/re-edit.ts`.
+**Re-Edit** under **Images** in the sidebar (`/re-edit`) lists every marked photo in one place: the photos from the Gallery and Photos in Flight with their [local edits](combined-data-store.md#local-edits), so marks waiting for Commit (such as [Quality Check](../plugins/quality-check/docs/README.md)'s flags) show at once. Unselected photos and photos without an image are left out, as Quality Check leaves them out. Each row has the photo's Small version, its title and file name, the reason (or "No reason given"), whether it's in the portfolio or in the pull request, the day it was marked, and **Open the photo**, which opens its Image section on the Photo page to [replace the image](#replace-image). The most recently marked come first. The page is `components/re-edit-list.tsx`; the list's order is `markedPhotos` in `utils/re-edit.ts`.
 
 ## Replace image
 
@@ -24,7 +24,7 @@ The Photo page for a saved photo (**Edit** in Photos in Flight or the Gallery, `
 
 Everything but its image: its `id`, so [links to it](data-model.md#photo-ids) keep working, its `file`, title, comment, place name, places, custom city and country, albums, tags, spotlight zones, publish fields and social posts. Its `width` and `height` come from the new JPEG, its `images` point at the new upload, and its `reEdit` mark is taken off.
 
-The camera, lens, settings, date, GPS position, country and city stay as saved, since an edited export often has little or no EXIF. **Use the new image's EXIF too** takes them, and `exifOriginals`, from the new JPEG instead, with the [camera overrides](camera-overrides.md) applied as for a new photo and the photo's [custom lens](custom-lenses.md) and manual aperture made over them again. The card warns when the new JPEG's EXIF has no camera or date, since taking it would clear them.
+The camera, lens, settings, date, GPS position, country and city stay as saved, since an edited export often has little or no EXIF. **Use the new image's EXIF too** takes them, and `exifOriginals`, from the new JPEG instead, with the [camera overrides](../plugins/camera-overrides/docs/README.md) applied as for a new photo and the photo's [custom lens](custom-lenses.md) and manual aperture made over them again. The card warns when the new JPEG's EXIF has no camera or date, since taking it would clear them.
 
 ### The Square Thumbnail
 

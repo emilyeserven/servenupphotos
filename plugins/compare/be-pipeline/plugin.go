@@ -2,7 +2,7 @@
 // are weighed head-to-head to decide which one gets posted, Autogroup, which
 // has an LLM suggest groups, Unselected Photos, the photos that didn't win,
 // and near duplicates, which puts a new photo in a group with the photos it
-// looks nearly the same as (docs/compare-groups.md). Each compare group is
+// looks nearly the same as (plugins/compare/docs/README.md). Each compare group is
 // one photo data file, compare/<group ID>.json, naming its photos, winners
 // and the photos that lost in it by ID, which Commit combines into
 // COMPARE.json as a kind of this plugin's own, so the photo files never name

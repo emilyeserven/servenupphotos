@@ -1,6 +1,6 @@
 // Package tags registers the Tags plugin: the pipeline's Tags pages, Small Tags and the tag tools
 // (Bulk tagging, Tag library, Tag pruning and Tag descriptions), the portfolio's Tags page
-// (docs/tags-plugin.md), and the tag files, tags/<id>.json, each listing its photos, which Commit
+// (plugins/tags/docs/README.md), and the tag files, tags/<id>.json, each listing its photos, which Commit
 // combines into ALLTAGS.json as a kind of this plugin's own. The tag routes are still the host's
 // until they move here.
 package tags

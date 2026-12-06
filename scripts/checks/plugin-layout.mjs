@@ -2,7 +2,8 @@
 // (.claude/skills/plugin-architecture/SKILL.md): each plugin's parts have the five allowed names,
 // a TypeScript part has a package.json named @servenup/<plugin>-<part> and only the allowed src/
 // folders, a Go part has a go.mod listed in go.work and no src/, and shared/ has only its allowed
-// folders. Import rules are fallow's job (.fallowrc.json). Exits 1 and lists each problem.
+// folders. Each plugin also has a docs/ folder whose README.md is its main doc, so a plugin documents
+// itself where it lives rather than in a shared list. Import rules are fallow's job (.fallowrc.json). Exits 1 and lists each problem.
 import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
@@ -32,6 +33,9 @@ const HOSTS = {
 
 /** A plugin's Go part, a Go module rather than a package.json. */
 const GO_PART = "be-pipeline";
+
+/** A plugin's own docs folder, beside its parts (docs/plugin-architecture.md#a-plugins-docs). */
+const DOCS = "docs";
 
 /** A plugin folder's name: kebab-case words. */
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -78,8 +82,13 @@ function goPartProblems(plugin, used) {
 /** Problems with one plugin folder. */
 async function pluginProblems(plugin, used) {
   if (!KEBAB.test(plugin)) return [`plugins/${plugin} isn't a kebab-case name`];
-  const parts = await folders(path.join(root, "plugins", plugin));
+  const entries = await folders(path.join(root, "plugins", plugin));
+  const parts = entries.filter((name) => name !== DOCS);
   if (parts.length === 0) return [`plugins/${plugin} has no parts`];
+  const readme = `plugins/${plugin}/${DOCS}/README.md`;
+  const docs = existsSync(path.join(root, readme))
+    ? []
+    : [`${readme} is missing: a plugin's main doc`];
   const found = await Promise.all(
     parts.map(async (part) => {
       if (part === GO_PART) return goPartProblems(plugin, used);
@@ -89,7 +98,7 @@ async function pluginProblems(plugin, used) {
       ];
     }),
   );
-  return found.flat();
+  return [...docs, ...found.flat()];
 }
 
 /** The module paths go.work uses, such as ./apps/be-pipeline. */

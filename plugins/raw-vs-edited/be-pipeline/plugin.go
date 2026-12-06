@@ -1,7 +1,7 @@
 // Package rawvsedited registers the Raw vs Edited plugin: a photo's unedited original, the JPEG
 // straight from the camera, uploaded and compared with the edit in the Photo page's Original
 // section, and the portfolio's Raw vs Edited page, which shows the ones marked to show
-// (docs/unedited-originals.md). Each photo's original is one photo data file,
+// (plugins/raw-vs-edited/docs/README.md). Each photo's original is one photo data file,
 // raw-vs-edited/<photo ID>.json, which Commit combines into RAWVSEDITED.json as a kind of this
 // plugin's own, so the photo files never name it. The files stay as they are while the plugin is
 // off.

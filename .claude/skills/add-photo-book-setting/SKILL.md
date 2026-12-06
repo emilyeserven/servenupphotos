@@ -5,7 +5,7 @@ description: Use when adding a setting or field to a photo book (the PhotoBook f
 
 # Add a photo book setting
 
-A photo book is one file, `books/<id>.json`, saved as a change waiting for Commit on every edit (`docs/photo-book/the-file.md`). A new setting touches these files in this order; "Let a photo book's captions leave a prefix off chosen lenses' names" (#774) is a complete example to copy.
+A photo book is one file, `books/<id>.json`, saved as a change waiting for Commit on every edit (`plugins/books/docs/the-file.md`). A new setting touches these files in this order; "Let a photo book's captions leave a prefix off chosen lenses' names" (#774) is a complete example to copy.
 
 ## 1. Backend check
 
@@ -27,5 +27,5 @@ A photo book is one file, `books/<id>.json`, saved as a change waiting for Commi
 
 ## 4. Doc and checks
 
-- Describe it in the file of `docs/photo-book/` for the tab it's on, and in `docs/photo-book/the-file.md` when it's saved in the file.
+- Describe it in the file of `plugins/books/docs/` for the tab it's on, and in `plugins/books/docs/the-file.md` when it's saved in the file.
 - Take one screenshot with `pnpm shot pipeline /books/sample-book/<tab>`, then follow the `finish-feature-pr` skill.
