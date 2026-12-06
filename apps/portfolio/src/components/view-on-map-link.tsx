@@ -1,6 +1,7 @@
-import { Link, useMatchRoute } from "@tanstack/react-router";
+import { useMatchRoute } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import type { ReactNode } from "react";
+import { PluginLink } from "#components/plugin-link";
 import { isPageOn } from "#utils/plugin-pages";
 import { parseFilters } from "@servenup/shared/utils/photo-filters";
 import type { Photo } from "@servenup/shared/utils/photos";
@@ -47,9 +48,10 @@ export function viewOnMapLink(photo: Photo): ReactNode {
 }
 
 function ViewOnMapLink({ view }: { view: MapView }) {
-  const onMap = Boolean(useMatchRoute()({ to: "/map" }));
+  // The Maps plugin's page, by a plain path, since the plugin's folder may be deleted.
+  const onMap = Boolean(useMatchRoute()({ to: "/map" as never }));
   return (
-    <Link
+    <PluginLink
       to="/map"
       search={(prev: Record<string, unknown>) => ({
         ...(onMap ? parseFilters(prev) : {}),
@@ -59,6 +61,6 @@ function ViewOnMapLink({ view }: { view: MapView }) {
     >
       <MapPin className="size-3.5" aria-hidden />
       View on map
-    </Link>
+    </PluginLink>
   );
 }

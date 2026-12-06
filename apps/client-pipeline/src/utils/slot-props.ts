@@ -12,7 +12,9 @@ import type { GearKind } from "@servenup/shared/components/gear-info-slot";
 
 /**
  * What the host hands the components in each slot that passes them anything, by slot ID. A slot
- * missing here passes nothing. Add a slot here when its `<Slot>` gets a `props` prop.
+ * missing here passes nothing. Add a slot here when its `<Slot>` gets a `props` prop, and a slot a
+ * plugin marks even when it passes nothing (`{}`), since `pnpm plugins:gen` lists the IDs here in
+ * `SlotId` too, so a plugin filling it still typechecks when the marking plugin's folder is deleted.
  */
 export interface SlotProps {
   /** At the end of the sidebar's Pipeline section, for a plugin's page (a `NavItem`). */
@@ -150,6 +152,10 @@ export interface SlotProps {
     /** The photo's JSON as last saved. */
     saved: Record<string, unknown>;
   };
+  /** The Instagram plugin's tab list, for another plugin's `TabsTrigger`. */
+  "instagram.tab-list": object;
+  /** The Instagram plugin's tab panels, for another plugin's `TabsContent`. */
+  "instagram.tab-panels": object;
   /** One photo on the Planned Posts page, under Mark as Scheduled. */
   "instagram-planned.photo": {
     planned: PlannedPhoto;

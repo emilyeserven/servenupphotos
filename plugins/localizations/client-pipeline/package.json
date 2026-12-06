@@ -51,5 +51,8 @@
     "@types/react": "catalog:",
     "storybook": "catalog:",
     "typescript": "catalog:"
+  },
+  "movedPages": {
+    "/places/localizations": "/localizations"
   }
 }

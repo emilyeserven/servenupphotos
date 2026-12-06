@@ -30,7 +30,11 @@ export function fixedCrumbs(...titles: string[]): RouteCrumbs {
 }
 
 /** Each kind's page for one album, tag or genre. */
-const GROUP_PAGES = { albums: "/albums/$id", tags: "/tags/$id", genres: "/genres/$id" } as const;
+const GROUP_PAGES: Record<GroupKind, string> = {
+  albums: "/albums/$id",
+  tags: "/tags/$id",
+  genres: "/genres/$id",
+};
 
 /** The open album's, tag's or genre's name, after the albums, tags or genres it sits in; its ID until they're read. */
 export function useGroupCrumbs(kind: GroupKind, id: string): Crumb[] {
@@ -40,7 +44,8 @@ export function useGroupCrumbs(kind: GroupKind, id: string): Crumb[] {
   if (!group) return [{ title: id }];
   const parents = parentChain(group, byId).map((p) => ({
     title: groupLabel(p),
-    link: { to: GROUP_PAGES[kind], params: { id: p.id } } as LinkOptions,
+    // A plugin's page by a plain path: the album, tag or genre page is on, since this is one.
+    link: { to: GROUP_PAGES[kind], params: { id: p.id } } as unknown as LinkOptions,
   }));
   return [...parents, { title: groupLabel(group) }];
 }

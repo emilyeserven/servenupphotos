@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
 import { ArrowLeftIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { AboutCard } from "#components/group-detail/about-card";
@@ -8,6 +7,7 @@ import { GroupPhotosCard } from "#components/group-detail/photos-card";
 import type { GroupDetailProps } from "#components/group-detail/types";
 import { GitHubGate } from "#components/organize-page";
 import { Page } from "#components/page";
+import { PluginLink } from "#components/plugin-link";
 import { QueryResult } from "#components/query-result";
 import { Button } from "#components/ui/button";
 import { Card, CardContent } from "#components/ui/card";
@@ -36,10 +36,10 @@ export function GroupDetailPage({ kind, id, tabs, children = GroupColumns }: Gro
   return (
     <Page wide {...pageHeading(kind, id, group)}>
       <Button variant="outline" size="sm" className="self-start" asChild>
-        <Link to={LIST_ROUTES[kind]}>
+        <PluginLink to={LIST_ROUTES[kind]}>
           <ArrowLeftIcon />
           {capitalized(kind)}
-        </Link>
+        </PluginLink>
       </Button>
       {tabs}
       <GitHubGate>

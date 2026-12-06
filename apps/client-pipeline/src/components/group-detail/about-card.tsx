@@ -1,7 +1,7 @@
-import { Link } from "@tanstack/react-router";
 import { ErrorNote } from "#components/error-note";
 import type { GroupDetailProps } from "#components/group-detail/types";
 import { GroupStatus } from "#components/group-status";
+import { PluginLink } from "#components/plugin-link";
 import { Card, CardContent, CardHeader, CardTitle } from "#components/ui/card";
 import {
   GROUP_KINDS,
@@ -94,12 +94,13 @@ const GROUP_LINKS = { albums: "/albums/$id", tags: "/tags/$id", genres: "/genres
 /** The album's, tag's or genre's name, linked to its page. */
 export function GroupLink({ kind, group }: { kind: GroupKind; group: Group }) {
   return (
-    <Link
+    <PluginLink
       to={GROUP_LINKS[kind]}
       params={{ id: group.id }}
       className="underline-offset-4 hover:underline"
+      fallback={groupLabel(group)}
     >
       {groupLabel(group)}
-    </Link>
+    </PluginLink>
   );
 }

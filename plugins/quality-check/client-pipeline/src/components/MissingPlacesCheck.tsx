@@ -1,10 +1,11 @@
-import { Link } from "@tanstack/react-router";
 import { MapPinIcon } from "lucide-react";
 import { useMemo, useState } from "react";
 import { type MissingPlace, type MissingPlaceReason, missingPlaces } from "#utils/missing-places";
 import { PhotoRow } from "@servenup/client-pipeline/src/components/photo-parts";
+import { PluginLink } from "@servenup/client-pipeline/src/components/plugin-link";
 import { SectionTitle } from "@servenup/client-pipeline/src/components/section-title";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import { usePluginPageOn } from "@servenup/client-pipeline/src/hooks/use-plugin-page-on";
 import { useNoPlaceFoundStore } from "@servenup/client-pipeline/src/stores/no-place-found";
 import type { AutogroupPhoto } from "@servenup/client-pipeline/src/utils/compare-autogroup";
 import { count } from "@servenup/shared/utils/words";
@@ -53,12 +54,13 @@ function foundText(missing: number, total: number): string {
 
 /** Opens Bulk Places, which picks photos with a GPS position and no place. */
 function BulkPlacesLink({ count: n }: { count: number }) {
+  if (!usePluginPageOn("/places/bulk-places")) return null;
   return (
     <Button variant="outline" className="self-start" asChild>
-      <Link to="/places/bulk-places">
+      <PluginLink to="/places/bulk-places">
         <MapPinIcon />
         Find places for {count(n, "photo")} in Bulk Places
-      </Link>
+      </PluginLink>
     </Button>
   );
 }

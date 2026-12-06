@@ -1,7 +1,7 @@
-import { Link } from "@tanstack/react-router";
 import { format, parseISO } from "date-fns";
 import { ChevronDown, Route } from "lucide-react";
 import { type DaysSketch, useDaysSketches } from "#components/TimelineRouteSketch";
+import { PluginLink } from "@servenup/portfolio/src/components/plugin-link";
 import type { TimelineMonthProps } from "@servenup/portfolio/src/utils/timeline-extension";
 import { SketchDrawing } from "@servenup/shared/components/sketch-drawing";
 import { Button } from "@servenup/shared/components/ui/button";
@@ -75,7 +75,7 @@ export function MonthMaps({ monthPhotos, id }: TimelineMonthProps) {
 function PlaceMap({ place: { days, sketch } }: { place: DaysSketch }) {
   const dates = daysText(days);
   return (
-    <Link
+    <PluginLink
       to="/map"
       search={{
         start: days[0],
@@ -89,6 +89,6 @@ function PlaceMap({ place: { days, sketch } }: { place: DaysSketch }) {
       <span className="px-0.5 text-xs text-muted-foreground tabular-nums group-hover:text-foreground">
         {dates}
       </span>
-    </Link>
+    </PluginLink>
   );
 }

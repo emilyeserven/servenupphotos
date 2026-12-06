@@ -11,6 +11,7 @@ import {
 } from "#queries/queue";
 import { canPublish, shownTime } from "#utils/queue";
 import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
+import { PluginLink } from "@servenup/client-pipeline/src/components/plugin-link";
 import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import { Spinner } from "@servenup/client-pipeline/src/components/ui/spinner";
@@ -55,9 +56,13 @@ function NothingQueued() {
   return (
     <EmptyNote className="rounded-md border border-dashed p-6 text-center">
       Nothing is queued. Queue photos from{" "}
-      <Link to="/instagram/planned" className="text-foreground underline underline-offset-4">
+      <PluginLink
+        to="/instagram/planned"
+        className="text-foreground underline underline-offset-4"
+        fallback="Planned Posts"
+      >
         Planned Posts
-      </Link>
+      </PluginLink>
       , and the backend posts each one at its time.
     </EmptyNote>
   );

@@ -170,7 +170,20 @@ export async function slotUses(src = CLIENT_SRC) {
 
 /** Every slot ID in a host's .tsx files, once each, sorted. */
 async function slotIds(src) {
-  return [...new Set((await slotUses(src)).map(([, id]) => id))].toSorted();
+  const marked = (await slotUses(src)).map(([, id]) => id);
+  return [...new Set([...marked, ...(await listedSlots(src))])].toSorted();
+}
+
+/**
+ * The slot IDs a host's `utils/slot-props.ts` lists. A slot a plugin marks is listed there, so
+ * another plugin that fills it, such as Face Pixelation filling Raw vs Edited's, still typechecks
+ * when the marking plugin's folder is deleted.
+ */
+async function listedSlots(src) {
+  const file = path.join(root, src, "utils/slot-props.ts");
+  if (!existsSync(file)) return [];
+  const text = await readFile(file, "utf8");
+  return [...text.matchAll(/^ {2}"([\w-]+\.[\w-]+)": /gm)].map((m) => m[1]);
 }
 
 /** The text of plugins_gen.go for these plugin modules. */
@@ -240,10 +253,23 @@ function clientSource(plugins, moved) {
 }
 
 /**
+ * The first part of the path of each of the portfolio's own pages (`""` for the homepage, `photos`
+ * for `/photos/$id`), from its `src/routes/`, sorted.
+ */
+async function hostPages() {
+  const names = await readdir(path.join(root, PORTFOLIO_SRC, "routes"));
+  const firsts = names
+    .filter((name) => !name.startsWith("__") && !name.startsWith("-"))
+    .map((name) => name.split(".")[0])
+    .map((first) => (first === "index" ? "" : first));
+  return [...new Set(firsts)].toSorted();
+}
+
+/**
  * The text of the portfolio's plugins.gen.ts for these [plugin ID, package name] pairs, importing
  * only the plugins that aren't in off.
  */
-function portfolioSource(plugins, off, claimed) {
+function portfolioSource(plugins, off, claimed, host) {
   const on = plugins.filter(([id]) => !off.has(id));
   const imports = on.map(([, name], i) => `import plugin${i} from "${name}";\n`);
   const pages = pagePlugins(plugins, "portfolio").map((id) => `"${id}"`);
@@ -256,7 +282,9 @@ function portfolioSource(plugins, off, claimed) {
     "/** The plugins with portfolio pages, each under `/<plugin ID>`, which `__root.tsx` turns away while it's off. */\n",
     `export const pluginPages: readonly string[] = [${pages.join(", ")}];\n\n`,
     "/** The other site paths a plugin's pages are at, as [path, plugin ID], such as Trips' `/albums/trips`. */\n",
-    `export const claimedPaths: readonly (readonly [string, string])[] = [${claimed.map(([p, id]) => `["${p}", "${id}"]`).join(", ")}];\n`,
+    `export const claimedPaths: readonly (readonly [string, string])[] = [${claimed.map(([p, id]) => `["${p}", "${id}"]`).join(", ")}];\n\n`,
+    "/** The first part of the path of each of the portfolio's own pages; any other page is a plugin's. */\n",
+    `export const hostPages: readonly string[] = [${host.map((first) => `"${first}"`).join(", ")}];\n`,
   ].join("");
 }
 
@@ -301,7 +329,12 @@ export async function generatedFiles() {
     [SLOTS_FILE, slotsSource(await slotIds(CLIENT_SRC))],
     [
       PORTFOLIO_PLUGINS_FILE,
-      portfolioSource(portfolio, await switchedOff(), await claimedPaths(portfolio)),
+      portfolioSource(
+        portfolio,
+        await switchedOff(),
+        await claimedPaths(portfolio),
+        await hostPages(),
+      ),
     ],
     [PORTFOLIO_PACKAGE_FILE, await packageSource(PORTFOLIO_PACKAGE_FILE, "portfolio", portfolio)],
     [PORTFOLIO_SLOTS_FILE, slotsSource(await slotIds(PORTFOLIO_SRC), "portfolio")],

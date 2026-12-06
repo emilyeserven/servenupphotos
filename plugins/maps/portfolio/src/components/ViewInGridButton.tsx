@@ -1,6 +1,6 @@
-import { Link } from "@tanstack/react-router";
 import { Grid3x3 } from "lucide-react";
 import { gridOn } from "@servenup/portfolio/src/components/grid-link";
+import { PluginLink } from "@servenup/portfolio/src/components/plugin-link";
 import { rememberedViewOptions } from "@servenup/portfolio/src/utils/view-options";
 import type { PhotoFilters } from "@servenup/shared/utils/photo-filters";
 import { cn } from "@servenup/shared/utils/utils";
@@ -13,7 +13,7 @@ import { cn } from "@servenup/shared/utils/utils";
 export function ViewInGridButton({ filters }: { filters: PhotoFilters | null }) {
   if (!gridOn) return null;
   return (
-    <Link
+    <PluginLink
       to="/grid"
       search={() => ({ ...rememberedViewOptions("/grid"), ...filters })}
       disabled={!filters}
@@ -26,6 +26,6 @@ export function ViewInGridButton({ filters }: { filters: PhotoFilters | null }) 
       <Grid3x3 className="size-4 text-muted-foreground" aria-hidden />
       {/* Just the icon on phones, so the map's controls fit on one row. */}
       <span className="max-md:sr-only">View in grid</span>
-    </Link>
+    </PluginLink>
   );
 }

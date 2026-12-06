@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
+import { PluginLink } from "#components/plugin-link";
 import { mapViewOf } from "#components/view-on-map-link";
 import type { Photo } from "@servenup/shared/utils/photos";
 import { cn } from "@servenup/shared/utils/utils";
@@ -28,7 +28,7 @@ export function BackdropCaption({ photo, seen }: { photo: Photo; seen: boolean }
       className="absolute bottom-4 left-4 flex max-w-[calc(100%-2rem)] items-center gap-2 text-white"
     >
       {view && (
-        <Link
+        <PluginLink
           to="/map"
           search={view}
           aria-label={`Show ${photo.title} on the map`}
@@ -40,7 +40,7 @@ export function BackdropCaption({ photo, seen }: { photo: Photo; seen: boolean }
           )}
         >
           <MapPin className="size-4" aria-hidden />
-        </Link>
+        </PluginLink>
       )}
       <p className={cn(FROSTED, fade, "truncate rounded-md px-2.5 py-1.5 text-xs")}>
         {photo.title}

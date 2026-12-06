@@ -1,0 +1,43 @@
+name: Plugin removal
+
+# Deletes each plugin's folder in turn and checks the rest still builds, typechecks and vets
+# (scripts/without-plugins.mjs, docs/plugin-removal.md). It takes about half an hour, so it runs
+# after a merge to main and on demand rather than on every pull request.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      plugins:
+        description: Plugin IDs to try, separated by spaces (every plugin when empty)
+        required: false
+        default: ""
+
+concurrency:
+  group: plugin-removal
+  cancel-in-progress: true
+
+jobs:
+  without-plugins:
+    name: Each plugin deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: apps/be-pipeline/go.mod
+          cache-dependency-path: apps/be-pipeline/go.mod
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: without each plugin
+        env:
+          PLUGINS: ${{ inputs.plugins }}
+        # Split into one argument per plugin ID; none tries every plugin.
+        run: |
+          read -ra ids <<< "$PLUGINS"
+          pnpm check:without-plugins "${ids[@]}"

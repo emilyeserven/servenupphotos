@@ -1,14 +1,16 @@
 import { notFound } from "@tanstack/react-router";
 import { pluginOfPage } from "#utils/plugin-of-page";
-import { claimedPaths, pluginPages, portfolioPlugins } from "#utils/plugins.gen";
+import { claimedPaths, hostPages, pluginPages, portfolioPlugins } from "#utils/plugins.gen";
 
 /**
  * Whether the page is in this build: one of the portfolio's own, or a page of a plugin switched on
- * in the pipeline. A link to a plugin's page, such as the Map's, checks it before showing.
+ * in the pipeline. A page of a plugin whose folder was deleted is neither. A link to a plugin's
+ * page, such as the Map's, checks it before showing (`PluginLink` does).
  */
 export function isPageOn(pathname: string): boolean {
   const id = pluginOfPage(pathname, pluginPages, claimedPaths);
-  return !id || portfolioPlugins.some((p) => p.id === id);
+  if (id) return portfolioPlugins.some((p) => p.id === id);
+  return hostPages.includes(pathname.split("/")[1] ?? "");
 }
 
 /**

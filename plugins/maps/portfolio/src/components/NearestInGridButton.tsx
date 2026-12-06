@@ -1,7 +1,7 @@
-import { Link } from "@tanstack/react-router";
 import { Crosshair } from "lucide-react";
 import type { LngLatBounds } from "maplibre-gl";
 import { gridOn } from "@servenup/portfolio/src/components/grid-link";
+import { PluginLink } from "@servenup/portfolio/src/components/plugin-link";
 import { pointText } from "@servenup/portfolio/src/utils/distance-sort";
 import { rememberedViewOptions } from "@servenup/portfolio/src/utils/view-options";
 import type { PhotoFilters } from "@servenup/shared/utils/photo-filters";
@@ -24,7 +24,7 @@ export function NearestInGridButton({
   const near = center && pointText({ latitude: center.lat, longitude: center.lng });
   if (!gridOn) return null;
   return (
-    <Link
+    <PluginLink
       to="/grid"
       search={() => ({
         ...rememberedViewOptions("/grid"),
@@ -43,6 +43,6 @@ export function NearestInGridButton({
       <Crosshair className="size-4 text-muted-foreground" aria-hidden />
       {/* Just the icon on phones, so the map's controls fit on one row. */}
       <span className="max-md:sr-only">Nearest here</span>
-    </Link>
+    </PluginLink>
   );
 }
