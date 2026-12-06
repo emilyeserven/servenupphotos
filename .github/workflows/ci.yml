@@ -79,8 +79,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # cacheonly runs the build without copying the finished image into Docker, which took about 35 seconds
+      # and nothing here uses (https://docs.docker.com/build/exporters/#cache-only-export).
       - name: docker build
-        run: docker build --file apps/bff-pipeline/Dockerfile --target build .
+        run: docker buildx build --file apps/bff-pipeline/Dockerfile --target build --output type=cacheonly .
 
   # Builds the backend's whole Docker image the way Coolify does on the Raspberry Pi: from the
   # repository root, so the build sees go.work and every plugin's Go part, and through the runtime
@@ -93,8 +95,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # cacheonly runs the build without copying the finished image into Docker, which took about 35 seconds
+      # and nothing here uses (https://docs.docker.com/build/exporters/#cache-only-export). The GitHub Actions
+      # layer cache isn't used: restoring the Chromium and fonts layer from it took longer than installing them.
       - name: docker build
-        run: docker build --file apps/be-pipeline/Dockerfile .
+        run: docker buildx build --file apps/be-pipeline/Dockerfile --output type=cacheonly .
 
   go:
     name: Go (be-pipeline)
