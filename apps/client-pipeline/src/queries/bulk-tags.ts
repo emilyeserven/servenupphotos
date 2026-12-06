@@ -91,21 +91,21 @@ interface BulkTagPickOptions {
 /** How many photo files there are and how many have no tags, with no photos picked. */
 export const untaggedPhotosQuery = queryOptions({
   queryKey: ["data", "bulk-tags", "untagged"],
-  queryFn: () => post<BulkTagPick>("/api/data/bulk-tags/untagged", {}),
+  queryFn: () => post<BulkTagPick>("/api/tags/bulk/untagged", {}),
   retry: false,
 });
 
 /** Picks up to `count` photos (1 to 50, or all of them with `all`) to tag together, leaving out the ones already shown. */
 export const pickBulkTagPhotosMutation = mutationOptions({
   mutationKey: ["data", "bulk-tags", "pick"],
-  mutationFn: (body: BulkTagPickOptions) => post<BulkTagPick>("/api/data/bulk-tags/pick", body),
+  mutationFn: (body: BulkTagPickOptions) => post<BulkTagPick>("/api/tags/bulk/pick", body),
 });
 
 /** Reads the LLM's pasted answer for the picked photos and says what it would add, saving nothing. */
 export const previewBulkTagsMutation = mutationOptions({
   mutationKey: ["data", "bulk-tags", "preview"],
   mutationFn: (body: { paths: string[]; answer: string }) =>
-    post<BulkTagsPreview>("/api/data/bulk-tags/preview", body),
+    post<BulkTagsPreview>("/api/tags/bulk/preview", body),
 });
 
 /** The tag and photo files a Bulk Tagging or Tag pruning save changed, as changes over the combined lists. */
@@ -117,5 +117,5 @@ export function bulkTagChanges(result: PendingSave) {
 export const applyBulkTagsMutation = mutationOptions({
   mutationKey: ["data", "bulk-tags", "apply"],
   meta: { saves: true, changes: (result) => bulkTagChanges(result as BulkTagsResult) },
-  mutationFn: (bulk: BulkTags) => post<BulkTagsResult>("/api/data/bulk-tags", bulk),
+  mutationFn: (bulk: BulkTags) => post<BulkTagsResult>("/api/tags/bulk", bulk),
 });

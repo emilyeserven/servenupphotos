@@ -2,22 +2,19 @@ package github
 
 import (
 	"cmp"
-	"context"
 	"encoding/json"
-	"net/http"
 	"path"
 	"slices"
 	"strings"
 
-	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
-// maxBulkTagPhotos is the most photos Bulk Tagging picks, and tags, at a time.
+// maxBulkTagPhotos is the most photos a pick for an LLM prompt (Bulk
+// tagging's, Album Suggestions', …) takes at a time.
 const maxBulkTagPhotos = 50
 
-// defaultBulkTagPhotos is how many photos Bulk Tagging picks when the pick
-// doesn't say.
+// defaultBulkTagPhotos is how many photos a pick takes when it doesn't say.
 const defaultBulkTagPhotos = 5
 
 // bulkTagCount is count kept between 1 and maxBulkTagPhotos, or
@@ -29,32 +26,12 @@ func bulkTagCount(count int) int {
 	return min(count, maxBulkTagPhotos)
 }
 
-// BulkTagPhoto is one photo Bulk Tagging picked: its file, its JSON for the
-// prompt to read what's known of it, and why it goes with the first one.
-type BulkTagPhoto struct {
-	Path    string `json:"path"`
-	FileURL string `json:"fileUrl,omitempty"`
-	// Name is the file's name without ".json", which the prompt and the
-	// pasted answer call the photo by.
-	Name string          `json:"name"`
-	Data json.RawMessage `json:"data"`
-	// Related says what it shares with the first photo, such as
-	// "same city: Kyoto"; empty for the first photo itself.
-	Related []string `json:"related"`
-}
+// BulkTagPhoto is one photo a pick picked for an LLM prompt, as
+// plugin.PhotoGroups' Pick answers it: its file, its JSON for the prompt and
+// why it goes with the first one.
+type BulkTagPhoto = plugin.PickedPhoto
 
-// BulkTagPick is the photos Bulk Tagging picked to tag together.
-type BulkTagPick struct {
-	// Branch and PullRequest are as in BaseURLPreview.
-	Branch      string              `json:"branch"`
-	PullRequest *BaseURLPullRequest `json:"pullRequest"`
-	PhotoFiles  int                 `json:"photoFiles"`
-	// Untagged is how many photo files have no tags.
-	Untagged int            `json:"untagged"`
-	Photos   []BulkTagPhoto `json:"photos"`
-}
-
-// bulkPhoto is what Bulk Tagging compares of a photo file.
+// bulkPhoto is what a pick compares of a photo file.
 type bulkPhoto struct {
 	file    photoFile
 	name    string
@@ -68,7 +45,7 @@ type bulkPhoto struct {
 	date string
 }
 
-// readBulkPhoto reads what Bulk Tagging compares from f, a readable photo file.
+// readBulkPhoto reads what a pick compares from f, a readable photo file.
 func readBulkPhoto(f photoFile) bulkPhoto {
 	var data struct {
 		Albums                       []string
@@ -95,7 +72,7 @@ func readBulkPhoto(f photoFile) bulkPhoto {
 // firstText is the first of values that has text, trimmed, or "".
 var firstText = plugin.FirstText
 
-// relation is how alike two photos are, and in what, as Bulk Tagging ranks them.
+// relation is how alike two photos are, and in what, as a pick ranks them.
 type relation struct {
 	score   int
 	reasons []string
@@ -153,72 +130,9 @@ func shared(a, b []string) []string {
 	return out
 }
 
-// BulkTagPickOptions is what a Bulk Tagging pick asks for.
-type BulkTagPickOptions struct {
-	// Skip is the photos already shown, to leave out.
-	Skip []string `json:"skip"`
-	// Count is how many photos to pick, 1 to 50; 0 picks 5. All overrides it.
-	Count int `json:"count"`
-	// All picks every photo without tags (after Skip), with no limit: all of
-	// them with Any, or else the first one and every photo that shares
-	// something with it.
-	All bool `json:"all"`
-	// Any picks the first untagged photos by path, whether or not they go
-	// together, instead of one photo and the ones most like it.
-	Any bool `json:"any"`
-}
-
-// CountUntaggedPhotos says how many photo files there are and how many have
-// no tags, as the next Commit will have them, without picking any. It only
-// reads.
-func (c *Client) CountUntaggedPhotos(ctx context.Context, gh settings.GitHub) (BulkTagPick, error) {
-	scan, perr := c.scanPhotos(ctx, gh)
-	if perr != nil {
-		return BulkTagPick{}, perr
-	}
-	pick, _ := untaggedPhotos(scan, nil)
-	return pick, nil
-}
-
-// PickBulkTagPhotos picks up to opts.Count photos (1 to 50, 5 when unset, no
-// limit with opts.All) to tag together, from the photo files as the next Commit will have them,
-// leaving out opts.Skip's paths.
-// Only photos without tags are picked: the first by path, then the ones most
-// like it (sharing its places, city or country, genres and date), or with
-// opts.Any the first ones by path. It only reads.
-func (c *Client) PickBulkTagPhotos(ctx context.Context, gh settings.GitHub, opts BulkTagPickOptions) (BulkTagPick, error) {
-	scan, perr := c.scanPhotos(ctx, gh)
-	if perr != nil {
-		return BulkTagPick{}, perr
-	}
-	pick, photos := untaggedPhotos(scan, opts.Skip)
-	if len(photos) == 0 {
-		return BulkTagPick{}, publishErr(http.StatusNotFound, "There are no more photos without tags to pick from. Start over to pick from every one again.")
-	}
-	count := bulkTagCount(opts.Count)
-	if opts.All {
-		count = len(photos)
-	}
-	if opts.Any {
-		pick.Photos = pickFirst(photos, count)
-	} else {
-		pick.Photos = pickRelated(photos, count, relate)
-	}
-	return pick, nil
-}
-
-// untaggedPhotos is scan's branch, pull request and counts as a pick with no
-// photos yet, and its readable photo files without tags, leaving out skip's
-// paths.
-func untaggedPhotos(scan baseURLScan, skip []string) (BulkTagPick, []bulkPhoto) {
-	pick := BulkTagPick{Branch: scan.branch, PhotoFiles: len(scan.files), Photos: []BulkTagPhoto{}}
-	if scan.pr != nil {
-		pick.PullRequest = &BaseURLPullRequest{Number: scan.pr.Number, URL: scan.pr.HTMLURL}
-	}
-	photos, untagged := photosWhere(scan, skip, func(p bulkPhoto) bool { return len(p.tags) == 0 })
-	pick.Untagged = untagged
-	return pick, photos
-}
+// BulkTagPickOptions is what a pick of photos for an LLM prompt asks for
+// (plugin.PickOptions), such as Bulk Places' or Alt Text's.
+type BulkTagPickOptions = plugin.PickOptions
 
 // photosWhere is scan's readable photo files that want keeps, leaving out
 // skip's paths, and how many want keeps in all.
@@ -287,7 +201,7 @@ func pickRelated(photos []bulkPhoto, count int, rate func(seed, other bulkPhoto)
 	return out
 }
 
-// bulkTagPhoto is p as Bulk Tagging answers it.
+// bulkTagPhoto is p as a pick answers it.
 func bulkTagPhoto(p bulkPhoto, related []string) BulkTagPhoto {
 	if related == nil {
 		related = []string{}

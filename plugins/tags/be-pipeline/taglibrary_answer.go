@@ -1,4 +1,4 @@
-package github
+package tags
 
 import (
 	"context"
@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
 // tagLibraryAnswer is the JSON the Tag library prompt asks the LLM for: Tag
@@ -43,13 +43,13 @@ func (a tagLibraryAnswer) size() int {
 
 // parseTagLibraryAnswer reads the JSON object in text, the LLM's answer,
 // which may be inside a code block or have words around it.
-func parseTagLibraryAnswer(text string) (tagLibraryAnswer, *PublishError) {
+func parseTagLibraryAnswer(text string) (tagLibraryAnswer, error) {
 	var answer tagLibraryAnswer
-	if perr := parseLLMAnswer(text, &answer); perr != nil {
-		return answer, perr
+	if err := plugin.ParseLLMAnswer(text, &answer); err != nil {
+		return answer, failf(http.StatusBadRequest, "%s", err.Error())
 	}
 	if answer.size() == 0 {
-		return answer, publishErr(http.StatusBadRequest, "The answer doesn't suggest any changes, so the tags are fine as they are.")
+		return answer, failf(http.StatusBadRequest, "The answer doesn't suggest any changes, so the tags are fine as they are.")
 	}
 	return answer, nil
 }
@@ -141,11 +141,11 @@ type libraryLookup struct {
 	photos map[string]string
 }
 
-// newLibraryLookup is a libraryLookup for l's tags and scan's photos.
-func newLibraryLookup(l *tagLibrarian, scan baseURLScan) libraryLookup {
+// newLibraryLookup is a libraryLookup for l's tags and photos.
+func newLibraryLookup(l *tagLibrarian) libraryLookup {
 	out := libraryLookup{tags: newTagLookup(l.tags), photos: map[string]string{}}
-	for p, name := range photoNames(scan) {
-		out.photos[matchName(name)] = p
+	for p, name := range l.names {
+		out.photos[plugin.MatchName(name)] = p
 	}
 	return out
 }
@@ -154,8 +154,8 @@ func newLibraryLookup(l *tagLibrarian, scan baseURLScan) libraryLookup {
 // or else the ID made from name. It's added to the lookup, so the rest of
 // the answer finds it.
 func (lk libraryLookup) newID(name string) string {
-	clean := cleanTagName(name)
-	if id := tagID(clean); id != "" {
+	clean := plugin.CleanGroupName(name)
+	if id := plugin.GroupID(clean); id != "" {
 		lk.tags[strings.ToLower(clean)], lk.tags[id] = id, id
 		return id
 	}
@@ -166,7 +166,7 @@ func (lk libraryLookup) newID(name string) string {
 // it's no photo, so the review says so.
 func (lk libraryLookup) photo(name string) string {
 	clean := strings.TrimSpace(name)
-	if p, ok := lk.photos[matchName(clean)]; ok {
+	if p, ok := lk.photos[plugin.MatchName(clean)]; ok {
 		return p
 	}
 	return clean
@@ -187,7 +187,7 @@ func (lk libraryLookup) request(answer tagLibraryAnswer) (TagLibrary, map[string
 	var req TagLibrary
 	reasons := map[string][]string{}
 	for _, t := range answer.NewTags {
-		req.NewTags = append(req.NewTags, NewGroup{ID: lk.newID(t.Tag), Description: strings.TrimSpace(t.Description), Parent: lk.tags.parent(t.Parent)})
+		req.NewTags = append(req.NewTags, NewTag{ID: lk.newID(t.Tag), Description: strings.TrimSpace(t.Description), Parent: lk.tags.parent(t.Parent)})
 		reasons[libraryNew] = append(reasons[libraryNew], strings.TrimSpace(t.Reason))
 	}
 	for _, r := range answer.Rename {
@@ -220,37 +220,41 @@ func (lk libraryLookup) notes(answer pruneTagAnswer) []PhotoNote {
 }
 
 // noteListed is n as the review lists it.
-func noteListed(n PhotoNote, names map[string]string) TagLibraryNote {
-	return TagLibraryNote{Photo: names[n.Path], Path: n.Path, Note: strings.TrimSpace(n.Note)}
+func (l *tagLibrarian) noteListed(n PhotoNote) TagLibraryNote {
+	return TagLibraryNote{Photo: l.names[n.Path], Path: n.Path, Note: strings.TrimSpace(n.Note)}
 }
 
-// PreviewTagLibrary reads answer, the LLM's JSON with changes to the whole
+// previewTagLibrary reads answer, the LLM's JSON with changes to the whole
 // tag library and each photo's tags, and says what each change would do,
 // and which can't be made and why. It only reads.
-func (c *Client) PreviewTagLibrary(ctx context.Context, gh settings.GitHub, answer string) (TagLibraryPreview, error) {
-	parsed, perr := parseTagLibraryAnswer(answer)
-	if perr != nil {
-		return TagLibraryPreview{}, perr
+func (s *server) previewTagLibrary(ctx context.Context, answer string) (TagLibraryPreview, error) {
+	parsed, err := parseTagLibraryAnswer(answer)
+	if err != nil {
+		return TagLibraryPreview{}, err
 	}
-	scan, perr := c.scanPhotos(ctx, gh)
-	if perr != nil {
-		return TagLibraryPreview{}, perr
+	l, err := s.librarian(ctx)
+	if err != nil {
+		return TagLibraryPreview{}, err
 	}
-	l := newTagLibrarian(scan)
-	req, reasons := newLibraryLookup(l, scan).request(parsed)
+	return l.previewLibrary(parsed), nil
+}
+
+// previewLibrary is what parsed, a Tag library answer, would do to l's tags
+// and photos.
+func (l *tagLibrarian) previewLibrary(parsed tagLibraryAnswer) TagLibraryPreview {
+	req, reasons := newLibraryLookup(l).request(parsed)
 	preview := emptyLibraryPreview(len(l.tags), len(l.photos))
-	names := photoNames(scan)
-	counts := tagCounts(scan)
-	for _, s := range l.steps(req, names) {
+	counts := l.tagCounts()
+	for _, s := range l.steps(req) {
 		before := l.stepBefore(req, s)
 		if why := s.run(); why != "" {
 			preview.Skipped = append(preview.Skipped, PruneTagSkipped{Change: s.said, Reason: why})
 			continue
 		}
-		preview.add(l, req, s, at(reasons[s.kind], s.index), counts, names, before)
+		preview.add(l, req, s, at(reasons[s.kind], s.index), counts, before)
 	}
-	preview.FewPhotos = l.fewPhotos(names)
-	return preview, nil
+	preview.FewPhotos = l.fewPhotos()
+	return preview
 }
 
 // emptyLibraryPreview is a TagLibraryPreview of tags tags and photos photos
@@ -290,7 +294,7 @@ func (l *tagLibrarian) stepBefore(req TagLibrary, s pruneStep) string {
 
 // add lists s, a change that can be made, with the answer's reason for it.
 // before is what stepBefore said.
-func (pv *TagLibraryPreview) add(l *tagLibrarian, req TagLibrary, s pruneStep, reason string, counts map[string]int, names map[string]string, before string) {
+func (pv *TagLibraryPreview) add(l *tagLibrarian, req TagLibrary, s pruneStep, reason string, counts map[string]int, before string) {
 	switch s.kind {
 	case libraryNew:
 		t := l.tags[req.NewTags[s.index].ID]
@@ -302,9 +306,9 @@ func (pv *TagLibraryPreview) add(l *tagLibrarian, req TagLibrary, s pruneStep, r
 		d := req.Describe[s.index]
 		pv.Describe = append(pv.Describe, TagLibraryDescribe{Tag: d.Tag, From: before, Description: l.described[d.Tag]})
 	case libraryPhotos:
-		pv.Edits = append(pv.Edits, photoEdit(l, req.Photos[s.index], names, before, reason))
+		pv.Edits = append(pv.Edits, photoEdit(l, req.Photos[s.index], before, reason))
 	case libraryNotes:
-		pv.Notes = append(pv.Notes, noteListed(req.Notes[s.index], names))
+		pv.Notes = append(pv.Notes, l.noteListed(req.Notes[s.index]))
 	default:
 		pv.addPrune(l, req.PruneTags, s, reason, counts, before)
 	}
@@ -323,13 +327,13 @@ func (pv *TagLibraryPreview) addPrune(l *tagLibrarian, req PruneTags, s pruneSte
 // photoEdit is e as the review lists it: only the tags it really adds and
 // takes off, given before, the photo's tags before it as a comma-separated
 // list.
-func photoEdit(l *tagLibrarian, e TagLibraryPhoto, names map[string]string, before, reason string) TagLibraryPhotoEdit {
+func photoEdit(l *tagLibrarian, e TagLibraryPhoto, before, reason string) TagLibraryPhotoEdit {
 	had := strings.Split(before, ",")
 	if before == "" {
 		had = []string{}
 	}
 	now := l.tagsOf(e.Path)
-	out := TagLibraryPhotoEdit{Photo: names[e.Path], Path: e.Path, Reason: reason, Tags: had, Add: []string{}, Remove: []string{}}
+	out := TagLibraryPhotoEdit{Photo: l.names[e.Path], Path: e.Path, Reason: reason, Tags: had, Add: []string{}, Remove: []string{}}
 	for _, t := range now {
 		if !slices.Contains(had, t) {
 			out.Add = append(out.Add, t)
@@ -344,11 +348,11 @@ func photoEdit(l *tagLibrarian, e TagLibraryPhoto, names map[string]string, befo
 }
 
 // fewPhotos is every kept tag that has fewer than minTagPhotos photos after
-// the changes, sorted by ID, with the file names (from names) of its photos.
-func (l *tagLibrarian) fewPhotos(names map[string]string) []TagLibraryFewPhotos {
+// the changes, sorted by ID, with the file names of its photos.
+func (l *tagLibrarian) fewPhotos() []TagLibraryFewPhotos {
 	out := []TagLibraryFewPhotos{}
 	counts := l.photoCounts()
-	photos := l.photoNamesByTag(names)
+	photos := l.photoNamesByTag()
 	for _, id := range l.sortedIDs() {
 		if n, kept := counts[id]; kept && n < minTagPhotos {
 			out = append(out, TagLibraryFewPhotos{Tag: id, Photos: n, Parent: l.parentOf(id), PhotoNames: photos[id]})
@@ -357,17 +361,16 @@ func (l *tagLibrarian) fewPhotos(names map[string]string) []TagLibraryFewPhotos 
 	return out
 }
 
-// photoNamesByTag is the sorted file names (from names) of the photos that
-// have each tag after the changes, by ID, with an empty list for a tag none
-// have.
-func (l *tagLibrarian) photoNamesByTag(names map[string]string) map[string][]string {
+// photoNamesByTag is the sorted file names of the photos that have each tag
+// after the changes, by ID, with an empty list for a tag none have.
+func (l *tagLibrarian) photoNamesByTag() map[string][]string {
 	out := map[string][]string{}
 	for id := range l.tags {
 		out[id] = []string{}
 	}
 	for path := range l.photos {
 		for _, id := range l.tagsOf(path) {
-			out[id] = append(out[id], names[path])
+			out[id] = append(out[id], l.names[path])
 		}
 	}
 	for _, list := range out {

@@ -80,26 +80,26 @@ export function dataFixtures() {
     "POST /api/data/location-names": () => ({ ...pendingSave(), files: 9, fields: 9 }),
     "POST /api/data/image-names/preview": () => imageNamesPreview(),
     "POST /api/data/image-names": () => ({ ...pendingSave(), files: 6, fields: 66 }),
-    "POST /api/data/bulk-tags/untagged": () => ({ ...bulkTagPick(), photos: [] }),
-    "POST /api/data/bulk-tags/pick": ({ body }) => bulkTagPickFor(body),
-    "POST /api/data/bulk-tags/preview": () => bulkTagsPreview(),
-    "POST /api/data/bulk-tags": () => ({ ...pendingSave(), newTags: 2, photos: 5 }),
+    "POST /api/tags/bulk/untagged": () => ({ ...bulkTagPick(), photos: [] }),
+    "POST /api/tags/bulk/pick": ({ body }) => bulkTagPickFor(body),
+    "POST /api/tags/bulk/preview": () => bulkTagsPreview(),
+    "POST /api/tags/bulk": () => ({ ...pendingSave(), newTags: 2, photos: 5 }),
     "POST /api/data/bulk-places/pick": ({ body }) => {
       const { untagged, ...pick } = bulkTagPick(body?.count);
       return { ...pick, unplaced: untagged, noPlaceFound: body?.noPlaceFound?.length ?? 0 };
     },
     "POST /api/data/photos-by-name": ({ body }) => photosByName(body?.names ?? []),
     "POST /api/data/bulk-places": () => ({ ...pendingSave(), newPlaces: 1, photos: 4 }),
-    "POST /api/data/prune-tags/preview": () => pruneTagsPreview(),
-    "POST /api/data/prune-tags": () => ({
+    "POST /api/tags/prune/preview": () => pruneTagsPreview(),
+    "POST /api/tags/prune": () => ({
       ...pendingSave(),
       deleted: 2,
       reparented: 2,
       photos: 10,
     }),
-    "POST /api/data/tag-library/export": () => tagLibraryExport(),
-    "POST /api/data/tag-library/preview": () => tagLibraryPreview(),
-    "POST /api/data/tag-library": () => ({
+    "POST /api/tags/library/export": () => tagLibraryExport(),
+    "POST /api/tags/library/preview": () => tagLibraryPreview(),
+    "POST /api/tags/library": () => ({
       ...pendingSave(),
       made: 2,
       deleted: 2,

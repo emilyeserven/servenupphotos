@@ -8,58 +8,17 @@ import (
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 )
 
-// bulkTagAnswer is the body of a Bulk Tagging preview: the picked photos and
-// the LLM's answer pasted for them.
+// bulkTagAnswer is the body of an LLM answer's preview, such as Alt Text's:
+// the picked photos and the LLM's answer pasted for them.
 type bulkTagAnswer struct {
 	Paths  []string `json:"paths"`
 	Answer string   `json:"answer"`
 }
 
-// handleCountUntaggedPhotos says how many photo files have no tags yet, for
-// Bulk Tagging to show before anything is picked.
-func handleCountUntaggedPhotos(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return handleBulkTags(store, "untagged count", "Couldn't count the photos without tags.",
-		func(ctx context.Context, cfg settings.GitHub, _ struct{}) (any, error) {
-			return gh.CountUntaggedPhotos(ctx, cfg)
-		})
-}
-
-// handlePickBulkTagPhotos picks up to the asked number of photos for Bulk
-// Tagging, related ones or any, leaving out the photos already shown.
-func handlePickBulkTagPhotos(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return handleBulkTags(store, "photo pick", "Couldn't pick the photos.",
-		func(ctx context.Context, cfg settings.GitHub, req github.BulkTagPickOptions) (any, error) {
-			return gh.PickBulkTagPhotos(ctx, cfg, req)
-		})
-}
-
-// handlePreviewBulkTags reads the LLM's pasted answer for the picked photos
-// and says which tags each would get, without saving anything.
-func handlePreviewBulkTags(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return handleBulkTags(store, "bulk tags answer", "Couldn't read the answer.",
-		func(ctx context.Context, cfg settings.GitHub, req bulkTagAnswer) (any, error) {
-			return gh.PreviewBulkTags(ctx, cfg, req.Paths, req.Answer)
-		})
-}
-
-// handleApplyBulkTags makes the reviewed new tags and adds the tags to each
-// photo, as changes waiting for Commit.
-func handleApplyBulkTags(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return handleBulkTags(store, "bulk tags", "Couldn't save the tags.",
-		func(ctx context.Context, cfg settings.GitHub, req github.BulkTags) (any, error) {
-			return gh.ApplyBulkTags(ctx, cfg, req)
-		})
-}
-
-// handleBulkTags decodes a Bulk Tagging step's body, a T named kind, runs the
-// step and writes its result.
+// handleBulkTags decodes an LLM page's step's body (Bulk Places, Alt Text,
+// …), a T named kind, runs the step and writes its result.
 func handleBulkTags[T any](store *settings.Store, kind, failure string, run func(context.Context, settings.GitHub, T) (any, error)) http.HandlerFunc {
-	return handleBulkTagsUpTo(store, maxPhotoDataBytes, kind, failure, run)
-}
-
-// handleBulkTagsUpTo is handleBulkTags for a body of up to limit bytes.
-func handleBulkTagsUpTo[T any](store *settings.Store, limit int64, kind, failure string, run func(context.Context, settings.GitHub, T) (any, error)) http.HandlerFunc {
-	return withGitHubBodyUpTo(store, reapplyTimeout, kind, limit, failure,
+	return withGitHubBodyUpTo(store, reapplyTimeout, kind, maxPhotoDataBytes, failure,
 		func(ctx context.Context, _ *http.Request, cfg settings.GitHub, req T) (any, error) {
 			return run(ctx, cfg, req)
 		})
@@ -95,38 +54,6 @@ func handleApplyBulkPlaces(store *settings.Store, gh *github.Client) http.Handle
 	return handleBulkTags(store, "bulk places", "Couldn't save the places.",
 		func(ctx context.Context, cfg settings.GitHub, req github.BulkPlaces) (any, error) {
 			return gh.ApplyBulkPlaces(ctx, cfg, req)
-		})
-}
-
-// pruneTagAnswer is the body of a Tag pruning preview: the LLM's pasted
-// answer.
-type pruneTagAnswer struct {
-	Answer string `json:"answer"`
-}
-
-// handlePreviewPruneTags reads the LLM's pasted answer suggesting tags to
-// merge, remove and put under others, and says what each would do, without
-// saving anything.
-func handlePreviewPruneTags(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return handleBulkTags(store, "tag pruning answer", "Couldn't read the answer.",
-		func(ctx context.Context, cfg settings.GitHub, req pruneTagAnswer) (any, error) {
-			return gh.PreviewPruneTags(ctx, cfg, req.Answer)
-		})
-}
-
-// pruneTagsSave is the body of a Tag pruning save: the reviewed changes, and
-// the notes to add to photos.
-type pruneTagsSave struct {
-	github.PruneTags
-	Notes []github.PhotoNote `json:"notes"`
-}
-
-// handleApplyPruneTags merges, removes and reparents the reviewed tags, as
-// changes waiting for Commit.
-func handleApplyPruneTags(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return handleBulkTags(store, "tag pruning", "Couldn't change the tags.",
-		func(ctx context.Context, cfg settings.GitHub, req pruneTagsSave) (any, error) {
-			return gh.ApplyPruneTags(ctx, cfg, req.PruneTags, req.Notes)
 		})
 }
 

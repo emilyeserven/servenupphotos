@@ -23,7 +23,6 @@ var messageArgs = map[string]int{
 	"withGitHubBody":     3,
 	"withGitHubBodyUpTo": 4,
 	"handleBulkTags":     2,
-	"handleBulkTagsUpTo": 3,
 }
 
 // lowercaseStarts are words a message may start with in lowercase, because

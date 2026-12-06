@@ -103,6 +103,9 @@ type Services struct {
 	// Data saves the plugin's own data files (its DataKinds) as changes
 	// waiting for Commit.
 	Data Data
+	// PhotoGroups reads the photo files and saves the plugin's groups that
+	// list their photos, such as tags.
+	PhotoGroups PhotoGroups
 	// GitHub reads the GitHub repository from Settings, such as the commits
 	// on its base branch.
 	GitHub GitHub

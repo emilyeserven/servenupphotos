@@ -103,50 +103,6 @@ func handleSetAlbumLayout(store *settings.Store, gh *github.Client) http.Handler
 		})
 }
 
-// handleNormalizeTagNames names every tag in lowercase kebab-case, its ID, as
-// changes waiting for Commit.
-func handleNormalizeTagNames(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return withGitHub(store, publishTimeout, "Couldn't rename the tags.", func(ctx context.Context, _ *http.Request, cfg settings.GitHub) (any, error) {
-		return gh.NormalizeTagNames(ctx, cfg)
-	})
-}
-
-// tagDescriptionsBody is the body of a tag descriptions save: each
-// description by tag ID.
-type tagDescriptionsBody struct {
-	Descriptions map[string]string `json:"descriptions"`
-}
-
-// handleSetTagDescriptions saves the body's descriptions, by tag ID, as those
-// tags' descriptions, as changes waiting for Commit.
-func handleSetTagDescriptions(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return withGitHubBody(store, publishTimeout, "tag descriptions", "Couldn't save the tag descriptions.",
-		func(ctx context.Context, _ *http.Request, cfg settings.GitHub, req tagDescriptionsBody) (any, error) {
-			if len(req.Descriptions) == 0 {
-				return nil, badRequest("Give at least one tag a description to save.")
-			}
-			return gh.SetTagDescriptions(ctx, cfg, req.Descriptions)
-		})
-}
-
-// tagFavoritesBody is the body of a favorite tags save: whether each tag, by
-// ID, is a favorite.
-type tagFavoritesBody struct {
-	Favorites map[string]bool `json:"favorites"`
-}
-
-// handleSetTagFavorites saves whether each tag in the body's favorites, by
-// tag ID, is a favorite tag, as changes waiting for Commit.
-func handleSetTagFavorites(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return withGitHubBody(store, publishTimeout, "favorite tags", "Couldn't save the favorite tags.",
-		func(ctx context.Context, _ *http.Request, cfg settings.GitHub, req tagFavoritesBody) (any, error) {
-			if len(req.Favorites) == 0 {
-				return nil, badRequest("Pick at least one tag to mark or unmark as a favorite.")
-			}
-			return gh.SetTagFavorites(ctx, cfg, req.Favorites)
-		})
-}
-
 // spotlightAlbumBody is the body of a spotlight spot save: the album it
 // shows, or none, and its orientation.
 type spotlightAlbumBody struct {
