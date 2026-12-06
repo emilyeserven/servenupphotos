@@ -7,8 +7,6 @@
   { "folder": "localizations", "all": "LOCALIZATIONS.json" },
   { "folder": "lenses", "all": "LENSES.json" },
   { "folder": "captions", "all": "CAPTIONS.json" },
-  { "folder": "trips", "all": "TRIPS.json" },
-  { "folder": "trips-lines", "all": "TRIPSLINES.json" },
   { "folder": "plugins", "all": "PLUGINS.json" },
   { "folder": "bio", "all": "ALLBIO.json", "plugin": "bio" },
   { "folder": "books", "all": "BOOKS.json", "plugin": "books" },
@@ -32,5 +30,7 @@
   { "folder": "metadata-groups", "all": "METADATAGROUPS.json", "plugin": "metadata-groups" },
   { "folder": "photo-sets", "all": "PHOTOSETS.json", "plugin": "photo-sets" },
   { "folder": "raw-vs-edited", "all": "RAWVSEDITED.json", "plugin": "raw-vs-edited" },
-  { "folder": "related-photos", "all": "RELATEDPHOTOS.json", "plugin": "related-photos" }
+  { "folder": "related-photos", "all": "RELATEDPHOTOS.json", "plugin": "related-photos" },
+  { "folder": "trips", "all": "TRIPS.json", "plugin": "trips" },
+  { "folder": "trips-lines", "all": "TRIPSLINES.json", "plugin": "trips" }
 ]

@@ -17,7 +17,7 @@ const COMBINED_KINDS = [
   "lensoverrides",
   "lenses",
   "captions",
-  "timeline",
+  "trips",
   "likes",
   "triplines",
   "graph",
@@ -51,7 +51,7 @@ interface KindInfo {
   heading: string;
   /** One of the kind's files, as the sync button counts them: "3 albums". */
   pending: string;
-  /** Its folder in the data folder, when it isn't the kind's name, as `trips` and `trips-lines` and a plugin's `photo-sets`, `gear-photos`, `books`, `camera-overrides` and `metadata-groups` aren't. */
+  /** Its folder in the data folder, when it isn't the kind's name, as a plugin's `trips-lines`, `photo-sets`, `gear-photos`, `books`, `camera-overrides` and `metadata-groups` aren't. */
   folder?: string;
 }
 
@@ -83,7 +83,7 @@ export const KIND_INFO: Record<CombinedKind, KindInfo> = {
   },
   lenses: { file: "LENSES.json", heading: "Custom lenses", pending: "custom lens file" },
   captions: { file: "CAPTIONS.json", heading: "Caption templates", pending: "caption template" },
-  timeline: { file: "TRIPS.json", heading: "Trips", pending: "Trip", folder: "trips" },
+  trips: { file: "TRIPS.json", heading: "Trips", pending: "Trip" },
   likes: { file: "LIKES.json", heading: "User likes", pending: "user likes list" },
   triplines: {
     file: "TRIPSLINES.json",

@@ -169,14 +169,6 @@ func orEmpty(ids []int) []int {
 	return ids
 }
 
-// without is ids without id, and whether it was there.
-func without(ids []int, id int) ([]int, bool) {
-	if !slices.Contains(ids, id) {
-		return ids, false
-	}
-	return slices.DeleteFunc(slices.Clone(ids), func(other int) bool { return other == id }), true
-}
-
 // withoutPhoto takes a deleted photo out of the group file entry: out of its
 // photos, winners and unselected photos, and out of every unselected photo's
 // winners. A group left with no photos is removed. It reports whether the
@@ -187,8 +179,8 @@ func withoutPhoto(entry json.RawMessage, photo plugin.DeletedPhoto) (any, bool) 
 		return nil, false
 	}
 	var inPhotos, inWinners bool
-	g.Photos, inPhotos = without(g.Photos, photo.ID)
-	g.Winners, inWinners = without(g.Winners, photo.ID)
+	g.Photos, inPhotos = plugin.WithoutID(g.Photos, photo.ID)
+	g.Winners, inWinners = plugin.WithoutID(g.Winners, photo.ID)
 	changed := inPhotos || inWinners
 	var kept []Unselected
 	for _, u := range g.Unselected {
@@ -197,7 +189,7 @@ func withoutPhoto(entry json.RawMessage, photo plugin.DeletedPhoto) (any, bool) 
 			continue
 		}
 		var wasWinner bool
-		u.Winners, wasWinner = without(u.Winners, photo.ID)
+		u.Winners, wasWinner = plugin.WithoutID(u.Winners, photo.ID)
 		changed = changed || wasWinner
 		kept = append(kept, u)
 	}

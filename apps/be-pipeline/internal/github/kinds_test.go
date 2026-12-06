@@ -127,6 +127,32 @@ func init() {
 		},
 		OriginalImage: testOriginalOf,
 	}}})
+	plugin.Register(plugin.Plugin{
+		ID: "trips",
+		DataKinds: []plugin.DataKind{
+			{Key: "trips", Name: "Trip", Folder: "trips", AllFile: "TRIPS.json"},
+			{Key: "triplines", Name: "trip line", Folder: "trips-lines", AllFile: "TRIPSLINES.json", Baked: []string{"TRIPLINES.geo.json", "TRIPPAGES.json"}},
+		},
+		Commit: testTripsCommit,
+	})
+}
+
+// emptyTripLinesMap is the trip lines map the stand-in Trips plugin bakes.
+const emptyTripLinesMap = "{\n  \"type\": \"FeatureCollection\",\n  \"features\": []\n}\n"
+
+// testTripsCommit is the stand-in Trips plugin's Commit: it bakes an empty
+// trip lines map and no Trip pages, and counts the trip line files it's given.
+func testTripsCommit(view plugin.CommitView) (plugin.CommitResult, error) {
+	return plugin.CommitResult{
+		Baked: map[string]any{
+			"trips-lines/TRIPLINES.geo.json": struct {
+				Type     string `json:"type"`
+				Features []any  `json:"features"`
+			}{"FeatureCollection", []any{}},
+			"trips-lines/TRIPPAGES.json": []any{},
+		},
+		Counts: map[string]int{"tripLineFiles": len(view.Files("trips-lines"))},
+	}, nil
 }
 
 // testOriginalOf is the third test plugin's kind's original: a stand-in for the Raw vs Edited

@@ -3,6 +3,7 @@ package github
 import (
 	"context"
 	"encoding/json"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/jsonfmt"
 	"net/http"
 	"path"
 	"sort"
@@ -113,7 +114,7 @@ func restoreChanges(root string, files []BackupFile) (map[string][]byte, *Publis
 		if !json.Valid(f.Data) || len(f.Data) == 0 {
 			return nil, publishErr(http.StatusBadRequest, "%s doesn't have valid JSON data, so nothing was restored.", f.Path)
 		}
-		changes[f.Path] = formatJSONFile(f.Data)
+		changes[f.Path] = jsonfmt.File(f.Data)
 	}
 	return changes, nil
 }

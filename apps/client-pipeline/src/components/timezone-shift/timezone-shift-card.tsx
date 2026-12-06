@@ -12,12 +12,7 @@ import { type FieldChange, useLocalEditsStore } from "#stores/local-edits";
 import { type ClockSetting, DEFAULT_CLOCK } from "#utils/clock-setting";
 import { CUSTOM_DATE } from "#utils/photo-fields";
 import { type ShiftSide, type ShiftZones, browserZone } from "#utils/timezone-shift";
-import {
-  type PlannedShift,
-  photosInRange,
-  planShifts,
-  tripLineEffects,
-} from "#utils/timezone-shift-plan";
+import { type PlannedShift, photosInRange, planShifts } from "#utils/timezone-shift-plan";
 import { count } from "@servenup/shared/utils/words";
 
 /**
@@ -47,9 +42,9 @@ export function TimezoneShiftCard() {
 
 /** Waits for the photos from Photos in Flight and the Gallery, then shows the form. */
 function ShiftFormLoader() {
-  const { photos, lines, pending } = useDatedPhotos();
+  const { photos, pending } = useDatedPhotos();
   if (pending) return <ReadingNote label="Reading the photos…" />;
-  return <ShiftForm photos={photos} lines={lines} />;
+  return <ShiftForm photos={photos} />;
 }
 
 /** The local edit setting each changed photo's custom date. */
@@ -69,7 +64,7 @@ function doneText(changed: number): string {
 
 type ShiftFormProps = Omit<ReturnType<typeof useDatedPhotos>, "pending">;
 
-function ShiftForm({ photos, lines }: ShiftFormProps) {
+function ShiftForm({ photos }: ShiftFormProps) {
   const [range, setRange] = useState({ from: "", to: "" });
   const [sides, setSides] = useState<Record<string, ShiftSide>>({});
   const [zones, setZones] = useState<ShiftZones>(() => ({ start: browserZone(), end: "" }));
@@ -85,7 +80,6 @@ function ShiftForm({ photos, lines }: ShiftFormProps) {
     () => planShifts(listed, sides, zones, clock),
     [listed, sides, zones, clock],
   );
-  const effects = useMemo(() => tripLineEffects(plans, photos, lines), [plans, photos, lines]);
   const changed = plans.filter((plan) => plan.minutes !== 0);
 
   const apply = () => {
@@ -105,7 +99,7 @@ function ShiftForm({ photos, lines }: ShiftFormProps) {
         day={range.from}
       />
       {listed.length > 0 && <DayPhotoList photos={listed} sides={sides} onChange={setSides} />}
-      <ShiftPreview plans={plans} effects={effects} />
+      <ShiftPreview plans={plans} photos={photos} />
       <div className="flex flex-wrap items-center gap-3">
         <Button type="button" disabled={changed.length === 0} onClick={apply}>
           Fix {count(changed.length, "photo's time", "photos' times")}

@@ -72,7 +72,7 @@ export function inflightFixtures() {
       },
       lenses: { folder: `${FOLDER}/lenses`, files: added.lenses.map(groupFile) },
       captions: { folder: `${FOLDER}/captions`, files: added.captions.map(groupFile) },
-      timeline: { folder: `${FOLDER}/trips`, files: added.timeline.map(groupFile) },
+      trips: { folder: `${FOLDER}/trips`, files: added.trips.map(groupFile) },
       likes: { folder: `${FOLDER}/likes`, files: added.likes.map(groupFile) },
       triplines: { folder: `${FOLDER}/trips-lines`, files: added.triplines.map(groupFile) },
       graph: { folder: `${FOLDER}/graph`, files: added.graph.map(groupFile) },

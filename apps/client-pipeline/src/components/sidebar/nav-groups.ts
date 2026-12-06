@@ -1,7 +1,6 @@
 import {
   ActivityIcon,
   BookImageIcon,
-  RouteIcon,
   CameraIcon,
   DatabaseIcon,
   ImageIcon,
@@ -119,7 +118,6 @@ export const navGroups: readonly NavGroup[] = [
           { title: "Localizations", url: "/localizations", icon: LanguagesIcon },
         ],
       },
-      { title: "Trip Lines", url: "/trip-lines", icon: RouteIcon },
     ],
   },
   {

@@ -43,8 +43,6 @@ var dataKinds = []combinedKind{
 	{name: "localizations", folder: Localizations.Folder, allFile: Localizations.AllFile},
 	{name: "lenses", folder: Lenses.Folder, allFile: Lenses.AllFile},
 	{name: "captions", folder: Captions.Folder, allFile: Captions.AllFile},
-	{name: "timeline", folder: Trips.Folder, allFile: Trips.AllFile},
-	{name: "triplines", folder: TripLines.Folder, allFile: TripLines.AllFile},
 	{name: "plugins", folder: PluginSwitches.Folder, allFile: PluginSwitches.AllFile},
 }
 
@@ -105,6 +103,18 @@ func pluginFileName(id string) string {
 // kindKey is a kind's key: lowercase letters, as the snapshot query's
 // aliases and the API's answers name it.
 var kindKey = regexp.MustCompile(`^[a-z]+$`)
+
+// KindIn is the EntryKind of the kind kept in folder, the host's or a
+// plugin's, and false when no kind is, so a plugin can read another kind's
+// files (plugin.Data's List).
+func KindIn(folder string) (EntryKind, bool) {
+	for _, k := range combinedKinds() {
+		if k.folder == folder {
+			return EntryKind{Name: k.name, Folder: k.folder, AllFile: k.allFile}, true
+		}
+	}
+	return EntryKind{}, false
+}
 
 // PluginEntryKind is the EntryKind of a plugin's data kind, for SaveEntry.
 func PluginEntryKind(k plugin.DataKind) EntryKind {

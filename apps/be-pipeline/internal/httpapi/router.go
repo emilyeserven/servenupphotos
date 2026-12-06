@@ -10,10 +10,8 @@ import (
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/exif"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/github"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/offline"
-	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/routing"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/storage"
-	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/transit"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
@@ -88,12 +86,6 @@ type routeDeps struct {
 	// findPhotos looks for the photos' images in R2, falling back to the
 	// offline copy when R2 can't be reached.
 	findPhotos findPhotosFunc
-	// route finds the path along streets of a trip line's walks and drives,
-	// from the OpenStreetMap routing servers (see routing.New).
-	route github.RouteFunc
-	// transit looks up the bus, subway and train lines a hop can ride, and
-	// their tracks, from OpenStreetMap through Overpass (see transit.New).
-	transit transitFinder
 	// plugins is every plugin compiled into the backend (plugin.All).
 	plugins []plugin.Plugin
 }
@@ -114,8 +106,6 @@ func newRouteDeps(extractor exif.Extractor, store *settings.Store, gh *github.Cl
 		colors:     newKeyCache[colors.Summary](),
 		offline:    kept,
 		findPhotos: findPhotosFunc(kept.Find(storage.FindPhotos)),
-		route:      routing.New().Path,
-		transit:    transit.New(),
 		plugins:    plugin.All(),
 	}
 }
@@ -138,8 +128,6 @@ func routes(d routeDeps) http.Handler {
 	registerBucketRoutes(mux, d)
 	registerOrganizeRoutes(mux, d)
 	registerPlacesRoutes(mux, d)
-	registerTripRoutes(mux, d)
-	registerTripLineRoutes(mux, d)
 	registerCameraRoutes(mux, d)
 	registerCaptionRoutes(mux, d)
 	registerDataRoutes(mux, d)

@@ -88,8 +88,8 @@ function photoTarget(id: string): QuickEditTarget | undefined {
 /** A Trip's page in Trip Lines, or a day's for a day in no Trip (`day-2026-10-01`). */
 function tripTarget(id: string): QuickEditTarget {
   const day = /^day-(\d{4}-\d{2}-\d{2})$/.exec(id)?.[1];
-  if (day) return { href: `/trip-lines/${day}`, label: `Trip Lines for ${day}` };
-  return { href: `/trip-lines/trips/${encodeURIComponent(id)}`, label: `Trip ${id}` };
+  if (day) return { href: `/trips/${day}`, label: `Trip Lines for ${day}` };
+  return { href: `/trips/trip/${encodeURIComponent(id)}`, label: `Trip ${id}` };
 }
 
 /** An album's, tag's or genre's page by its ID. */

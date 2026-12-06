@@ -6,7 +6,7 @@ A Trip page tells the story of a trip on the portfolio, under **Albums**: each d
 
 ## Writing a day's story
 
-On `/trip-lines`, under the chosen day's route (the card with the photo strip and map), **Trip page story** lists every photo of the day, with an exact spot or not, in the order they were taken, laid out in rows the way the page will be (`components/trip-story/`, `utils/trip-story.ts`):
+On `/trips`, under the chosen day's route (the card with the photo strip and map), **Trip page story** lists every photo of the day, with an exact spot or not, in the order they were taken, laid out in rows the way the page will be (`components/trip-story/`, `utils/trip-story.ts`):
 
 - **Add an opening paragraph** opens a Markdown paragraph before the day's first photo.
 - Each photo's text goes where its three buttons say: **Caption under it** (small text under the photo), or **Paragraph on its left** or **on its right**, beside the photo on a wide screen and above or below it on a phone. **Add text** opens its box; a photo with a **Comment** on the Photo page also has **Use the photo's Comment**, which shows the Comment instead and keeps it in step when the Comment changes.
@@ -21,7 +21,7 @@ A photo added to the day later shows in the editor in its place, and joins the p
 
 ## The file
 
-Each day's story is `trips-lines/story-<YYYY-MM-DD>.json`, in the trip lines folder next to the days' lines, so it's listed, combined into `TRIPSLINES.json` and committed with them (`PUT` and `DELETE /api/tripstories/story-<day>` → `/tripstories/{id}`, `be-pipeline/internal/github/tripstories.go`):
+Each day's story is `trips-lines/story-<YYYY-MM-DD>.json`, in the trip lines folder next to the days' lines, so it's listed, combined into `TRIPSLINES.json` and committed with them (`PUT` and `DELETE /api/trips/stories/story-<day>` → `/trips/stories/{id}`, `plugins/trips/be-pipeline/tripstories.go`):
 
 ```json
 {

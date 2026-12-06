@@ -34,7 +34,7 @@ const baseLenses = readFolder("lenses", "LENSES");
 
 const baseCaptions = readFolder("captions", "CAPTIONS");
 
-const baseTimeline = readFolder("trips", "TRIPS");
+const baseTrips = readFolder("trips", "TRIPS");
 
 const baseLikes = readFolder("likes", "LIKES");
 
@@ -75,7 +75,7 @@ const headLenses = withAdded(baseLenses, added.lenses);
 
 const headCaptions = withAdded(baseCaptions, added.captions);
 
-const headTimeline = withAdded(baseTimeline, added.timeline);
+const headTrips = withAdded(baseTrips, added.trips);
 
 const headLikes = withAdded(baseLikes, added.likes);
 
@@ -117,7 +117,7 @@ function combinedFiles(
     lensoverrides,
     lenses,
     captions,
-    timeline,
+    trips,
     likes,
     triplines,
     graphs,
@@ -151,7 +151,7 @@ function combinedFiles(
     ),
     lenses: combinedFile("lenses", "LENSES.json", lenses, branch),
     captions: combinedFile("captions", "CAPTIONS.json", captions, branch),
-    timeline: combinedFile("trips", "TRIPS.json", timeline, branch),
+    trips: combinedFile("trips", "TRIPS.json", trips, branch),
     likes: combinedFile("likes", "LIKES.json", likes, branch),
     triplines: combinedFile("trips-lines", "TRIPSLINES.json", triplines, branch),
     graph: combinedFile("graph", "GRAPH.json", graphs, branch),
@@ -206,7 +206,7 @@ export function photosFixtures() {
           baseLensOverrides,
           baseLenses,
           baseCaptions,
-          baseTimeline,
+          baseTrips,
           baseLikes,
           baseTripLines,
           baseGraphs,
@@ -237,7 +237,7 @@ export function photosFixtures() {
             headLensOverrides,
             headLenses,
             headCaptions,
-            headTimeline,
+            headTrips,
             headLikes,
             headTripLines,
             headGraphs,

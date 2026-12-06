@@ -209,6 +209,17 @@ const STATS = {
   requires: [],
 };
 
+/** The Trips plugin (Trip Lines), switched on, as GET /api/plugins lists it. */
+const TRIPS = {
+  id: "trips",
+  name: "Trips",
+  description:
+    "Marks each day's route on the map, names trips on the Timeline with the legs between their days, and writes their Trip pages.",
+  enabled: true,
+  switchedOn: true,
+  requires: [],
+};
+
 /** The Lightroom Albums plugin, switched on, as GET /api/plugins lists it. */
 const LIGHTROOM_ALBUMS = {
   id: "lightroom-albums",
@@ -251,6 +262,7 @@ export function pluginsFixtures() {
         RAW_VS_EDITED,
         RELATED_PHOTOS,
         STATS,
+        TRIPS,
       ],
     },
     "PUT /api/plugins/analytics": ({ body }) => switched(ANALYTICS, body),
@@ -273,5 +285,6 @@ export function pluginsFixtures() {
     "PUT /api/plugins/raw-vs-edited": ({ body }) => switched(RAW_VS_EDITED, body),
     "PUT /api/plugins/related-photos": ({ body }) => switched(RELATED_PHOTOS, body),
     "PUT /api/plugins/stats": ({ body }) => switched(STATS, body),
+    "PUT /api/plugins/trips": ({ body }) => switched(TRIPS, body),
   };
 }

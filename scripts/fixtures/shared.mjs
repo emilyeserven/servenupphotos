@@ -370,7 +370,7 @@ export const added = {
       "How the photos split between morning, afternoon, evening and night.",
     ),
   ],
-  timeline: [
+  trips: [
     {
       path: `${FOLDER}/trips/japan-2026-09-22.json`,
       data: {

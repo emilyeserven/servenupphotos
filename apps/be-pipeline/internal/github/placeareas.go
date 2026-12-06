@@ -4,11 +4,12 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/jsonfmt"
 	"net/http"
 	"strings"
 
-	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/areas"
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/geo"
 )
 
 // placeAreaExt ends a place's area file, <folder>/places/<id>.geo.json. Like
@@ -24,7 +25,7 @@ type PlaceArea struct {
 	// looked up there; "" for none.
 	OSM string `json:"osm,omitempty"`
 	// Shape is the outline, as a GeoJSON MultiPolygon's coordinates.
-	Shape areas.Shape `json:"shape"`
+	Shape geo.Shape `json:"shape"`
 }
 
 // placeAreaFeature is a place's area file: a GeoJSON Feature, so map tools
@@ -44,8 +45,8 @@ type placeAreaProps struct {
 
 // placeAreaGeometry is a GeoJSON MultiPolygon.
 type placeAreaGeometry struct {
-	Type        string      `json:"type"`
-	Coordinates areas.Shape `json:"coordinates"`
+	Type        string    `json:"type"`
+	Coordinates geo.Shape `json:"coordinates"`
 }
 
 // isPlaceArea reports whether p is a place's area file in the data folder at
@@ -100,7 +101,7 @@ func (c *Client) SavePlaceArea(ctx context.Context, gh settings.GitHub, id strin
 	if err != nil {
 		return EntryResult{}, publishErr(http.StatusInternalServerError, "Couldn't encode the area.")
 	}
-	return c.savePlaceAreaFile(w, placeAreaPath(w.root, id), formatJSONFile(b))
+	return c.savePlaceAreaFile(w, placeAreaPath(w.root, id), jsonfmt.File(b))
 }
 
 // DeletePlaceArea removes place id's area file in the pending changes.
@@ -124,7 +125,10 @@ func validPlaceArea(id string, area PlaceArea) *PublishError {
 	if perr := validEntryID(Places.Name, id); perr != nil {
 		return perr
 	}
-	return validShape(area.Shape, "The area")
+	if msg := geo.CheckShape(area.Shape, "The area"); msg != "" {
+		return publishErr(http.StatusBadRequest, "%s", msg)
+	}
+	return nil
 }
 
 // placeWorkspace is the workspace, failing when it has no place id.

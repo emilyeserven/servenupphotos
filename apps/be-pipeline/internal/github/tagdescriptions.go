@@ -2,6 +2,7 @@ package github
 
 import (
 	"context"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/jsonfmt"
 	"maps"
 	"net/http"
 	"slices"
@@ -53,5 +54,5 @@ func tagDescriptionEdit(tags []Group, id, text string) (albumEdit, *PublishError
 	if len([]rune(text)) > maxTagDescription {
 		return albumEdit{}, publishErr(http.StatusBadRequest, "The description for %q is longer than %d characters.", tag.ID, maxTagDescription)
 	}
-	return albumEdit{album: tag, key: groupDescriptionKey, value: []byte(quoteJSON(text))}, nil
+	return albumEdit{album: tag, key: groupDescriptionKey, value: []byte(jsonfmt.Quote(text))}, nil
 }

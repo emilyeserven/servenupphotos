@@ -32,6 +32,11 @@ type DataKind struct {
 	// AllFile is the combined list of the kind's files, such as
 	// "ALLBIO.json".
 	AllFile string
+	// Baked are the names of the files the plugin's Commit bakes into the
+	// kind's folder (see CommitResult), such as "TRIPLINES.geo.json". They
+	// aren't the kind's files, so they're left out of AllFile and of List.
+	// May be nil.
+	Baked []string
 	// WithoutPhoto takes a photo being deleted out of one of the kind's
 	// files, given as saved, returning the file as it should be saved and
 	// true, or false when the file doesn't name the photo. A nil file with
@@ -92,10 +97,12 @@ type Data interface {
 	// host's delete routes answer, for WriteResult; a file that isn't there is
 	// a *Failure with status 404.
 	Delete(ctx context.Context, folder, id string) (any, error)
-	// List is every readable file in folder, one of the plugin's own
-	// DataKinds, as the next Commit will have them (the pull request's files
-	// with the changes waiting for Commit over them), such as to check that a
-	// new file doesn't clash with another before Save.
+	// List is every readable file in folder as the next Commit will have
+	// them (the pull request's files with the changes waiting for Commit
+	// over them), such as to check that a new file doesn't clash with
+	// another before Save. folder is one of the plugin's own DataKinds, or
+	// another kind's to read, such as the places the Trips plugin finds
+	// photos' spots with.
 	List(ctx context.Context, folder string) ([]json.RawMessage, error)
 	// SaveAll saves each of entries as <folder>/<key>.json, as Save does,
 	// all in one step, such as every photo's related photos at once. Files

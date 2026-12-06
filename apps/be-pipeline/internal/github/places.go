@@ -14,7 +14,7 @@ import (
 )
 
 // EntryKind is a kind of data file the pipeline saves whole, by ID: places,
-// localizations, custom lenses, timeline labels, trip lines, Not Stored posts and plugin switches, and each plugin's own kinds (plugin.DataKind). Each is one JSON file in its kind's folder, and Commit
+// localizations, custom lenses, caption templates and plugin switches, and each plugin's own kinds (plugin.DataKind). Each is one JSON file in its kind's folder, and Commit
 // combines them into the kind's AllFile.
 type EntryKind struct {
 	// Name is the kind's singular name, as shown: "place" or "localization".
@@ -36,18 +36,11 @@ var (
 	Localizations = EntryKind{Name: "localization", Folder: "localizations", AllFile: "LOCALIZATIONS.json"}
 	Lenses        = EntryKind{Name: "custom lens", Folder: "lenses", AllFile: "LENSES.json"}
 	Captions      = EntryKind{Name: "caption template", Folder: "captions", AllFile: "CAPTIONS.json"}
-	// Trips name runs of days, such as "Japan", which the portfolio's
-	// Timeline shows beside those days, with the legs travelled between them.
-	// They're kept in the trips folder.
-	Trips = EntryKind{Name: "Trip", Folder: "trips", AllFile: "TRIPS.json"}
-	// TripLines are the days' routes, drawn on the portfolio's map: one file
-	// per day, named by the day.
-	TripLines = EntryKind{Name: "trip line", Folder: "trips-lines", AllFile: "TRIPSLINES.json"}
 	// PluginSwitches are the switches in Settings → Plugins, one file per
 	// plugin, named by its ID, which the portfolio's build reads to leave out
 	// the plugins that are off.
 	PluginSwitches = EntryKind{Name: "plugin switch", Folder: "plugins", AllFile: "PLUGINS.json"}
-	entryKinds     = []EntryKind{Places, Localizations, Lenses, Captions, Trips, TripLines, PluginSwitches}
+	entryKinds     = []EntryKind{Places, Localizations, Lenses, Captions, PluginSwitches}
 )
 
 // EntryKindByFolder returns the entry kind whose folder is folder, such as

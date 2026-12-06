@@ -83,7 +83,7 @@ func photoReferences(scan baseURLScan, file string, content []byte) ([]ScanChang
 	if perr != nil {
 		return nil, perr
 	}
-	return slices.Concat(albums, paths, entriesWithoutPhotoID(scan.w, id)), nil
+	return slices.Concat(albums, paths), nil
 }
 
 // albumsWithoutPhoto is each album file the next Commit will have with the

@@ -9,16 +9,14 @@ import { PhotoFiles } from "#components/photo-files";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { useAttentionRows } from "#hooks/use-attention-rows";
 import { type SocialCalendar, attentionQuery } from "#queries/publish";
-import { useChangedPhotoFiles, useCombinedData, useCombinedDataStore } from "#stores/combined-data";
+import { useChangedPhotoFiles, useCombinedDataStore } from "#stores/combined-data";
 import { useNoPlaceFoundStore } from "#stores/no-place-found";
 import {
-  TRIP_LINES_URGENCY,
   type PhotoProblem,
   type ProblemCount,
   URGENCY,
   photoProblems,
 } from "#utils/needs-attention";
-import { type StaleTripLine, staleTripLines } from "#utils/stale-trip-lines";
 import { count } from "@servenup/shared/utils/words";
 
 /** What each photo problem says, and the page that fixes it. */
@@ -108,7 +106,7 @@ function Problems({ calendar }: { calendar: SocialCalendar }) {
     () => photoProblems(calendar.photos, changed, new Set(noPlaceFound)),
     [calendar.photos, changed, noPlaceFound],
   );
-  const rows = [...useTripLineRows(), ...problems.map(problemRow), ...useAttentionRows(calendar)];
+  const rows = [...problems.map(problemRow), ...useAttentionRows(calendar)];
   if (rows.length === 0) return <AllClear />;
   return <NeedsAttentionTable rows={rows} />;
 }
@@ -133,43 +131,6 @@ function problemRow(found: ProblemCount): AttentionRow {
     count: found.count,
     countText: count(found.count, "photo"),
     fix: fix(found.first),
-  };
-}
-
-/** The hand-marked trip lines out of date with their days' photos, as one urgent row; none while reading. */
-function useTripLineRows(): AttentionRow[] {
-  const combined = useCombinedData();
-  const stale = useMemo(
-    () => (combined.data ? staleTripLines(combined.data) : []),
-    [combined.data],
-  );
-  return stale.length > 0 ? [tripLinesRow(stale)] : [];
-}
-
-/** The trip lines out of date: how many days, what changed, and a link to the list of them. */
-function tripLinesRow(stale: StaleTripLine[]): AttentionRow {
-  const missing = stale.reduce((sum, s) => sum + s.missing, 0);
-  const label = "Trip lines out of date with their photos";
-  return {
-    id: "trip-lines",
-    urgency: TRIP_LINES_URGENCY,
-    label: (
-      <span
-        title={`${count(missing, "photo")} not on their day's line, such as ones added since it was marked.`}
-      >
-        {label}
-      </span>
-    ),
-    labelText: label,
-    count: stale.length,
-    countText: count(stale.length, "day"),
-    fix: (
-      <FixLink>
-        <Link to="/trip-lines" search={{ show: "out-of-date" }}>
-          Trip Lines
-        </Link>
-      </FixLink>
-    ),
   };
 }
 

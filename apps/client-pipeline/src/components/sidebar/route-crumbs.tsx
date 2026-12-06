@@ -1,8 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { type LinkOptions, useParams, useSearch } from "@tanstack/react-router";
+import { type LinkOptions, useParams } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { PART_LABELS } from "#components/trip-lines/day-page";
-import { NEW_TRIP_ID } from "#components/trips/trips-panel";
 import {
   type Group,
   type GroupKind,
@@ -10,10 +8,6 @@ import {
   type OrganizeResponse,
   organizeQuery,
 } from "#queries/organize";
-import { trips } from "#queries/trips";
-import { useCombinedData } from "#stores/combined-data";
-import { isDayPart } from "#utils/trip-lines-search";
-import { weekdayDate } from "@servenup/shared/utils/dates";
 
 /** One breadcrumb after the sidebar's pages, such as an album's name. */
 export interface Crumb {
@@ -25,7 +19,7 @@ export interface Crumb {
 
 /**
  * A route's breadcrumbs after the sidebar's pages. A component rather than a list, since some read
- * the album or Trip to name it; it hands its breadcrumbs to `children`, which draws them.
+ * the album to name it; it hands its breadcrumbs to `children`, which draws them.
  */
 export type RouteCrumbs = (props: { children: (crumbs: Crumb[]) => ReactNode }) => ReactNode;
 
@@ -80,34 +74,3 @@ function parentChain(group: Group, byId: Map<string, Group>, seen = new Set([gro
   seen.add(parent.id);
   return [...parentChain(parent, byId, seen), parent];
 }
-
-/** The Trips tab's link, which the Trip Lines breadcrumb leaves out since it opens the Days tab. */
-const TRIPS_TAB = { to: "/trip-lines", search: { tab: "trips" } } as LinkOptions;
-
-/** The Trip Lines page's breadcrumb for its Trips tab; nothing on the Days tab. */
-export const TripLinesCrumbs: RouteCrumbs = ({ children }) => {
-  const tab = useSearch({ from: "/trip-lines/", select: (s) => s.tab });
-  return children(tab === "trips" ? [{ title: "Trips" }] : []);
-};
-
-/** A Trip's breadcrumbs: the Trips tab, then the Trip's name, or "New Trip" for one not saved yet. */
-export const TripCrumbs: RouteCrumbs = ({ children }) => {
-  const { id } = useParams({ from: "/trip-lines_/trips/$id" });
-  const combined = useCombinedData();
-  const trip = trips(combined.data).find((t) => t.id === id);
-  return children([{ title: "Trips", link: TRIPS_TAB }, { title: tripTitle(id, trip?.name) }]);
-};
-
-function tripTitle(id: string, name: string | undefined): string {
-  if (id === NEW_TRIP_ID) return "New Trip";
-  return name || id;
-}
-
-/** A day's breadcrumbs on Trip Lines: the day, linking to its first page, then the page open. */
-export const TripDayCrumbs: RouteCrumbs = ({ children }) => {
-  const { day, part } = useParams({ from: "/trip-lines/$day/$part" });
-  return children([
-    { title: weekdayDate(day), link: { to: "/trip-lines/$day", params: { day } } as LinkOptions },
-    { title: isDayPart(part) ? PART_LABELS[part] : part },
-  ]);
-};

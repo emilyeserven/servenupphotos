@@ -1,5 +1,6 @@
 import type { InFlightFileRead, PublishedFile } from "#queries/photos";
 import type { PlannedPhoto } from "#utils/instagram-planned";
+import type { DayPhoto, PlannedShift } from "#utils/timezone-shift-plan";
 import type { GearKind } from "@servenup/shared/components/gear-info-slot";
 
 /**
@@ -101,6 +102,13 @@ export interface SlotProps {
     caption: string;
     /** Marks the photo Scheduled and moves to the next one. */
     onQueued: () => void;
+  };
+  /** In the Timezone Shift card's notes on what else the fix touches: list items (`<li>`). */
+  "timezone-shift.notes": {
+    /** Each photo's time now and after the fix. */
+    plans: PlannedShift[];
+    /** Every photo with a date, whether the fix moves it or not. */
+    photos: DayPhoto[];
   };
 }
 

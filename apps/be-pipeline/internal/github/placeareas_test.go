@@ -5,11 +5,22 @@ import (
 	"net/http"
 	"strings"
 	"testing"
+
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/geo"
 )
 
+// areaSquare is a small closed outline.
+var areaSquare = geo.Shape{{{{135.7, 35}, {135.8, 35}, {135.8, 35.1}, {135.7, 35}}}}
+
+// placeAreaRepo is a data folder with a place to give an area.
+var placeAreaRepo = map[string]string{
+	dataRoot + "/places/station.json":   `{"id":"station","name":"Station","latitude":35.1,"longitude":135.9,"exactLocation":true}`,
+	dataRoot + "/photos/ALLPHOTOS.json": "[]\n",
+}
+
 func TestSavePlaceArea(t *testing.T) {
-	_, c := newMainRepo(t, tripPhotos)
-	saved, err := c.SavePlaceArea(t.Context(), placesGH, "station", PlaceArea{OSM: " R1 ", Shape: square})
+	_, c := newMainRepo(t, placeAreaRepo)
+	saved, err := c.SavePlaceArea(t.Context(), placesGH, "station", PlaceArea{OSM: " R1 ", Shape: areaSquare})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -37,15 +48,15 @@ func TestSavePlaceArea(t *testing.T) {
 }
 
 func TestSavePlaceAreaRefused(t *testing.T) {
-	_, c := newMainRepo(t, tripPhotos)
+	_, c := newMainRepo(t, placeAreaRepo)
 	for name, tc := range map[string]struct {
 		id   string
 		area PlaceArea
 		want int
 	}{
-		"no such place": {"nowhere", PlaceArea{Shape: square}, http.StatusNotFound},
+		"no such place": {"nowhere", PlaceArea{Shape: areaSquare}, http.StatusNotFound},
 		"no outline":    {"station", PlaceArea{}, http.StatusBadRequest},
-		"bad ID":        {"Not An ID", PlaceArea{Shape: square}, http.StatusBadRequest},
+		"bad ID":        {"Not An ID", PlaceArea{Shape: areaSquare}, http.StatusBadRequest},
 	} {
 		_, err := c.SavePlaceArea(t.Context(), placesGH, tc.id, tc.area)
 		var perr *PublishError

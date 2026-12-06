@@ -27,9 +27,9 @@ Below them every page is listed under its section, with the pages in its submenu
     - Location Names
     - Bulk Places
     - Localizations
-  - Trip Lines
   - Related Photos (from the Related Photos plugin, while it's on)
   - Photo Sets (from the Photo Sets plugin, while it's on)
+  - Trip Lines (from the Trips plugin, while it's on)
 - **Publish**
   - Captions (the Caption Templates page)
   - Photo Books (from the Photo Books plugin, while it's on)

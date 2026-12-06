@@ -31,6 +31,10 @@ const WITHOUT_FIXTURE = new Set([
   "GET /thumbnails",
   "GET /photos/original",
   "POST /photos/versions/{version}",
+  // The BFF relays a rail or bus map look-up here from /api/transit/…, whose fixtures answer it.
+  "GET /trips/transit/lines",
+  "GET /trips/transit/lines/{id}/stops",
+  "GET /trips/transit/lines/{id}/track",
 ]);
 
 const ROUTE_LINE = /\b(?:mux|r)\.Handle(?:Func)?\("((?:GET|POST|PUT|DELETE|PATCH) [^"]+)"/g;

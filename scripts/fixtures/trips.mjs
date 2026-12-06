@@ -13,14 +13,14 @@ export function tripsFixtures() {
       ...pendingSave(),
       path: `${FOLDER}/trips/japan-2026-09-22.json`,
       data: null,
-      before: added.timeline[0].data,
+      before: added.trips[0].data,
       changed: true,
     }),
     "PUT /api/trips/japan-2026-09-22": ({ body }) => ({
       ...pendingSave(),
       path: `${FOLDER}/trips/japan-2026-09-22.json`,
       data: body,
-      before: added.timeline[0].data,
+      before: added.trips[0].data,
       changed: true,
     }),
   };

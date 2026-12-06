@@ -21,8 +21,8 @@ function listOf<T>(data: unknown[] | undefined): T[] {
 }
 
 /** The Trips (TRIPS.json) in the combined lists, for the Smart Albums' Trip rules. */
-export function labelsOf(files: Pick<CombinedFiles, "timeline">): TimelineLabel[] {
-  return listOf<TimelineLabel>(files.timeline.data);
+export function labelsOf(files: Pick<CombinedFiles, "trips">): TimelineLabel[] {
+  return listOf<TimelineLabel>(files.trips.data);
 }
 
 /** The albums (ALLALBUMS.json) in the combined lists, as the portfolio reads them. */
@@ -60,7 +60,7 @@ export function readEntries(
  */
 export function withSmartAlbumEntries(
   entries: CombinedPhoto[],
-  files: Pick<CombinedFiles, "albums" | "timeline">,
+  files: Pick<CombinedFiles, "albums" | "trips">,
 ): CombinedPhoto[] {
   const albums = albumsOf(files);
   const smartIds = new Set(albums.filter(isSmartAlbum).map((album) => album.id));

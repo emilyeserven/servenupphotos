@@ -1,6 +1,8 @@
 import { queryOptions } from "@tanstack/react-query";
 import { requestJson } from "#queries/request";
-import type { AreaShape } from "#queries/trip-lines";
+
+/** An outline as a GeoJSON MultiPolygon's coordinates: polygons of rings of [longitude, latitude]. */
+export type AreaShape = [number, number][][][];
 
 /** An area with an outline, as `GET /api/areas` answers it. */
 export interface Area {
