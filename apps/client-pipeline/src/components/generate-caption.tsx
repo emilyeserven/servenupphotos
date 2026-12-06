@@ -1,6 +1,6 @@
-import { Link } from "@tanstack/react-router";
 import { WandSparklesIcon } from "lucide-react";
 import { useState } from "react";
+import { PluginLink } from "#components/plugin-link";
 import { Button } from "#components/ui/button";
 import { captionTemplates } from "#queries/captions";
 import { useCombinedData } from "#stores/combined-data";
@@ -66,9 +66,13 @@ export function NoTemplates() {
   return (
     <p className="text-muted-foreground text-xs">
       Set up a{" "}
-      <Link to="/caption-templates" className="underline underline-offset-4">
+      <PluginLink
+        to="/captions"
+        className="underline underline-offset-4"
+        fallback="caption template"
+      >
         caption template
-      </Link>{" "}
+      </PluginLink>{" "}
       to generate captions from the photo&apos;s data.
     </p>
   );

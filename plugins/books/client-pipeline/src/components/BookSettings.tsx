@@ -1,10 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
 import { Trash2Icon } from "lucide-react";
 import { deletePhotoBookMutation, photoBookId, savePhotoBookMutation } from "#queries/photo-books";
 import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
 import { AlbumSelect } from "@servenup/client-pipeline/src/components/album-select";
 import { NewEntryForm } from "@servenup/client-pipeline/src/components/new-entry-form";
+import { PluginLink } from "@servenup/client-pipeline/src/components/plugin-link";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import { Input } from "@servenup/client-pipeline/src/components/ui/input";
 import { askFirst } from "@servenup/client-pipeline/src/stores/confirm";
@@ -100,9 +100,13 @@ export function BookSettings({ book, albums, templates, template, onChange }: Bo
         {templates.length === 0 ? (
           <span className="text-muted-foreground h-9 text-xs leading-9">
             No{" "}
-            <Link to="/caption-templates" className="underline underline-offset-4">
+            <PluginLink
+              to="/captions"
+              className="underline underline-offset-4"
+              fallback="caption templates"
+            >
               caption templates
-            </Link>{" "}
+            </PluginLink>{" "}
             yet
           </span>
         ) : (
