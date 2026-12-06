@@ -8,6 +8,7 @@ import type { SocialPhoto } from "#queries/publish";
 import type { FieldRule } from "#utils/field-rules";
 import type { PropsOf } from "#utils/slot-props";
 import type { TakenName } from "#utils/taken-names";
+import type { AlbumPicker } from "@servenup/shared/utils/album-pickers";
 import type { BookRef } from "@servenup/shared/utils/in-book";
 import type { Liker } from "@servenup/shared/utils/liked-by";
 import type { MetaGroup } from "@servenup/shared/utils/metadata-groups";
@@ -30,6 +31,14 @@ export interface PluginManifest {
    * while the plugin is on, at `/settings/<plugin ID>`. Leave it out when the plugin has no settings.
    */
   settings?: PluginSettings;
+  /**
+   * The albums whose photos the plugin picks, such as Smart Albums', from its own data files as the
+   * next Commit will have them: album pages, photo counts and the Gallery's filters see the photos
+   * in them, and those albums get no Add photos, covers or layout. Give back the same picker for the
+   * same data, since it's read on every render. Leave it out when the plugin picks no album's
+   * photos.
+   */
+  albumPicker?: (data: CombinedData | undefined) => AlbumPicker;
   /**
    * Who liked each photo, by photo ID, from the photo data as the next Commit will have it: the
    * Gallery's heart badges count them and the Groups picker's Likes filters by them. Leave it out

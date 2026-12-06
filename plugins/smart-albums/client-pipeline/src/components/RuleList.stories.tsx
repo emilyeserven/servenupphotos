@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { RuleList } from "#components/smart-album/rule-list";
+import { RuleList } from "#components/RuleList";
 
 const meta = {
   component: RuleList,

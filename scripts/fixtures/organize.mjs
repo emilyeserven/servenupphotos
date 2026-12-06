@@ -79,7 +79,6 @@ export function organizeFixtures() {
       photos: body?.photoIds?.length ?? 0,
     }),
     "PUT /api/organize/albums/homepage-spotlight/visibility": { ...pendingSave(), files: 1 },
-    "PUT /api/organize/albums/japan/rules": { ...pendingSave(), files: 1 },
     "PUT /api/organize/tags/names": { ...pendingSave(), files: 1 },
     "PUT /api/organize/genres/tree": ({ body }) => ({
       ...pendingSave(),

@@ -1,15 +1,20 @@
-import { CAMERA_FILTER_KEYS, filterWithCamera, parseCameraFilters } from "#utils/camera-filters";
+import type { SmartAlbum, SmartRules } from "#utils/smart-album-files";
+import type { AlbumPicker } from "@servenup/shared/utils/album-pickers";
+import {
+  CAMERA_FILTER_KEYS,
+  filterWithCamera,
+  parseCameraFilters,
+} from "@servenup/shared/utils/camera-filters";
 import {
   COLOR_FILTER_KEYS,
   colorFilterCount,
   filterByColors,
   parseColorFilters,
-} from "#utils/color-search";
-import { isoDate } from "#utils/dates";
-import { albums as builtAlbums, type Group } from "#utils/groups";
-import { FILTER_KEYS, filterCount, parseFilters } from "#utils/photo-filters";
-import type { Photo } from "#utils/photos";
-import { findTimelineLabel, type TimelineLabel } from "#utils/timeline-labels";
+} from "@servenup/shared/utils/color-search";
+import { isoDate } from "@servenup/shared/utils/dates";
+import { FILTER_KEYS, filterCount, parseFilters } from "@servenup/shared/utils/photo-filters";
+import type { Photo } from "@servenup/shared/utils/photos";
+import { findTimelineLabel, type TimelineLabel } from "@servenup/shared/utils/timeline-labels";
 
 /**
  * The rules only a Smart Album has, besides the Grid's filters: a timeline label whose days its
@@ -28,12 +33,6 @@ export const SMART_RULE_KEYS: readonly string[] = [
   ...COLOR_FILTER_KEYS,
   ...DATE_RULE_KEYS,
 ];
-
-/**
- * A Smart Album's rules, as its file's `rules` keeps them: each filter by its URL name, with the
- * value the URL gives it, such as `{ "tag": "night", "orientation": "vertical" }`.
- */
-export type SmartRules = Record<string, unknown>;
 
 /** The days a photo has to be taken on, each written as "2026-09-22"; an end left out is open. */
 interface DayRange {
@@ -74,11 +73,6 @@ export function ruleCount(rules: SmartRules | null | undefined): number {
   return (
     filterCount(parseFilters(rules)) + camera + colorFilterCount(parseColorFilters(rules)) + dates
   );
-}
-
-/** Whether the album is a Smart Album: one whose photos come from rules rather than being chosen. */
-export function isSmartAlbum(album: Pick<Group, "rules">): boolean {
-  return ruleCount(album.rules) > 0;
 }
 
 /** The later of two days, either of which can be missing. */
@@ -140,10 +134,10 @@ function withoutSmart<T extends Photo>(photo: T, smartIds: ReadonlySet<string>):
  * The photo with the IDs of the Smart Albums in smart whose rules it matches added after its
  * albums, or the photo itself when it's in no new one.
  */
-function withMatches<T extends Photo>(photo: T, smart: Group[], labels?: TimelineLabel[]): T {
+function withMatches<T extends Photo>(photo: T, smart: SmartAlbum[], labels?: TimelineLabel[]): T {
   const ids = smart
     .filter((album) => !photo.albums.includes(album.id))
-    .filter((album) => matchesRules(photo, album.rules ?? {}, labels))
+    .filter((album) => matchesRules(photo, album.rules, labels))
     .map((album) => album.id);
   return ids.length === 0 ? photo : { ...photo, albums: [...photo.albums, ...ids] };
 }
@@ -153,15 +147,13 @@ function withMatches<T extends Photo>(photo: T, smart: Group[], labels?: Timelin
  * albums, so every view, filter and count sees it in them. A Smart Album is only ever what its
  * rules match: a photo listing one itself isn't in it for that. A rule naming another Smart Album
  * matches that album's photos, so the albums are worked out again until none changes (at most once
- * per Smart Album, plus one); albums whose rules only name each other stay empty. `albums` are the
- * portfolio's own when left out; the pipeline passes the ones on GitHub.
+ * per Smart Album, plus one); albums whose rules only name each other stay empty.
  */
-export function withSmartAlbums<T extends Photo>(
+function withSmartAlbums<T extends Photo>(
   list: T[],
-  albums: Group[] = builtAlbums,
+  smart: SmartAlbum[],
   labels?: TimelineLabel[],
 ): T[] {
-  const smart = albums.filter(isSmartAlbum);
   if (smart.length === 0) return list;
   const smartIds = new Set(smart.map((album) => album.id));
   let current = list.map((photo) => withoutSmart(photo, smartIds));
@@ -171,4 +163,16 @@ export function withSmartAlbums<T extends Photo>(
     current = next;
   }
   return current;
+}
+
+/**
+ * What the host needs to put the photos in the Smart Albums: their IDs, and a function that puts
+ * each photo in the ones whose rules it matches. `labels` are the timeline labels to look the Trip
+ * rule up in, the portfolio's own when left out.
+ */
+export function smartAlbumPicker(smart: SmartAlbum[], labels?: TimelineLabel[]): AlbumPicker {
+  return {
+    ids: new Set(smart.map((album) => album.id)),
+    pick: (photos) => withSmartAlbums(photos, smart, labels),
+  };
 }

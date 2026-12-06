@@ -1,6 +1,6 @@
-import { DatePicker } from "#components/date-picker";
-import type { RuleParams } from "#components/smart-album/rule-params";
-import { SingleCombobox } from "#components/ui/single-combobox";
+import type { RuleParams } from "#hooks/use-rule-params";
+import { DatePicker } from "@servenup/client-pipeline/src/components/date-picker";
+import { SingleCombobox } from "@servenup/client-pipeline/src/components/ui/single-combobox";
 import { allTimelineLabels, type TimelineLabel } from "@servenup/shared/utils/timeline-labels";
 
 /** The text of a rule, or "" when it isn't set. */
