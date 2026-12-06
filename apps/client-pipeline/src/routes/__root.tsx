@@ -1,5 +1,5 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { createRootRouteWithContext, Link, Outlet } from "@tanstack/react-router";
+import { createRootRouteWithContext, Link, Outlet, redirect } from "@tanstack/react-router";
 import type * as React from "react";
 import { AlbumPickersSync } from "#components/album-pickers-sync";
 import { AppSidebar } from "#components/app-sidebar";
@@ -16,7 +16,9 @@ import { Separator } from "#components/ui/separator";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "#components/ui/sidebar";
 import { TooltipProvider } from "#components/ui/tooltip";
 import { useSidebarStore } from "#stores/sidebar";
+import { movedPageTarget } from "#utils/moved-pages";
 import { guardPluginPage } from "#utils/plugin-pages";
+import { movedPages } from "#utils/plugins.gen";
 import { GearInfoSlotProvider } from "@servenup/shared/components/gear-info-slot";
 
 interface RouterContext {
@@ -36,7 +38,14 @@ declare module "@tanstack/react-router" {
 
 export const Route = createRootRouteWithContext<RouterContext>()({
   // A plugin's pages are in the route tree whether it's on or not; this keeps them shut while it's off.
-  beforeLoad: ({ location, context }) => guardPluginPage(location.pathname, context.queryClient),
+  // An old address of a plugin's page, listed in its package.json's movedPages, opens the page where it is now.
+  beforeLoad: ({ location, context }) => {
+    const moved = movedPageTarget(location.pathname, location.search, movedPages);
+    // The new address is a plugin's page, which the host's typed routes can't name, since the plugin may be deleted.
+    if (moved)
+      throw redirect({ to: moved.to as never, search: moved.search as never, replace: true });
+    return guardPluginPage(location.pathname, context.queryClient);
+  },
   component: RootLayout,
   notFoundComponent: NotFound,
 });

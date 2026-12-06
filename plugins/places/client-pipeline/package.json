@@ -60,5 +60,11 @@
     "@types/react": "catalog:",
     "storybook": "catalog:",
     "typescript": "catalog:"
+  },
+  "movedPages": {
+    "/bulk-places": "/places/bulk-places",
+    "/location-names": "/places/location-names",
+    "/update-data/bulk-places": "/places/bulk-places",
+    "/update-data/location-names": "/places/location-names"
   }
 }

@@ -51,5 +51,9 @@
     "@types/react": "catalog:",
     "storybook": "catalog:",
     "typescript": "catalog:"
+  },
+  "movedPages": {
+    "/shared-likes": "/likes/shared",
+    "/viewer-likes": "/likes"
   }
 }

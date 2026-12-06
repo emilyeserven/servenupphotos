@@ -48,5 +48,9 @@
     "@types/react": "catalog:",
     "storybook": "catalog:",
     "typescript": "catalog:"
+  },
+  "movedPages": {
+    "/album-suggestions": "/albums/suggestions",
+    "/update-data/album-suggestions": "/albums/suggestions"
   }
 }
