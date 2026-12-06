@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { DescribeStylePage } from "#components/describe-style/describe-style-page";
 import { parseGridFilters } from "#components/gallery/grid-filters";
+import { LlmPage } from "#components/llm-gate";
 import { GitHubGate } from "#components/organize-page";
 import { Page } from "#components/page";
 import { type DescribeStyleSearch, parsePublishedOnly } from "#utils/style-prompt";
@@ -22,7 +23,9 @@ function DescribeStyleRoute() {
       title="Describe my style"
       description="Copy a prompt that links small versions of your photos and asks an LLM to describe your photography style. Narrow the photos down with the portfolio's filters to ask about one trip, a year, a place or a camera."
     >
-      <GitHubGate>{() => <DescribeStylePage />}</GitHubGate>
+      <LlmPage>
+        <GitHubGate>{() => <DescribeStylePage />}</GitHubGate>
+      </LlmPage>
     </Page>
   );
 }

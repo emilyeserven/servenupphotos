@@ -30,12 +30,14 @@ type server struct {
 
 // addRoutes adds Bulk Places' and Location Names' routes to r. The plugin
 // picks and finds the photos itself, from the host's photo files; the saves
-// are the host's (plugin.Places), which keeps the place files.
+// are the host's (plugin.Places), which keeps the place files. Bulk Places
+// is an LLM feature (HandleLLM), refused while the LLM features are off in
+// Settings.
 func addRoutes(r *plugin.Router, s plugin.Services) {
 	sv := &server{groups: s.PhotoGroups, places: s.Places}
-	r.HandleFunc("POST /places/bulk-places/pick", sv.handlePick)
-	r.HandleFunc("POST /places/bulk-places", sv.handleGivePlaces)
-	r.HandleFunc("POST /places/photos-by-name", sv.handlePhotosByName)
+	r.HandleLLM("POST /places/bulk-places/pick", sv.handlePick)
+	r.HandleLLM("POST /places/bulk-places", sv.handleGivePlaces)
+	r.HandleLLM("POST /places/photos-by-name", sv.handlePhotosByName)
 	r.HandleFunc("POST /places/location-names/preview", sv.handleLocationNames(false, "Couldn't read the photo and place files."))
 	r.HandleFunc("POST /places/location-names", sv.handleLocationNames(true, "Couldn't apply the location names."))
 }

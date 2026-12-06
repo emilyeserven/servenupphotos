@@ -1,5 +1,6 @@
 import { ImportCard } from "#routes/lightroom-albums/import/-components/ImportCard";
 import { PromptCard } from "#routes/lightroom-albums/import/-components/PromptCard";
+import { LlmOnly } from "@servenup/client-pipeline/src/components/llm-gate";
 import { Page } from "@servenup/client-pipeline/src/components/page";
 
 /**
@@ -13,7 +14,9 @@ export function LightroomImportPage() {
       title="Import Lightroom Albums"
       description="Have an LLM read your Lightroom folders and albums from screenshots or a screen recording, then paste its answer here. Export the list, with every stage and note, to pick up on another computer, and import that file there."
     >
-      <PromptCard />
+      <LlmOnly>
+        <PromptCard />
+      </LlmOnly>
       <ImportCard />
     </Page>
   );

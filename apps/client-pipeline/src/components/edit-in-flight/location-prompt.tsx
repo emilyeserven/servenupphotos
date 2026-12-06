@@ -5,6 +5,7 @@ import { ErrorNote } from "#components/error-note";
 import { PasteAnswer } from "#components/paste-answer";
 import type { ExifPlace, PhotoDetails } from "#components/photo-details";
 import { Button } from "#components/ui/button";
+import { useLlmEnabled } from "#hooks/use-llm-enabled";
 import { usePastedAnswer } from "#hooks/use-pasted-answer";
 import { cacheSavedEntry, placesQuery, readEntries, savePlaceMutation } from "#queries/places";
 import {
@@ -44,10 +45,12 @@ export interface LocationPrompt {
  * the photo was taken, with everything already known of its location and every place to reuse, and
  * once it's copied, a field that reads the JSON it answers with and offers to fill in the photo's
  * place, city, state, country and GPS position. Save changes then saves them like any other edit.
+ * Neither shows while the LLM features are off.
  */
 export function useLocationPrompt(props: LocationPromptProps): LocationPrompt {
   const read = useQuery(placesQuery);
   const [copied, setCopied] = useState(false);
+  const llm = useLlmEnabled();
   const clues: LocationClues = {
     details: props.details,
     exif: props.exif,
@@ -61,6 +64,7 @@ export function useLocationPrompt(props: LocationPromptProps): LocationPrompt {
       onCopied={() => setCopied(true)}
     />
   );
+  if (!llm) return { button: null, answer: null };
   return { button, answer: copied && <PasteLocation {...props} clues={clues} /> };
 }
 

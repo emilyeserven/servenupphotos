@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ErrorNote } from "#components/error-note";
 import { Button } from "#components/ui/button";
 import { Spinner } from "#components/ui/spinner";
+import { useLlmEnabled } from "#hooks/use-llm-enabled";
 import type { BulkTagPhoto } from "#queries/bulk-tags";
 import {
   type ContactSheet,
@@ -62,8 +63,10 @@ export function usePickedContactSheets(photos: BulkTagPhoto[]): ContactSheetsSta
 /**
  * Makes contact sheets of the prompt's photos in R2, so the copied prompt links a few numbered
  * sheets for the LLM to look through instead of opening every photo's link, and says what was made.
+ * Nothing while the LLM features are off, as the backend then refuses to make them.
  */
 export function ContactSheetsButton({ state }: { state: ContactSheetsState }) {
+  if (!useLlmEnabled()) return null;
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-3">

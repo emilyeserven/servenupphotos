@@ -2,6 +2,8 @@
 
 Many pipeline pages copy a prompt for an LLM: the bulk pages (tags, places, albums, genres, alt text, pruning tags, small tags, the tag library, describe my style, Lightroom albums), tag descriptions, localizations, and the sparkle buttons on the Photo page's Tags and Place fields. The Instagram caption and an uploaded photo's URL copy the same way.
 
+Every prompt and answer box here follows **Settings → LLM features**: while it's off, the copy buttons draw nothing and the answer boxes say the features are off ([LLM features](llm-features.md)).
+
 The prompts that link many photos (Autogroup, Bulk Tagging, Genre Suggestions, Bulk Places and the [Quality Check](../plugins/quality-check/docs/README.md)'s pixelation prompt) can link [contact sheets](contact-sheets.md) of them too.
 
 ## Copy, or show it in a modal

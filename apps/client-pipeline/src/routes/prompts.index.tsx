@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PaletteIcon } from "lucide-react";
+import { LlmPage } from "#components/llm-gate";
 import { Page } from "#components/page";
 import { Card, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import type { FileRoutesByTo } from "#routeTree.gen";
@@ -29,25 +30,34 @@ const PROMPT_PAGES: PromptPage[] = [
 function PromptsRoute() {
   return (
     <Page title="Prompts" description="Prompts to copy into an LLM about your photos as a whole.">
-      <div className="grid gap-4 sm:grid-cols-2">
-        {PROMPT_PAGES.map(({ title, url, icon: Icon, description }) => (
-          <Link
-            key={url}
-            to={url}
-            className="rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-          >
-            <Card className="h-full transition-colors hover:bg-muted/50">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Icon className="size-4" aria-hidden />
-                  {title}
-                </CardTitle>
-                <CardDescription>{description}</CardDescription>
-              </CardHeader>
-            </Card>
-          </Link>
-        ))}
-      </div>
+      <LlmPage>
+        <PromptCards />
+      </LlmPage>
     </Page>
+  );
+}
+
+/** A card linking to each page under Prompts. */
+function PromptCards() {
+  return (
+    <div className="grid gap-4 sm:grid-cols-2">
+      {PROMPT_PAGES.map(({ title, url, icon: Icon, description }) => (
+        <Link
+          key={url}
+          to={url}
+          className="rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        >
+          <Card className="h-full transition-colors hover:bg-muted/50">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Icon className="size-4" aria-hidden />
+                {title}
+              </CardTitle>
+              <CardDescription>{description}</CardDescription>
+            </CardHeader>
+          </Card>
+        </Link>
+      ))}
+    </div>
   );
 }

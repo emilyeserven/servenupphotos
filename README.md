@@ -123,6 +123,8 @@ git add -A && git commit -m "Start with empty photo data" && git push
 
 Most of what the site and the pipeline do is a plugin, each a folder in `plugins/`. Leave them all for now and switch off the ones you don't want later in the pipeline's Settings, or delete their folders now. See [Plugins](#plugins).
 
+Not using an LLM? **Settings › LLM features** turns off every prompt, answer box and LLM page in the pipeline and its plugins (Alt Text, Bulk tagging, Album Suggestions, Hermes and the rest) with one switch, and the backend refuses their routes too. It's on by default ([LLM features](docs/llm-features.md)).
+
 ### 4. Set your site's name and domain
 
 These name this site and need your own values:
@@ -219,7 +221,7 @@ Some plugins need others, and are off while one they need is off or deleted (eac
 
 #### Switching a plugin off
 
-**Settings › Plugins** in the pipeline has a switch for each plugin. Switching one off takes effect in the pipeline at once, with no restart, and saves `plugins/<id>.json` as a change waiting for Commit; once that's merged, the portfolio's next build leaves the plugin out entirely. Its data files stay in the repository, unused, so switching it back on brings everything back. This is the easy way to try a slimmer site ([Plugin architecture › The portfolio](docs/plugin-architecture.md#the-portfolio)).
+**Settings › Plugins** in the pipeline has a switch for each plugin. Switching one off takes effect in the pipeline at once, with no restart, and saves `plugins/<id>.json` as a change waiting for Commit; once that's merged, the portfolio's next build leaves the plugin out entirely. Its data files stay in the repository, unused, so switching it back on brings everything back. This is the easy way to try a slimmer site ([Plugin architecture › The portfolio](docs/plugin-architecture.md#the-portfolio)). For a pipeline without an LLM, **Settings › LLM features** switches off every plugin's LLM parts at once instead ([LLM features](docs/llm-features.md)).
 
 #### Deleting a plugin
 
