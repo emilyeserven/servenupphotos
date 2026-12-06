@@ -22,7 +22,6 @@ import { Route as InFlightRouteImport } from './routes/in-flight'
 import { Route as QuickEditRouteImport } from './routes/quick-edit'
 import { Route as ReEditRouteImport } from './routes/re-edit'
 import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as SiteSpotlightRouteImport } from './routes/site-spotlight'
 import { Route as SizesRouteImport } from './routes/sizes'
 import { Route as UpdateDataRouteImport } from './routes/update-data'
 import { Route as AlbumsIndexRouteImport } from './../../../plugins/albums/client-pipeline/src/routes/albums/index'
@@ -51,6 +50,7 @@ import { Route as RelatedPhotosIndexRouteImport } from './../../../plugins/relat
 import { Route as SettingsDotindexRouteImport } from './routes/settings.index'
 import { Route as SettingsDotsectionRouteImport } from './routes/settings.$section'
 import { Route as Settings_DotstatusRouteImport } from './routes/settings_.status'
+import { Route as SiteSpotlightIndexRouteImport } from './../../../plugins/site-spotlight/client-pipeline/src/routes/site-spotlight/index'
 import { Route as TagsIndexRouteImport } from './../../../plugins/tags/client-pipeline/src/routes/tags/index'
 import { Route as TagsIdRouteImport } from './../../../plugins/tags/client-pipeline/src/routes/tags/$id'
 import { Route as TripsIndexRouteImport } from './../../../plugins/trips/client-pipeline/src/routes/trips/index'
@@ -142,11 +142,6 @@ const ReEditRoute = ReEditRouteImport.update({
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SiteSpotlightRoute = SiteSpotlightRouteImport.update({
-  id: '/site-spotlight',
-  path: '/site-spotlight',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SizesRoute = SizesRouteImport.update({
@@ -287,6 +282,11 @@ const SettingsDotsectionRoute = SettingsDotsectionRouteImport.update({
 const Settings_DotstatusRoute = Settings_DotstatusRouteImport.update({
   id: '/settings_/status',
   path: '/settings/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SiteSpotlightIndexRoute = SiteSpotlightIndexRouteImport.update({
+  id: '/site-spotlight/',
+  path: '/site-spotlight/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TagsIndexRoute = TagsIndexRouteImport.update({
@@ -442,7 +442,6 @@ export interface FileRoutesByFullPath {
   '/quick-edit': typeof QuickEditRoute
   '/re-edit': typeof ReEditRoute
   '/settings': typeof SettingsRouteWithChildren
-  '/site-spotlight': typeof SiteSpotlightRoute
   '/sizes': typeof SizesRoute
   '/update-data': typeof UpdateDataRouteWithChildren
   '/albums/$id': typeof AlbumsIdRouteWithChildren
@@ -473,6 +472,7 @@ export interface FileRoutesByFullPath {
   '/prompts/': typeof PromptsDotindexRoute
   '/related-photos/': typeof RelatedPhotosIndexRoute
   '/settings/': typeof SettingsDotindexRoute
+  '/site-spotlight/': typeof SiteSpotlightIndexRoute
   '/tags/': typeof TagsIndexRoute
   '/trips/': typeof TripsIndexRoute
   '/update-data/': typeof UpdateDataDotindexRoute
@@ -512,7 +512,6 @@ export interface FileRoutesByTo {
   '/in-flight': typeof InFlightRoute
   '/quick-edit': typeof QuickEditRoute
   '/re-edit': typeof ReEditRoute
-  '/site-spotlight': typeof SiteSpotlightRoute
   '/sizes': typeof SizesRoute
   '/genres/$id': typeof GenresIdRoute
   '/prompts/describe-style': typeof PromptsDotdescribeStyleRoute
@@ -541,6 +540,7 @@ export interface FileRoutesByTo {
   '/prompts': typeof PromptsDotindexRoute
   '/related-photos': typeof RelatedPhotosIndexRoute
   '/settings': typeof SettingsDotindexRoute
+  '/site-spotlight': typeof SiteSpotlightIndexRoute
   '/tags': typeof TagsIndexRoute
   '/trips': typeof TripsIndexRoute
   '/update-data': typeof UpdateDataDotindexRoute
@@ -582,7 +582,6 @@ export interface FileRoutesById {
   '/quick-edit': typeof QuickEditRoute
   '/re-edit': typeof ReEditRoute
   '/settings': typeof SettingsRouteWithChildren
-  '/site-spotlight': typeof SiteSpotlightRoute
   '/sizes': typeof SizesRoute
   '/update-data': typeof UpdateDataRouteWithChildren
   '/albums/$id': typeof AlbumsIdRouteWithChildren
@@ -613,6 +612,7 @@ export interface FileRoutesById {
   '/prompts/': typeof PromptsDotindexRoute
   '/related-photos/': typeof RelatedPhotosIndexRoute
   '/settings/': typeof SettingsDotindexRoute
+  '/site-spotlight/': typeof SiteSpotlightIndexRoute
   '/tags/': typeof TagsIndexRoute
   '/trips/': typeof TripsIndexRoute
   '/update-data/': typeof UpdateDataDotindexRoute
@@ -655,7 +655,6 @@ export interface FileRouteTypes {
     | '/quick-edit'
     | '/re-edit'
     | '/settings'
-    | '/site-spotlight'
     | '/sizes'
     | '/update-data'
     | '/albums/$id'
@@ -686,6 +685,7 @@ export interface FileRouteTypes {
     | '/prompts/'
     | '/related-photos/'
     | '/settings/'
+    | '/site-spotlight/'
     | '/tags/'
     | '/trips/'
     | '/update-data/'
@@ -725,7 +725,6 @@ export interface FileRouteTypes {
     | '/in-flight'
     | '/quick-edit'
     | '/re-edit'
-    | '/site-spotlight'
     | '/sizes'
     | '/genres/$id'
     | '/prompts/describe-style'
@@ -754,6 +753,7 @@ export interface FileRouteTypes {
     | '/prompts'
     | '/related-photos'
     | '/settings'
+    | '/site-spotlight'
     | '/tags'
     | '/trips'
     | '/update-data'
@@ -794,7 +794,6 @@ export interface FileRouteTypes {
     | '/quick-edit'
     | '/re-edit'
     | '/settings'
-    | '/site-spotlight'
     | '/sizes'
     | '/update-data'
     | '/albums/$id'
@@ -825,6 +824,7 @@ export interface FileRouteTypes {
     | '/prompts/'
     | '/related-photos/'
     | '/settings/'
+    | '/site-spotlight/'
     | '/tags/'
     | '/trips/'
     | '/update-data/'
@@ -866,7 +866,6 @@ export interface RootRouteChildren {
   QuickEditRoute: typeof QuickEditRoute
   ReEditRoute: typeof ReEditRoute
   SettingsRoute: typeof SettingsRouteWithChildren
-  SiteSpotlightRoute: typeof SiteSpotlightRoute
   SizesRoute: typeof SizesRoute
   UpdateDataRoute: typeof UpdateDataRouteWithChildren
   AlbumsIdRoute: typeof AlbumsIdRouteWithChildren
@@ -894,6 +893,7 @@ export interface RootRouteChildren {
   PrintingIndexRoute: typeof PrintingIndexRoute
   PromptsDotindexRoute: typeof PromptsDotindexRoute
   RelatedPhotosIndexRoute: typeof RelatedPhotosIndexRoute
+  SiteSpotlightIndexRoute: typeof SiteSpotlightIndexRoute
   TagsIndexRoute: typeof TagsIndexRoute
   TripsIndexRoute: typeof TripsIndexRoute
   BooksIdPartRoute: typeof BooksIdPartRoute
@@ -1008,13 +1008,6 @@ declare module '@tanstack/react-router' {
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/site-spotlight': {
-      id: '/site-spotlight'
-      path: '/site-spotlight'
-      fullPath: '/site-spotlight'
-      preLoaderRoute: typeof SiteSpotlightRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sizes': {
@@ -1211,6 +1204,13 @@ declare module '@tanstack/react-router' {
       path: '/settings/status'
       fullPath: '/settings/status'
       preLoaderRoute: typeof Settings_DotstatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/site-spotlight/': {
+      id: '/site-spotlight/'
+      path: '/site-spotlight'
+      fullPath: '/site-spotlight/'
+      preLoaderRoute: typeof SiteSpotlightIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tags/': {
@@ -1463,7 +1463,6 @@ const rootRouteChildren: RootRouteChildren = {
   QuickEditRoute: QuickEditRoute,
   ReEditRoute: ReEditRoute,
   SettingsRoute: SettingsRouteWithChildren,
-  SiteSpotlightRoute: SiteSpotlightRoute,
   SizesRoute: SizesRoute,
   UpdateDataRoute: UpdateDataRouteWithChildren,
   AlbumsIdRoute: AlbumsIdRouteWithChildren,
@@ -1491,6 +1490,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrintingIndexRoute: PrintingIndexRoute,
   PromptsDotindexRoute: PromptsDotindexRoute,
   RelatedPhotosIndexRoute: RelatedPhotosIndexRoute,
+  SiteSpotlightIndexRoute: SiteSpotlightIndexRoute,
   TagsIndexRoute: TagsIndexRoute,
   TripsIndexRoute: TripsIndexRoute,
   BooksIdPartRoute: BooksIdPartRoute,

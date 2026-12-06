@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ZoneFocus } from "#components/zone-focus";
+import { ZoneFocus } from "#routes/site-spotlight/-components/ZoneFocus";
 import { spotlightZones } from "#utils/site-spotlight";
-import { storyCombinedPhotos } from "#utils/story-data";
+import { storyCombinedPhotos } from "@servenup/client-pipeline/src/utils/story-data";
 
 const meta = {
   component: ZoneFocus,
