@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { type LinkOptions, useParams } from "@tanstack/react-router";
+import type { LinkOptions } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import {
   type Group,
@@ -28,12 +28,6 @@ export function fixedCrumbs(...titles: string[]): RouteCrumbs {
   const crumbs = titles.map((title) => ({ title }));
   return ({ children }) => children(crumbs);
 }
-
-/** An album's breadcrumbs: its parent albums, each a link, then its own name. */
-export const AlbumCrumbs: RouteCrumbs = ({ children }) => {
-  const { id } = useParams({ from: "/albums/$id" });
-  return children(useGroupCrumbs("albums", id));
-};
 
 /** Each kind's page for one album, tag or genre. */
 const GROUP_PAGES = { albums: "/albums/$id", tags: "/tags/$id", genres: "/genres/$id" } as const;

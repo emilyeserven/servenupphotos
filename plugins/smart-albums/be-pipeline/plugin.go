@@ -23,7 +23,9 @@ func init() {
 		// Smart Albums were in the pipeline before it had plugins, so anyone
 		// who made one keeps it until they switch the plugin off.
 		OnByDefault: true,
-		DataKinds:   []plugin.DataKind{Kind},
-		Routes:      addRoutes,
+		// A Smart Album is an album, with its page in the Albums plugin.
+		Requires:  []string{"albums"},
+		DataKinds: []plugin.DataKind{Kind},
+		Routes:    addRoutes,
 	})
 }

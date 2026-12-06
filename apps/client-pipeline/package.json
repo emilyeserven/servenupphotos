@@ -83,6 +83,7 @@
     "@fontsource/noto-sans-arabic": "catalog:",
     "@fontsource/noto-sans-jp": "catalog:",
     "@fontsource/noto-sans-kr": "catalog:",
+    "@servenup/albums-client-pipeline": "workspace:*",
     "@servenup/bio-client-pipeline": "workspace:*",
     "@servenup/books-client-pipeline": "workspace:*",
     "@servenup/camera-overrides-client-pipeline": "workspace:*",

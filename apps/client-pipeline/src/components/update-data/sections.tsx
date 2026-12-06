@@ -83,7 +83,8 @@ export const movedSections: Readonly<Record<string, string>> = {
   "bulk-places": "/places/bulk-places",
   // Genre Suggestions, now in the Genres plugin.
   "genre-suggestions": "/genres/suggestions",
-  "album-suggestions": "/album-suggestions",
+  // Album Suggestions, now in the Albums plugin.
+  "album-suggestions": "/albums/suggestions",
   // The tag tools, now in the Tags plugin.
   "bulk-tagging": "/tags/tools/bulk-tagging",
   "tag-library": "/tags/tools/tag-library",

@@ -4,6 +4,7 @@ go 1.26.0
 
 use (
 	./apps/be-pipeline
+	./plugins/albums/be-pipeline
 	./plugins/analytics/be-pipeline
 	./plugins/bio/be-pipeline
 	./plugins/books/be-pipeline

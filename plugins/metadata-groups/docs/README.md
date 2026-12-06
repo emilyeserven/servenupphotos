@@ -67,7 +67,7 @@ A save is refused with a 409 when another group of its field has its name, or it
 
 Metadata Groups is a plugin (`plugins/metadata-groups`, [Plugin architecture](../../../docs/plugin-architecture.md)), on by default, switched in Settings → Plugins.
 
-- **be-pipeline:** the group kind (key `metainfo`, kept so the API's answers don't change), its save and remove routes, and the checks above as the kind's `Clash` and `InUse`. Its `TakenNames` gives every group's name, so the [album](../../../docs/update-data/album-suggestions.md), [genre](../../genres/docs/genre-suggestions.md) and [bulk tag](../../tags/docs/bulk-tagging.md) answers don't make a new group with a metadata group's name.
+- **be-pipeline:** the group kind (key `metainfo`, kept so the API's answers don't change), its save and remove routes, and the checks above as the kind's `Clash` and `InUse`. Its `TakenNames` gives every group's name, so the [album](../../albums/docs/album-suggestions.md), [genre](../../genres/docs/genre-suggestions.md) and [bulk tag](../../tags/docs/bulk-tagging.md) answers don't make a new group with a metadata group's name.
 - **client-pipeline:** the page (`src/routes/metadata-groups/`), its sidebar entry, and two manifest fields the host reads from every switched-on plugin: `metaGroups`, the groups the Gallery's Grid filters list (the host's `MetaGroupsSync` hands them to the shared filters), and `takenNames`, the names the tag and album prompts list as taken and a pasted tag skips (`useTakenNames`).
 - **portfolio:** its manifest's `metaGroups`, read from `METADATAGROUPS.json` (or its `.local.json`), which the portfolio hands to the shared filters and Numbers at load.
 

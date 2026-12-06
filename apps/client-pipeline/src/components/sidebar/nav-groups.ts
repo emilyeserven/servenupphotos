@@ -1,11 +1,9 @@
 import {
   ActivityIcon,
-  BookImageIcon,
   CameraIcon,
   DatabaseIcon,
   ImageIcon,
   LayoutGridIcon,
-  LightbulbIcon,
   type LucideIcon,
   MessageSquareQuoteIcon,
   MessageSquareTextIcon,
@@ -94,14 +92,8 @@ export const navGroups: readonly NavGroup[] = [
   },
   {
     title: "Organize",
-    items: [
-      {
-        title: "Albums",
-        url: "/albums",
-        icon: BookImageIcon,
-        children: [{ title: "Album Suggestions", url: "/album-suggestions", icon: LightbulbIcon }],
-      },
-    ],
+    // Albums, Tags and Genres are plugins, in the section's slot.
+    items: [],
   },
   {
     title: "Publish",

@@ -17,8 +17,8 @@ import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SpotlightRouteImport } from './routes/spotlight'
 import { Route as TableRouteImport } from './routes/table'
 import { Route as TimelineRouteImport } from './../../../plugins/timeline/portfolio/src/routes/timeline'
-import { Route as AlbumsDotindexRouteImport } from './routes/albums.index'
-import { Route as AlbumsDotidRouteImport } from './routes/albums.$id'
+import { Route as AlbumsIndexRouteImport } from './../../../plugins/albums/portfolio/src/routes/albums/index'
+import { Route as AlbumsIdRouteImport } from './../../../plugins/albums/portfolio/src/routes/albums/$id'
 import { Route as BioIndexRouteImport } from './../../../plugins/bio/portfolio/src/routes/bio/index'
 import { Route as BooksIndexRouteImport } from './../../../plugins/books/portfolio/src/routes/books/index'
 import { Route as GraphIndexRouteImport } from './../../../plugins/graph/portfolio/src/routes/graph/index'
@@ -73,12 +73,12 @@ const TimelineRoute = TimelineRouteImport.update({
   path: '/timeline',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AlbumsDotindexRoute = AlbumsDotindexRouteImport.update({
+const AlbumsIndexRoute = AlbumsIndexRouteImport.update({
   id: '/albums/',
   path: '/albums/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AlbumsDotidRoute = AlbumsDotidRouteImport.update({
+const AlbumsIdRoute = AlbumsIdRouteImport.update({
   id: '/albums/$id',
   path: '/albums/$id',
   getParentRoute: () => rootRouteImport,
@@ -158,10 +158,10 @@ export interface FileRoutesByFullPath {
   '/spotlight': typeof SpotlightRoute
   '/table': typeof TableRoute
   '/timeline': typeof TimelineRoute
-  '/albums/$id': typeof AlbumsDotidRoute
+  '/albums/$id': typeof AlbumsIdRoute
   '/maps/all': typeof MapsDotallRoute
   '/photos/$id': typeof PhotosDotidRoute
-  '/albums/': typeof AlbumsDotindexRoute
+  '/albums/': typeof AlbumsIndexRoute
   '/bio/': typeof BioIndexRoute
   '/books/': typeof BooksIndexRoute
   '/graph/': typeof GraphIndexRoute
@@ -183,10 +183,10 @@ export interface FileRoutesByTo {
   '/spotlight': typeof SpotlightRoute
   '/table': typeof TableRoute
   '/timeline': typeof TimelineRoute
-  '/albums/$id': typeof AlbumsDotidRoute
+  '/albums/$id': typeof AlbumsIdRoute
   '/maps/all': typeof MapsDotallRoute
   '/photos/$id': typeof PhotosDotidRoute
-  '/albums': typeof AlbumsDotindexRoute
+  '/albums': typeof AlbumsIndexRoute
   '/bio': typeof BioIndexRoute
   '/books': typeof BooksIndexRoute
   '/graph': typeof GraphIndexRoute
@@ -209,10 +209,10 @@ export interface FileRoutesById {
   '/spotlight': typeof SpotlightRoute
   '/table': typeof TableRoute
   '/timeline': typeof TimelineRoute
-  '/albums/$id': typeof AlbumsDotidRoute
+  '/albums/$id': typeof AlbumsIdRoute
   '/maps/all': typeof MapsDotallRoute
   '/photos/$id': typeof PhotosDotidRoute
-  '/albums/': typeof AlbumsDotindexRoute
+  '/albums/': typeof AlbumsIndexRoute
   '/bio/': typeof BioIndexRoute
   '/books/': typeof BooksIndexRoute
   '/graph/': typeof GraphIndexRoute
@@ -312,10 +312,10 @@ export interface RootRouteChildren {
   SpotlightRoute: typeof SpotlightRoute
   TableRoute: typeof TableRoute
   TimelineRoute: typeof TimelineRoute
-  AlbumsDotidRoute: typeof AlbumsDotidRoute
+  AlbumsIdRoute: typeof AlbumsIdRoute
   MapsDotallRoute: typeof MapsDotallRoute
   PhotosDotidRoute: typeof PhotosDotidRoute
-  AlbumsDotindexRoute: typeof AlbumsDotindexRoute
+  AlbumsIndexRoute: typeof AlbumsIndexRoute
   BioIndexRoute: typeof BioIndexRoute
   BooksIndexRoute: typeof BooksIndexRoute
   GraphIndexRoute: typeof GraphIndexRoute
@@ -391,14 +391,14 @@ declare module '@tanstack/react-router' {
       id: '/albums/'
       path: '/albums'
       fullPath: '/albums/'
-      preLoaderRoute: typeof AlbumsDotindexRouteImport
+      preLoaderRoute: typeof AlbumsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/albums/$id': {
       id: '/albums/$id'
       path: '/albums/$id'
       fullPath: '/albums/$id'
-      preLoaderRoute: typeof AlbumsDotidRouteImport
+      preLoaderRoute: typeof AlbumsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bio/': {
@@ -504,10 +504,10 @@ const rootRouteChildren: RootRouteChildren = {
   SpotlightRoute: SpotlightRoute,
   TableRoute: TableRoute,
   TimelineRoute: TimelineRoute,
-  AlbumsDotidRoute: AlbumsDotidRoute,
+  AlbumsIdRoute: AlbumsIdRoute,
   MapsDotallRoute: MapsDotallRoute,
   PhotosDotidRoute: PhotosDotidRoute,
-  AlbumsDotindexRoute: AlbumsDotindexRoute,
+  AlbumsIndexRoute: AlbumsIndexRoute,
   BioIndexRoute: BioIndexRoute,
   BooksIndexRoute: BooksIndexRoute,
   GraphIndexRoute: GraphIndexRoute,

@@ -1,6 +1,18 @@
 // Sample answers for the routes in routes_plugins.go: the plugins compiled into the backend and
 // their switches.
 
+/** The Albums plugin, switched on, as GET /api/plugins lists it. */
+const ALBUMS = {
+  id: "albums",
+  name: "Albums",
+  description:
+    "The Albums pages and Album Suggestions in the pipeline, and the Albums pages on the portfolio.",
+  icon: "book-image",
+  enabled: true,
+  switchedOn: true,
+  requires: [],
+};
+
 /** The Analytics plugin (Umami on the portfolio), switched on, as GET /api/plugins lists it. */
 const ANALYTICS = {
   id: "analytics",
@@ -308,7 +320,7 @@ const SMART_ALBUMS = {
   icon: "wand-sparkles",
   enabled: true,
   switchedOn: true,
-  requires: [],
+  requires: ["albums"],
 };
 
 /** The Stats plugin (the portfolio's Numbers page), switched on, as GET /api/plugins lists it. */
@@ -382,6 +394,7 @@ export function pluginsFixtures() {
   return {
     "GET /api/plugins": {
       plugins: [
+        ALBUMS,
         ANALYTICS,
         BIO,
         BOOKS,
@@ -415,6 +428,7 @@ export function pluginsFixtures() {
         TRIPS,
       ],
     },
+    "PUT /api/plugins/albums": ({ body }) => switched(ALBUMS, body),
     "PUT /api/plugins/analytics": ({ body }) => switched(ANALYTICS, body),
     "PUT /api/plugins/bio": ({ body }) => switched(BIO, body),
     "PUT /api/plugins/books": ({ body }) => switched(BOOKS, body),
