@@ -48,7 +48,6 @@ type bulkPhoto struct {
 // readBulkPhoto reads what a pick compares from f, a readable photo file.
 func readBulkPhoto(f photoFile) bulkPhoto {
 	var data struct {
-		Albums                       []string
 		Places                       []struct{ ID string }
 		City, CustomCity             *string
 		Country, CustomCountry       *string
@@ -56,7 +55,7 @@ func readBulkPhoto(f photoFile) bulkPhoto {
 	}
 	_ = json.Unmarshal(f.content, &data)
 	p := bulkPhoto{
-		file: f, name: strings.TrimSuffix(path.Base(f.path), path.Ext(f.path)), albums: data.Albums, tags: f.listed[Tags.Folder], genres: f.listed[Genres.Folder],
+		file: f, name: strings.TrimSuffix(path.Base(f.path), path.Ext(f.path)), albums: f.listed[Albums.Folder], tags: f.listed[Tags.Folder], genres: f.listed[Genres.Folder],
 		city:    strings.ToLower(firstText(data.CustomCity, data.City)),
 		country: strings.ToLower(firstText(data.CustomCountry, data.Country)),
 		date:    firstText(data.CustomCreateDate, data.CreateDate),

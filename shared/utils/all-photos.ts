@@ -1,6 +1,6 @@
 import { onAlbumPickers, withPickedAlbums } from "#utils/album-pickers";
 import { withGroupMembers } from "#utils/group-members";
-import { genres, tags } from "#utils/groups";
+import { albums, genres, tags } from "#utils/groups";
 import { shownTiers } from "#utils/lower-tier";
 import { type Photo, type PhotoEntry, photosFromData } from "#utils/photos";
 
@@ -14,11 +14,13 @@ const localData = Object.values(
 )[0];
 
 /**
- * entries, each with the tags and genres whose files list it, as `tags` and `genres`
- * (`plugins/tags/docs/README.md`, `plugins/genres/docs/README.md`).
+ * entries, each with the albums, tags and genres whose files list it, as `albums`, `tags` and
+ * `genres` (`plugins/albums/docs/README.md`, `plugins/tags/docs/README.md`,
+ * `plugins/genres/docs/README.md`).
  */
 function photosWithGroups(entries: PhotoEntry[]): PhotoEntry[] {
-  return withGroupMembers(withGroupMembers(entries, tags, "tags"), genres, "genres");
+  const withAlbums = withGroupMembers(entries, albums, "albums");
+  return withGroupMembers(withGroupMembers(withAlbums, tags, "tags"), genres, "genres");
 }
 
 const localPhotos = localData ? photosFromData(photosWithGroups(localData)) : [];

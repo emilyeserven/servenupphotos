@@ -19,9 +19,9 @@ import (
 
 // Kind is a way of organizing photos: albums, tags or photographic genres.
 // Each album, tag or genre is one JSON file in its kind's folder, named by
-// its ID, and CI combines them into the kind's AllFile. A photo lists the IDs
-// of its albums in its "albums" key; each tag and genre file lists its photos
-// instead (see ListsPhotos).
+// its ID, and CI combines them into the kind's AllFile. Each album, tag and
+// genre file lists its photos (see ListsPhotos); the photo files don't list
+// them.
 // An album, tag or genre may have one parent of its own kind, by ID.
 type Kind struct {
 	// Name is the kind's singular name, as shown: "album", "tag" or "genre".
@@ -31,7 +31,7 @@ type Kind struct {
 	// AllFile is the combined list of the kind's files, rebuilt by CI.
 	AllFile string
 	// ListsPhotos is true for a kind whose files list their photos by ID in
-	// "photos", as tags and genres do, instead of each photo file listing them in its
+	// "photos", as albums, tags and genres do, instead of each photo file listing them in its
 	// key named Folder (see members.go). The pipeline's answers still give
 	// each photo its IDs under that key, so pages read and save them as they
 	// did.
@@ -41,7 +41,7 @@ type Kind struct {
 // The kinds, which share one namespace of IDs and names so a photo's albums,
 // tags and genres never collide.
 var (
-	Albums = Kind{Name: "album", Folder: "albums", AllFile: "ALLALBUMS.json"}
+	Albums = Kind{Name: "album", Folder: "albums", AllFile: "ALLALBUMS.json", ListsPhotos: true}
 	// Tags are the Tags plugin's data kind (plugins/tags), named here for
 	// the tag routes and tag tools the host still answers until they move
 	// into the plugin.
@@ -133,7 +133,7 @@ type groupJSON struct {
 	Hidden bool `json:"hidden,omitempty"`
 	// Favorite is true for a tag pinned to the top of the tag lists.
 	Favorite bool `json:"favorite,omitempty"`
-	// Photos is the IDs of a tag's or genre's photos, in order, for a kind whose files
+	// Photos is the IDs of an album's, tag's or genre's photos, in order, for a kind whose files
 	// list their photos (see Kind.ListsPhotos).
 	Photos []int `json:"photos,omitempty"`
 }
@@ -171,7 +171,8 @@ type albumJSON struct {
 	Hidden bool `json:"hidden,omitempty"`
 	// Favorite is only for tags; albums never set it.
 	Favorite bool `json:"favorite,omitempty"`
-	// Photos is only for tags and genres; albums never set it.
+	// Photos is the IDs of the album's photos, in order of ID (see
+	// Kind.ListsPhotos); PhotoOrder is the order the portfolio shows them in.
 	Photos []int `json:"photos,omitempty"`
 }
 
@@ -220,7 +221,7 @@ type Group struct {
 	// Favorite is true for a favorite tag, which the pipeline's and the
 	// portfolio's tag lists show first.
 	Favorite bool `json:"favorite,omitempty"`
-	// Photos is the IDs of a tag's or genre's photos, in order; empty for a kind
+	// Photos is the IDs of an album's, tag's or genre's photos, in order; empty for a kind
 	// whose photos list it (see Kind.ListsPhotos).
 	Photos []int  `json:"photos,omitempty"`
 	Path   string `json:"path"`

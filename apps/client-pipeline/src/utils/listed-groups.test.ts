@@ -10,22 +10,24 @@ const file = (data: unknown[]): CombinedFile => ({
   data,
 });
 
-/** Combined lists with only photos, tags and genres in them, which is all withListedGroups reads. */
-function lists(photos: unknown[], tags: unknown[], genres: unknown[]) {
+/** Combined lists with only photos, albums, tags and genres in them, which is all withListedGroups reads. */
+function lists(photos: unknown[], albums: unknown[], tags: unknown[], genres: unknown[]) {
   return {
     photos: file(photos),
+    albums: file(albums),
     tags: file(tags),
     genres: file(genres),
   } as unknown as CombinedData["base"];
 }
 
-test("withListedGroups gives each photo the tags and genres whose files list it, at each ref", () => {
+test("withListedGroups gives each photo the albums, tags and genres whose files list it, at each ref", () => {
   const data = {
     repo: "",
     folder: "",
     base: {
       ...lists(
         [{ id: 1 }, { id: 2 }],
+        [{ id: "japan", photos: [1, 2] }],
         [{ id: "night", photos: [2] }],
         [{ id: "street", photos: [1] }],
       ),
@@ -35,15 +37,15 @@ test("withListedGroups gives each photo the tags and genres whose files list it,
   } as CombinedData;
   const photos = withListedGroups(data).base.photos.data;
   assert.deepEqual(photos, [
-    { id: 1, tags: [], genres: ["street"] },
-    { id: 2, tags: ["night"], genres: [] },
+    { id: 1, albums: ["japan"], tags: [], genres: ["street"] },
+    { id: 2, albums: ["japan"], tags: ["night"], genres: [] },
   ]);
 });
 
-test("withoutListedGroups takes the tags and genres back out of a photo file", () => {
-  assert.deepEqual(withoutListedGroups({ id: 1, genres: ["street"], tags: [], albums: [] }), {
-    id: 1,
-    albums: [],
-  });
+test("withoutListedGroups takes the albums, tags and genres back out of a photo file", () => {
+  assert.deepEqual(
+    withoutListedGroups({ id: 1, genres: ["street"], tags: [], albums: [], title: "Bee" }),
+    { id: 1, title: "Bee" },
+  );
   assert.equal(withoutListedGroups(undefined), undefined);
 });

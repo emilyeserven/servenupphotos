@@ -201,13 +201,12 @@ export interface PhotoEntry {
   spotlightZoneFocus?: Record<string, Partial<ZoneFocus>>;
   /** The places it was taken, from PLACES.json, each with how the photo relates to it; older entries don't have them. */
   places?: PhotoPlaces;
-  /** The IDs of the photo's albums; older entries were saved without them. */
-  albums?: string[];
   /**
-   * The IDs of the photo's tags and genres. The photo files don't list them: each tag and genre file
-   * lists its photos, and the code that reads the list gives each entry its tags and genres
-   * (`withGroupMembers`).
+   * The IDs of the photo's albums, tags and genres. The photo files don't list them: each album, tag
+   * and genre file lists its photos, and the code that reads the list gives each entry its albums,
+   * tags and genres (`withGroupMembers`).
    */
+  albums?: string[];
   tags?: string[];
   genres?: string[];
   /** The photo's color summary, saved by the pipeline; older entries don't have it. */

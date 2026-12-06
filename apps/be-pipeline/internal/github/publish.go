@@ -37,7 +37,7 @@ type Photo struct {
 	Sanitized exif.Sanitized `json:"sanitized"`
 	// Albums, Tags and Genres are the IDs of the albums, tags and
 	// photographic genres to save the photo in; none when they're left out.
-	// Tags and Genres are saved in the tag and genre files (see
+	// They're saved in the album, tag and genre files (see
 	// Kind.ListsPhotos).
 	Albums []string `json:"albums,omitempty"`
 	Tags   []string `json:"tags,omitempty"`
@@ -90,10 +90,8 @@ type photoJSON struct {
 	// nil while it's a draft.
 	AddedDate *string `json:"addedDate"`
 	exif.Sanitized
-	// Albums are the IDs of the albums the photo is in. Its tags and
-	// photographic genres aren't here: each tag and genre file lists its
-	// photos (see Kind.ListsPhotos).
-	Albums []string `json:"albums"`
+	// The photo's albums, tags and photographic genres aren't here: each
+	// album, tag and genre file lists its photos (see Kind.ListsPhotos).
 	// Places are where the photo was taken, by place ID, each with how the
 	// photo relates to it. The place name is kept in PlaceName too, for the
 	// portfolio.
@@ -175,7 +173,7 @@ func newPhotoJSON(file string, s exif.Sanitized) photoJSON {
 		s.ExifOriginals = map[string]json.RawMessage{}
 	}
 	return photoJSON{
-		Title: s.Title, Comment: s.Comment, AltText: s.AltText, Notes: s.Notes, File: file, Sanitized: s, Albums: []string{},
+		Title: s.Title, Comment: s.Comment, AltText: s.AltText, Notes: s.Notes, File: file, Sanitized: s,
 		Places: []PhotoPlace{}, SpotlightZones: []string{}, SocialPosts: []SocialPost{},
 	}
 }
@@ -268,7 +266,6 @@ func (c *Client) Publish(ctx context.Context, gh settings.GitHub, photo Photo) (
 	data := newPhotoJSON(photo.File, photo.Sanitized)
 	id := w.nextID(folder)
 	data.ID = &id
-	data.Albums = appendMissing(data.Albums, photo.Albums)
 	data.Places = append(data.Places, photo.Places...)
 	data.NoGPS = photo.NoGPS
 	data.Colors, data.PerceptualHash = photo.Colors, photo.PerceptualHash
@@ -283,18 +280,21 @@ func (c *Client) Publish(ctx context.Context, gh settings.GitHub, photo Photo) (
 	return c.saveNewFile(w, path, w.stampAdded(append(content, '\n'), c.now()), groups...)
 }
 
-// newPhotoMembers is the tag and genre files that list a new photo, with id,
-// in photo's tags and genres (see Kind.ListsPhotos).
+// newPhotoMembers is the album, tag and genre files that list a new photo,
+// with id, in photo's albums, tags and genres (see Kind.ListsPhotos).
 func newPhotoMembers(w *workspace, id int, photo Photo) ([]ScanChange, *PublishError) {
-	tags, perr := w.memberChanges(Tags, nil, []memberEdit{{photo: id, ids: appendMissing(nil, photo.Tags)}})
-	if perr != nil {
-		return nil, perr
+	var out []ScanChange
+	for _, k := range []struct {
+		kind Kind
+		ids  []string
+	}{{Albums, photo.Albums}, {Tags, photo.Tags}, {Genres, photo.Genres}} {
+		changes, perr := w.memberChanges(k.kind, nil, []memberEdit{{photo: id, ids: appendMissing(nil, k.ids)}})
+		if perr != nil {
+			return nil, perr
+		}
+		out = append(out, changes...)
 	}
-	genres, perr := w.memberChanges(Genres, nil, []memberEdit{{photo: id, ids: appendMissing(nil, photo.Genres)}})
-	if perr != nil {
-		return nil, perr
-	}
-	return append(tags, genres...), nil
+	return out, nil
 }
 
 // saveNewFile saves content as path, a new file, in the pending changes, with

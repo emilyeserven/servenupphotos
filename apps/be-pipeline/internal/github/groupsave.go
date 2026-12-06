@@ -1,11 +1,9 @@
 package github
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"net/http"
-	"slices"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 
@@ -41,21 +39,7 @@ func (c *Client) saveGroupsOnPhotos(ctx context.Context, gh settings.GitHub, kin
 	if perr != nil {
 		return groupsSaved{}, perr
 	}
-	if kind.ListsPhotos {
-		return c.saveMembers(scan, kind, groupChanges, adds)
-	}
-	photoChanges, perr := groupedPhotos(scan, kind, groups[kind.Folder], adds)
-	if perr != nil {
-		return groupsSaved{}, perr
-	}
-	if len(groupChanges)+len(photoChanges) == 0 {
-		return groupsSaved{}, publishErr(http.StatusConflict, "Those photos already have those %ss, so there's nothing to change.", kind.Name)
-	}
-	saved, perr := c.saveFiles(scan.w, slices.Concat(groupChanges, photoChanges))
-	if perr != nil {
-		return groupsSaved{}, perr
-	}
-	return groupsSaved{pendingSave: saved, made: len(groupChanges), photos: len(photoChanges)}, nil
+	return c.saveMembers(scan, kind, groupChanges, adds)
 }
 
 // saveMembers saves made, new files of kind, a kind whose files list their
@@ -156,68 +140,3 @@ func parentsFirst(groups []NewGroup) []NewGroup {
 	return plugin.ParentsFirst(groups, func(g NewGroup) string { return g.ID }, func(g NewGroup) string { return g.Parent })
 }
 
-// groupedPhotos is each of adds' photos with its IDs added, leaving out the
-// ones that already have them. Each ID must be one of known, kind's groups,
-// which has the new ones too.
-func groupedPhotos(scan baseURLScan, kind Kind, known []Group, adds []photoAdds) ([]ScanChange, *PublishError) {
-	var changes []ScanChange
-	seen := map[string]bool{}
-	for _, p := range adds {
-		if seen[p.path] {
-			return nil, publishErr(http.StatusBadRequest, "%s is listed more than once.", p.path)
-		}
-		seen[p.path] = true
-		change, perr := groupedPhoto(scan, kind, known, p)
-		if perr != nil {
-			return nil, perr
-		}
-		if change != nil {
-			changes = append(changes, *change)
-		}
-	}
-	return changes, nil
-}
-
-// groupedPhoto is the photo file at p.path with p.ids added, or nil when it
-// already has them.
-func groupedPhoto(scan baseURLScan, kind Kind, known []Group, p photoAdds) (*ScanChange, *PublishError) {
-	for _, id := range p.ids {
-		if !slices.ContainsFunc(known, func(g Group) bool { return g.ID == id && g.Error == "" }) {
-			return nil, publishErr(http.StatusBadRequest, "%q isn't one of the %ss, so nothing was changed.", id, kind.Name)
-		}
-	}
-	photos, perr := picked(scan, []string{p.path})
-	if perr != nil {
-		return nil, perr
-	}
-	before := photos[0].file.content
-	after, err := withPhotoGroups(before, kind, p)
-	if err != nil {
-		return nil, publishErr(http.StatusConflict, "%s: %s, so nothing was changed.", p.path, err)
-	}
-	if bytes.Equal(before, after) {
-		return nil, nil
-	}
-	return &ScanChange{Path: p.path, Before: before, After: after}, nil
-}
-
-// withPhotoGroups is content, a photo file, with p's IDs added to its groups
-// of kind, or with p.replace as its groups of kind.
-func withPhotoGroups(content []byte, kind Kind, p photoAdds) ([]byte, error) {
-	if !p.replace {
-		return withGroups(content, photoGroupsOf(kind, p.ids))
-	}
-	value, _ := json.Marshal(slices.Clone(p.ids))
-	return setTopLevelList(content, kind.Folder, value)
-}
-
-// photoGroupsOf is ids as the albums, tags or genres of kind to add.
-func photoGroupsOf(kind Kind, ids []string) PhotoGroups {
-	switch kind {
-	case Albums:
-		return PhotoGroups{Albums: ids}
-	case Genres:
-		return PhotoGroups{Genres: ids}
-	}
-	return PhotoGroups{Tags: ids}
-}

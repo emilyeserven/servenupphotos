@@ -3,12 +3,13 @@ import { type ListingGroup, withGroupMembers } from "@servenup/shared/utils/grou
 
 /**
  * The kinds whose files list their photos, rather than each photo file listing them: a photo's
- * tags and genres are the tag and genre files that list it (`plugins/genres/docs/README.md`,
- * `plugins/tags/docs/README.md`). Pages still read a photo's tags and genres under its `tags` and `genres`
- * keys, which `withListedGroups` adds to every photo in the lists and the backend adds to the photo
- * files it answers with.
+ * albums, tags and genres are the album, tag and genre files that list it
+ * (`plugins/albums/docs/README.md`, `plugins/genres/docs/README.md`, `plugins/tags/docs/README.md`).
+ * Pages still read a photo's albums, tags and genres under its `albums`, `tags` and `genres` keys,
+ * which `withListedGroups` adds to every photo in the lists and the backend adds to the photo files
+ * it answers with.
  */
-const LISTED_KINDS = ["tags", "genres"] as const;
+const LISTED_KINDS = ["albums", "tags", "genres"] as const;
 
 /** The data of a file of groups that list their photos, as groups; empty when it wasn't read. */
 function listingGroups(file: CombinedFile | undefined): ListingGroup[] {
@@ -28,8 +29,8 @@ function withMembers<T extends CombinedFiles>(files: T): T {
 }
 
 /**
- * data with each photo in its ALLPHOTOS.json lists given its tags and genres from the tag and genre
- * lists at the same ref, so pages read them off the photo as they always did.
+ * data with each photo in its ALLPHOTOS.json lists given its albums, tags and genres from the album,
+ * tag and genre lists at the same ref, so pages read them off the photo as they always did.
  */
 export function withListedGroups(data: CombinedData): CombinedData {
   return { ...data, base: withMembers(data.base), head: data.head && withMembers(data.head) };
