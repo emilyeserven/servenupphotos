@@ -17,7 +17,6 @@ import { Route as BucketRouteImport } from './routes/bucket'
 import { Route as BulkPlacesRouteImport } from './routes/bulk-places'
 import { Route as BulkUploadRouteImport } from './routes/bulk-upload'
 import { Route as CaptionTemplatesRouteImport } from './routes/caption-templates'
-import { Route as ChangelogRouteImport } from './routes/changelog'
 import { Route as CustomLensesRouteImport } from './routes/custom-lenses'
 import { Route as DescribeStyleRouteImport } from './routes/describe-style'
 import { Route as ExifRouteImport } from './routes/exif'
@@ -47,6 +46,7 @@ import { Route as AlbumsDotidRouteImport } from './routes/albums.$id'
 import { Route as BioIndexRouteImport } from './../../../plugins/bio/client-pipeline/src/routes/bio/index'
 import { Route as BooksIndexRouteImport } from './../../../plugins/books/client-pipeline/src/routes/books/index'
 import { Route as CameraOverridesIndexRouteImport } from './../../../plugins/camera-overrides/client-pipeline/src/routes/camera-overrides/index'
+import { Route as ChangelogIndexRouteImport } from './../../../plugins/changelog/client-pipeline/src/routes/changelog/index'
 import { Route as CompareIndexRouteImport } from './../../../plugins/compare/client-pipeline/src/routes/compare/index'
 import { Route as GearPhotosIndexRouteImport } from './../../../plugins/gear-photos/client-pipeline/src/routes/gear-photos/index'
 import { Route as GenresDotindexRouteImport } from './routes/genres.index'
@@ -129,11 +129,6 @@ const BulkUploadRoute = BulkUploadRouteImport.update({
 const CaptionTemplatesRoute = CaptionTemplatesRouteImport.update({
   id: '/caption-templates',
   path: '/caption-templates',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChangelogRoute = ChangelogRouteImport.update({
-  id: '/changelog',
-  path: '/changelog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CustomLensesRoute = CustomLensesRouteImport.update({
@@ -279,6 +274,11 @@ const BooksIndexRoute = BooksIndexRouteImport.update({
 const CameraOverridesIndexRoute = CameraOverridesIndexRouteImport.update({
   id: '/camera-overrides/',
   path: '/camera-overrides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChangelogIndexRoute = ChangelogIndexRouteImport.update({
+  id: '/changelog/',
+  path: '/changelog/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CompareIndexRoute = CompareIndexRouteImport.update({
@@ -507,7 +507,6 @@ export interface FileRoutesByFullPath {
   '/bulk-places': typeof BulkPlacesRoute
   '/bulk-upload': typeof BulkUploadRoute
   '/caption-templates': typeof CaptionTemplatesRoute
-  '/changelog': typeof ChangelogRoute
   '/custom-lenses': typeof CustomLensesRoute
   '/describe-style': typeof DescribeStyleRoute
   '/exif': typeof ExifRoute
@@ -546,6 +545,7 @@ export interface FileRoutesByFullPath {
   '/bio/': typeof BioIndexRoute
   '/books/': typeof BooksIndexRoute
   '/camera-overrides/': typeof CameraOverridesIndexRoute
+  '/changelog/': typeof ChangelogIndexRoute
   '/compare/': typeof CompareIndexRoute
   '/gear-photos/': typeof GearPhotosIndexRoute
   '/genres/': typeof GenresDotindexRoute
@@ -590,7 +590,6 @@ export interface FileRoutesByTo {
   '/bulk-places': typeof BulkPlacesRoute
   '/bulk-upload': typeof BulkUploadRoute
   '/caption-templates': typeof CaptionTemplatesRoute
-  '/changelog': typeof ChangelogRoute
   '/custom-lenses': typeof CustomLensesRoute
   '/describe-style': typeof DescribeStyleRoute
   '/exif': typeof ExifRoute
@@ -626,6 +625,7 @@ export interface FileRoutesByTo {
   '/bio': typeof BioIndexRoute
   '/books': typeof BooksIndexRoute
   '/camera-overrides': typeof CameraOverridesIndexRoute
+  '/changelog': typeof ChangelogIndexRoute
   '/compare': typeof CompareIndexRoute
   '/gear-photos': typeof GearPhotosIndexRoute
   '/genres': typeof GenresDotindexRoute
@@ -671,7 +671,6 @@ export interface FileRoutesById {
   '/bulk-places': typeof BulkPlacesRoute
   '/bulk-upload': typeof BulkUploadRoute
   '/caption-templates': typeof CaptionTemplatesRoute
-  '/changelog': typeof ChangelogRoute
   '/custom-lenses': typeof CustomLensesRoute
   '/describe-style': typeof DescribeStyleRoute
   '/exif': typeof ExifRoute
@@ -710,6 +709,7 @@ export interface FileRoutesById {
   '/bio/': typeof BioIndexRoute
   '/books/': typeof BooksIndexRoute
   '/camera-overrides/': typeof CameraOverridesIndexRoute
+  '/changelog/': typeof ChangelogIndexRoute
   '/compare/': typeof CompareIndexRoute
   '/gear-photos/': typeof GearPhotosIndexRoute
   '/genres/': typeof GenresDotindexRoute
@@ -756,7 +756,6 @@ export interface FileRouteTypes {
     | '/bulk-places'
     | '/bulk-upload'
     | '/caption-templates'
-    | '/changelog'
     | '/custom-lenses'
     | '/describe-style'
     | '/exif'
@@ -795,6 +794,7 @@ export interface FileRouteTypes {
     | '/bio/'
     | '/books/'
     | '/camera-overrides/'
+    | '/changelog/'
     | '/compare/'
     | '/gear-photos/'
     | '/genres/'
@@ -839,7 +839,6 @@ export interface FileRouteTypes {
     | '/bulk-places'
     | '/bulk-upload'
     | '/caption-templates'
-    | '/changelog'
     | '/custom-lenses'
     | '/describe-style'
     | '/exif'
@@ -875,6 +874,7 @@ export interface FileRouteTypes {
     | '/bio'
     | '/books'
     | '/camera-overrides'
+    | '/changelog'
     | '/compare'
     | '/gear-photos'
     | '/genres'
@@ -919,7 +919,6 @@ export interface FileRouteTypes {
     | '/bulk-places'
     | '/bulk-upload'
     | '/caption-templates'
-    | '/changelog'
     | '/custom-lenses'
     | '/describe-style'
     | '/exif'
@@ -958,6 +957,7 @@ export interface FileRouteTypes {
     | '/bio/'
     | '/books/'
     | '/camera-overrides/'
+    | '/changelog/'
     | '/compare/'
     | '/gear-photos/'
     | '/genres/'
@@ -1003,7 +1003,6 @@ export interface RootRouteChildren {
   BulkPlacesRoute: typeof BulkPlacesRoute
   BulkUploadRoute: typeof BulkUploadRoute
   CaptionTemplatesRoute: typeof CaptionTemplatesRoute
-  ChangelogRoute: typeof ChangelogRoute
   CustomLensesRoute: typeof CustomLensesRoute
   DescribeStyleRoute: typeof DescribeStyleRoute
   ExifRoute: typeof ExifRoute
@@ -1040,6 +1039,7 @@ export interface RootRouteChildren {
   BioIndexRoute: typeof BioIndexRoute
   BooksIndexRoute: typeof BooksIndexRoute
   CameraOverridesIndexRoute: typeof CameraOverridesIndexRoute
+  ChangelogIndexRoute: typeof ChangelogIndexRoute
   CompareIndexRoute: typeof CompareIndexRoute
   GearPhotosIndexRoute: typeof GearPhotosIndexRoute
   GenresDotindexRoute: typeof GenresDotindexRoute
@@ -1127,13 +1127,6 @@ declare module '@tanstack/react-router' {
       path: '/caption-templates'
       fullPath: '/caption-templates'
       preLoaderRoute: typeof CaptionTemplatesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/changelog': {
-      id: '/changelog'
-      path: '/changelog'
-      fullPath: '/changelog'
-      preLoaderRoute: typeof ChangelogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/custom-lenses': {
@@ -1337,6 +1330,13 @@ declare module '@tanstack/react-router' {
       path: '/camera-overrides'
       fullPath: '/camera-overrides/'
       preLoaderRoute: typeof CameraOverridesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/changelog/': {
+      id: '/changelog/'
+      path: '/changelog'
+      fullPath: '/changelog/'
+      preLoaderRoute: typeof ChangelogIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/compare/': {
@@ -1696,7 +1696,6 @@ const rootRouteChildren: RootRouteChildren = {
   BulkPlacesRoute: BulkPlacesRoute,
   BulkUploadRoute: BulkUploadRoute,
   CaptionTemplatesRoute: CaptionTemplatesRoute,
-  ChangelogRoute: ChangelogRoute,
   CustomLensesRoute: CustomLensesRoute,
   DescribeStyleRoute: DescribeStyleRoute,
   ExifRoute: ExifRoute,
@@ -1733,6 +1732,7 @@ const rootRouteChildren: RootRouteChildren = {
   BioIndexRoute: BioIndexRoute,
   BooksIndexRoute: BooksIndexRoute,
   CameraOverridesIndexRoute: CameraOverridesIndexRoute,
+  ChangelogIndexRoute: ChangelogIndexRoute,
   CompareIndexRoute: CompareIndexRoute,
   GearPhotosIndexRoute: GearPhotosIndexRoute,
   GenresDotindexRoute: GenresDotindexRoute,
