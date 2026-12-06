@@ -16,6 +16,7 @@ use (
 	./plugins/hermes/be-pipeline
 	./plugins/instagram/be-pipeline
 	./plugins/likes/be-pipeline
+	./plugins/localizations/be-pipeline
 	./plugins/lucky/be-pipeline
 	./plugins/maps/be-pipeline
 	./plugins/metadata-groups/be-pipeline

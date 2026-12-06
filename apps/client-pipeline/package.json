@@ -95,6 +95,7 @@
     "@servenup/instagram-client-pipeline": "workspace:*",
     "@servenup/lightroom-albums-client-pipeline": "workspace:*",
     "@servenup/likes-client-pipeline": "workspace:*",
+    "@servenup/localizations-client-pipeline": "workspace:*",
     "@servenup/metadata-groups-client-pipeline": "workspace:*",
     "@servenup/photo-data": "workspace:*",
     "@servenup/photo-sets-client-pipeline": "workspace:*",

@@ -1,15 +1,15 @@
 import { useIsMutating } from "@tanstack/react-query";
-import { useLocalizationDrafts } from "#components/localization-drafts";
+import type { LocalizationAnswer } from "#utils/localization-answer";
+import { useLocalizationDrafts } from "@servenup/client-pipeline/src/components/localization-drafts";
 import {
   FIELDS,
   type Fields,
   LocalizationRowForms,
   savedFields,
-} from "#components/localization-row";
-import { Button } from "#components/ui/button";
-import { Spinner } from "#components/ui/spinner";
-import type { LocalizationAnswer } from "#utils/localization-answer";
-import type { LocalizationRow } from "#utils/place-seeds";
+} from "@servenup/client-pipeline/src/components/localization-row";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import { Spinner } from "@servenup/client-pipeline/src/components/ui/spinner";
+import type { LocalizationRow } from "@servenup/client-pipeline/src/utils/place-seeds";
 import { count } from "@servenup/shared/utils/words";
 
 /** The row's saved fields, with the answer's in the ones that are empty, so nothing saved is replaced. */

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { LocalizationFillCard } from "#components/localization-fill/localization-fill-card";
+import { LocalizationFillCard } from "#components/LocalizationFillCard";
 
 const meta = { component: LocalizationFillCard } satisfies Meta<typeof LocalizationFillCard>;
 

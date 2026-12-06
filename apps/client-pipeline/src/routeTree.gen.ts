@@ -25,7 +25,6 @@ import { Route as GearPicturesRouteImport } from './routes/gear-pictures'
 import { Route as GenreSuggestionsRouteImport } from './routes/genre-suggestions'
 import { Route as InFlightRouteImport } from './routes/in-flight'
 import { Route as InstagramPlannedRouteImport } from './routes/instagram-planned'
-import { Route as LocalizationsRouteImport } from './routes/localizations'
 import { Route as LocationNamesRouteImport } from './routes/location-names'
 import { Route as PhotoBookRouteImport } from './routes/photo-book'
 import { Route as QuickEditRouteImport } from './routes/quick-edit'
@@ -53,6 +52,7 @@ import { Route as GraphIndexRouteImport } from './../../../plugins/graph/client-
 import { Route as InstagramIndexRouteImport } from './../../../plugins/instagram/client-pipeline/src/routes/instagram/index'
 import { Route as LightroomAlbumsIndexRouteImport } from './../../../plugins/lightroom-albums/client-pipeline/src/routes/lightroom-albums/index'
 import { Route as LikesIndexRouteImport } from './../../../plugins/likes/client-pipeline/src/routes/likes/index'
+import { Route as LocalizationsIndexRouteImport } from './../../../plugins/localizations/client-pipeline/src/routes/localizations/index'
 import { Route as MetadataGroupsIndexRouteImport } from './../../../plugins/metadata-groups/client-pipeline/src/routes/metadata-groups/index'
 import { Route as PhotoBooksDotindexRouteImport } from './routes/photo-books.index'
 import { Route as PhotoBooksDotsplatRouteImport } from './routes/photo-books.$'
@@ -175,11 +175,6 @@ const InFlightRoute = InFlightRouteImport.update({
 const InstagramPlannedRoute = InstagramPlannedRouteImport.update({
   id: '/instagram-planned',
   path: '/instagram-planned',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LocalizationsRoute = LocalizationsRouteImport.update({
-  id: '/localizations',
-  path: '/localizations',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocationNamesRoute = LocationNamesRouteImport.update({
@@ -315,6 +310,11 @@ const LightroomAlbumsIndexRoute = LightroomAlbumsIndexRouteImport.update({
 const LikesIndexRoute = LikesIndexRouteImport.update({
   id: '/likes/',
   path: '/likes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocalizationsIndexRoute = LocalizationsIndexRouteImport.update({
+  id: '/localizations/',
+  path: '/localizations/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MetadataGroupsIndexRoute = MetadataGroupsIndexRouteImport.update({
@@ -553,7 +553,6 @@ export interface FileRoutesByFullPath {
   '/genre-suggestions': typeof GenreSuggestionsRoute
   '/in-flight': typeof InFlightRoute
   '/instagram-planned': typeof InstagramPlannedRoute
-  '/localizations': typeof LocalizationsRoute
   '/location-names': typeof LocationNamesRoute
   '/photo-book': typeof PhotoBookRoute
   '/quick-edit': typeof QuickEditRoute
@@ -590,6 +589,7 @@ export interface FileRoutesByFullPath {
   '/instagram/': typeof InstagramIndexRoute
   '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
   '/likes/': typeof LikesIndexRoute
+  '/localizations/': typeof LocalizationsIndexRoute
   '/metadata-groups/': typeof MetadataGroupsIndexRoute
   '/photo-books/': typeof PhotoBooksDotindexRoute
   '/photo-sets/': typeof PhotoSetsIndexRoute
@@ -642,7 +642,6 @@ export interface FileRoutesByTo {
   '/genre-suggestions': typeof GenreSuggestionsRoute
   '/in-flight': typeof InFlightRoute
   '/instagram-planned': typeof InstagramPlannedRoute
-  '/localizations': typeof LocalizationsRoute
   '/location-names': typeof LocationNamesRoute
   '/photo-book': typeof PhotoBookRoute
   '/quick-edit': typeof QuickEditRoute
@@ -676,6 +675,7 @@ export interface FileRoutesByTo {
   '/instagram': typeof InstagramIndexRoute
   '/lightroom-albums': typeof LightroomAlbumsIndexRoute
   '/likes': typeof LikesIndexRoute
+  '/localizations': typeof LocalizationsIndexRoute
   '/metadata-groups': typeof MetadataGroupsIndexRoute
   '/photo-books': typeof PhotoBooksDotindexRoute
   '/photo-sets': typeof PhotoSetsIndexRoute
@@ -729,7 +729,6 @@ export interface FileRoutesById {
   '/genre-suggestions': typeof GenreSuggestionsRoute
   '/in-flight': typeof InFlightRoute
   '/instagram-planned': typeof InstagramPlannedRoute
-  '/localizations': typeof LocalizationsRoute
   '/location-names': typeof LocationNamesRoute
   '/photo-book': typeof PhotoBookRoute
   '/quick-edit': typeof QuickEditRoute
@@ -766,6 +765,7 @@ export interface FileRoutesById {
   '/instagram/': typeof InstagramIndexRoute
   '/lightroom-albums/': typeof LightroomAlbumsIndexRoute
   '/likes/': typeof LikesIndexRoute
+  '/localizations/': typeof LocalizationsIndexRoute
   '/metadata-groups/': typeof MetadataGroupsIndexRoute
   '/photo-books/': typeof PhotoBooksDotindexRoute
   '/photo-sets/': typeof PhotoSetsIndexRoute
@@ -820,7 +820,6 @@ export interface FileRouteTypes {
     | '/genre-suggestions'
     | '/in-flight'
     | '/instagram-planned'
-    | '/localizations'
     | '/location-names'
     | '/photo-book'
     | '/quick-edit'
@@ -857,6 +856,7 @@ export interface FileRouteTypes {
     | '/instagram/'
     | '/lightroom-albums/'
     | '/likes/'
+    | '/localizations/'
     | '/metadata-groups/'
     | '/photo-books/'
     | '/photo-sets/'
@@ -909,7 +909,6 @@ export interface FileRouteTypes {
     | '/genre-suggestions'
     | '/in-flight'
     | '/instagram-planned'
-    | '/localizations'
     | '/location-names'
     | '/photo-book'
     | '/quick-edit'
@@ -943,6 +942,7 @@ export interface FileRouteTypes {
     | '/instagram'
     | '/lightroom-albums'
     | '/likes'
+    | '/localizations'
     | '/metadata-groups'
     | '/photo-books'
     | '/photo-sets'
@@ -995,7 +995,6 @@ export interface FileRouteTypes {
     | '/genre-suggestions'
     | '/in-flight'
     | '/instagram-planned'
-    | '/localizations'
     | '/location-names'
     | '/photo-book'
     | '/quick-edit'
@@ -1032,6 +1031,7 @@ export interface FileRouteTypes {
     | '/instagram/'
     | '/lightroom-albums/'
     | '/likes/'
+    | '/localizations/'
     | '/metadata-groups/'
     | '/photo-books/'
     | '/photo-sets/'
@@ -1085,7 +1085,6 @@ export interface RootRouteChildren {
   GenreSuggestionsRoute: typeof GenreSuggestionsRoute
   InFlightRoute: typeof InFlightRoute
   InstagramPlannedRoute: typeof InstagramPlannedRoute
-  LocalizationsRoute: typeof LocalizationsRoute
   LocationNamesRoute: typeof LocationNamesRoute
   PhotoBookRoute: typeof PhotoBookRoute
   QuickEditRoute: typeof QuickEditRoute
@@ -1120,6 +1119,7 @@ export interface RootRouteChildren {
   InstagramIndexRoute: typeof InstagramIndexRoute
   LightroomAlbumsIndexRoute: typeof LightroomAlbumsIndexRoute
   LikesIndexRoute: typeof LikesIndexRoute
+  LocalizationsIndexRoute: typeof LocalizationsIndexRoute
   MetadataGroupsIndexRoute: typeof MetadataGroupsIndexRoute
   PhotoBooksDotindexRoute: typeof PhotoBooksDotindexRoute
   PhotoSetsIndexRoute: typeof PhotoSetsIndexRoute
@@ -1263,13 +1263,6 @@ declare module '@tanstack/react-router' {
       path: '/instagram-planned'
       fullPath: '/instagram-planned'
       preLoaderRoute: typeof InstagramPlannedRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/localizations': {
-      id: '/localizations'
-      path: '/localizations'
-      fullPath: '/localizations'
-      preLoaderRoute: typeof LocalizationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/location-names': {
@@ -1459,6 +1452,13 @@ declare module '@tanstack/react-router' {
       path: '/likes'
       fullPath: '/likes/'
       preLoaderRoute: typeof LikesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/localizations/': {
+      id: '/localizations/'
+      path: '/localizations'
+      fullPath: '/localizations/'
+      preLoaderRoute: typeof LocalizationsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/metadata-groups/': {
@@ -1826,7 +1826,6 @@ const rootRouteChildren: RootRouteChildren = {
   GenreSuggestionsRoute: GenreSuggestionsRoute,
   InFlightRoute: InFlightRoute,
   InstagramPlannedRoute: InstagramPlannedRoute,
-  LocalizationsRoute: LocalizationsRoute,
   LocationNamesRoute: LocationNamesRoute,
   PhotoBookRoute: PhotoBookRoute,
   QuickEditRoute: QuickEditRoute,
@@ -1861,6 +1860,7 @@ const rootRouteChildren: RootRouteChildren = {
   InstagramIndexRoute: InstagramIndexRoute,
   LightroomAlbumsIndexRoute: LightroomAlbumsIndexRoute,
   LikesIndexRoute: LikesIndexRoute,
+  LocalizationsIndexRoute: LocalizationsIndexRoute,
   MetadataGroupsIndexRoute: MetadataGroupsIndexRoute,
   PhotoBooksDotindexRoute: PhotoBooksDotindexRoute,
   PhotoSetsIndexRoute: PhotoSetsIndexRoute,
