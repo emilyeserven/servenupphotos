@@ -138,18 +138,3 @@ func handleSetAlbumHidden(store *settings.Store, gh *github.Client) http.Handler
 			return gh.SetAlbumHidden(ctx, cfg, r.PathValue("id"), *req.Hidden)
 		})
 }
-
-// genreTreeBody is the body of a Reorganize Genres save: every genre in its
-// new order, with its name and parent.
-type genreTreeBody struct {
-	Genres []github.GenreTreeEntry `json:"genres"`
-}
-
-// handleSetGenreTree saves the body's genres, in their new order, as each
-// genre file's order, parent and name, as changes waiting for Commit.
-func handleSetGenreTree(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return withGitHubBody(store, publishTimeout, "genre tree", "Couldn't save the genres.",
-		func(ctx context.Context, _ *http.Request, cfg settings.GitHub, req genreTreeBody) (any, error) {
-			return gh.SetGenreTree(ctx, cfg, req.Genres)
-		})
-}

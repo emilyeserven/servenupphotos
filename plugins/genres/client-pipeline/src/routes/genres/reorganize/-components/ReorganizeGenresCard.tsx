@@ -1,6 +1,11 @@
 import { type UseMutationResult, useMutation, useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
+import {
+  type GenreTreeEntry,
+  type GenreTreeResult,
+  setGenreTreeMutation,
+} from "#queries/genre-tree";
 import { GenreTreeRow } from "#routes/genres/reorganize/-components/GenreTreeRow";
 import { genreDraft, genreTreeChanged, genreTreeProblem, genreTreeRows } from "#utils/genre-tree";
 import { Busy } from "@servenup/client-pipeline/src/components/entry-buttons";
@@ -23,13 +28,7 @@ import {
 } from "@servenup/client-pipeline/src/components/ui/table";
 import { SavedInApp } from "@servenup/client-pipeline/src/components/waiting-for-commit";
 import { usePhotoCounts } from "@servenup/client-pipeline/src/hooks/use-photo-counts";
-import {
-  type GenreTreeEntry,
-  type GenreTreeResult,
-  type Group,
-  organizeQuery,
-  setGenreTreeMutation,
-} from "@servenup/client-pipeline/src/queries/organize";
+import { type Group, organizeQuery } from "@servenup/client-pipeline/src/queries/organize";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 /**

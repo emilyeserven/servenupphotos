@@ -47,7 +47,7 @@ func (c *Client) PickAltTextPhotos(ctx context.Context, gh settings.GitHub, skip
 	}
 	return AltTextPick{
 		Branch: scan.branch, PullRequest: scanPullRequest(scan), PhotoFiles: len(scan.files),
-		WithoutAltText: without, Photos: pickFirst(photos, genreCount(count)),
+		WithoutAltText: without, Photos: pickFirst(photos, batchCount(count)),
 	}, nil
 }
 

@@ -5,6 +5,7 @@ import {
   IndentDecreaseIcon,
   IndentIncreaseIcon,
 } from "lucide-react";
+import type { GenreTreeEntry } from "#queries/genre-tree";
 import {
   canMoveGenre,
   genreAbove,
@@ -18,7 +19,6 @@ import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import { Input } from "@servenup/client-pipeline/src/components/ui/input";
 import { SingleCombobox } from "@servenup/client-pipeline/src/components/ui/single-combobox";
 import { TableCell, TableRow } from "@servenup/client-pipeline/src/components/ui/table";
-import type { GenreTreeEntry } from "@servenup/client-pipeline/src/queries/organize";
 
 interface GenreTreeRowProps {
   entry: GenreTreeEntry;

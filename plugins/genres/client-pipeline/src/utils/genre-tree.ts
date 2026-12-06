@@ -1,5 +1,5 @@
+import type { GenreTreeEntry } from "#queries/genre-tree";
 import {
-  type GenreTreeEntry,
   type Group,
   albumDescendants,
   albumTree,

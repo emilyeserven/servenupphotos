@@ -324,33 +324,6 @@ export const setTagFavoritesMutation = tagsMutation(
   (favorites: Record<string, boolean>) => ({ favorites }),
 );
 
-/** One genre as Reorganize Genres arranges it; its ID never changes, so its photos keep it. */
-export interface GenreTreeEntry {
-  id: string;
-  /** Its name as shown, such as "Traditional architecture". */
-  name: string;
-  /** The ID of the genre it's a subgenre of, such as "architecture", or "" at the top level. */
-  parent: string;
-}
-
-/** What a Reorganize Genres save did; nothing is saved when no genre file changed. */
-export type GenreTreeResult = AlbumsResult;
-
-/**
- * Saves `genres`, every genre in its new order, as each genre file's order, parent and name, as
- * changes waiting for Commit.
- */
-export const setGenreTreeMutation = mutationOptions({
-  mutationKey: ["organize", "genres", "tree"],
-  meta: {
-    saves: (result) => (result as AlbumsResult).files > 0,
-    changes: (result) =>
-      (result as PendingSave).changes.map((change) => ({ kind: "genres" as const, ...change })),
-  },
-  mutationFn: (genres: GenreTreeEntry[]) =>
-    put<GenreTreeResult>("/api/organize/genres/tree", { genres }),
-});
-
 /** The tags with favorites first, keeping the order of each. */
 export function favoritesFirst<T extends { favorite?: boolean }>(tags: T[]): T[] {
   return [...tags.filter((tag) => tag.favorite), ...tags.filter((tag) => !tag.favorite)];

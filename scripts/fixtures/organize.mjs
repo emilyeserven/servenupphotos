@@ -80,7 +80,7 @@ export function organizeFixtures() {
     }),
     "PUT /api/organize/albums/homepage-spotlight/visibility": { ...pendingSave(), files: 1 },
     "PUT /api/tags/names": { ...pendingSave(), files: 1 },
-    "PUT /api/organize/genres/tree": ({ body }) => ({
+    "PUT /api/genres/tree": ({ body }) => ({
       ...pendingSave(),
       files: body?.genres?.length,
     }),
