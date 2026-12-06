@@ -20,9 +20,20 @@ function readStoredScript(): ScriptDisplay {
   return "english";
 }
 
+/** What ScriptDisplayProvider takes. */
+interface ScriptDisplayProviderProps {
+  children: ReactNode;
+  /**
+   * False when nothing lets the visitor choose, such as the portfolio with the Localizations
+   * plugin off: every name is then in English, whatever was chosen before.
+   */
+  choosable?: boolean;
+}
+
 /** Holds the visitor's Script Display choice, remembered in their browser. */
-export function ScriptDisplayProvider({ children }: { children: ReactNode }) {
-  const [script, setScriptState] = useState<ScriptDisplay>(readStoredScript);
+export function ScriptDisplayProvider({ children, choosable = true }: ScriptDisplayProviderProps) {
+  const [chosen, setScriptState] = useState<ScriptDisplay>(readStoredScript);
+  const script = choosable ? chosen : "english";
 
   const setScript = (next: ScriptDisplay) => {
     try {

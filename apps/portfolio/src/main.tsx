@@ -8,6 +8,7 @@ import { routeTree } from "#routeTree.gen";
 import { registerAlbumPickers } from "#utils/album-picker-plugins";
 import { registerMetaGroups } from "#utils/meta-group-plugins";
 import { trackPageViews } from "#utils/page-views";
+import { portfolioPlugins } from "#utils/plugins.gen";
 import { ScriptDisplayProvider } from "@servenup/shared/components/script-display-provider";
 import { pageFade } from "@servenup/shared/utils/page-fade";
 import "#styles.css";
@@ -40,7 +41,7 @@ if (!rootElement) throw new Error("Root element #root not found");
 createRoot(rootElement).render(
   <StrictMode>
     <ThemeProvider>
-      <ScriptDisplayProvider>
+      <ScriptDisplayProvider choosable={portfolioPlugins.some((plugin) => plugin.scriptDisplay)}>
         <QueryClientProvider client={queryClient}>
           <RouterProvider router={router} />
         </QueryClientProvider>
