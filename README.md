@@ -264,7 +264,7 @@ pnpm shot pipeline /gallery   # screenshot a page with sample data, no backend n
 | <http://localhost:5173/> | portfolio (Vite on the host)                |
 | <http://localhost:5174>  | pipeline UI (`PIPELINE_DEV_PORT` in `.env`) |
 
-Before it starts, `pnpm photos:local` copies the photo data the running pipeline has, waiting changes included, into git-ignored `*.local.json` files, so the local portfolio shows photos before their pull request merges ([Portfolio with your own photo data](docs/local-photo-data.md)).
+Before it starts, `pnpm photos:local` copies the photo data the running pipeline has, waiting changes included, into git-ignored `*.local.json` files, so the local portfolio shows photos before their pull request merges. While the portfolio's dev server runs, it asks the pipeline again on a page load (at most every 10 seconds), so a save in the pipeline shows after a reload. It looks for the pipeline at `http://localhost:8080` (Docker) and then `http://localhost:5174` (`pnpm dev:docker`), or at `PIPELINE_URL`; with no pipeline running it falls back to the open pull request on GitHub, then the committed files. Only the dev server does this: the deployed portfolio shows what's merged to `main` ([Portfolio with your own photo data](docs/local-photo-data.md)).
 
 ### Pipeline in Docker with hot reload
 
