@@ -27,7 +27,8 @@ func init() {
 		// A layout is an album's, set on its page in the Albums plugin.
 		Requires:  []string{"albums"},
 		DataKinds: []plugin.DataKind{Kind},
-		Routes:    addRoutes,
+		// PUT and DELETE /album-layouts/{id}: see addRoutes.
+		Routes: func(r *plugin.Router, s plugin.Services) { addRoutes(r, s.Data) },
 	})
 }
 
@@ -37,9 +38,9 @@ const maxBody = 1 << 20
 
 // addRoutes adds the plugin's routes to r: `PUT /album-layouts/{id}` saves the body as the album's
 // covers and layout, and `DELETE /album-layouts/{id}` removes them, both as changes waiting for
-// Commit through s.Data.
-func addRoutes(r *plugin.Router, s plugin.Services) {
+// Commit through data.
+func addRoutes(r *plugin.Router, data plugin.Data) {
 	routes := plugin.EntryRoutes[Layout]{Kind: Kind, Path: "/" + ID, What: "album's layout", MaxBody: maxBody, Valid: valid}
-	routes.Data = s.Data
+	routes.Data = data
 	routes.Add(r)
 }

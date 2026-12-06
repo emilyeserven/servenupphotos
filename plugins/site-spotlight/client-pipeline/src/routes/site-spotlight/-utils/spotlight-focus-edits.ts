@@ -1,6 +1,6 @@
-import type { SocialPhoto } from "#queries/publish";
-import type { FieldChange, LocalEdit } from "#stores/local-edits";
-import { SPOTLIGHT_ZONE_FOCUS } from "#utils/photo-fields";
+import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
+import type { FieldChange, LocalEdit } from "@servenup/client-pipeline/src/stores/local-edits";
+import { SPOTLIGHT_ZONE_FOCUS } from "@servenup/client-pipeline/src/utils/photo-fields";
 import type { SpotlightFocus, ZoneFocus } from "@servenup/shared/utils/photos";
 import { isObject } from "@servenup/shared/utils/values";
 

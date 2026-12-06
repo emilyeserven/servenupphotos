@@ -32,7 +32,6 @@ import { Route as ReEditRouteImport } from './routes/re-edit'
 import { Route as ReorganizeGenresRouteImport } from './routes/reorganize-genres'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SharedLikesRouteImport } from './routes/shared-likes'
-import { Route as SiteSpotlightRouteImport } from './routes/site-spotlight'
 import { Route as SizesRouteImport } from './routes/sizes'
 import { Route as SmallTagsRouteImport } from './routes/small-tags'
 import { Route as TimelineLabelsRouteImport } from './routes/timeline-labels'
@@ -66,6 +65,7 @@ import { Route as RelatedPhotosIndexRouteImport } from './../../../plugins/relat
 import { Route as SettingsDotindexRouteImport } from './routes/settings.index'
 import { Route as SettingsDotsectionRouteImport } from './routes/settings.$section'
 import { Route as Settings_DotstatusRouteImport } from './routes/settings_.status'
+import { Route as SiteSpotlightIndexRouteImport } from './../../../plugins/site-spotlight/client-pipeline/src/routes/site-spotlight/index'
 import { Route as TagDataDotindexRouteImport } from './routes/tag-data.index'
 import { Route as TagDataDotsectionRouteImport } from './routes/tag-data.$section'
 import { Route as TagToolsDotsectionRouteImport } from './routes/tag-tools.$section'
@@ -212,11 +212,6 @@ const SettingsRoute = SettingsRouteImport.update({
 const SharedLikesRoute = SharedLikesRouteImport.update({
   id: '/shared-likes',
   path: '/shared-likes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SiteSpotlightRoute = SiteSpotlightRouteImport.update({
-  id: '/site-spotlight',
-  path: '/site-spotlight',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SizesRoute = SizesRouteImport.update({
@@ -382,6 +377,11 @@ const SettingsDotsectionRoute = SettingsDotsectionRouteImport.update({
 const Settings_DotstatusRoute = Settings_DotstatusRouteImport.update({
   id: '/settings_/status',
   path: '/settings/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SiteSpotlightIndexRoute = SiteSpotlightIndexRouteImport.update({
+  id: '/site-spotlight/',
+  path: '/site-spotlight/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TagDataDotindexRoute = TagDataDotindexRouteImport.update({
@@ -572,7 +572,6 @@ export interface FileRoutesByFullPath {
   '/reorganize-genres': typeof ReorganizeGenresRoute
   '/settings': typeof SettingsRouteWithChildren
   '/shared-likes': typeof SharedLikesRoute
-  '/site-spotlight': typeof SiteSpotlightRoute
   '/sizes': typeof SizesRoute
   '/small-tags': typeof SmallTagsRoute
   '/timeline-labels': typeof TimelineLabelsRoute
@@ -611,6 +610,7 @@ export interface FileRoutesByFullPath {
   '/prompts/': typeof PromptsDotindexRoute
   '/related-photos/': typeof RelatedPhotosIndexRoute
   '/settings/': typeof SettingsDotindexRoute
+  '/site-spotlight/': typeof SiteSpotlightIndexRoute
   '/tag-data/': typeof TagDataDotindexRoute
   '/tags/': typeof TagsIndexRoute
   '/trip-lines/': typeof TripLinesDotindexRoute
@@ -662,7 +662,6 @@ export interface FileRoutesByTo {
   '/re-edit': typeof ReEditRoute
   '/reorganize-genres': typeof ReorganizeGenresRoute
   '/shared-likes': typeof SharedLikesRoute
-  '/site-spotlight': typeof SiteSpotlightRoute
   '/sizes': typeof SizesRoute
   '/small-tags': typeof SmallTagsRoute
   '/timeline-labels': typeof TimelineLabelsRoute
@@ -699,6 +698,7 @@ export interface FileRoutesByTo {
   '/prompts': typeof PromptsDotindexRoute
   '/related-photos': typeof RelatedPhotosIndexRoute
   '/settings': typeof SettingsDotindexRoute
+  '/site-spotlight': typeof SiteSpotlightIndexRoute
   '/tag-data': typeof TagDataDotindexRoute
   '/tags': typeof TagsIndexRoute
   '/trip-lines': typeof TripLinesDotindexRoute
@@ -752,7 +752,6 @@ export interface FileRoutesById {
   '/reorganize-genres': typeof ReorganizeGenresRoute
   '/settings': typeof SettingsRouteWithChildren
   '/shared-likes': typeof SharedLikesRoute
-  '/site-spotlight': typeof SiteSpotlightRoute
   '/sizes': typeof SizesRoute
   '/small-tags': typeof SmallTagsRoute
   '/timeline-labels': typeof TimelineLabelsRoute
@@ -791,6 +790,7 @@ export interface FileRoutesById {
   '/prompts/': typeof PromptsDotindexRoute
   '/related-photos/': typeof RelatedPhotosIndexRoute
   '/settings/': typeof SettingsDotindexRoute
+  '/site-spotlight/': typeof SiteSpotlightIndexRoute
   '/tag-data/': typeof TagDataDotindexRoute
   '/tags/': typeof TagsIndexRoute
   '/trip-lines/': typeof TripLinesDotindexRoute
@@ -845,7 +845,6 @@ export interface FileRouteTypes {
     | '/reorganize-genres'
     | '/settings'
     | '/shared-likes'
-    | '/site-spotlight'
     | '/sizes'
     | '/small-tags'
     | '/timeline-labels'
@@ -884,6 +883,7 @@ export interface FileRouteTypes {
     | '/prompts/'
     | '/related-photos/'
     | '/settings/'
+    | '/site-spotlight/'
     | '/tag-data/'
     | '/tags/'
     | '/trip-lines/'
@@ -935,7 +935,6 @@ export interface FileRouteTypes {
     | '/re-edit'
     | '/reorganize-genres'
     | '/shared-likes'
-    | '/site-spotlight'
     | '/sizes'
     | '/small-tags'
     | '/timeline-labels'
@@ -972,6 +971,7 @@ export interface FileRouteTypes {
     | '/prompts'
     | '/related-photos'
     | '/settings'
+    | '/site-spotlight'
     | '/tag-data'
     | '/tags'
     | '/trip-lines'
@@ -1024,7 +1024,6 @@ export interface FileRouteTypes {
     | '/reorganize-genres'
     | '/settings'
     | '/shared-likes'
-    | '/site-spotlight'
     | '/sizes'
     | '/small-tags'
     | '/timeline-labels'
@@ -1063,6 +1062,7 @@ export interface FileRouteTypes {
     | '/prompts/'
     | '/related-photos/'
     | '/settings/'
+    | '/site-spotlight/'
     | '/tag-data/'
     | '/tags/'
     | '/trip-lines/'
@@ -1116,7 +1116,6 @@ export interface RootRouteChildren {
   ReorganizeGenresRoute: typeof ReorganizeGenresRoute
   SettingsRoute: typeof SettingsRouteWithChildren
   SharedLikesRoute: typeof SharedLikesRoute
-  SiteSpotlightRoute: typeof SiteSpotlightRoute
   SizesRoute: typeof SizesRoute
   SmallTagsRoute: typeof SmallTagsRoute
   TimelineLabelsRoute: typeof TimelineLabelsRoute
@@ -1152,6 +1151,7 @@ export interface RootRouteChildren {
   PrintingIndexRoute: typeof PrintingIndexRoute
   PromptsDotindexRoute: typeof PromptsDotindexRoute
   RelatedPhotosIndexRoute: typeof RelatedPhotosIndexRoute
+  SiteSpotlightIndexRoute: typeof SiteSpotlightIndexRoute
   TagDataDotindexRoute: typeof TagDataDotindexRoute
   TagsIndexRoute: typeof TagsIndexRoute
   TripLinesDotindexRoute: typeof TripLinesDotindexRoute
@@ -1338,13 +1338,6 @@ declare module '@tanstack/react-router' {
       path: '/shared-likes'
       fullPath: '/shared-likes'
       preLoaderRoute: typeof SharedLikesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/site-spotlight': {
-      id: '/site-spotlight'
-      path: '/site-spotlight'
-      fullPath: '/site-spotlight'
-      preLoaderRoute: typeof SiteSpotlightRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sizes': {
@@ -1576,6 +1569,13 @@ declare module '@tanstack/react-router' {
       path: '/settings/status'
       fullPath: '/settings/status'
       preLoaderRoute: typeof Settings_DotstatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/site-spotlight/': {
+      id: '/site-spotlight/'
+      path: '/site-spotlight'
+      fullPath: '/site-spotlight/'
+      preLoaderRoute: typeof SiteSpotlightIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tag-data/': {
@@ -1873,7 +1873,6 @@ const rootRouteChildren: RootRouteChildren = {
   ReorganizeGenresRoute: ReorganizeGenresRoute,
   SettingsRoute: SettingsRouteWithChildren,
   SharedLikesRoute: SharedLikesRoute,
-  SiteSpotlightRoute: SiteSpotlightRoute,
   SizesRoute: SizesRoute,
   SmallTagsRoute: SmallTagsRoute,
   TimelineLabelsRoute: TimelineLabelsRoute,
@@ -1909,6 +1908,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrintingIndexRoute: PrintingIndexRoute,
   PromptsDotindexRoute: PromptsDotindexRoute,
   RelatedPhotosIndexRoute: RelatedPhotosIndexRoute,
+  SiteSpotlightIndexRoute: SiteSpotlightIndexRoute,
   TagDataDotindexRoute: TagDataDotindexRoute,
   TagsIndexRoute: TagsIndexRoute,
   TripLinesDotindexRoute: TripLinesDotindexRoute,

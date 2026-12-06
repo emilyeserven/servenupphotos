@@ -110,6 +110,7 @@
     "@servenup/raw-vs-edited-client-pipeline": "workspace:*",
     "@servenup/related-photos-client-pipeline": "workspace:*",
     "@servenup/shared": "workspace:*",
+    "@servenup/site-spotlight-client-pipeline": "workspace:*",
     "@servenup/smart-albums-client-pipeline": "workspace:*",
     "@servenup/tags-client-pipeline": "workspace:*",
     "@servenup/trips-client-pipeline": "workspace:*",

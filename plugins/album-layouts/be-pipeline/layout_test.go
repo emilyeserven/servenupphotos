@@ -15,8 +15,7 @@ import (
 // saves kept in data.
 func status(t *testing.T, data *plugintest.Data, method, id, body string) int {
 	t.Helper()
-	services := plugin.Services{Data: data}
-	answer := plugintest.Send(t, ID, func(r *plugin.Router) { addRoutes(r, services) }, method, "/"+ID+"/"+id, body)
+	answer := plugintest.Send(t, ID, func(r *plugin.Router) { addRoutes(r, data) }, method, "/"+ID+"/"+id, body)
 	return answer.Code
 }
 
