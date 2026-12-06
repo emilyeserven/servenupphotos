@@ -16,11 +16,11 @@ The page was under Places (`/places/localizations`) before, and before that at `
 
 ## What stays in the pipeline and Places
 
-A localization file (`localizations/<id>.json`, combined into `localizations/LOCALIZATIONS.json`) also keeps a country's, state's or city's [other names and where it is](../../places/docs/other-names.md), which Places and reading a new photo's EXIF rely on. So the files, their save route (`PUT /api/localizations/<id>`), the row and field components the Places panels, the Photo page and Trips share (`components/localization-row.tsx`, `localization-fields.tsx`, `localization-drafts.ts`) are still the host's.
+A localization file (`localizations/<id>.json`, combined into `localizations/LOCALIZATIONS.json`) also keeps a country's, state's or city's [other names and where it is](../../places/docs/other-names.md), which Places and reading a new photo's EXIF rely on. So the files, their save route (`PUT /api/localizations/<id>`), the row and field components the Places panels, the Photo page and Trips share (`components/localization-row.tsx`, `localization-fields.tsx`, `localization-drafts.ts`) are still the host's. The romanization, local pronunciation and local script fields they draw show only while this plugin is on: its manifest's `localizesNames` is read by the host's `useNamesLocalized` (`hooks/use-names-localized.ts`), so `LocalizationFields`, the Photo page's **Localize** button beside a place and a Trip stop's **Localized names** draw nothing while it's off. Other names and where a city or state is stay, since Places needs them.
 
 ## With the plugin off
 
-The sidebar has no **Localizations** entry, `/localizations` says **Page not found**, and Update Data has no Localizations subpage. The localization files are untouched, Commit still combines them, and the portfolio's Settings page has no Script display, so every name there shows in English.
+The sidebar has no **Localizations** entry, `/localizations` says **Page not found**, and Update Data has no Localizations subpage. The Places panels, the Photo page's places and Trip stops have no localization fields. The localization files are untouched, Commit still combines them, and the portfolio's Settings page has no Script display, so every name there shows in English.
 
 ## Parts
 

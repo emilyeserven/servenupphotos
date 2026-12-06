@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ColorLayoutControl } from "#components/color-layout-control";
+import { ColorLayoutControl } from "#components/ColorLayoutControl";
 
 const meta = { component: ColorLayoutControl, args: { layout: "wheel" } } satisfies Meta<
   typeof ColorLayoutControl

@@ -39,7 +39,7 @@ Over the top left corner, beside the title on wider screens and under it on phon
   - **Direction of travel** (off by default, shown while **Show trip lines** is on) shows the way each line was travelled like a ride app shows a route: a light runs along it from where it started to where it ended, over and over (the Trips plugin's `components/TripFlowLayer.tsx`). With the system's reduce motion setting on, each line instead brightens from its start to its end without moving.
   - **Reset to defaults** goes back to these defaults.
 
-  These options, but for the group photos, are `components/pin-display-fields.tsx`, which the [Color page](../../../docs/portfolio-color.md) shares.
+  These options, but for the group photos, are `components/pin-display-fields.tsx`, which the [Color page](../../color/docs/README.md) shares.
 
   They're remembered in this browser, like the theme, rather than in the URL, so they stay the same on the next visit without changing a shared link.
 

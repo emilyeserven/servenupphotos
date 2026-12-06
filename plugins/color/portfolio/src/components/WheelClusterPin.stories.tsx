@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { WheelClusterPin } from "#components/wheel-cluster-pin";
+import { WheelClusterPin } from "#components/WheelClusterPin";
 import { storyPhoto } from "@servenup/shared/utils/story-photos";
 
 const meta = {

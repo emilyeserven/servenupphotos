@@ -1,17 +1,21 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { Palette } from "lucide-react";
-import { ColorDisplayOptions } from "#components/color-display-options";
-import { type ColorLayout, ColorLayoutControl } from "#components/color-layout-control";
-import { ColorViewFilters } from "#components/color-view-filters";
-import { ColorWheel } from "#components/color-wheel";
-import { FloatingHeader } from "#components/floating-header";
-import { PhotoLightbox } from "#components/photo-lightbox";
-import { ShadeSpectrum } from "#components/shade-spectrum";
-import { ViewPlaceholder } from "#components/view-placeholder";
+import { ColorDisplayOptions } from "#components/ColorDisplayOptions";
+import { type ColorLayout, ColorLayoutControl } from "#components/ColorLayoutControl";
+import { ColorViewFilters } from "#components/ColorViewFilters";
+import { ColorWheel } from "#components/ColorWheel";
+import { ShadeSpectrum } from "#components/ShadeSpectrum";
 import { colorDisplay, type ColorDisplaySearch, parseColorDisplay } from "#utils/color-display";
+import { colorView } from "#utils/color-view";
 import { lightnessExtent } from "#utils/lightness-range";
-import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "#utils/shown-photo";
-import { useRememberViewOptions } from "#utils/view-options";
+import { FloatingHeader } from "@servenup/portfolio/src/components/floating-header";
+import { PhotoLightbox } from "@servenup/portfolio/src/components/photo-lightbox";
+import { ViewPlaceholderCard } from "@servenup/portfolio/src/components/view-placeholder";
+import {
+  parseShownPhoto,
+  type ShownPhotoSearch,
+  useShownPhoto,
+} from "@servenup/portfolio/src/utils/shown-photo";
+import { useRememberViewOptions } from "@servenup/portfolio/src/utils/view-options";
 import { photos as allPhotos } from "@servenup/shared/utils/all-photos";
 import {
   type ColorFilters,
@@ -83,7 +87,7 @@ function ColorView() {
   const search = Route.useSearch();
   const { shown, show, close } = useShownPhoto();
   useRememberViewOptions("/color", { ...viewOf(search.view), ...parseColorDisplay(search) });
-  if (colorPhotos.length === 0) return <ViewPlaceholder to="/color" />;
+  if (colorPhotos.length === 0) return <ViewPlaceholderCard view={colorView} />;
   const layout = search.view === "mono" ? "mono" : "wheel";
   const shownPhotos = photosFor(search, layout);
 
@@ -91,7 +95,7 @@ function ColorView() {
     // Like the Map, the page fills the window, with the title and controls floating at the top
     // and the wheel or chart below them.
     <div className="relative h-svh min-h-[34rem] w-full">
-      <FloatingHeader icon={Palette} title="Color" count={shownPhotos.length}>
+      <FloatingHeader icon={colorView.icon} title={colorView.label} count={shownPhotos.length}>
         <div className="flex flex-wrap items-center gap-2">
           <ColorLayoutControl layout={layout} />
           <ColorDisplayOptions display={colorDisplay(search)} mono={layout === "mono"} />

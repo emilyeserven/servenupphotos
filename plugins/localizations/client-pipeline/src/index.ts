@@ -11,6 +11,7 @@ import type { PluginManifest } from "@servenup/client-pipeline/src/utils/plugin-
  */
 const manifest: PluginManifest = {
   id: "localizations",
+  localizesNames: true,
   slots: {
     "sidebar.organize": [LocalizationsNavItem],
   },

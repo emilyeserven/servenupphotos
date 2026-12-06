@@ -7,6 +7,7 @@ import { LOCALIZATION_HELP } from "@servenup/client-pipeline/src/components/loca
 import { FIELDS } from "@servenup/client-pipeline/src/components/localization-row";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import { Input } from "@servenup/client-pipeline/src/components/ui/input";
+import { useNamesLocalized } from "@servenup/client-pipeline/src/hooks/use-names-localized";
 import { useCombinedData } from "@servenup/client-pipeline/src/stores/combined-data";
 import { currentLists } from "@servenup/client-pipeline/src/utils/group-photos";
 import type { Localization } from "@servenup/shared/utils/place-entries";
@@ -28,9 +29,15 @@ interface StopNamesProps {
  * A trip stop's localized names: its romanization, local pronunciation and local script, as a saved
  * place's localization has them. A button in the stop's row opens them under it, open from the start
  * when any is written. On a stop picked from a saved place, each empty one shows the place's as a
- * placeholder, which the portfolio uses for it.
+ * placeholder, which the portfolio uses for it. Nothing while the Localizations plugin is off.
  */
-export function StopNames({ visit, onChange }: StopNamesProps) {
+export function StopNames(props: StopNamesProps) {
+  if (!useNamesLocalized()) return null;
+  return <StopNameFields {...props} />;
+}
+
+/** The button and fields of StopNames. */
+function StopNameFields({ visit, onChange }: StopNamesProps) {
   const [open, setOpen] = useState(() => hasStopNames(visit));
   const fromPlace = usePlaceLocalization(visit.place);
   const idPrefix = useId();

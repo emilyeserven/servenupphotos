@@ -12,6 +12,8 @@ A stop on the route also has **Got here by**: how it was reached from the point 
 
 A stop can have **localized names**, the same three a [saved place's localization](../../../places/docs/README.md) has: its **Romanization** (Ichiran Dōtonbori-ten), **Local pronunciation** (いちらん どうとんぼりてん) and **Local script** (一蘭 道頓堀店). The translate button at the end of its row opens them under it, already open when any is written. On a stop added from a saved place, each one left empty shows the place's localization faintly, and the portfolio uses the place's for it, so a saved place's names needn't be typed again. They're saved on the stop as `"romanization"`, `"pronunciation"` and `"localScript"`, trimmed, each up to 200 characters, and left out when empty. **Visited again** copies them. The day's [Trip page](../trip-pages.md#trip-stops) shows them.
 
+The button and its fields show only while the [Localizations plugin](../../../localizations/docs/README.md) is on; names already written on a stop stay in its file either way.
+
 > **Frontend analogy:** like `placeholder` versus `value` on an input: the saved place's localization is the placeholder, and anything typed on the stop is the value that wins.
 
 ## Casual photos
