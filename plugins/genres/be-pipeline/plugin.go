@@ -1,5 +1,5 @@
 // Package genres registers the Genres plugin: the pipeline's Genres pages, Reorganize Genres and
-// Genre Suggestions (docs/photographic-genres.md). The genre files and the genre routes are still
+// Genre Suggestions (plugins/genres/docs/README.md). The genre files and the genre routes are still
 // the host's, so the backend only lists it, for its switch in Settings.
 package genres
 

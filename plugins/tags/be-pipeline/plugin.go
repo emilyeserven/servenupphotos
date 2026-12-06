@@ -1,6 +1,6 @@
 // Package tags registers the Tags plugin: the pipeline's Tags pages, Small Tags and the tag tools
 // (Bulk tagging, Tag library, Tag pruning and Tag descriptions), and the portfolio's Tags page
-// (docs/tags-plugin.md). The tag files and the tag routes are still the host's, so the backend only
+// (plugins/tags/docs/README.md). The tag files and the tag routes are still the host's, so the backend only
 // lists it, for its switch in Settings.
 package tags
 

@@ -1,5 +1,5 @@
 // Package printing registers the Printing plugin: the Print Quality and Print Queue pages
-// (docs/printing.md). Its pages are in its client-pipeline part and read the photo data the
+// (plugins/printing/docs/README.md). Its pages are in its client-pipeline part and read the photo data the
 // pipeline already serves; the backend keeps only its print sizes, edited on its Settings page.
 package printing
 

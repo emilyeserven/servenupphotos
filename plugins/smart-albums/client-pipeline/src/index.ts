@@ -6,7 +6,7 @@ import type { PluginManifest } from "@servenup/client-pipeline/src/utils/plugin-
 /**
  * Smart Albums: an album's Photos tab starts with its Smart Album card, where rules pick its photos,
  * and the Albums list marks each Smart Album. The pages, counts and Gallery filters see the photos
- * the rules match (`docs/smart-albums.md`).
+ * the rules match (`plugins/smart-albums/docs/README.md`).
  */
 const manifest: PluginManifest = {
   id: "smart-albums",

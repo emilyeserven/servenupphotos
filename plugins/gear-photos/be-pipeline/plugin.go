@@ -1,6 +1,6 @@
 // Package gearphotos registers the Gear Photos plugin: the Gear Pictures page, where a camera or
 // lens gets its own picture and a few words about it, which the portfolio's and the Gallery's
-// Gear & settings info pane show (docs/gear-pictures.md). Each picture is one photo data file,
+// Gear & settings info pane show (plugins/gear-photos/docs/README.md). Each picture is one photo data file,
 // gear-photos/<id>.json, which Commit combines into GEARPHOTOS.json as a kind of this plugin's
 // own; the pictures themselves go in R2 when they're uploaded and cropped. The files stay as
 // they are while the plugin is off.

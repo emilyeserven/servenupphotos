@@ -1,5 +1,5 @@
 // Package photosets registers the Photo Sets plugin: the Photo Sets page, where a few photos are
-// kept together as one marker on the portfolio's map at every zoom (docs/photo-sets.md). Each set
+// kept together as one marker on the portfolio's map at every zoom (plugins/photo-sets/docs/README.md). Each set
 // is one photo data file, photo-sets/<id>.json, which Commit combines into PHOTOSETS.json as a
 // kind of this plugin's own. The files stay as they are while the plugin is off, and the map then
 // shows their photos like any other.

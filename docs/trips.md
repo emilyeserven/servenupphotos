@@ -6,7 +6,7 @@ A **Trip**, on the **Trips** tab of the [Trip Lines](trip-lines.md) page (`/trip
 - The [map](portfolio-map.md) draws its legs between days, which a day's [trip line](trip-lines.md) can't hold, since a line can't cross midnight.
 - The days' [stories](trip-pages.md) make up its Trip page, under **Albums**.
 
-A [Smart Album](smart-albums.md) can also take its photos from a Trip's days.
+A [Smart Album](../plugins/smart-albums/docs/README.md) can also take its photos from a Trip's days.
 
 Trips and timeline labels used to be two things, a label on the Timeline Labels page and a Trip on the Trips tab, though a label like "Japan" usually was the trip. They're one now: every timeline label is a Trip with no legs, and its file didn't change.
 

@@ -1,6 +1,6 @@
 // Package graph registers the Graph plugin: the portfolio's Graph page, where a visitor makes a
 // graph of their own from the Numbers page's counts, and the pipeline's Graph Presets page, where
-// its ready-made graphs and preset groups are kept (docs/graph.md). Each preset or group is one
+// its ready-made graphs and preset groups are kept (plugins/graph/docs/README.md). Each preset or group is one
 // photo data file, graph/<id>.json, which Commit combines into GRAPH.json as a kind of this
 // plugin's own. The files stay as they are while the plugin is off.
 package graph

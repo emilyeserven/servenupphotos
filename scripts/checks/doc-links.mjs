@@ -1,12 +1,12 @@
 // Checks that the links between the docs still land: every relative link in README.md, CLAUDE.md,
-// docs/ and .claude/rules/ points at a file that exists, and a link with a `#heading` part points
+// docs/, each plugin's docs/, .claude/rules/ and .claude/skills/ points at a file that exists, and a link with a `#heading` part points
 // at a heading that file has. Web links are left alone. Exits 1 and lists each broken link.
 import { existsSync, statSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "../..");
-const FOLDERS = ["docs", ".claude/rules"];
+const FOLDERS = ["docs", ".claude/rules", ".claude/skills"];
 const LINK = /\]\(([^)\s]+)\)/g;
 
 /** Every markdown file under the folder, as paths from the repo root. */
@@ -83,7 +83,21 @@ async function problems(file) {
   return (await Promise.all(links.map((link) => problem(file, link)))).flat();
 }
 
-const files = ["README.md", "CLAUDE.md", ...(await Promise.all(FOLDERS.map(markdownIn))).flat()];
+/** Each plugin's docs/ folder, as paths from the repo root. */
+async function pluginDocs() {
+  const plugins = await readdir(path.join(root, "plugins"), { withFileTypes: true });
+  return plugins
+    .filter((e) => e.isDirectory() && existsSync(path.join(root, "plugins", e.name, "docs")))
+    .map((e) => `plugins/${e.name}/docs`);
+}
+
+const folders = [...FOLDERS, ...(await pluginDocs())];
+const files = [
+  "README.md",
+  "CLAUDE.md",
+  "plugins/README.md",
+  ...(await Promise.all(folders.map(markdownIn))).flat(),
+];
 const found = (await Promise.all(files.map(problems))).flat();
 
 if (found.length > 0) {

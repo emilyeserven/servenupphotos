@@ -1,5 +1,5 @@
 // The Bio plugin's build step for the portfolio: `virtual:bio`, the bio as the portfolio shows it,
-// read from the committed photo data when the site is built (docs/bio.md).
+// read from the committed photo data when the site is built (plugins/bio/docs/README.md).
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { Plugin } from "vite";

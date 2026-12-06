@@ -6,7 +6,7 @@ import type { PortfolioPluginManifest } from "@servenup/portfolio/src/utils/plug
 /**
  * Raw vs Edited: the portfolio's Raw vs Edited page (`src/routes/raw-vs-edited/`), which shows
  * photos next to their unedited originals, its link in the site menu while any original is shown,
- * and the photo viewer's button that opens a photo there (`docs/unedited-originals.md`).
+ * and the photo viewer's button that opens a photo there (`plugins/raw-vs-edited/docs/README.md`).
  */
 const manifest: PortfolioPluginManifest = {
   id: "raw-vs-edited",

@@ -53,7 +53,7 @@ function listing(files, id) {
 
 /**
  * The committed photo files, each with its tags and genres from the tag and genre files that list
- * it, as the backend answers with them (docs/photographic-genres.md#on-a-photo).
+ * it, as the backend answers with them (plugins/genres/docs/README.md#on-a-photo).
  */
 export const basePhotos = readFolder("photos", "ALLPHOTOS").map((file) => ({
   ...file,

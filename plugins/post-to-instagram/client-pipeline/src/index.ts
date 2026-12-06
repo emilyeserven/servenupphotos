@@ -6,7 +6,7 @@ import type { PluginManifest } from "@servenup/client-pipeline/src/utils/plugin-
 
 /**
  * Post Directly to Instagram: the queue of posts the backend posts to Instagram at their time, the
- * form on Planned Posts that queues one, and the token on its Settings page (`docs/post-to-instagram.md`).
+ * form on Planned Posts that queues one, and the token on its Settings page (`plugins/post-to-instagram/docs/README.md`).
  */
 const manifest: PluginManifest = {
   id: "post-to-instagram",

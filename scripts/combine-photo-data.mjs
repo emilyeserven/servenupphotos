@@ -106,7 +106,7 @@ function withFile(entries, data, identity, leftOut) {
 /**
  * For each kind whose files keep photos off the portfolio, the photo IDs an entry hides: a Compare
  * group's file hides the photos that lost in it (its `unselected`), as its `HidesPhoto` does for the
- * pipeline's Commit (see docs/compare-groups.md).
+ * pipeline's Commit (see plugins/compare/docs/README.md).
  */
 const HIDES_PHOTO = {
   compare: (entry) =>

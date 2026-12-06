@@ -1,5 +1,5 @@
 // Package lucky registers the Lucky plugin: the portfolio's Lucky page (/lucky), which shows a few
-// rows of photos picked at random (docs/portfolio-lucky.md). It has no routes and no photo data of
+// rows of photos picked at random (plugins/lucky/docs/README.md). It has no routes and no photo data of
 // its own; it's registered so its switch shows in Settings → Plugins.
 package lucky
 

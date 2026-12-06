@@ -1,5 +1,5 @@
 // Package stats registers the Stats plugin: the portfolio's Numbers page (/stats), which counts the
-// photos by gear, place and time (docs/portfolio-stats.md). It has no routes and no photo data of
+// photos by gear, place and time (plugins/stats/docs/README.md). It has no routes and no photo data of
 // its own; it's registered so its switch shows in Settings → Plugins.
 package stats
 

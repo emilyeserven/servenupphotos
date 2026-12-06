@@ -31,4 +31,4 @@ Each feature also has `line`, `ref` and `colour` when its hop rode a picked line
 
 A segment with a `path` is drawn along it, as long as the path still starts and ends within 300 m of the segment's first and last points; otherwise (say a photo's GPS position was fixed since) it falls back to straight lines through its points until it's snapped again.
 
-It's rebuilt from the day files and the photo files at each Commit, so fixing a photo's GPS position or date fixes its line on the next one. Only photos on the portfolio are drawn (not drafts or [unselected photos](../compare-groups.md#unselected-photos)); a segment left with fewer than two points is skipped. Commit's counts say how many lines it has (`tripLineSegments`).
+It's rebuilt from the day files and the photo files at each Commit, so fixing a photo's GPS position or date fixes its line on the next one. Only photos on the portfolio are drawn (not drafts or [unselected photos](../../plugins/compare/docs/README.md#unselected-photos)); a segment left with fewer than two points is skipped. Commit's counts say how many lines it has (`tripLineSegments`).

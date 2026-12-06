@@ -53,4 +53,4 @@ The Timeline used to have its own range picker, label picker and **Quick dates**
 
 > **Frontend analogy:** like a redirect map for old routes, but for search params: `validateSearch` rewrites the old keys into the new ones, and the next navigation writes the new ones back to the URL.
 
-The Timeline has no chart of its own: the [Graph](portfolio-graph.md) page charts photos over time, and the [scrubber](#scrubber) shows how busy each month is by how much of it the month takes up. Old links with `?chart=heatmap` open the Timeline without it.
+The Timeline has no chart of its own: the [Graph](../plugins/graph/docs/portfolio-graph.md) page charts photos over time, and the [scrubber](#scrubber) shows how busy each month is by how much of it the month takes up. Old links with `?chart=heatmap` open the Timeline without it.

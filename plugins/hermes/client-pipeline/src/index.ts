@@ -6,7 +6,7 @@ import type { PluginManifest } from "@servenup/client-pipeline/src/utils/plugin-
 /**
  * Hermes: Send to Hermes above the answer boxes of the pages that pass their prompt (Bulk tagging,
  * Alt text, Album and Genre suggestions), and its Settings page for Hermes's address and API key
- * (`docs/hermes.md`).
+ * (`plugins/hermes/docs/README.md`).
  */
 const manifest: PluginManifest = {
   id: "hermes",

@@ -1,6 +1,6 @@
 // Package hermes registers the Hermes plugin: it sends the pipeline's prompts to Hermes Agent's
 // API server and puts the answer in the page's answer box, in one Hermes session per pipeline
-// page and with the model picked beside the Send button (docs/hermes.md). The address and API
+// page and with the model picked beside the Send button (plugins/hermes/docs/README.md). The address and API
 // key are saved on its Settings page; the key never leaves the backend.
 //
 // > Frontend analogy: this is a BFF in front of Hermes. The browser asks the pipeline's backend,
