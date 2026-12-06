@@ -6,6 +6,7 @@ import type { MapExtension } from "#utils/map-extension";
 import type { PhotoViewerExtension } from "#utils/photo-viewer-extension";
 import type { PropsOf } from "#utils/slot-props";
 import type { SlotId } from "#utils/slots.gen";
+import type { TimelineExtension } from "#utils/timeline-extension";
 import type { AlbumPicker } from "@servenup/shared/utils/album-pickers";
 import type { MetaGroup } from "@servenup/shared/utils/metadata-groups";
 
@@ -26,7 +27,7 @@ export interface PluginView {
 
 /**
  * What a plugin's portfolio part (`plugins/<id>/portfolio/src/index.ts`) adds to the portfolio:
- * its ID, the pages it lists in the site menu and what it adds to the portfolio's slots, the map, the photo viewer, the albums and the Albums page. Its pages themselves are file routes in its
+ * its ID, the pages it lists in the site menu and what it adds to the portfolio's slots, the map, the photo viewer, the albums, the Albums page and the Timeline. Its pages themselves are file routes in its
  * `src/routes/<id>/` (or under a path it claims in its package.json's `claimedPaths`), merged into the portfolio's route tree by `vite.config.ts`
  * (docs/plugin-architecture.md).
  */
@@ -49,6 +50,8 @@ export interface PortfolioPluginManifest {
   metaGroups?: MetaGroup[];
   /** Its section on the Albums page after the albums, such as Trips' Trip pages, with its photos. */
   albums?: AlbumsExtension;
+  /** What it adds to the Timeline, such as Trips' names beside a Trip's days and its route sketches. */
+  timeline?: TimelineExtension;
   /** The groups of photos it keeps together on the map, with their marker and key row. */
   map?: MapExtension;
   /** What a double tap on the photo and its keys do in the photo viewer, such as a like. */

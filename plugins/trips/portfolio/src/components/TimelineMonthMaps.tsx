@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { format, parseISO } from "date-fns";
 import { ChevronDown, Route } from "lucide-react";
-import { useId, useState } from "react";
-import { type DaysSketch, useDaysSketches } from "#components/timeline-route-sketch";
+import { type DaysSketch, useDaysSketches } from "#components/TimelineRouteSketch";
+import type { TimelineMonthProps } from "@servenup/portfolio/src/utils/timeline-extension";
 import { SketchDrawing } from "@servenup/shared/components/sketch-drawing";
 import { Button } from "@servenup/shared/components/ui/button";
 import { isoDate } from "@servenup/shared/utils/dates";
@@ -23,47 +23,30 @@ function daysText(days: string[]): string {
   return first === last ? from : `${from}–${format(parseISO(last), "d")}`;
 }
 
-/** A month's trip line maps on the Timeline, and whether its **Trip lines** button has them open. */
-interface MonthTripLines {
-  /** One small map for each place the month's lines are in; none for a month without a trip line. */
-  places: DaysSketch[];
-  open: boolean;
-  toggle: () => void;
-  /** The id of the maps' list, which the button controls. */
-  id: string;
-}
-
-/**
- * A month's trip line maps and whether they're open. They start as the display option says, and
- * changing the option opens or closes every month's again.
- */
-export function useMonthTripLines(monthPhotos: Photo[], option: boolean): MonthTripLines {
-  const places = useDaysSketches(daysOf(monthPhotos), MONTH_SKETCH_SIZE);
-  const [state, setState] = useState({ option, open: option });
-  const open = state.option === option ? state.open : option;
-  const id = useId();
-  return { places, open, toggle: () => setState({ option, open: !open }), id };
+/** The month's shown days' trip line maps, one for each place their lines are in; none without a trip line. */
+function useMonthPlaces(monthPhotos: Photo[]): DaysSketch[] {
+  return useDaysSketches(daysOf(monthPhotos), MONTH_SKETCH_SIZE);
 }
 
 /**
  * The **Trip lines** button at the right of a month's heading, which opens and closes its maps;
  * nothing for a month without a trip line.
  */
-export function TripLinesButton({ lines }: { lines: MonthTripLines }) {
-  if (lines.places.length === 0) return null;
+export function TripLinesButton({ monthPhotos, open, onToggle, id }: TimelineMonthProps) {
+  if (useMonthPlaces(monthPhotos).length === 0) return null;
   return (
     <Button
       type="button"
       variant="outline"
-      aria-expanded={lines.open}
-      aria-controls={lines.id}
-      onClick={lines.toggle}
+      aria-expanded={open}
+      aria-controls={id}
+      onClick={onToggle}
       className="h-7 gap-1.5 px-2 text-xs has-[>svg]:px-2"
     >
       <Route className="size-3.5" aria-hidden />
       Trip lines
       <ChevronDown
-        className={cn("size-3.5 transition-transform", !lines.open && "-rotate-90")}
+        className={cn("size-3.5 transition-transform", !open && "-rotate-90")}
         aria-hidden
       />
     </Button>
@@ -72,13 +55,14 @@ export function TripLinesButton({ lines }: { lines: MonthTripLines }) {
 
 /**
  * A month's trip line maps under its heading, each place's lines drawn together in the Map's line
- * styles; nothing while its **Trip lines** button has them closed.
+ * styles; nothing for a month without a trip line.
  */
-export function MonthMaps({ lines }: { lines: MonthTripLines }) {
-  if (!lines.open || lines.places.length === 0) return null;
+export function MonthMaps({ monthPhotos, id }: TimelineMonthProps) {
+  const places = useMonthPlaces(monthPhotos);
+  if (places.length === 0) return null;
   return (
-    <ul id={lines.id} aria-label="This month's trip lines" className="flex flex-wrap gap-2">
-      {lines.places.map((place) => (
+    <ul id={id} aria-label="This month's trip lines" className="flex flex-wrap gap-2">
+      {places.map((place) => (
         <li key={place.days.join(" ")}>
           <PlaceMap place={place} />
         </li>

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { RouteSketches, TimelineRouteSketch } from "#components/timeline-route-sketch";
+import { RouteSketches, TimelineRouteSketch } from "#components/TimelineRouteSketch";
 import { storyPhotos } from "@servenup/shared/utils/story-photos";
 
 const meta = {
