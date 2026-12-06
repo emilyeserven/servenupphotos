@@ -74,7 +74,7 @@ export function inflightFixtures() {
       captions: { folder: `${FOLDER}/captions`, files: added.captions.map(groupFile) },
       timeline: { folder: `${FOLDER}/timeline`, files: added.timeline.map(groupFile) },
       likes: { folder: `${FOLDER}/likes`, files: added.likes.map(groupFile) },
-      triplines: { folder: `${FOLDER}/triplines`, files: added.triplines.map(groupFile) },
+      triplines: { folder: `${FOLDER}/trips-lines`, files: added.triplines.map(groupFile) },
       graph: { folder: `${FOLDER}/graph`, files: added.graph.map(groupFile) },
       gearphotos: { folder: `${FOLDER}/gear-photos`, files: added.gearphotos.map(groupFile) },
       instagram: { folder: `${FOLDER}/instagram`, files: [] },
@@ -115,7 +115,7 @@ export function inflightFixtures() {
         changes: [
           { path, before: added.photo.data, after: null },
           { path: "apps/portfolio/src/data/albums/korea.json", before: {}, after: {} },
-          { path: "apps/portfolio/src/data/triplines/2025-01-19.json", before: {}, after: {} },
+          { path: "apps/portfolio/src/data/trips-lines/2025-01-19.json", before: {}, after: {} },
         ],
         path,
         before: added.photo.data,

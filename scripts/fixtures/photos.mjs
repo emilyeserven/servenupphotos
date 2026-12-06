@@ -34,11 +34,11 @@ const baseLenses = readFolder("lenses", "LENSES");
 
 const baseCaptions = readFolder("captions", "CAPTIONS");
 
-const baseTimeline = readFolder("timeline", "TIMELINE");
+const baseTimeline = readFolder("trips", "TRIPS");
 
 const baseLikes = readFolder("likes", "LIKES");
 
-const baseTripLines = readFolder("triplines", "TRIPLINES");
+const baseTripLines = readFolder("trips-lines", "TRIPSLINES");
 
 const baseGraphs = readFolder("graph", "GRAPH");
 
@@ -151,9 +151,9 @@ function combinedFiles(
     ),
     lenses: combinedFile("lenses", "LENSES.json", lenses, branch),
     captions: combinedFile("captions", "CAPTIONS.json", captions, branch),
-    timeline: combinedFile("timeline", "TIMELINE.json", timeline, branch),
+    timeline: combinedFile("trips", "TRIPS.json", timeline, branch),
     likes: combinedFile("likes", "LIKES.json", likes, branch),
-    triplines: combinedFile("triplines", "TRIPLINES.json", triplines, branch),
+    triplines: combinedFile("trips-lines", "TRIPSLINES.json", triplines, branch),
     graph: combinedFile("graph", "GRAPH.json", graphs, branch),
     gearphotos: combinedFile("gear-photos", "GEARPHOTOS.json", gear, branch),
     instagram: combinedFile("instagram", "INSTAGRAM.json", instagram, branch),

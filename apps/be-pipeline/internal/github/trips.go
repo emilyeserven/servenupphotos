@@ -18,7 +18,7 @@ const dayLayout = "2006-01-02"
 // legacyTripPrefix starts the ID of a Trip saved before Trips and timeline
 // labels became one thing, when Trips were kept in the trip lines folder as
 // trip-<slug>.json. Such a file is still read, so nothing saved then is lost,
-// and saving the Trip again moves it to the timeline folder.
+// and saving the Trip again moves it to the trips folder.
 const legacyTripPrefix = "trip-"
 
 // The ways a Trip's leg between days can be travelled.
@@ -33,7 +33,7 @@ var legModes = []string{ModeFerry, ModeFlight, ModeTrain, ModeBus, ModeCar}
 // maxTripLegs is the most legs a Trip can have.
 const maxTripLegs = 50
 
-// Trip is a Trip file, timeline/<id>.json: a name for a run of days, such as
+// Trip is a Trip file, trips/<id>.json: a name for a run of days, such as
 // "Japan", which the portfolio's Timeline shows beside those days, and the
 // legs travelled between them, such as the ferry from Busan to Fukuoka, which
 // a day's line can't hold. A day's story on any of its days puts the day on
@@ -122,7 +122,7 @@ type TripLegEnd struct {
 	Station *TripPoint `json:"station,omitempty"`
 }
 
-// SaveTrip saves trip as <folder>/timeline/<id>.json, new or replacing the
+// SaveTrip saves trip as <folder>/trips/<id>.json, new or replacing the
 // one there, in the pending changes. It fails when the trip isn't valid or
 // its days overlap another Trip's, so each day has at most one. A Trip saved
 // in the trip lines folder before is moved.
@@ -146,7 +146,7 @@ func (c *Client) SaveTrip(ctx context.Context, gh settings.GitHub, trip Trip) (E
 }
 
 // DeleteTrip removes the Trip file id in the pending changes, from the
-// timeline folder or, for one saved before, the trip lines folder.
+// trips folder or, for one saved before, the trip lines folder.
 func (c *Client) DeleteTrip(ctx context.Context, gh settings.GitHub, id string) (EntryResult, error) {
 	w, perr := c.workspace(ctx, gh)
 	if perr != nil {
@@ -160,7 +160,7 @@ func (c *Client) DeleteTrip(ctx context.Context, gh settings.GitHub, id string) 
 }
 
 // dropLegacyTrip removes the Trip id from the trip lines folder when it was
-// saved there before, now that it's saved in the timeline folder.
+// saved there before, now that it's saved in the trips folder.
 func (c *Client) dropLegacyTrip(ctx context.Context, gh settings.GitHub, legacy []Trip, id string) error {
 	if !hasTrip(legacy, id) {
 		return nil
@@ -300,7 +300,7 @@ func inTrip(trip Trip, day string) bool {
 	return err == nil && day >= trip.Start && day <= trip.End
 }
 
-// tripsIn is the Trips among the timeline folder's entries that can be read.
+// tripsIn is the Trips among the trips folder's entries that can be read.
 func tripsIn(entries []Entry) []Trip {
 	var out []Trip
 	for _, e := range entries {
@@ -313,7 +313,7 @@ func tripsIn(entries []Entry) []Trip {
 }
 
 // legacyTripsIn is the Trips saved in the trip lines folder before Trips
-// moved to the timeline folder, among that folder's entries.
+// moved to the trips folder, among that folder's entries.
 func legacyTripsIn(entries []Entry) []Trip {
 	var out []Trip
 	for _, trip := range tripsIn(entries) {
@@ -324,7 +324,7 @@ func legacyTripsIn(entries []Entry) []Trip {
 	return out
 }
 
-// allTrips is every Trip in w: those in the timeline folder, and those saved
+// allTrips is every Trip in w: those in the trips folder, and those saved
 // in the trip lines folder before that aren't in it.
 func (w *workspace) allTrips() []Trip {
 	out := tripsIn(w.entries(Trips))

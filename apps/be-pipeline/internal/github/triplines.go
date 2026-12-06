@@ -152,7 +152,7 @@ type TripLine struct {
 	Order []int `json:"order,omitempty"`
 }
 
-// SaveTripLine saves line as <folder>/triplines/<day>.json, new or replacing
+// SaveTripLine saves line as <folder>/trips-lines/<day>.json, new or replacing
 // the one there, in the pending changes, with the paths along streets it was
 // given (see RouteTripLine). An automatic line is saved with its segments as
 // the photos and its trip stops draw it now, so the file shows the line too. It fails when a

@@ -1,6 +1,6 @@
 # The baked map: `TRIPLINES.geo.json`
 
-Every Commit also writes `triplines/TRIPLINES.geo.json`, a GeoJSON `FeatureCollection` with one `LineString` per segment, coordinates filled in from the photos:
+Every Commit also writes `trips-lines/TRIPLINES.geo.json`, a GeoJSON `FeatureCollection` with one `LineString` per segment, coordinates filled in from the photos:
 
 ```json
 {

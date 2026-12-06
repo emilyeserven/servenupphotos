@@ -62,8 +62,8 @@ export interface TripLegRide {
 /**
  * A Trip file: a name for a run of days, such as "Japan", which the portfolio's Timeline shows
  * beside those days, and the legs travelled between them, such as the ferry from Busan to Fukuoka.
- * Kept in the timeline folder as `<id>.json` (once the timeline labels) and combined into
- * TIMELINE.json; Commit bakes its legs into TRIPLINES.geo.json and its days' stories into its Trip
+ * Kept in the trips folder as `<id>.json` (once the timeline labels) and combined into
+ * TRIPS.json; Commit bakes its legs into TRIPLINES.geo.json and its days' stories into its Trip
  * page.
  */
 export interface Trip {
@@ -113,13 +113,13 @@ function withLists(trip: TripFile): Trip {
 
 /**
  * The Trips saved in the trip lines folder as `trip-<slug>.json` before Trips and timeline labels
- * became one thing. Saving one again moves it to the timeline folder.
+ * became one thing. Saving one again moves it to the trips folder.
  */
 function legacyTrips(entries: unknown[] | undefined): Trip[] {
   return tripsOf(entries).filter((trip) => trip.id.startsWith("trip-"));
 }
 
-/** The Trips in the timeline folder, and those saved in the trip lines folder before that aren't. */
+/** The Trips in the trips folder, and those saved in the trip lines folder before that aren't. */
 function savedTrips(data: CombinedData): { saved: Trip[]; old: Trip[] } {
   const files = data.head ?? data.base;
   const saved = tripsOf(files.timeline.data);
@@ -201,7 +201,7 @@ function labelsOf(trip: Trip): TripLabel[] {
 /** The files combining Trips changed: the new Trip saved, the others removed. */
 function combineChanges(result: PendingSave) {
   return result.changes.map((change) => ({
-    kind: change.path.includes("/triplines/") ? ("triplines" as const) : ("timeline" as const),
+    kind: change.path.includes("/trips-lines/") ? ("triplines" as const) : ("timeline" as const),
     ...change,
   }));
 }

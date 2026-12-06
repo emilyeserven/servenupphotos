@@ -17,9 +17,9 @@ The portfolio's data lives in `apps/portfolio/src/data` (the **Data folder** in 
 | Custom lenses | `lenses/<ID>.json` | `lenses/LENSES.json` |
 | Caption templates | `captions/<ID>.json` | `captions/CAPTIONS.json` |
 | Compare groups | `compare/<GROUP_ID>.json` | `compare/COMPARE.json` |
-| Trips | `timeline/<ID>.json` | `timeline/TIMELINE.json` |
+| Trips | `trips/<ID>.json` | `trips/TRIPS.json` |
 | Viewer likes | `likes/<ID>.json` | `likes/LIKES.json` |
-| Trip lines | `triplines/<DAY>.json` | `triplines/TRIPLINES.json` |
+| Trip lines | `trips-lines/<DAY>.json` | `trips-lines/TRIPSLINES.json` |
 | Graph presets | `graph/<ID>.json` | `graph/GRAPH.json` |
 | Gear pictures | `gear-photos/<ID>.json` | `gear-photos/GEARPHOTOS.json` |
 

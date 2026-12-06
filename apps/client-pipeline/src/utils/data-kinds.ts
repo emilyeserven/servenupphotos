@@ -83,9 +83,9 @@ export const KIND_INFO: Record<CombinedKind, KindInfo> = {
   },
   lenses: { file: "LENSES.json", heading: "Custom lenses", pending: "custom lens file" },
   captions: { file: "CAPTIONS.json", heading: "Caption templates", pending: "caption template" },
-  timeline: { file: "TIMELINE.json", heading: "Trips", pending: "Trip" },
+  timeline: { file: "TRIPS.json", heading: "Trips", pending: "Trip" },
   likes: { file: "LIKES.json", heading: "User likes", pending: "user likes list" },
-  triplines: { file: "TRIPLINES.json", heading: "Trip lines", pending: "trip line" },
+  triplines: { file: "TRIPSLINES.json", heading: "Trip lines", pending: "trip line" },
   graph: { file: "GRAPH.json", heading: "Graph presets", pending: "graph preset" },
   gearphotos: {
     file: "GEARPHOTOS.json",

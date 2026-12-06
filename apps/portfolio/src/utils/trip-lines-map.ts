@@ -42,7 +42,7 @@ export function useTripLinesMap(on: boolean): TripLinesMap | undefined {
   useEffect(() => {
     if (!on || map) return;
     let current = true;
-    void import("@servenup/photo-data/triplines/TRIPLINES.geo.json").then((file) => {
+    void import("@servenup/photo-data/trips-lines/TRIPLINES.geo.json").then((file) => {
       if (current) setMap(file.default as TripLinesMap);
     });
     return () => {

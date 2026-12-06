@@ -18,7 +18,7 @@ func TestSaveTripStory(t *testing.T) {
 	if _, err := c.SaveTripStory(t.Context(), placesGH, story); err != nil {
 		t.Fatalf("SaveTripStory() error = %v", err)
 	}
-	saved := staged(t, c, dataRoot+"/triplines/story-2026-09-23.json")
+	saved := staged(t, c, dataRoot+"/trips-lines/story-2026-09-23.json")
 	for _, want := range []string{`"date": "2026-09-23"`, `"intro": "Off early."`, `"text": "The gate"`, `"useComment": true`, `"textSide": "left"`, `"withNext": true`} {
 		if !strings.Contains(saved, want) {
 			t.Errorf("saved %s, want %s", saved, want)
@@ -67,7 +67,7 @@ func TestStoryIsNotALine(t *testing.T) {
 	for k, v := range tripPhotos {
 		files[k] = v
 	}
-	files[dataRoot+"/triplines/story-2026-09-23.json"] = `{"id":"story-2026-09-23","date":"2026-09-23","photos":[{"id":10}]}`
+	files[dataRoot+"/trips-lines/story-2026-09-23.json"] = `{"id":"story-2026-09-23","date":"2026-09-23","photos":[{"id":10}]}`
 	_, c := newMainRepo(t, files)
 	w, perr := c.workspace(t.Context(), placesGH)
 	if perr != nil {
