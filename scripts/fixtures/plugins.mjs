@@ -1,6 +1,17 @@
 // Sample answers for the routes in routes_plugins.go: the plugins compiled into the backend and
 // their switches.
 
+/** The Analytics plugin (Umami on the portfolio), switched on, as GET /api/plugins lists it. */
+const ANALYTICS = {
+  id: "analytics",
+  name: "Analytics",
+  description:
+    "Counts visits to the published portfolio with Umami, one page view per page, plus events for likes and filter changes.",
+  enabled: true,
+  switchedOn: true,
+  requires: [],
+};
+
 /** The Bio plugin, switched on, as GET /api/plugins lists it. */
 const BIO = {
   id: "bio",
@@ -209,6 +220,7 @@ export function pluginsFixtures() {
   return {
     "GET /api/plugins": {
       plugins: [
+        ANALYTICS,
         BIO,
         BOOKS,
         CAMERA_OVERRIDES,
@@ -229,6 +241,7 @@ export function pluginsFixtures() {
         STATS,
       ],
     },
+    "PUT /api/plugins/analytics": ({ body }) => switched(ANALYTICS, body),
     "PUT /api/plugins/bio": ({ body }) => switched(BIO, body),
     "PUT /api/plugins/books": ({ body }) => switched(BOOKS, body),
     "PUT /api/plugins/camera-overrides": ({ body }) => switched(CAMERA_OVERRIDES, body),
