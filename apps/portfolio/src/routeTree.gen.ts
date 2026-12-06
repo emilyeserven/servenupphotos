@@ -16,7 +16,7 @@ import { Route as MapRouteImport } from './../../../plugins/maps/portfolio/src/r
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SpotlightRouteImport } from './routes/spotlight'
 import { Route as TableRouteImport } from './routes/table'
-import { Route as TimelineRouteImport } from './routes/timeline'
+import { Route as TimelineRouteImport } from './../../../plugins/timeline/portfolio/src/routes/timeline'
 import { Route as AlbumsDotindexRouteImport } from './routes/albums.index'
 import { Route as AlbumsDotidRouteImport } from './routes/albums.$id'
 import { Route as BioIndexRouteImport } from './../../../plugins/bio/portfolio/src/routes/bio/index'

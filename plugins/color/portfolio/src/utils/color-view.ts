@@ -14,4 +14,7 @@ export const colorView: PluginView = {
   hasContent: true,
   main: true,
   order: 30,
+  // Its link opens it as it was last left (Wheel or Black & white, display options), as before it
+  // was a plugin; it reads only the color filters from the rest.
+  carriesFilters: true,
 };

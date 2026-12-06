@@ -44,6 +44,8 @@ Plugins keep kinds of photo data of their own, such as the Instagram plugin's ca
 
 Each plugin switched in **Settings → Plugins** is `plugins/<id>.json`, `{ "id": "bio", "enabled": false }`, combined into `plugins/PLUGINS.json`, which the portfolio's build reads to leave out the plugins that are off; a plugin with no file is on. See [Plugin architecture](plugin-architecture.md#the-portfolio).
 
+Each Grid view switched in **Settings → Grid views** is `grid-views/<view>.json`, `{ "id": "natural", "enabled": false }`, combined into `grid-views/GRIDVIEWS.json`, which the portfolio reads to leave out the views that are off; a view with no file is on. See [Portfolio Grid](portfolio-grid.md#switching-views-off).
+
 A photo's `reEdit` marks it to edit again, with a reason and the day it was marked, or is `null`; see [Re-editing a photo](replace-image.md).
 
 A photo's `lowerTier` is `true` when it's a Lower Tier photo, and left out (or `null`) otherwise; see [Lower Tier photos](lower-tier.md).
@@ -52,7 +54,7 @@ A photo's `altText` describes what it shows for screen readers, and the portfoli
 
 A photo's `colors` is its color summary, as the EXIF page's Colors tab shows it: the `average` color (hex, CIELAB and HCL), the share of the photo in each of 12 hue `buckets`, the `neutrals` (blacks, grays and whites) by lightness, and the mean `lightness` and `chroma`, and `peakChroma`, the chroma the most vivid tenth of its pixels reach (the 90th percentile), so a muted photo with a small vivid part still scores high. New photos get it when they're saved after uploading to R2 (see [Saving photo data to GitHub](saving-to-github.md)), and older files once Update Data's **Colors** has read it; see [Update Data](update-data.md).
 
-A photo's `faces` lists the areas pixelated on its versions, each `{ x, y, width, height, blocks }` with `shape`, `edge`, `rotation` and `keep` when set, so the Photo page's **Pixelate faces** card can edit them again; it's left out when none are. See [Pixelating faces](face-pixelation.md#saving).
+A photo's `faces` lists the areas pixelated on its versions, each `{ x, y, width, height, blocks }` with `shape`, `edge`, `rotation` and `keep` when set, so the Photo page's **Pixelate faces** card can edit them again; it's left out when none are. See [Pixelating faces](../plugins/face-pixelation/docs/README.md#saving).
 
 A photo's `perceptualHash` is 16 hex digits fingerprinting what it looks like, read from its Small version, so photos that look nearly the same can be put in a compare group together; see [Near duplicates](../plugins/compare/docs/README.md#near-duplicates). New photos get it when they're saved, and older files from **Find near duplicates** on the Compare page (`POST /api/data/perceptual-hashes`). It stays a photo field, since it describes the photo itself, while the groups it leads to are the Compare plugin's. Like `colors`, it isn't one of the fields Missing fields adds.
 

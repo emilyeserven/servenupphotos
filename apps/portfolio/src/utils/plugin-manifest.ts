@@ -31,10 +31,18 @@ export interface PluginView {
   main?: boolean;
   /**
    * Where a main view's tile sits among the big tiles, lowest first, beside the portfolio's own
-   * (`MAIN_VIEW_ORDER` in `utils/portfolio-views.ts`), such as the Color plugin's between the
-   * Timeline and the Grid. Left out, it comes first.
+   * (`MAIN_VIEW_ORDER` in `utils/portfolio-views.ts`), such as the Timeline plugin's between the
+   * Map and Color. Left out, it comes first.
    */
   order?: number;
+  /**
+   * True for a view with the portfolio's filters, such as the Timeline plugin's: the site menu's
+   * link to it carries the filters from the page it's on and the view's settings as it was last
+   * left, as it does for the portfolio's own views, rather than opening it with no filters.
+   */
+  carriesFilters?: boolean;
+  /** True for a view with a text search box, such as the Timeline: the site menu's link carries the search to it. */
+  searchBox?: boolean;
 }
 
 /**
@@ -62,7 +70,10 @@ export interface PortfolioPluginManifest {
   metaGroups?: MetaGroup[];
   /** Its section on the Albums page after the albums, such as Trips' Trip pages, with its photos. */
   albums?: AlbumsExtension;
-  /** What it adds to the Timeline, such as Trips' names beside a Trip's days and its route sketches. */
+  /**
+   * What it adds to the Timeline plugin's page, such as Trips' names beside a Trip's days and its
+   * route sketches; nothing is drawn while the Timeline plugin is off.
+   */
   timeline?: TimelineExtension;
   /** The groups of photos it keeps together on the map, with their marker and key row. */
   map?: MapExtension;
@@ -70,4 +81,9 @@ export interface PortfolioPluginManifest {
   mapLayer?: MapLayerExtension;
   /** What a double tap on the photo and its keys do in the photo viewer, such as a like. */
   photoViewer?: PhotoViewerExtension;
+  /**
+   * True for the plugin that lets visitors choose how place, city and country names are written
+   * (Localizations' Script display). With no plugin saying so, every name shows in English.
+   */
+  scriptDisplay?: boolean;
 }

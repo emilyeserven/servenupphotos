@@ -27,6 +27,7 @@ const COMBINED_KINDS = [
   "photobooks",
   "booklayouts",
   "plugins",
+  "gridviews",
   "bio",
   "compare",
   "photosets",
@@ -119,6 +120,12 @@ export const KIND_INFO: Record<CombinedKind, KindInfo> = {
     pending: "standard layouts file",
   },
   plugins: { file: "PLUGINS.json", heading: "Plugin switches", pending: "plugin switch" },
+  gridviews: {
+    file: "GRIDVIEWS.json",
+    heading: "Grid views",
+    pending: "Grid view switch",
+    folder: "grid-views",
+  },
   bio: { file: "ALLBIO.json", heading: "Bio", pending: "bio" },
   compare: { file: "COMPARE.json", heading: "Compare groups", pending: "compare mark" },
   photosets: {

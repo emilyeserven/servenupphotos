@@ -2,7 +2,6 @@ import {
   CameraIcon,
   FileImageIcon,
   GlobeIcon,
-  LanguagesIcon,
   Link2Icon,
   ListPlusIcon,
   PaletteIcon,
@@ -11,7 +10,6 @@ import {
 import type { ReactNode } from "react";
 import { ImageBaseUrlCard } from "#components/image-base-url";
 import { ImageNamesCard } from "#components/image-names-card";
-import { LocalizationFillCard } from "#components/localization-fill/localization-fill-card";
 import { MissingFieldsCard } from "#components/missing-fields";
 import { PhotoColorsCard } from "#components/photo-colors-card";
 import { R2ExifCard } from "#components/r2-exif/r2-exif-card";
@@ -60,12 +58,6 @@ export const updateDataSections: readonly UpdateDataSection[] = [
     title: "Overrides and custom lenses",
     icon: CameraIcon,
     render: () => <ReapplyOverridesCard />,
-  },
-  {
-    slug: "localizations",
-    title: "Localizations",
-    icon: LanguagesIcon,
-    render: () => <LocalizationFillCard />,
   },
   {
     slug: "timezones",

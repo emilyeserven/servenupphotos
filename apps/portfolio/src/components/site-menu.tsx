@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { MenuIcon, Settings } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { SiteHomeLink } from "#components/site-home-link";
-import { mainViews, type MenuView, minorViews, type PortfolioView } from "#utils/portfolio-views";
+import { mainViews, type MenuView, minorViews } from "#utils/portfolio-views";
 import { rememberedViewOptions } from "#utils/view-options";
 import { Button } from "@servenup/shared/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@servenup/shared/components/ui/popover";
@@ -14,25 +14,25 @@ import { cn } from "@servenup/shared/utils/utils";
 /**
  * What a view link carries: the filters from the page it's on, and the view's own settings as it
  * was last left, such as the Grid's Table view. The camera filters go too, kept by the views that
- * have them (Table, Grid and Graph). A plugin's page, such as the Map or Color, opens with no
- * filters, so it doesn't keep ones set before, only its own settings when it remembers them. The text search goes only between the Grid and the Timeline, the views with a search box.
+ * have them (Table, Grid and Graph). A plugin's page, such as the Map, opens with no filters, so it
+ * doesn't keep ones set before, unless it has the portfolio's filters, as the Timeline plugin's
+ * does. The text search goes only between the views with a search box, the Grid and the Timeline.
  */
-function carriedSearch(to: PortfolioView["to"], prev: Record<string, unknown>) {
+function carriedSearch(view: MenuView, prev: Record<string, unknown>) {
+  if ("plugin" in view && !view.carriesFilters) return {};
   return {
-    ...rememberedViewOptions(to),
+    ...rememberedViewOptions(view.to),
     ...parseFilters(prev),
     ...parseCameraFilters(prev),
-    ...carriedTextSearch(to, prev),
+    ...carriedTextSearch(view, prev),
   };
 }
 
 /** The text search, when the link goes to a view with a search box. */
-function carriedTextSearch(to: PortfolioView["to"], prev: Record<string, unknown>) {
-  return SEARCHABLE_VIEWS.includes(to) ? parseTextSearch(prev) : {};
+function carriedTextSearch(view: MenuView, prev: Record<string, unknown>) {
+  const searchBox = "plugin" in view ? view.searchBox : view.to === "/grid";
+  return searchBox ? parseTextSearch(prev) : {};
 }
-
-/** The views with a text search box. */
-const SEARCHABLE_VIEWS: readonly string[] = ["/grid", "/timeline"];
 
 export function SiteMenu() {
   const [open, setOpen] = useState(false);
@@ -120,9 +120,7 @@ function ViewLink({ view, onClick, className, children }: ViewLinkProps) {
   return (
     <Link
       to={view.to}
-      search={(prev: Record<string, unknown>) =>
-        "plugin" in view ? rememberedViewOptions(view.to) : carriedSearch(view.to, prev)
-      }
+      search={(prev: Record<string, unknown>) => carriedSearch(view, prev)}
       disabled={!view.enabled}
       onClick={onClick}
       className={cn(LINK_CLASSES, className)}
