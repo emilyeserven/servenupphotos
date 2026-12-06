@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { setZoneAlbumMutation } from "#queries/zones";
 import { SpotlightOrientationPicker } from "#routes/site-spotlight/-components/SpotlightOrientation";
 import { ZoneFocus } from "#routes/site-spotlight/-components/ZoneFocus";
 import {
@@ -27,7 +28,6 @@ import {
   type SpotlightOrientation,
   albumDescendants,
   organizeQuery,
-  setSpotlightAlbumMutation,
 } from "@servenup/client-pipeline/src/queries/organize";
 import { albumPhotoOrder } from "@servenup/client-pipeline/src/utils/album-photo-order";
 
@@ -61,7 +61,7 @@ function Zones({ organize }: { organize: OrganizeResponse }) {
 function ZoneCard({ zone, albums }: { zone: SpotlightZone; albums: Group[] }) {
   const queryClient = useQueryClient();
   const save = useMutation({
-    ...setSpotlightAlbumMutation,
+    ...setZoneAlbumMutation,
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: organizeQuery.queryKey }),
   });
   const album = zoneAlbum(albums, zone.id);

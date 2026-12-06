@@ -1,11 +1,13 @@
 package github
 
 import (
+	"encoding/json"
 	"errors"
 	"net/http"
 	"strings"
 	"testing"
-	"time"
+
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
 func TestSetAlbumOrder(t *testing.T) {
@@ -44,68 +46,38 @@ func TestSetAlbumOrder(t *testing.T) {
 	}
 }
 
-func TestSetSpotlightAlbum(t *testing.T) {
+func TestSetAlbumFields(t *testing.T) {
 	f, c := newFakeGitHub(t)
 	f.files["main:data/albums/korea.json"] = "{\n  \"id\": \"korea\",\n  \"name\": \"Korea\",\n  \"spotlightZones\": [\"homepage\"]\n}\n"
 	f.files["main:data/albums/japan.json"] = "{\n  \"id\": \"japan\",\n  \"name\": \"Japan\"\n}\n"
 
-	got, err := c.SetSpotlightAlbum(t.Context(), organizeGH, "homepage", "japan", "")
+	got, err := c.SetAlbumFields(t.Context(), organizeGH, []plugin.AlbumField{
+		{Album: "korea", Key: "spotlightZones", Value: json.RawMessage(`[]`)},
+		{Album: "japan", Key: "spotlightZones", Value: json.RawMessage(`["homepage"]`)},
+		{Album: "japan", Key: "spotlightUpdated", Value: json.RawMessage(`{"homepage":"2026-01-02"}`)},
+	})
 	if err != nil {
-		t.Fatalf("SetSpotlightAlbum() error = %v", err)
+		t.Fatalf("SetAlbumFields() error = %v", err)
 	}
 	after := map[string]string{}
 	for _, ch := range got.Changes {
 		after[ch.Path] = string(ch.After)
 	}
 	if got.Files != 2 || !strings.Contains(after["data/albums/japan.json"], `"spotlightZones": ["homepage"]`) ||
+		!strings.Contains(after["data/albums/japan.json"], `"spotlightUpdated": {"homepage":"2026-01-02"}`) ||
 		!strings.Contains(after["data/albums/korea.json"], `"spotlightZones": []`) {
-		t.Errorf("SetSpotlightAlbum() = %v, want homepage moved from korea to japan", after)
-	}
-	if day := c.now().Format(time.DateOnly); !strings.Contains(after["data/albums/japan.json"], `"spotlightUpdated": {"homepage":"`+day+`"}`) ||
-		strings.Contains(after["data/albums/korea.json"], "spotlightUpdated") {
-		t.Errorf("SetSpotlightAlbum() = %v, want only japan dated %s", after, day)
+		t.Errorf("SetAlbumFields() = %v, want both fields in japan.json and korea.json emptied", after)
 	}
 
-	none, err := c.SetSpotlightAlbum(t.Context(), organizeGH, "homepage", "", "")
-	if err != nil || none.Files != 1 {
-		t.Errorf("SetSpotlightAlbum(no album) = %+v, %v; want japan.json taken out", none, err)
+	same, err := c.SetAlbumFields(t.Context(), organizeGH, []plugin.AlbumField{{Album: "korea", Key: "spotlightZones", Value: json.RawMessage(`[]`)}})
+	if err != nil || same.Files != 0 {
+		t.Errorf("SetAlbumFields(same value) = %+v, %v; want no file changed", same, err)
 	}
 
-	_, err = c.SetSpotlightAlbum(t.Context(), organizeGH, "homepage", "peru", "")
+	_, err = c.SetAlbumFields(t.Context(), organizeGH, []plugin.AlbumField{{Album: "peru", Key: "spotlightZones", Value: json.RawMessage(`[]`)}})
 	var perr *PublishError
 	if !errors.As(err, &perr) || perr.Status != http.StatusNotFound {
-		t.Errorf("SetSpotlightAlbum(peru) error = %v, want not found", err)
-	}
-	if _, err := c.SetSpotlightAlbum(t.Context(), organizeGH, "Home Page", "japan", ""); err == nil {
-		t.Error("SetSpotlightAlbum(bad spot) error = nil, want one")
-	}
-}
-
-func TestSetSpotlightOrientation(t *testing.T) {
-	f, c := newFakeGitHub(t)
-	f.files["main:data/albums/korea.json"] = "{\n  \"id\": \"korea\",\n  \"name\": \"Korea\",\n  \"spotlightZones\": [\"grid-header\"],\n  \"spotlightOrientation\": {\"grid-header\": \"none\"}\n}\n"
-	f.files["main:data/albums/japan.json"] = "{\n  \"id\": \"japan\",\n  \"name\": \"Japan\"\n}\n"
-
-	// Moving the spot to Japan without naming an orientation carries Korea's along.
-	got, err := c.SetSpotlightAlbum(t.Context(), organizeGH, "grid-header", "japan", "")
-	if err != nil {
-		t.Fatalf("SetSpotlightAlbum() error = %v", err)
-	}
-	after := map[string]string{}
-	for _, ch := range got.Changes {
-		after[ch.Path] = string(ch.After)
-	}
-	if !strings.Contains(after["data/albums/japan.json"], `"spotlightOrientation": {"grid-header":"none"}`) ||
-		!strings.Contains(after["data/albums/korea.json"], `"spotlightOrientation": {}`) {
-		t.Errorf("SetSpotlightAlbum() = %v, want the orientation moved from korea to japan", after)
-	}
-
-	changed, err := c.SetSpotlightAlbum(t.Context(), organizeGH, "grid-header", "japan", OrientationScreen)
-	if err != nil || changed.Files != 1 || !strings.Contains(string(changed.Changes[0].After), `{"grid-header":"screen"}`) {
-		t.Errorf("SetSpotlightAlbum(screen) = %+v, %v; want japan.json matching the screen", changed, err)
-	}
-	if _, err := c.SetSpotlightAlbum(t.Context(), organizeGH, "grid-header", "japan", "sideways"); err == nil {
-		t.Error("SetSpotlightAlbum(sideways) error = nil, want one")
+		t.Errorf("SetAlbumFields(peru) error = %v, want not found", err)
 	}
 }
 
