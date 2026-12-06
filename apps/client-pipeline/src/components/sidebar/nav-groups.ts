@@ -8,6 +8,7 @@ import {
   MessageSquareTextIcon,
   PaletteIcon,
   PlaneIcon,
+  PuzzleIcon,
   RefreshCwIcon,
   RotateCcwIcon,
   ScalingIcon,
@@ -116,6 +117,8 @@ export const navGroups: readonly NavGroup[] = [
         icon: SettingsIcon,
         children: [
           { title: "Status", url: "/settings/status", icon: ActivityIcon },
+          // Settings' All plugins page, where plugins are switched on and off.
+          { title: "Plugins", url: "/settings/$section", section: "plugins", icon: PuzzleIcon },
           // The pages about the R2 bucket, under a Storage header.
           { title: "Explore Bucket", url: "/bucket", icon: DatabaseIcon, heading: "Storage" },
           { title: "Manage Sizes", url: "/sizes", icon: ScalingIcon },
