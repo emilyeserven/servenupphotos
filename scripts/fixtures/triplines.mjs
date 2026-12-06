@@ -74,7 +74,7 @@ function lineStops() {
 /** The sample answers for the triplines routes, keyed "METHOD /api/path". */
 export function triplinesFixtures() {
   return {
-    "GET /api/triplines/2026-10-26/auto": {
+    "GET /api/trips/lines/2026-10-26/auto": {
       id: "2026-10-26",
       day: "2026-10-26",
       auto: false,
@@ -83,7 +83,7 @@ export function triplinesFixtures() {
         { mode: "walk", photos: [444, 445] },
       ],
     },
-    "GET /api/triplines/2026-11-01/auto": {
+    "GET /api/trips/lines/2026-11-01/auto": {
       id: "2026-11-01",
       day: "2026-11-01",
       auto: false,
@@ -93,8 +93,8 @@ export function triplinesFixtures() {
         { mode: "walk", photos: [495, 496, 497, 471] },
       ],
     },
-    "POST /api/triplines/2026-10-01/route": snapped,
-    "POST /api/triplines/2026-11-01/route": snapped,
+    "POST /api/trips/lines/2026-10-01/route": snapped,
+    "POST /api/trips/lines/2026-11-01/route": snapped,
     "GET /api/basemap": { cartoKey: "sample-key" },
     "GET /api/areas": [
       {
@@ -143,29 +143,29 @@ export function triplinesFixtures() {
     ],
     "GET /api/transit/lines/1/track": curvedTrack,
     // No rail or bus map downloading; a screenshot of one can pass its own list.
-    "GET /api/transit/downloads": [],
-    "DELETE /api/triplines/2026-10-01": () => ({
+    "GET /api/trips/transit/downloads": [],
+    "DELETE /api/trips/lines/2026-10-01": () => ({
       ...pendingSave(),
       path: `${FOLDER}/trips-lines/2026-10-01.json`,
       data: null,
       before: added.triplines[0].data,
       changed: true,
     }),
-    "PUT /api/triplines/2026-10-01": ({ body }) => ({
+    "PUT /api/trips/lines/2026-10-01": ({ body }) => ({
       ...pendingSave(),
       path: `${FOLDER}/trips-lines/2026-10-01.json`,
       data: body,
       before: added.triplines[0].data,
       changed: true,
     }),
-    "DELETE /api/tripstories/story-2026-10-01": () => ({
+    "DELETE /api/trips/stories/story-2026-10-01": () => ({
       ...pendingSave(),
       path: `${FOLDER}/trips-lines/story-2026-10-01.json`,
       data: null,
       before: added.triplines[1].data,
       changed: true,
     }),
-    "PUT /api/tripstories/story-2026-10-01": ({ body }) => ({
+    "PUT /api/trips/stories/story-2026-10-01": ({ body }) => ({
       ...pendingSave(),
       path: `${FOLDER}/trips-lines/story-2026-10-01.json`,
       data: body,

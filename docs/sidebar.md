@@ -21,7 +21,6 @@ Below them every page is listed under its section, with the pages in its submenu
     - Location Names
     - Bulk Places
     - Localizations
-  - Trip Lines
   - Genres (from the Genres plugin, while it's on)
     - Reorganize Genres
     - Genre Suggestions
@@ -30,6 +29,7 @@ Below them every page is listed under its section, with the pages in its submenu
   - Tags (from the Tags plugin, while it's on)
     - Small Tags
     - Tools: Bulk tagging, Tag library, Tag pruning, Tag descriptions
+  - Trip Lines (from the Trips plugin, while it's on)
 - **Publish**
   - Captions (the Caption Templates page)
   - Photo Books (from the Photo Books plugin, while it's on)

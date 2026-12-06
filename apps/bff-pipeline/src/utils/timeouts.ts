@@ -49,8 +49,8 @@ const FALLBACK_PREFIXES: Record<string, number> = {
   "/data/perceptual-hashes": 310_000,
   // Reads every photo file; the backend gives GitHub 60s.
   "/publish/": 65_000,
-  // OpenStreetMap line look-ups; the backend gives the Overpass servers and their mirrors 100s.
-  "/transit/": 105_000,
+  // Rail and bus map look-ups; the Trips plugin gives reading a downloaded map 100s.
+  "/trips/transit/": 105_000,
 };
 
 /** The waits in use: the fallback until setRelayTimeouts replaces them with the backend's. */

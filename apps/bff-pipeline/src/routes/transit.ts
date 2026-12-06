@@ -39,7 +39,8 @@ interface LineParams {
  * The transit look-ups a trip line's hop uses, answered here for OpenStreetMap's Overpass servers,
  * Transitland and Photon (see docs/bff-routes.md). A request for a rail or bus map
  * (`?source=mlit|osmrail|osmbus`) is relayed to the Go backend, which downloads and reads those
- * maps, as is `GET /transit/downloads`, which the catch-all relay handles.
+ * maps under the Trips plugin's `/trips/transit/` paths. The client asks for
+ * `GET /api/trips/transit/downloads` itself, which the catch-all relay handles.
  */
 export const transitRoutes: FastifyPluginAsync = async (app) => {
   const overpass = new OverpassClient({ urls: env.overpassUrls, log: app.log });
@@ -50,9 +51,9 @@ export const transitRoutes: FastifyPluginAsync = async (app) => {
   });
   const photon = { url: env.photonUrl, log: app.log };
 
-  /** Relays a rail or bus map request to the Go backend, as the catch-all relay would. */
+  /** Relays a rail or bus map request to the Trips plugin's routes in the Go backend. */
   function relay(request: FastifyRequest, reply: FastifyReply) {
-    const path = request.url.replace(/^\/api/, "");
+    const path = request.url.replace(/^\/api/, "/trips");
     return relayToBackend(reply, app.log, path, {
       method: "GET",
       timeoutMs: timeoutFor(path),

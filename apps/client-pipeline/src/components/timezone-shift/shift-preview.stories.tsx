@@ -4,7 +4,7 @@ import { useStoryDayPhotos } from "#utils/story-day-photos";
 
 /** The busiest day's photos, each moved nine hours later. */
 function Preview() {
-  const { day, photos } = useStoryDayPhotos();
+  const { photos } = useStoryDayPhotos();
   const plans = photos.slice(0, 4).map((photo) => ({
     day: photo,
     side: "after" as const,
@@ -12,7 +12,7 @@ function Preview() {
     value: photo.clockTime,
     minutes: 540,
   }));
-  return <ShiftPreview plans={plans} effects={[{ day, kind: "order" }]} />;
+  return <ShiftPreview plans={plans} photos={photos} />;
 }
 
 const meta = { component: Preview } satisfies Meta<typeof Preview>;

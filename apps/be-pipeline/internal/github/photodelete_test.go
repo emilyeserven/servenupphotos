@@ -24,11 +24,6 @@ func deletePhotoRepo(t *testing.T) (*fakeGitHub, *Client) {
 		dataRoot + "/bio/bio.json":         "{\n  \"id\": \"bio\",\n  \"text\": \"\",\n  \"photos\": [{ \"photo\": \"" + photosDir + "a.json\" }, { \"photo\": \"" + photosDir + "b.json\" }]\n}\n",
 		dataRoot + "/raw-vs-edited/1.json": "{\n  \"id\": 1,\n  \"images\": { \"key\": \"photos/x-a-original.jpg\" }\n}\n",
 		dataRoot + "/likes/sam.json":       "{\n  \"id\": \"sam\",\n  \"name\": \"Sam\",\n  \"photos\": [1, 2],\n  \"importedAt\": \"\"\n}\n",
-		dataRoot + "/trips-lines/2025-01-19.json": "{\n  \"id\": \"2025-01-19\",\n  \"day\": \"2025-01-19\",\n  \"auto\": false,\n" +
-			"  \"segments\": [{ \"mode\": \"walk\", \"photos\": [2, 1, 3], \"via\": [{ \"after\": 1, \"latitude\": 1, \"longitude\": 2 }] }," +
-			" { \"mode\": \"walk\", \"photos\": [1] }],\n" +
-			"  \"visits\": [{ \"name\": \"Lunch\", \"kind\": \"food\", \"latitude\": 1, \"longitude\": 2, \"after\": 1, \"photos\": [1] }],\n" +
-			"  \"fences\": [{ \"name\": \"Park\", \"photos\": [1], \"shape\": [] }],\n  \"order\": [2, 1, 3]\n}\n",
 	})
 	return f, c
 }
@@ -42,8 +37,8 @@ func TestDeletePhoto(t *testing.T) {
 	if got.ImageKey != "photos/x-a.jpg" || got.OriginalKey != "photos/x-a-original.jpg" || got.PhotoName != "a.jpg" {
 		t.Errorf("DeletePhoto() = %+v, want its image and original keys", got)
 	}
-	if len(got.Changes) != 6 {
-		t.Errorf("DeletePhoto() changed %d files, want 6: %+v", len(got.Changes), got.Changes)
+	if len(got.Changes) != 5 {
+		t.Errorf("DeletePhoto() changed %d files, want 5: %+v", len(got.Changes), got.Changes)
 	}
 	if w := f.writes(); len(w) != 0 {
 		t.Errorf("DeletePhoto() wrote to GitHub: %v", w)
@@ -58,10 +53,9 @@ func TestDeletePhoto(t *testing.T) {
 		t.Error("b.json changed, want it left as it was")
 	}
 	want := map[string][]string{
-		dataRoot + "/albums/korea.json":           {`"photoOrder": [2]`, `"covers": []`, `"layout": []`},
-		dataRoot + "/bio/bio.json":                {photosDir + "b.json"},
-		dataRoot + "/likes/sam.json":              {`"photos": [2]`},
-		dataRoot + "/trips-lines/2025-01-19.json": {`"photos": [2, 3]`, `"after": 2`, `"order": [2, 3]`},
+		dataRoot + "/albums/korea.json": {`"photoOrder": [2]`, `"covers": []`, `"layout": []`},
+		dataRoot + "/bio/bio.json":      {photosDir + "b.json"},
+		dataRoot + "/likes/sam.json":    {`"photos": [2]`},
 	}
 	for path, parts := range want {
 		got, _ := stagedContent(t, c, path)
@@ -69,12 +63,6 @@ func TestDeletePhoto(t *testing.T) {
 			if !strings.Contains(got.Content, part) {
 				t.Errorf("%s = %q, want it to have %s", path, got.Content, part)
 			}
-		}
-	}
-	line, _ := stagedContent(t, c, dataRoot+"/trips-lines/2025-01-19.json")
-	for _, gone := range []string{"Park", `"photos": [1]`, `"photos": []`} {
-		if strings.Contains(line.Content, gone) {
-			t.Errorf("trip line = %q, want no %s", line.Content, gone)
 		}
 	}
 	if bio, _ := stagedContent(t, c, dataRoot+"/bio/bio.json"); strings.Contains(bio.Content, "a.json") {
@@ -94,22 +82,5 @@ func TestDeletePhotoOnlyPhotoFiles(t *testing.T) {
 	var perr *PublishError
 	if !errors.As(err, &perr) || perr.Status != http.StatusBadRequest {
 		t.Errorf("DeletePhoto(album) error = %v, want a bad request", err)
-	}
-}
-
-func TestTripLineWithoutFirstPhoto(t *testing.T) {
-	after := 1
-	line := TripLine{
-		Segments: []TripSegment{{Mode: ModeWalk, Photos: []int{1, 2, 3}}},
-		Visits:   []TripVisit{{Name: "Breakfast", After: &after}},
-	}
-	if !tripLineWithout(&line, 1) {
-		t.Fatal("tripLineWithout() = false, want a change")
-	}
-	if v := line.Visits[0]; v.After != nil || !v.First {
-		t.Errorf("visit = %+v, want it first in the day", v)
-	}
-	if got := line.Segments[0].Photos; len(got) != 2 || got[0] != 2 {
-		t.Errorf("photos = %v, want [2 3]", got)
 	}
 }

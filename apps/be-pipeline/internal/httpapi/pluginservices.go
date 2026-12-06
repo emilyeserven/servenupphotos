@@ -43,12 +43,17 @@ func (p pluginData) Delete(ctx context.Context, folder, id string) (any, error) 
 	return result, pluginFailure(err)
 }
 
-// List is every readable file of the plugin's data kind in folder, as the
-// next Commit will have them (github.EntriesOf).
+// List is every readable file of the data kind in folder, the plugin's own
+// or any other, as the next Commit will have them (github.EntriesOf).
 func (p pluginData) List(ctx context.Context, folder string) ([]json.RawMessage, error) {
-	kind, cfg, err := p.kind(folder, "Couldn't read the files.")
+	const failed = "Couldn't read the files."
+	kind, ok := github.KindIn(folder)
+	if !ok {
+		return nil, &plugin.Failure{Status: http.StatusInternalServerError, Message: failed, Body: errorBody(failed)}
+	}
+	cfg, err := p.store.GitHub()
 	if err != nil {
-		return nil, err
+		return nil, pluginFailure(settingsFailed(err))
 	}
 	entries, err := p.gh.EntriesOf(ctx, cfg, kind)
 	return entries, pluginFailure(err)

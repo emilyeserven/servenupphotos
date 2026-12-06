@@ -43,9 +43,6 @@ var relayTimeouts = map[string]time.Duration{
 	"/data/r2-exif":           r2ExifTimeout,
 	"/data/perceptual-hashes": perceptualHashesTimeout,
 	"/publish/":               baseURLTimeout,
-	"/transit/":               transitTimeout,
-	// Answers from memory while a rail or bus map downloads.
-	"/transit/downloads": 0,
 }
 
 // defaultRelayTimeout is how long the backend may spend on every other path:

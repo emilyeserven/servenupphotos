@@ -11,8 +11,8 @@ import { type SmartRules } from "@servenup/smart-albums-shared/src/utils/smart-a
 import { matchesRules } from "@servenup/smart-albums-shared/src/utils/smart-albums";
 
 /** The Trips (TRIPS.json) in the combined lists, for the Smart Albums' Trip rules. */
-export function labelsOf(files: Pick<CombinedFiles, "timeline">): TimelineLabel[] {
-  return (files.timeline.data ?? []).filter(
+export function labelsOf(files: Pick<CombinedFiles, "trips">): TimelineLabel[] {
+  return (files.trips.data ?? []).filter(
     (item): item is TimelineLabel => typeof item === "object" && item !== null,
   );
 }

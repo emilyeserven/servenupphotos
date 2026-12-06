@@ -6,6 +6,8 @@ import (
 	"net/http"
 	"strings"
 
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/jsonfmt"
+
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 )
 
@@ -231,7 +233,7 @@ func altTextChange(scan baseURLScan, p AltTextPhoto) (*ScanChange, *PublishError
 	if photoAltText(before) == text {
 		return nil, nil
 	}
-	after, err := setTopLevel(before, PhotoAltTextKey, []byte(quoteJSON(text)))
+	after, err := setTopLevel(before, PhotoAltTextKey, []byte(jsonfmt.Quote(text)))
 	if err != nil {
 		return nil, publishErr(http.StatusConflict, "%s: %s, so nothing was changed.", p.Path, err)
 	}
