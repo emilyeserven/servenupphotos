@@ -1,21 +1,21 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Images } from "lucide-react";
-import { ViewPlaceholder, ViewPlaceholderCard } from "#components/view-placeholder";
+import { Grid3x3 } from "lucide-react";
+import { ViewPlaceholderCard } from "#components/view-placeholder";
 
-const meta = { component: ViewPlaceholder, args: { to: "/grid" } } satisfies Meta<
-  typeof ViewPlaceholder
->;
+const meta = {
+  component: ViewPlaceholderCard,
+  args: {
+    view: {
+      label: "Grid",
+      description: "Every photo as a gallery grid, or as a sortable table of their details.",
+      icon: Grid3x3,
+    },
+  },
+} satisfies Meta<typeof ViewPlaceholderCard>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** The placeholder for a view that's not ready. */
+/** The placeholder for a view with no photos to show yet. */
 export const Default: Story = {};
-
-/** The card on its own. */
-export const Card: Story = {
-  render: () => (
-    <ViewPlaceholderCard view={{ label: "Albums", description: "Coming soon.", icon: Images }} />
-  ),
-};

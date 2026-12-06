@@ -55,7 +55,7 @@ function GridViewRow({ view }: { view: GridViewSwitch }) {
 /**
  * Settings' Grid views card: a checkbox for each of the portfolio Grid's views, saved as a change
  * waiting for Commit, so the portfolio's next build offers only the ones ticked
- * (`docs/portfolio-grid.md#switching-views-off`).
+ * (`plugins/grid/docs/grid.md#switching-views-off`).
  */
 export function GridViewsCard() {
   const views = useQuery(gridViewsQuery);

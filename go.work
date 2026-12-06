@@ -16,6 +16,7 @@ use (
 	./plugins/gear-photos/be-pipeline
 	./plugins/genres/be-pipeline
 	./plugins/graph/be-pipeline
+	./plugins/grid/be-pipeline
 	./plugins/hermes/be-pipeline
 	./plugins/instagram/be-pipeline
 	./plugins/lenses/be-pipeline
@@ -32,6 +33,7 @@ use (
 	./plugins/quality-check/be-pipeline
 	./plugins/raw-vs-edited/be-pipeline
 	./plugins/related-photos/be-pipeline
+	./plugins/site-spotlight/be-pipeline
 	./plugins/smart-albums/be-pipeline
 	./plugins/stats/be-pipeline
 	./plugins/tags/be-pipeline

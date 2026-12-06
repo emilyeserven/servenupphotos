@@ -145,6 +145,18 @@ const GRAPH = {
   requires: [],
 };
 
+/** The Grid plugin (the portfolio's Grid), switched on, as GET /api/plugins lists it. */
+const GRID = {
+  id: "grid",
+  name: "Grid",
+  icon: "grid-3x3",
+  description:
+    "Adds the portfolio's Grid, which shows every photo as tiles or as a sortable table of their details, with filters and sorts.",
+  enabled: true,
+  switchedOn: true,
+  requires: [],
+};
+
 /** The Hermes plugin, switched on, as GET /api/plugins lists it. */
 const HERMES = {
   id: "hermes",
@@ -325,6 +337,18 @@ const RELATED_PHOTOS = {
   requires: [],
 };
 
+/** The Site Spotlight plugin, switched on, as GET /api/plugins lists it. */
+const SITE_SPOTLIGHT = {
+  id: "site-spotlight",
+  name: "Site Spotlight",
+  description:
+    "Pick the album each spotlight zone of the portfolio shows, such as behind the homepage, and where each photo is cropped.",
+  icon: "sparkles",
+  enabled: true,
+  switchedOn: true,
+  requires: ["albums"],
+};
+
 /** The Smart Albums plugin, switched on, as GET /api/plugins lists it. */
 const SMART_ALBUMS = {
   id: "smart-albums",
@@ -420,6 +444,7 @@ export function pluginsFixtures() {
         GEAR_PHOTOS,
         GENRES,
         GRAPH,
+        GRID,
         HERMES,
         INSTAGRAM,
         LENSES,
@@ -436,6 +461,7 @@ export function pluginsFixtures() {
         QUALITY_CHECK,
         RAW_VS_EDITED,
         RELATED_PHOTOS,
+        SITE_SPOTLIGHT,
         SMART_ALBUMS,
         STATS,
         TAGS,
@@ -453,6 +479,7 @@ export function pluginsFixtures() {
     "PUT /api/plugins/compare": ({ body }) => switched(COMPARE, body),
     "PUT /api/plugins/face-pixelation": ({ body }) => switched(FACE_PIXELATION, body),
     "PUT /api/plugins/graph": ({ body }) => switched(GRAPH, body),
+    "PUT /api/plugins/grid": ({ body }) => switched(GRID, body),
     "PUT /api/plugins/hermes": ({ body }) => switched(HERMES, body),
     "PUT /api/plugins/instagram": ({ body }) => switched(INSTAGRAM, body),
     "PUT /api/plugins/post-to-instagram": ({ body }) => switched(POST_TO_INSTAGRAM, body),
@@ -471,6 +498,7 @@ export function pluginsFixtures() {
     "PUT /api/plugins/quality-check": ({ body }) => switched(QUALITY_CHECK, body),
     "PUT /api/plugins/raw-vs-edited": ({ body }) => switched(RAW_VS_EDITED, body),
     "PUT /api/plugins/related-photos": ({ body }) => switched(RELATED_PHOTOS, body),
+    "PUT /api/plugins/site-spotlight": ({ body }) => switched(SITE_SPOTLIGHT, body),
     "PUT /api/plugins/smart-albums": ({ body }) => switched(SMART_ALBUMS, body),
     "PUT /api/plugins/stats": ({ body }) => switched(STATS, body),
     "PUT /api/plugins/tags": ({ body }) => switched(TAGS, body),

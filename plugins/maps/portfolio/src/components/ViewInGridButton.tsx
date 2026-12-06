@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Grid3x3 } from "lucide-react";
+import { gridOn } from "@servenup/portfolio/src/components/grid-link";
 import { rememberedViewOptions } from "@servenup/portfolio/src/utils/view-options";
 import type { PhotoFilters } from "@servenup/shared/utils/photo-filters";
 import { cn } from "@servenup/shared/utils/utils";
@@ -7,8 +8,10 @@ import { cn } from "@servenup/shared/utils/utils";
 /**
  * A **View in grid** button that opens the Grid on the filters given, such as the ones showing the
  * photos the map has in view; it can't be pressed without them.
+ * Nothing while the Grid plugin is off.
  */
 export function ViewInGridButton({ filters }: { filters: PhotoFilters | null }) {
+  if (!gridOn) return null;
   return (
     <Link
       to="/grid"
