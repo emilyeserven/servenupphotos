@@ -24,7 +24,7 @@ The Photo page for a saved photo (**Edit** in Photos in Flight or the Gallery, `
 
 Everything but its image: its `id`, so [links to it](data-model.md#photo-ids) keep working, its `file`, title, comment, place name, places, custom city and country, albums, tags, spotlight zones, publish fields and social posts. Its `width` and `height` come from the new JPEG, its `images` point at the new upload, and its `reEdit` mark is taken off.
 
-The camera, lens, settings, date, GPS position, country and city stay as saved, since an edited export often has little or no EXIF. **Use the new image's EXIF too** takes them, and `exifOriginals`, from the new JPEG instead, with the [camera overrides](../plugins/camera-overrides/docs/README.md) applied as for a new photo and the photo's [custom lens](custom-lenses.md) and manual aperture made over them again. The card warns when the new JPEG's EXIF has no camera or date, since taking it would clear them.
+The camera, lens, settings, date, GPS position, country and city stay as saved, since an edited export often has little or no EXIF. **Use the new image's EXIF too** takes them, and `exifOriginals`, from the new JPEG instead, with the [camera overrides](../plugins/camera-overrides/docs/README.md) applied as for a new photo and the photo's [custom lens](../plugins/lenses/docs/README.md) and manual aperture made over them again. The card warns when the new JPEG's EXIF has no camera or date, since taking it would clear them.
 
 ### The Square Thumbnail
 

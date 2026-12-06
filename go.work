@@ -18,6 +18,7 @@ use (
 	./plugins/graph/be-pipeline
 	./plugins/hermes/be-pipeline
 	./plugins/instagram/be-pipeline
+	./plugins/lenses/be-pipeline
 	./plugins/likes/be-pipeline
 	./plugins/localizations/be-pipeline
 	./plugins/lucky/be-pipeline

@@ -168,6 +168,18 @@ const INSTAGRAM = {
   requires: [],
 };
 
+/** The Custom Lenses plugin, switched on, as GET /api/plugins lists it. */
+const LENSES = {
+  id: "lenses",
+  name: "Custom Lenses",
+  description:
+    "Adds lenses the EXIF doesn't name well, such as manual lenses, to pick for a photo, with their focal length and aperture.",
+  icon: "aperture",
+  enabled: true,
+  switchedOn: true,
+  requires: [],
+};
+
 /** The Likes plugin, switched on, as GET /api/plugins lists it. */
 const LIKES = {
   id: "likes",
@@ -408,6 +420,7 @@ export function pluginsFixtures() {
         GRAPH,
         HERMES,
         INSTAGRAM,
+        LENSES,
         LIGHTROOM_ALBUMS,
         LIKES,
         LOCALIZATIONS,
@@ -444,6 +457,7 @@ export function pluginsFixtures() {
     "PUT /api/plugins/lightroom-albums": ({ body }) => switched(LIGHTROOM_ALBUMS, body),
     "PUT /api/plugins/gear-photos": ({ body }) => switched(GEAR_PHOTOS, body),
     "PUT /api/plugins/genres": ({ body }) => switched(GENRES, body),
+    "PUT /api/plugins/lenses": ({ body }) => switched(LENSES, body),
     "PUT /api/plugins/likes": ({ body }) => switched(LIKES, body),
     "PUT /api/plugins/localizations": ({ body }) => switched(LOCALIZATIONS, body),
     "PUT /api/plugins/lucky": ({ body }) => switched(LUCKY, body),

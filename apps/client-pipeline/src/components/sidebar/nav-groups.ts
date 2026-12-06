@@ -1,6 +1,5 @@
 import {
   ActivityIcon,
-  CameraIcon,
   DatabaseIcon,
   ImageIcon,
   LayoutGridIcon,
@@ -130,13 +129,6 @@ export const navGroups: readonly NavGroup[] = [
         icon: RefreshCwIcon,
         // Its subpages, the same list as its own side navigation.
         children: updateDataPages(updateDataSections),
-      },
-      {
-        // The camera and lens pages; Gear opens Custom Lenses. Camera Overrides and Metadata Groups
-        // are their plugins' own entries in this section.
-        title: "Gear",
-        url: "/custom-lenses",
-        icon: CameraIcon,
       },
     ],
   },

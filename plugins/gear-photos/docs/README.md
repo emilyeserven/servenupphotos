@@ -30,7 +30,7 @@ Each camera's or lens's picture is one file, `gear-photos/<id>.json`, and **Comm
 ```
 
 - **`kind`** is `camera` or `lens`.
-- **`name`** is the camera or lens exactly as the photo files name it, after the [camera overrides](../../camera-overrides/docs/README.md) and [custom lenses](../../../docs/custom-lenses.md), so it matches the filter's choices (ignoring case). Only one file can be for a camera, or for a lens, by name. The ID is `camera-` or `lens-` and the name, made when the file is first saved.
+- **`name`** is the camera or lens exactly as the photo files name it, after the [camera overrides](../../camera-overrides/docs/README.md) and [custom lenses](../../lenses/docs/README.md), so it matches the filter's choices (ignoring case). Only one file can be for a camera, or for a lens, by name. The ID is `camera-` or `lens-` and the name, made when the file is first saved.
 - **`image`** is the link in R2 of the picture's crop, the version the portfolio shows, or `""` to keep the drawing. **`description`** is up to 1000 characters, or `""`. A file needs one of them.
 - **`original`** is the link of the picture as it was uploaded, and **`crop`** the part of it that `image` shows, as fractions of the original's width and height. A crop can reach past the original's edges (a negative `x`, or a `width` over 1), and `fill` says what fills that room: `"white"`, or transparent when it's missing. Files saved before crops have only `image`; the page crops that picture as their original.
 - **`subject`** is the box around the camera or lens in `original`, found when it was uploaded, which **Fit to limits** fits inside the limit lines. It's missing for pictures uploaded before boxes were found.

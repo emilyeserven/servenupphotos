@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CustomLensesPage } from "#components/custom-lenses/page";
+import { CustomLensesPage } from "#routes/lenses/-components/CustomLensesPage";
 
 const meta = { component: CustomLensesPage } satisfies Meta<typeof CustomLensesPage>;
 
