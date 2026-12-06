@@ -48,16 +48,6 @@
   "exifOriginals": {},
   "manualAperture": false,
   "customLens": null,
-  "places": [
-    {
-      "relation": "near",
-      "id": "kiyo"
-    },
-    {
-      "relation": "near",
-      "id": "uta"
-    }
-  ],
   "noGps": false,
   "spotlightZones": [],
   "spotlightFocus": null,

@@ -1,0 +1,13 @@
+{
+  "id": 752,
+  "places": [
+    {
+      "relation": "at",
+      "id": "hanano-e-teahouse"
+    },
+    {
+      "relation": "in",
+      "id": "hagi-castle"
+    }
+  ]
+}

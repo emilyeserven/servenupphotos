@@ -1,0 +1,13 @@
+{
+  "id": 54,
+  "places": [
+    {
+      "relation": "",
+      "id": "greene-street"
+    },
+    {
+      "relation": "in",
+      "id": "soho"
+    }
+  ]
+}

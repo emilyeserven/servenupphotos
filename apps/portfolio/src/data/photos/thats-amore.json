@@ -43,12 +43,6 @@
   },
   "isSocialMediaEligible": false,
   "websiteSpotlight": null,
-  "places": [
-    {
-      "relation": "",
-      "id": "little-italy"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [],

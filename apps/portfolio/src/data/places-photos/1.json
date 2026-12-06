@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "places": [
+    {
+      "relation": "",
+      "id": "mirror-pond"
+    },
+    {
+      "relation": "in",
+      "id": "national-museum-of-korea"
+    }
+  ]
+}

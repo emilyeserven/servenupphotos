@@ -48,16 +48,6 @@
   "exifOriginals": {},
   "manualAperture": false,
   "customLens": null,
-  "places": [
-    {
-      "relation": "inside",
-      "id": "porter-square-station"
-    },
-    {
-      "relation": "in",
-      "id": "porter-square"
-    }
-  ],
   "noGps": false,
   "spotlightZones": [],
   "spotlightFocus": null,

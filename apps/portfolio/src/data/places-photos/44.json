@@ -1,0 +1,13 @@
+{
+  "id": 44,
+  "places": [
+    {
+      "relation": "",
+      "id": "american-copper-building"
+    },
+    {
+      "relation": "in",
+      "id": "murray-hill"
+    }
+  ]
+}

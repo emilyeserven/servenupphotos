@@ -1,0 +1,13 @@
+{
+  "id": 270,
+  "places": [
+    {
+      "relation": "on",
+      "id": "pedestrian-bridge-in-front-of-crown-hotel"
+    },
+    {
+      "relation": "in",
+      "id": "itaewon"
+    }
+  ]
+}

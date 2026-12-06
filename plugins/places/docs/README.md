@@ -8,7 +8,7 @@ The Places plugin (`plugins/places/`) holds the pipeline's Places, Location Name
   - `/places`: the [Places](places.md) list and edit panel.
   - `/places/location-names`: rewrites the countries, states and cities by the name that wins ([Other names](other-names.md)).
   - `/places/bulk-places`: [Bulk places](bulk-places.md).
-- **`be-pipeline`**: registers the plugin, with the `map-pin` icon on its Settings tile. The place and localization routes (`/api/places/…`, `/api/localizations/…`), the place files and each photo's places are still the host's.
+- **`be-pipeline`**: registers the plugin, with the `map-pin` icon on its Settings tile, and its data kind, each photo's places (`places-photos/<photo id>.json`, combined into `PLACESPHOTOS.json`, a `PhotoKey` kind; see [Where a photo's places are kept](a-photos-places.md#where-a-photos-places-are-kept)). The place and localization routes (`/api/places/…`, `/api/localizations/…`) and the place files are still the host's.
 
 The old addresses still open the pages: `/location-names` and `/bulk-places` redirect to the plugin's, as do the old Update Data links.
 
@@ -18,7 +18,7 @@ The [Maps plugin](../../maps/docs/README.md) and the [Localizations plugin](../.
 
 ## With the plugin off
 
-The sidebar has no **Places** entry, and the plugin's pages say **Page not found**. The places themselves are untouched: the place and localization files stay, the Photo page's place fields still show and save a photo's places, and Commit still combines them.
+The sidebar has no **Places** entry, and the plugin's pages say **Page not found**. The places themselves are untouched: the place, localization and places-photos files stay, the Photo page's place fields still show and save a photo's places, and Commit still combines them.
 
 ## Parts
 

@@ -91,7 +91,6 @@ func TestPublishKeepsThePhotoUntilCommit(t *testing.T) {
   "exifOriginals": {},
   "manualAperture": false,
   "customLens": null,
-  "places": [],
   "noGps": false,
   "spotlightZones": [],
   "spotlightFocus": null,

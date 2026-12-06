@@ -43,12 +43,6 @@
   },
   "isSocialMediaEligible": false,
   "websiteSpotlight": null,
-  "places": [
-    {
-      "relation": "",
-      "id": "manhattan-bridge"
-    }
-  ],
   "spotlightZones": [],
   "spotlightFocus": null,
   "socialPosts": [],

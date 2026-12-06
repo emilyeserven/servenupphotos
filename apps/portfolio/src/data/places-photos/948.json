@@ -1,0 +1,13 @@
+{
+  "id": 948,
+  "places": [
+    {
+      "relation": "near",
+      "id": "kiyo"
+    },
+    {
+      "relation": "near",
+      "id": "uta"
+    }
+  ]
+}

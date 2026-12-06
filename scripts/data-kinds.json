@@ -29,6 +29,7 @@
   { "folder": "likes", "all": "LIKES.json", "plugin": "likes" },
   { "folder": "metadata-groups", "all": "METADATAGROUPS.json", "plugin": "metadata-groups" },
   { "folder": "photo-sets", "all": "PHOTOSETS.json", "plugin": "photo-sets" },
+  { "folder": "places-photos", "all": "PLACESPHOTOS.json", "plugin": "places" },
   { "folder": "raw-vs-edited", "all": "RAWVSEDITED.json", "plugin": "raw-vs-edited" },
   { "folder": "related-photos", "all": "RELATEDPHOTOS.json", "plugin": "related-photos" },
   { "folder": "smart-albums", "all": "SMARTALBUMS.json", "plugin": "smart-albums" },

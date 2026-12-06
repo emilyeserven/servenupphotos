@@ -1,0 +1,13 @@
+{
+  "id": 625,
+  "places": [
+    {
+      "relation": "",
+      "id": "porter-square-station"
+    },
+    {
+      "relation": "in",
+      "id": "porter-square"
+    }
+  ]
+}

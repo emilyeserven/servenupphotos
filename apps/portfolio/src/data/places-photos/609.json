@@ -1,0 +1,13 @@
+{
+  "id": 609,
+  "places": [
+    {
+      "relation": "in",
+      "id": "philips-square"
+    },
+    {
+      "relation": "by",
+      "id": "boston-chinatown"
+    }
+  ]
+}

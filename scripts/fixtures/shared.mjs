@@ -53,9 +53,18 @@ function listing(files, id) {
   return files.filter(({ data }) => (data.photos ?? []).includes(id)).map(({ data }) => data.id);
 }
 
+/** The committed places-photos files: each photo's places (plugins/places/docs/a-photos-places.md). */
+export const basePhotoPlaces = readFolder("places-photos", "PLACESPHOTOS");
+
+/** The places of the photo with id, from its places-photos file, or none. */
+function placesOf(id) {
+  return basePhotoPlaces.find(({ data }) => data.id === id)?.data.places ?? [];
+}
+
 /**
  * The committed photo files, each with its albums, tags and genres from the album, tag and genre
- * files that list it, as the backend answers with them (plugins/genres/docs/README.md#on-a-photo).
+ * files that list it (plugins/genres/docs/README.md#on-a-photo) and its places from its places-photos file, as the
+ * backend answers with them.
  */
 export const basePhotos = readFolder("photos", "ALLPHOTOS").map((file) => ({
   ...file,
@@ -64,6 +73,7 @@ export const basePhotos = readFolder("photos", "ALLPHOTOS").map((file) => ({
     albums: listing(baseAlbums, file.data.id),
     tags: listing(baseTags, file.data.id),
     genres: listing(baseGenres, file.data.id),
+    places: placesOf(file.data.id),
   },
 }));
 

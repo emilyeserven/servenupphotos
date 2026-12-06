@@ -48,16 +48,6 @@
   "exifOriginals": {},
   "manualAperture": false,
   "customLens": null,
-  "places": [
-    {
-      "relation": "below",
-      "id": "soga-no-yashiro-shrine"
-    },
-    {
-      "relation": "in",
-      "id": "izumo-shrine"
-    }
-  ],
   "noGps": false,
   "spotlightZones": [],
   "spotlightFocus": null,

@@ -53,7 +53,7 @@ func readBulkPhoto(f photoFile) bulkPhoto {
 		Country, CustomCountry       *string
 		CreateDate, CustomCreateDate *string
 	}
-	_ = json.Unmarshal(f.content, &data)
+	_ = json.Unmarshal(f.pageData(), &data)
 	p := bulkPhoto{
 		file: f, name: strings.TrimSuffix(path.Base(f.path), path.Ext(f.path)), albums: f.listed[Albums.Folder], tags: f.listed[Tags.Folder], genres: f.listed[Genres.Folder],
 		city:    strings.ToLower(firstText(data.CustomCity, data.City)),

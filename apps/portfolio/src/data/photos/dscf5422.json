@@ -48,16 +48,6 @@
   "exifOriginals": {},
   "manualAperture": false,
   "customLens": null,
-  "places": [
-    {
-      "relation": "in",
-      "id": "philips-square"
-    },
-    {
-      "relation": "by",
-      "id": "boston-chinatown"
-    }
-  ],
   "noGps": false,
   "spotlightZones": [],
   "spotlightFocus": null,

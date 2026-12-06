@@ -5,7 +5,6 @@ import (
 	"cmp"
 	"context"
 	"encoding/json"
-	"errors"
 	"net/http"
 	"slices"
 	"strings"
@@ -117,7 +116,7 @@ func (c *Client) ApplyBulkPlaces(ctx context.Context, gh settings.GitHub, bulk B
 	if perr != nil {
 		return BulkPlacesResult{}, perr
 	}
-	photoChanges, perr := placedPhotos(scan, placeNames(entries), bulk.Photos)
+	photoChanges, placed, perr := placedPhotos(scan, placeNames(entries), bulk.Photos)
 	if perr != nil {
 		return BulkPlacesResult{}, perr
 	}
@@ -128,7 +127,7 @@ func (c *Client) ApplyBulkPlaces(ctx context.Context, gh settings.GitHub, bulk B
 	if perr != nil {
 		return BulkPlacesResult{}, perr
 	}
-	return BulkPlacesResult{pendingSave: saved, NewPlaces: len(placeChanges), Photos: len(photoChanges)}, nil
+	return BulkPlacesResult{pendingSave: saved, NewPlaces: len(placeChanges), Photos: placed}, nil
 }
 
 // newPlaceFiles is a new place file for each of places, checked as SavePlace
@@ -173,23 +172,25 @@ func placeNames(entries []Entry) map[string]string {
 
 // placedPhotos is each of photos with its places given, leaving out the ones
 // that already have them. Each place must be one of names'.
-func placedPhotos(scan baseURLScan, names map[string]string, photos []BulkPlacesPhoto) ([]ScanChange, *PublishError) {
+func placedPhotos(scan baseURLScan, names map[string]string, photos []BulkPlacesPhoto) ([]ScanChange, int, *PublishError) {
 	var changes []ScanChange
+	count := 0
 	seen := map[string]bool{}
 	for _, p := range photos {
 		if seen[p.Path] {
-			return nil, publishErr(http.StatusBadRequest, "%s is listed more than once.", p.Path)
+			return nil, 0, publishErr(http.StatusBadRequest, "%s is listed more than once.", p.Path)
 		}
 		seen[p.Path] = true
-		change, perr := placedPhoto(scan, names, p)
+		placed, perr := placedPhoto(scan, names, p)
 		if perr != nil {
-			return nil, perr
+			return nil, 0, perr
 		}
-		if change != nil {
-			changes = append(changes, *change)
+		changes = append(changes, placed...)
+		if len(placed) > 0 {
+			count++
 		}
 	}
-	return changes, nil
+	return changes, count, nil
 }
 
 // badPhotoPlaces fails unless places has one or two places, each one of
@@ -209,9 +210,11 @@ func badPhotoPlaces(names map[string]string, places []PhotoPlace) *PublishError 
 	return nil
 }
 
-// placedPhoto is the photo file at p.Path with p's places, place name and
-// custom city, state and country, or nil when it already has them.
-func placedPhoto(scan baseURLScan, names map[string]string, p BulkPlacesPhoto) (*ScanChange, *PublishError) {
+// placedPhoto is the files that give the photo file at p.Path p's places
+// (its file of the Places plugin's places-photos, see
+// plugin.DataKind.PhotoKey), place name and custom city, state and country,
+// or none when it already has them.
+func placedPhoto(scan baseURLScan, names map[string]string, p BulkPlacesPhoto) ([]ScanChange, *PublishError) {
 	if perr := badPhotoPlaces(names, p.Places); perr != nil {
 		return nil, perr
 	}
@@ -220,36 +223,29 @@ func placedPhoto(scan baseURLScan, names map[string]string, p BulkPlacesPhoto) (
 		return nil, perr
 	}
 	before := photos[0].file.content
-	after, err := withPlaces(before, names[p.Places[0].ID], p)
+	id, ok := photoID(before)
+	if !ok {
+		return nil, publishErr(http.StatusConflict, "%s has no photo ID, so nothing was changed. Fill in Missing fields on Update Data first.", p.Path)
+	}
+	after, err := withTexts(before, [][2]string{{"placeName", names[p.Places[0].ID]}, {"customCity", p.CustomCity}, {"customState", p.CustomState}, {"customCountry", p.CustomCountry}})
 	if err != nil {
 		return nil, publishErr(http.StatusConflict, "%s: %s, so nothing was changed.", p.Path, err)
 	}
-	if bytes.Equal(before, after) {
-		return nil, nil
+	var out []ScanChange
+	if !bytes.Equal(before, after) {
+		out = append(out, ScanChange{Path: p.Path, Before: before, After: after})
 	}
-	return &ScanChange{Path: p.Path, Before: before, After: after}, nil
+	rows, _ := json.Marshal(p.Places)
+	places, perr := scan.w.photoKeyChanges(id, map[string]json.RawMessage{photoPlacesKey: rows})
+	if perr != nil {
+		return nil, perr
+	}
+	return append(out, places...), nil
 }
 
-// withPlaces is content with p's places, placeName as its place name, and
-// p's custom city, state and country where they're set; the rest of the file
-// is kept byte for byte, and so are the places when they're already p's.
-func withPlaces(content []byte, placeName string, p BulkPlacesPhoto) ([]byte, error) {
-	var current struct {
-		Places []PhotoPlace `json:"places"`
-	}
-	if err := json.Unmarshal(content, &current); err != nil {
-		return nil, errors.New("its places aren't a list of places")
-	}
-	out := content
-	if !slices.Equal(current.Places, p.Places) {
-		rows, _ := json.MarshalIndent(p.Places, "  ", "  ")
-		var err error
-		if out, err = setTopLevelList(content, "places", rows); err != nil {
-			return nil, err
-		}
-	}
-	return withTexts(out, [][2]string{{"placeName", placeName}, {"customCity", p.CustomCity}, {"customState", p.CustomState}, {"customCountry", p.CustomCountry}})
-}
+// photoPlacesKey is the photo key the Places plugin keeps each photo's places
+// under (see plugin.DataKind.PhotoKey).
+const photoPlacesKey = "places"
 
 // withTexts is content with each key set to its text, unless the text is ""
 // or the key already has it.

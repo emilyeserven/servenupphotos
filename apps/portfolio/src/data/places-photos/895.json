@@ -1,0 +1,13 @@
+{
+  "id": 895,
+  "places": [
+    {
+      "relation": "by",
+      "id": "horikawa-moat"
+    },
+    {
+      "relation": "in",
+      "id": "matsue-castle"
+    }
+  ]
+}

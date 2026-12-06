@@ -1,0 +1,13 @@
+{
+  "id": 563,
+  "places": [
+    {
+      "relation": "across from",
+      "id": "gwanghwamun"
+    },
+    {
+      "relation": "in",
+      "id": "gyeongbokgung-palace"
+    }
+  ]
+}

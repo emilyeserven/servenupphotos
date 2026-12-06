@@ -1,0 +1,13 @@
+{
+  "id": 811,
+  "places": [
+    {
+      "relation": "at",
+      "id": "izumo-taisha-kaguraden"
+    },
+    {
+      "relation": "in",
+      "id": "izumo-shrine"
+    }
+  ]
+}
