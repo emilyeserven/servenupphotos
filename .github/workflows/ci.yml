@@ -109,7 +109,11 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: apps/be-pipeline/go.mod
-          cache-dependency-path: apps/be-pipeline/go.mod
+          # The backend's go.sum and go.work.sum (the plugins' modules have no go.sum of their own), so
+          # the cached modules are saved again when a plugin's dependencies change, not only the backend's.
+          cache-dependency-path: |
+            apps/be-pipeline/go.sum
+            go.work.sum
       # The Go tests run the repository's oxfmt on the JSON the pipeline
       # commits, so a photo data pull request can't fail the format check.
       - uses: pnpm/action-setup@v6
@@ -137,14 +141,16 @@ jobs:
           # Fail, rather than skip, the oxfmt comparison if oxfmt is missing.
           REQUIRE_OXFMT: "1"
       - run: go build ./...
-      # Each plugin's Go part is its own module in go.work, so ./... above doesn't reach it.
+      # Each plugin's Go part is its own module in go.work, so ./... above doesn't reach it. Run from the
+      # root, go.work lets one golangci-lint and one go test take every plugin's packages at once, which
+      # loads the shared dependencies once and runs the packages in parallel (a loop of one call per
+      # module took about three minutes). The root has no .golangci.yml, so the plugins keep the default linters.
       - name: plugins (golangci-lint, go test)
         working-directory: .
         run: |
-          for mod in plugins/*/be-pipeline; do
-            [ -f "$mod/go.mod" ] || continue
-            (cd "$mod" && golangci-lint run && go test -race ./...)
-          done
+          mapfile -t mods < <(for mod in plugins/*/be-pipeline; do [ -f "$mod/go.mod" ] && echo "./$mod/..."; done)
+          golangci-lint run "${mods[@]}"
+          go test -race "${mods[@]}"
       # golangci-lint's dupl sees one module at a time, so this compares every module at once
       # (docs/go-duplicate-check.md). pnpm check runs it too; here it fails if Go can't run it.
       - name: Go code copied between modules
