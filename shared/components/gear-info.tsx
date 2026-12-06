@@ -80,7 +80,7 @@ function cameraRows(name: string, photos: Photo[]): Detail[] {
 
 /**
  * A camera's or lens's details, for the Gear & settings info panel: what plugins add above its name
- * and under it (the Gear Photos plugin's picture and description, `GearInfoSlot`), its name, what
+ * and under it (the Gear Pictures plugin's picture and description, `GearInfoSlot`), its name, what
  * its name says about it, and how `photos`, the view's photos before any filter, used it.
  */
 export function GearInfo({

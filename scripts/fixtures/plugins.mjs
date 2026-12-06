@@ -122,10 +122,10 @@ const FACE_PIXELATION = {
   requires: [],
 };
 
-/** The Gear Photos plugin, switched on, as GET /api/plugins lists it. */
+/** The Gear Pictures plugin, switched on, as GET /api/plugins lists it. */
 const GEAR_PHOTOS = {
   id: "gear-photos",
-  name: "Gear Photos",
+  name: "Gear Pictures",
   description:
     "Gives your cameras and lenses their own pictures and a few words, shown in the Gear & settings info pane.",
   icon: "camera",
