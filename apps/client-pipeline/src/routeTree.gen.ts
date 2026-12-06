@@ -39,8 +39,8 @@ import { Route as SmallTagsRouteImport } from './routes/small-tags'
 import { Route as TimelineLabelsRouteImport } from './routes/timeline-labels'
 import { Route as UpdateDataRouteImport } from './routes/update-data'
 import { Route as ViewerLikesRouteImport } from './routes/viewer-likes'
-import { Route as AlbumsDotindexRouteImport } from './routes/albums.index'
-import { Route as AlbumsDotidRouteImport } from './routes/albums.$id'
+import { Route as AlbumsIndexRouteImport } from './../../../plugins/albums/client-pipeline/src/routes/albums/index'
+import { Route as AlbumsIdRouteImport } from './../../../plugins/albums/client-pipeline/src/routes/albums/$id'
 import { Route as BioIndexRouteImport } from './../../../plugins/bio/client-pipeline/src/routes/bio/index'
 import { Route as BooksIndexRouteImport } from './../../../plugins/books/client-pipeline/src/routes/books/index'
 import { Route as CameraOverridesIndexRouteImport } from './../../../plugins/camera-overrides/client-pipeline/src/routes/camera-overrides/index'
@@ -75,9 +75,10 @@ import { Route as TripLinesDotsplatRouteImport } from './routes/trip-lines.$'
 import { Route as TripsIndexRouteImport } from './../../../plugins/trips/client-pipeline/src/routes/trips/index'
 import { Route as UpdateDataDotindexRouteImport } from './routes/update-data.index'
 import { Route as UpdateDataDotsectionRouteImport } from './routes/update-data.$section'
-import { Route as AlbumsDotidDotindexRouteImport } from './routes/albums.$id.index'
-import { Route as AlbumsDotidDotinfoRouteImport } from './routes/albums.$id.info'
-import { Route as AlbumsDotidDotlayoutRouteImport } from './routes/albums.$id.layout'
+import { Route as AlbumsIdIndexRouteImport } from './../../../plugins/albums/client-pipeline/src/routes/albums/$id/index'
+import { Route as AlbumsIdInfoRouteImport } from './../../../plugins/albums/client-pipeline/src/routes/albums/$id/info'
+import { Route as AlbumsIdLayoutRouteImport } from './../../../plugins/albums/client-pipeline/src/routes/albums/$id/layout'
+import { Route as AlbumsSuggestionsIndexRouteImport } from './../../../plugins/albums/client-pipeline/src/routes/albums/suggestions/index'
 import { Route as BooksIdIndexRouteImport } from './../../../plugins/books/client-pipeline/src/routes/books/$id/index'
 import { Route as BooksIdPartRouteImport } from './../../../plugins/books/client-pipeline/src/routes/books/$id/$part'
 import { Route as BooksImportIndexRouteImport } from './../../../plugins/books/client-pipeline/src/routes/books/import/index'
@@ -247,12 +248,12 @@ const ViewerLikesRoute = ViewerLikesRouteImport.update({
   path: '/viewer-likes',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AlbumsDotindexRoute = AlbumsDotindexRouteImport.update({
+const AlbumsIndexRoute = AlbumsIndexRouteImport.update({
   id: '/albums/',
   path: '/albums/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AlbumsDotidRoute = AlbumsDotidRouteImport.update({
+const AlbumsIdRoute = AlbumsIdRouteImport.update({
   id: '/albums/$id',
   path: '/albums/$id',
   getParentRoute: () => rootRouteImport,
@@ -427,20 +428,25 @@ const UpdateDataDotsectionRoute = UpdateDataDotsectionRouteImport.update({
   path: '/$section',
   getParentRoute: () => UpdateDataRoute,
 } as any)
-const AlbumsDotidDotindexRoute = AlbumsDotidDotindexRouteImport.update({
+const AlbumsIdIndexRoute = AlbumsIdIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AlbumsDotidRoute,
+  getParentRoute: () => AlbumsIdRoute,
 } as any)
-const AlbumsDotidDotinfoRoute = AlbumsDotidDotinfoRouteImport.update({
+const AlbumsIdInfoRoute = AlbumsIdInfoRouteImport.update({
   id: '/info',
   path: '/info',
-  getParentRoute: () => AlbumsDotidRoute,
+  getParentRoute: () => AlbumsIdRoute,
 } as any)
-const AlbumsDotidDotlayoutRoute = AlbumsDotidDotlayoutRouteImport.update({
+const AlbumsIdLayoutRoute = AlbumsIdLayoutRouteImport.update({
   id: '/layout',
   path: '/layout',
-  getParentRoute: () => AlbumsDotidRoute,
+  getParentRoute: () => AlbumsIdRoute,
+} as any)
+const AlbumsSuggestionsIndexRoute = AlbumsSuggestionsIndexRouteImport.update({
+  id: '/albums/suggestions/',
+  path: '/albums/suggestions/',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const BooksIdIndexRoute = BooksIdIndexRouteImport.update({
   id: '/books/$id/',
@@ -567,7 +573,7 @@ export interface FileRoutesByFullPath {
   '/timeline-labels': typeof TimelineLabelsRoute
   '/update-data': typeof UpdateDataRouteWithChildren
   '/viewer-likes': typeof ViewerLikesRoute
-  '/albums/$id': typeof AlbumsDotidRouteWithChildren
+  '/albums/$id': typeof AlbumsIdRouteWithChildren
   '/genres/$id': typeof GenresIdRoute
   '/photo-books/$': typeof PhotoBooksDotsplatRoute
   '/prompts/describe-style': typeof PromptsDotdescribeStyleRoute
@@ -578,7 +584,7 @@ export interface FileRoutesByFullPath {
   '/tags/$id': typeof TagsIdRoute
   '/trip-lines/$': typeof TripLinesDotsplatRoute
   '/update-data/$section': typeof UpdateDataDotsectionRoute
-  '/albums/': typeof AlbumsDotindexRoute
+  '/albums/': typeof AlbumsIndexRoute
   '/bio/': typeof BioIndexRoute
   '/books/': typeof BooksIndexRoute
   '/camera-overrides/': typeof CameraOverridesIndexRoute
@@ -603,13 +609,14 @@ export interface FileRoutesByFullPath {
   '/trip-lines/': typeof TripLinesDotindexRoute
   '/trips/': typeof TripsIndexRoute
   '/update-data/': typeof UpdateDataDotindexRoute
-  '/albums/$id/info': typeof AlbumsDotidDotinfoRoute
-  '/albums/$id/layout': typeof AlbumsDotidDotlayoutRoute
+  '/albums/$id/info': typeof AlbumsIdInfoRoute
+  '/albums/$id/layout': typeof AlbumsIdLayoutRoute
   '/books/$id/$part': typeof BooksIdPartRoute
   '/tags/tools/$section': typeof TagsToolsSectionRoute
   '/trips/$day/$part': typeof TripsDayPartRoute
   '/trips/trip/$id': typeof TripsTripIdRoute
-  '/albums/$id/': typeof AlbumsDotidDotindexRoute
+  '/albums/$id/': typeof AlbumsIdIndexRoute
+  '/albums/suggestions/': typeof AlbumsSuggestionsIndexRoute
   '/books/$id/': typeof BooksIdIndexRoute
   '/books/import/': typeof BooksImportIndexRoute
   '/compare/autogroup/': typeof CompareAutogroupIndexRoute
@@ -664,7 +671,7 @@ export interface FileRoutesByTo {
   '/tags/$id': typeof TagsIdRoute
   '/trip-lines/$': typeof TripLinesDotsplatRoute
   '/update-data/$section': typeof UpdateDataDotsectionRoute
-  '/albums': typeof AlbumsDotindexRoute
+  '/albums': typeof AlbumsIndexRoute
   '/bio': typeof BioIndexRoute
   '/books': typeof BooksIndexRoute
   '/camera-overrides': typeof CameraOverridesIndexRoute
@@ -689,13 +696,14 @@ export interface FileRoutesByTo {
   '/trip-lines': typeof TripLinesDotindexRoute
   '/trips': typeof TripsIndexRoute
   '/update-data': typeof UpdateDataDotindexRoute
-  '/albums/$id/info': typeof AlbumsDotidDotinfoRoute
-  '/albums/$id/layout': typeof AlbumsDotidDotlayoutRoute
+  '/albums/$id/info': typeof AlbumsIdInfoRoute
+  '/albums/$id/layout': typeof AlbumsIdLayoutRoute
   '/books/$id/$part': typeof BooksIdPartRoute
   '/tags/tools/$section': typeof TagsToolsSectionRoute
   '/trips/$day/$part': typeof TripsDayPartRoute
   '/trips/trip/$id': typeof TripsTripIdRoute
-  '/albums/$id': typeof AlbumsDotidDotindexRoute
+  '/albums/$id': typeof AlbumsIdIndexRoute
+  '/albums/suggestions': typeof AlbumsSuggestionsIndexRoute
   '/books/$id': typeof BooksIdIndexRoute
   '/books/import': typeof BooksImportIndexRoute
   '/compare/autogroup': typeof CompareAutogroupIndexRoute
@@ -743,7 +751,7 @@ export interface FileRoutesById {
   '/timeline-labels': typeof TimelineLabelsRoute
   '/update-data': typeof UpdateDataRouteWithChildren
   '/viewer-likes': typeof ViewerLikesRoute
-  '/albums/$id': typeof AlbumsDotidRouteWithChildren
+  '/albums/$id': typeof AlbumsIdRouteWithChildren
   '/genres/$id': typeof GenresIdRoute
   '/photo-books/$': typeof PhotoBooksDotsplatRoute
   '/prompts/describe-style': typeof PromptsDotdescribeStyleRoute
@@ -754,7 +762,7 @@ export interface FileRoutesById {
   '/tags/$id': typeof TagsIdRoute
   '/trip-lines/$': typeof TripLinesDotsplatRoute
   '/update-data/$section': typeof UpdateDataDotsectionRoute
-  '/albums/': typeof AlbumsDotindexRoute
+  '/albums/': typeof AlbumsIndexRoute
   '/bio/': typeof BioIndexRoute
   '/books/': typeof BooksIndexRoute
   '/camera-overrides/': typeof CameraOverridesIndexRoute
@@ -779,13 +787,14 @@ export interface FileRoutesById {
   '/trip-lines/': typeof TripLinesDotindexRoute
   '/trips/': typeof TripsIndexRoute
   '/update-data/': typeof UpdateDataDotindexRoute
-  '/albums/$id/info': typeof AlbumsDotidDotinfoRoute
-  '/albums/$id/layout': typeof AlbumsDotidDotlayoutRoute
+  '/albums/$id/info': typeof AlbumsIdInfoRoute
+  '/albums/$id/layout': typeof AlbumsIdLayoutRoute
   '/books/$id/$part': typeof BooksIdPartRoute
   '/tags/tools/$section': typeof TagsToolsSectionRoute
   '/trips/$day/$part': typeof TripsDayPartRoute
   '/trips/trip/$id': typeof TripsTripIdRoute
-  '/albums/$id/': typeof AlbumsDotidDotindexRoute
+  '/albums/$id/': typeof AlbumsIdIndexRoute
+  '/albums/suggestions/': typeof AlbumsSuggestionsIndexRoute
   '/books/$id/': typeof BooksIdIndexRoute
   '/books/import/': typeof BooksImportIndexRoute
   '/compare/autogroup/': typeof CompareAutogroupIndexRoute
@@ -877,6 +886,7 @@ export interface FileRouteTypes {
     | '/trips/$day/$part'
     | '/trips/trip/$id'
     | '/albums/$id/'
+    | '/albums/suggestions/'
     | '/books/$id/'
     | '/books/import/'
     | '/compare/autogroup/'
@@ -963,6 +973,7 @@ export interface FileRouteTypes {
     | '/trips/$day/$part'
     | '/trips/trip/$id'
     | '/albums/$id'
+    | '/albums/suggestions'
     | '/books/$id'
     | '/books/import'
     | '/compare/autogroup'
@@ -1052,6 +1063,7 @@ export interface FileRouteTypes {
     | '/trips/$day/$part'
     | '/trips/trip/$id'
     | '/albums/$id/'
+    | '/albums/suggestions/'
     | '/books/$id/'
     | '/books/import/'
     | '/compare/autogroup/'
@@ -1099,7 +1111,7 @@ export interface RootRouteChildren {
   TimelineLabelsRoute: typeof TimelineLabelsRoute
   UpdateDataRoute: typeof UpdateDataRouteWithChildren
   ViewerLikesRoute: typeof ViewerLikesRoute
-  AlbumsDotidRoute: typeof AlbumsDotidRouteWithChildren
+  AlbumsIdRoute: typeof AlbumsIdRouteWithChildren
   GenresIdRoute: typeof GenresIdRoute
   PhotoBooksDotsplatRoute: typeof PhotoBooksDotsplatRoute
   PromptsDotdescribeStyleRoute: typeof PromptsDotdescribeStyleRoute
@@ -1108,7 +1120,7 @@ export interface RootRouteChildren {
   TagToolsDotsectionRoute: typeof TagToolsDotsectionRoute
   TagsIdRoute: typeof TagsIdRoute
   TripLinesDotsplatRoute: typeof TripLinesDotsplatRoute
-  AlbumsDotindexRoute: typeof AlbumsDotindexRoute
+  AlbumsIndexRoute: typeof AlbumsIndexRoute
   BioIndexRoute: typeof BioIndexRoute
   BooksIndexRoute: typeof BooksIndexRoute
   CameraOverridesIndexRoute: typeof CameraOverridesIndexRoute
@@ -1135,6 +1147,7 @@ export interface RootRouteChildren {
   TagsToolsSectionRoute: typeof TagsToolsSectionRoute
   TripsDayPartRoute: typeof TripsDayPartRoute
   TripsTripIdRoute: typeof TripsTripIdRoute
+  AlbumsSuggestionsIndexRoute: typeof AlbumsSuggestionsIndexRoute
   BooksIdIndexRoute: typeof BooksIdIndexRoute
   BooksImportIndexRoute: typeof BooksImportIndexRoute
   CompareAutogroupIndexRoute: typeof CompareAutogroupIndexRoute
@@ -1367,14 +1380,14 @@ declare module '@tanstack/react-router' {
       id: '/albums/'
       path: '/albums'
       fullPath: '/albums/'
-      preLoaderRoute: typeof AlbumsDotindexRouteImport
+      preLoaderRoute: typeof AlbumsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/albums/$id': {
       id: '/albums/$id'
       path: '/albums/$id'
       fullPath: '/albums/$id'
-      preLoaderRoute: typeof AlbumsDotidRouteImport
+      preLoaderRoute: typeof AlbumsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bio/': {
@@ -1619,22 +1632,29 @@ declare module '@tanstack/react-router' {
       id: '/albums/$id/'
       path: '/'
       fullPath: '/albums/$id/'
-      preLoaderRoute: typeof AlbumsDotidDotindexRouteImport
-      parentRoute: typeof AlbumsDotidRoute
+      preLoaderRoute: typeof AlbumsIdIndexRouteImport
+      parentRoute: typeof AlbumsIdRoute
     }
     '/albums/$id/info': {
       id: '/albums/$id/info'
       path: '/info'
       fullPath: '/albums/$id/info'
-      preLoaderRoute: typeof AlbumsDotidDotinfoRouteImport
-      parentRoute: typeof AlbumsDotidRoute
+      preLoaderRoute: typeof AlbumsIdInfoRouteImport
+      parentRoute: typeof AlbumsIdRoute
     }
     '/albums/$id/layout': {
       id: '/albums/$id/layout'
       path: '/layout'
       fullPath: '/albums/$id/layout'
-      preLoaderRoute: typeof AlbumsDotidDotlayoutRouteImport
-      parentRoute: typeof AlbumsDotidRoute
+      preLoaderRoute: typeof AlbumsIdLayoutRouteImport
+      parentRoute: typeof AlbumsIdRoute
+    }
+    '/albums/suggestions/': {
+      id: '/albums/suggestions/'
+      path: '/albums/suggestions'
+      fullPath: '/albums/suggestions/'
+      preLoaderRoute: typeof AlbumsSuggestionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/books/$id/': {
       id: '/books/$id/'
@@ -1793,20 +1813,20 @@ const UpdateDataRouteWithChildren = UpdateDataRoute._addFileChildren(
   UpdateDataRouteChildren,
 )
 
-interface AlbumsDotidRouteChildren {
-  AlbumsDotidDotinfoRoute: typeof AlbumsDotidDotinfoRoute
-  AlbumsDotidDotlayoutRoute: typeof AlbumsDotidDotlayoutRoute
-  AlbumsDotidDotindexRoute: typeof AlbumsDotidDotindexRoute
+interface AlbumsIdRouteChildren {
+  AlbumsIdInfoRoute: typeof AlbumsIdInfoRoute
+  AlbumsIdLayoutRoute: typeof AlbumsIdLayoutRoute
+  AlbumsIdIndexRoute: typeof AlbumsIdIndexRoute
 }
 
-const AlbumsDotidRouteChildren: AlbumsDotidRouteChildren = {
-  AlbumsDotidDotinfoRoute: AlbumsDotidDotinfoRoute,
-  AlbumsDotidDotlayoutRoute: AlbumsDotidDotlayoutRoute,
-  AlbumsDotidDotindexRoute: AlbumsDotidDotindexRoute,
+const AlbumsIdRouteChildren: AlbumsIdRouteChildren = {
+  AlbumsIdInfoRoute: AlbumsIdInfoRoute,
+  AlbumsIdLayoutRoute: AlbumsIdLayoutRoute,
+  AlbumsIdIndexRoute: AlbumsIdIndexRoute,
 }
 
-const AlbumsDotidRouteWithChildren = AlbumsDotidRoute._addFileChildren(
-  AlbumsDotidRouteChildren,
+const AlbumsIdRouteWithChildren = AlbumsIdRoute._addFileChildren(
+  AlbumsIdRouteChildren,
 )
 
 const rootRouteChildren: RootRouteChildren = {
@@ -1840,7 +1860,7 @@ const rootRouteChildren: RootRouteChildren = {
   TimelineLabelsRoute: TimelineLabelsRoute,
   UpdateDataRoute: UpdateDataRouteWithChildren,
   ViewerLikesRoute: ViewerLikesRoute,
-  AlbumsDotidRoute: AlbumsDotidRouteWithChildren,
+  AlbumsIdRoute: AlbumsIdRouteWithChildren,
   GenresIdRoute: GenresIdRoute,
   PhotoBooksDotsplatRoute: PhotoBooksDotsplatRoute,
   PromptsDotdescribeStyleRoute: PromptsDotdescribeStyleRoute,
@@ -1849,7 +1869,7 @@ const rootRouteChildren: RootRouteChildren = {
   TagToolsDotsectionRoute: TagToolsDotsectionRoute,
   TagsIdRoute: TagsIdRoute,
   TripLinesDotsplatRoute: TripLinesDotsplatRoute,
-  AlbumsDotindexRoute: AlbumsDotindexRoute,
+  AlbumsIndexRoute: AlbumsIndexRoute,
   BioIndexRoute: BioIndexRoute,
   BooksIndexRoute: BooksIndexRoute,
   CameraOverridesIndexRoute: CameraOverridesIndexRoute,
@@ -1876,6 +1896,7 @@ const rootRouteChildren: RootRouteChildren = {
   TagsToolsSectionRoute: TagsToolsSectionRoute,
   TripsDayPartRoute: TripsDayPartRoute,
   TripsTripIdRoute: TripsTripIdRoute,
+  AlbumsSuggestionsIndexRoute: AlbumsSuggestionsIndexRoute,
   BooksIdIndexRoute: BooksIdIndexRoute,
   BooksImportIndexRoute: BooksImportIndexRoute,
   CompareAutogroupIndexRoute: CompareAutogroupIndexRoute,

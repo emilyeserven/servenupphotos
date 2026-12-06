@@ -53,7 +53,7 @@ const PROBLEMS: Record<PhotoProblem, { label: string; fix: (first: string) => Re
     label: "Photos that aren't in an album",
     fix: () => (
       <FixLink>
-        <Link to="/album-suggestions">Album Suggestions</Link>
+        <Link to="/albums/suggestions">Album Suggestions</Link>
       </FixLink>
     ),
   },

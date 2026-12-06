@@ -14,9 +14,8 @@ Below them every page is listed under its section, with the pages in its submenu
     - Autogroup
   - Lightroom Albums
 - **Organize**
-  - Albums
+  - Albums (from the Albums plugin, while it's on)
     - Album Suggestions
-    - Shared Likes
   - Genres (from the Genres plugin, while it's on)
     - Reorganize Genres
     - Genre Suggestions

@@ -1,6 +1,6 @@
 # Shared Likes
 
-`/likes/shared`, **Shared Likes** under **User Likes** in the sidebar's Publish section (part of the [Likes plugin](README.md); the old `/shared-likes` address redirects here, keeping its search), finds the photos that several people all liked, from the Like lists imported on [User Likes](README.md), and puts them into one album, or splits them into suggested albums by where they were taken or by what they show. It reads the lists and photos the pipeline already has, so it adds no backend route and saves through the same `POST /api/data/album-suggestions` as [Album Suggestions](../../../docs/update-data/album-suggestions.md).
+`/likes/shared`, **Shared Likes** under **User Likes** in the sidebar's Publish section (part of the [Likes plugin](README.md); the old `/shared-likes` address redirects here, keeping its search), finds the photos that several people all liked, from the Like lists imported on [User Likes](README.md), and puts them into one album, or splits them into suggested albums by where they were taken or by what they show. It reads the lists and photos the pipeline already has, so it adds no backend route and saves through the same `POST /api/data/album-suggestions` as [Album Suggestions](../../albums/docs/album-suggestions.md).
 
 ## Choosing the lists
 

@@ -12,6 +12,7 @@ import {
 } from "#utils/trip-pages";
 import { PhotoLightbox } from "@servenup/portfolio/src/components/photo-lightbox";
 import { SiteHomeLink } from "@servenup/portfolio/src/components/site-home-link";
+import { isPageOn } from "@servenup/portfolio/src/utils/plugin-pages";
 import {
   parseShownPhoto,
   type ShownPhotoSearch,
@@ -48,18 +49,20 @@ function TripView() {
   );
 }
 
-/** The link back to the Albums page, then the Trip's name and days. */
+/** The link back to the Albums page while the Albums plugin is on, then the Trip's name and days. */
 function TripHeader({ title, dates }: { title: string; dates?: string }) {
   return (
     <header className={NARROW}>
       <SiteHomeLink className="mb-2 block w-fit" />
-      <Link
-        to="/albums"
-        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
-      >
-        <ArrowLeft className="size-4" aria-hidden />
-        Albums
-      </Link>
+      {isPageOn("/albums") && (
+        <Link
+          to="/albums"
+          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+        >
+          <ArrowLeft className="size-4" aria-hidden />
+          Albums
+        </Link>
+      )}
       <h1 className="mt-3 text-3xl font-semibold tracking-tight">{title}</h1>
       {dates && <p className="mt-2 text-muted-foreground">{dates}</p>}
     </header>

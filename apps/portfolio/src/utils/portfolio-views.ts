@@ -1,17 +1,17 @@
 import type { LucideIcon } from "lucide-react";
-import { BookImage, CalendarClock, Grid3x3, Palette } from "lucide-react";
+import { CalendarClock, Grid3x3, Palette } from "lucide-react";
 import type { PluginView } from "#utils/plugin-manifest";
 import { portfolioPlugins } from "#utils/plugins.gen";
 
 export interface PortfolioView {
-  to: "/timeline" | "/albums" | "/grid" | "/color";
+  to: "/timeline" | "/grid" | "/color";
   label: string;
   description: string;
   icon: LucideIcon;
   /** False for a view that's linked but not ready to visit yet. */
   enabled: boolean;
   /**
-   * True for a lesser view (Albums, Tags): the site menu lists it in small text under the
+   * True for a lesser view, such as the Albums and Tags plugins' pages: the site menu lists it in small text under the
    * big icon tiles, and the homepage leaves it out.
    */
   minor?: boolean;
@@ -40,14 +40,6 @@ const portfolioViews: PortfolioView[] = [
     description: "Every photo as a gallery grid, or as a sortable table of their details.",
     icon: Grid3x3,
     enabled: true,
-  },
-  {
-    to: "/albums",
-    label: "Albums",
-    description: "The photos in each album, a strip for each.",
-    icon: BookImage,
-    enabled: true,
-    minor: true,
   },
 ];
 

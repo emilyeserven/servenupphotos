@@ -8,7 +8,7 @@ It was the first plugin that picks albums' photos (`albumPicker`) and whose data
 
 ## The plugin
 
-Smart Albums is a plugin, `plugins/smart-albums`, on until it's switched off in [Settings › Plugins](../../../docs/settings.md). Its parts:
+Smart Albums is a plugin, `plugins/smart-albums`, on until it's switched off in [Settings › Plugins](../../../docs/settings.md). It requires the [Albums](../../albums/docs/README.md) plugin, whose album page shows its card, so it's off while Albums is. Its parts:
 
 - `be-pipeline`: the `smart-albums` data kind and its `PUT` and `DELETE /api/smart-albums/<album ID>` routes, which check the rules (`rules.go`).
 - `client-pipeline`: the **Smart Album** card on an album's Photos tab (the `album-page.photos` slot), the **Smart Album** mark in the Albums list (`albums-list.marks`), and its manifest's `albumPicker`, which puts the photos in the Smart Albums for the pipeline's pages.
@@ -46,7 +46,7 @@ An album with no file is an album of chosen photos. Commit combines the files in
 
 ## Where its photos are worked out
 
-Nothing writes the Smart Album into the photo files. Instead, the plugin's `albumPicker` (`smartAlbumPicker` in its `shared` part) takes every Smart Album out of each photo's own `albums`, then adds each Smart Album's ID to every photo its rules match, when the photos are read (`photosFromData` in `shared/utils/photos.ts`, through `shared/utils/album-pickers.ts`). It goes round again until nothing changes (at most once per Smart Album, plus one), so a rule naming another Smart Album sees that album's photos. On the portfolio that happens with the data the site was built with, once at load, so every view sees the same thing: the album's page and its strip on the [Albums](../../../docs/portfolio-albums.md) page, the Grid's **Groups** filter and its counts, and a [spotlight zone](../../../docs/publish/site-spotlight.md) showing it. A hidden Smart Album stays off the album lists and pages, as any [hidden album](../../../docs/albums-and-tags.md#showing-or-hiding-on-the-portfolio) does.
+Nothing writes the Smart Album into the photo files. Instead, the plugin's `albumPicker` (`smartAlbumPicker` in its `shared` part) takes every Smart Album out of each photo's own `albums`, then adds each Smart Album's ID to every photo its rules match, when the photos are read (`photosFromData` in `shared/utils/photos.ts`, through `shared/utils/album-pickers.ts`). It goes round again until nothing changes (at most once per Smart Album, plus one), so a rule naming another Smart Album sees that album's photos. On the portfolio that happens with the data the site was built with, once at load, so every view sees the same thing: the album's page and its strip on the [Albums](../../albums/docs/portfolio-albums.md) page, the Grid's **Groups** filter and its counts, and a [spotlight zone](../../../docs/publish/site-spotlight.md) showing it. A hidden Smart Album stays off the album lists and pages, as any [hidden album](../../../docs/albums-and-tags.md#showing-or-hiding-on-the-portfolio) does.
 
 In the pipeline, `currentPhotos` (`utils/group-photos.ts`) does the same with `ALLPHOTOS.json`, `ALLALBUMS.json`, `SMARTALBUMS.json` and `TRIPS.json` from the [combined data store](../../../docs/combined-data-store.md), changes waiting for Commit included, so an album's page and photo counts follow its rules as soon as they're saved. The Gallery's filters use the same, so its **Groups** filter finds a Smart Album's photos too.
 

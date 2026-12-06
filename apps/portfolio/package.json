@@ -46,6 +46,7 @@
   },
   "dependencies": {
     "@fontsource-variable/manrope": "catalog:",
+    "@servenup/albums-portfolio": "workspace:*",
     "@servenup/analytics-portfolio": "workspace:*",
     "@servenup/bio-portfolio": "workspace:*",
     "@servenup/books-portfolio": "workspace:*",
