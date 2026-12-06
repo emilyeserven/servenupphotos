@@ -17,7 +17,7 @@ func init() {
 		Requires: []string{"albums"},
 		Icon:     "sparkles",
 		// The fields its page saves in the photo files.
-		PhotoFields: []string{"spotlightZones", "spotlightFocus", "spotlightPlacement"},
+		PhotoFields: []string{"spotlightZones", "spotlightFocus", "spotlightPlacement", "spotlightZoneFocus"},
 		Description: "Pick the album each spotlight zone of the portfolio shows, such as behind the homepage, and where each photo is cropped.",
 		// The page was in the pipeline before plugins, so nobody loses it.
 		OnByDefault: true,
