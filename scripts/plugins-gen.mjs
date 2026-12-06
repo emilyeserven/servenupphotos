@@ -183,7 +183,7 @@ async function listedSlots(src) {
   const file = path.join(root, src, "utils/slot-props.ts");
   if (!existsSync(file)) return [];
   const text = await readFile(file, "utf8");
-  return [...text.matchAll(/^ {2}"([\w-]+\.[\w-]+)": \{/gm)].map((m) => m[1]);
+  return [...text.matchAll(/^ {2}"([\w-]+\.[\w-]+)": /gm)].map((m) => m[1]);
 }
 
 /** The text of plugins_gen.go for these plugin modules. */
