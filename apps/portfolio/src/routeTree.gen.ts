@@ -16,7 +16,6 @@ import { Route as MapRouteImport } from './routes/map'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SpotlightRouteImport } from './routes/spotlight'
 import { Route as TableRouteImport } from './routes/table'
-import { Route as TagsRouteImport } from './routes/tags'
 import { Route as TimelineRouteImport } from './routes/timeline'
 import { Route as AlbumsDotindexRouteImport } from './routes/albums.index'
 import { Route as AlbumsDotidRouteImport } from './routes/albums.$id'
@@ -29,6 +28,7 @@ import { Route as MapsDotallRouteImport } from './routes/maps.all'
 import { Route as PhotosDotidRouteImport } from './routes/photos.$id'
 import { Route as RawVsEditedIndexRouteImport } from './../../../plugins/raw-vs-edited/portfolio/src/routes/raw-vs-edited/index'
 import { Route as StatsIndexRouteImport } from './../../../plugins/stats/portfolio/src/routes/stats/index'
+import { Route as TagsIndexRouteImport } from './../../../plugins/tags/portfolio/src/routes/tags/index'
 import { Route as AlbumsDottripsDotidRouteImport } from './routes/albums.trips.$id'
 import { Route as BooksIdIndexRouteImport } from './../../../plugins/books/portfolio/src/routes/books/$id/index'
 import { Route as MapsDotkindDotslugRouteImport } from './routes/maps.$kind.$slug'
@@ -66,11 +66,6 @@ const SpotlightRoute = SpotlightRouteImport.update({
 const TableRoute = TableRouteImport.update({
   id: '/table',
   path: '/table',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TagsRoute = TagsRouteImport.update({
-  id: '/tags',
-  path: '/tags',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TimelineRoute = TimelineRouteImport.update({
@@ -133,6 +128,11 @@ const StatsIndexRoute = StatsIndexRouteImport.update({
   path: '/stats/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TagsIndexRoute = TagsIndexRouteImport.update({
+  id: '/tags/',
+  path: '/tags/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AlbumsDottripsDotidRoute = AlbumsDottripsDotidRouteImport.update({
   id: '/albums/trips/$id',
   path: '/albums/trips/$id',
@@ -157,7 +157,6 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/spotlight': typeof SpotlightRoute
   '/table': typeof TableRoute
-  '/tags': typeof TagsRoute
   '/timeline': typeof TimelineRoute
   '/albums/$id': typeof AlbumsDotidRoute
   '/maps/all': typeof MapsDotallRoute
@@ -170,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/lucky/': typeof LuckyIndexRoute
   '/raw-vs-edited/': typeof RawVsEditedIndexRoute
   '/stats/': typeof StatsIndexRoute
+  '/tags/': typeof TagsIndexRoute
   '/albums/trips/$id': typeof AlbumsDottripsDotidRoute
   '/maps/$kind/$slug': typeof MapsDotkindDotslugRoute
   '/books/$id/': typeof BooksIdIndexRoute
@@ -182,7 +182,6 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/spotlight': typeof SpotlightRoute
   '/table': typeof TableRoute
-  '/tags': typeof TagsRoute
   '/timeline': typeof TimelineRoute
   '/albums/$id': typeof AlbumsDotidRoute
   '/maps/all': typeof MapsDotallRoute
@@ -195,6 +194,7 @@ export interface FileRoutesByTo {
   '/lucky': typeof LuckyIndexRoute
   '/raw-vs-edited': typeof RawVsEditedIndexRoute
   '/stats': typeof StatsIndexRoute
+  '/tags': typeof TagsIndexRoute
   '/albums/trips/$id': typeof AlbumsDottripsDotidRoute
   '/maps/$kind/$slug': typeof MapsDotkindDotslugRoute
   '/books/$id': typeof BooksIdIndexRoute
@@ -208,7 +208,6 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRoute
   '/spotlight': typeof SpotlightRoute
   '/table': typeof TableRoute
-  '/tags': typeof TagsRoute
   '/timeline': typeof TimelineRoute
   '/albums/$id': typeof AlbumsDotidRoute
   '/maps/all': typeof MapsDotallRoute
@@ -221,6 +220,7 @@ export interface FileRoutesById {
   '/lucky/': typeof LuckyIndexRoute
   '/raw-vs-edited/': typeof RawVsEditedIndexRoute
   '/stats/': typeof StatsIndexRoute
+  '/tags/': typeof TagsIndexRoute
   '/albums/trips/$id': typeof AlbumsDottripsDotidRoute
   '/maps/$kind/$slug': typeof MapsDotkindDotslugRoute
   '/books/$id/': typeof BooksIdIndexRoute
@@ -235,7 +235,6 @@ export interface FileRouteTypes {
     | '/settings'
     | '/spotlight'
     | '/table'
-    | '/tags'
     | '/timeline'
     | '/albums/$id'
     | '/maps/all'
@@ -248,6 +247,7 @@ export interface FileRouteTypes {
     | '/lucky/'
     | '/raw-vs-edited/'
     | '/stats/'
+    | '/tags/'
     | '/albums/trips/$id'
     | '/maps/$kind/$slug'
     | '/books/$id/'
@@ -260,7 +260,6 @@ export interface FileRouteTypes {
     | '/settings'
     | '/spotlight'
     | '/table'
-    | '/tags'
     | '/timeline'
     | '/albums/$id'
     | '/maps/all'
@@ -273,6 +272,7 @@ export interface FileRouteTypes {
     | '/lucky'
     | '/raw-vs-edited'
     | '/stats'
+    | '/tags'
     | '/albums/trips/$id'
     | '/maps/$kind/$slug'
     | '/books/$id'
@@ -285,7 +285,6 @@ export interface FileRouteTypes {
     | '/settings'
     | '/spotlight'
     | '/table'
-    | '/tags'
     | '/timeline'
     | '/albums/$id'
     | '/maps/all'
@@ -298,6 +297,7 @@ export interface FileRouteTypes {
     | '/lucky/'
     | '/raw-vs-edited/'
     | '/stats/'
+    | '/tags/'
     | '/albums/trips/$id'
     | '/maps/$kind/$slug'
     | '/books/$id/'
@@ -311,7 +311,6 @@ export interface RootRouteChildren {
   SettingsRoute: typeof SettingsRoute
   SpotlightRoute: typeof SpotlightRoute
   TableRoute: typeof TableRoute
-  TagsRoute: typeof TagsRoute
   TimelineRoute: typeof TimelineRoute
   AlbumsDotidRoute: typeof AlbumsDotidRoute
   MapsDotallRoute: typeof MapsDotallRoute
@@ -324,6 +323,7 @@ export interface RootRouteChildren {
   LuckyIndexRoute: typeof LuckyIndexRoute
   RawVsEditedIndexRoute: typeof RawVsEditedIndexRoute
   StatsIndexRoute: typeof StatsIndexRoute
+  TagsIndexRoute: typeof TagsIndexRoute
   AlbumsDottripsDotidRoute: typeof AlbumsDottripsDotidRoute
   MapsDotkindDotslugRoute: typeof MapsDotkindDotslugRoute
   BooksIdIndexRoute: typeof BooksIdIndexRoute
@@ -378,13 +378,6 @@ declare module '@tanstack/react-router' {
       path: '/table'
       fullPath: '/table'
       preLoaderRoute: typeof TableRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tags': {
-      id: '/tags'
-      path: '/tags'
-      fullPath: '/tags'
-      preLoaderRoute: typeof TagsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/timeline': {
@@ -471,6 +464,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StatsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tags/': {
+      id: '/tags/'
+      path: '/tags'
+      fullPath: '/tags/'
+      preLoaderRoute: typeof TagsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/albums/trips/$id': {
       id: '/albums/trips/$id'
       path: '/albums/trips/$id'
@@ -503,7 +503,6 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsRoute: SettingsRoute,
   SpotlightRoute: SpotlightRoute,
   TableRoute: TableRoute,
-  TagsRoute: TagsRoute,
   TimelineRoute: TimelineRoute,
   AlbumsDotidRoute: AlbumsDotidRoute,
   MapsDotallRoute: MapsDotallRoute,
@@ -516,6 +515,7 @@ const rootRouteChildren: RootRouteChildren = {
   LuckyIndexRoute: LuckyIndexRoute,
   RawVsEditedIndexRoute: RawVsEditedIndexRoute,
   StatsIndexRoute: StatsIndexRoute,
+  TagsIndexRoute: TagsIndexRoute,
   AlbumsDottripsDotidRoute: AlbumsDottripsDotidRoute,
   MapsDotkindDotslugRoute: MapsDotkindDotslugRoute,
   BooksIdIndexRoute: BooksIdIndexRoute,

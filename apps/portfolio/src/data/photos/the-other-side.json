@@ -48,7 +48,6 @@
   "customLens": null,
   "albums": ["grid-spotlight", "office-album"],
   "tags": ["subway", "platform", "commuters", "columns", "silhouettes", "railway", "pedestrians"],
-  "genres": [],
   "places": [
     {
       "relation": "in",

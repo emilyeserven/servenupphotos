@@ -10,7 +10,7 @@ import (
 // TripLinesMapFile is the trip lines baked for the portfolio's map: every
 // segment of every day as a GeoJSON line with its photos' spots filled in, so
 // the portfolio draws it as it is. Commit makes it in the trip lines folder,
-// next to TRIPLINES.json.
+// next to TRIPSLINES.json.
 const TripLinesMapFile = "TRIPLINES.geo.json"
 
 // tripLinesMap is TripLinesMapFile: a GeoJSON FeatureCollection of the

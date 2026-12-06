@@ -29,6 +29,12 @@ type Kind struct {
 	Folder string
 	// AllFile is the combined list of the kind's files, rebuilt by CI.
 	AllFile string
+	// ListsPhotos is true for a kind whose files list their photos by ID in
+	// "photos", as genres do, instead of each photo file listing them in its
+	// key named Folder (see members.go). The pipeline's answers still give
+	// each photo its IDs under that key, so pages read and save them as they
+	// did.
+	ListsPhotos bool
 }
 
 // The kinds, which share one namespace of IDs and names so a photo's albums,
@@ -37,7 +43,7 @@ var (
 	Albums = Kind{Name: "album", Folder: "albums", AllFile: "ALLALBUMS.json"}
 	Tags   = Kind{Name: "tag", Folder: "tags", AllFile: "ALLTAGS.json"}
 	// Genres are the photographic genres, such as street or landscape.
-	Genres = Kind{Name: "genre", Folder: "genres", AllFile: "ALLGENRES.json"}
+	Genres = Kind{Name: "genre", Folder: "genres", AllFile: "ALLGENRES.json", ListsPhotos: true}
 	kinds  = []Kind{Albums, Tags, Genres}
 )
 
@@ -114,6 +120,9 @@ type groupJSON struct {
 	Hidden bool `json:"hidden,omitempty"`
 	// Favorite is true for a tag pinned to the top of the tag lists.
 	Favorite bool `json:"favorite,omitempty"`
+	// Photos is the IDs of a genre's photos, in order, for a kind whose files
+	// list their photos (see Kind.ListsPhotos).
+	Photos []int `json:"photos,omitempty"`
 }
 
 // albumJSON is the content of an album file, as written: it always lists its
@@ -149,6 +158,8 @@ type albumJSON struct {
 	Hidden bool `json:"hidden,omitempty"`
 	// Favorite is only for tags; albums never set it.
 	Favorite bool `json:"favorite,omitempty"`
+	// Photos is only for genres; albums never set it.
+	Photos []int `json:"photos,omitempty"`
 }
 
 // fileContent is g as kind's files are written.
@@ -195,8 +206,11 @@ type Group struct {
 	Hidden bool `json:"hidden,omitempty"`
 	// Favorite is true for a favorite tag, which the pipeline's and the
 	// portfolio's tag lists show first.
-	Favorite bool   `json:"favorite,omitempty"`
-	Path     string `json:"path"`
+	Favorite bool `json:"favorite,omitempty"`
+	// Photos is the IDs of a genre's photos, in order; empty for a kind
+	// whose photos list it (see Kind.ListsPhotos).
+	Photos []int  `json:"photos,omitempty"`
+	Path   string `json:"path"`
 	// FileURL is the file's page on GitHub; empty while its latest change is
 	// only pending.
 	FileURL string `json:"fileUrl"`
@@ -489,6 +503,6 @@ func (w *workspace) readGroup(p string) Group {
 	g.SpotlightZones, g.SpotlightUpdated, g.PhotoOrder = content.SpotlightZones, content.SpotlightUpdated, content.PhotoOrder
 	g.SpotlightOrientation = content.SpotlightOrientation
 	g.Covers, g.Layout, g.Hidden = content.Covers, content.Layout, content.Hidden
-	g.Favorite = content.Favorite
+	g.Favorite, g.Photos = content.Favorite, content.Photos
 	return g
 }

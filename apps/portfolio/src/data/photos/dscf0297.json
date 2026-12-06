@@ -50,7 +50,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["hangul", "storefronts", "signage", "string-lights", "pedestrians", "elderly"],
-  "genres": ["street"],
   "places": [
     {
       "relation": "in",

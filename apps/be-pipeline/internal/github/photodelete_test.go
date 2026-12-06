@@ -24,7 +24,7 @@ func deletePhotoRepo(t *testing.T) (*fakeGitHub, *Client) {
 		dataRoot + "/bio/bio.json":         "{\n  \"id\": \"bio\",\n  \"text\": \"\",\n  \"photos\": [{ \"photo\": \"" + photosDir + "a.json\" }, { \"photo\": \"" + photosDir + "b.json\" }]\n}\n",
 		dataRoot + "/raw-vs-edited/1.json": "{\n  \"id\": 1,\n  \"images\": { \"key\": \"photos/x-a-original.jpg\" }\n}\n",
 		dataRoot + "/likes/sam.json":       "{\n  \"id\": \"sam\",\n  \"name\": \"Sam\",\n  \"photos\": [1, 2],\n  \"importedAt\": \"\"\n}\n",
-		dataRoot + "/triplines/2025-01-19.json": "{\n  \"id\": \"2025-01-19\",\n  \"day\": \"2025-01-19\",\n  \"auto\": false,\n" +
+		dataRoot + "/trips-lines/2025-01-19.json": "{\n  \"id\": \"2025-01-19\",\n  \"day\": \"2025-01-19\",\n  \"auto\": false,\n" +
 			"  \"segments\": [{ \"mode\": \"walk\", \"photos\": [2, 1, 3], \"via\": [{ \"after\": 1, \"latitude\": 1, \"longitude\": 2 }] }," +
 			" { \"mode\": \"walk\", \"photos\": [1] }],\n" +
 			"  \"visits\": [{ \"name\": \"Lunch\", \"kind\": \"food\", \"latitude\": 1, \"longitude\": 2, \"after\": 1, \"photos\": [1] }],\n" +
@@ -58,10 +58,10 @@ func TestDeletePhoto(t *testing.T) {
 		t.Error("b.json changed, want it left as it was")
 	}
 	want := map[string][]string{
-		dataRoot + "/albums/korea.json":         {`"photoOrder": [2]`, `"covers": []`, `"layout": []`},
-		dataRoot + "/bio/bio.json":              {photosDir + "b.json"},
-		dataRoot + "/likes/sam.json":            {`"photos": [2]`},
-		dataRoot + "/triplines/2025-01-19.json": {`"photos": [2, 3]`, `"after": 2`, `"order": [2, 3]`},
+		dataRoot + "/albums/korea.json":           {`"photoOrder": [2]`, `"covers": []`, `"layout": []`},
+		dataRoot + "/bio/bio.json":                {photosDir + "b.json"},
+		dataRoot + "/likes/sam.json":              {`"photos": [2]`},
+		dataRoot + "/trips-lines/2025-01-19.json": {`"photos": [2, 3]`, `"after": 2`, `"order": [2, 3]`},
 	}
 	for path, parts := range want {
 		got, _ := stagedContent(t, c, path)
@@ -71,7 +71,7 @@ func TestDeletePhoto(t *testing.T) {
 			}
 		}
 	}
-	line, _ := stagedContent(t, c, dataRoot+"/triplines/2025-01-19.json")
+	line, _ := stagedContent(t, c, dataRoot+"/trips-lines/2025-01-19.json")
 	for _, gone := range []string{"Park", `"photos": [1]`, `"photos": []`} {
 		if strings.Contains(line.Content, gone) {
 			t.Errorf("trip line = %q, want no %s", line.Content, gone)

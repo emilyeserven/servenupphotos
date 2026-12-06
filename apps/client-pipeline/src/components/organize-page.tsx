@@ -6,10 +6,8 @@ import { GroupListCard } from "#components/organize-page/group-list-card";
 import { NewGroupCard } from "#components/organize-page/new-group-card";
 import { Page } from "#components/page";
 import { QueryResult } from "#components/query-result";
-import { FavoriteTagsCard } from "#components/tag-favorites";
-import { TagNamesCard } from "#components/tag-names-card";
 import { Card, CardContent } from "#components/ui/card";
-import { type GroupKind, organizeQuery } from "#queries/organize";
+import { type GroupKind, type OrganizeResponse, organizeQuery } from "#queries/organize";
 import { photosInFlightQuery } from "#queries/photos";
 import { dataFolder, settingsQuery } from "#queries/settings";
 
@@ -31,13 +29,31 @@ const PAGES: Record<GroupKind, { title: string; description: string }> = {
   },
 };
 
+/** What a page's own cards are given, such as the Tags plugin's Tag names to fix. */
+export interface GroupCardProps {
+  /** The albums, tags and genres, once read. */
+  organize: OrganizeResponse | undefined;
+  /** Reads them again after a save, and rebuilds ALLPHOTOS.json. */
+  onSaved: () => void;
+}
+
+/** Cards a page adds around the form and the list, such as the Tags plugin's. */
+export interface GroupExtraCards {
+  /** Drawn above the form, such as Favorite tags. */
+  top?: (props: GroupCardProps) => ReactNode;
+  /** Drawn between the form and the list, such as Tag names to fix. */
+  afterNew?: (props: GroupCardProps) => ReactNode;
+}
+
 /** The Albums, Tags or Photographic Genres page: a form to add one, then every one. */
-export function GroupPage({ kind }: { kind: GroupKind }) {
+export function GroupPage({ kind, extra }: { kind: GroupKind; extra?: GroupExtraCards }) {
   const page = PAGES[kind];
 
   return (
     <Page title={page.title} description={page.description}>
-      <GitHubGate>{(folder) => <GroupCards kind={kind} folder={folder} />}</GitHubGate>
+      <GitHubGate>
+        {(folder) => <GroupCards kind={kind} folder={folder} extra={extra} />}
+      </GitHubGate>
     </Page>
   );
 }
@@ -68,7 +84,15 @@ export function GitHubGate({ children }: { children: (folder: string) => ReactNo
   );
 }
 
-function GroupCards({ kind, folder }: { kind: GroupKind; folder: string }) {
+function GroupCards({
+  kind,
+  folder,
+  extra,
+}: {
+  kind: GroupKind;
+  folder: string;
+  extra?: GroupExtraCards;
+}) {
   const queryClient = useQueryClient();
   const organize = useQuery(organizeQuery);
   const rebuild = useAllPhotosRebuild(Boolean(organize.data?.pullRequest), () => {
@@ -82,7 +106,7 @@ function GroupCards({ kind, folder }: { kind: GroupKind; folder: string }) {
 
   return (
     <>
-      {kind === "tags" && <FavoriteTagsCard organize={organize.data} />}
+      {extra?.top?.({ organize: organize.data, onSaved })}
       <NewGroupCard
         kind={kind}
         folder={folder}
@@ -90,7 +114,7 @@ function GroupCards({ kind, folder }: { kind: GroupKind; folder: string }) {
         rebuild={rebuild}
         onSaved={onSaved}
       />
-      {kind === "tags" && <TagNamesCard organize={organize.data} onSaved={onSaved} />}
+      {extra?.afterNew?.({ organize: organize.data, onSaved })}
       <GroupListCard kind={kind} organize={organize} label={PAGES[kind].title} />
     </>
   );

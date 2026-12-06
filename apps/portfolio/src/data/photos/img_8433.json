@@ -48,7 +48,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["bicycles", "sidewalk", "brick", "fences", "wood", "cars", "road"],
-  "genres": [],
   "places": [
     {
       "relation": "near",

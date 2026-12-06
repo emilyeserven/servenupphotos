@@ -55,8 +55,8 @@ function settingMeta<T>(kind: SettingKind) {
 
 /**
  * Saving a setting file, new or changed, and removing one, each as a change waiting for Commit.
- * `route` is the backend's path for them when it isn't the kind's, as for Trips, kept in the
- * timeline folder.
+ * `route` is the backend's path for them when it isn't the kind's, as for Trips, whose kind is
+ * `timeline`.
  */
 export function settingMutations<T extends { id: string }>(
   kind: SettingKind,

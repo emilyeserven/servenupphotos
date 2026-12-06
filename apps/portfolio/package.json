@@ -71,6 +71,7 @@
     "@servenup/shared": "workspace:*",
     "@servenup/smart-albums-portfolio": "workspace:*",
     "@servenup/stats-portfolio": "workspace:*",
+    "@servenup/tags-portfolio": "workspace:*",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-table": "catalog:",

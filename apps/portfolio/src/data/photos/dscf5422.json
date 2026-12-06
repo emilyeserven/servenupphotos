@@ -50,7 +50,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["chinatown", "fish", "patterns", "sidewalk"],
-  "genres": ["street"],
   "places": [
     {
       "relation": "in",

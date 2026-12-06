@@ -48,7 +48,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["bicycles", "signage", "fences", "sidewalk", "windows", "walls"],
-  "genres": ["street", "architecture"],
   "places": [
     {
       "relation": "outside",

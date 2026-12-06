@@ -56,7 +56,6 @@
     "cars",
     "traffic-lights"
   ],
-  "genres": ["street", "architecture"],
   "places": [
     {
       "relation": "across from",

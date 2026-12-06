@@ -48,7 +48,6 @@
   "customLens": null,
   "albums": [],
   "tags": ["chinatown", "gates", "street-lights", "trees", "night"],
-  "genres": ["architecture", "street"],
   "places": [
     {
       "relation": "in front of",

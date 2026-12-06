@@ -41,12 +41,6 @@ export const AlbumCrumbs: RouteCrumbs = ({ children }) => {
   return children(useGroupCrumbs("albums", id));
 };
 
-/** A tag's breadcrumb: its name. */
-export const TagCrumbs: RouteCrumbs = ({ children }) => {
-  const { id } = useParams({ from: "/tags/$id" });
-  return children(useGroupCrumbs("tags", id));
-};
-
 /** A genre's breadcrumb: its name. */
 export const GenreCrumbs: RouteCrumbs = ({ children }) => {
   const { id } = useParams({ from: "/genres/$id" });
@@ -57,7 +51,7 @@ export const GenreCrumbs: RouteCrumbs = ({ children }) => {
 const GROUP_PAGES = { albums: "/albums/$id", tags: "/tags/$id", genres: "/genres/$id" } as const;
 
 /** The open album's, tag's or genre's name, after the albums, tags or genres it sits in; its ID until they're read. */
-function useGroupCrumbs(kind: GroupKind, id: string): Crumb[] {
+export function useGroupCrumbs(kind: GroupKind, id: string): Crumb[] {
   const organize = useQuery(organizeQuery);
   const byId = new Map(groupsOf(organize.data, kind).map((g) => [g.id, g]));
   const group = byId.get(id);

@@ -47,6 +47,7 @@ func (c *Client) Published(ctx context.Context, gh settings.GitHub) (PublishedRe
 		Repo: w.t.repo.FullName, Folder: folder, Branch: w.t.base, PullRequest: w.inFlightPullRequest(),
 		Files: []PublishedFile{},
 	}
+	members := w.photoMembers()
 	for _, p := range w.basePaths(folder, AllPhotosFile) {
 		if skippedDataFiles[strings.ToLower(p[len(folder)+1:])] {
 			continue
@@ -57,7 +58,7 @@ func (c *Client) Published(ctx context.Context, gh settings.GitHub) (PublishedRe
 			file.Error = "The file isn't valid JSON."
 		}
 		if file.Error == "" {
-			file.Data = json.RawMessage(f.content)
+			file.Data = withMembers(f.content, members)
 		}
 		file.PhotoName, file.ImageURL, file.ImageKey = photoRef(p, file.Data)
 		result.Files = append(result.Files, PublishedFile{InFlightFile: file, InFlight: w.status(p)})

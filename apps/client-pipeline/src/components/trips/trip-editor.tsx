@@ -118,7 +118,7 @@ function LegacyNote({ legacy }: { legacy: boolean }) {
   return (
     <p className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm">
       This Trip was saved with the trip lines, before Trips and timeline labels became one thing, so
-      the Timeline doesn't show it yet. <strong>Save Trip</strong> moves it to TIMELINE.json.
+      the Timeline doesn't show it yet. <strong>Save Trip</strong> moves it to TRIPS.json.
     </p>
   );
 }

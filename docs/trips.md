@@ -41,7 +41,7 @@ The new file and the removal of the others are one save, a [change waiting for C
 
 ## The file
 
-Each Trip is one file, `timeline/<id>.json`, and **Commit** combines them into `timeline/TIMELINE.json` the way it combines the metadata groups into `METADATAGROUPS.json` (`be-pipeline/internal/github/trips.go`):
+Each Trip is one file, `trips/<id>.json`, and **Commit** combines them into `trips/TRIPS.json` the way it combines the metadata groups into `METADATAGROUPS.json` (`be-pipeline/internal/github/trips.go`):
 
 ```json
 {
@@ -75,7 +75,7 @@ Each Trip is one file, `timeline/<id>.json`, and **Commit** combines them into `
 
 ### Trips saved before the merge
 
-Before the merge, a Trip was saved in the trip lines folder as `triplines/trip-<slug>.json`. Such a file is still read, so its legs are still drawn, its days still go on its page and other Trips still can't take its days, and the Trips tab marks it **Save to show on the Timeline**, and its page says the same. **Save Trip** moves it: it saves `timeline/<id>.json` and removes the old file, both as changes waiting for Commit.
+Before the merge, a Trip was saved in the trip lines folder as `trips-lines/trip-<slug>.json`. Such a file is still read, so its legs are still drawn, its days still go on its page and other Trips still can't take its days, and the Trips tab marks it **Save to show on the Timeline**, and its page says the same. **Save Trip** moves it: it saves `trips/<id>.json` and removes the old file, both as changes waiting for Commit.
 
 ## The tab and each Trip's page
 
@@ -120,12 +120,12 @@ The look-up only finds a line that passes both ends, so a leg that changed train
 
 > **Frontend analogy:** the station search is an autocomplete endpoint scoped to a map viewport, like a places search with a `near` bias, and the route is the same "find the paths in the sprite sheet" look-up as a day's hops, clipped between the two stations.
 
-**Save Trip** (`PUT /api/trips/<id>` → `PUT /trips/{id}`) and **Remove Trip** (`DELETE /api/trips/<id>` → `DELETE /trips/{id}`) keep the file as a [change waiting for Commit](pending-changes.md), counted by the sync button as a Trip. The page reads the Trips from the [combined data store](combined-data-store.md)'s `TIMELINE.json` with those changes made over it, so a saved Trip shows at once. Photos in Flight lists the Trip files with the others.
+**Save Trip** (`PUT /api/trips/<id>` → `PUT /trips/{id}`) and **Remove Trip** (`DELETE /api/trips/<id>` → `DELETE /trips/{id}`) keep the file as a [change waiting for Commit](pending-changes.md), counted by the sync button as a Trip. The page reads the Trips from the [combined data store](combined-data-store.md)'s `TRIPS.json` with those changes made over it, so a saved Trip shows at once. Photos in Flight lists the Trip files with the others.
 
 ## The legs on the map
 
-Commit bakes each leg into `triplines/TRIPLINES.geo.json` as a line with its `trip`, the `day` it left and the day it `arrive`d, counted as `tripLegs` (`trips_map.go`). A flight is drawn as a gentle arc bowed toward the nearer pole, the way a great circle looks on a flat map, and crosses the date line rather than going around the world the other way. A leg whose day has no photo with an exact spot, and no spot of its own, isn't drawn.
+Commit bakes each leg into `trips-lines/TRIPLINES.geo.json` as a line with its `trip`, the `day` it left and the day it `arrive`d, counted as `tripLegs` (`trips_map.go`). A flight is drawn as a gentle arc bowed toward the nearer pole, the way a great circle looks on a flat map, and crosses the date line rather than going around the world the other way. A leg whose day has no photo with an exact spot, and no spot of its own, isn't drawn.
 
 ## Locally
 
-`pnpm photos:local` also makes `TIMELINE.local.json`, which the portfolio uses in place of the committed file.
+`pnpm photos:local` also makes `TRIPS.local.json`, which the portfolio uses in place of the committed file.

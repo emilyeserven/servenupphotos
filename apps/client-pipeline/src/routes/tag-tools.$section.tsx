@@ -1,12 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { TagToolPage } from "#components/tag-tool-page";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+/** An old tag tool address, such as `/tag-tools/bulk-tagging`, opens that tool in the Tags plugin. */
 export const Route = createFileRoute("/tag-tools/$section")({
-  component: TagToolRoute,
+  beforeLoad: ({ params }) => {
+    throw redirect({ to: "/tags/tools/$section", params, replace: true });
+  },
 });
-
-/** One tag tool, such as Bulk tagging, listed under Tools in the Tags submenu. */
-function TagToolRoute() {
-  const { section } = Route.useParams();
-  return <TagToolPage slug={section} />;
-}

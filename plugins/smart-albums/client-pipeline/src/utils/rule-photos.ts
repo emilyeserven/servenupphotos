@@ -10,7 +10,7 @@ import type { TimelineLabel } from "@servenup/shared/utils/timeline-labels";
 import { type SmartRules } from "@servenup/smart-albums-shared/src/utils/smart-album-files";
 import { matchesRules } from "@servenup/smart-albums-shared/src/utils/smart-albums";
 
-/** The Trips (TIMELINE.json) in the combined lists, for the Smart Albums' Trip rules. */
+/** The Trips (TRIPS.json) in the combined lists, for the Smart Albums' Trip rules. */
 export function labelsOf(files: Pick<CombinedFiles, "timeline">): TimelineLabel[] {
   return (files.timeline.data ?? []).filter(
     (item): item is TimelineLabel => typeof item === "object" && item !== null,

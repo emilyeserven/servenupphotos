@@ -42,13 +42,25 @@ export function readFolder(kind, combined) {
   );
 }
 
-export const basePhotos = readFolder("photos", "ALLPHOTOS");
+export const baseGenres = readFolder("genres", "ALLGENRES");
+
+/**
+ * The committed photo files, each with its genres from the genre files that list it, as the
+ * backend answers with them (docs/photographic-genres.md#on-a-photo).
+ */
+export const basePhotos = readFolder("photos", "ALLPHOTOS").map((file) => ({
+  ...file,
+  data: {
+    ...file.data,
+    genres: baseGenres
+      .filter(({ data }) => (data.photos ?? []).includes(file.data.id))
+      .map(({ data }) => data.id),
+  },
+}));
 
 export const baseAlbums = readFolder("albums", "ALLALBUMS");
 
 export const baseTags = readFolder("tags", "ALLTAGS");
-
-export const baseGenres = readFolder("genres", "ALLGENRES");
 
 export const basePlaces = readFolder("places", "PLACES");
 
@@ -243,7 +255,7 @@ export const added = {
   ],
   triplines: [
     {
-      path: `${FOLDER}/triplines/2026-10-01.json`,
+      path: `${FOLDER}/trips-lines/2026-10-01.json`,
       data: {
         id: "2026-10-01",
         day: "2026-10-01",
@@ -276,7 +288,7 @@ export const added = {
       },
     },
     {
-      path: `${FOLDER}/triplines/story-2026-10-01.json`,
+      path: `${FOLDER}/trips-lines/story-2026-10-01.json`,
       data: {
         id: "story-2026-10-01",
         date: "2026-10-01",
@@ -298,7 +310,7 @@ export const added = {
       },
     },
     {
-      path: `${FOLDER}/triplines/2026-10-26.json`,
+      path: `${FOLDER}/trips-lines/2026-10-26.json`,
       data: {
         id: "2026-10-26",
         day: "2026-10-26",
@@ -372,7 +384,7 @@ export const added = {
   ],
   timeline: [
     {
-      path: `${FOLDER}/timeline/japan-2026-09-22.json`,
+      path: `${FOLDER}/trips/japan-2026-09-22.json`,
       data: {
         id: "japan-2026-09-22",
         name: "Japan",
@@ -429,7 +441,7 @@ export const added = {
       },
     },
     {
-      path: `${FOLDER}/timeline/korea-2026-09-20.json`,
+      path: `${FOLDER}/trips/korea-2026-09-20.json`,
       data: { id: "korea-2026-09-20", name: "Korea", start: "2026-09-20", end: "2026-09-21" },
     },
   ],
@@ -468,9 +480,10 @@ function metaGroupFile(id, name, field, { parent = "", order = 0, values = [], r
   };
 }
 
-/** A photographic genre file the pull request adds. */
+/** A photographic genre file the pull request adds or changes, with the photos it lists already. */
 function genreFile(id, name, description) {
-  return { path: `${FOLDER}/genres/${id}.json`, data: { id, name, description } };
+  const photos = baseGenres.find(({ data }) => data.id === id)?.data.photos ?? [];
+  return { path: `${FOLDER}/genres/${id}.json`, data: { id, name, description, photos } };
 }
 
 function placeFile(

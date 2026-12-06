@@ -57,7 +57,6 @@
     "cars",
     "trees"
   ],
-  "genres": ["street", "architecture"],
   "places": [
     {
       "relation": "in",

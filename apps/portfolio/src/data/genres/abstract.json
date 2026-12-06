@@ -1,5 +1,11 @@
 {
   "id": "abstract",
   "name": "Abstract",
-  "description": "Photos built around pattern, texture, line or repetition rather than a recognizable scene."
+  "description": "Photos built around pattern, texture, line or repetition rather than a recognizable scene.",
+  "photos": [
+    33, 35, 43, 45, 100, 117, 215, 256, 260, 261, 262, 271, 279, 284, 288, 290, 292, 298, 303, 309,
+    310, 379, 380, 382, 385, 390, 391, 397, 415, 421, 447, 451, 455, 470, 477, 478, 504, 519, 521,
+    523, 555, 556, 558, 561, 562, 564, 565, 570, 585, 589, 602, 604, 605, 606, 621, 627, 758, 760,
+    802, 809, 810, 811, 813, 820, 821, 826, 827, 828, 866, 867, 868, 870, 939, 941
+  ]
 }

@@ -52,7 +52,7 @@ interface KindInfo {
   heading: string;
   /** One of the kind's files, as the sync button counts them: "3 albums". */
   pending: string;
-  /** Its folder in the data folder, when it isn't the kind's name, as a plugin's `photo-sets`, `gear-photos`, `books`, `camera-overrides` and `metadata-groups` aren't. */
+  /** Its folder in the data folder, when it isn't the kind's name, as `trips` and `trips-lines` and a plugin's `photo-sets`, `gear-photos`, `books`, `camera-overrides` and `metadata-groups` aren't. */
   folder?: string;
 }
 
@@ -84,9 +84,14 @@ export const KIND_INFO: Record<CombinedKind, KindInfo> = {
   },
   lenses: { file: "LENSES.json", heading: "Custom lenses", pending: "custom lens file" },
   captions: { file: "CAPTIONS.json", heading: "Caption templates", pending: "caption template" },
-  timeline: { file: "TIMELINE.json", heading: "Trips", pending: "Trip" },
+  timeline: { file: "TRIPS.json", heading: "Trips", pending: "Trip", folder: "trips" },
   likes: { file: "LIKES.json", heading: "User likes", pending: "user likes list" },
-  triplines: { file: "TRIPLINES.json", heading: "Trip lines", pending: "trip line" },
+  triplines: {
+    file: "TRIPSLINES.json",
+    heading: "Trip lines",
+    pending: "trip line",
+    folder: "trips-lines",
+  },
   graph: { file: "GRAPH.json", heading: "Graph presets", pending: "graph preset" },
   gearphotos: {
     file: "GEARPHOTOS.json",
