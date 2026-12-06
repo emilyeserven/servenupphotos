@@ -26,6 +26,8 @@ type Data struct {
 	// Saved is what the last SaveAll was given, by file ID, or nil when it
 	// wasn't called.
 	Saved map[string]any
+	// Taken is what TakenNames answers: lowercased names and IDs, with why.
+	Taken map[string]string
 }
 
 // List answers Files, whatever the folder.
@@ -54,4 +56,9 @@ func (d *Data) SaveAll(_ context.Context, folder string, entries map[string]any)
 // Photos answers PhotoFiles.
 func (d *Data) Photos(context.Context) ([]json.RawMessage, error) {
 	return d.PhotoFiles, nil
+}
+
+// TakenNames answers Taken.
+func (d *Data) TakenNames(context.Context) (map[string]string, error) {
+	return d.Taken, nil
 }
