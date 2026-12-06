@@ -5,13 +5,14 @@
 // route shape rules in scripts/route-shapes.mjs. Exits 1 and lists the routes without a fixture
 // and the routes that break a rule.
 //
-// The routes are read from the `mux.HandleFunc("METHOD /path", …)` lines in
-// apps/be-pipeline/internal/httpapi, the `r.HandleFunc("METHOD /path", …)` lines in each plugin's Go
-// part (plugins/*/be-pipeline) and the `app.get("/path", …)` lines in apps/bff-pipeline/src/routes
-// (docs/bff-routes.md); the fixtures from scripts/fixtures (merged by scripts/screenshot-fixtures.mjs).
+// The routes are read from the Go source of apps/be-pipeline/internal/httpapi and of each plugin's Go
+// part (plugins/*/be-pipeline), every way one is written there (scripts/go-routes.mjs), and from the
+// `app.get("/path", …)` lines in apps/bff-pipeline/src/routes (docs/bff-routes.md); the fixtures
+// from scripts/fixtures (merged by scripts/screenshot-fixtures.mjs).
 import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { goRoutes } from "../go-routes.mjs";
 import { routeShapeProblems } from "../route-shapes.mjs";
 import { defaultFixtures } from "../screenshot-fixtures.mjs";
 
@@ -36,8 +37,6 @@ const WITHOUT_FIXTURE = new Set([
   "GET /trips/transit/lines/{id}/stops",
   "GET /trips/transit/lines/{id}/track",
 ]);
-
-const ROUTE_LINE = /\b(?:mux|r)\.Handle(?:Func)?\("((?:GET|POST|PUT|DELETE|PATCH) [^"]+)"/g;
 
 /** The plugins' folder, whose Go parts register routes too. */
 const PLUGINS = path.join(root, "plugins");
@@ -66,11 +65,6 @@ function registersRoutes(name) {
   return name.endsWith(".go") && !name.endsWith("_test.go");
 }
 
-/** The `METHOD /path` routes one Go file registers. */
-function routesIn(source) {
-  return [...source.matchAll(ROUTE_LINE)].map(([, route]) => route);
-}
-
 /** The Go files in dir that could register routes. */
 async function routeFiles(dir) {
   if (!existsSync(dir)) return [];
@@ -87,8 +81,14 @@ async function pluginGoParts() {
 async function backendRoutes() {
   const dirs = [HTTPAPI, ...(await pluginGoParts())];
   const files = (await Promise.all(dirs.map(routeFiles))).flat();
-  const sources = await Promise.all(files.map((file) => readFile(file, "utf8")));
-  return [...new Set(sources.flatMap(routesIn))].toSorted();
+  const found = await Promise.all(
+    files.map(async (file) => {
+      // A plugin's file is plugins/<id>/be-pipeline/<name>.go, so its ID is two folders up.
+      const pluginId = path.basename(path.dirname(path.dirname(file)));
+      return goRoutes(await readFile(file, "utf8"), pluginId).map(({ route }) => route);
+    }),
+  );
+  return [...new Set(found.flat())].toSorted();
 }
 
 /** A regular expression matching the fixture keys that answer the route, with `/api` in front. */

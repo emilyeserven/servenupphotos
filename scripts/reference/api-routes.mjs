@@ -1,18 +1,12 @@
 // The API routes reference: every route the Go backend answers, the host's by area and each
 // plugin's, with the LLM features marked.
 import path from "node:path";
+import { goRoutes } from "../go-routes.mjs";
 import { goFiles, pluginIds, pluginLink, read } from "../reference-source.mjs";
 
-/** A route registration: `mux.HandleFunc("GET /x", …)` or a plugin's `r.HandleFunc` / `r.HandleLLM`. */
-const ROUTE =
-  /\b(?:mux|r)\.(Handle(?:Func|LLM)?)\("((?:GET|POST|PUT|DELETE|PATCH) [^"]+)",?\s*([^\n]*)/g;
-
 /** The routes in a Go source, each as its pattern with " (LLM)" after an LLM feature's. */
-function routesIn(text) {
-  return [...text.matchAll(ROUTE)].map(([, how, route, rest]) => {
-    const llm = how === "HandleLLM" || rest.includes("requireLLM(");
-    return `\`${route}\`${llm ? " (LLM)" : ""}`;
-  });
+function routesIn(text, pluginId) {
+  return goRoutes(text, pluginId).map(({ route, llm }) => `\`${route}\`${llm ? " (LLM)" : ""}`);
 }
 
 /** The host's routes, one line per `routes_<area>.go`. */
@@ -35,7 +29,7 @@ async function pluginLines() {
   const lines = [];
   for (const id of await pluginIds()) {
     const files = await goFiles(`plugins/${id}/be-pipeline`);
-    const routes = (await Promise.all(files.map(async (f) => routesIn(await read(f))))).flat();
+    const routes = (await Promise.all(files.map(async (f) => routesIn(await read(f), id)))).flat();
     if (routes.length) lines.push(`- ${pluginLink(id)}: ${routes.join(", ")}`);
   }
   return lines;
