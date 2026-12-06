@@ -8,7 +8,7 @@ At the top, **All photos** or **Draft photos** picks which photos both checks lo
 
 ## The plugin
 
-Quality Check is the **Quality Check** plugin (`plugins/quality-check`, [Plugin architecture](../../../docs/plugin-architecture.md)), on by default and switched in Settings → Plugins. Its `client-pipeline` part adds the subpage through its manifest's `updateDataSections`, so it's listed after the pipeline's own Update Data subpages, in its side navigation and in the sidebar's Update Data submenu. Switched off, the subpage leaves both lists and `/update-data/quality-check` says there's no such page. Its `be-pipeline` part only registers it for its switch: measuring Small versions stays the backend's own `POST /api/photos/bucket/sizes`, beside Explore Bucket's other reads of R2. What it builds on stays in the pipeline too: [face pixelation](../../../docs/face-pixelation.md), the [re-edit](../../../docs/replace-image.md#marking-a-photo-for-re-editing) mark and its list, [contact sheets](../../../docs/contact-sheets.md) and the photo list Autogroup shares.
+Quality Check is the **Quality Check** plugin (`plugins/quality-check`, [Plugin architecture](../../../docs/plugin-architecture.md)), on by default and switched in Settings → Plugins. Its `client-pipeline` part adds the subpage through its manifest's `updateDataSections`, so it's listed after the pipeline's own Update Data subpages, in its side navigation and in the sidebar's Update Data submenu. Switched off, the subpage leaves both lists and `/update-data/quality-check` says there's no such page. Its `be-pipeline` part only registers it for its switch: measuring Small versions stays the backend's own `POST /api/photos/bucket/sizes`, beside Explore Bucket's other reads of R2. What it builds on stays in the pipeline too: the [re-edit](../../../docs/replace-image.md#marking-a-photo-for-re-editing) mark and its list, [contact sheets](../../../docs/contact-sheets.md) and the photo list Autogroup shares.
 
 > **Frontend analogy:** the manifest's `updateDataSections` is like a route config array a lazy-loaded module pushes entries into: the Update Data page maps over the combined array, so it never imports the plugin's card itself.
 
@@ -49,7 +49,7 @@ The prompt asks for only the photos to flag:
 
 With the [Hermes](../../hermes/docs/README.md) plugin on, **Send to Hermes** sits above the answer box and sends the pixelation prompt the copy button would copy, in a "Quality check" session, putting the reply in the box to review.
 
-Each flagged photo links to **Pixelate faces**: the Photo page's Image section (`/exif?edit=<path>&section=image`), where the [face pixelation](../../../docs/face-pixelation.md) card hides faces and plates alike, since a box can go anywhere.
+Each flagged photo links to **Pixelate faces**: the Photo page's Image section (`/exif?edit=<path>&section=image`), where the [Face Pixelation](../../face-pixelation/docs/README.md) plugin's card hides faces and plates alike, since a box can go anywhere. With Face Pixelation off, the link still opens that section, which then has no card.
 
 ## Places
 

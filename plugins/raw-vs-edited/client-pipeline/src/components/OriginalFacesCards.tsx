@@ -11,7 +11,7 @@ import {
   scaledFaces,
 } from "#utils/unedited-original";
 import type { PhotoJson } from "@servenup/client-pipeline/src/components/edit-in-flight/photo-json";
-import { FaceEditor } from "@servenup/client-pipeline/src/components/face-pixelation/face-pixelation-card";
+import { Slot } from "@servenup/client-pipeline/src/components/slot";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import {
   Card,
@@ -133,7 +133,8 @@ function PixelateCard({
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <CheckedNote original={original} entry={entry} saved={saved} blocked={blocked} />
-        <FaceEditor
+        <Slot
+          id="raw-vs-edited.original-faces"
           key={`${String(entry.images.key)}:${JSON.stringify(entry.faces)}`}
           image={editedImage(entry)}
           saved={own ?? []}
@@ -147,9 +148,19 @@ function PixelateCard({
               areas={fromPhoto}
             />
           )}
+          fallback={<FaceEditorOff />}
         />
       </CardContent>
     </Card>
+  );
+}
+
+/** What the card shows in place of the face editor while the Face Pixelation plugin is off. */
+function FaceEditorOff() {
+  return (
+    <p className="text-muted-foreground text-sm">
+      Turn on Face Pixelation in Settings → Plugins to find and draw faces on the original.
+    </p>
   );
 }
 

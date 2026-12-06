@@ -1,10 +1,10 @@
 import type { LucideIcon } from "lucide-react";
-import { BookImage, CalendarClock, Grid3x3, Palette } from "lucide-react";
+import { BookImage, Grid3x3, Palette } from "lucide-react";
 import type { PluginView } from "#utils/plugin-manifest";
 import { portfolioPlugins } from "#utils/plugins.gen";
 
 export interface PortfolioView {
-  to: "/timeline" | "/albums" | "/grid" | "/color";
+  to: "/albums" | "/grid" | "/color";
   label: string;
   description: string;
   icon: LucideIcon;
@@ -15,24 +15,26 @@ export interface PortfolioView {
    * big icon tiles, and the homepage leaves it out.
    */
   minor?: boolean;
+  /** Where a main view's tile sits among the big tiles, lowest first, as a plugin's `order` does. */
+  order?: number;
 }
 
-// In the order the site menu and the homepage show them: Timeline, Color and Grid as the big tiles,
-// after the plugins' main views (the Maps plugin's Map).
+/**
+ * Where each main view's tile sits, lowest first, so the plugins' main views can sit between the
+ * portfolio's own: the Maps plugin's Map first, the Timeline plugin's Timeline at 20, Color at 30
+ * and the Grid at 40.
+ */
+const MAIN_VIEW_ORDER = { color: 30, grid: 40 };
+
+// Color and the Grid are big tiles, placed among the plugins' main views by their order.
 const portfolioViews: PortfolioView[] = [
-  {
-    to: "/timeline",
-    label: "Timeline",
-    description: "Photos arranged chronologically by when they were taken.",
-    icon: CalendarClock,
-    enabled: true,
-  },
   {
     to: "/color",
     label: "Color",
     description: "Photos browsed by color and vividness.",
     icon: Palette,
     enabled: true,
+    order: MAIN_VIEW_ORDER.color,
   },
   {
     to: "/grid",
@@ -40,6 +42,7 @@ const portfolioViews: PortfolioView[] = [
     description: "Every photo as a gallery grid, or as a sortable table of their details.",
     icon: Grid3x3,
     enabled: true,
+    order: MAIN_VIEW_ORDER.grid,
   },
   {
     to: "/albums",
@@ -69,13 +72,13 @@ const pluginViews: MenuView[] = portfolioPlugins.flatMap((p) =>
 );
 
 /**
- * The main views, shown as big icon tiles in the site menu and on the homepage: the plugins' own
- * first, such as the Map, then the portfolio's.
+ * The main views, shown as big icon tiles in the site menu and on the homepage, the plugins' and
+ * the portfolio's own together by their order: Map, Timeline, Color, Grid.
  */
 export const mainViews: MenuView[] = [
   ...pluginViews.filter((view) => !view.minor),
   ...portfolioViews.filter((view) => !view.minor),
-];
+].toSorted((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
 /** The lesser views, listed in small text under the site menu's tiles, with the plugins' pages after them. */
 export const minorViews: MenuView[] = [

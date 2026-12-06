@@ -2,6 +2,7 @@ import { useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { JumpToCover } from "#components/jump-to-cover";
 import { rememberSpotlightPhoto, spotlightStart } from "#utils/last-spotlight-photo";
+import { isPageOn } from "#utils/plugin-pages";
 import {
   focusIn,
   GRID_HEADER_ZONE,
@@ -37,10 +38,11 @@ const JUMP_ZONES: ReadonlySet<string> = new Set([GRID_HEADER_ZONE, TIMELINE_HEAD
 
 /**
  * The header spotlight of the page showing, such as the Grid Header on the Grid; nothing on a page
- * without one. It sits before the page, so the page's title and filters come after it.
+ * without one or whose plugin is off, such as the Timeline's. It sits before the page, so the page's title and filters come after it.
  */
 export function PageHeaderSpotlight() {
-  const zone = ZONE_BY_PATH[useLocation({ select: (location) => location.pathname })];
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const zone = isPageOn(pathname) ? ZONE_BY_PATH[pathname] : undefined;
   return zone ? <HeaderSpotlight key={zone} zone={zone} /> : null;
 }
 

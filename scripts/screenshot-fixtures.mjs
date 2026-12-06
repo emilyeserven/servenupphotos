@@ -19,6 +19,7 @@ import { captionsFixtures } from "./fixtures/captions.mjs";
 import { changelogFixtures } from "./fixtures/changelog.mjs";
 import { compareFixtures } from "./fixtures/compare.mjs";
 import { dataFixtures } from "./fixtures/data.mjs";
+import { facePixelationFixtures } from "./fixtures/face-pixelation.mjs";
 import { gearPhotosFixtures } from "./fixtures/gear-photos.mjs";
 import { graphFixtures } from "./fixtures/graph.mjs";
 import { hermesFixtures } from "./fixtures/hermes.mjs";
@@ -67,6 +68,7 @@ export function defaultFixtures() {
     changelogFixtures(),
     compareFixtures(),
     dataFixtures(),
+    facePixelationFixtures(),
     gearPhotosFixtures(),
     graphFixtures(),
     hermesFixtures(),

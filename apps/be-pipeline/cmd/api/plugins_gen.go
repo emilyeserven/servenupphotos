@@ -10,6 +10,7 @@ import (
 	_ "github.com/emilyeserven/servenupphotos/plugins/camera-overrides/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/changelog/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/compare/be-pipeline"
+	_ "github.com/emilyeserven/servenupphotos/plugins/face-pixelation/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/gear-photos/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/genres/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/graph/be-pipeline"
@@ -17,6 +18,7 @@ import (
 	_ "github.com/emilyeserven/servenupphotos/plugins/instagram/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/lightroom-albums/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/likes/be-pipeline"
+	_ "github.com/emilyeserven/servenupphotos/plugins/localizations/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/lucky/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/maps/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/metadata-groups/be-pipeline"
@@ -30,5 +32,6 @@ import (
 	_ "github.com/emilyeserven/servenupphotos/plugins/smart-albums/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/stats/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/tags/be-pipeline"
+	_ "github.com/emilyeserven/servenupphotos/plugins/timeline/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/trips/be-pipeline"
 )
