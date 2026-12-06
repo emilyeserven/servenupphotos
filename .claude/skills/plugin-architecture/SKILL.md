@@ -26,11 +26,13 @@ Hosts keep their names (`portfolio`, `client-pipeline`, `bff-pipeline`, `be-pipe
     /bff-pipeline       package.json, src/{utils,constants,components,routes}
     /be-pipeline        go.mod, plugin.go, <package>/   (Go: no src/)
     /docs               README.md (its main doc), <part>.md   (always)
+    /.claude/skills     <skill-name>/SKILL.md   (only skills about this plugin)
 go.work                 every Go module: apps/be-pipeline and each plugins/*/be-pipeline
 ```
 
 - A TypeScript part's code goes in one of the `src/` folders listed for it, and nowhere else. `routes` holds TanStack Router file routes (client, portfolio) or Fastify routes (BFF); `queries` holds the API types plus `queryOptions` / `mutationOptions`; `utils` holds plain functions; `constants` holds fixed values; `components` holds React components; `hooks` holds React hooks (`use-*.ts`); `stores` holds Zustand stores. Any client-side package may have `hooks` and `stores`. There is no `lib` folder: a pure function goes in `utils`.
 - A plugin has only the parts it needs. A plugin with no portfolio side has no `portfolio/` folder. Every plugin has `docs/`, its own docs, with `README.md` as its main doc (`pnpm check plugin-layout` fails without it); host docs link there and never list plugins ([A plugin's docs](../../../docs/plugin-architecture.md#a-plugins-docs)).
+- A Claude Code skill about one plugin goes in `plugins/<plugin-name>/.claude/skills/<skill-name>/SKILL.md`, not the root `.claude/skills/`, which keeps the skills about plugins in general and the hosts. Claude Code loads it once a file in the plugin is read ([A plugin's skills](../../../docs/plugin-architecture.md#a-plugins-skills)).
 - A plugin folder is named in kebab-case for what it does (`printing`, `lightroom-albums`), and its parts are named exactly `shared`, `portfolio`, `client-pipeline`, `bff-pipeline` and `be-pipeline`. The folder name is the plugin's ID everywhere: its Go `ID`, its manifest's `id`, the start of its pages' paths and of its Go routes.
 - A React component's file is named for the component in PascalCase (`PrintCheckCard.tsx`); routes, hooks, utils, stores and constants stay kebab-case (`.claude/rules/naming-component-files.md`, `pnpm check component-names`).
 - `plugins/<plugin-name>/shared` is that plugin's own shared code, used by its other parts. Code that more than one plugin or host uses goes in the root `shared/`.

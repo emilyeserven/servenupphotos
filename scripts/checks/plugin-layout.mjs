@@ -3,7 +3,9 @@
 // a TypeScript part has a package.json named @servenup/<plugin>-<part> and only the allowed src/
 // folders, a Go part has a go.mod listed in go.work and no src/, and shared/ has only its allowed
 // folders. Each plugin also has a docs/ folder whose README.md is its main doc, so a plugin documents
-// itself where it lives rather than in a shared list. Import rules are fallow's job (.fallowrc.json). Exits 1 and lists each problem.
+// itself where it lives rather than in a shared list. A plugin's own Claude Code skills sit in its
+// .claude/skills/<name>/SKILL.md, named for their folder and not for a root skill, and its .claude/
+// holds nothing else (docs/plugin-architecture.md#a-plugins-skills). Import rules are fallow's job (.fallowrc.json). Exits 1 and lists each problem.
 import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
@@ -36,6 +38,12 @@ const GO_PART = "be-pipeline";
 
 /** A plugin's own docs folder, beside its parts (docs/plugin-architecture.md#a-plugins-docs). */
 const DOCS = "docs";
+
+/** A plugin's own Claude Code folder, which may hold only its skills. */
+const CLAUDE = ".claude";
+
+/** The skills at the repository root, which a plugin's skill may not share a name with. */
+const ROOT_SKILLS = ".claude/skills";
 
 /** A plugin folder's name: kebab-case words. */
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -79,8 +87,41 @@ function goPartProblems(plugin, used) {
   return found;
 }
 
+/** The `name:` a SKILL.md's front matter gives, or undefined when it has none. */
+async function skillName(file) {
+  const text = await readFile(file, "utf8");
+  return text.match(/^---\n[\s\S]*?^name:\s*(\S+)\s*$/m)?.[1];
+}
+
+/** Problems with one skill in a plugin's .claude/skills/, given the root skills' names. */
+async function skillProblems(plugin, skill, rootSkills) {
+  const rel = `plugins/${plugin}/${CLAUDE}/skills/${skill}`;
+  const file = path.join(root, rel, "SKILL.md");
+  if (!existsSync(file)) return [`${rel} has no SKILL.md`];
+  const found = [];
+  const name = await skillName(file);
+  if (name !== skill) found.push(`${rel}/SKILL.md is named "${name}", not "${skill}"`);
+  if (rootSkills.includes(skill))
+    found.push(`${rel} has the same name as ${ROOT_SKILLS}/${skill}; give it its own`);
+  return found;
+}
+
+/** Problems with a plugin's .claude/ folder: only skills/ may be in it. */
+async function claudeProblems(plugin, rootSkills) {
+  const rel = `plugins/${plugin}/${CLAUDE}`;
+  const dir = path.join(root, rel);
+  if (!existsSync(dir)) return [];
+  const entries = await readdir(dir);
+  const extra = entries
+    .filter((name) => name !== "skills")
+    .map((name) => `${rel}/${name}: a plugin's ${CLAUDE}/ holds only skills/`);
+  const skills = await folders(path.join(dir, "skills"));
+  const found = await Promise.all(skills.map((s) => skillProblems(plugin, s, rootSkills)));
+  return [...extra, ...found.flat()];
+}
+
 /** Problems with one plugin folder. */
-async function pluginProblems(plugin, used) {
+async function pluginProblems(plugin, used, rootSkills) {
   if (!KEBAB.test(plugin)) return [`plugins/${plugin} isn't a kebab-case name`];
   const entries = await folders(path.join(root, "plugins", plugin));
   const parts = entries.filter((name) => name !== DOCS);
@@ -98,7 +139,7 @@ async function pluginProblems(plugin, used) {
       ];
     }),
   );
-  return [...docs, ...found.flat()];
+  return [...docs, ...found.flat(), ...(await claudeProblems(plugin, rootSkills))];
 }
 
 /** The module paths go.work uses, such as ./apps/be-pipeline. */
@@ -112,6 +153,7 @@ async function goWorkModules() {
 
 const used = await goWorkModules();
 const plugins = await folders(path.join(root, "plugins"));
+const rootSkills = await folders(path.join(root, ROOT_SKILLS));
 const sharedExtra = (await folders(path.join(root, "shared"))).filter((n) => !CLIENT.includes(n));
 const hostProblems = await Promise.all(
   Object.entries(HOSTS).map(([host, allowed]) => srcProblems(`apps/${host}`, allowed)),
@@ -121,7 +163,7 @@ const found = [
   ...sharedExtra.map(
     (name) => `shared/${name} isn't an allowed folder (allowed: ${CLIENT.join(", ")})`,
   ),
-  ...(await Promise.all(plugins.map((p) => pluginProblems(p, used)))).flat(),
+  ...(await Promise.all(plugins.map((p) => pluginProblems(p, used, rootSkills)))).flat(),
 ];
 
 if (found.length > 0) {

@@ -1,5 +1,5 @@
 // Checks that the links between the docs still land: every relative link in README.md, CLAUDE.md,
-// docs/, each plugin's docs/, .claude/rules/ and .claude/skills/ points at a file that exists, and a link with a `#heading` part points
+// docs/, .claude/rules/, .claude/skills/ and each plugin's docs/ and .claude/skills/ points at a file that exists, and a link with a `#heading` part points
 // at a heading that file has. Web links are left alone. Exits 1 and lists each broken link.
 import { existsSync, statSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
@@ -83,12 +83,16 @@ async function problems(file) {
   return (await Promise.all(links.map((link) => problem(file, link)))).flat();
 }
 
-/** Each plugin's docs/ folder, as paths from the repo root. */
+/** The folders inside each plugin whose markdown is checked: its docs/ and its own skills. */
+const PLUGIN_FOLDERS = ["docs", ".claude/skills"];
+
+/** Each plugin's docs/ and .claude/skills/ folders that exist, as paths from the repo root. */
 async function pluginDocs() {
   const plugins = await readdir(path.join(root, "plugins"), { withFileTypes: true });
   return plugins
-    .filter((e) => e.isDirectory() && existsSync(path.join(root, "plugins", e.name, "docs")))
-    .map((e) => `plugins/${e.name}/docs`);
+    .filter((e) => e.isDirectory())
+    .flatMap((e) => PLUGIN_FOLDERS.map((folder) => `plugins/${e.name}/${folder}`))
+    .filter((folder) => existsSync(path.join(root, folder)));
 }
 
 const folders = [...FOLDERS, ...(await pluginDocs())];

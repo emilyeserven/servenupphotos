@@ -16,6 +16,16 @@ There's no list of plugins to keep up: `ls plugins/` names them, and each `READM
 
 > **Frontend analogy:** it's colocation, as a component keeps its stories and tests beside it instead of in one central folder: delete or add the plugin folder and its docs go or come with it.
 
+## A plugin's skills
+
+A Claude Code skill about one plugin, such as `add-photo-book-setting` for Photo Books, lives in that plugin's folder at `plugins/<id>/.claude/skills/<skill-name>/SKILL.md`, so it's copied or deleted along with the plugin. Skills about plugins in general (`add-plugin`, `plugin-architecture`) and about the hosts stay in the root `.claude/skills/`.
+
+Claude Code finds these on its own, with no script or link: it loads a nested `.claude/skills/` folder the first time Claude reads or edits a file below it, and until then the skill isn't listed ([Claude Code skills docs](https://code.claude.com/docs/en/skills)). Working on a plugin always reads one of its files first, so its skills are there when they're needed; to load one sooner, run `/add-dir plugins/<id>`. With Claude Code's sandbox on, nested skills don't load this way; start Claude Code in `plugins/<id>` or `/cd` there instead. A nested skill shows with its folder in front, as `plugins/books:add-photo-book-setting`. A root doc or rule that points at one names the plugin, so it reads right once the plugin is gone.
+
+`pnpm check plugin-layout` fails when a plugin's `.claude/` holds anything but `skills/` (its conventions go in a root `.claude/rules/` file with a `paths:` list), when a skill's `name:` isn't its folder's name, or when it has a root skill's name. `pnpm check doc-links` checks the links in each plugin's skills as it does its docs.
+
+> **Frontend analogy:** it's like colocating a component's Storybook stories or tests beside it instead of in a top-level `stories/` folder: the tool finds them by walking the tree, and deleting the folder takes them with it.
+
 ## How plugins load
 
 - **be-pipeline (Go):** every Go plugin is compiled into the binary. The Docker image builds from the repository root (`docker build -f apps/be-pipeline/Dockerfile .`), so it sees `go.work` and every `plugins/*/be-pipeline`; CI's **Docker (backend image)** job builds the whole image, and the Go job lints and tests each plugin's module after the host's. Its `init()` calls `plugin.Register(...)`, a generated `cmd/api/plugins_gen.go` blank-imports each plugin so that `init()` runs, and the router mounts every registered plugin's routes. This is how Go's own `database/sql` drivers register ([pkg.go.dev](https://pkg.go.dev/database/sql#Register)). Go's runtime `plugin` package is not used: it doesn't run on Windows and needs the exact same build for host and plugin ([pkg.go.dev](https://pkg.go.dev/plugin)).
