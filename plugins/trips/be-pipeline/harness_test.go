@@ -80,6 +80,11 @@ func (d *fakeData) Photos(context.Context) ([]json.RawMessage, error) {
 	return valuesOf(d.folderFiles("photos")), nil
 }
 
+// TakenNames is no names: Trips makes no groups that share the albums' names.
+func (d *fakeData) TakenNames(context.Context) (map[string]string, error) {
+	return map[string]string{}, nil
+}
+
 func (d *fakeData) Save(_ context.Context, folder, id string, entry any) (any, error) {
 	b, err := json.Marshal(entry)
 	if err != nil {

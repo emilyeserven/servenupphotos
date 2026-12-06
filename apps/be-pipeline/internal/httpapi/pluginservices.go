@@ -82,6 +82,17 @@ func (p pluginData) Photos(ctx context.Context) ([]json.RawMessage, error) {
 	return photos, pluginFailure(err)
 }
 
+// TakenNames is every album's and tag's ID and name and every name the
+// switched-on plugins keep taken, with why (github.TakenNames).
+func (p pluginData) TakenNames(ctx context.Context) (map[string]string, error) {
+	cfg, err := p.store.GitHub()
+	if err != nil {
+		return nil, pluginFailure(settingsFailed(err))
+	}
+	names, err := p.gh.TakenNames(ctx, cfg)
+	return names, pluginFailure(err)
+}
+
 // kind is the plugin's data kind kept in folder and the GitHub settings to
 // change it with, or the failure to answer with: failed when folder isn't
 // one of the plugin's own kinds.

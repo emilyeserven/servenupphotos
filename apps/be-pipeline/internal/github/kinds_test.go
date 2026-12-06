@@ -108,6 +108,11 @@ func init() {
 	plugin.Register(plugin.Plugin{ID: "gear-photos", DataKinds: []plugin.DataKind{{
 		Key: "gearphotos", Name: "gear picture", Folder: "gear-photos", AllFile: "GEARPHOTOS.json",
 	}}})
+	// A stand-in for the Genres plugin's kind, whose files list their
+	// photos, so the genre tests here run as they did before it moved.
+	plugin.Register(plugin.Plugin{ID: "genres", DataKinds: []plugin.DataKind{{
+		Key: "genres", Name: "genre", Folder: "genres", AllFile: "ALLGENRES.json", ListsPhotos: true,
+	}}})
 	plugin.Register(plugin.Plugin{ID: "likes", DataKinds: []plugin.DataKind{{
 		Key: "likes", Name: "viewer", Folder: "likes", AllFile: "LIKES.json",
 		WithoutPhoto: func(entry json.RawMessage, photo plugin.DeletedPhoto) (any, bool) {
