@@ -22,7 +22,8 @@ Trips, with [Trip Lines](trip-lines.md) and [Trip pages](trip-pages.md), is a [p
 - `plugins/trips/client-pipeline/`: the Trip Lines page at `/trips`, each day's pages at `/trips/<day>/<page>` and each Trip's page at `/trips/trip/<id>` (`src/routes/trips/`), the sidebar link (`TripsNavItem`, in `sidebar.organize`), the Timezone Shift card's notes (`TripLineShiftNotes`, in `timezone-shift.notes`), and in its manifest the Needs attention row (`attentionRows`). The pipeline's file paths in these docs are from its `src/`.
 - The old pages under `/trip-lines` open the same page under `/trips` (`routes/trip-lines.index.tsx` and `routes/trip-lines.$.tsx` in the pipeline).
 - The look-ups on OpenStreetMap's Overpass servers, Transitland and Photon stay in the BFF at `/api/transit/…` ([BFF routes](bff-routes.md)), which relays a look-up on a rail or bus map to `/trips/transit/…`.
-- The portfolio's parts (the Timeline's Trip names and route sketches, the map's trip lines and the Trip pages) and the Smart Albums' Trip rule still read the Trips' files from the host for now.
+- `plugins/trips/portfolio/`: each [Trip page](trip-pages.md) at `/albums/trips/<id>`, a path it claims in its `package.json` so the URLs stay as they were (`src/routes/albums/trips/$id.tsx`), and the Albums page's **Trips** section (`TripStrips`, its manifest's `albums`). Off, a Trip page is **Not Found** and the Albums page has no Trips section.
+- The Timeline's Trip names and route sketches, the map's trip lines and the Smart Albums' Trip rule still read the Trips' files from the host for now.
 
 The Trips' files moved from `timeline/` and `triplines/` to `trips/` and `trips-lines/` to be named for the plugin. Trips saved in the trip lines folder before Trips and timeline labels merged (`trip-<slug>.json`) are no longer read; none were left in the photo data.
 

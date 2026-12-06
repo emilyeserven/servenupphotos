@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import type { ComponentType } from "react";
 import type { FileRoutesByTo } from "#routeTree.gen";
+import type { AlbumsExtension } from "#utils/albums-extension";
 import type { MapExtension } from "#utils/map-extension";
 import type { PhotoViewerExtension } from "#utils/photo-viewer-extension";
 import type { PropsOf } from "#utils/slot-props";
@@ -25,8 +26,8 @@ export interface PluginView {
 
 /**
  * What a plugin's portfolio part (`plugins/<id>/portfolio/src/index.ts`) adds to the portfolio:
- * its ID, the pages it lists in the site menu and what it adds to the portfolio's slots, the map, the photo viewer and the albums. Its pages themselves are file routes in its
- * `src/routes/<id>/`, merged into the portfolio's route tree by `vite.config.ts`
+ * its ID, the pages it lists in the site menu and what it adds to the portfolio's slots, the map, the photo viewer, the albums and the Albums page. Its pages themselves are file routes in its
+ * `src/routes/<id>/` (or under a path it claims in its package.json's `claimedPaths`), merged into the portfolio's route tree by `vite.config.ts`
  * (docs/plugin-architecture.md).
  */
 export interface PortfolioPluginManifest {
@@ -46,6 +47,8 @@ export interface PortfolioPluginManifest {
   albumPicker?: AlbumPicker;
   /** The metadata groups the Grid's filters and Numbers list, such as Metadata Groups' own. */
   metaGroups?: MetaGroup[];
+  /** Its section on the Albums page after the albums, such as Trips' Trip pages, with its photos. */
+  albums?: AlbumsExtension;
   /** The groups of photos it keeps together on the map, with their marker and key row. */
   map?: MapExtension;
   /** What a double tap on the photo and its keys do in the photo viewer, such as a like. */

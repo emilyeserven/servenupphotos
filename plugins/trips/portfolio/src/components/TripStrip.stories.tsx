@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { TripStrip } from "#components/trip-strip";
+import { TripStrip } from "#components/TripStrip";
 import { storyPhotos } from "@servenup/shared/utils/story-photos";
 
 const photos = storyPhotos.slice(0, 8);

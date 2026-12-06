@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { TripStory } from "#components/trip-story";
+import { TripStory } from "#components/TripStory";
 import { pageTexts, storyDays, type TripPage } from "#utils/trip-pages";
 import { storyPhotos } from "@servenup/shared/utils/story-photos";
 

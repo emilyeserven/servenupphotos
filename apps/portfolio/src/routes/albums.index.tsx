@@ -3,14 +3,11 @@ import { BookImage } from "lucide-react";
 import { AlbumStrip } from "#components/album-strip";
 import { PhotoLightbox } from "#components/photo-lightbox";
 import { SiteHomeLink } from "#components/site-home-link";
-import { TripStrip } from "#components/trip-strip";
 import { coverPhotos } from "#utils/album-layout";
+import { albumsExtensions } from "#utils/albums-plugins";
 import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "#utils/shown-photo";
-import { albumPhotos, newestWithImages } from "#utils/spotlight-zones";
-import type { ImagePhoto } from "#utils/spotlight-zones";
-import { shownPhotos, storyDays, type TripPage, tripPages } from "#utils/trip-pages";
+import { albumPhotos } from "#utils/spotlight-zones";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
-import { photos as allPhotos } from "@servenup/shared/utils/all-photos";
 import { albums, albumShown, albumTree } from "@servenup/shared/utils/groups";
 
 export const Route = createFileRoute("/albums/")({
@@ -28,17 +25,12 @@ const strips = albumTree()
     photos: albumPhotos(album.id),
   }))
   .filter((strip) => strip.photos.length > 0);
-// The Trip pages with photos, each with the photos it shows, in order.
-const withImages = newestWithImages(allPhotos);
-const trips = tripPages
-  .map((page) => ({ page, photos: shownPhotos(storyDays(page, withImages)) }))
-  .filter((trip) => trip.photos.length > 0);
-// Every photo shown in a strip once, for the lightbox to step through.
+// Every photo shown in a strip or a plugin's section once, for the lightbox to step through.
 const allInAlbums = [
   ...new Map(
     [
       ...strips.flatMap((s) => coverPhotos(s.album, s.photos)),
-      ...trips.flatMap((t) => t.photos.slice(0, 5)),
+      ...albumsExtensions.flatMap((e) => e.photos),
     ].map((p) => [p.id, p]),
   ).values(),
 ];
@@ -61,41 +53,16 @@ function AlbumsView() {
           A few photos from each album. Open one to see them all, full size.
         </p>
       </header>
-      {strips.length === 0 && trips.length === 0 && (
+      {strips.length === 0 && albumsExtensions.every((e) => e.photos.length === 0) && (
         <EmptyNote>No albums have photos yet.</EmptyNote>
       )}
       {strips.map(({ album, parent, photos }) => (
         <AlbumStrip key={album.id} album={album} parent={parent} photos={photos} onOpen={show} />
       ))}
-      <TripStrips trips={trips} onOpen={show} />
+      {albumsExtensions.map(({ id, Section }) => (
+        <Section key={id} onOpen={show} />
+      ))}
       <PhotoLightbox photo={shown} photos={allInAlbums} onShow={show} onClose={close} />
     </div>
-  );
-}
-
-/**
- * The Trip pages, newest first, under their own heading after the albums: each Trip's story,
- * written day by day on the pipeline's Trip Lines page.
- */
-function TripStrips({
-  trips: shown,
-  onOpen,
-}: {
-  trips: { page: TripPage; photos: ImagePhoto[] }[];
-  onOpen: (photo: ImagePhoto) => void;
-}) {
-  if (shown.length === 0) return null;
-  return (
-    <section aria-labelledby="trips" className="flex flex-col gap-10">
-      <div>
-        <h2 id="trips" className="text-2xl font-semibold tracking-tight">
-          Trips
-        </h2>
-        <p className="mt-1 text-muted-foreground">The story of each trip, day by day.</p>
-      </div>
-      {shown.map(({ page, photos }) => (
-        <TripStrip key={page.id} page={page} photos={photos} onOpen={onOpen} />
-      ))}
-    </section>
   );
 }

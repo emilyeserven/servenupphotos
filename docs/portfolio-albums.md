@@ -4,7 +4,7 @@ The portfolio's Albums page (`/albums`, `apps/portfolio/src/routes/albums.index.
 
 Each photo is as tall as the strip and as wide as its own shape, and the strip scrolls sideways when they don't fit (`components/album-strip.tsx`). An album with more photos than its strip shows ends it with **See all N photos**, linking to its page. Clicking a photo opens it in the [photo viewer](photo-viewer.md), which steps through every photo in a strip. The old `/spotlight` address redirects here.
 
-After the albums, **Trips** lists the [Trip pages](trip-pages.md), newest first, each with a strip of its first 5 photos, its days and how many photos it has, linked to its page (`/albums/trips/<id>`, `routes/albums.trips.$id.tsx`).
+After the albums, while the [Trips plugin](trips.md#the-trips-plugin) is on, **Trips** lists the [Trip pages](trip-pages.md) (`TripStrips`, its manifest's `albums` section), newest first, each with a strip of its first 5 photos, its days and how many photos it has, linked to its page (`/albums/trips/<id>`, `routes/albums.trips.$id.tsx`).
 
 ## An album's page
 
