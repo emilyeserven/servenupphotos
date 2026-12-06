@@ -37,4 +37,7 @@ jobs:
       - name: without each plugin
         env:
           PLUGINS: ${{ inputs.plugins }}
-        run: pnpm check:without-plugins $PLUGINS
+        # Split into one argument per plugin ID; none tries every plugin.
+        run: |
+          read -ra ids <<< "$PLUGINS"
+          pnpm check:without-plugins "${ids[@]}"
