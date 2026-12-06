@@ -26,9 +26,15 @@ export interface PluginView {
   hasContent: boolean;
   /**
    * True for a main view, such as the Maps plugin's Map: a big icon tile in the site menu and on
-   * the homepage, before the portfolio's own, rather than a lesser view listed under them.
+   * the homepage, rather than a lesser view listed under them.
    */
   main?: boolean;
+  /**
+   * Where a main view's tile sits among the big tiles, lowest first, beside the portfolio's own
+   * (`MAIN_VIEW_ORDER` in `utils/portfolio-views.ts`), such as the Color plugin's between the
+   * Timeline and the Grid. Left out, it comes first.
+   */
+  order?: number;
 }
 
 /**

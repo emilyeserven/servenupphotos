@@ -14,8 +14,8 @@ import { cn } from "@servenup/shared/utils/utils";
 /**
  * What a view link carries: the filters from the page it's on, and the view's own settings as it
  * was last left, such as the Grid's Table view. The camera filters go too, kept by the views that
- * have them (Table, Grid and Graph). A plugin's page, such as the Map, opens with no filters, so it
- * doesn't keep ones set before. The text search goes only between the Grid and the Timeline, the views with a search box.
+ * have them (Table, Grid and Graph). A plugin's page, such as the Map or Color, opens with no
+ * filters, so it doesn't keep ones set before, only its own settings when it remembers them. The text search goes only between the Grid and the Timeline, the views with a search box.
  */
 function carriedSearch(to: PortfolioView["to"], prev: Record<string, unknown>) {
   return {
@@ -121,7 +121,7 @@ function ViewLink({ view, onClick, className, children }: ViewLinkProps) {
     <Link
       to={view.to}
       search={(prev: Record<string, unknown>) =>
-        "plugin" in view ? {} : carriedSearch(view.to, prev)
+        "plugin" in view ? rememberedViewOptions(view.to) : carriedSearch(view.to, prev)
       }
       disabled={!view.enabled}
       onClick={onClick}

@@ -403,6 +403,9 @@ importers:
       '@servenup/books-portfolio':
         specifier: workspace:*
         version: link:../../plugins/books/portfolio
+      '@servenup/color-portfolio':
+        specifier: workspace:*
+        version: link:../../plugins/color/portfolio
       '@servenup/gear-photos-portfolio':
         specifier: workspace:*
         version: link:../../plugins/gear-photos/portfolio
@@ -837,6 +840,43 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
+
+  plugins/color/portfolio:
+    dependencies:
+      '@servenup/portfolio':
+        specifier: workspace:*
+        version: link:../../../apps/portfolio
+      '@servenup/shared':
+        specifier: workspace:*
+        version: link:../../../shared
+      '@tanstack/react-router':
+        specifier: 'catalog:'
+        version: 1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      lucide-react:
+        specifier: 'catalog:'
+        version: 1.69.0(@types/react@19.3.0)(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+    devDependencies:
+      '@storybook/react-vite':
+        specifier: 'catalog:'
+        version: 11.0.2(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-docgen@8.0.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.2(@types/react@19.3.0)(prettier@3.9.10)(react@19.3.1))(typescript@7.0.2)(vite@8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.0
+      storybook:
+        specifier: 'catalog:'
+        version: 11.0.2(@types/react@19.3.0)(prettier@3.9.10)(react@19.3.1)
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: 'catalog:'
+        version: 8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
 
   plugins/compare/client-pipeline:
     dependencies:

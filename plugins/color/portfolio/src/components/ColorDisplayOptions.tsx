@@ -1,12 +1,18 @@
 import { useNavigate } from "@tanstack/react-router";
-import { PinChoiceFields, PinGroupChecks } from "#components/pin-display-fields";
-import { OptionChoices, ViewOptionsButton } from "#components/view-options-button";
 import {
   type ChartUp,
   type ColorDisplay,
   colorDisplaySearch,
   DEFAULT_COLOR_DISPLAY,
 } from "#utils/color-display";
+import {
+  PinChoiceFields,
+  PinGroupChecks,
+} from "@servenup/portfolio/src/components/pin-display-fields";
+import {
+  OptionChoices,
+  ViewOptionsButton,
+} from "@servenup/portfolio/src/components/view-options-button";
 
 /** What the Black & white chart's height can stand for, with their labels. */
 const CHART_UPS: [ChartUp, string][] = [

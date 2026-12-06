@@ -1,5 +1,5 @@
-import { PhotoThumbnail } from "#components/photo-thumbnail";
 import type { WheelPoint } from "#utils/color-wheel";
+import { PhotoThumbnail } from "@servenup/portfolio/src/components/photo-thumbnail";
 import type { PhotoImage } from "@servenup/shared/utils/photos";
 import { cn } from "@servenup/shared/utils/utils";
 

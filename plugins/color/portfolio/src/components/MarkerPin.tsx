@@ -1,8 +1,8 @@
-import { PhotoThumbnail } from "#components/photo-thumbnail";
-import { WheelClusterPin } from "#components/wheel-cluster-pin";
+import { WheelClusterPin } from "#components/WheelClusterPin";
 import type { ColorDisplay } from "#utils/color-display";
 import type { WheelPoint } from "#utils/color-wheel";
 import type { WheelMarker } from "#utils/wheel-clusters";
+import { PhotoThumbnail } from "@servenup/portfolio/src/components/photo-thumbnail";
 import type { PhotoImage } from "@servenup/shared/utils/photos";
 
 /** A photo a pin can show: its title and thumbnail. */

@@ -9,6 +9,7 @@ use (
 	./plugins/books/be-pipeline
 	./plugins/camera-overrides/be-pipeline
 	./plugins/changelog/be-pipeline
+	./plugins/color/be-pipeline
 	./plugins/compare/be-pipeline
 	./plugins/gear-photos/be-pipeline
 	./plugins/genres/be-pipeline
