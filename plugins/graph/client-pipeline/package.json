@@ -49,5 +49,8 @@
     "@types/react": "catalog:",
     "storybook": "catalog:",
     "typescript": "catalog:"
+  },
+  "movedPages": {
+    "/graph-presets": "/graph"
   }
 }
