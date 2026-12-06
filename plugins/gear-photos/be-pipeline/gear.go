@@ -11,7 +11,7 @@ import (
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
-// Kind is the Gear Photos plugin's kind of photo data file: one file per camera or lens,
+// Kind is the Gear Pictures plugin's kind of photo data file: one file per camera or lens,
 // gear-photos/<id>.json, which Commit combines into GEARPHOTOS.json.
 var Kind = plugin.DataKind{Key: "gearphotos", Name: "gear picture", Folder: ID, AllFile: "GEARPHOTOS.json"}
 

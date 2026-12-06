@@ -16,7 +16,7 @@ const manifest: PluginManifest = {
     "instagram-planned.photo": [QueueForm],
   },
   settings: {
-    title: "Post to Instagram",
+    title: "Post Directly to Instagram",
     icon: SendIcon,
     component: PostToInstagramSettingsCard,
   },

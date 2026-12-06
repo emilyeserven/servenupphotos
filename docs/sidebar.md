@@ -50,7 +50,7 @@ Below them every page is listed under its section, with the pages in its submenu
   - Update Data (each of its subpages)
   - Camera Overrides (from the Camera Overrides plugin)
   - Changelog (from the Changelog plugin)
-  - Gear Pictures (from the Gear Photos plugin)
+  - Gear Pictures (from the Gear Pictures plugin)
   - Custom Lenses (from the Custom Lenses plugin)
   - Metadata Groups (from the Metadata Groups plugin)
 

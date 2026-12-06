@@ -1,6 +1,6 @@
 # Gear Pictures
 
-The Gear Photos plugin (`plugins/gear-photos`, see [Plugin architecture](../../../docs/plugin-architecture.md)) adds `/gear-photos`, **Gear Pictures** under **Configuration** in the sidebar, which gives a camera or lens its own picture and a few words about it. The portfolio's **Gear & settings** filter shows the picture in place of its drawing of that kind of camera (a DSLR, mirrorless, compact or phone) or of the lens, at the top of the **(i)** info pane for a camera or lens, with the description under its name (see [Filters](../../../docs/portfolio-filters.md)). The old `/gear-pictures` link opens `/gear-photos`.
+The Gear Pictures plugin (`plugins/gear-photos`, see [Plugin architecture](../../../docs/plugin-architecture.md)) adds `/gear-photos`, **Gear Pictures** under **Configuration** in the sidebar, which gives a camera or lens its own picture and a few words about it. The portfolio's **Gear & settings** filter shows the picture in place of its drawing of that kind of camera (a DSLR, mirrorless, compact or phone) or of the lens, at the top of the **(i)** info pane for a camera or lens, with the description under its name (see [Filters](../../../docs/portfolio-filters.md)). The old `/gear-pictures` link opens `/gear-photos`.
 
 It was the first plugin with portfolio slots ([Plugin architecture](../../../docs/plugin-architecture.md)), so it's the example to copy for that.
 

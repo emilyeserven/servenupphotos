@@ -32,7 +32,7 @@ type pluginUsage struct {
 	// Settings is whether it has settings saved in Settings.
 	Settings bool `json:"settings"`
 	// LocalFiles is how many files are in its own folder next to the
-	// settings file, such as Post to Instagram's queue.
+	// settings file, such as Post Directly to Instagram's queue.
 	LocalFiles int `json:"localFiles"`
 }
 

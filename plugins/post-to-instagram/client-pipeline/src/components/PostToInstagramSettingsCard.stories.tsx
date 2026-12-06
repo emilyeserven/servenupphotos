@@ -9,5 +9,5 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Post to Instagram's page in Settings, with its token saved. */
+/** Post Directly to Instagram's page in Settings, with its token saved. */
 export const Default: Story = {};

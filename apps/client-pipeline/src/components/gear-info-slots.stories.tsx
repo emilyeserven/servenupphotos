@@ -19,5 +19,5 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** The picture and description slots, filled by plugins such as Gear Photos. */
+/** The picture and description slots, filled by plugins such as Gear Pictures. */
 export const Default: Story = {};
