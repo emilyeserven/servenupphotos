@@ -1,7 +1,12 @@
 import { GitCommitHorizontalIcon, GitPullRequestIcon } from "lucide-react";
-import type { ChangelogDay } from "#components/changelog/days";
-import { Card, CardContent, CardHeader, CardTitle } from "#components/ui/card";
 import type { ChangelogEntry } from "#queries/changelog";
+import type { ChangelogDay } from "#routes/changelog/-utils/days";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
 
 const dayFormat = new Intl.DateTimeFormat(undefined, {
   weekday: "long",

@@ -95,6 +95,9 @@ type Services struct {
 	// Data saves the plugin's own data files (its DataKinds) as changes
 	// waiting for Commit.
 	Data Data
+	// GitHub reads the GitHub repository from Settings, such as the commits
+	// on its base branch.
+	GitHub GitHub
 	// Dir is a folder next to the settings file for the plugin's own files,
 	// such as a queue. It may not exist yet; "" when the backend keeps no
 	// files, as in tests.

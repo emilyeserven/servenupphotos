@@ -1,5 +1,5 @@
 import { infiniteQueryOptions } from "@tanstack/react-query";
-import { requestJson } from "#queries/request";
+import { requestJson } from "@servenup/client-pipeline/src/queries/request";
 
 /** One change on the base branch: usually a squash-merged pull request, or a commit pushed straight to it. */
 export interface ChangelogEntry {
