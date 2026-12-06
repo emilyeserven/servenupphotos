@@ -87,7 +87,7 @@ func photoReferences(scan baseURLScan, file string, content []byte) ([]ScanChang
 	if perr != nil {
 		return nil, perr
 	}
-	return slices.Concat(albums, members, paths, entriesWithoutPhotoID(scan.w, id)), nil
+	return slices.Concat(albums, members, paths), nil
 }
 
 // membersWithoutPhoto is each group file that lists its photos, such as a

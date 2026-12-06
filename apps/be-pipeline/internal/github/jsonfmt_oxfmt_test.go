@@ -8,6 +8,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/jsonfmt"
 )
 
 // oxfmtCases are data shapes the pipeline commits, each checked against the
@@ -47,8 +49,8 @@ func TestFormatJSONFileAgreesWithOxfmt(t *testing.T) {
 		if err != nil {
 			t.Fatalf("oxfmt on %s: %v", c, err)
 		}
-		if got := formatJSONFile([]byte(c)); string(got) != string(want) {
-			t.Errorf("formatJSONFile(%s) =\n%s\noxfmt prints\n%s", c, got, want)
+		if got := jsonfmt.File([]byte(c)); string(got) != string(want) {
+			t.Errorf("jsonfmt.File(%s) =\n%s\noxfmt prints\n%s", c, got, want)
 		}
 	}
 }

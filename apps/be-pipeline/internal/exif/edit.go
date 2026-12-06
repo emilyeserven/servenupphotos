@@ -8,6 +8,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin/geo"
+
 	"github.com/barasher/go-exiftool"
 )
 
@@ -138,7 +140,7 @@ func numberTag(field, value string) (map[string]string, error) {
 // gpsTags writes the position as the four GPS tags, each coordinate as a
 // positive number with its hemisphere.
 func gpsTags(value string) (map[string]string, error) {
-	lat, lng, ok := ParseGPS(value)
+	lat, lng, ok := geo.ParseGPS(value)
 	if !ok || math.Abs(lat) > 90 || math.Abs(lng) > 180 {
 		return nil, fmt.Errorf("write the GPS position as latitude, longitude, such as 40.7795, -73.9634")
 	}
@@ -229,8 +231,8 @@ func prefix(s string, n int) string {
 }
 
 func sameGPS(a, b string) bool {
-	aLat, aLng, aOK := ParseGPS(a)
-	bLat, bLng, bOK := ParseGPS(b)
+	aLat, aLng, aOK := geo.ParseGPS(a)
+	bLat, bLng, bOK := geo.ParseGPS(b)
 	return aOK && bOK && math.Abs(aLat-bLat) < gpsTolerance && math.Abs(aLng-bLng) < gpsTolerance
 }
 
@@ -238,42 +240,4 @@ func sameNumber(a, b string) bool {
 	x, errA := strconv.ParseFloat(a, 64)
 	y, errB := strconv.ParseFloat(b, 64)
 	return errA == nil && errB == nil && math.Abs(x-y) < 0.01
-}
-
-// exifCoordinate matches one coordinate as exiftool writes it, such as
-// 51 deg 24' 46.80" N.
-var exifCoordinate = regexp.MustCompile(`(\d+(?:\.\d+)?) deg (\d+(?:\.\d+)?)' (\d+(?:\.\d+)?)" ([NSEW])`)
-
-// ParseGPS reads a GPS position as exiftool writes it
-// (51 deg 24' 46.80" N, 0 deg 7' 1.20" W), or as a custom one is written on
-// the Photo page ("40.7795, -73.9634"), as latitude and longitude in decimal
-// degrees.
-func ParseGPS(value string) (lat, lng float64, ok bool) {
-	parts := strings.Split(value, ",")
-	if len(parts) != 2 {
-		return 0, 0, false
-	}
-	lat, latOK := parseCoordinate(parts[0])
-	lng, lngOK := parseCoordinate(parts[1])
-	return lat, lng, latOK && lngOK
-}
-
-// parseCoordinate reads one coordinate in decimal degrees or as exiftool
-// writes it.
-func parseCoordinate(s string) (float64, bool) {
-	if f, err := strconv.ParseFloat(strings.TrimSpace(s), 64); err == nil {
-		return f, true
-	}
-	m := exifCoordinate.FindStringSubmatch(s)
-	if m == nil {
-		return 0, false
-	}
-	deg, _ := strconv.ParseFloat(m[1], 64)
-	minutes, _ := strconv.ParseFloat(m[2], 64)
-	sec, _ := strconv.ParseFloat(m[3], 64)
-	v := deg + minutes/60 + sec/3600
-	if m[4] == "S" || m[4] == "W" {
-		v = -v
-	}
-	return v, true
 }

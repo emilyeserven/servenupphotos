@@ -70,6 +70,14 @@ type Plugin struct {
 	// plugin's own data files (its DataKinds), by folder, as the next Commit
 	// will have them. May be nil.
 	TakenNames func(files map[string][]json.RawMessage) map[string]string
+	// Commit runs at every Commit, before the kinds are combined, whether the
+	// plugin is on or off, since its files are combined either way. It's
+	// given the photo data as that Commit will have it (CommitView), and
+	// answers the plugin's own files to write again first and the files it
+	// bakes for the portfolio (CommitResult), such as the Trips plugin's
+	// automatic trip lines and the trip lines' map. An error stops the
+	// Commit with nothing committed. May be nil.
+	Commit func(view CommitView) (CommitResult, error)
 	// PhotoSaved runs after a new photo's file is saved on the Photo page or
 	// in Bulk Upload, while the plugin is on, given the file as saved, such
 	// as to put it in a compare group with the photos it looks like. What it

@@ -1,6 +1,6 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
+import type { AreaShape } from "#queries/areas";
 import { del, put, requestJson } from "#queries/request";
-import type { AreaShape } from "#queries/trip-lines";
 
 /** The outline of the area a place covers, such as a park, which the portfolio's map shades. */
 export interface PlaceArea {

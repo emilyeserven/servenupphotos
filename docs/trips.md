@@ -1,6 +1,6 @@
 # Trips
 
-A **Trip**, on the **Trips** tab of the [Trip Lines](trip-lines.md) page (`/trip-lines?tab=trips`), names runs of days, such as **Korea** for September 20 to 21, 2026 and **Japan** for September 22 to October 2, and adds the legs travelled between those days, such as the ferry from Busan to Fukuoka. One Trip does three jobs on the portfolio:
+A **Trip**, on the **Trips** tab of the [Trip Lines](trip-lines.md) page (`/trips?tab=trips`), names runs of days, such as **Korea** for September 20 to 21, 2026 and **Japan** for September 22 to October 2, and adds the legs travelled between those days, such as the ferry from Busan to Fukuoka. One Trip does three jobs on the portfolio:
 
 - The [Timeline](portfolio-timeline.md) shows each day's Trip beside the date in the day's heading, which sticks just under the month's heading. So while September 2026's Japan days scroll past, the top of the list reads **September 2026** with **Japan** beside the date under it, and it switches to **Korea** once the Korea days reach the top. Pointing at the Timeline's scrubber shows the Trip of the days there under the month in its bubble.
 - The [map](portfolio-map.md) draws its legs between days, which a day's [trip line](trip-lines.md) can't hold, since a line can't cross midnight.
@@ -11,6 +11,20 @@ A [Smart Album](smart-albums.md) can also take its photos from a Trip's days.
 Trips and timeline labels used to be two things, a label on the Timeline Labels page and a Trip on the Trips tab, though a label like "Japan" usually was the trip. They're one now: every timeline label is a Trip with no legs, and its file didn't change.
 
 > **Frontend analogy:** a Trip is a lookup table from a date range to a name, like a `Map<[start, end], name>`, that the Timeline checks each day heading against while rendering. Its legs are like a layout route wrapping several pages: each day still renders its own line, and the Trip only adds what sits between them.
+
+## The Trips plugin
+
+Trips, with [Trip Lines](trip-lines.md) and [Trip pages](trip-pages.md), is a [plugin](plugin-architecture.md) (`plugins/trips/`), on by default, so **Settings → Plugins** can switch it off. While it's off, its pages are **Page not found**, **Trip Lines** leaves the sidebar's **Organize** section, the Dashboard has no trip lines row under Needs attention, the Timezone Shift card says nothing about trip lines, and its routes answer 404. Its files stay: Commit keeps combining them and keeps baking `TRIPLINES.geo.json` and `TRIPPAGES.json`, and deleting a photo still takes it out of the trip lines, so switching Trips on again brings everything back as it was.
+
+> **Frontend analogy:** like a lazy-loaded route module behind a feature flag: the pages and sidebar link come and go with the flag, while the data it wrote stays in the store.
+
+- `plugins/trips/be-pipeline/`: registers the plugin with its two data kinds, the Trips (`trips/`, `TRIPS.json`) and the trip lines (`trips-lines/`, `TRIPSLINES.json`), and its routes under `/api/trips/`: `PUT` and `DELETE /api/trips/<id>` and `POST /api/trips/combine` for Trips, `/api/trips/lines/<day>` (with `/auto` and `/route`) for trip lines, `/api/trips/stories/<id>` for the days' stories, and `/api/trips/transit/…` for the rail and bus maps it downloads (`routes.go`). Its `Commit` (`commit.go`) redraws the automatic trip lines and bakes the map and the Trip pages at every Commit. The rail and bus maps (`transit/`), road snapping (`routing/`) and the once-a-second wait for public servers (`throttle/`) are its own packages.
+- `plugins/trips/client-pipeline/`: the Trip Lines page at `/trips`, each day's pages at `/trips/<day>/<page>` and each Trip's page at `/trips/trip/<id>` (`src/routes/trips/`), the sidebar link (`TripsNavItem`, in `sidebar.organize`), the Timezone Shift card's notes (`TripLineShiftNotes`, in `timezone-shift.notes`), and in its manifest the Needs attention row (`attentionRows`). The pipeline's file paths in these docs are from its `src/`.
+- The old pages under `/trip-lines` open the same page under `/trips` (`routes/trip-lines.index.tsx` and `routes/trip-lines.$.tsx` in the pipeline).
+- The look-ups on OpenStreetMap's Overpass servers, Transitland and Photon stay in the BFF at `/api/transit/…` ([BFF routes](bff-routes.md)), which relays a look-up on a rail or bus map to `/trips/transit/…`.
+- The portfolio's parts (the Timeline's Trip names and route sketches, the map's trip lines and the Trip pages) and the Smart Albums' Trip rule still read the Trips' files from the host for now.
+
+The Trips' files moved from `timeline/` and `triplines/` to `trips/` and `trips-lines/` to be named for the plugin. Trips saved in the trip lines folder before Trips and timeline labels merged (`trip-<slug>.json`) are no longer read; none were left in the photo data.
 
 ## Map previews on the Trips tab
 
@@ -28,7 +42,7 @@ Under its name and days, a Trip's page lists its **Timeline labels**: each one's
 
 ## Combining Trips
 
-**Combine Trips** on the Trips tab turns the cards into ones to pick. Pick two or more, check the combined Trip's name (their names joined with "and", oldest first), and **Combine N Trips** saves one Trip in their place and opens its page (`POST /api/trips/combine` → `POST /trips/combine`, `be-pipeline/internal/github/trips_combine.go`):
+**Combine Trips** on the Trips tab turns the cards into ones to pick. Pick two or more, check the combined Trip's name (their names joined with "and", oldest first), and **Combine N Trips** saves one Trip in their place and opens its page (`POST /api/trips/combine` → `POST /trips/combine`, `plugins/trips/be-pipeline/trips_combine.go`):
 
 - Its days run from the earliest first day to the latest last day, and it has all their legs.
 - Each Trip it combines becomes a timeline label on that Trip's days, or keeps its own labels when it has some, so the Timeline reads the same as before.
@@ -41,7 +55,7 @@ The new file and the removal of the others are one save, a [change waiting for C
 
 ## The file
 
-Each Trip is one file, `trips/<id>.json`, and **Commit** combines them into `trips/TRIPS.json` the way it combines the metadata groups into `METADATAGROUPS.json` (`be-pipeline/internal/github/trips.go`):
+Each Trip is one file, `trips/<id>.json`, and **Commit** combines them into `trips/TRIPS.json` the way it combines the metadata groups into `METADATAGROUPS.json` (`plugins/trips/be-pipeline/trips.go`):
 
 ```json
 {
@@ -73,19 +87,15 @@ Each Trip is one file, `trips/<id>.json`, and **Commit** combines them into `tri
 - Trips can't overlap: saving one whose days another Trip already covers fails, so each day has at most one Trip. If a hand-edited file does overlap, the Timeline shows both names joined with " · ".
 - The ID is the name and first day as an ID, made when the Trip is first saved and kept when it's renamed or its days change.
 
-### Trips saved before the merge
-
-Before the merge, a Trip was saved in the trip lines folder as `trips-lines/trip-<slug>.json`. Such a file is still read, so its legs are still drawn, its days still go on its page and other Trips still can't take its days, and the Trips tab marks it **Save to show on the Timeline**, and its page says the same. **Save Trip** moves it: it saves `trips/<id>.json` and removes the old file, both as changes waiting for Commit.
-
 ## The tab and each Trip's page
 
-The Trips tab lists every Trip as a card, newest first, with its days, how many saved photos were taken on them and how many legs it has. Clicking one opens its own page, `/trip-lines/trips/<id>` (**New Trip** opens `/trip-lines/trips/new`), with **All Trips** to go back. From the top:
+The Trips tab lists every Trip as a card, newest first, with its days, how many saved photos were taken on them and how many legs it has. Clicking one opens its own page, `/trips/trip/<id>` (**New Trip** opens `/trips/trip/new`), with **All Trips** to go back. From the top:
 
-- **The map** (`components/trips/trip-map.tsx`, `utils/trip-map.ts`): each day's line and photos, with the day's number (1 for the Trip's first day) at its first photo, and the legs between them, drawn with the portfolio map's own layers (`@servenup/shared/utils/trip-line-layers`): a ferry in teal dots, a flight in pink dashes. It fits the days' photos, so a long flight home runs off its edge rather than zooming out to the whole world, and it follows what's typed, so a leg shows as soon as it's added. A leg is a straight line here; Commit bakes a flight as an arc for the portfolio. Right-clicking it copies that spot's coordinates (see [Copy coordinates](portfolio-map.md#copy-coordinates)).
+- **The map** (`components/trips/TripMap.tsx`, `utils/trip-map.ts`): each day's line and photos, with the day's number (1 for the Trip's first day) at its first photo, and the legs between them, drawn with the portfolio map's own layers (`@servenup/shared/utils/trip-line-layers`): a ferry in teal dots, a flight in pink dashes. It fits the days' photos, so a long flight home runs off its edge rather than zooming out to the whole world, and it follows what's typed, so a leg shows as soon as it's added. A leg is a straight line here; Commit bakes a flight as an arc for the portfolio. Right-clicking it copies that spot's coordinates (see [Copy coordinates](portfolio-map.md#copy-coordinates)).
 - **Name, first day and last day** (left empty, the last day is the first). It says how many photos fall in the days typed, and says so before saving when another Trip already covers some of them.
-- **Days and legs** (`components/trips/day-legs.tsx`): every day of the Trip, first to last, each linking to its Route page when it has a route to mark. Under each day are the legs that **leave** it, edited in place, and **Add a leg from this day**; a day lists the legs that **arrive** on it too, such as "Arrives by Flight (leg 1, from Tue, Sep 22, 2026)". A day can have any number of legs, and a leg can arrive the same day it left. The legs are kept in the order they happen, so their numbers follow the Trip: by the day each leaves, then the time of the photo it leaves from (a spot with no photo counts as the end of its day, as the day's last photo would), then when it arrives (`legsInOrder` in `utils/trip-legs.ts`). Opening a Trip puts its legs in that order, and changing a leg's day or photo moves it to its place.
+- **Days and legs** (`components/trips/DayLegs.tsx`): every day of the Trip, first to last, each linking to its Route page when it has a route to mark. Under each day are the legs that **leave** it, edited in place, and **Add a leg from this day**; a day lists the legs that **arrive** on it too, such as "Arrives by Flight (leg 1, from Tue, Sep 22, 2026)". A day can have any number of legs, and a leg can arrive the same day it left. The legs are kept in the order they happen, so their numbers follow the Trip: by the day each leaves, then the time of the photo it leaves from (a spot with no photo counts as the end of its day, as the day's last photo would), then when it arrives (`legsInOrder` in `utils/trip-legs.ts`). Opening a Trip puts its legs in that order, and changing a leg's day or photo moves it to its place.
 
-Saving a new Trip moves to its page; removing one goes back to the tab. An old link to `/timeline-labels` or `/trips` opens the Trips tab, and one to a Trip on the tab (`/trip-lines?tab=trips&trip=<id>`) opens that Trip's page.
+Saving a new Trip moves to its page; removing one goes back to the tab. An old link to `/timeline-labels` or `/trips` opens the Trips tab, and one to a Trip on the tab (`/trips?tab=trips&trip=<id>`) opens that Trip's page.
 
 Each leg has a mode (**Ferry**, **Flight**, **Train**, **Bus** or **Car**), the day it **Leaves** and the day it **Arrives**, and where on each day: **The day's last photo** where it leaves or **first photo** where it arrives (the photos with an exact spot), **one of the day's photos** picked by its time and title, such as one taken at the airport, or **A station or spot with no photo**, such as "Home", typed as a label and `latitude, longitude`. Picking a photo is what lets one day have several legs from different places. The row shows the photo it uses and how far the leg is in a straight line.
 

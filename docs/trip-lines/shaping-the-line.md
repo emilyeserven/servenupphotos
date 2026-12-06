@@ -9,8 +9,8 @@ A line drawn by hand is straight from point to point. To make it follow the stre
 
 3. **Save route** saves the paths with the line. Snapping alone saves nothing.
 
-`POST /api/triplines/<day>/route` → `POST /triplines/{day}/route` takes the line, checks it as saving would, and answers `{ "line": …, "unrouted": n }`: the line with a `path` on each street segment that didn't have one, and how many got no route (they stay straight). A segment keeps its path while it's unchanged; changing its photos, mode, ends or via points drops it, and the page says how many stretches are straight again.
+`POST /api/trips/lines/<day>/route` → `POST /trips/lines/{day}/route` takes the line, checks it as saving would, and answers `{ "line": …, "unrouted": n }`: the line with a `path` on each street segment that didn't have one, and how many got no route (they stay straight). A segment keeps its path while it's unchanged; changing its photos, mode, ends or via points drops it, and the page says how many stretches are straight again.
 
-The routing servers ask for no more than one request a second, so `be-pipeline/internal/routing` waits between requests, across every segment and every click, however fast they come. The button is off while a snap is running. `ROUTING_URL` points the backend at another OSRM server with the same `routed-foot` and `routed-car` profiles, such as one run locally.
+The routing servers ask for no more than one request a second, so `plugins/trips/be-pipeline/routing` waits between requests, across every segment and every click, however fast they come. The button is off while a snap is running. `ROUTING_URL` points the backend at another OSRM server with the same `routed-foot` and `routed-car` profiles, such as one run locally.
 
 > **Frontend analogy:** via points are like the control points of an SVG path you drag around in a design tool, and Snap to streets is a debounced `fetch` that swaps the rough path for a precise one. The backend's one-a-second wait is a throttle on that fetch, shared by every caller.

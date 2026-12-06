@@ -2,6 +2,7 @@
 paths:
   - "apps/client-pipeline/src/**"
   - "apps/portfolio/src/**"
+  - "plugins/trips/**"
 ---
 
 # Trip line styles

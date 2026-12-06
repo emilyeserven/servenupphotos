@@ -1,0 +1,92 @@
+import { AreaEnds } from "#components/trip-lines/AreaEnds";
+import type { EndKey } from "#components/trip-lines/EndSpots";
+import { Fences } from "#components/trip-lines/Fences";
+import { HopLines } from "#components/trip-lines/HopLines";
+import { ShapeTools } from "#components/trip-lines/ShapeTools";
+import { ViaList } from "#components/trip-lines/ViaList";
+import { Visits } from "#components/trip-lines/Visits";
+import type { TripSegment } from "#queries/trip-lines";
+import type { BreakPick } from "#utils/break-ends";
+import type { RopewayPick } from "#utils/ropeway-ends";
+import type { TripDay } from "#utils/trip-days";
+import type { GapDraft } from "#utils/trip-gaps";
+import { type AreaPick, isAreaPick } from "#utils/trip-wander";
+
+/**
+ * What a click on the map places: the day's start or end spot, a break's, a trip stop, or a
+ * ropeway's station.
+ */
+export type MapPick = EndKey | "visit" | AreaPick | BreakPick | RopewayPick;
+
+/** The entrance or exit of an area wandered being picked, if that's what is. */
+function areaPicking(picking: MapPick | undefined): AreaPick | undefined {
+  return isAreaPick(picking) ? picking : undefined;
+}
+
+interface RouteToolsProps {
+  day: TripDay;
+  draft: GapDraft;
+  segments: TripSegment[];
+  onChange: (draft: GapDraft) => void;
+  /** What a click on the map places now, if anything. */
+  picking?: MapPick;
+  onPicking: (picking: MapPick | undefined) => void;
+  /** Whether a click on the map adds a via point. */
+  addingVia: boolean;
+  onAddingVia: (on: boolean) => void;
+}
+
+/**
+ * The tools under the map for the page it's on: the trip stops on the Trip Stops page, or else the
+ * route's.
+ */
+export function MapTools({ part, ...props }: RouteToolsProps & { part: "route" | "stops" }) {
+  if (part !== "stops") return <RouteTools {...props} />;
+  return (
+    <Visits
+      day={props.day}
+      draft={props.draft}
+      onChange={props.onChange}
+      picking={props.picking === "visit"}
+      onPicking={(on) => props.onPicking(on ? "visit" : undefined)}
+    />
+  );
+}
+
+/**
+ * The Route page's tools under the map: shaping and snapping the line, the lines ridden, the ends
+ * of areas wandered, and the areas photos were taken in. The day's start and end are set from the
+ * photo strip.
+ */
+function RouteTools(props: RouteToolsProps) {
+  const { day, draft, segments, onChange, picking, onPicking } = props;
+  return (
+    <>
+      <ShapeTools
+        day={day.day}
+        draft={draft}
+        segments={segments}
+        onChange={onChange}
+        addingVia={props.addingVia}
+        onAddingVia={props.onAddingVia}
+      />
+      <ViaList day={day} draft={draft} segments={segments} onChange={onChange} />
+      <HopLines
+        photos={day.photos}
+        draft={draft}
+        segments={segments}
+        onChange={onChange}
+        picking={picking}
+        onPicking={onPicking}
+      />
+      <AreaEnds
+        ids={day.photos.map((p) => p.id)}
+        draft={draft}
+        onChange={onChange}
+        picking={areaPicking(picking)}
+        onPicking={onPicking}
+      />
+      <Fences day={day} draft={draft} onChange={onChange} />
+    </>
+  );
+}

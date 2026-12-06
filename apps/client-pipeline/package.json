@@ -106,6 +106,7 @@
     "@servenup/shared": "workspace:*",
     "@servenup/smart-albums-client-pipeline": "workspace:*",
     "@servenup/tags-client-pipeline": "workspace:*",
+    "@servenup/trips-client-pipeline": "workspace:*",
     "@tanstack/react-form": "catalog:",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",

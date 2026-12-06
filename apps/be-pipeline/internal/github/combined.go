@@ -18,10 +18,6 @@ type CombinedFiles struct {
 	Lenses InFlightAllPhotos `json:"lenses"`
 	// Captions is CAPTIONS.json, the caption templates.
 	Captions InFlightAllPhotos `json:"captions"`
-	// Timeline is TRIPS.json, the Trips.
-	Timeline InFlightAllPhotos `json:"timeline"`
-	// TripLines is TRIPSLINES.json, the days' trip lines as marked.
-	TripLines InFlightAllPhotos `json:"triplines"`
 	// PluginSwitches is PLUGINS.json, each plugin's switch from Settings,
 	// which the portfolio's build reads.
 	PluginSwitches InFlightAllPhotos `json:"plugins"`
