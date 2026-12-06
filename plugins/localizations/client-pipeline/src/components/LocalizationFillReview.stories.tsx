@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { LocalizationFillReview } from "#components/localization-fill/localization-fill-review";
+import { LocalizationFillReview } from "#components/LocalizationFillReview";
 
 const meta = {
   component: LocalizationFillReview,

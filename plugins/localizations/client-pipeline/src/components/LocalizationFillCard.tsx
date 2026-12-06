@@ -1,17 +1,26 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { CopyPromptButton } from "#components/bulk-tagging/pick-controls";
-import { bulkTagCount, PickCount } from "#components/bulk-tagging/pick-count";
-import { ErrorNote } from "#components/error-note";
-import { useLocalizationRows } from "#components/localization-drafts";
-import { LocalizationFillReview } from "#components/localization-fill/localization-fill-review";
-import { PasteAnswer } from "#components/paste-answer";
-import { ReadingNote } from "#components/query-result";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
-import { usePastedAnswer } from "#hooks/use-pasted-answer";
+import { LocalizationFillReview } from "#components/LocalizationFillReview";
 import { readLocalizationAnswer } from "#utils/localization-answer";
 import { localizationPrompt, rowsToFill } from "#utils/localization-prompt";
-import type { LocalizationRow } from "#utils/place-seeds";
+import { CopyPromptButton } from "@servenup/client-pipeline/src/components/bulk-tagging/pick-controls";
+import {
+  bulkTagCount,
+  PickCount,
+} from "@servenup/client-pipeline/src/components/bulk-tagging/pick-count";
+import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
+import { useLocalizationRows } from "@servenup/client-pipeline/src/components/localization-drafts";
+import { PasteAnswer } from "@servenup/client-pipeline/src/components/paste-answer";
+import { ReadingNote } from "@servenup/client-pipeline/src/components/query-result";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@servenup/client-pipeline/src/components/ui/card";
+import { usePastedAnswer } from "@servenup/client-pipeline/src/hooks/use-pasted-answer";
+import type { LocalizationRow } from "@servenup/client-pipeline/src/utils/place-seeds";
 import type { Place } from "@servenup/shared/utils/place-entries";
 import { count } from "@servenup/shared/utils/words";
 
@@ -39,7 +48,7 @@ export function LocalizationFillCard() {
           a chat with an LLM, paste its JSON answer back, and check each name before it&apos;s
           saved, waiting for Commit. Fields already saved are kept. Each one can be changed later on
           the{" "}
-          <Link to="/places/localizations" className="text-foreground underline underline-offset-4">
+          <Link to="/localizations" className="text-foreground underline underline-offset-4">
             Localizations
           </Link>{" "}
           page.

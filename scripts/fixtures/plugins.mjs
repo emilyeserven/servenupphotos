@@ -144,6 +144,18 @@ const LIKES = {
   requires: [],
 };
 
+/** The Localizations plugin, switched on, as GET /api/plugins lists it. */
+const LOCALIZATIONS = {
+  id: "localizations",
+  name: "Localizations",
+  description:
+    "Notes how countries, states, cities, places and relation words are written and said where they are, and asks an LLM to fill in the missing ones.",
+  icon: "languages",
+  enabled: true,
+  switchedOn: true,
+  requires: ["places"],
+};
+
 /** The Lucky plugin (the portfolio's Lucky page), switched on, as GET /api/plugins lists it. */
 const LUCKY = {
   id: "lucky",
@@ -209,7 +221,7 @@ const PLACES = {
   id: "places",
   name: "Places",
   description:
-    "Names the places photos were taken, their cities, states and countries, their GPS positions and areas, and how each is written locally.",
+    "Names the places photos were taken, their cities, states and countries, and their GPS positions and areas.",
   icon: "map-pin",
   enabled: true,
   switchedOn: true,
@@ -347,6 +359,7 @@ export function pluginsFixtures() {
         INSTAGRAM,
         LIGHTROOM_ALBUMS,
         LIKES,
+        LOCALIZATIONS,
         LUCKY,
         MAPS,
         METADATA_GROUPS,
@@ -377,6 +390,7 @@ export function pluginsFixtures() {
     "PUT /api/plugins/gear-photos": ({ body }) => switched(GEAR_PHOTOS, body),
     "PUT /api/plugins/genres": ({ body }) => switched(GENRES, body),
     "PUT /api/plugins/likes": ({ body }) => switched(LIKES, body),
+    "PUT /api/plugins/localizations": ({ body }) => switched(LOCALIZATIONS, body),
     "PUT /api/plugins/lucky": ({ body }) => switched(LUCKY, body),
     "PUT /api/plugins/maps": ({ body }) => switched(MAPS, body),
     "PUT /api/plugins/metadata-groups": ({ body }) => switched(METADATA_GROUPS, body),
