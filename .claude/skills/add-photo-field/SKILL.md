@@ -34,5 +34,5 @@ A photo is one JSON file, `photos/<PHOTONAME>.json`, combined by Commit into `AL
 
 ## 5. Docs
 
-- Describe the field in `docs/data-model.md` (in the section for its area, such as "Places, spotlights and posts") and in the doc of the feature that writes it, `docs/<feature>.md`.
+- Describe the field in its Go doc comment on `photoJSON` or `exif.Sanitized`: that's what the generated `docs/reference/photo-fields.md` shows (`pnpm check reference-docs` fails without one). Say how it's used in the doc of the feature that writes it, `docs/<feature>.md`; `docs/data-model.md` doesn't list fields.
 - Run `pnpm check` and `pnpm build`, then see the `finish-feature-pr` skill.

@@ -1,15 +1,6 @@
 # Photo, album, tag and genre data
 
-The portfolio's data lives in `apps/portfolio/src/data` (the **Data folder** in Settings), one JSON file per thing:
-
-| What              | File                         | Combined by **Commit** into        |
-| ----------------- | ---------------------------- | ---------------------------------- |
-| Photos            | `photos/<PHOTONAME>.json`    | `photos/ALLPHOTOS.json`            |
-| Albums            | `albums/<ALBUM_ID>.json`     | `albums/ALLALBUMS.json`            |
-| Places            | `places/<PLACE_ID>.json`     | `places/PLACES.json`               |
-| Place areas       | `places/<PLACE_ID>.geo.json` | Not combined: loaded one by one    |
-| Localizations     | `localizations/<ID>.json`    | `localizations/LOCALIZATIONS.json` |
-| Caption templates | `captions/<ID>.json`         | `captions/CAPTIONS.json`           |
+The portfolio's data lives in `apps/portfolio/src/data` (the **Data folder** in Settings), one JSON file per thing, such as `photos/<PHOTONAME>.json` or `albums/<ALBUM_ID>.json`, and **Commit** combines each folder into one list, such as `photos/ALLPHOTOS.json`, which the portfolio reads. Every folder, its combined list and the plugin that keeps it are in the generated [Data kinds](reference/data-kinds.md) reference; a place's area (`places/<PLACE_ID>.geo.json`) is the one file that isn't combined, and is loaded one by one.
 
 The pipeline reads a photo's JSON untyped, by field name. The names it uses are constants, each with a note on what the field holds, in `apps/client-pipeline/src/utils/photo-fields.ts`; import them rather than typing a name again.
 
@@ -31,32 +22,14 @@ A photo's `addedDate` is when it went on the portfolio, as a UTC time such as `"
 
 > **Frontend analogy:** like a `publishedAt` next to a post's `createdAt`: the post can exist for weeks as a draft, but `publishedAt` is stamped the first time it goes live, and a "Recently added" list sorts by that.
 
-## Places, spotlights and posts
+## Photo fields
 
-A photo's places list where it was taken, each a place ID and how the photo relates to it, kept in the Places plugin's `places-photos/<photo id>.json` rather than the photo's JSON ([Where a photo's places are kept](../plugins/places/docs/a-photos-places.md#where-a-photos-places-are-kept)), and `LOCALIZATIONS.json` notes how countries, cities and places are written and said; see [Places and Localizations](../plugins/places/docs/README.md). A photo's `exifOriginals` keeps the EXIF values that a plugin's field rules (or its custom lens) replaced; see [Field rules](plugin-architecture.md#how-plugins-load). The [Custom Lenses](../plugins/lenses/docs/README.md) plugin's `lenses/LENSES.json` holds the custom lenses, and its `lenses-photos/<photo id>.json` each photo's lens, rather than the photo's JSON; `manualAperture`, a photo field, marks a photo whose aperture is manual or unknown; see [Custom Lenses](../plugins/lenses/docs/README.md). `CAPTIONS.json` holds the templates the Photo page's **Generate** fills in to write a social media post's caption; see [Caption Templates](../plugins/captions/docs/README.md).
+Every field of a photo's JSON, with what it holds, is in the generated [Photo fields](reference/photo-fields.md) reference, read from the backend's comments; the feature that writes a field documents how it's used. New photos get every field with its default (`newPhotoJSON`), and **Update Data → Missing fields** adds a new field to older files, so a missing field means the same as its default.
 
-A photo's focus points for the spotlight zones aren't in its JSON: the Site Spotlight plugin keeps them in `site-spotlight/<photo id>.json` ([Its files](../plugins/site-spotlight/docs/README.md#its-files)). A photo's `spotlightZones` and `websiteSpotlight` are left from when spotlight zones listed photos. The zones list albums instead (see [Publish](../plugins/site-spotlight/docs/README.md)), and the photos that were on the homepage were moved into the **Homepage Spotlight** album, which the Homepage zone shows. `websiteSpotlight` still puts those photos first in an album without a [photo order](albums-and-tags.md#photo-order), in their old order; `spotlightZones` isn't read.
+A photo's JSON never holds a plugin's data: a plugin keeps its own files and names photos by ID, either one file per photo (such as the Places plugin's `places-photos/<photo id>.json`) or groups that list their photos, and the pipeline and portfolio join them back onto each photo ([A plugin's photo data](plugin-architecture.md#how-plugins-load)). Each plugin's own docs say what its files hold. The host's fields that a plugin fills, such as `exifOriginals` for field rules, stay host fields.
 
-A photo's `socialPosts` lists its posts on social media, each with its platform, status (`planned` or `scheduled`), date, link, caption and hashtags; see [Publish](publish/social-media-posts.md). Older files may be missing it, which means none.
-
-Plugins keep kinds of photo data of their own, such as the Instagram plugin's calendar days or a Photo Set's photos, which Commit combines the same way. `scripts/data-kinds.json` lists each with the plugin it belongs to (`"plugin": "<id>"`), and each plugin's own docs (`plugins/<id>/docs/README.md`, see [A plugin's docs](plugin-architecture.md#a-plugins-docs)) say what its files hold. A photo's JSON never holds a plugin's data: a plugin's files name photos by ID.
+`spotlightZones` and `websiteSpotlight` are left from when spotlight zones listed photos; the zones list albums now ([Site Spotlight](../plugins/site-spotlight/docs/README.md)). `websiteSpotlight` still puts those photos first in an album without a [photo order](albums-and-tags.md#photo-order), in their old order; `spotlightZones` isn't read.
 
 Each plugin switched in **Settings → Plugins** is `plugins/<id>.json`, `{ "id": "bio", "enabled": false }`, combined into `plugins/PLUGINS.json`, which the portfolio's build reads to leave out the plugins that are off; a plugin with no file is on. See [Plugin architecture](plugin-architecture.md#the-portfolio).
-
-Each Grid view switched in **Settings → Grid**, the Grid plugin's page, is `grid-views/<view>.json`, `{ "id": "natural", "enabled": false }`, combined into `grid-views/GRIDVIEWS.json`, which the portfolio reads to leave out the views that are off; a view with no file is on. See [Portfolio Grid](../plugins/grid/docs/grid.md#switching-views-off).
-
-A photo's `reEdit` marks it to edit again, with a reason and the day it was marked, or is `null`; see [Re-editing a photo](replace-image.md).
-
-A photo's `lowerTier` is `true` when it's a Lower Tier photo, and left out (or `null`) otherwise; see [Lower Tier photos](lower-tier.md).
-
-A photo's `altText` describes what it shows for screen readers, and the portfolio uses it as its images' `alt`, or `null` until it's written; see [Alt text](alt-text.md).
-
-A photo's `colors` is its color summary, as the EXIF page's Colors tab shows it: the `average` color (hex, CIELAB and HCL), the share of the photo in each of 12 hue `buckets`, the `neutrals` (blacks, grays and whites) by lightness, and the mean `lightness` and `chroma`, and `peakChroma`, the chroma the most vivid tenth of its pixels reach (the 90th percentile), so a muted photo with a small vivid part still scores high. New photos get it when they're saved after uploading to R2 (see [Saving photo data to GitHub](saving-to-github.md)), and older files once Update Data's **Colors** has read it; see [Update Data](update-data.md).
-
-A photo's `faces` lists the areas pixelated on its versions, each `{ x, y, width, height, blocks }` with `shape`, `edge`, `rotation` and `keep` when set, so the Photo page's **Pixelate faces** card can edit them again; it's left out when none are. See [Pixelating faces](../plugins/face-pixelation/docs/README.md#saving).
-
-A photo's `perceptualHash` is 16 hex digits fingerprinting what it looks like, read from its Small version, so photos that look nearly the same can be put in a compare group together; see [Near duplicates](../plugins/compare/docs/README.md#near-duplicates). New photos get it when they're saved, and older files from **Find near duplicates** on the Compare page (`POST /api/data/perceptual-hashes`). It stays a photo field, since it describes the photo itself, while the groups it leads to are the Compare plugin's. Like `colors`, it isn't one of the fields Missing fields adds.
-
-A photo's `r2ExifEdits` lists each time fields were written into its original's EXIF in R2 (after the same change was made in Lightroom), with each field's old and new value; only photos edited that way have it, and the portfolio's build leaves it out. See [EXIF in R2](r2-exif.md).
 
 > **Frontend analogy:** it's a normalized store, like a Redux slice keyed by ID: each album and tag holds only the IDs of its photos, and each album or tag is stored once, so renaming one later changes a single file.

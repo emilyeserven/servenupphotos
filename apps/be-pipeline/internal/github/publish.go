@@ -92,7 +92,8 @@ type photoJSON struct {
 	// as what a photo shows that isn't a tag. The portfolio's build leaves it
 	// out.
 	Notes *string `json:"notes"`
-	File  string  `json:"file"`
+	// File is the photo's image file name, such as "DSCF0001.jpg".
+	File string `json:"file"`
 	// AddedDate is when the photo went on the portfolio (see addedField), or
 	// nil while it's a draft.
 	AddedDate *string `json:"addedDate"`

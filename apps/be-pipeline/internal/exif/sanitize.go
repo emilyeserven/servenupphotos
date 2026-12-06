@@ -24,25 +24,34 @@ type Sanitized struct {
 	// Notes is the photographer-only notes, plain text for the pipeline that
 	// the portfolio's build leaves out. Sanitize leaves it nil; it is written
 	// on the Photo page or by the Tag library.
-	Notes  *string `json:"notes"`
+	Notes *string `json:"notes"`
+	// Camera is the camera's make and model from the EXIF, such as
+	// "FUJIFILM X-T5", or the name a camera override gives it.
 	Camera *string `json:"camera"`
-	Lens   *string `json:"lens"`
+	// Lens is the lens's model from the EXIF, or the name a camera override
+	// gives it.
+	Lens *string `json:"lens"`
 	// Aperture is the f-number, such as 5.6 for f/5.6.
 	Aperture *float64 `json:"aperture"`
 	// Exposure is the exposure time in seconds as exiftool writes it, such
 	// as "1/60" or "2".
 	Exposure *string `json:"exposure"`
-	ISO      *int    `json:"iso"`
+	// ISO is the sensor sensitivity, such as 400.
+	ISO *int `json:"iso"`
 	// FocalLength is the lens's focal length in millimeters, such as 18 or
 	// 4.2, as the lens set it rather than its 35 mm equivalent.
 	FocalLength *float64 `json:"focalLength"`
-	GPSPosition *string  `json:"gpsPosition"`
+	// GPSPosition is where the photo was taken, from the EXIF, as
+	// "latitude, longitude" in decimal degrees.
+	GPSPosition *string `json:"gpsPosition"`
 	// CustomGPSPosition is a GPS position written on the Photo page, as
 	// "latitude, longitude" in decimal degrees, which the portfolio uses
 	// instead of GPSPosition. It leaves the EXIF one as it is. Sanitize
 	// leaves it nil.
 	CustomGPSPosition *string `json:"customGpsPosition"`
-	CreateDate        *string `json:"createDate"`
+	// CreateDate is when the photo was taken, from the EXIF, as exiftool
+	// writes dates ("2016:12:23 22:07:39").
+	CreateDate *string `json:"createDate"`
 	// CustomCreateDate is when the photo was taken, written on the Photo
 	// page as exiftool writes dates ("2016:12:23 22:07:39"), which the
 	// portfolio uses instead of CreateDate, as for a photo whose EXIF has no
@@ -59,15 +68,18 @@ type Sanitized struct {
 	CustomCity    *string `json:"customCity"`
 	CustomState   *string `json:"customState"`
 	CustomCountry *string `json:"customCountry"`
-	Country       *string `json:"country"`
+	// Country is the country from the EXIF.
+	Country *string `json:"country"`
 	// State is the state, province, prefecture or other region between the
 	// city and the country, from the EXIF's State or Province-State.
 	State *string `json:"state"`
-	City  *string `json:"city"`
+	// City is the city from the EXIF.
+	City *string `json:"city"`
 	// Width and Height are the original photo's size in pixels, as it is
 	// shown: swapped from the stored size when EXIF says to turn it 90°.
-	Width  *int   `json:"width"`
-	Height *int   `json:"height"`
+	Width  *int `json:"width"`
+	Height *int `json:"height"`
+	// Images are the links to the photo's published copies (see Images).
 	Images Images `json:"images"`
 
 	// IsSocialMediaEligible marks a photo that may be posted to social media,

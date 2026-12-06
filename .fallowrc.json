@@ -4,6 +4,7 @@
     "scripts/checks/*.mjs",
     "scripts/lint/rules/*.mjs",
     "scripts/migrations/*.mjs",
+    "scripts/reference/*.mjs",
     "plugins/*/portfolio/vite.ts",
     "scripts/storybook-api.mjs"
   ],
