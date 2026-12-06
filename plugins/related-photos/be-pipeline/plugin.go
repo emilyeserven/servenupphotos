@@ -1,6 +1,6 @@
 // Package relatedphotos registers the Related Photos plugin: the pipeline's Related Photos page,
 // which finds each photo's related photos and lets them be picked by hand, and the portfolio's
-// More like this drawer, which shows them (docs/more-like-this.md). Each photo's related photos
+// More like this drawer, which shows them (plugins/related-photos/docs/README.md). Each photo's related photos
 // are one photo data file, related-photos/<photo ID>.json, which Commit combines into
 // RELATEDPHOTOS.json as a kind of this plugin's own, so the photo files never name them. The
 // files stay as they are while the plugin is off.

@@ -1,7 +1,7 @@
 // Package likes registers the Likes plugin: liking photos on the portfolio and its My Likes page
-// (the plugin's portfolio part, docs/portfolio-likes.md), User Likes, where the photos people liked
+// (the plugin's portfolio part, plugins/likes/docs/portfolio-likes.md), User Likes, where the photos people liked
 // are imported one list per person, and Shared Likes, which finds the photos several of them liked
-// (docs/viewer-likes.md, docs/shared-likes.md). Each person's list is
+// (plugins/likes/docs/README.md, plugins/likes/docs/shared-likes.md). Each person's list is
 // one photo data file, likes/<person>.json, which Commit combines into LIKES.json as a kind of
 // this plugin's own. The files stay as they are while the plugin is off.
 package likes

@@ -1,6 +1,6 @@
 // Moves which photos are in each group of a kind out of the photo files and into the kind's own
 // files: each `<kind>/<id>.json` gets `"photos": [ids]`, and the `<kind>` key leaves every photo
-// file and ALLPHOTOS.json (docs/photographic-genres.md#on-a-photo). The combined file of the kind
+// file and ALLPHOTOS.json (plugins/genres/docs/README.md#on-a-photo). The combined file of the kind
 // (such as genres/ALLGENRES.json) is rebuilt from its files, and every changed file is formatted.
 //
 //   node scripts/migrations/groups-list-photos.mjs --kind genres

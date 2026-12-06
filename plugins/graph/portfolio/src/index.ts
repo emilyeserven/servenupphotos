@@ -3,7 +3,7 @@ import type { PortfolioPluginManifest } from "@servenup/portfolio/src/utils/plug
 
 /**
  * Graph: the portfolio's Graph page (`src/routes/graph/`), where a visitor makes a graph of their
- * own from the Numbers page's counts, and its link in the site menu (`docs/graph.md`).
+ * own from the Numbers page's counts, and its link in the site menu (`plugins/graph/docs/README.md`).
  */
 const manifest: PortfolioPluginManifest = {
   id: "graph",

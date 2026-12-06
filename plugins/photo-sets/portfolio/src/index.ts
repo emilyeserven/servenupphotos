@@ -6,7 +6,7 @@ import type { PortfolioPluginManifest } from "@servenup/portfolio/src/utils/plug
 /**
  * Photo Sets: keeps each set's photos together as one marker on the portfolio's map at every zoom,
  * drawn as a photo with another stacked behind it, with its row in the map's key
- * (`docs/photo-sets.md`). While the plugin is off, the map draws their photos like any other.
+ * (`plugins/photo-sets/docs/README.md`). While the plugin is off, the map draws their photos like any other.
  */
 const manifest: PortfolioPluginManifest = {
   id: "photo-sets",

@@ -1,5 +1,5 @@
 // Package changelog registers the Changelog plugin: the pipeline's Changelog page, which lists the
-// pull requests merged into the repository in Settings by day (docs/changelog.md). Its one route,
+// pull requests merged into the repository in Settings by day (plugins/changelog/docs/README.md). Its one route,
 // GET /changelog, reads the base branch's commits through the GitHub service; it keeps no data.
 package changelog
 

@@ -30,8 +30,8 @@ pnpm --filter @servenup/portfolio test       # when apps/portfolio/map-preview c
 
 ## 3. Docs
 
-- A change in behavior updates its `docs/<feature>.md`.
-- A new feature gets a new `docs/<feature>.md` that starts with its title, a blank line, then a sentence saying what the feature is and where it lives. No list names the docs. Backend ideas get a short "> **Frontend analogy:**" note.
+- A change in behavior updates its `docs/<feature>.md`, or a plugin's `plugins/<id>/docs/`.
+- A new feature gets a new `docs/<feature>.md` (a plugin's: a file in `plugins/<id>/docs/`, its main doc `README.md`) that starts with its title, a blank line, then a sentence saying what the feature is and where it lives. No list names the docs. Backend ideas get a short "> **Frontend analogy:**" note.
 - Touch the README itself only for setup, commands or deployment.
 
 ## 4. Screenshots

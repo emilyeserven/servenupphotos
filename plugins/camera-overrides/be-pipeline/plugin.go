@@ -1,6 +1,6 @@
 // Package cameraoverrides registers the Camera Overrides plugin: what to write instead of a
 // camera's or a lens's EXIF values, such as "Fujifilm X-T5" for a camera whose EXIF says "X-T5"
-// (docs/camera-overrides.md). Each camera's rules are one photo data file,
+// (plugins/camera-overrides/docs/README.md). Each camera's rules are one photo data file,
 // camera-overrides/<id>.json, combined by Commit into CAMERAOVERRIDES.json, and each lens's are
 // one in camera-overrides-lenses/, combined into CAMERAOVERRIDESLENSES.json. The host applies
 // them through the plugin's FieldRules. While the plugin is off, the files stay as they are, new

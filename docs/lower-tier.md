@@ -1,6 +1,6 @@
 # Lower Tier photos
 
-A **Lower Tier** photo is one you like and may put in an album or a [trip line](trip-lines.md), but that shouldn't be shown unless you choose to show it. The mark is only set and read in the pipeline for now: the portfolio doesn't hide Lower Tier photos yet.
+A **Lower Tier** photo is one you like and may put in an album or a [trip line](../plugins/trips/docs/trip-lines.md), but that shouldn't be shown unless you choose to show it. The mark is only set and read in the pipeline for now: the portfolio doesn't hide Lower Tier photos yet.
 
 ## The field
 
@@ -14,7 +14,7 @@ In the Gallery and on the Compare page the mark is a [local edit](combined-data-
 
 - **Photo page:** the **Lower Tier** card under **Re-edit** in the Details section has a **Lower Tier photo** switch. Flipping it is an unsaved change like the photo's other fields: **Save changes** lights up, the Details and JSON sections are marked, and the JSON section shows the `lowerTier` the save writes. The switch starts from a mark set in the Gallery or on the Compare page that's still waiting for Commit, and saving drops that local edit, since the saved file has the mark now.
 - **Gallery:** with **Select** on, the **Lower Tier** card under **Add albums, tags and genres** marks every chosen photo (**Mark N photos Lower Tier**) or takes the mark off. The selection stays, so the same photos can be given albums and tags too.
-- **Compare:** each photo of an open [compare group](compare-groups.md#the-compare-page) has a **Lower Tier** button beside **Pick as winner**, so a frame that won't be posted but is still worth keeping can be marked while the group's photos are side by side. It stays in the group, and clicking it again takes the mark off.
+- **Compare:** each photo of an open [compare group](../plugins/compare/docs/README.md#the-compare-page) has a **Lower Tier** button beside **Pick as winner**, so a frame that won't be posted but is still worth keeping can be marked while the group's photos are side by side. It stays in the group, and clicking it again takes the mark off.
 
 ## Seeing it
 

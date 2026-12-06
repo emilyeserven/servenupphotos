@@ -15,7 +15,7 @@ const localData = Object.values(
 
 /**
  * entries, each with the tags and genres whose files list it, as `tags` and `genres`
- * (`docs/tags-plugin.md`, `docs/photographic-genres.md`).
+ * (`plugins/tags/docs/README.md`, `plugins/genres/docs/README.md`).
  */
 function photosWithGroups(entries: PhotoEntry[]): PhotoEntry[] {
   return withGroupMembers(withGroupMembers(entries, tags, "tags"), genres, "genres");

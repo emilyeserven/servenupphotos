@@ -1,5 +1,5 @@
 // Package bio registers the Bio plugin: the Bio page, where the bio the portfolio will show about
-// the photographer is written, with its photos in order (docs/bio.md). The bio is one photo data
+// the photographer is written, with its photos in order (plugins/bio/docs/README.md). The bio is one photo data
 // file, bio/bio.json, which Commit combines into ALLBIO.json as a kind of this plugin's own; its
 // self-portraits are put in R2 when they're uploaded.
 package bio

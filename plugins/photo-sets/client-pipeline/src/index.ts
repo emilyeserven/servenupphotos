@@ -4,7 +4,7 @@ import type { PluginManifest } from "@servenup/client-pipeline/src/utils/plugin-
 /**
  * Photo Sets: the Photo Sets page (`src/routes/photo-sets/`), where a few photos are kept together
  * as one marker on the portfolio's map at every zoom, linked from the sidebar's Organize section
- * (`docs/photo-sets.md`).
+ * (`plugins/photo-sets/docs/README.md`).
  */
 const manifest: PluginManifest = {
   id: "photo-sets",

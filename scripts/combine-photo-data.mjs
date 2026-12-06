@@ -106,7 +106,7 @@ function withFile(entries, data, identity, leftOut) {
 /**
  * For each kind whose files keep photos off the portfolio, the photo IDs an entry hides: a Compare
  * group's file hides the photos that lost in it (its `unselected`), as its `HidesPhoto` does for the
- * pipeline's Commit (see docs/compare-groups.md).
+ * pipeline's Commit (see plugins/compare/docs/README.md).
  */
 const HIDES_PHOTO = {
   compare: (entry) =>
@@ -126,7 +126,7 @@ function hiddenPhotos(entriesOf) {
 
 /**
  * Whether a photo is a casual photo of a place visited, shown only on its day's Trip page, so the
- * pipeline's Commit always leaves it out of ALLPHOTOS.json (see docs/trip-pages.md).
+ * pipeline's Commit always leaves it out of ALLPHOTOS.json (see plugins/trips/docs/trip-pages.md).
  */
 function isCasual(photo) {
   return photo?.casual === true;

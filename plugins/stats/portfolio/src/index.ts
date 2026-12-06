@@ -3,7 +3,7 @@ import type { PortfolioPluginManifest } from "@servenup/portfolio/src/utils/plug
 
 /**
  * Stats: the portfolio's Numbers page (`src/routes/stats/`), which counts the photos by gear, place
- * and time, and its link in the site menu (`docs/portfolio-stats.md`).
+ * and time, and its link in the site menu (`plugins/stats/docs/README.md`).
  */
 const manifest: PortfolioPluginManifest = {
   id: "stats",

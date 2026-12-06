@@ -2,7 +2,7 @@
 
 A photography portfolio (`apps/portfolio`, static, GitHub Pages) and the local "pipeline" tool that feeds it photo data: `apps/client-pipeline` (React UI) → `apps/bff-pipeline` (Fastify) → `apps/be-pipeline` (Go). The pipeline reads photos, uploads them to Cloudflare R2, and keeps one JSON file per photo as a change waiting for Commit (`docs/pending-changes.md`). The pipeline's **Commit** button is its only write of photo data to GitHub: one commit to an **Add photo data** pull request with every waiting file and `ALLPHOTOS.json` rebuilt from them, which the portfolio reads.
 
-The README covers setup and commands. Each feature's behavior is in `docs/<feature>.md`, which starts with a sentence saying what it covers. Read the doc for the feature you're changing instead of the whole README.
+The README covers setup and commands. Each feature's behavior is in `docs/<feature>.md`, or a plugin's in `plugins/<id>/docs/README.md`, which starts with a sentence saying what it covers. Read the doc for the feature you're changing instead of the whole README.
 
 ## Map
 
