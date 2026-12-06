@@ -118,6 +118,31 @@ func (p pluginData) own(folder string) plugin.DataKind {
 	return p.kinds[i]
 }
 
+// pluginAlbums sets one plugin's own fields (its AlbumFields) in the album
+// files, with the GitHub settings from Settings.
+type pluginAlbums struct {
+	store *settings.Store
+	gh    *github.Client
+	keys  []string
+}
+
+// SetFields makes each of fields in its album's file as changes waiting for
+// Commit (github.SetAlbumFields), refusing a field the plugin doesn't fill.
+func (p pluginAlbums) SetFields(ctx context.Context, fields []plugin.AlbumField) (any, error) {
+	const failed = "Couldn't save the albums."
+	for _, f := range fields {
+		if !slices.Contains(p.keys, f.Key) {
+			return nil, &plugin.Failure{Status: http.StatusInternalServerError, Message: failed, Body: errorBody(failed)}
+		}
+	}
+	cfg, err := p.store.GitHub()
+	if err != nil {
+		return nil, pluginFailure(settingsFailed(err))
+	}
+	result, err := p.gh.SetAlbumFields(ctx, cfg, fields)
+	return result, pluginFailure(err)
+}
+
 // pluginGroups reads the photo files and saves one plugin's groups that list
 // their photos (its DataKinds with ListsPhotos), with the GitHub settings
 // from Settings.

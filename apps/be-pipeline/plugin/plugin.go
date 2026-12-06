@@ -66,6 +66,10 @@ type Plugin struct {
 	// files count as the plugin's data on the Plugins settings page next to
 	// its DataKinds' files. May be nil.
 	DataFolders []string
+	// AlbumFields are the keys of an album file the plugin's pages fill, such
+	// as Site Spotlight's "spotlightZones": the only ones Services.Albums
+	// lets the plugin set. May be nil.
+	AlbumFields []string
 	// PhotoFields are the keys of a photo file the plugin's pages fill, such
 	// as Quality Check's "reEdit": a photo with a value under one
 	// counts as the plugin's data on the Plugins settings page. May be nil.
@@ -116,6 +120,9 @@ type Services struct {
 	// Data saves the plugin's own data files (its DataKinds) as changes
 	// waiting for Commit.
 	Data Data
+	// Albums sets the plugin's AlbumFields in the host's album files, as
+	// changes waiting for Commit.
+	Albums Albums
 	// PhotoGroups reads the photo files and saves the plugin's groups that
 	// list their photos, such as tags.
 	PhotoGroups PhotoGroups
@@ -168,6 +175,12 @@ func ownsPattern(id, pattern string) bool {
 
 // kebab is a plugin ID: lowercase words joined by hyphens.
 var kebab = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
+
+// IsKebab reports whether id is lowercase words joined by hyphens, as the
+// IDs of plugins, albums and spotlight zones are, such as "grid-header".
+func IsKebab(id string) bool {
+	return kebab.MatchString(id)
+}
 
 var (
 	mu         sync.Mutex
