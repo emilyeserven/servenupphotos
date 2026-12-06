@@ -287,6 +287,18 @@ const RELATED_PHOTOS = {
   requires: [],
 };
 
+/** The Site Spotlight plugin, switched on, as GET /api/plugins lists it. */
+const SITE_SPOTLIGHT = {
+  id: "site-spotlight",
+  name: "Site Spotlight",
+  description:
+    "Pick the album each spotlight zone of the portfolio shows, such as behind the homepage, and where each photo is cropped.",
+  icon: "sparkles",
+  enabled: true,
+  switchedOn: true,
+  requires: ["albums"],
+};
+
 /** The Smart Albums plugin, switched on, as GET /api/plugins lists it. */
 const SMART_ALBUMS = {
   id: "smart-albums",
@@ -383,6 +395,7 @@ export function pluginsFixtures() {
         QUALITY_CHECK,
         RAW_VS_EDITED,
         RELATED_PHOTOS,
+        SITE_SPOTLIGHT,
         SMART_ALBUMS,
         STATS,
         TAGS,
@@ -414,6 +427,7 @@ export function pluginsFixtures() {
     "PUT /api/plugins/quality-check": ({ body }) => switched(QUALITY_CHECK, body),
     "PUT /api/plugins/raw-vs-edited": ({ body }) => switched(RAW_VS_EDITED, body),
     "PUT /api/plugins/related-photos": ({ body }) => switched(RELATED_PHOTOS, body),
+    "PUT /api/plugins/site-spotlight": ({ body }) => switched(SITE_SPOTLIGHT, body),
     "PUT /api/plugins/smart-albums": ({ body }) => switched(SMART_ALBUMS, body),
     "PUT /api/plugins/stats": ({ body }) => switched(STATS, body),
     "PUT /api/plugins/tags": ({ body }) => switched(TAGS, body),

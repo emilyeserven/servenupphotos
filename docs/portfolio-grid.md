@@ -2,7 +2,7 @@
 
 The portfolio's Grid (`/grid`, `routes/grid.tsx`) shows every photo with resized versions in R2, newest first, in one of three views picked at the top right (`?view=`): **Square** tiles (the default), **Natural** tiles, or a **Table**. Its **Show filters** panel has the filters in [Portfolio Filters](portfolio-filters.md), including the camera filters, and a **Visuals** button for colors and orientation (see [Portfolio Color](portfolio-color.md#on-the-grid-page)); they apply to every view. Clicking a photo opens the [photo viewer](photo-viewer.md).
 
-When an album is picked for the **Grid Header** zone on the pipeline's [Site Spotlight](publish/site-spotlight.md) page, its photos fade in and out across the top of the page, up to 30% of the screen's height, fading into the background, with the title and filters under them (see [Header spotlights](publish/site-spotlight.md#header-spotlights)).
+When an album is picked for the **Grid Header** zone on the pipeline's [Site Spotlight](../plugins/site-spotlight/docs/README.md) page, its photos fade in and out across the top of the page, up to 30% of the screen's height, fading into the background, with the title and filters under them (see [Header spotlights](../plugins/site-spotlight/docs/README.md#header-spotlights)).
 
 The tile views have **Sort** and **Display Options** at the right end of the row with the search and **Show filters** (the Table has neither).
 

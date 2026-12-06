@@ -1,11 +1,6 @@
-import { HeaderPreview } from "#components/header-preview";
-import { SpotlightPlacement } from "#components/spotlight-placement";
-import { SpotlightPreview } from "#components/spotlight-preview";
-import { Button } from "#components/ui/button";
-import type { SocialPhoto } from "#queries/publish";
-import { useLocalEditsStore } from "#stores/local-edits";
-import { SPOTLIGHT_ZONE_FOCUS } from "#utils/photo-fields";
-import type { SpotlightZone } from "#utils/site-spotlight";
+import { HeaderPreview } from "#routes/site-spotlight/-components/HeaderPreview";
+import { SpotlightPlacement } from "#routes/site-spotlight/-components/SpotlightPlacement";
+import { SpotlightPreview } from "#routes/site-spotlight/-components/SpotlightPreview";
 import {
   type Focus,
   clickedFocus,
@@ -13,8 +8,13 @@ import {
   wholePhoto,
   zoneFocusChange,
   zoneFocusOf,
-} from "#utils/spotlight-focus-edits";
-import { previewOf } from "#utils/spotlight-preview";
+} from "#routes/site-spotlight/-utils/spotlight-focus-edits";
+import { previewOf } from "#routes/site-spotlight/-utils/spotlight-preview";
+import type { SpotlightZone } from "#utils/site-spotlight";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
+import { useLocalEditsStore } from "@servenup/client-pipeline/src/stores/local-edits";
+import { SPOTLIGHT_ZONE_FOCUS } from "@servenup/client-pipeline/src/utils/photo-fields";
 import type { ZoneFocus } from "@servenup/shared/utils/photos";
 
 /**

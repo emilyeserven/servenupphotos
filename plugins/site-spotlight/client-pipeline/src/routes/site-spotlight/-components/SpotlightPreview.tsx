@@ -1,9 +1,9 @@
 import { CalendarClock, Grid3x3, MapPin } from "lucide-react";
 import { type CSSProperties, useLayoutEffect, useRef, useState } from "react";
-import { FallbackImage } from "#components/fallback-image";
-import { offlineSmallUrl } from "#utils/offline-thumbnails";
-import type { Focus } from "#utils/spotlight-focus-edits";
-import { cn } from "#utils/utils";
+import type { Focus } from "#routes/site-spotlight/-utils/spotlight-focus-edits";
+import { FallbackImage } from "@servenup/client-pipeline/src/components/fallback-image";
+import { offlineSmallUrl } from "@servenup/client-pipeline/src/utils/offline-thumbnails";
+import { cn } from "@servenup/client-pipeline/src/utils/utils";
 import { type Size, objectPosition } from "@servenup/shared/utils/spotlight-focus";
 
 /** What a spotlight preview shows: one photo, as the portfolio's homepage would. */

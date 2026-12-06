@@ -11,4 +11,4 @@ Each part of Publish has its own file in [`publish/`](publish). The Instagram ca
 - [Planned Posts](../plugins/instagram/docs/planned-posts.md)
 - [The Instagram queue, which posts on its own](../plugins/post-to-instagram/docs/README.md)
 - [Social media posts](publish/social-media-posts.md)
-- [Site Spotlight, focus spots and header spotlights](publish/site-spotlight.md)
+- [Site Spotlight, focus spots and header spotlights](../plugins/site-spotlight/docs/README.md)

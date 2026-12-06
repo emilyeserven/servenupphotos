@@ -29,6 +29,7 @@ import (
 	_ "github.com/emilyeserven/servenupphotos/plugins/quality-check/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/raw-vs-edited/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/related-photos/be-pipeline"
+	_ "github.com/emilyeserven/servenupphotos/plugins/site-spotlight/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/smart-albums/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/stats/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/tags/be-pipeline"
