@@ -58,7 +58,7 @@ func (c *Client) saveCombined(w *workspace, trip Trip, removed []ScanChange) (Co
 	return CombineResult{pendingSave: saved, Path: file, Data: changes[len(changes)-1].After}, nil
 }
 
-// combinedTripFiles is the removal of each Trip in ids, from the timeline folder
+// combinedTripFiles is the removal of each Trip in ids, from the trips folder
 // or, for one saved before, the trip lines folder. It fails unless there are
 // at least two, each a Trip.
 func combinedTripFiles(w *workspace, ids []string) ([]ScanChange, *PublishError) {

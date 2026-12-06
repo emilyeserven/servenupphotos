@@ -12,7 +12,7 @@ import (
 
 // storyIDPrefix starts the ID of every day's story file. Stories are kept in
 // the trip lines folder, next to the days' lines and the Trips, so they're
-// combined into TRIPLINES.json, listed as changes and committed like them; a
+// combined into TRIPSLINES.json, listed as changes and committed like them; a
 // day's line is named by its date and a Trip starts with "trip-", so none of
 // the three meet.
 const storyIDPrefix = "story-"
@@ -72,7 +72,7 @@ type StoryPhoto struct {
 	After string `json:"after,omitempty"`
 }
 
-// SaveTripStory saves story as <folder>/triplines/story-<day>.json, new or
+// SaveTripStory saves story as <folder>/trips-lines/story-<day>.json, new or
 // replacing the one there, in the pending changes. It fails when a photo
 // wasn't taken that day, is listed twice, or a row has too many photos.
 func (c *Client) SaveTripStory(ctx context.Context, gh settings.GitHub, story TripStory) (EntryResult, error) {

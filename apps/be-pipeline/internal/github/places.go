@@ -38,11 +38,11 @@ var (
 	Captions      = EntryKind{Name: "caption template", Folder: "captions", AllFile: "CAPTIONS.json"}
 	// Trips name runs of days, such as "Japan", which the portfolio's
 	// Timeline shows beside those days, with the legs travelled between them.
-	// They're kept in the timeline folder, as the timeline labels were.
-	Trips = EntryKind{Name: "Trip", Folder: "timeline", AllFile: "TIMELINE.json"}
+	// They're kept in the trips folder.
+	Trips = EntryKind{Name: "Trip", Folder: "trips", AllFile: "TRIPS.json"}
 	// TripLines are the days' routes, drawn on the portfolio's map: one file
 	// per day, named by the day.
-	TripLines = EntryKind{Name: "trip line", Folder: "triplines", AllFile: "TRIPLINES.json"}
+	TripLines = EntryKind{Name: "trip line", Folder: "trips-lines", AllFile: "TRIPSLINES.json"}
 	// PluginSwitches are the switches in Settings → Plugins, one file per
 	// plugin, named by its ID, which the portfolio's build reads to leave out
 	// the plugins that are off.

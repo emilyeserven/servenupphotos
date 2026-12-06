@@ -16,12 +16,12 @@ var tripKorea = Trip{ID: "kyoto", Name: " Kyoto ", Start: "2026-09-23", End: "20
 
 func TestSaveTrip(t *testing.T) {
 	_, c := newMainRepo(t, with(tripPhotos, map[string]string{
-		dataRoot + "/timeline/seoul.json": `{"id":"seoul","name":"Seoul","start":"2026-08-01","end":"2026-08-03"}`,
+		dataRoot + "/trips/seoul.json": `{"id":"seoul","name":"Seoul","start":"2026-08-01","end":"2026-08-03"}`,
 	}))
 	if _, err := c.SaveTrip(t.Context(), placesGH, tripKorea); err != nil {
 		t.Fatalf("SaveTrip() error = %v", err)
 	}
-	saved := staged(t, c, dataRoot+"/timeline/kyoto.json")
+	saved := staged(t, c, dataRoot+"/trips/kyoto.json")
 	if !strings.Contains(saved, `"name": "Kyoto"`) || !strings.Contains(saved, `"mode": "ferry"`) {
 		t.Errorf("saved %s", saved)
 	}
@@ -62,7 +62,7 @@ func TestSaveTrip(t *testing.T) {
 	if _, err := c.SaveTrip(t.Context(), placesGH, Trip{ID: "busan", Name: "Busan", Start: "2026-11-01", End: "2026-11-01"}); err != nil {
 		t.Fatalf("no legs: SaveTrip() error = %v", err)
 	}
-	if saved := staged(t, c, dataRoot+"/timeline/busan.json"); strings.Contains(saved, "legs") {
+	if saved := staged(t, c, dataRoot+"/trips/busan.json"); strings.Contains(saved, "legs") {
 		t.Errorf("no legs: saved %s", saved)
 	}
 	// Saving it again over its own days isn't an overlap.
@@ -76,7 +76,7 @@ func TestSaveTrip(t *testing.T) {
 
 func TestLegacyTrip(t *testing.T) {
 	legacy := `{"id":"trip-kyoto","name":"Kyoto","start":"2026-09-23","end":"2026-09-24","legs":[]}`
-	_, c := newMainRepo(t, with(tripPhotos, map[string]string{dataRoot + "/triplines/trip-kyoto.json": legacy}))
+	_, c := newMainRepo(t, with(tripPhotos, map[string]string{dataRoot + "/trips-lines/trip-kyoto.json": legacy}))
 	w, perr := c.workspace(t.Context(), placesGH)
 	if perr != nil {
 		t.Fatal(perr)
@@ -90,14 +90,14 @@ func TestLegacyTrip(t *testing.T) {
 	if !errors.As(err, &perr2) || perr2.Status != http.StatusConflict {
 		t.Errorf("overlap: SaveTrip() error = %v, want 409", err)
 	}
-	// Saving it moves it to the timeline folder.
+	// Saving it moves it to the trips folder.
 	trip := tripKorea
 	trip.ID = "trip-kyoto"
 	if _, err := c.SaveTrip(t.Context(), placesGH, trip); err != nil {
 		t.Fatalf("SaveTrip() error = %v", err)
 	}
-	staged(t, c, dataRoot+"/timeline/trip-kyoto.json")
-	if f, _ := stagedContent(t, c, dataRoot+"/triplines/trip-kyoto.json"); !f.Deleted {
+	staged(t, c, dataRoot+"/trips/trip-kyoto.json")
+	if f, _ := stagedContent(t, c, dataRoot+"/trips-lines/trip-kyoto.json"); !f.Deleted {
 		t.Error("the trip lines folder's copy wasn't removed")
 	}
 }
@@ -114,7 +114,7 @@ func TestCommitCombinedBakesTrips(t *testing.T) {
 	if got.Counts["tripLegs"] != 2 || got.Counts["tripLineSegments"] != 0 {
 		t.Errorf("counts = %v", got.Counts)
 	}
-	baked := f.committedTree()[dataRoot+"/triplines/"+TripLinesMapFile]
+	baked := f.committedTree()[dataRoot+"/trips-lines/"+TripLinesMapFile]
 	// The ferry leaves from Sep 23's last photo (12, at the station) and
 	// arrives at Sep 24's first (13).
 	for _, want := range []string{`"mode": "ferry"`, `"trip": "kyoto"`, `"arrive": "2026-09-24"`, `"photos": [12, 13]`, `[135.9, 35.1]`, `"mode": "flight"`, `"end": "Home"`} {

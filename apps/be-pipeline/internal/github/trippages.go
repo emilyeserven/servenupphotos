@@ -10,7 +10,7 @@ import (
 // TripPagesFile is the days' stories baked for the portfolio's Trip pages:
 // one page per Trip with a story on any of its days, with those days' stories
 // in order, and one page for each day with a story in no Trip. Commit makes it
-// in the trip lines folder, next to TRIPLINES.json, and the combined list
+// in the trip lines folder, next to TRIPSLINES.json, and the combined list
 // leaves it out (see isDataFile), so the portfolio reads only the stories and
 // not every line's path.
 const TripPagesFile = "TRIPPAGES.json"

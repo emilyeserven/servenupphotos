@@ -53,7 +53,7 @@ Over the top left corner, beside the title on wider screens and under it on phon
 
 ## Trip lines
 
-Under the photos, the map draws the trip lines of the days its photos were taken, so the date range and the other filters narrow them too (`components/trip-lines-layer.tsx`). They come from `triplines/TRIPLINES.geo.json`, which the pipeline's Commit bakes (see [Trip lines](trip-lines/baked-map.md)), loaded the first time the map draws them (`utils/trip-lines-map.ts`):
+Under the photos, the map draws the trip lines of the days its photos were taken, so the date range and the other filters narrow them too (`components/trip-lines-layer.tsx`). They come from `trips-lines/TRIPLINES.geo.json`, which the pipeline's Commit bakes (see [Trip lines](trip-lines/baked-map.md)), loaded the first time the map draws them (`utils/trip-lines-map.ts`):
 
 - Walks are solid blue (lighter in dark mode).
 - A hop along the bus, subway or train line it rode is solid in that line's color, or a deep blue (`tripColors().ride`) when the line has no color of its own, such as one from Japan's rail map: a feature with a `line` name is a ride even without a `colour`.

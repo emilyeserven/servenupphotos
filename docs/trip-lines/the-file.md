@@ -1,6 +1,6 @@
 # The file
 
-Each day with a line is one file, `triplines/<YYYY-MM-DD>.json`, and **Commit** combines them into `triplines/TRIPLINES.json` the way it combines the [Trips](../trips.md) into `TIMELINE.json`:
+Each day with a line is one file, `trips-lines/<YYYY-MM-DD>.json`, and **Commit** combines them into `trips-lines/TRIPSLINES.json` the way it combines the [Trips](../trips.md) into `TRIPS.json`:
 
 ```json
 {

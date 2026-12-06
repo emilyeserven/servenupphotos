@@ -8,7 +8,7 @@ import (
 
 // refreshAutoLines writes each automatic trip line file again with its
 // segments as the photos with changes made draw it, when they differ from the
-// ones saved, so the file and TRIPLINES.json keep the line Commit bakes. Each
+// ones saved, so the file and TRIPSLINES.json keep the line Commit bakes. Each
 // file is printed the way oxfmt formats it, since this runs after the other
 // changes are formatted.
 func (w *workspace) refreshAutoLines(changes map[string][]byte) *PublishError {

@@ -81,6 +81,6 @@ The lines query is kept light: near the first photo it looks only at the ways th
 
 A hop's line is kept with the mode it was picked for. Changing the hop to another kind of travel leaves the line out, and changing it back before saving brings it back. The walks to and from the stations are straight lines; Snap to streets doesn't route them.
 
-The page reads the day files from the [combined data store](../combined-data-store.md)'s `TRIPLINES.json` with the changes since made over it, so a saved line shows at once. It (and each Trip's page) waits until the changes waiting for Commit that the backend kept from before a reload are made over the lists too (`hooks/use-session-data.ts`), so the editors start from where the session left off rather than from the committed files, and don't miss changes that arrive a moment after the lists.
+The page reads the day files from the [combined data store](../combined-data-store.md)'s `TRIPSLINES.json` with the changes since made over it, so a saved line shows at once. It (and each Trip's page) waits until the changes waiting for Commit that the backend kept from before a reload are made over the lists too (`hooks/use-session-data.ts`), so the editors start from where the session left off rather than from the committed files, and don't miss changes that arrive a moment after the lists.
 
 The portfolio doesn't draw the lines yet; that's the next step.

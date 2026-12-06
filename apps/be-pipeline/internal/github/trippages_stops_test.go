@@ -32,7 +32,7 @@ func TestCasualPhotos(t *testing.T) {
 	if all := tree[dataRoot+"/photos/"+AllPhotosFile]; strings.Contains(all, `"Ramen"`) {
 		t.Errorf("%s has the casual photo:\n%s", AllPhotosFile, all)
 	}
-	pages := tree[dataRoot+"/triplines/"+TripPagesFile]
+	pages := tree[dataRoot+"/trips-lines/"+TripPagesFile]
 	for _, want := range []string{`"name": "Ramen shop"`, `"after": 10`, `"id": 15`, `f-medium.webp`, `"width": 400`, `"name": "Nothing casual"`, `"place": "ramen-shop"`, `"localScript": "ラーメン屋"`} {
 		if !strings.Contains(pages, want) {
 			t.Errorf("%s has no %s:\n%s", TripPagesFile, want, pages)

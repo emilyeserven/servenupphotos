@@ -243,7 +243,7 @@ export const added = {
   ],
   triplines: [
     {
-      path: `${FOLDER}/triplines/2026-10-01.json`,
+      path: `${FOLDER}/trips-lines/2026-10-01.json`,
       data: {
         id: "2026-10-01",
         day: "2026-10-01",
@@ -276,7 +276,7 @@ export const added = {
       },
     },
     {
-      path: `${FOLDER}/triplines/story-2026-10-01.json`,
+      path: `${FOLDER}/trips-lines/story-2026-10-01.json`,
       data: {
         id: "story-2026-10-01",
         date: "2026-10-01",
@@ -298,7 +298,7 @@ export const added = {
       },
     },
     {
-      path: `${FOLDER}/triplines/2026-10-26.json`,
+      path: `${FOLDER}/trips-lines/2026-10-26.json`,
       data: {
         id: "2026-10-26",
         day: "2026-10-26",
@@ -372,7 +372,7 @@ export const added = {
   ],
   timeline: [
     {
-      path: `${FOLDER}/timeline/japan-2026-09-22.json`,
+      path: `${FOLDER}/trips/japan-2026-09-22.json`,
       data: {
         id: "japan-2026-09-22",
         name: "Japan",
@@ -429,7 +429,7 @@ export const added = {
       },
     },
     {
-      path: `${FOLDER}/timeline/korea-2026-09-20.json`,
+      path: `${FOLDER}/trips/korea-2026-09-20.json`,
       data: { id: "korea-2026-09-20", name: "Korea", start: "2026-09-20", end: "2026-09-21" },
     },
   ],
