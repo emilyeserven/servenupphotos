@@ -14,7 +14,7 @@ import (
 )
 
 // EntryKind is a kind of data file the pipeline saves whole, by ID: places,
-// localizations, custom lenses, caption templates and plugin switches, and each plugin's own kinds (plugin.DataKind). Each is one JSON file in its kind's folder, and Commit
+// localizations, caption templates and plugin switches, and each plugin's own kinds (plugin.DataKind). Each is one JSON file in its kind's folder, and Commit
 // combines them into the kind's AllFile.
 type EntryKind struct {
 	// Name is the kind's singular name, as shown: "place" or "localization".
@@ -27,14 +27,11 @@ type EntryKind struct {
 
 // The entry kinds. A photo lists its places by ID in its "places" key; a
 // localization notes how a country, city or place is written and said; a
-// custom lens is one EXIF doesn't
-// name, such as a manual lens, which a photo can be given on the Photo page; a
 // caption template is a social media caption with placeholders for a photo's
 // fields, which the Photo page fills in.
 var (
 	Places        = EntryKind{Name: "place", Folder: "places", AllFile: "PLACES.json"}
 	Localizations = EntryKind{Name: "localization", Folder: "localizations", AllFile: "LOCALIZATIONS.json"}
-	Lenses        = EntryKind{Name: "custom lens", Folder: "lenses", AllFile: "LENSES.json"}
 	Captions      = EntryKind{Name: "caption template", Folder: "captions", AllFile: "CAPTIONS.json"}
 	// PluginSwitches are the switches in Settings → Plugins, one file per
 	// plugin, named by its ID, which the portfolio's build reads to leave out
@@ -44,7 +41,7 @@ var (
 	// Portfolio, one file per view, named by its ?view= value, which the
 	// portfolio reads to leave out the views that are off.
 	GridViews  = EntryKind{Name: "Grid view switch", Folder: "grid-views", AllFile: "GRIDVIEWS.json"}
-	entryKinds = []EntryKind{Places, Localizations, Lenses, Captions, PluginSwitches, GridViews}
+	entryKinds = []EntryKind{Places, Localizations, Captions, PluginSwitches, GridViews}
 )
 
 // EntryKindByFolder returns the entry kind whose folder is folder, such as

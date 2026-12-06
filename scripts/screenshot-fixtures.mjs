@@ -14,7 +14,6 @@ import { bioFixtures } from "./fixtures/bio.mjs";
 import { booksFixtures } from "./fixtures/books.mjs";
 import { bucketFixtures } from "./fixtures/bucket.mjs";
 import { cameraOverridesFixtures } from "./fixtures/camera-overrides.mjs";
-import { camerasFixtures } from "./fixtures/cameras.mjs";
 import { captionsFixtures } from "./fixtures/captions.mjs";
 import { changelogFixtures } from "./fixtures/changelog.mjs";
 import { compareFixtures } from "./fixtures/compare.mjs";
@@ -26,6 +25,7 @@ import { gridviewsFixtures } from "./fixtures/gridviews.mjs";
 import { hermesFixtures } from "./fixtures/hermes.mjs";
 import { inflightFixtures } from "./fixtures/inflight.mjs";
 import { instagramFixtures } from "./fixtures/instagram.mjs";
+import { lensesFixtures } from "./fixtures/lenses.mjs";
 import { likesFixtures } from "./fixtures/likes.mjs";
 import { metadataGroupsFixtures } from "./fixtures/metadata-groups.mjs";
 import { organizeFixtures } from "./fixtures/organize.mjs";
@@ -64,7 +64,6 @@ export function defaultFixtures() {
     booksFixtures(),
     bucketFixtures(),
     cameraOverridesFixtures(),
-    camerasFixtures(),
     captionsFixtures(),
     changelogFixtures(),
     compareFixtures(),
@@ -76,6 +75,7 @@ export function defaultFixtures() {
     hermesFixtures(),
     inflightFixtures(),
     instagramFixtures(),
+    lensesFixtures(),
     likesFixtures(),
     metadataGroupsFixtures(),
     organizeFixtures(),

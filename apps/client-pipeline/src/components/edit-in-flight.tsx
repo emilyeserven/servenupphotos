@@ -269,9 +269,10 @@ function LensCards({ edit, disabled }: { edit: Edit; disabled: boolean }) {
       disabled={disabled}
     >
       <LensSection
+        photo={savedData}
         value={lensEdit}
         onChange={(choice) => setLensEdit({ ...lensEdit, ...choice })}
-        lenses={settings.lenses}
+        rules={settings.rules}
         defaultOpen={hasLensChoice(savedLensChoice(savedData))}
         disabled={disabled}
       />

@@ -4,6 +4,7 @@ import type { Edit, Save } from "#components/edit-in-flight/use-edit";
 import type { Group } from "#queries/organize";
 import type { InFlightFileRead, PublishedFile } from "#queries/photos";
 import type { PixelateSave } from "#queries/versions";
+import type { LensChoice } from "#utils/custom-lens";
 import type { FaceBox } from "#utils/face-boxes";
 import type { PlannedPhoto } from "#utils/instagram-planned";
 import type { DayPhoto, PlannedShift } from "#utils/timezone-shift-plan";
@@ -103,6 +104,18 @@ export interface SlotProps {
     disabled: boolean;
     /** Puts the LLM's answer in the box, ready to review. */
     onAnswer: (answer: string) => void;
+  };
+  /**
+   * In the Photo page's Lens card (a new photo) or the Lens section of its Lens and overrides card (a
+   * saved one), above the Manual/unknown aperture box: what picks the photo's lens, as Custom Lenses'
+   * dropdown.
+   */
+  "photo-page.lens": {
+    value: LensChoice;
+    /** Changes the choice, which saving writes into the photo's JSON with the field rules applied. */
+    onChange: (value: LensChoice) => void;
+    /** The photo is saved, or saving. */
+    disabled: boolean;
   };
   /** In the Photo page's Image section, under the Square Thumbnail: a card for the photo in R2, such as Pixelate faces. */
   "photo-page.image": {

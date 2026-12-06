@@ -2,7 +2,7 @@ import { ExifResult } from "#components/add-photo/exif-result";
 import type { ExifMutation } from "#components/add-photo/photo-state";
 import { AllPhotosGate } from "#components/allphotos-check";
 import { SavedPhotoCard } from "#components/choose-photo-dialog";
-import { NewPhotoLens } from "#components/custom-lens-card";
+import { NewPhotoLens } from "#components/lens-card";
 import {
   fileStem,
   type ExifPlace,
@@ -12,10 +12,10 @@ import {
 import { PhotoGroupsCard } from "#components/photo-groups-card";
 import { PhotoLocationCard } from "#components/photo-location-card";
 import type { SanitizedExif } from "#queries/exif";
-import type { CustomLens } from "#queries/lenses";
 import type { PhotoGroups } from "#queries/organize";
 import type { PhotoIdentity } from "#queries/photos";
 import type { LensChoice } from "#utils/custom-lens";
+import type { FieldRules } from "#utils/field-rules";
 import type { CombinedPhoto } from "#utils/group-photos";
 
 interface ResultsColumnProps {
@@ -26,8 +26,8 @@ interface ResultsColumnProps {
   onDetailsChange: (details: PhotoDetails) => void;
   groups: PhotoGroups;
   onGroupsChange: (groups: PhotoGroups) => void;
-  /** The custom lenses to pick from. */
-  lenses: CustomLens[];
+  /** The switched-on plugins' field rules, such as the custom lens's. */
+  rules: FieldRules;
   onLensChange: (lens: LensChoice) => void;
   /** The JSON has been saved to GitHub. */
   saved: boolean;
@@ -53,7 +53,7 @@ export function ResultsColumn({
   onDetailsChange,
   groups,
   onGroupsChange,
-  lenses,
+  rules,
   onLensChange,
   saved,
 }: ResultsColumnProps) {
@@ -75,7 +75,7 @@ export function ResultsColumn({
         <NewPhotoGroups groups={groups} onGroupsChange={onGroupsChange} saved={saved} />
         <NewPhotoLens
           photo={sanitized as unknown as CombinedPhoto}
-          lenses={lenses}
+          rules={rules}
           onChange={onLensChange}
           saved={saved}
         />

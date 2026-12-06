@@ -1,4 +1,4 @@
-import type { CustomLens } from "#queries/lenses";
+import { type FieldRules, overrideChanges } from "#utils/field-rules";
 import type { CombinedPhoto } from "#utils/group-photos";
 import { CUSTOM_LENS } from "#utils/photo-fields";
 
@@ -8,30 +8,9 @@ export function chosenLens(photo: CombinedPhoto): string | null {
   return typeof id === "string" && id ? id : null;
 }
 
-/** The aperture fields lens writes: none, no aperture when it's manual, or its f-number. */
-function apertureFields(lens: CustomLens): Record<string, unknown> {
-  if (lens.manualAperture) return { aperture: null, manualAperture: true };
-  return lens.aperture === null ? {} : { aperture: lens.aperture, manualAperture: false };
-}
-
-/** The fields lens writes over a photo: its name as the lens, and its focal length and aperture when it has them. */
-export function lensFields(lens: CustomLens): Record<string, unknown> {
-  const focal = lens.focalLength === null ? {} : { focalLength: lens.focalLength };
-  return { lens: lens.name, ...focal, ...apertureFields(lens) };
-}
-
-/** The fields the custom lens chosen for photo writes, as the backend makes them; none without one. */
-export function chosenLensFields(
-  lenses: CustomLens[],
-  photo: CombinedPhoto,
-): Record<string, unknown> {
-  const lens = lenses.find((l) => l.id === chosenLens(photo));
-  return lens ? lensFields(lens) : {};
-}
-
 /** The lens chosen for a photo on the Photo page, and whether its aperture is manual or unknown. */
 export interface LensChoice {
-  /** The chosen custom lens's ID, or null to go by the EXIF and the camera overrides. */
+  /** The chosen custom lens's ID (from the Custom Lenses plugin), or null to go by the EXIF and the camera overrides. */
   customLens: string | null;
   /** Whether the photo has no aperture because it was set on the lens by hand or isn't known. */
   manualAperture: boolean;
@@ -62,4 +41,17 @@ export function lensChanged(photo: CombinedPhoto, choice: LensChoice): boolean {
 /** Whether choice names a custom lens or a manual aperture, rather than going by the EXIF. */
 export function hasLensChoice(choice: LensChoice): boolean {
   return choice.customLens !== null || choice.manualAperture;
+}
+
+/**
+ * Whether the field rules (such as the chosen custom lens's) set photo's aperture as manual or
+ * unknown with choice made, whatever its own Manual/unknown aperture box says.
+ */
+export function manualByRules(
+  rules: FieldRules,
+  photo: CombinedPhoto,
+  choice: LensChoice,
+): boolean {
+  const unchecked = withLensChoice(photo, { ...choice, manualAperture: false });
+  return { ...unchecked, ...overrideChanges(rules, unchecked) }.manualAperture === true;
 }

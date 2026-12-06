@@ -1,8 +1,9 @@
 // Package lenses registers the Custom Lenses plugin: the page that adds lenses the photos' EXIF
 // doesn't name well, such as a manual lens adapted to the camera, to pick on the Photo page
-// (plugins/lenses/docs/README.md). The lens files (lenses/<id>.json, combined into LENSES.json),
-// their save routes, the Photo page's lens picker and applying a photo's lens are still the
-// host's for now.
+// (plugins/lenses/docs/README.md). Each lens is one photo data file, lenses/<id>.json, combined
+// by Commit into LENSES.json. The host applies a photo's lens through the plugin's FieldRules,
+// after Camera Overrides'. While the plugin is off, the files stay as they are and saved photos
+// keep what their lens already wrote.
 package lenses
 
 import "github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
@@ -20,5 +21,10 @@ func init() {
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,
+		DataKinds:   []plugin.DataKind{Kind},
+		FieldRules:  fieldRules,
+		Routes: func(r *plugin.Router, s plugin.Services) {
+			addRoutes(r, s.Data)
+		},
 	})
 }

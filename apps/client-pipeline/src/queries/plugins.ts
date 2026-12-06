@@ -20,6 +20,11 @@ export interface PluginInfo {
   switchedOn: boolean;
   /** The IDs of the plugins it needs on, such as "instagram"; empty when it needs none. */
   requires: string[];
+  /**
+   * Whether the plugin writes over the photos' EXIF values (its field rules, such as Camera
+   * Overrides'), so the pages keep what its rules already wrote while it's off; left out when not.
+   */
+  fieldRules?: boolean;
 }
 
 /** The answer of GET /api/plugins: every plugin with its switch. */

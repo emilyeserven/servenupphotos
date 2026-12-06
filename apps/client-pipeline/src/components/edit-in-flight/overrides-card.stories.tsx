@@ -8,7 +8,7 @@ const meta = {
   component: OverridesCard,
   args: {
     photo: storyCombinedPhotos[0]!,
-    settings: { rules: NO_FIELD_RULES, lenses: [] },
+    settings: { rules: NO_FIELD_RULES },
     applied: false,
     forced: false,
     onApply: fn(),

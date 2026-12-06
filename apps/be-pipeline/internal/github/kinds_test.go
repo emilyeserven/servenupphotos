@@ -58,7 +58,7 @@ func init() {
 		DataKinds: []plugin.DataKind{{
 			Key: "cameras", Name: "camera override", Folder: "camera-overrides", AllFile: "CAMERAOVERRIDES.json",
 		}},
-		FieldRules: func(files map[string][]json.RawMessage) func(map[string]json.RawMessage) map[string]json.RawMessage {
+		FieldRules: func(files map[string][]json.RawMessage) func(exif, photo map[string]json.RawMessage) map[string]json.RawMessage {
 			names := map[string]json.RawMessage{}
 			for _, f := range files["camera-overrides"] {
 				var r testRename
@@ -67,7 +67,7 @@ func init() {
 					names[string(camera)], _ = json.Marshal(r.Name)
 				}
 			}
-			return func(exif map[string]json.RawMessage) map[string]json.RawMessage {
+			return func(exif, _ map[string]json.RawMessage) map[string]json.RawMessage {
 				if name, ok := names[string(exif["camera"])]; ok {
 					return map[string]json.RawMessage{"camera": name}
 				}
@@ -113,6 +113,31 @@ func init() {
 	plugin.Register(plugin.Plugin{ID: "genres", DataKinds: []plugin.DataKind{{
 		Key: "genres", Name: "genre", Folder: "genres", AllFile: "ALLGENRES.json", ListsPhotos: true,
 	}}})
+	// A stand-in for the Custom Lenses plugin, so Commit still combines
+	// LENSES.json in the tests here: a photo whose customLens is a lens's ID
+	// gets its name as its lens, from a rule that reads the photo's own fields.
+	plugin.Register(plugin.Plugin{
+		ID: "lenses",
+		DataKinds: []plugin.DataKind{{
+			Key: "lenses", Name: "custom lens", Folder: "lenses", AllFile: "LENSES.json",
+		}},
+		FieldRules: func(files map[string][]json.RawMessage) func(exif, photo map[string]json.RawMessage) map[string]json.RawMessage {
+			names := map[string]json.RawMessage{}
+			for _, f := range files["lenses"] {
+				var l struct{ ID, Name string }
+				if json.Unmarshal(f, &l) == nil {
+					id, _ := json.Marshal(l.ID)
+					names[string(id)], _ = json.Marshal(l.Name)
+				}
+			}
+			return func(_, photo map[string]json.RawMessage) map[string]json.RawMessage {
+				if name, ok := names[string(photo["customLens"])]; ok {
+					return map[string]json.RawMessage{"lens": name}
+				}
+				return nil
+			}
+		},
+	})
 	plugin.Register(plugin.Plugin{ID: "likes", DataKinds: []plugin.DataKind{{
 		Key: "likes", Name: "viewer", Folder: "likes", AllFile: "LIKES.json",
 		WithoutPhoto: func(entry json.RawMessage, photo plugin.DeletedPhoto) (any, bool) {

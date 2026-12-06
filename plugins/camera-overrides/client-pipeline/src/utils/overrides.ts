@@ -6,7 +6,6 @@ import {
   type ExifValues,
   exifValue,
   type FieldRule,
-  type FieldRules,
   sameValue,
 } from "@servenup/client-pipeline/src/utils/field-rules";
 import type { CombinedPhoto } from "@servenup/client-pipeline/src/utils/group-photos";
@@ -41,9 +40,9 @@ export function cameraOverridesRule(data: CombinedData | undefined): FieldRule {
   return overridesRule(allOverrides(data));
 }
 
-/** overrides as the only field rules, to count the photos they change on their own. */
-export function onlyThese(overrides: Overrides): FieldRules {
-  return { rules: [overridesRule(overrides)], frozen: false };
+/** The plugin's field rules from overrides as written, to count the photos they'd change before they're saved. */
+export function asWritten(overrides: Overrides): FieldRule {
+  return overridesRule(overrides);
 }
 
 /** The field an override is for: the camera, or the lens. */

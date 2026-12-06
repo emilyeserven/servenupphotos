@@ -10,8 +10,8 @@ import (
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
-// FieldChange is one field the field rules or a custom lens change in a
-// photo file.
+// FieldChange is one field the field rules (such as a custom lens's) change
+// in a photo file.
 type FieldChange struct {
 	Field string `json:"field"`
 	// From is the field's value now, null when the file doesn't have it.
@@ -19,7 +19,7 @@ type FieldChange struct {
 	To   json.RawMessage `json:"to"`
 }
 
-// OverrideFile is a photo file the field rules or its custom lens change.
+// OverrideFile is a photo file the field rules change.
 type OverrideFile struct {
 	Path    string `json:"path"`
 	FileURL string `json:"fileUrl"`
@@ -29,7 +29,7 @@ type OverrideFile struct {
 }
 
 // OverridesPreview is what applying the field rules (such as Camera
-// Overrides') and custom lenses again would do to the photo files on Branch.
+// Overrides' and Custom Lenses') again would do to the photo files on Branch.
 type OverridesPreview struct {
 	Repo   string `json:"repo"`
 	Folder string `json:"folder"`
@@ -54,7 +54,7 @@ type OverridesResult struct {
 
 // PreviewReapplyOverrides reads every photo JSON file, as PreviewBaseURL
 // does, and lists the fields the switched-on plugins' field rules (on says
-// which are on) and its custom lens would change in each, starting from its
+// which are on) would change in each, starting from its
 // EXIF values: its own, or the ones its exifOriginals kept. A field no rule
 // sets any more goes back to its EXIF value, unless a plugin with field rules
 // is off (see FieldRules.frozen). It only reads.
@@ -63,7 +63,7 @@ func (c *Client) PreviewReapplyOverrides(ctx context.Context, gh settings.GitHub
 	if perr != nil {
 		return OverridesPreview{}, perr
 	}
-	overrides, lenses := readFieldRules(scan.w, on), parseLenses(scan.w.entries(Lenses))
+	overrides := readFieldRules(scan.w, on)
 	preview := OverridesPreview{
 		Repo: scan.t.repo.FullName, Folder: scan.folder, Branch: scan.branch, Overrides: overrides.files,
 		Files: []OverrideFile{}, Unreadable: []BaseURLUnreadable{},
@@ -77,7 +77,7 @@ func (c *Client) PreviewReapplyOverrides(ctx context.Context, gh settings.GitHub
 			continue
 		}
 		preview.PhotoFiles++
-		if file, ok := overrideFile(overrides, lenses, f); ok {
+		if file, ok := overrideFile(overrides, f); ok {
 			preview.Files = append(preview.Files, file)
 		}
 	}
@@ -92,7 +92,7 @@ func (c *Client) ReapplyOverrides(ctx context.Context, gh settings.GitHub, on Pl
 	if perr != nil {
 		return OverridesResult{}, perr
 	}
-	overrides, lenses := readFieldRules(scan.w, on), parseLenses(scan.w.entries(Lenses))
+	overrides := readFieldRules(scan.w, on)
 	var entries []map[string]string
 	result := OverridesResult{}
 	for _, f := range scan.files {
@@ -100,7 +100,7 @@ func (c *Client) ReapplyOverrides(ctx context.Context, gh settings.GitHub, on Pl
 			return OverridesResult{}, publishErr(http.StatusConflict,
 				"%s couldn't be read (%s), so nothing was changed.", f.path, f.err)
 		}
-		file, ok := overrideFile(overrides, lenses, f)
+		file, ok := overrideFile(overrides, f)
 		if !ok {
 			continue
 		}
@@ -121,15 +121,15 @@ func (c *Client) ReapplyOverrides(ctx context.Context, gh settings.GitHub, on Pl
 	return result, nil
 }
 
-// overrideFile is the fields the field rules and custom lens change in f, and whether they
+// overrideFile is the fields the field rules change in f, and whether they
 // change any. A field the file doesn't have is only added when it gets a
 // value, so files from before exifOriginals aren't changed just to add it.
-func overrideFile(overrides FieldRules, lenses []CustomLens, f photoFile) (OverrideFile, bool) {
+func overrideFile(overrides FieldRules, f photoFile) (OverrideFile, bool) {
 	var fields map[string]json.RawMessage
 	if json.Unmarshal(f.content, &fields) != nil {
 		return OverrideFile{}, false
 	}
-	next := overriddenFields(overrides, lenses, fields)
+	next := overriddenFields(overrides, fields)
 	file := OverrideFile{Path: f.path, FileURL: f.fileURL}
 	_ = json.Unmarshal(exifValues(fields)["camera"], &file.Camera)
 	for _, field := range append(slices.Clone(plugin.ExifFields), exifOriginalsField) {
