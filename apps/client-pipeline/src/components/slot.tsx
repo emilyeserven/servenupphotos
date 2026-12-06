@@ -1,4 +1,4 @@
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import type { SlotId } from "#constants/slots.gen";
 import { usePluginManifests } from "#hooks/use-plugin-manifests";
 import type { PropsOf, SlotProps } from "#utils/slot-props";
@@ -17,12 +17,13 @@ function useSlotParts<K extends SlotId>(id: K) {
 /**
  * A place in the pipeline's pages that plugins add to. It draws, in order, what every plugin
  * switched on in Settings adds to the slot with this ID, loading each plugin's code the first time
- * it's needed; with none on, it draws nothing. A slot that `SlotProps` lists takes those props
- * beside its ID and hands them on. Each ID is used once: `pnpm plugins:gen` lists them
+ * it's needed; with none on, it draws its `fallback`, or nothing. A slot that `SlotProps` lists
+ * takes those props beside its ID and hands them on. Each ID is used once: `pnpm plugins:gen` lists them
  * in `constants/slots.gen.ts` for plugins to name (`docs/plugin-architecture.md`).
  */
-export function Slot<K extends SlotId>({ id, ...props }: SlotElementProps<K>) {
+export function Slot<K extends SlotId>({ id, fallback, ...props }: SlotElementProps<K>) {
   const parts = useSlotParts(id);
+  if (parts.length === 0) return fallback;
   return parts.map(([plugin, part], i) => {
     // Each part takes this slot's props; TypeScript can't follow K through the spread.
     const Part = part as ComponentType<object>;
@@ -34,7 +35,11 @@ export function Slot<K extends SlotId>({ id, ...props }: SlotElementProps<K>) {
   });
 }
 
-/** A slot's own props: its ID, and what it hands its components when `SlotProps` lists it. */
-type SlotElementProps<K extends SlotId> = { id: K } & (K extends keyof SlotProps
-  ? SlotProps[K]
-  : object);
+/**
+ * A slot's own props: its ID, what it draws when no plugin fills it, and what it hands its
+ * components when `SlotProps` lists it.
+ */
+type SlotElementProps<K extends SlotId> = {
+  id: K;
+  fallback?: ReactNode;
+} & (K extends keyof SlotProps ? SlotProps[K] : object);

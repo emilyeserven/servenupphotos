@@ -18,8 +18,12 @@ import (
 const queueBody = `{"photoPath":"data/photos/lantern.json","photoName":"Lantern","originalKey":"photos/0123456789ab-lantern.jpg",
 "day":"2026-12-05","at":"2026-12-05T14:00:00Z","caption":"Late light.","altText":" A lantern. ","crop":{"ratio":"fit","position":0.5}}`
 
-// fakePhotos is a plugin.Photos that remembers the key it cut.
-type fakePhotos struct{ key string }
+// fakePhotos is a plugin.Photos that remembers the key it cut; its other
+// methods are never called.
+type fakePhotos struct {
+	plugin.Photos
+	key string
+}
 
 func (f *fakePhotos) CutOriginal(_ context.Context, key, _, _ string, _ int, cut func(int, int) plugin.Cut) (plugin.Image, error) {
 	f.key = key

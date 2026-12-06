@@ -31,7 +31,6 @@ var relayTimeouts = map[string]time.Duration{
 	"/photos/original":              originalTimeout,
 	"/photos/bucket/exif":           getPhotoTimeout + overridesTimeout + photoReadAllowance,
 	"/photos/bucket/versions":       uploadTimeout,
-	"/photos/bucket/faces/detect":   detectFacesTimeout,
 	"/photos/bucket/contact-sheets": contactSheetsTimeout,
 	"/photos/bucket/sizes":          imageSizesTimeout,
 	"/data/":                        baseURLTimeout,

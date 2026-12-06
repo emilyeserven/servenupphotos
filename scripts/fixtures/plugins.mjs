@@ -73,6 +73,18 @@ const COMPARE = {
   requires: [],
 };
 
+/** The Face Pixelation plugin, switched on, as GET /api/plugins lists it. */
+const FACE_PIXELATION = {
+  id: "face-pixelation",
+  name: "Face Pixelation",
+  description:
+    "Finds or draws faces on a photo and hides them behind blocks of color on every version, from the Photo page.",
+  icon: "scan-face",
+  enabled: true,
+  switchedOn: true,
+  requires: [],
+};
+
 /** The Gear Photos plugin, switched on, as GET /api/plugins lists it. */
 const GEAR_PHOTOS = {
   id: "gear-photos",
@@ -364,6 +376,7 @@ export function pluginsFixtures() {
         CAMERA_OVERRIDES,
         CHANGELOG,
         COMPARE,
+        FACE_PIXELATION,
         GEAR_PHOTOS,
         GENRES,
         GRAPH,
@@ -395,6 +408,7 @@ export function pluginsFixtures() {
     "PUT /api/plugins/camera-overrides": ({ body }) => switched(CAMERA_OVERRIDES, body),
     "PUT /api/plugins/changelog": ({ body }) => switched(CHANGELOG, body),
     "PUT /api/plugins/compare": ({ body }) => switched(COMPARE, body),
+    "PUT /api/plugins/face-pixelation": ({ body }) => switched(FACE_PIXELATION, body),
     "PUT /api/plugins/graph": ({ body }) => switched(GRAPH, body),
     "PUT /api/plugins/hermes": ({ body }) => switched(HERMES, body),
     "PUT /api/plugins/instagram": ({ body }) => switched(INSTAGRAM, body),

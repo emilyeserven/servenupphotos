@@ -23,7 +23,6 @@ import { ReplaceImageCard } from "#components/edit-in-flight/replace-image-card"
 import { SaveActions, SaveStatus } from "#components/edit-in-flight/save-actions";
 import { TagPromptButton } from "#components/edit-in-flight/tag-prompt-button";
 import { type Edit, useEdit, useLensSettings, useSave } from "#components/edit-in-flight/use-edit";
-import { FacePixelationCard } from "#components/face-pixelation/face-pixelation-card";
 import { JsonCodeBlock } from "#components/json-code-block";
 import { LowerTierCard } from "#components/lower-tier";
 import { fileStem, PhotoDetailsCard, savedExifPlace } from "#components/photo-details";
@@ -220,7 +219,13 @@ function EditSteps({ editable, savedCrop }: EditStepsProps) {
                 locked={pending}
                 lockedNote="Saving the Square Thumbnail with this square…"
               />
-              <FacePixelationCard editable={editable} edit={edit} save={save} disabled={pending} />
+              <Slot
+                id="photo-page.image"
+                editable={editable}
+                edit={edit}
+                save={save}
+                disabled={pending}
+              />
               <ReplaceImageCard
                 editable={editable}
                 saved={edit.savedData}
