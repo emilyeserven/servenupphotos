@@ -172,6 +172,37 @@ func (p pluginPictures) Crop(ctx context.Context, w http.ResponseWriter, origina
 	return plugin.Cropped{Key: up.Key, URL: up.URL}, true
 }
 
+// pluginGitHub reads the GitHub repository from Settings for a plugin.
+type pluginGitHub struct {
+	store *settings.Store
+	gh    *github.Client
+}
+
+// Repo is the repository from Settings and its base branch
+// (github.RepoBranch).
+func (p pluginGitHub) Repo(ctx context.Context) (plugin.Repo, error) {
+	cfg, err := p.store.GitHub()
+	if err != nil {
+		return plugin.Repo{}, pluginFailure(settingsFailed(err))
+	}
+	name, branch, err := p.gh.RepoBranch(ctx, cfg)
+	if err != nil {
+		return plugin.Repo{}, pluginFailure(err)
+	}
+	return plugin.Repo{Name: name, Branch: branch, PhotoDataTitle: github.PullRequestTitle}, nil
+}
+
+// Get reads path under the repository from Settings into out
+// (github.ReadRepo).
+func (p pluginGitHub) Get(ctx context.Context, path, doing string, out any) (http.Header, error) {
+	cfg, err := p.store.GitHub()
+	if err != nil {
+		return nil, pluginFailure(settingsFailed(err))
+	}
+	header, err := p.gh.ReadRepo(ctx, cfg, path, doing, out)
+	return header, pluginFailure(err)
+}
+
 // pluginFailure is err as a plugin answers it with plugin.WriteResult: a
 // PublishError keeps the status and body writePublishError gives it; any
 // other error is left as it is.

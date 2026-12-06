@@ -34,6 +34,17 @@ const CAMERA_OVERRIDES = {
   requires: [],
 };
 
+/** The Changelog plugin, switched on, as GET /api/plugins lists it. */
+const CHANGELOG = {
+  id: "changelog",
+  name: "Changelog",
+  description:
+    "Lists what changed in the pipeline and the portfolio, from the pull requests merged into the repository in Settings, by day.",
+  enabled: true,
+  switchedOn: true,
+  requires: [],
+};
+
 /** The Compare plugin, switched on, as GET /api/plugins lists it. */
 const COMPARE = {
   id: "compare",
@@ -212,6 +223,7 @@ export function pluginsFixtures() {
         BIO,
         BOOKS,
         CAMERA_OVERRIDES,
+        CHANGELOG,
         COMPARE,
         GEAR_PHOTOS,
         GRAPH,
@@ -232,6 +244,7 @@ export function pluginsFixtures() {
     "PUT /api/plugins/bio": ({ body }) => switched(BIO, body),
     "PUT /api/plugins/books": ({ body }) => switched(BOOKS, body),
     "PUT /api/plugins/camera-overrides": ({ body }) => switched(CAMERA_OVERRIDES, body),
+    "PUT /api/plugins/changelog": ({ body }) => switched(CHANGELOG, body),
     "PUT /api/plugins/compare": ({ body }) => switched(COMPARE, body),
     "PUT /api/plugins/graph": ({ body }) => switched(GRAPH, body),
     "PUT /api/plugins/hermes": ({ body }) => switched(HERMES, body),
