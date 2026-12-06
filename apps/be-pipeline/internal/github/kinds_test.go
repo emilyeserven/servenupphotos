@@ -75,6 +75,11 @@ func init() {
 			}
 		},
 	})
+	// A stand-in for the Caption Templates plugin, so Commit still combines
+	// CAPTIONS.json in the tests here.
+	plugin.Register(plugin.Plugin{ID: "captions", DataKinds: []plugin.DataKind{{
+		Key: "captions", Name: "caption template", Folder: "captions", AllFile: "CAPTIONS.json",
+	}}})
 	plugin.Register(plugin.Plugin{
 		ID: "metadata-groups",
 		DataKinds: []plugin.DataKind{{

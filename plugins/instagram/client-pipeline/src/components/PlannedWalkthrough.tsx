@@ -9,7 +9,7 @@ import { plannedPhotos, withHashtags } from "#utils/instagram-planned";
 import { Slot } from "@servenup/client-pipeline/src/components/slot";
 import { usePostedPhotoFiles } from "@servenup/client-pipeline/src/components/social-post-date-picker";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
-import { captionTemplates } from "@servenup/client-pipeline/src/queries/captions";
+import { useCaptionTemplates } from "@servenup/client-pipeline/src/hooks/use-caption-templates";
 import { useCombinedData } from "@servenup/client-pipeline/src/stores/combined-data";
 import { type PlannedPhoto } from "@servenup/client-pipeline/src/utils/instagram-planned";
 import { parseHashtags } from "@servenup/client-pipeline/src/utils/social-posts";
@@ -36,7 +36,7 @@ function plannedHashtags(planned: PlannedPhoto): string[] {
  */
 function usePlannedCaption(planned: PlannedPhoto) {
   const { data } = useCombinedData();
-  const template = defaultCaptionTemplate(captionTemplates(data), "instagram");
+  const template = defaultCaptionTemplate(useCaptionTemplates(), "instagram");
   const written = writtenCaption(planned);
   if (written || !template) return { caption: written, template, written: written !== "" };
   const values = captionValues(planned.file.data, captionLists(data), plannedHashtags(planned));

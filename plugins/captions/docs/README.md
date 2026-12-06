@@ -8,14 +8,14 @@ The page lists the templates on the left and edits the chosen one, or a new one,
 
 ## What's in it
 
-- **`client-pipeline`** (`@servenup/captions-client-pipeline`): the page, a file route in `src/routes/captions/` with its editor's parts beside it in `-components/`, and its sidebar entry (`components/CaptionTemplatesNavItem.tsx`, in the `sidebar.publish` slot). The old `/caption-templates` address redirects to the page.
-- **`be-pipeline`**: registers the plugin, with the `message-square-text` icon on its Settings tile. Its ID is `captions`, the folder its files were already kept in, so no file moved.
+- **`client-pipeline`** (`@servenup/captions-client-pipeline`): the page, a file route in `src/routes/captions/` with its editor's parts beside it in `-components/`, its sidebar entry (`components/CaptionTemplatesNavItem.tsx`, in the `sidebar.publish` slot), the queries that read and save the templates (`queries/captions.ts`), and `captionTemplates` in its manifest, which gives the pipeline the templates. The old `/caption-templates` address redirects to the page.
+- **`be-pipeline`**: registers the plugin, with the `message-square-text` icon on its Settings tile; its data kind, the template files (`Kind`, key `captions`); and the save routes, `PUT` and `DELETE /api/captions/<id>`. Its ID is `captions`, the folder its files were already kept in, so no file moved.
 
-The template files, their save routes, the Photo page's **Generate** and filling templates in (`shared/utils/caption-template.ts` and the files beside it, which the [Photo Books](../../books/docs/README.md) and [Instagram](../../instagram/docs/README.md) plugins use too) are still the pipeline's own for now.
+It's the first plugin whose data other plugins fill in: the Photo page's **Generate**, the [Photo Book](../../books/docs/README.md)'s captions and [Instagram](../../instagram/docs/README.md)'s Planned Posts read the templates through the host's `useCaptionTemplates`, which asks every switched-on plugin's manifest for them, so neither plugin imports this one. Filling a template in stays in root `shared/` (`shared/utils/caption-template.ts` and the `caption-*.ts` files beside it), since the Photo Books plugin's portfolio part draws its captions with it too. A name two templates can't share is checked by the backend's `plugin.NameClash`, shared with Custom Lenses.
 
 ## With the plugin off
 
-The sidebar has no **Captions** entry and `/captions` says **Page not found**. The template files stay where they are, and the Photo page's **Generate**, the Photo Book's captions and Instagram's Planned Posts still fill them in. Where there's no template yet, the note that says so names caption templates without a link.
+The template files stay where they are, the sidebar has no **Captions** entry, and `/captions` says **Page not found**. The pipeline sees no templates: the Social media posts card has no template picker or **Generate**, a Photo Book's captions are only the ones typed by hand (its **Captions from** says there are no caption templates, without a link), and Instagram's Planned Posts shows only a caption written on the planned post. The portfolio's [Books pages](../../books/docs/portfolio-books.md) still fill their captions in from the committed `CAPTIONS.json`, so a published book reads the same either way. Switching the plugin back on brings everything back.
 
 ## The template
 
@@ -104,7 +104,7 @@ Each form shows what it makes, as the caption will show it, for one of the portf
 
 ## The file
 
-Each template is one file, `captions/<id>.json`, and **Commit** combines them into `captions/CAPTIONS.json` the way it combines custom lenses into `LENSES.json`. Saving or removing one (`PUT /api/captions/<id>` → `PUT /captions/{id}`, `DELETE /api/captions/<id>` → `DELETE /captions/{id}`) is a [change waiting for Commit](../../../docs/pending-changes.md), counted by the sync button as a caption template.
+Each template is one file, `captions/<id>.json`, and **Commit** combines them into `captions/CAPTIONS.json` the way it combines custom lenses into `LENSES.json`. Saving or removing one (`PUT /api/captions/<id>` → `PUT /captions/{id}`, `DELETE /api/captions/<id>` → `DELETE /captions/{id}`) is a [change waiting for Commit](../../../docs/pending-changes.md), saved by the plugin's routes, counted by the sync button as a caption template.
 
 ```json
 {

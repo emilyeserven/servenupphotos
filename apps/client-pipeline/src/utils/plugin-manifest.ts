@@ -10,6 +10,7 @@ import type { FieldRule } from "#utils/field-rules";
 import type { PropsOf } from "#utils/slot-props";
 import type { TakenName } from "#utils/taken-names";
 import type { AlbumPicker } from "@servenup/shared/utils/album-pickers";
+import type { CaptionTemplate } from "@servenup/shared/utils/caption-place-form";
 import type { BookRef } from "@servenup/shared/utils/in-book";
 import type { Liker } from "@servenup/shared/utils/liked-by";
 import type { MetaGroup } from "@servenup/shared/utils/metadata-groups";
@@ -40,6 +41,13 @@ export interface PluginManifest {
    * photos.
    */
   albumPicker?: (data: CombinedData | undefined) => AlbumPicker;
+  /**
+   * The caption templates, as the next Commit will have them, from the plugin that keeps them
+   * (Caption Templates): the Photo page's Generate, the Photo Book's captions and Instagram's
+   * Planned Posts fill them in, read through `useCaptionTemplates`. With no plugin giving them,
+   * there are none.
+   */
+  captionTemplates?: (data: CombinedData | undefined) => CaptionTemplate[];
   /**
    * Who liked each photo, by photo ID, from the photo data as the next Commit will have it: the
    * Gallery's heart badges count them and the Groups picker's Likes filters by them. Leave it out

@@ -14,7 +14,7 @@ import (
 )
 
 // EntryKind is a kind of data file the pipeline saves whole, by ID: places,
-// localizations, caption templates and plugin switches, and each plugin's own kinds (plugin.DataKind). Each is one JSON file in its kind's folder, and Commit
+// localizations and plugin switches, and each plugin's own kinds (plugin.DataKind). Each is one JSON file in its kind's folder, and Commit
 // combines them into the kind's AllFile.
 type EntryKind struct {
 	// Name is the kind's singular name, as shown: "place" or "localization".
@@ -26,18 +26,15 @@ type EntryKind struct {
 }
 
 // The entry kinds. A photo lists its places by ID in its "places" key; a
-// localization notes how a country, city or place is written and said; a
-// caption template is a social media caption with placeholders for a photo's
-// fields, which the Photo page fills in.
+// localization notes how a country, city or place is written and said.
 var (
 	Places        = EntryKind{Name: "place", Folder: "places", AllFile: "PLACES.json"}
 	Localizations = EntryKind{Name: "localization", Folder: "localizations", AllFile: "LOCALIZATIONS.json"}
-	Captions      = EntryKind{Name: "caption template", Folder: "captions", AllFile: "CAPTIONS.json"}
 	// PluginSwitches are the switches in Settings → Plugins, one file per
 	// plugin, named by its ID, which the portfolio's build reads to leave out
 	// the plugins that are off.
 	PluginSwitches = EntryKind{Name: "plugin switch", Folder: "plugins", AllFile: "PLUGINS.json"}
-	entryKinds     = []EntryKind{Places, Localizations, Captions, PluginSwitches}
+	entryKinds     = []EntryKind{Places, Localizations, PluginSwitches}
 )
 
 // EntryKindByFolder returns the entry kind whose folder is folder, such as

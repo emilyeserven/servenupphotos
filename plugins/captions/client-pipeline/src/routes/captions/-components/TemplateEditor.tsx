@@ -1,4 +1,9 @@
 import { useRef, useState } from "react";
+import {
+  captionTemplateId,
+  deleteCaptionTemplateMutation,
+  saveCaptionTemplateMutation,
+} from "#queries/captions";
 import { NameOptions } from "#routes/captions/-components/NameOptions";
 import { PlaceFormBuilder } from "#routes/captions/-components/PlaceFormBuilder";
 import { PlaceholderList } from "#routes/captions/-components/PlaceholderList";
@@ -14,11 +19,6 @@ import {
 } from "@servenup/client-pipeline/src/components/ui/card";
 import { Input } from "@servenup/client-pipeline/src/components/ui/input";
 import { Textarea } from "@servenup/client-pipeline/src/components/ui/textarea";
-import {
-  captionTemplateId,
-  deleteCaptionTemplateMutation,
-  saveCaptionTemplateMutation,
-} from "@servenup/client-pipeline/src/queries/captions";
 import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
 import {
   PHOTO_BOOK_PLATFORM,
