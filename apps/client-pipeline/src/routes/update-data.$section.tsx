@@ -1,14 +1,8 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
-import { movedSections } from "#components/update-data/sections";
+import { createFileRoute } from "@tanstack/react-router";
 import { SectionCard } from "#components/update-data/sections-layout";
 import { useUpdateDataSections } from "#hooks/use-update-data-sections";
 
 export const Route = createFileRoute("/update-data/$section")({
-  // Subpages that moved, such as Tag library to Tag Data, open where they are now.
-  beforeLoad: ({ params }) => {
-    const moved = movedSections[params.section];
-    if (moved) throw redirect({ href: moved, replace: true });
-  },
   component: UpdateDataSectionPage,
 });
 

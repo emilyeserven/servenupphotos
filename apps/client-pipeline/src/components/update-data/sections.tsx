@@ -72,22 +72,3 @@ export const updateDataSections: readonly UpdateDataSection[] = [
     render: (s) => <R2ExifCard canRead={r2IsSetUp(s.r2)} />,
   },
 ];
-
-/**
- * Where the Update Data subpages that moved out of it are now, by their old slug, so an old link or
- * bookmark still opens them.
- */
-export const movedSections: Readonly<Record<string, string>> = {
-  // Location Names and Bulk Places, now in the Places plugin.
-  "location-names": "/places/location-names",
-  "bulk-places": "/places/bulk-places",
-  // Genre Suggestions, now in the Genres plugin.
-  "genre-suggestions": "/genres/suggestions",
-  // Album Suggestions, now in the Albums plugin.
-  "album-suggestions": "/albums/suggestions",
-  // The tag tools, now in the Tags plugin.
-  "bulk-tagging": "/tags/tools/bulk-tagging",
-  "tag-library": "/tags/tools/tag-library",
-  "tag-pruning": "/tags/tools/tag-pruning",
-  "tag-descriptions": "/tags/tools/tag-descriptions",
-};

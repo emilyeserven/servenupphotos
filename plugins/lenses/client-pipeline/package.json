@@ -60,5 +60,8 @@
     "@types/react": "catalog:",
     "storybook": "catalog:",
     "typescript": "catalog:"
+  },
+  "movedPages": {
+    "/custom-lenses": "/lenses"
   }
 }

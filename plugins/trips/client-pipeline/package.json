@@ -82,5 +82,11 @@
     "@types/react": "catalog:",
     "storybook": "catalog:",
     "typescript": "catalog:"
+  },
+  "movedPages": {
+    "/timeline-labels": "/trips?tab=trips",
+    "/trip-lines": "/trips",
+    "/trip-lines/trips/$": "/trips/trip/$",
+    "/trip-lines/$": "/trips/$"
   }
 }
