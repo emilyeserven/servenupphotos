@@ -1,0 +1,76 @@
+{
+  "name": "@servenup/maps-portfolio",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#components/*": {
+      "types": [
+        "./src/components/*.ts",
+        "./src/components/*.tsx",
+        "./src/components/*/index.ts",
+        "./src/components/*"
+      ],
+      "default": "./src/components/*"
+    },
+    "#map-preview/*": {
+      "types": [
+        "./map-preview/*.ts",
+        "./map-preview/*.tsx",
+        "./map-preview/*/index.ts",
+        "./map-preview/*"
+      ],
+      "default": "./map-preview/*"
+    },
+    "#routes/*": {
+      "types": [
+        "./src/routes/*.ts",
+        "./src/routes/*.tsx",
+        "./src/routes/*/index.ts",
+        "./src/routes/*"
+      ],
+      "default": "./src/routes/*"
+    },
+    "#utils/*": {
+      "types": [
+        "./src/utils/*.ts",
+        "./src/utils/*.tsx",
+        "./src/utils/*/index.ts",
+        "./src/utils/*"
+      ],
+      "default": "./src/utils/*"
+    }
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --import ../../../scripts/test-aliases-register.mjs --test --test-reporter=dot map-preview/*.test.ts src/utils/*.test.ts",
+    "map-attribution": "node map-preview/make-attribution.mjs"
+  },
+  "dependencies": {
+    "@servenup/photo-data": "workspace:*",
+    "@servenup/portfolio": "workspace:*",
+    "@servenup/shared": "workspace:*",
+    "@tanstack/react-router": "catalog:",
+    "@vis.gl/react-maplibre": "catalog:",
+    "date-fns": "catalog:",
+    "lucide-react": "catalog:",
+    "maplibre-gl": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "playwright-core": "catalog:",
+    "storybook": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  },
+  "claimedPaths": [
+    "/map",
+    "/maps"
+  ]
+}

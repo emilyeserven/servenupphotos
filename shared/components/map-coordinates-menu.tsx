@@ -24,7 +24,7 @@ const COPIED_MS = 1200;
 
 /**
  * Right-clicking a map (or a long press on Android) opens a small menu at that spot with its
- * latitude and longitude and a **Copy coordinates** button (`docs/portfolio-map.md#copy-coordinates`).
+ * latitude and longitude and a **Copy coordinates** button (`plugins/maps/docs/map.md#copy-coordinates`).
  * It goes inside the `<Map>`, and listens to the map itself, so the map needs nothing else.
  * Clicking the map closes it.
  */

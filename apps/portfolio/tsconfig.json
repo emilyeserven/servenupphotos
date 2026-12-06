@@ -12,7 +12,6 @@
     "vite.config.ts",
     "photo-previews.ts",
     "private-notes.ts",
-    "map-preview",
     "../../plugins/*/portfolio/src/**/*.d.ts",
     ".storybook",
     "../../plugins/*/portfolio/src/**/*.stories.tsx"

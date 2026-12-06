@@ -36,7 +36,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile --filter @servenup/portfolio...
-      # The map's place pages and their preview images (docs/map-link-previews.md). The cache
+      # The map's place pages and their preview images (plugins/maps/docs/map-link-previews.md). The cache
       # keeps drawn images and CARTO's tiles between deploys, so only changed views are drawn.
       - uses: actions/cache@v6
         with:

@@ -58,6 +58,8 @@ func init() {
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,
+		// Its lines are drawn on the Maps plugin's Map.
+		Requires:  []string{"maps"},
 		DataKinds:   []plugin.DataKind{TripsKind, LinesKind},
 		Timeouts: map[string]time.Duration{
 			"/trips/transit/": transitTimeout,

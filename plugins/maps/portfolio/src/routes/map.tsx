@@ -1,0 +1,444 @@
+import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
+import { Map, NavigationControl, Popup, type MapRef } from "@vis.gl/react-maplibre";
+import { format } from "date-fns";
+import { MapPin } from "lucide-react";
+import { type LngLatBounds, setWorkerUrl } from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
+import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+import { type RefObject, useEffect, useRef, useState } from "react";
+import {
+  ClusterCloseButton,
+  ClusterGrid,
+  ClusterSheet,
+  type OpenCluster,
+} from "#components/MapCluster";
+import { MapControls } from "#components/MapControls";
+import { type ClusterMarkerData, MapMarkerView } from "#components/MapMarkerView";
+import { MapPhotoSources } from "#components/MapPhotoSources";
+import { fadeTo } from "#utils/map-fade";
+import { photosInView } from "#utils/map-grid-link";
+import { type MapMarker, markersInView, photosInCluster } from "#utils/map-markers";
+import { parseMapView, type MapViewSearch, useMapViewInUrl } from "#utils/map-view";
+import { FloatingHeader } from "@servenup/portfolio/src/components/floating-header";
+import { PhotoLightbox } from "@servenup/portfolio/src/components/photo-lightbox";
+import { PhotoLocation } from "@servenup/portfolio/src/components/photo-location";
+import { mapViewOf } from "@servenup/portfolio/src/components/view-on-map-link";
+import { isPhotoSource } from "@servenup/portfolio/src/utils/map-country-groups";
+import {
+  clusterRadius,
+  type MapDisplay,
+  PIN_PIXELS,
+  useMapDisplay,
+} from "@servenup/portfolio/src/utils/map-display";
+import {
+  type MapPhotos,
+  type PlacedPhoto,
+  boundsOf,
+  placedById,
+  useMapPhotos,
+} from "@servenup/portfolio/src/utils/map-photos";
+import {
+  parseShownPhoto,
+  type ShownPhotoSearch,
+  useShownPhoto,
+} from "@servenup/portfolio/src/utils/shown-photo";
+import { useMediaQuery } from "@servenup/portfolio/src/utils/use-media-query";
+import {
+  parseVisualFilters,
+  type VisualSearch,
+} from "@servenup/portfolio/src/utils/visual-filters";
+import { CoordinatesMenu } from "@servenup/shared/components/map-coordinates-menu";
+import { MAP_POPUP } from "@servenup/shared/components/map-popup";
+import { MAP_STYLES, useIsDark } from "@servenup/shared/utils/map-theme";
+import {
+  LOCATION_KEYS,
+  parseFilters,
+  type PhotoFilters,
+  withoutFilters,
+} from "@servenup/shared/utils/photo-filters";
+import type { Photo, PhotoImage } from "@servenup/shared/utils/photos";
+import { cn } from "@servenup/shared/utils/utils";
+
+/**
+ * The map's search: the shared filters, Visuals' filters, the open photo and where the map is
+ * looking. `day` and `to` are only read, as the old day filter (see `oldDays`), such as from the
+ * Timeline's route sketches; they turn into When's date range and are never kept.
+ */
+type MapSearch = PhotoFilters &
+  VisualSearch &
+  ShownPhotoSearch &
+  MapViewSearch & { day?: string; to?: string };
+
+/** Whether the text is a day as YYYY-MM-DD. */
+function isDay(value: unknown): value is string {
+  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
+}
+
+/**
+ * The map's old day filter, `?day=2026-05-01&to=2026-05-17`, as When's date range, so links made
+ * before it moved into When still open on those days. A date range in the URL wins over it.
+ */
+function oldDays(search: Record<string, unknown>): Pick<PhotoFilters, "start" | "end"> {
+  if (!isDay(search.day) || hasRange(search)) return {};
+  const [start, end] = [search.day, isDay(search.to) ? search.to : search.day].toSorted();
+  return { start, end };
+}
+
+/** Whether the URL has When's date range, from either end. */
+function hasRange({ start, end }: Record<string, unknown>): boolean {
+  return Boolean(start ?? end);
+}
+
+export const Route = createFileRoute("/map")({
+  validateSearch: (search: Record<string, unknown>): MapSearch => ({
+    // Places only move the map here, rather than filtering it.
+    ...withoutFilters(parseFilters(search), LOCATION_KEYS),
+    ...oldDays(search),
+    ...parseVisualFilters(search),
+    ...parseShownPhoto(search),
+    ...parseMapView(search),
+  }),
+  // Once read, the old day filter leaves the URL with the next change, or clearing When or the
+  // filters would bring its days back.
+  search: { middlewares: [stripSearchParams(["day", "to"])] },
+  component: MapView,
+});
+
+// MapLibre finds its worker next to its own module, which Vite moves when bundling, so point it
+// at a worker Vite builds for us instead.
+setWorkerUrl(maplibreWorkerUrl);
+
+// Free CARTO basemaps; no API key needed, attribution is shown by the map.
+
+/** A photo with resized versions in R2, which is all the lightbox can show. */
+type ImagePhoto = Photo & { image: PhotoImage };
+
+/**
+ * How far from the map's edges the map keeps the photos it fits to, in pixels; more at the top,
+ * where the title and controls cover it.
+ */
+const FIT_PADDING = { top: 140, right: 80, bottom: 80, left: 80 };
+
+// Opens on the photos, close enough to see the streets around one photo but no closer; the whole
+// world without any.
+const ALL_PHOTOS_FIT = { padding: FIT_PADDING, maxZoom: 14 };
+const WORLD_VIEW = { center: [20, 25] as [number, number], zoom: 1.3 };
+/**
+ * Where the URL says the map should open: its center and zoom as a link keeps them, or else
+ * zoomed in on the open photo, so a link to a photo doesn't fly in from every photo; null when it
+ * says neither.
+ */
+function linkedViewOf(search: MapViewSearch & ShownPhotoSearch): Required<MapViewSearch> | null {
+  if (search.zoom !== undefined) return search as Required<MapViewSearch>;
+  const photo = search.photo === undefined ? undefined : placedById.get(search.photo);
+  return photo ? mapViewOf(photo) : null;
+}
+
+/**
+ * Where the map opens: where the URL says (linkedViewOf), or else on the photos' bounds, or the
+ * whole world without any.
+ */
+function initialViewOf(bounds: LngLatBounds | null, search: MapViewSearch & ShownPhotoSearch) {
+  const view = linkedViewOf(search);
+  if (view) return { longitude: view.lng, latitude: view.lat, zoom: view.zoom };
+  return bounds
+    ? { bounds, fitBoundsOptions: ALL_PHOTOS_FIT }
+    : { longitude: WORLD_VIEW.center[0], latitude: WORLD_VIEW.center[1], zoom: WORLD_VIEW.zoom };
+}
+
+/** Moves the map to show every photo in the bounds, as when it opened. */
+function showAllPhotos(map: MapRef, bounds: LngLatBounds | null) {
+  fadeTo(map, (faded) => {
+    if (bounds) faded.fitBounds(bounds, { ...ALL_PHOTOS_FIT, animate: false });
+    else faded.jumpTo(WORLD_VIEW);
+  });
+}
+
+function hasImage(photo: Photo): photo is ImagePhoto {
+  return photo.image !== null;
+}
+
+/**
+ * Moves the map to show the photos again when the filters change which photos it shows, and runs
+ * `onChange` to close what's open. It doesn't move when the map first opens, as the map opens on
+ * them already.
+ */
+function useFitOnFilter(
+  map: RefObject<MapRef | null>,
+  bounds: LngLatBounds | null,
+  onChange: () => void,
+) {
+  const shownBounds = useRef(bounds);
+  useEffect(() => {
+    if (shownBounds.current === bounds || !map.current) return;
+    shownBounds.current = bounds;
+    showAllPhotos(map.current, bounds);
+    onChange();
+  });
+}
+
+/** The photos the shared filters and Visuals leave, which the map draws and fits itself to. */
+function useMapFilters() {
+  const search = Route.useSearch();
+  const mapPhotos = useMapPhotos({ ...parseFilters(search), ...parseVisualFilters(search) });
+  return { search, mapPhotos };
+}
+
+/** The kept groups and the countries' sources, which the markers in view are worked out from. */
+type Grouped = Pick<MapPhotos, "groups" | "countries">;
+
+/**
+ * The markers in view, the kept groups' among them, and what the map shows, for the day filter to
+ * list only the days of the photos in view, with `updateMarkers` to work them out again after the
+ * map moves. Markers are spaced for pins `pin` pixels wide, or as wide as `updateMarkers` is told.
+ */
+function useMarkersInView(map: RefObject<MapRef | null>, pin: number, grouped: Grouped) {
+  const [markers, setMarkers] = useState<MapMarker[]>([]);
+  const [view, setView] = useState<LngLatBounds | null>(null);
+  // Counts the updates, so a slower one finishing late doesn't replace a newer one's markers.
+  const latest = useRef(0);
+  async function updateMarkers(width = pin) {
+    if (!map.current) return;
+    const update = ++latest.current;
+    setView(map.current.getBounds());
+    const countrySources = grouped.countries.map((country) => country.id);
+    const next = await markersInView(map.current, width, grouped.groups, countrySources);
+    if (update === latest.current) setMarkers(next);
+  }
+  return { markers, view, updateMarkers };
+}
+
+/**
+ * The markers in view, drawn as the display options say, with `changeDisplay` to change those;
+ * changing the pin size spaces the markers for the new size.
+ */
+function useMarkersOnDisplay(map: RefObject<MapRef | null>, grouped: Grouped) {
+  const [display, setDisplay] = useMapDisplay();
+  const inView = useMarkersInView(map, PIN_PIXELS[display.pinSize], grouped);
+  function changeDisplay(change: Partial<MapDisplay>) {
+    setDisplay(change);
+    if (change.pinSize) void inView.updateMarkers(PIN_PIXELS[change.pinSize]);
+  }
+  return { ...inView, display, changeDisplay };
+}
+
+/** The photos in view the photo viewer can step through, newest first; none before the map is drawn. */
+function browsableIn(drawn: PlacedPhoto[], view: LngLatBounds | null): PlacedPhoto[] {
+  return view ? photosInView(drawn, view) : [];
+}
+
+/**
+ * The photos the viewer steps through from a photo: the group, with the photo first when it isn't
+ * in it, such as a photo whose spot is just outside the view while its marker is still showing.
+ */
+function groupWith(photo: PlacedPhoto, group: PlacedPhoto[]): PlacedPhoto[] {
+  return group.includes(photo) ? group : [photo, ...group];
+}
+
+function MapView() {
+  const isDark = useIsDark();
+  const map = useRef<MapRef>(null);
+  const { search, mapPhotos } = useMapFilters();
+  const { markers, view, updateMarkers, display, changeDisplay } = useMarkersOnDisplay(
+    map,
+    mapPhotos,
+  );
+  // A photo without an image, shown in a popup as the lightbox can't show it.
+  const [selected, setSelected] = useState<PlacedPhoto | null>(null);
+  const [cluster, setCluster] = useState<OpenCluster | null>(null);
+  const phone = useMediaQuery(PHONE_QUERY);
+  const { shown, show, close } = useShownPhoto();
+  const [initialViewState] = useState(() => initialViewOf(mapPhotos.bounds, search));
+  const saveView = useMapViewInUrl(map, search);
+  useFitOnFilter(map, mapPhotos.bounds, () => {
+    setSelected(null);
+    setCluster(null);
+  });
+  // The photos the lightbox steps through: the open group's, or else the photos in view.
+  const [shownGroup, setShownGroup] = useState<PlacedPhoto[]>([]);
+  const browsable = browsableIn(mapPhotos.placed, view);
+
+  function onMoveEnd() {
+    void updateMarkers();
+    if (map.current) saveView(map.current);
+  }
+
+  function openPhoto(photo: PlacedPhoto, group: PlacedPhoto[] = browsable) {
+    setShownGroup(groupWith(photo, group));
+    if (hasImage(photo)) show(photo);
+    else setSelected(photo);
+  }
+
+  // Clicking a group zooms in to fit its photos, which splits it apart. A group that zooming in
+  // can't split, such as many photos at one place, shows its photos in a grid instead, as does a
+  // ⌘- or Ctrl-click (`listPhotos`) on any group.
+  async function openCluster(marker: ClusterMarkerData, listPhotos: boolean) {
+    if (!map.current) return;
+    const clusterPhotos = await photosInCluster(map.current, marker);
+    setSelected(null);
+    const zoom = listPhotos ? null : zoomToFit(map.current, clusterPhotos);
+    if (zoom) {
+      setCluster(null);
+      map.current.fitBounds(zoom, CLUSTER_FIT);
+      return;
+    }
+    showGrid({ longitude: marker.longitude, latitude: marker.latitude, photos: clusterPhotos });
+  }
+
+  // A cluster's or a kept group's photos in a grid. Brings it to the middle: a little low so its popup
+  // fits above it, or on phones a little high so it stays clear of the sheet along the bottom.
+  function showGrid(open: OpenCluster) {
+    setSelected(null);
+    setCluster(open);
+    map.current?.easeTo({ center: [open.longitude, open.latitude], offset: clusterOffset(phone) });
+  }
+
+  return (
+    <div className="flex h-svh flex-col">
+      {/* A pin under the pointer or focused comes to the front, so one partly covered can be seen. */}
+      <div className="min-h-0 flex-1 [&_.maplibregl-marker:focus-within]:z-1 [&_.maplibregl-marker:hover]:z-1">
+        <Map
+          ref={map}
+          initialViewState={initialViewState}
+          mapStyle={isDark ? MAP_STYLES.dark : MAP_STYLES.light}
+          onMoveEnd={onMoveEnd}
+          onSourceData={(event) => {
+            if (isPhotoSource(event.sourceId) && event.isSourceLoaded) void updateMarkers();
+          }}
+          // Clicking empty map closes the popups (the coordinates menu closes itself).
+          onClick={() => {
+            setSelected(null);
+            setCluster(null);
+          }}
+        >
+          <NavigationControl position="bottom-right" />
+          <FloatingHeader icon={MapPin} title="Map" count={mapPhotos.placed.length}>
+            <MapControls
+              search={search}
+              drawn={mapPhotos.placed}
+              view={view}
+              display={display}
+              onDisplayChange={changeDisplay}
+              browsable={browsable}
+              onBrowse={openPhoto}
+              onReset={() => {
+                if (map.current) showAllPhotos(map.current, mapPhotos.bounds);
+              }}
+              onGoTo={(placePhotos) => {
+                if (map.current) showAllPhotos(map.current, boundsOf(placePhotos));
+              }}
+            />
+          </FloatingHeader>
+          <MapPhotoSources mapPhotos={mapPhotos} radius={clusterRadius(display)} />
+          {markers.map((marker) => (
+            <MapMarkerView
+              key={marker.key}
+              marker={marker}
+              display={display}
+              onOpenPhoto={openPhoto}
+              onOpenCluster={(open, listPhotos) => void openCluster(open, listPhotos)}
+              // A kept group, such as a Photo Set, always opens its grid, as zooming in never splits it.
+              onOpenGroup={({ longitude, latitude, photos, name }) =>
+                showGrid({ longitude, latitude, photos, title: name })
+              }
+            />
+          ))}
+          {cluster && (
+            <OpenClusterView
+              cluster={cluster}
+              phone={phone}
+              onOpen={(photo) => openPhoto(photo, cluster.photos)}
+              onClose={() => setCluster(null)}
+            />
+          )}
+          {selected && <PhotoPopup photo={selected} onClose={() => setSelected(null)} />}
+          <CoordinatesMenu />
+        </Map>
+      </div>
+      <PhotoLightbox photo={shown} photos={shownGroup} onShow={show} onClose={close} />
+    </div>
+  );
+}
+
+/** How the map fits a group's photos when it's clicked. */
+const CLUSTER_FIT = { padding: FIT_PADDING, maxZoom: 18 };
+
+/**
+ * The bounds to fit to show a group's photos split apart, or null when fitting them wouldn't zoom
+ * in noticeably, as they're all at one spot or the map is already as close as it goes.
+ */
+function zoomToFit(map: MapRef, clusterPhotos: PlacedPhoto[]): LngLatBounds | null {
+  const bounds = boundsOf(clusterPhotos);
+  if (!bounds) return null;
+  return fitZoom(map, bounds) > map.getZoom() + 0.5 ? bounds : null;
+}
+
+/** How far in the map would zoom to fit the bounds, or 0 when they can't be fitted. */
+function fitZoom(map: MapRef, bounds: LngLatBounds): number {
+  return map.cameraForBounds(bounds, CLUSTER_FIT)?.zoom ?? 0;
+}
+
+/** Phones, where the open cluster's grid is a sheet along the bottom of the map. */
+const PHONE_QUERY = "(max-width: 767px)";
+
+/** How far from the middle the map puts a cluster that's opened, in pixels. */
+function clusterOffset(phone: boolean): [number, number] {
+  return phone ? [0, -120] : [0, 150];
+}
+
+/** The open cluster's grid: a popup above it, or on phones a sheet along the bottom. */
+function OpenClusterView({
+  cluster,
+  phone,
+  onOpen,
+  onClose,
+}: {
+  cluster: OpenCluster;
+  phone: boolean;
+  onOpen: (photo: PlacedPhoto) => void;
+  onClose: () => void;
+}) {
+  const grid = { cluster, onOpen };
+  if (phone) return <ClusterSheet {...grid} onClose={onClose} />;
+  return (
+    <Popup
+      longitude={cluster.longitude}
+      latitude={cluster.latitude}
+      anchor="bottom"
+      offset={24}
+      maxWidth="none"
+      onClose={onClose}
+      closeButton={false}
+      className={cn(MAP_POPUP, "[&_.maplibregl-popup-content]:p-3!")}
+    >
+      {/* Its own close button rather than MapLibre's, which sits in the very corner of the box. */}
+      <ClusterGrid {...grid} className="w-[19rem]">
+        <ClusterCloseButton onClose={onClose} />
+      </ClusterGrid>
+    </Popup>
+  );
+}
+
+/** The details of a photo without an image yet, which the lightbox can't show. */
+function PhotoPopup({ photo, onClose }: { photo: PlacedPhoto; onClose: () => void }) {
+  return (
+    <Popup
+      longitude={photo.longitude}
+      latitude={photo.latitude}
+      anchor="bottom"
+      offset={10}
+      onClose={onClose}
+      className={MAP_POPUP}
+    >
+      <p className="font-medium">{photo.title}</p>
+      {photo.location && (
+        <p className="text-xs text-neutral-600">
+          <PhotoLocation location={photo.location} />
+        </p>
+      )}
+      <p className="text-xs text-neutral-600">
+        {format(photo.takenAt, "MMM d, yyyy")} · {photo.camera}
+      </p>
+    </Popup>
+  );
+}

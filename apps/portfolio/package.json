@@ -30,15 +30,6 @@
       ],
       "default": "./src/utils/*"
     },
-    "#map-preview/*": {
-      "types": [
-        "./map-preview/*.ts",
-        "./map-preview/*.tsx",
-        "./map-preview/*/index.ts",
-        "./map-preview/*"
-      ],
-      "default": "./map-preview/*"
-    },
     "#photo-previews": "./photo-previews.ts",
     "#private-notes": "./private-notes.ts",
     "#routeTree.gen": "./src/routeTree.gen.ts",
@@ -49,8 +40,7 @@
     "build": "vite build --logLevel warn && cp dist/index.html dist/404.html",
     "preview": "vite preview",
     "typecheck": "node ../../scripts/plugins-gen.mjs --lists && tsc --noEmit -p tsconfig.json",
-    "test": "node --import ../../scripts/test-aliases-register.mjs --test --test-reporter=dot map-preview/*.test.ts src/utils/*.test.ts",
-    "map-attribution": "node map-preview/make-attribution.mjs",
+    "test": "node --import ../../scripts/test-aliases-register.mjs --test --test-reporter=dot src/utils/*.test.ts",
     "storybook": "storybook dev -p 6007",
     "build-storybook": "storybook build --quiet"
   },
@@ -63,6 +53,7 @@
     "@servenup/graph-portfolio": "workspace:*",
     "@servenup/likes-portfolio": "workspace:*",
     "@servenup/lucky-portfolio": "workspace:*",
+    "@servenup/maps-portfolio": "workspace:*",
     "@servenup/metadata-groups-portfolio": "workspace:*",
     "@servenup/photo-data": "workspace:*",
     "@servenup/photo-sets-portfolio": "workspace:*",

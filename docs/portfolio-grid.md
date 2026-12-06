@@ -32,7 +32,7 @@ The Table has a **Size** too, in its [View menu](#view-menu). The URL leaves `si
 
 > **Frontend analogy:** like sorting `Date`s by `getHours() * 60 + getMinutes()` instead of `getTime()`: the date part is dropped, so a 7 AM photo from 2019 sits next to a 7 AM photo from last week.
 
-**Distance** (`?sort=distance`, `utils/distance-sort.ts`) puts the photos nearest a spot first, measured along the Earth's surface to where the [Map](portfolio-map.md) puts each photo: its custom or EXIF GPS position, or else the position of one of its places, the same rule as the pipeline Gallery's **On the map** filter. Photos at the same distance go newest first, and photos the map can't place come after the rest, newest first. Turned around, the farthest come first, and photos the map can't place still come last.
+**Distance** (`?sort=distance`, `utils/distance-sort.ts`) puts the photos nearest a spot first, measured along the Earth's surface to where the [Map](../plugins/maps/docs/map.md) puts each photo: its custom or EXIF GPS position, or else the position of one of its places, the same rule as the pipeline Gallery's **On the map** filter. Photos at the same distance go newest first, and photos the map can't place come after the rest, newest first. Turned around, the farthest come first, and photos the map can't place still come last.
 
 While sorting by Distance, **From** sits beside **Sort** (`components/distance-from-control.tsx`) and says where it measures from:
 

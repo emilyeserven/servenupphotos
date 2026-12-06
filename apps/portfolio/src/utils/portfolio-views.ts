@@ -1,10 +1,10 @@
 import type { LucideIcon } from "lucide-react";
-import { BookImage, CalendarClock, Grid3x3, MapPin, Palette } from "lucide-react";
+import { BookImage, CalendarClock, Grid3x3, Palette } from "lucide-react";
 import type { PluginView } from "#utils/plugin-manifest";
 import { portfolioPlugins } from "#utils/plugins.gen";
 
 export interface PortfolioView {
-  to: "/timeline" | "/map" | "/albums" | "/grid" | "/color";
+  to: "/timeline" | "/albums" | "/grid" | "/color";
   label: string;
   description: string;
   icon: LucideIcon;
@@ -17,15 +17,9 @@ export interface PortfolioView {
   minor?: boolean;
 }
 
-// In the order the site menu and the homepage show them: Map, Timeline, Color and Grid as the big tiles.
+// In the order the site menu and the homepage show them: Timeline, Color and Grid as the big tiles,
+// after the plugins' main views (the Maps plugin's Map).
 const portfolioViews: PortfolioView[] = [
-  {
-    to: "/map",
-    label: "Map",
-    description: "Photos plotted by where they were taken.",
-    icon: MapPin,
-    enabled: true,
-  },
   {
     to: "/timeline",
     label: "Timeline",
@@ -57,11 +51,10 @@ const portfolioViews: PortfolioView[] = [
   },
 ];
 
-/** The main views, shown as big icon tiles in the site menu and on the homepage. */
-export const mainViews = portfolioViews.filter((view) => !view.minor);
-
-/** A plugin's page as the site menu lists it: a lesser view, which carries no filters to it. */
-export type MenuView = PortfolioView | (PluginView & { enabled: true; minor: true; plugin: true });
+/** A plugin's page as the site menu lists it, which carries no filters to it: a main view or a lesser one. */
+export type MenuView =
+  | PortfolioView
+  | (PluginView & { enabled: true; minor: boolean; plugin: true });
 
 /** The pages the switched-on plugins list in the site menu, while they have something to show. */
 const pluginViews: MenuView[] = portfolioPlugins.flatMap((p) =>
@@ -70,15 +63,24 @@ const pluginViews: MenuView[] = portfolioPlugins.flatMap((p) =>
     .map((view) => ({
       ...view,
       enabled: true as const,
-      minor: true as const,
+      minor: !view.main,
       plugin: true as const,
     })),
 );
 
+/**
+ * The main views, shown as big icon tiles in the site menu and on the homepage: the plugins' own
+ * first, such as the Map, then the portfolio's.
+ */
+export const mainViews: MenuView[] = [
+  ...pluginViews.filter((view) => !view.minor),
+  ...portfolioViews.filter((view) => !view.minor),
+];
+
 /** The lesser views, listed in small text under the site menu's tiles, with the plugins' pages after them. */
 export const minorViews: MenuView[] = [
   ...portfolioViews.filter((view) => view.minor),
-  ...pluginViews,
+  ...pluginViews.filter((view) => view.minor),
 ];
 
 export function getPortfolioView(to: PortfolioView["to"]): PortfolioView {

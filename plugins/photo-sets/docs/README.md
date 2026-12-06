@@ -1,6 +1,6 @@
 # Photo Sets
 
-A Photo Set is a few photos the [portfolio map](../../../docs/portfolio-map.md) always shows as one marker, however far in or out it's zoomed, such as a walk down one street or a series shot in one spot. Other photos split apart as the map zooms in and group together as it zooms out; a set's photos never do. Photo Sets are a plugin, `plugins/photo-sets`, on by default.
+A Photo Set is a few photos the [portfolio map](../../maps/docs/map.md) always shows as one marker, however far in or out it's zoomed, such as a walk down one street or a series shot in one spot. Other photos split apart as the map zooms in and group together as it zooms out; a set's photos never do. Photo Sets are a plugin, `plugins/photo-sets`, on by default.
 
 It was the first plugin with a `shared` part and a map extension ([Plugin architecture](../../../docs/plugin-architecture.md)), so it's the example to copy for that.
 

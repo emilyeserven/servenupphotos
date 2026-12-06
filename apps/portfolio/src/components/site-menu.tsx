@@ -14,11 +14,10 @@ import { cn } from "@servenup/shared/utils/utils";
 /**
  * What a view link carries: the filters from the page it's on, and the view's own settings as it
  * was last left, such as the Grid's Table view. The camera filters go too, kept by the views that
- * have them (Table, Grid and Graph). The Map always opens with no filters, so it doesn't keep ones set
- * before. The text search goes only between the Grid and the Timeline, the views with a search box.
+ * have them (Table, Grid and Graph). A plugin's page, such as the Map, opens with no filters, so it
+ * doesn't keep ones set before. The text search goes only between the Grid and the Timeline, the views with a search box.
  */
 function carriedSearch(to: PortfolioView["to"], prev: Record<string, unknown>) {
-  if (to === "/map") return {};
   return {
     ...rememberedViewOptions(to),
     ...parseFilters(prev),
