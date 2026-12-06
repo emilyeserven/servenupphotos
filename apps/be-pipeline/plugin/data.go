@@ -58,6 +58,18 @@ type DataKind struct {
 	// and is checked in the same step as the removal. May be nil when any
 	// file may be removed.
 	InUse func(id string, others []json.RawMessage) string
+	// ListsPhotos makes each of the kind's files list its photos by ID in
+	// "photos", as a genre's or a tag's does, in place of each photo file
+	// listing the files. The host gives every photo file it answers with (to
+	// the pages and to Data.Photos) the IDs of the files that list it under
+	// the kind's Folder, such as "genres"; when a page saves a photo with that
+	// key, it takes the key out of the photo file and saves the kind's files
+	// instead, and deleting a photo takes it out of them.
+	//
+	// > Frontend analogy: a join kept on the other side. The photo still
+	// "has" genres in every answer, like a selector joining two slices, but
+	// the stored list is on each genre, the way a playlist lists its songs.
+	ListsPhotos bool
 	// HidesPhoto is the IDs of the photos one of the kind's files keeps off
 	// the portfolio, or none, such as the photos that lost in a compare
 	// group, whose images may be gone from R2. Commit leaves every photo a
@@ -105,9 +117,17 @@ type Data interface {
 	// after, and how many as "saved"), for WriteResult.
 	SaveAll(ctx context.Context, folder string, entries map[string]any) (any, error)
 	// Photos is every photo file that can be read, as the next Commit will
-	// have them, such as to compare their tags, each with its genres under
-	// "genres" from the genre files that list it. It changes nothing.
+	// have them, such as to compare their tags, each with the IDs of the
+	// files that list it under each ListsPhotos kind's folder, such as
+	// "genres" and "tags". It changes nothing.
 	Photos(ctx context.Context) ([]json.RawMessage, error)
+	// TakenNames is every ID and name the albums, tags and the switched-on
+	// plugins' groups (their Plugin.TakenNames) have, lowercased and trimmed,
+	// each with why it's taken, such as "an album has that name", as the
+	// next Commit will have them, so a plugin making a group in the one
+	// namespace they share, such as a genre, can refuse a name that's taken.
+	// The plugin's own names are in it too.
+	TakenNames(ctx context.Context) (map[string]string, error)
 }
 
 // PictureSize is one WEBP version Pictures.Upload makes of a picture.

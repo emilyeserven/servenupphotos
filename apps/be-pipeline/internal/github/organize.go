@@ -43,14 +43,23 @@ type Kind struct {
 var (
 	Albums = Kind{Name: "album", Folder: "albums", AllFile: "ALLALBUMS.json"}
 	Tags   = Kind{Name: "tag", Folder: "tags", AllFile: "ALLTAGS.json", ListsPhotos: true}
-	// Genres are the photographic genres, such as street or landscape.
+	// Genres are the photographic genres, such as street or landscape: the
+	// Genres plugin's data kind (plugins/genres), named here for the genre
+	// routes the host still answers until they move into the plugin.
 	Genres = Kind{Name: "genre", Folder: "genres", AllFile: "ALLGENRES.json", ListsPhotos: true}
-	kinds  = []Kind{Albums, Tags, Genres}
+	kinds  = []Kind{Albums, Tags}
 )
+
+// organizeKinds is the host's kinds, then each plugin kind whose files list
+// their photos (pluginMemberKinds), such as genres: every kind that shares
+// the one namespace of IDs and names.
+func organizeKinds() []Kind {
+	return slices.Concat(kinds, pluginMemberKinds())
+}
 
 // KindByFolder returns the kind whose folder is folder, such as "albums".
 func KindByFolder(folder string) (Kind, bool) {
-	for _, k := range kinds {
+	for _, k := range organizeKinds() {
 		if k.Folder == folder {
 			return k, true
 		}
@@ -403,7 +412,7 @@ func findGroup(groups []Group, id string) (Group, bool) {
 // ignoring case and surrounding spaces.
 func checkCollision(groups map[string][]Group, group NewGroup) *PublishError {
 	id, name := strings.TrimSpace(group.ID), strings.TrimSpace(group.Name)
-	for _, k := range kinds {
+	for _, k := range organizeKinds() {
 		for _, g := range groups[k.Folder] {
 			switch {
 			case strings.EqualFold(g.ID, id):
@@ -416,12 +425,13 @@ func checkCollision(groups map[string][]Group, group NewGroup) *PublishError {
 	return nil
 }
 
-// groups is every album and tag file as the next Commit will have it, and
+// groups is every album, tag and genre file, and every file of a plugin kind
+// that lists its photos, as the next Commit will have it, and
 // the ones only on the base branch, keyed by kind folder and sorted by order
 // (ones without one after) and then by name.
 func (w *workspace) groups() map[string][]Group {
 	out := map[string][]Group{}
-	for _, k := range kinds {
+	for _, k := range organizeKinds() {
 		folder := w.root + "/" + k.Folder
 		paths := w.paths(folder, k.AllFile)
 		for _, p := range w.basePaths(folder, k.AllFile) {
