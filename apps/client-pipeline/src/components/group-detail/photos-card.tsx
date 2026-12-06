@@ -26,7 +26,7 @@ import {
   CardTitle,
 } from "#components/ui/card";
 import { type Group, type GroupKind, albumDescendants } from "#queries/organize";
-import type { PhotoShape } from "#utils/aspect-ratio";
+import type { PhotoShape } from "#utils/photo-shapes";
 import { photosOfShape } from "#utils/photo-shapes";
 import { EmptyNote, NO_PHOTOS_MATCH } from "@servenup/shared/components/empty-note";
 import { isSmartAlbum } from "@servenup/shared/utils/smart-albums";

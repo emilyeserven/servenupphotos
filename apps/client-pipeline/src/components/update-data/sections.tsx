@@ -9,7 +9,6 @@ import {
   ListPlusIcon,
   PaletteIcon,
   ScissorsIcon,
-  ShieldCheckIcon,
   TagsIcon,
   TextCursorInputIcon,
 } from "lucide-react";
@@ -21,7 +20,6 @@ import { LocalizationFillCard } from "#components/localization-fill/localization
 import { MissingFieldsCard } from "#components/missing-fields";
 import { PhotoColorsCard } from "#components/photo-colors-card";
 import { PruneTagsCard } from "#components/prune-tags/prune-tags-card";
-import { QualityCheckCard } from "#components/quality-check/quality-check-card";
 import { R2ExifCard } from "#components/r2-exif/r2-exif-card";
 import { ReapplyOverridesCard } from "#components/reapply-overrides";
 import type { NavSection } from "#components/section-nav";
@@ -36,7 +34,10 @@ export interface UpdateDataSection extends NavSection {
   render: (settings: SettingsResponse) => ReactNode;
 }
 
-/** Every Update Data subpage, in the order the side navigation lists them. */
+/**
+ * The pipeline's own Update Data subpages, in the order the side navigation lists them; the
+ * switched-on plugins' subpages follow them (`useUpdateDataSections`).
+ */
 export const updateDataSections: readonly UpdateDataSection[] = [
   {
     slug: "image-base-url",
@@ -85,12 +86,6 @@ export const updateDataSections: readonly UpdateDataSection[] = [
     title: "EXIF in R2",
     icon: FileImageIcon,
     render: (s) => <R2ExifCard canRead={r2IsSetUp(s.r2)} />,
-  },
-  {
-    slug: "quality-check",
-    title: "Quality Check",
-    icon: ShieldCheckIcon,
-    render: () => <QualityCheckCard />,
   },
 ];
 

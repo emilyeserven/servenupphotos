@@ -1,8 +1,6 @@
 import type { MeasuredImage } from "#queries/image-sizes";
 import type { QualityFlag } from "#utils/quality-flags";
-
-/** Which way a photo is turned: wider than tall, taller than wide, or square. */
-export type PhotoShape = "landscape" | "portrait" | "square";
+import { type PhotoShape, shapeOf } from "@servenup/client-pipeline/src/utils/photo-shapes";
 
 /** A house aspect ratio: its name, such as "16:9", and width divided by height. */
 interface HouseRatio {
@@ -48,12 +46,6 @@ export interface AspectProblem {
   actual: string;
   /** How far it is from the ratio it should be, in percent, to one decimal place. */
   offBy: number;
-}
-
-/** The photo's shape from its width and height. */
-export function shapeOf(width: number, height: number): PhotoShape {
-  if (width === height) return "square";
-  return width > height ? "landscape" : "portrait";
 }
 
 /** The ratio width:height is, named as a common crop when it's within 1% of one. */

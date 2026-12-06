@@ -1,17 +1,17 @@
 import { CheckIcon, RotateCcwIcon } from "lucide-react";
 import { useState } from "react";
-import { PhotoLink, PhotoName } from "#components/quality-check/photo-parts";
-import { Button } from "#components/ui/button";
-import { useLocalEditsStore } from "#stores/local-edits";
-import type { AutogroupPhoto } from "#utils/compare-autogroup";
-import { titleOf } from "#utils/drafts";
-import { NOTES, RE_EDIT } from "#utils/photo-fields";
 import {
   type QualityFlag,
   alreadyFlagged,
   flaggedNotes,
   flaggedReEdit,
 } from "#utils/quality-flags";
+import { PhotoLink, PhotoName } from "@servenup/client-pipeline/src/components/photo-parts";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import { useLocalEditsStore } from "@servenup/client-pipeline/src/stores/local-edits";
+import type { AutogroupPhoto } from "@servenup/client-pipeline/src/utils/compare-autogroup";
+import { titleOf } from "@servenup/client-pipeline/src/utils/drafts";
+import { NOTES, RE_EDIT } from "@servenup/client-pipeline/src/utils/photo-fields";
 import { count } from "@servenup/shared/utils/words";
 
 /** A photo that failed a Quality Check, with what failed and the re-edit flag it gets. */

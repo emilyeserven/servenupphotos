@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { autogroupPhotos } from "#utils/compare-autogroup";
-import type { ComparePhoto } from "#utils/compare-groups";
 import { missingPlaces } from "#utils/missing-places";
+import { autogroupPhotos } from "@servenup/client-pipeline/src/utils/compare-autogroup";
+import type { ComparePhoto } from "@servenup/client-pipeline/src/utils/compare-groups";
 
 const photo = (name: string, data: Record<string, unknown> = {}): ComparePhoto => ({
   file: { path: `photos/${name}.json`, status: "modified", fileUrl: "", photoName: `${name}.jpg` },

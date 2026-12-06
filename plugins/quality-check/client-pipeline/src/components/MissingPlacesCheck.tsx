@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { MapPinIcon } from "lucide-react";
 import { useMemo, useState } from "react";
-import { PhotoRow } from "#components/quality-check/photo-parts";
-import { SectionTitle } from "#components/section-title";
-import { Button } from "#components/ui/button";
-import { useNoPlaceFoundStore } from "#stores/no-place-found";
-import type { AutogroupPhoto } from "#utils/compare-autogroup";
 import { type MissingPlace, type MissingPlaceReason, missingPlaces } from "#utils/missing-places";
+import { PhotoRow } from "@servenup/client-pipeline/src/components/photo-parts";
+import { SectionTitle } from "@servenup/client-pipeline/src/components/section-title";
+import { Button } from "@servenup/client-pipeline/src/components/ui/button";
+import { useNoPlaceFoundStore } from "@servenup/client-pipeline/src/stores/no-place-found";
+import type { AutogroupPhoto } from "@servenup/client-pipeline/src/utils/compare-autogroup";
 import { count } from "@servenup/shared/utils/words";
 
 /** How many photos the list shows until **Show all** is pressed. */

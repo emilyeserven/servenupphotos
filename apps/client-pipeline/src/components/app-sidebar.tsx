@@ -4,7 +4,6 @@ import type * as React from "react";
 import { QuickEditButton } from "#components/quick-edit-button";
 import { SidebarCollapseButton } from "#components/sidebar-collapse-button";
 import { NavGroup } from "#components/sidebar/nav-group";
-import { navGroups } from "#components/sidebar/nav-groups";
 import { Slot } from "#components/slot";
 import { ThemeButton } from "#components/theme-button";
 import {
@@ -19,6 +18,7 @@ import {
   useSidebar,
 } from "#components/ui/sidebar";
 import { UploadButtons } from "#components/upload-buttons";
+import { useNavGroups } from "#hooks/use-nav-groups";
 
 /**
  * Floating sidebar navigation, adapted from shadcn's sidebar-04 block. Pages with pages under them, such as Tags, have a submenu
@@ -38,6 +38,7 @@ const sectionSlots: Partial<Record<string, (onNavigate: () => void) => React.Rea
 
 export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
   const { isMobile, setOpenMobile } = useSidebar();
+  const navGroups = useNavGroups();
   // On mobile the sidebar is a sheet over the page, so close it after navigating.
   const closeOnMobile = () => {
     if (isMobile) setOpenMobile(false);
