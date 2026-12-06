@@ -82,3 +82,13 @@ func unmarshalPasted(text string, answer any) error {
 	}
 	return nil
 }
+
+// AnswerNames is the photo names an LLM's answer lists, as it wrote them, in its order: name reads
+// one entry's photo name.
+func AnswerNames[T any](entries []T, name func(T) string) []string {
+	out := make([]string, 0, len(entries))
+	for _, e := range entries {
+		out = append(out, name(e))
+	}
+	return out
+}

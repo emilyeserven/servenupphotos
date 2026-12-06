@@ -146,3 +146,28 @@ func appendOnce(ids []string, id string) []string {
 	}
 	return append(ids, id)
 }
+
+// ParentsFirst is groups, new groups to make, with each one after the new
+// group it's under (parent gives its ID, "" for none) when that's one of
+// them too, so each parent is made first. Groups that are each other's
+// parents come last, in their order, so a check of their parent fails.
+func ParentsFirst[T any](groups []T, id, parent func(T) string) []T {
+	ids := map[string]bool{}
+	for _, g := range groups {
+		ids[id(g)] = true
+	}
+	out := make([]T, 0, len(groups))
+	done := map[string]bool{}
+	for len(out) < len(groups) {
+		added := false
+		for _, g := range groups {
+			if p := parent(g); !done[id(g)] && (p == "" || !ids[p] || done[p]) {
+				out, done[id(g)], added = append(out, g), true, true
+			}
+		}
+		if !added {
+			return append(out, slices.DeleteFunc(slices.Clone(groups), func(g T) bool { return done[id(g)] })...)
+		}
+	}
+	return out
+}

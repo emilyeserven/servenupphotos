@@ -290,7 +290,7 @@ export const setAlbumHiddenMutation = albumsMutation(
   ({ hidden }) => ({ hidden }),
 );
 
-/** The mutation options that PUT `body` to `/api/organize/tags/<key>` and save the tag files it changes. */
+/** The mutation options that PUT `body` to `/api/tags/<key>` and save the tag files it changes. */
 function tagsMutation<T>(key: string, body: (vars: T) => unknown) {
   return mutationOptions({
     mutationKey: ["organize", "tags", key],
@@ -299,7 +299,7 @@ function tagsMutation<T>(key: string, body: (vars: T) => unknown) {
       changes: (result) =>
         (result as PendingSave).changes.map((change) => ({ kind: "tags" as const, ...change })),
     },
-    mutationFn: (vars: T) => put<AlbumsResult>(`/api/organize/tags/${key}`, body(vars)),
+    mutationFn: (vars: T) => put<AlbumsResult>(`/api/tags/${key}`, body(vars)),
   });
 }
 

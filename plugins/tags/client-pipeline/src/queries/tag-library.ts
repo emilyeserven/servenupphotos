@@ -134,7 +134,7 @@ interface TagLibraryResult extends PendingSave {
 /** Every tag and photo with its tags, read from GitHub with the changes waiting for Commit. */
 export const tagLibraryQuery = queryOptions({
   queryKey: ["data", "tag-library", "export"],
-  queryFn: () => post<TagLibraryExport>("/api/data/tag-library/export", {}),
+  queryFn: () => post<TagLibraryExport>("/api/tags/library/export", {}),
   retry: false,
 });
 
@@ -142,12 +142,12 @@ export const tagLibraryQuery = queryOptions({
 export const previewTagLibraryMutation = mutationOptions({
   mutationKey: ["data", "tag-library", "preview"],
   mutationFn: (body: { answer: string }) =>
-    post<TagLibraryPreview>("/api/data/tag-library/preview", body),
+    post<TagLibraryPreview>("/api/tags/library/preview", body),
 });
 
 /** Makes the reviewed changes to the tags and photos, as changes waiting for Commit. */
 export const applyTagLibraryMutation = mutationOptions({
   mutationKey: ["data", "tag-library", "apply"],
   meta: { saves: true, changes: (result) => bulkTagChanges(result as TagLibraryResult) },
-  mutationFn: (library: TagLibrary) => post<TagLibraryResult>("/api/data/tag-library", library),
+  mutationFn: (library: TagLibrary) => post<TagLibraryResult>("/api/tags/library", library),
 });

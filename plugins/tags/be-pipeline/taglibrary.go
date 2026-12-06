@@ -1,11 +1,14 @@
-package github
+package tags
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"slices"
 	"strings"
 	"unicode/utf8"
+
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
 // minTagPhotos is the fewest photos a tag should have. A tag with fewer is
@@ -44,7 +47,7 @@ type PhotoNote struct {
 // changes, and notes for the photos.
 type TagLibrary struct {
 	// NewTags are the tags to make, by ID; a tag's name is its ID.
-	NewTags []NewGroup  `json:"newTags"`
+	NewTags []NewTag    `json:"newTags"`
 	Rename  []TagRename `json:"rename"`
 	PruneTags
 	Describe []TagDescribe     `json:"describe"`
@@ -65,57 +68,77 @@ const maxPhotoNote = 2000
 // tags in it too.
 type tagLibrarian struct {
 	*tagPruner
-	// root is the data folder, where new tag files go.
-	root string
-	// groups is every album, tag and genre by kind folder, new tags too, so
-	// a new tag's ID can't be another's.
-	groups map[string][]Group
+	// scan is every photo file, as the next Commit will have them.
+	scan plugin.PhotoScan
+	// taken is every ID and name taken, lowercased, with why (as
+	// Data.TakenNames gives them), new tags too, so a new tag's ID can't be
+	// another's.
+	taken map[string]string
 	// added is the new tags' IDs.
 	added map[string]bool
 	// described is the new descriptions, by tag ID.
 	described map[string]string
 	// photos is each readable photo file's tags as read, by path.
 	photos map[string][]string
+	// current is each readable photo file, by path.
+	current map[string]photo
+	// names is each photo file's name, its file name without .json, by path.
+	names map[string]string
 	// photoTags is each edited photo's tags after its edits, by path.
 	photoTags map[string][]string
 	// notes is the notes to add to each photo, by path.
 	notes map[string][]string
 }
 
-// newTagLibrarian is a tagLibrarian for scan's tags and photos.
-func newTagLibrarian(scan baseURLScan) *tagLibrarian {
-	groups := scan.w.groups()
-	l := &tagLibrarian{
-		tagPruner: newTagPruner(groups[Tags.Folder]), root: scan.w.root, groups: groups,
-		added: map[string]bool{}, described: map[string]string{}, photos: map[string][]string{},
-		photoTags: map[string][]string{}, notes: map[string][]string{},
+// librarian is a tagLibrarian for the tags and photos as the next Commit
+// will have them.
+func (s *server) librarian(ctx context.Context) (*tagLibrarian, error) {
+	tags, err := readTags(ctx, s.data)
+	if err != nil {
+		return nil, err
 	}
-	for _, f := range scan.files {
-		if f.err == "" {
-			l.photos[f.path] = readBulkPhoto(f).tags
+	taken, err := s.data.TakenNames(ctx)
+	if err != nil {
+		return nil, err
+	}
+	scan, err := s.groups.Scan(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return newTagLibrarian(tags, taken, scan), nil
+}
+
+// newTagLibrarian is a tagLibrarian for tags, by ID, among taken, and scan's
+// photos.
+func newTagLibrarian(tags map[string]tagFile, taken map[string]string, scan plugin.PhotoScan) *tagLibrarian {
+	l := &tagLibrarian{
+		tagPruner: newTagPruner(tags), scan: scan, taken: taken,
+		added: map[string]bool{}, described: map[string]string{}, photos: map[string][]string{},
+		current: map[string]photo{}, names: map[string]string{}, photoTags: map[string][]string{}, notes: map[string][]string{},
+	}
+	for _, f := range scan.Files {
+		l.names[f.Path] = f.Name
+		if f.Error == "" {
+			p := readPhoto(f)
+			l.photos[f.Path], l.current[f.Path] = p.tags, p
 		}
 	}
 	return l
 }
 
 // newTag makes t, or says why it can't.
-func (l *tagLibrarian) newTag(t NewGroup) string {
-	t.Name = t.ID
-	content, perr := validGroup(Tags, NewGroup{ID: t.ID, Name: t.ID, Description: t.Description})
-	if perr == nil {
-		perr = checkCollision(l.groups, t)
-	}
-	if perr != nil {
-		return strings.TrimSuffix(perr.Message, ".")
+func (l *tagLibrarian) newTag(t NewTag) string {
+	id, description := strings.TrimSpace(t.ID), strings.TrimSpace(t.Description)
+	if why := checkNewTag(id, description, l.taken); why != "" {
+		return why
 	}
 	if t.Parent != "" {
 		if why := l.kept(t.Parent); why != "" {
 			return why
 		}
 	}
-	g := Group{ID: content.ID, Name: content.ID, Description: content.Description, Parent: t.Parent, Path: l.root + "/" + Tags.Folder + "/" + content.ID + ".json"}
-	l.tags[g.ID], l.added[g.ID] = g, true
-	l.groups[Tags.Folder] = append(l.groups[Tags.Folder], g)
+	l.tags[id] = tagFile{ID: id, Name: id, Description: description, Parent: t.Parent}
+	l.added[id], l.taken[id] = true, "a tag has that name"
 	return ""
 }
 
@@ -125,7 +148,7 @@ func (l *tagLibrarian) rename(r TagRename) string {
 		return why
 	}
 	old := l.tags[r.Tag]
-	if why := l.newTag(NewGroup{ID: r.To, Description: l.descriptionOf(r.Tag), Parent: l.parentOf(r.Tag)}); why != "" {
+	if why := l.newTag(NewTag{ID: r.To, Description: l.descriptionOf(r.Tag), Parent: l.parentOf(r.Tag)}); why != "" {
 		return why
 	}
 	if why := l.merge(TagMerge{Tag: old.ID, Into: r.To}); why != "" {
@@ -139,7 +162,7 @@ func (l *tagLibrarian) rename(r TagRename) string {
 func (l *tagLibrarian) dropNew(id string) {
 	delete(l.tags, id)
 	delete(l.added, id)
-	l.groups[Tags.Folder] = slices.DeleteFunc(l.groups[Tags.Folder], func(g Group) bool { return g.ID == id })
+	delete(l.taken, id)
 }
 
 // descriptionOf is id's description after the changes.
@@ -260,8 +283,8 @@ const (
 
 // steps is req's changes in the order they're checked: new tags first, so
 // the rest can use them, then renames, Tag pruning's changes, descriptions,
-// each photo's tags and the notes. names is each photo's name, by path.
-func (l *tagLibrarian) steps(req TagLibrary, names map[string]string) []pruneStep {
+// each photo's tags and the notes.
+func (l *tagLibrarian) steps(req TagLibrary) []pruneStep {
 	var out []pruneStep
 	for i, t := range req.NewTags {
 		out = append(out, pruneStep{libraryNew, i, "make " + t.ID, func() string { return l.newTag(t) }})
@@ -274,27 +297,27 @@ func (l *tagLibrarian) steps(req TagLibrary, names map[string]string) []pruneSte
 		out = append(out, pruneStep{libraryDescribe, i, "describe " + d.Tag, func() string { return l.describe(d) }})
 	}
 	for i, e := range req.Photos {
-		out = append(out, pruneStep{libraryPhotos, i, "change the tags of " + nameOr(names, e.Path), func() string { return l.editPhoto(e) }})
+		out = append(out, pruneStep{libraryPhotos, i, "change the tags of " + l.nameOr(e.Path), func() string { return l.editPhoto(e) }})
 	}
 	for i, n := range req.Notes {
-		out = append(out, pruneStep{libraryNotes, i, "add a note to " + nameOr(names, n.Path), func() string { return l.note(n) }})
+		out = append(out, pruneStep{libraryNotes, i, "add a note to " + l.nameOr(n.Path), func() string { return l.note(n) }})
 	}
 	return out
 }
 
-// nameOr is path's photo name in names, or path itself.
-func nameOr(names map[string]string, path string) string {
-	if n, ok := names[path]; ok {
+// nameOr is path's photo name, or path itself.
+func (l *tagLibrarian) nameOr(path string) string {
+	if n, ok := l.names[path]; ok {
 		return n
 	}
 	return path
 }
 
 // run runs every step, failing at the first that can't be made.
-func (l *tagLibrarian) run(steps []pruneStep) *PublishError {
+func (l *tagLibrarian) run(steps []pruneStep) error {
 	for _, s := range steps {
 		if why := s.run(); why != "" {
-			return publishErr(http.StatusConflict, "Couldn't %s: %s. Nothing was changed.", s.said, why)
+			return failf(http.StatusConflict, "Couldn't %s: %s. Nothing was changed.", s.said, why)
 		}
 	}
 	return nil
@@ -304,7 +327,7 @@ func (l *tagLibrarian) run(steps []pruneStep) *PublishError {
 func cleanLibrary(req TagLibrary) TagLibrary {
 	out := TagLibrary{PruneTags: cleanPrune(req.PruneTags), Describe: req.Describe, Notes: req.Notes}
 	for _, t := range req.NewTags {
-		out.NewTags = append(out.NewTags, NewGroup{ID: strings.TrimSpace(t.ID), Description: strings.TrimSpace(t.Description), Parent: strings.TrimSpace(t.Parent)})
+		out.NewTags = append(out.NewTags, NewTag{ID: strings.TrimSpace(t.ID), Description: strings.TrimSpace(t.Description), Parent: strings.TrimSpace(t.Parent)})
 	}
 	for _, r := range req.Rename {
 		out.Rename = append(out.Rename, TagRename{Tag: strings.TrimSpace(r.Tag), To: strings.TrimSpace(r.To)})

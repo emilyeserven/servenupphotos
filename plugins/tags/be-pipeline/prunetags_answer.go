@@ -1,4 +1,4 @@
-package github
+package tags
 
 import (
 	"context"
@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
 // pruneTagAnswer is the JSON the Tag pruning prompt asks the LLM for.
@@ -37,13 +37,13 @@ type pruneTagAnswer struct {
 
 // parsePruneTagAnswer reads the JSON object in text, the LLM's answer, which
 // may be inside a code block or have words around it.
-func parsePruneTagAnswer(text string) (pruneTagAnswer, *PublishError) {
+func parsePruneTagAnswer(text string) (pruneTagAnswer, error) {
 	var answer pruneTagAnswer
-	if perr := parseLLMAnswer(text, &answer); perr != nil {
-		return answer, perr
+	if err := plugin.ParseLLMAnswer(text, &answer); err != nil {
+		return answer, failf(http.StatusBadRequest, "%s", err.Error())
 	}
 	if len(answer.Merge)+len(answer.Remove)+len(answer.Reparent)+len(answer.Notes) == 0 {
-		return answer, publishErr(http.StatusBadRequest, "The answer doesn't suggest any changes, so the tags are fine as they are.")
+		return answer, failf(http.StatusBadRequest, "The answer doesn't suggest any changes, so the tags are fine as they are.")
 	}
 	return answer, nil
 }
@@ -105,7 +105,7 @@ type PruneTagsPreview struct {
 type tagLookup map[string]string
 
 // newTagLookup is a tagLookup for tags.
-func newTagLookup(tags map[string]Group) tagLookup {
+func newTagLookup(tags map[string]tagFile) tagLookup {
 	out := tagLookup{}
 	for id, g := range tags {
 		out[strings.ToLower(g.Name)], out[id] = id, id
@@ -116,11 +116,11 @@ func newTagLookup(tags map[string]Group) tagLookup {
 // id is the ID of the tag the answer means by name, or name cleaned up when
 // it's no tag, so the review says so.
 func (l tagLookup) id(name string) string {
-	clean := cleanTagName(name)
+	clean := plugin.CleanGroupName(name)
 	if id, ok := l[strings.ToLower(clean)]; ok {
 		return id
 	}
-	if id, ok := l[tagID(clean)]; ok {
+	if id, ok := l[plugin.GroupID(clean)]; ok {
 		return id
 	}
 	return clean
@@ -131,7 +131,7 @@ func (l tagLookup) parent(name *string) string {
 	if name == nil {
 		return ""
 	}
-	switch clean := cleanTagName(*name); strings.ToLower(clean) {
+	switch clean := plugin.CleanGroupName(*name); strings.ToLower(clean) {
 	case "", "none", "null":
 		return ""
 	default:
@@ -159,41 +159,44 @@ func (l tagLookup) request(answer pruneTagAnswer) (PruneTags, map[string][]strin
 	return req, reasons
 }
 
-// PreviewPruneTags reads answer, the LLM's JSON suggesting tags to merge,
+// previewPruneTags reads answer, the LLM's JSON suggesting tags to merge,
 // remove and put under others, and says what each change would do, and which
 // can't be made and why. It only reads.
-func (c *Client) PreviewPruneTags(ctx context.Context, gh settings.GitHub, answer string) (PruneTagsPreview, error) {
-	parsed, perr := parsePruneTagAnswer(answer)
-	if perr != nil {
-		return PruneTagsPreview{}, perr
+func (s *server) previewPruneTags(ctx context.Context, answer string) (PruneTagsPreview, error) {
+	parsed, err := parsePruneTagAnswer(answer)
+	if err != nil {
+		return PruneTagsPreview{}, err
 	}
-	scan, perr := c.scanPhotos(ctx, gh)
-	if perr != nil {
-		return PruneTagsPreview{}, perr
+	l, err := s.librarian(ctx)
+	if err != nil {
+		return PruneTagsPreview{}, err
 	}
-	l := newTagLibrarian(scan)
-	lookup := newLibraryLookup(l, scan)
+	return l.previewPrune(parsed), nil
+}
+
+// previewPrune is what parsed, a Tag pruning answer, would do to l's tags.
+func (l *tagLibrarian) previewPrune(parsed pruneTagAnswer) PruneTagsPreview {
+	lookup := newLibraryLookup(l)
 	req, reasons := lookup.tags.request(parsed)
 	notes := lookup.notes(parsed)
 	preview := PruneTagsPreview{
 		Tags: len(l.tags), Merge: []PruneTagMerge{}, Remove: []PruneTagRemoval{},
 		Reparent: []PruneTagReparent{}, Notes: []TagLibraryNote{}, Skipped: []PruneTagSkipped{},
 	}
-	counts := tagCounts(scan)
-	names := photoNames(scan)
-	for _, s := range l.steps(TagLibrary{PruneTags: req, Notes: notes}, names) {
+	counts := l.tagCounts()
+	for _, s := range l.steps(TagLibrary{PruneTags: req, Notes: notes}) {
 		before := l.stepBefore(TagLibrary{PruneTags: req}, s)
 		if why := s.run(); why != "" {
 			preview.Skipped = append(preview.Skipped, PruneTagSkipped{Change: s.said, Reason: why})
 			continue
 		}
 		if s.kind == libraryNotes {
-			preview.Notes = append(preview.Notes, noteListed(notes[s.index], names))
+			preview.Notes = append(preview.Notes, l.noteListed(notes[s.index]))
 			continue
 		}
 		preview.add(l.tagPruner, req, s, reasons[s.kind][s.index], counts, before)
 	}
-	return preview, nil
+	return preview
 }
 
 // add lists s, a change that can be made, with the answer's reason for it.
@@ -224,14 +227,13 @@ func (p *tagPruner) children(id string) []string {
 	return out
 }
 
-// tagCounts is how many readable photo files list each tag, by ID.
-func tagCounts(scan baseURLScan) map[string]int {
+// tagCounts is how many readable photo files list each tag, by ID, before
+// the changes.
+func (l *tagLibrarian) tagCounts() map[string]int {
 	out := map[string]int{}
-	for _, f := range scan.files {
-		if f.err == "" {
-			for _, id := range readBulkPhoto(f).tags {
-				out[id]++
-			}
+	for _, tags := range l.photos {
+		for _, id := range tags {
+			out[id]++
 		}
 	}
 	return out

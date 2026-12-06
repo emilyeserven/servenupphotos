@@ -7,49 +7,10 @@ import (
 	"net/http"
 	"slices"
 
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
+
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/settings"
 )
-
-// BulkTagsPhoto is the tags to add to one photo file, by ID.
-type BulkTagsPhoto struct {
-	Path string   `json:"path"`
-	Tags []string `json:"tags"`
-}
-
-// BulkTags is what Bulk Tagging saves, as the review left it: the new tags to
-// make, and the tags to add to each photo.
-type BulkTags struct {
-	NewTags []NewGroup      `json:"newTags"`
-	Photos  []BulkTagsPhoto `json:"photos"`
-}
-
-// BulkTagsResult says where Bulk Tagging's changes were saved: in the pending
-// changes, for the next Commit.
-type BulkTagsResult struct {
-	pendingSave
-	// NewTags is how many tags were made.
-	NewTags int `json:"newTags"`
-	// Photos is how many photo files got tags; the others already had them.
-	Photos int `json:"photos"`
-}
-
-// ApplyBulkTags makes the new tags in bulk, for any number of photos, each parent before the tags under
-// it, and adds the tags to each photo, all as one save in the pending changes.
-// Nothing is saved when a tag can't be made or a photo can't be read.
-func (c *Client) ApplyBulkTags(ctx context.Context, gh settings.GitHub, bulk BulkTags) (BulkTagsResult, error) {
-	if len(bulk.Photos) == 0 {
-		return BulkTagsResult{}, publishErr(http.StatusBadRequest, "Pick at least 1 photo to tag.")
-	}
-	adds := make([]photoAdds, 0, len(bulk.Photos))
-	for _, p := range bulk.Photos {
-		adds = append(adds, photoAdds{path: p.Path, ids: p.Tags})
-	}
-	saved, err := c.saveGroupsOnPhotos(ctx, gh, Tags, bulk.NewTags, adds)
-	if err != nil {
-		return BulkTagsResult{}, err
-	}
-	return BulkTagsResult{pendingSave: saved.pendingSave, NewTags: saved.made, Photos: saved.photos}, nil
-}
 
 // photoAdds is the IDs of one kind's groups to add to one photo file.
 type photoAdds struct {
@@ -189,29 +150,10 @@ func newGroupFile(w *workspace, kind Kind, groups map[string][]Group, t NewGroup
 	return ScanChange{Path: file, After: append(b, '\n')}, nil
 }
 
-// parentsFirst is tags with each one after the new tag it's under, when that's
-// one of them too.
-func parentsFirst(tags []NewGroup) []NewGroup {
-	out := make([]NewGroup, 0, len(tags))
-	done := map[string]bool{}
-	for len(out) < len(tags) {
-		added := false
-		for _, t := range tags {
-			if !done[t.ID] && (!isNewTag(tags, t.Parent) || done[t.Parent]) {
-				out, done[t.ID], added = append(out, t), true, true
-			}
-		}
-		if !added {
-			// The rest are each other's parents; checkParent says so.
-			return append(out, slices.DeleteFunc(slices.Clone(tags), func(t NewGroup) bool { return done[t.ID] })...)
-		}
-	}
-	return out
-}
-
-// isNewTag is whether id is one of tags.
-func isNewTag(tags []NewGroup, id string) bool {
-	return id != "" && slices.ContainsFunc(tags, func(t NewGroup) bool { return t.ID == id })
+// parentsFirst is groups with each one after the new group it's under, when
+// that's one of them too (plugin.ParentsFirst).
+func parentsFirst(groups []NewGroup) []NewGroup {
+	return plugin.ParentsFirst(groups, func(g NewGroup) string { return g.ID }, func(g NewGroup) string { return g.Parent })
 }
 
 // groupedPhotos is each of adds' photos with its IDs added, leaving out the

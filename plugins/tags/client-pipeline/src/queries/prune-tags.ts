@@ -65,8 +65,7 @@ interface PruneTagsResult extends PendingSave {
 /** Reads the LLM's pasted answer and says what each suggested change would do, saving nothing. */
 export const previewPruneTagsMutation = mutationOptions({
   mutationKey: ["data", "prune-tags", "preview"],
-  mutationFn: (body: { answer: string }) =>
-    post<PruneTagsPreview>("/api/data/prune-tags/preview", body),
+  mutationFn: (body: { answer: string }) => post<PruneTagsPreview>("/api/tags/prune/preview", body),
 });
 
 /** Merges, removes and reparents the reviewed tags, as changes waiting for Commit. */
@@ -74,5 +73,5 @@ export const applyPruneTagsMutation = mutationOptions({
   mutationKey: ["data", "prune-tags", "apply"],
   meta: { saves: true, changes: (result) => bulkTagChanges(result as PruneTagsResult) },
   mutationFn: (prune: PruneTags & { notes: { path: string; note: string }[] }) =>
-    post<PruneTagsResult>("/api/data/prune-tags", prune),
+    post<PruneTagsResult>("/api/tags/prune", prune),
 });
