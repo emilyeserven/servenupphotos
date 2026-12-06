@@ -21,9 +21,15 @@ func bulkTagRepo(t *testing.T, photos map[string]string) (*fakeGitHub, *Client) 
 		dataRoot + "/metadata-groups/wide-angle.json": `{"id":"wide-angle","name":"Wide angle","field":"focalLength","values":[]}`,
 	}
 	for name, content := range photos {
+		// A name starting with "/" is a file in the data folder, such as a
+		// genre file that lists its photos.
+		if strings.HasPrefix(name, "/") {
+			files[dataRoot+name] = content
+			continue
+		}
 		files[photosDir+name] = content
 	}
-	f.openPull(prBranch, files)
+	f.openPull(prBranch, withTagFiles(t, files))
 	c.PluginOn = allOn
 	return f, c
 }
@@ -34,7 +40,7 @@ func TestPickBulkTagPhotos(t *testing.T) {
 		"b.json": `{"tags":["temple"],"city":"Kyoto","createDate":"2024:04:01 12:00:00"}`,
 		"c.json": `{"tags":[],"city":"Kyoto","createDate":"2019:01:01 00:00:00"}`,
 		"g.json": `{"tags":[],"customCity":"Kyoto","createDate":"2024:04:01 18:00:00"}`,
-		"d.json": `{"tags":["temple","lanterns"],"customCity":"kyoto","genres":["street"]}`,
+		"d.json": `{"tags":["temple","lanterns"],"customCity":"kyoto"}`,
 		"e.json": `{"tags":[],"city":"Paris"}`,
 		"f.json": `{"file":`,
 	})
@@ -160,7 +166,9 @@ func TestApplyBulkTags(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ApplyBulkTags() error = %v", err)
 	}
-	if got.NewTags != 2 || got.Photos != 2 || len(got.Changes) != 4 {
+	// The new covered-street.json and shotengai.json (listing a), and
+	// lanterns.json, now listing b.
+	if got.NewTags != 2 || got.Photos != 2 || len(got.Changes) != 3 {
 		t.Errorf("ApplyBulkTags() = %+v, want 2 new tags and 2 photos", got)
 	}
 	if w := f.writes(); len(w) != 0 {
@@ -171,9 +179,16 @@ func TestApplyBulkTags(t *testing.T) {
 	if json.Unmarshal([]byte(shotengai.Content), &tag) != nil || tag.Parent == nil || *tag.Parent != "covered-street" || tag.Description == "" {
 		t.Errorf("shotengai.json = %s", shotengai.Content)
 	}
-	a, _ := stagedContent(t, c, photosDir+"a.json")
-	if !strings.Contains(a.Content, "\"temple\",\n    \"shotengai\"") {
-		t.Errorf("a.json = %s, want shotengai after temple", a.Content)
+	// a (101) gets shotengai beside temple, b (102) lanterns, in the tag
+	// files; the photo files stay as they are.
+	if got := photoTags(t, c, 101); !slices.Equal(got, []string{"shotengai", "temple"}) {
+		t.Errorf("a's tags = %v, want shotengai and temple", got)
+	}
+	if got := photoTags(t, c, 102); !slices.Equal(got, []string{"lanterns"}) {
+		t.Errorf("b's tags = %v, want lanterns", got)
+	}
+	if _, ok := stagedContent(t, c, photosDir+"a.json"); ok {
+		t.Error("a.json changed, want its tags in the tag files")
 	}
 }
 

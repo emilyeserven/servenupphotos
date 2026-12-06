@@ -46,9 +46,10 @@ func TestPreviewTagLibrary(t *testing.T) {
 	if len(got.Describe) != 1 || got.Describe[0].Description != "a lamp" {
 		t.Errorf("Describe = %+v, want lamp's", got.Describe)
 	}
-	// a had lanterns, lamps (now lamp) and shrine: it loses shrine and gets
+	// a had lanterns, lamps (now lamp) and shrine, listed in the tag files'
+	// order: it loses shrine and gets
 	// paper-lanterns; lamps is lamp already.
-	wantEdit := TagLibraryPhotoEdit{Photo: "a", Path: photosDir + "a.json", Add: []string{"paper-lanterns"}, Remove: []string{"shrine"}, Reason: "it shows paper lanterns", Tags: []string{"lanterns", "lamp", "shrine"}}
+	wantEdit := TagLibraryPhotoEdit{Photo: "a", Path: photosDir + "a.json", Add: []string{"paper-lanterns"}, Remove: []string{"shrine"}, Reason: "it shows paper lanterns", Tags: []string{"lamp", "lanterns", "shrine"}}
 	if len(got.Edits) != 1 || !slices.Equal(got.Edits[0].Add, wantEdit.Add) || !slices.Equal(got.Edits[0].Remove, wantEdit.Remove) || !slices.Equal(got.Edits[0].Tags, wantEdit.Tags) {
 		t.Errorf("Edits = %+v, want %+v", got.Edits, wantEdit)
 	}
@@ -116,12 +117,19 @@ func TestApplyTagLibrary(t *testing.T) {
 	if !strings.Contains(temple.Content, `"description":"a place of worship"`) {
 		t.Errorf("temple.json = %s, want the new description", temple.Content)
 	}
-	a, _ := stagedContent(t, c, photosDir+"a.json")
-	if a.Content != "{\n  \"tags\": [\n    \"lanterns\",\n    \"lamp\",\n    \"paper-lanterns\"\n  ]\n}\n" {
-		t.Errorf("a.json = %q", a.Content)
+	// a (101) keeps lanterns and lamp and gets paper-lanterns, in the tag
+	// files, so a.json is left as it is.
+	if got := photoTags(t, c, 101); !slices.Equal(got, []string{"lamp", "lanterns", "paper-lanterns"}) {
+		t.Errorf("a's tags = %v", got)
+	}
+	if _, ok := stagedContent(t, c, photosDir+"a.json"); ok {
+		t.Error("a.json changed, want its tags in the tag files")
+	}
+	if got := photoTags(t, c, 102); len(got) != 0 {
+		t.Errorf("b's tags = %v, want torii taken off", got)
 	}
 	b, _ := stagedContent(t, c, photosDir+"b.json")
-	if !strings.Contains(b.Content, `"notes": "Has a torii gate."`) || strings.Contains(b.Content, "torii\"\n") {
+	if !strings.Contains(b.Content, `"notes": "Has a torii gate."`) {
 		t.Errorf("b.json = %q, want the note and torii taken off", b.Content)
 	}
 }

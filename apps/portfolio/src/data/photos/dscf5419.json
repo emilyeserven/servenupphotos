@@ -49,8 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["chinatown", "street-art", "gates", "bicycles", "sidewalk"],
-  "genres": ["street"],
   "places": [
     {
       "relation": "in",

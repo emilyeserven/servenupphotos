@@ -47,8 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["city", "mountains", "houses", "rooftops", "clouds"],
-  "genres": ["cityscape", "landscape"],
   "places": [
     {
       "relation": "from",

@@ -47,17 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": [
-    "cables",
-    "bridges",
-    "footbridges",
-    "birds",
-    "flight",
-    "pine-trees",
-    "mountains",
-    "water"
-  ],
-  "genres": ["landscape", "architecture", "wildlife"],
   "places": [
     {
       "relation": "in",

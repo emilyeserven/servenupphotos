@@ -1,5 +1,9 @@
 {
   "id": "facade",
   "name": "facade",
-  "description": "the outer faces of buildings, often seen straight on"
+  "description": "the outer faces of buildings, often seen straight on",
+  "photos": [
+    21, 35, 54, 67, 76, 172, 173, 174, 175, 176, 185, 243, 272, 281, 301, 327, 372, 374, 398, 408,
+    523, 547, 548, 549, 583, 587, 607, 631, 633, 665, 710, 835, 842
+  ]
 }

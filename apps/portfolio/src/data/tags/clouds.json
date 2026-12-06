@@ -1,5 +1,10 @@
 {
   "id": "clouds",
   "name": "clouds",
-  "description": "clouds filling or drifting across the sky"
+  "description": "clouds filling or drifting across the sky",
+  "photos": [
+    44, 54, 81, 126, 138, 153, 190, 194, 196, 241, 294, 341, 362, 365, 366, 367, 369, 375, 386, 388,
+    393, 415, 416, 434, 657, 696, 699, 700, 701, 733, 749, 764, 765, 766, 767, 786, 789, 829, 851,
+    922
+  ]
 }

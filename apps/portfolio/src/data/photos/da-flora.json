@@ -47,16 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": [
-    "bay-windows",
-    "apartments",
-    "power-lines",
-    "storefronts",
-    "pedestrians",
-    "cars",
-    "traffic-lights"
-  ],
-  "genres": ["street", "architecture"],
   "places": [
     {
       "relation": "across from",

@@ -49,8 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["hangul", "road", "signposts", "street-lights", "storefronts", "night"],
-  "genres": ["street"],
   "places": [
     {
       "relation": "on",

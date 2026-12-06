@@ -49,8 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["2026-photo-book-candidates", "vertical-photos"],
-  "tags": ["hangul", "rain", "umbrellas", "reflections", "signage", "pedestrians", "neon", "night"],
-  "genres": ["street"],
   "places": [
     {
       "relation": "on",

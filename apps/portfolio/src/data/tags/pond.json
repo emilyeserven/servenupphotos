@@ -1,5 +1,9 @@
 {
   "id": "pond",
   "name": "pond",
-  "description": "ponds in parks, gardens and palaces"
+  "description": "ponds in parks, gardens and palaces",
+  "photos": [
+    1, 10, 78, 105, 160, 211, 253, 481, 484, 485, 487, 488, 510, 511, 659, 660, 661, 670, 675, 680,
+    706, 707
+  ]
 }

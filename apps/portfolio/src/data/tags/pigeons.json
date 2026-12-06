@@ -2,5 +2,6 @@
   "id": "pigeons",
   "name": "pigeons",
   "description": "pigeons in streets, parks and plazas",
-  "parent": "birds"
+  "parent": "birds",
+  "photos": [23, 46, 152, 187, 257, 524]
 }

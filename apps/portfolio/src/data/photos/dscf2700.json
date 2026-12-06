@@ -47,8 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["apartments", "bay-windows", "beach", "cars", "path", "ocean"],
-  "genres": ["street", "architecture"],
   "places": [
     {
       "relation": "overlooking",

@@ -2,5 +2,6 @@
   "id": "stickers",
   "name": "stickers",
   "description": "stickers layered on signs, poles and walls",
-  "parent": "street-art"
+  "parent": "street-art",
+  "photos": [11, 13, 15, 30, 47, 60, 100, 133, 189, 299, 589, 592, 593]
 }

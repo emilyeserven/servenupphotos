@@ -2,5 +2,9 @@
   "id": "moat",
   "name": "moat",
   "description": "water-filled ditches around a castle",
-  "parent": "castle"
+  "parent": "castle",
+  "photos": [
+    334, 393, 394, 748, 776, 864, 868, 869, 871, 872, 874, 876, 877, 881, 882, 886, 888, 889, 891,
+    892, 893, 896, 906
+  ]
 }

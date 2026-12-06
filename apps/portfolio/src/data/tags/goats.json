@@ -2,5 +2,6 @@
   "id": "goats",
   "name": "goats",
   "description": "goats in pens, barns and fields",
-  "parent": "farm-animals"
+  "parent": "farm-animals",
+  "photos": [80, 679, 688]
 }

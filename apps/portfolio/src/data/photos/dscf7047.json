@@ -47,8 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["hiking-trail", "boardwalk", "stairs", "forest", "pedestrians", "trees"],
-  "genres": ["landscape", "street"],
   "places": [
     {
       "relation": "on",

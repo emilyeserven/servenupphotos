@@ -47,8 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["giwa", "palace", "gates", "walls", "trees", "skyscrapers", "benches"],
-  "genres": ["architecture"],
   "places": [
     {
       "relation": "in",

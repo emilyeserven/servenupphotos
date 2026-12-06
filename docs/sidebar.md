@@ -17,18 +17,18 @@ Below them every page is listed under its section, with the pages in its submenu
   - Albums
     - Album Suggestions
     - Shared Likes
-  - Tags
-    - Small Tags
-    - Tools: Bulk tagging, Tag library, Tag pruning, Tag descriptions
-  - Genres
-    - Reorganize Genres
-    - Genre Suggestions
   - Places
     - Location Names
     - Bulk Places
     - Localizations
-  - Related Photos (from the Related Photos plugin, while it's on)
+  - Genres (from the Genres plugin, while it's on)
+    - Reorganize Genres
+    - Genre Suggestions
   - Photo Sets (from the Photo Sets plugin, while it's on)
+  - Related Photos (from the Related Photos plugin, while it's on)
+  - Tags (from the Tags plugin, while it's on)
+    - Small Tags
+    - Tools: Bulk tagging, Tag library, Tag pruning, Tag descriptions
   - Trip Lines (from the Trips plugin, while it's on)
 - **Publish**
   - Captions (the Caption Templates page)

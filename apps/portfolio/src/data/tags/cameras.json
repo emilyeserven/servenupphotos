@@ -1,5 +1,6 @@
 {
   "id": "cameras",
   "name": "cameras",
-  "description": "cameras in the frame, often photographers taking photos"
+  "description": "cameras in the frame, often photographers taking photos",
+  "photos": [4, 25, 61, 179, 652, 929]
 }

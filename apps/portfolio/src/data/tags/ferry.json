@@ -2,5 +2,6 @@
   "id": "ferry",
   "name": "ferry",
   "description": "ferries and the views from on board them",
-  "parent": "boats"
+  "parent": "boats",
+  "photos": [928, 929, 931, 932, 933, 934, 935, 936, 937]
 }

@@ -27,7 +27,7 @@ Paste the answer and **Review the changes** (`POST /api/data/prune-tags/preview`
 The review lists each change with a checkbox, the LLM's reason, and what it does: how many photo files a merge or removal touches and which tags under it move, or where a tag sits now. **Save N changes** (`POST /api/data/prune-tags`, `{ merge: [{ tag, into }], remove: [ids], reparent: [{ tag, parent }], notes: [{ path, note }] }`) checks them again and saves, in one save of [changes waiting for Commit](../pending-changes.md):
 
 - each merged or removed tag's file deleted;
-- every photo file listing one rewritten with only its `tags` changed: a merged tag replaced by the tag it went into (kept once, where the first of them was), a removed one taken off;
+- every photo that had one moved in the tag files' `photos` ([Where tags are kept](../tags-plugin.md#where-tags-are-kept)): onto the tag a merged one went into, and off a removed one;
 - the tags under a merged tag moved under the tag it went into, the ones under a removed tag under that tag's parent, and each reparented tag's `parent` set (`null` at the top level);
 - each ticked note added to its photo's `notes`. The notes are listed in the review with a checkbox each, and a note for a photo file that isn't there is left out saying so.
 

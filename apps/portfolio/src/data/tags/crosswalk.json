@@ -1,5 +1,9 @@
 {
   "id": "crosswalk",
   "name": "crosswalk",
-  "description": "marked pedestrian crossings on streets"
+  "description": "marked pedestrian crossings on streets",
+  "photos": [
+    131, 161, 169, 218, 300, 401, 406, 409, 425, 444, 452, 494, 516, 587, 607, 630, 643, 664, 725,
+    853, 916
+  ]
 }

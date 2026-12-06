@@ -2,5 +2,6 @@
   "id": "flight",
   "name": "flight",
   "description": "birds caught in flight",
-  "parent": "birds"
+  "parent": "birds",
+  "photos": [107, 109, 135, 136, 206, 402, 706]
 }

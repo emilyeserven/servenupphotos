@@ -1,5 +1,9 @@
 {
   "id": "festivals",
   "name": "festivals",
-  "description": "festivals, holidays and parades, with their processions, costumes and decorations"
+  "description": "festivals, holidays and parades, with their processions, costumes and decorations",
+  "photos": [
+    16, 19, 262, 328, 335, 413, 437, 562, 897, 898, 899, 900, 904, 905, 908, 909, 910, 911, 912,
+    913, 917
+  ]
 }

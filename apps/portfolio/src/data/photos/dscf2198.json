@@ -49,8 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["hangul", "rain", "umbrellas", "signage", "pedestrians", "crowd", "night"],
-  "genres": ["street"],
   "places": [
     {
       "relation": "on",

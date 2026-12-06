@@ -42,8 +42,6 @@ var oldPhotoGaps = []string{
 	"manualAperture",
 	"customLens",
 	"albums",
-	"tags",
-	"genres",
 	"places",
 	"noGps",
 	"spotlightZones",

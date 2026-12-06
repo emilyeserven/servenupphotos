@@ -49,8 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["apartments", "skyscrapers", "road", "crosswalk", "city"],
-  "genres": [],
   "places": [
     {
       "relation": "near",

@@ -1,5 +1,6 @@
 {
   "id": "tiles",
   "name": "tiles",
-  "description": "tiled floors and walls, from ceramic subway tiles to paving"
+  "description": "tiled floors and walls, from ceramic subway tiles to paving",
+  "photos": [695, 698, 770]
 }

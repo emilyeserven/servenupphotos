@@ -3,7 +3,6 @@ package httpapi
 import (
 	"cmp"
 	"context"
-	"encoding/json"
 	"net/http"
 
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/internal/github"
@@ -181,21 +180,6 @@ func handleSetAlbumHidden(store *settings.Store, gh *github.Client) http.Handler
 				return nil, badRequest("Say whether to hide the album: the request has no \"hidden\".")
 			}
 			return gh.SetAlbumHidden(ctx, cfg, r.PathValue("id"), *req.Hidden)
-		})
-}
-
-// albumRulesBody is the body of a Smart Album rules save: the rules, or none.
-type albumRulesBody struct {
-	Rules map[string]json.RawMessage `json:"rules"`
-}
-
-// handleSetAlbumRules saves the body's rules as the path's album's Smart
-// Album rules, or makes it an album of chosen photos again when they're
-// empty or null, as a change waiting for Commit.
-func handleSetAlbumRules(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return withGitHubBody(store, publishTimeout, "Smart Album rules", "Couldn't save the Smart Album's rules.",
-		func(ctx context.Context, r *http.Request, cfg settings.GitHub, req albumRulesBody) (any, error) {
-			return gh.SetAlbumRules(ctx, cfg, r.PathValue("id"), req.Rules)
 		})
 }
 

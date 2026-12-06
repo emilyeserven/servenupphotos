@@ -47,17 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": [
-    "stream",
-    "stones",
-    "walls",
-    "silhouettes",
-    "shadows",
-    "reflections",
-    "pedestrians",
-    "trees"
-  ],
-  "genres": ["street", "architecture"],
   "places": [
     {
       "relation": "by",

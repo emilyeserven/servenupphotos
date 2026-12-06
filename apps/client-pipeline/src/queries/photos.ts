@@ -1,7 +1,7 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
 import type { ExifResponse, SanitizedExif } from "#queries/exif";
 import { del, post, put, requestJson } from "#queries/request";
-import { type PendingSave, changesByKind } from "#queries/scan-changes";
+import { type PendingSave, type ScanChange, changesByKind } from "#queries/scan-changes";
 import type { CombinedKind, GroupKind } from "#utils/data-kinds";
 import type { PhotoPlace } from "@servenup/shared/utils/place-entries";
 
@@ -36,6 +36,8 @@ export interface PublishResult {
    * lists. Unset when no plugin did anything.
    */
   plugins?: Record<string, unknown>;
+  /** The genre files the save changed to list the photo, before and after; unset when none. */
+  changes?: ScanChange[];
 }
 
 /** The files the plugins saved after a photo was saved, from each answer's `changes`. */
@@ -52,7 +54,11 @@ export const publishPhotoMutation = mutationOptions({
     saves: true,
     changes: (result) => {
       const saved = result as PublishResult;
-      return [{ kind: "photos", path: saved.path, after: saved.data }, ...pluginChanges(saved)];
+      return [
+        { kind: "photos", path: saved.path, after: saved.data },
+        ...changesByKind({ branch: "", changes: saved.changes ?? [] }),
+        ...pluginChanges(saved),
+      ];
     },
   },
   mutationFn: (photo: PhotoData) => post<PublishResult>("/api/photos/github", photo),
@@ -229,6 +235,10 @@ export interface UpdateResult {
   pullRequestUrl?: string;
   /** The file's data before, at its old path when renamed; null when it's new. */
   before: unknown;
+  /** The file's data as saved, without its genres, which the genre files keep. */
+  data?: unknown;
+  /** The genre files the save changed to list the photo or not, before and after; unset when none. */
+  changes?: ScanChange[];
 }
 
 /**
@@ -242,8 +252,11 @@ export const updateInFlightMutation = mutationOptions({
     saves: (result) => (result as UpdateResult).changed,
     changes: (result, variables) => {
       const { data } = variables as { path: string; data: unknown };
-      const { path, before } = result as UpdateResult;
-      return [{ kind: "photos", path, ...(before === null ? {} : { before }), after: data }];
+      const { path, before, data: saved = data, changes = [] } = result as UpdateResult;
+      return [
+        { kind: "photos", path, ...(before === null ? {} : { before }), after: saved },
+        ...changesByKind({ branch: "", changes }),
+      ];
     },
     moves: (result, variables) => {
       const { path: from, data } = variables as { path: string; data: Record<string, unknown> };

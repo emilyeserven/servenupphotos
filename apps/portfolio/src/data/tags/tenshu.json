@@ -2,5 +2,6 @@
   "id": "tenshu",
   "name": "tenshu",
   "description": "the main keep or tower of a Japanese castle",
-  "parent": "castle"
+  "parent": "castle",
+  "photos": [334, 335, 775, 785, 873, 888]
 }

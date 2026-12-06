@@ -7,7 +7,6 @@ import {
   LanguagesIcon,
   LayoutGridIcon,
   LightbulbIcon,
-  ListTreeIcon,
   type LucideIcon,
   MapPinIcon,
   MapPinnedIcon,
@@ -20,13 +19,10 @@ import {
   ScalingIcon,
   ScanTextIcon,
   SettingsIcon,
-  ShapesIcon,
   SignpostIcon,
   SparklesIcon,
-  TagIcon,
-  TagsIcon,
 } from "lucide-react";
-import { tagTools, updateDataSections } from "#components/update-data/sections";
+import { updateDataSections } from "#components/update-data/sections";
 import type { FileRoutesByTo } from "#routeTree.gen";
 
 /** A page in the sidebar, with the icon it has when collapsed. */
@@ -82,31 +78,6 @@ export const navGroups: readonly NavGroup[] = [
         url: "/albums",
         icon: BookImageIcon,
         children: [{ title: "Album Suggestions", url: "/album-suggestions", icon: LightbulbIcon }],
-      },
-      {
-        title: "Tags",
-        url: "/tags",
-        icon: TagsIcon,
-        children: [
-          { title: "Small Tags", url: "/small-tags", icon: TagIcon },
-          // The tag tools, each a page of its own, under a Tools header.
-          ...tagTools.map((tool, i) => ({
-            title: tool.title,
-            url: "/tag-tools/$section" as const,
-            section: tool.slug,
-            icon: tool.icon,
-            heading: i === 0 ? "Tools" : undefined,
-          })),
-        ],
-      },
-      {
-        title: "Genres",
-        url: "/genres",
-        icon: ShapesIcon,
-        children: [
-          { title: "Reorganize Genres", url: "/reorganize-genres", icon: ListTreeIcon },
-          { title: "Genre Suggestions", url: "/genre-suggestions", icon: LightbulbIcon },
-        ],
       },
       {
         title: "Places",

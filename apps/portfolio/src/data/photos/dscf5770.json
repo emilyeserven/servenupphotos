@@ -49,8 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["church", "park", "trees", "skyscrapers", "street-lights", "autumn"],
-  "genres": ["architecture", "cityscape"],
   "places": [
     {
       "relation": "in",

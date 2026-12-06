@@ -1,3 +1,4 @@
+import type { Group } from "#queries/organize";
 import type { InFlightFileRead, PublishedFile } from "#queries/photos";
 import type { PlannedPhoto } from "#utils/instagram-planned";
 import type { DayPhoto, PlannedShift } from "#utils/timezone-shift-plan";
@@ -32,6 +33,14 @@ export interface SlotProps {
   "sidebar.nav-end": {
     /** Closes the sidebar's sheet on a phone after a link is followed. */
     onNavigate: () => void;
+  };
+  /** At the top of a readable album's Photos tab, above its photos: a card for the album, such as its Smart Album rules. */
+  "album-page.photos": {
+    album: Group;
+  };
+  /** After an album's name in the Albums list: a short note on it, such as Smart Album. */
+  "albums-list.marks": {
+    album: Group;
   };
   /** At the top of the Gear & settings info pane, above the camera's or lens's name: its picture. */
   "gear-info.picture": {

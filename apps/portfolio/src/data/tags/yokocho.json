@@ -2,5 +2,6 @@
   "id": "yokocho",
   "name": "yokocho",
   "description": "narrow Japanese alleys packed with small bars and eateries",
-  "parent": "alley"
+  "parent": "alley",
+  "photos": [353, 354, 377]
 }

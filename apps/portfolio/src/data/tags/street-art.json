@@ -1,5 +1,9 @@
 {
   "id": "street-art",
   "name": "street-art",
-  "description": "art made in public spaces, such as murals, paste-ups, stencils and stickers"
+  "description": "art made in public spaces, such as murals, paste-ups, stencils and stickers",
+  "photos": [
+    13, 15, 18, 36, 38, 46, 47, 57, 60, 66, 100, 189, 214, 439, 442, 532, 589, 590, 591, 592, 608,
+    773
+  ]
 }

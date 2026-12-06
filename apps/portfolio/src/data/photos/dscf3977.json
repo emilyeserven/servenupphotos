@@ -49,8 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["lanterns", "promenade", "path", "fences", "trees"],
-  "genres": ["street", "architecture"],
   "places": [
     {
       "relation": "near",

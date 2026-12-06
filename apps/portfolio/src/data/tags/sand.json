@@ -1,5 +1,9 @@
 {
   "id": "sand",
   "name": "sand",
-  "description": "sandy ground on beaches, deserts and gardens"
+  "description": "sandy ground on beaches, deserts and gardens",
+  "photos": [
+    134, 137, 140, 141, 142, 143, 144, 147, 157, 318, 362, 366, 367, 368, 421, 422, 423, 425, 426,
+    433, 879
+  ]
 }

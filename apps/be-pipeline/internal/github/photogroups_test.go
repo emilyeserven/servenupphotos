@@ -8,34 +8,33 @@ import (
 )
 
 func TestWithGroups(t *testing.T) {
-	content := "{\n  \"file\": \"a.jpg\",\n  \"albums\": [],\n  \"tags\": [\n    \"night\"\n  ],\n  \"images\": {}\n}\n"
-	got, err := withGroups([]byte(content), PhotoGroups{Albums: []string{"seoul"}, Tags: []string{"night", "macro"}})
+	content := "{\n  \"file\": \"a.jpg\",\n  \"albums\": [],\n  \"images\": {}\n}\n"
+	got, err := withGroups([]byte(content), PhotoGroups{Albums: []string{"seoul"}, Tags: []string{"night"}})
 	if err != nil {
 		t.Fatalf("withGroups() error = %v", err)
 	}
-	want := "{\n  \"file\": \"a.jpg\",\n  \"albums\": [\n    \"seoul\"\n  ],\n  \"tags\": [\n    \"night\",\n    \"macro\"\n  ],\n  \"images\": {}\n}\n"
+	want := "{\n  \"file\": \"a.jpg\",\n  \"albums\": [\n    \"seoul\"\n  ],\n  \"images\": {}\n}\n"
 	if string(got) != want {
 		t.Errorf("withGroups() =\n%s\nwant\n%s", got, want)
 	}
 
-	// An older file without the lists gets them at the end.
-	got, err = withGroups([]byte(`{"file":"a.jpg"}`), PhotoGroups{Tags: []string{"macro"}})
-	if err != nil || !json.Valid(got) || !strings.HasSuffix(string(got), "\"tags\": [\n    \"macro\"\n  ]}") {
-		t.Errorf("withGroups() = %s, %v; want tags added", got, err)
+	// An older file without the list gets it at the end.
+	got, err = withGroups([]byte(`{"file":"a.jpg"}`), PhotoGroups{Albums: []string{"seoul"}})
+	if err != nil || !json.Valid(got) || !strings.HasSuffix(string(got), "\"albums\": [\n    \"seoul\"\n  ]}") {
+		t.Errorf("withGroups() = %s, %v; want albums added", got, err)
 	}
 
 	// Nothing to add leaves it byte for byte.
-	if got, _ := withGroups([]byte(content), PhotoGroups{Tags: []string{"night"}}); string(got) != content {
+	if got, _ := withGroups([]byte(want), PhotoGroups{Albums: []string{"seoul"}}); string(got) != want {
 		t.Errorf("withGroups() = %s, want it unchanged", got)
 	}
 	if _, err := withGroups([]byte(`{"albums":"seoul"}`), PhotoGroups{Albums: []string{"a"}}); err == nil {
 		t.Error("withGroups() error = nil, want one for albums that isn't a list")
 	}
 
-	// Genres go in their own list, after the ones the photo already has.
-	got, err = withGroups([]byte(`{"genres":["street"]}`), PhotoGroups{Genres: []string{"street", "architecture"}})
-	if err != nil || !strings.Contains(string(got), "\"street\",\n    \"architecture\"") {
-		t.Errorf("withGroups() = %s, %v; want architecture added to genres", got, err)
+	// Tags and genres go in their own files, so the photo file is left as it is.
+	if got, _ := withGroups([]byte(content), PhotoGroups{Tags: []string{"night"}, Genres: []string{"street"}}); string(got) != content {
+		t.Errorf("withGroups() = %s, want tags and genres left out of the photo file", got)
 	}
 }
 

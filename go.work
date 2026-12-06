@@ -11,6 +11,7 @@ use (
 	./plugins/changelog/be-pipeline
 	./plugins/compare/be-pipeline
 	./plugins/gear-photos/be-pipeline
+	./plugins/genres/be-pipeline
 	./plugins/graph/be-pipeline
 	./plugins/hermes/be-pipeline
 	./plugins/instagram/be-pipeline
@@ -23,6 +24,8 @@ use (
 	./plugins/printing/be-pipeline
 	./plugins/raw-vs-edited/be-pipeline
 	./plugins/related-photos/be-pipeline
+	./plugins/smart-albums/be-pipeline
 	./plugins/stats/be-pipeline
+	./plugins/tags/be-pipeline
 	./plugins/trips/be-pipeline
 )

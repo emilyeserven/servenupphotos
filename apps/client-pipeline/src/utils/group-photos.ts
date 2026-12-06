@@ -1,6 +1,7 @@
 import type { GroupKind } from "#queries/organize";
 import type { CombinedData, CombinedFiles } from "#queries/photos";
-import { withSmartAlbumEntries } from "#utils/smart-album-photos";
+import { withPickedEntries } from "#utils/read-entries";
+import { type AlbumPicker, albumPickers } from "@servenup/shared/utils/album-pickers";
 
 /** An ALLPHOTOS.json entry, as far as the album and tag pages read it. */
 export type CombinedPhoto = Record<string, unknown> & {
@@ -17,27 +18,35 @@ interface CurrentPhotos {
 /**
  * ALLPHOTOS.json at the photo data pull request's head when one is open, so photos in flight are
  * included, or else on the base branch; undefined when it couldn't be read. Each photo also lists
- * the Smart Albums whose rules it matches, as the portfolio will show it.
+ * the albums the switched-on plugins pick it for, such as the Smart Albums whose rules it matches,
+ * as the portfolio will show it (`pickers`, the switched-on plugins' when left out).
  */
-export function currentPhotos(data: CombinedData): CurrentPhotos | undefined {
+export function currentPhotos(
+  data: CombinedData,
+  pickers: readonly AlbumPicker[] = albumPickers(),
+): CurrentPhotos | undefined {
   const known = worked.get(data);
-  if (known) return known;
+  if (known?.pickers === pickers) return known.current;
   const raw = currentListedPhotos(data);
   if (!raw) return undefined;
-  const current = { ...raw, photos: withSmartAlbumEntries(raw.photos, currentLists(data)) };
-  worked.set(data, current);
+  const current = { ...raw, photos: withPickedEntries(raw.photos, pickers) };
+  worked.set(data, { pickers, current });
   return current;
 }
 
 /**
- * The photos already worked out for each read of the combined lists, since working out which Smart
- * Albums each photo is in runs every one through the portfolio's filters.
+ * The photos already worked out for each read of the combined lists and the pickers they were
+ * worked out with, since working out which Smart Albums each photo is in runs every one through
+ * the portfolio's filters.
  */
-const worked = new WeakMap<CombinedData, CurrentPhotos>();
+const worked = new WeakMap<
+  CombinedData,
+  { pickers: readonly AlbumPicker[]; current: CurrentPhotos }
+>();
 
 /**
  * ALLPHOTOS.json as currentPhotos reads it, but with each photo listing only the albums its own
- * JSON lists, without the Smart Albums its rules put it in.
+ * JSON lists, without the ones a plugin picks it for.
  */
 export function currentListedPhotos(data: CombinedData): CurrentPhotos | undefined {
   return headPhotos(data) ?? basePhotos(data);

@@ -2,5 +2,6 @@
   "id": "footbridges",
   "name": "footbridges",
   "description": "bridges for people on foot, from small wooden crossings to skybridges",
-  "parent": "bridges"
+  "parent": "bridges",
+  "photos": [41, 113, 115, 117, 211, 237, 402, 403, 446, 479, 495, 496, 511, 659, 941]
 }

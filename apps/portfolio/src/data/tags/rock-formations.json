@@ -1,5 +1,9 @@
 {
   "id": "rock-formations",
   "name": "rock-formations",
-  "description": "striking natural rocks, cliffs and outcrops"
+  "description": "striking natural rocks, cliffs and outcrops",
+  "photos": [
+    79, 192, 230, 235, 245, 314, 336, 365, 366, 368, 432, 433, 705, 823, 824, 850, 856, 857, 863,
+    950
+  ]
 }

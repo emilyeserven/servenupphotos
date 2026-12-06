@@ -1,0 +1,26 @@
+{
+  "name": "@servenup/smart-albums-shared",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#utils/*": {
+      "types": [
+        "./src/utils/*.ts",
+        "./src/utils/*.tsx",
+        "./src/utils/*/index.ts",
+        "./src/utils/*"
+      ],
+      "default": "./src/utils/*"
+    }
+  },
+  "scripts": {
+    "test": "node --import ../../../scripts/test-aliases-register.mjs --test --test-reporter=dot \"src/utils/*.test.ts\""
+  },
+  "dependencies": {
+    "@servenup/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

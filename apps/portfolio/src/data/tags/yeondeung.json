@@ -2,5 +2,9 @@
   "id": "yeondeung",
   "name": "yeondeung",
   "description": "Korean lotus lanterns hung for Buddha's Birthday",
-  "parent": "lanterns"
+  "parent": "lanterns",
+  "photos": [
+    261, 262, 308, 328, 455, 524, 534, 535, 536, 537, 538, 539, 540, 541, 542, 544, 545, 546, 553,
+    554, 555, 556, 557, 558, 559, 560, 570
+  ]
 }

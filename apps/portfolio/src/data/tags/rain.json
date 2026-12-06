@@ -1,5 +1,9 @@
 {
   "id": "rain",
   "name": "rain",
-  "description": "rainy scenes with wet streets and umbrellas"
+  "description": "rainy scenes with wet streets and umbrellas",
+  "photos": [
+    351, 352, 353, 354, 578, 579, 580, 581, 582, 596, 614, 615, 616, 618, 724, 726, 729, 731, 735,
+    787, 788, 889
+  ]
 }

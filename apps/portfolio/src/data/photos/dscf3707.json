@@ -49,8 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["machiya", "storefronts", "houses", "road", "power-lines"],
-  "genres": ["street", "architecture"],
   "places": [
     {
       "relation": "on",

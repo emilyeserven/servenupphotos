@@ -1,6 +1,6 @@
 import type { ImagePhoto } from "#utils/spotlight-zones";
+import { isPickedAlbum } from "@servenup/shared/utils/album-pickers";
 import type { AlbumRow, Group } from "@servenup/shared/utils/groups";
-import { isSmartAlbum } from "@servenup/shared/utils/smart-albums";
 
 /** How many photos stand for an album on the Albums page. */
 const PREVIEW_COUNT = 5;
@@ -18,9 +18,12 @@ function byIds(ids: readonly number[], photos: ImagePhoto[]): ImagePhoto[] {
   return ids.flatMap((id) => byId.get(id) ?? []);
 }
 
-/** The album's covers and layout; none for a Smart Album, whose photos only its rules decide. */
+/**
+ * The album's covers and layout; none for one whose photos a plugin picks, such as a Smart Album,
+ * whose photos only its rules decide.
+ */
 function customized(album: Group): { covers: number[]; layout: AlbumRow[] } {
-  if (isSmartAlbum(album)) return { covers: [], layout: [] };
+  if (isPickedAlbum(album.id)) return { covers: [], layout: [] };
   return { covers: album.covers ?? [], layout: album.layout ?? [] };
 }
 

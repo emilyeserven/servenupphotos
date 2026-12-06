@@ -1,5 +1,6 @@
 {
   "id": "cafe",
   "name": "cafe",
-  "description": "cafes and coffee shops, seen inside or from the street"
+  "description": "cafes and coffee shops, seen inside or from the street",
+  "photos": [263, 296, 441, 611]
 }

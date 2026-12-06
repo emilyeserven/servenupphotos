@@ -2,5 +2,6 @@
   "id": "string-lights",
   "name": "string-lights",
   "description": "strands of small lights or lanterns strung overhead",
-  "parent": "lamps"
+  "parent": "lamps",
+  "photos": [249, 283, 438, 442, 467, 525, 528, 573, 577, 731]
 }

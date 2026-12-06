@@ -49,8 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["chinatown", "flags", "facade", "storefronts", "crosswalk", "pedestrians"],
-  "genres": ["street", "architecture"],
   "places": [
     {
       "relation": "in",

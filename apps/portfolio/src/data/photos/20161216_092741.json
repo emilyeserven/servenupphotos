@@ -47,8 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["canal", "houses", "facade", "bicycles", "fences", "windows"],
-  "genres": ["architecture", "street"],
   "places": [
     {
       "relation": "on",

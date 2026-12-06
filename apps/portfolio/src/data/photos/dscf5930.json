@@ -49,8 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["subway", "platform", "commuters", "train-station", "shadows"],
-  "genres": ["street"],
   "places": [
     {
       "relation": "in",

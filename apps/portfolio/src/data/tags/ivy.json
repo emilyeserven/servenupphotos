@@ -2,5 +2,6 @@
   "id": "ivy",
   "name": "ivy",
   "description": "ivy and other climbing vines covering walls, trees and fences",
-  "parent": "plants"
+  "parent": "plants",
+  "photos": [41, 222, 231, 330, 470, 602, 650, 666, 758]
 }

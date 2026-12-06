@@ -49,8 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["2026-photo-book-candidates"],
-  "tags": ["hangul", "signage", "power-lines", "pedestrians", "crowd", "umbrellas"],
-  "genres": ["street"],
   "places": [
     {
       "relation": "in",

@@ -49,8 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["observation-towers", "road", "motion-blur", "traffic", "street-lights", "night"],
-  "genres": ["cityscape", "street"],
   "places": [
     {
       "relation": "near",

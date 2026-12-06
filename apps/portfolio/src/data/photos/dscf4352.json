@@ -47,8 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["city-walls", "skyline", "skyscrapers", "park", "path", "pedestrians"],
-  "genres": ["cityscape", "architecture"],
   "places": [
     {
       "relation": "in",

@@ -1,5 +1,11 @@
 {
   "id": "autumn",
   "name": "autumn",
-  "description": "the fall season, with changing red and gold leaves, falling foliage and cooler light"
+  "description": "the fall season, with changing red and gold leaves, falling foliage and cooler light",
+  "photos": [
+    41, 48, 119, 322, 469, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484,
+    485, 486, 487, 488, 495, 496, 497, 498, 499, 588, 597, 598, 605, 606, 613, 614, 617, 619, 620,
+    621, 630, 632, 634, 635, 636, 637, 643, 644, 647, 649, 650, 656, 658, 659, 660, 662, 665, 666,
+    668, 691, 692, 693, 740, 741, 743, 961
+  ]
 }

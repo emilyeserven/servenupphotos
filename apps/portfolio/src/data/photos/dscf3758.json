@@ -47,8 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["street-art", "faces", "humor", "hangul", "walls", "sidewalk", "shadows"],
-  "genres": ["street"],
   "places": [
     {
       "relation": "in",

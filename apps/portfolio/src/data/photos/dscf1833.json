@@ -49,8 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["trains", "railway", "platform", "train-station"],
-  "genres": ["transportation"],
   "places": [
     {
       "relation": "at",

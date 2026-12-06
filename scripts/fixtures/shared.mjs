@@ -42,13 +42,29 @@ export function readFolder(kind, combined) {
   );
 }
 
-export const basePhotos = readFolder("photos", "ALLPHOTOS");
-
-export const baseAlbums = readFolder("albums", "ALLALBUMS");
+export const baseGenres = readFolder("genres", "ALLGENRES");
 
 export const baseTags = readFolder("tags", "ALLTAGS");
 
-export const baseGenres = readFolder("genres", "ALLGENRES");
+/** The IDs of the groups in files, tag or genre files, that list the photo with id. */
+function listing(files, id) {
+  return files.filter(({ data }) => (data.photos ?? []).includes(id)).map(({ data }) => data.id);
+}
+
+/**
+ * The committed photo files, each with its tags and genres from the tag and genre files that list
+ * it, as the backend answers with them (docs/photographic-genres.md#on-a-photo).
+ */
+export const basePhotos = readFolder("photos", "ALLPHOTOS").map((file) => ({
+  ...file,
+  data: {
+    ...file.data,
+    tags: listing(baseTags, file.data.id),
+    genres: listing(baseGenres, file.data.id),
+  },
+}));
+
+export const baseAlbums = readFolder("albums", "ALLALBUMS");
 
 export const basePlaces = readFolder("places", "PLACES");
 
@@ -125,7 +141,12 @@ export const added = {
   },
   tag: {
     path: `${FOLDER}/tags/night.json`,
-    data: { id: "night", name: "Night", description: "" },
+    data: {
+      id: "night",
+      name: "Night",
+      description: "",
+      photos: baseTags.find(({ data }) => data.id === "night")?.data.photos ?? [],
+    },
   },
   genres: [
     genreFile("street", "Street", "Candid photos of people and places in public."),
@@ -468,9 +489,10 @@ function metaGroupFile(id, name, field, { parent = "", order = 0, values = [], r
   };
 }
 
-/** A photographic genre file the pull request adds. */
+/** A photographic genre file the pull request adds or changes, with the photos it lists already. */
 function genreFile(id, name, description) {
-  return { path: `${FOLDER}/genres/${id}.json`, data: { id, name, description } };
+  const photos = baseGenres.find(({ data }) => data.id === id)?.data.photos ?? [];
+  return { path: `${FOLDER}/genres/${id}.json`, data: { id, name, description, photos } };
 }
 
 function placeFile(

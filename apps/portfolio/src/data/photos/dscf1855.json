@@ -49,8 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["storefronts", "signage", "cars", "windows", "night"],
-  "genres": ["street", "architecture"],
   "places": [
     {
       "relation": "in",

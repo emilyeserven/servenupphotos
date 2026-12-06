@@ -47,8 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["office-album"],
-  "tags": ["crowd", "pedestrians", "tourists", "humor", "signage", "storefronts"],
-  "genres": ["street"],
   "places": [
     {
       "relation": "",

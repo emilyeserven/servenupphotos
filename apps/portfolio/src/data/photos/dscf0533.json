@@ -49,8 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["2026-photo-book-candidates"],
-  "tags": ["power-lines", "cables", "signage", "cars", "pedestrians", "sidewalk"],
-  "genres": ["street"],
   "places": [
     {
       "relation": "in",

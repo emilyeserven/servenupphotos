@@ -1,5 +1,9 @@
 {
   "id": "humor",
   "name": "humor",
-  "description": "funny, ironic or absurd scenes"
+  "description": "funny, ironic or absurd scenes",
+  "photos": [
+    4, 20, 29, 46, 56, 69, 72, 99, 103, 109, 187, 214, 229, 231, 257, 306, 325, 433, 435, 437, 445,
+    664, 669, 734, 883
+  ]
 }

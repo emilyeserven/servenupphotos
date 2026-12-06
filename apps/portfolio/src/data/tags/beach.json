@@ -1,5 +1,9 @@
 {
   "id": "beach",
   "name": "beach",
-  "description": "sandy or pebbly shores along the sea, with waves, seabirds and washed-up seaweed"
+  "description": "sandy or pebbly shores along the sea, with waves, seabirds and washed-up seaweed",
+  "photos": [
+    95, 96, 97, 98, 134, 135, 137, 140, 141, 142, 143, 144, 145, 147, 198, 199, 206, 207, 318, 417,
+    418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 433, 434, 824
+  ]
 }

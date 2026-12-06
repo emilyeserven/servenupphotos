@@ -1,3 +1,6 @@
+import { onAlbumPickers, withPickedAlbums } from "#utils/album-pickers";
+import { withGroupMembers } from "#utils/group-members";
+import { genres, tags } from "#utils/groups";
 import { shownTiers } from "#utils/lower-tier";
 import { type Photo, type PhotoEntry, photosFromData } from "#utils/photos";
 
@@ -10,7 +13,15 @@ const localData = Object.values(
   }),
 )[0];
 
-const localPhotos = localData ? photosFromData(localData) : [];
+/**
+ * entries, each with the tags and genres whose files list it, as `tags` and `genres`
+ * (`docs/tags-plugin.md`, `docs/photographic-genres.md`).
+ */
+function photosWithGroups(entries: PhotoEntry[]): PhotoEntry[] {
+  return withGroupMembers(withGroupMembers(entries, tags, "tags"), genres, "genres");
+}
+
+const localPhotos = localData ? photosFromData(photosWithGroups(localData)) : [];
 
 /**
  * The committed ALLPHOTOS.json. It's imported on its own, rather than with this module, so the
@@ -29,5 +40,22 @@ async function committedData(): Promise<PhotoEntry[]> {
  * Tier photos are left out unless **Show Lower Tier photos** is on on the Settings page.
  */
 export const photos: Photo[] = shownTiers(
-  localPhotos.length > 0 ? localPhotos : photosFromData(await committedData()),
+  localPhotos.length > 0 ? localPhotos : photosFromData(photosWithGroups(await committedData())),
 );
+
+/** Each photo's albums as its own file lists them, before any plugin picked it for more. */
+const ownAlbums = new Map(photos.map((photo) => [photo, photo.albums]));
+
+/**
+ * Puts each photo in the albums the switched-on plugins pick it for, such as Smart Albums, when the
+ * portfolio sets them at load (`registerAlbumPickers` in main.tsx), after this list was read. It changes
+ * each photo's `albums` in place, so every module that already holds the list or one of its photos
+ * sees them too.
+ */
+onAlbumPickers(() => {
+  const own = photos.map((photo) => ({ ...photo, albums: ownAlbums.get(photo) ?? photo.albums }));
+  const picked = withPickedAlbums(own);
+  photos.forEach((photo, index) => {
+    photo.albums = picked[index]?.albums ?? photo.albums;
+  });
+});

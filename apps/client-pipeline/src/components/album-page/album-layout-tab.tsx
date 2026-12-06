@@ -3,10 +3,12 @@ import { useAlbumPage } from "#components/album-page/album-page";
 import { byHand } from "#components/group-detail/photos-card";
 import { Card, CardContent } from "#components/ui/card";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
+import { useAlbumPickers } from "@servenup/shared/utils/album-pickers";
 
 /** An album's Layout tab: its covers and the rows the portfolio shows it in. */
 export function AlbumLayoutTab() {
   const { kind, group, organize } = useAlbumPage();
+  useAlbumPickers();
   if (byHand(kind, group)) return <AlbumLayoutCard album={group} albums={organize.albums} />;
   return (
     <Card>

@@ -9,11 +9,12 @@ import (
 
 func TestPickGenrePhotos(t *testing.T) {
 	_, c := bulkTagRepo(t, map[string]string{
-		"c.json": `{"genres":[]}`,
-		"a.json": `{}`,
-		"b.json": `{"genres":["street"]}`,
-		"d.json": `{"genres":[],"tags":["temple"]}`,
-		"f.json": `{"file":`,
+		"c.json":              `{"id":3}`,
+		"a.json":              `{"id":1}`,
+		"b.json":              `{"id":2}`,
+		"d.json":              `{"id":4,"tags":["temple"]}`,
+		"f.json":              `{"file":`,
+		"/genres/street.json": `{"id":"street","name":"Street","description":"","photos":[2]}`,
 	})
 	got, err := c.PickGenrePhotos(t.Context(), baseURLSettings, GenrePickOptions{})
 	if err != nil {
@@ -55,8 +56,9 @@ const genreSuggestAnswer = "```json\n" + `{
 
 func TestPreviewGenreSuggestions(t *testing.T) {
 	_, c := bulkTagRepo(t, map[string]string{
-		"a.json": `{"genres":[]}`,
-		"b.json": `{"genres":["street"]}`,
+		"a.json":              `{"id":1}`,
+		"b.json":              `{"id":2}`,
+		"/genres/street.json": `{"id":"street","name":"Street","description":"","photos":[2]}`,
 	})
 	got, err := c.PreviewGenreSuggestions(t.Context(), baseURLSettings, []string{photosDir + "a.json", photosDir + "b.json"}, genreSuggestAnswer, false)
 	if err != nil {
@@ -86,8 +88,9 @@ func TestPreviewGenreSuggestions(t *testing.T) {
 
 func TestApplyGenreSuggestions(t *testing.T) {
 	f, c := bulkTagRepo(t, map[string]string{
-		"a.json": "{\n  \"genres\": [\n    \"street\"\n  ]\n}\n",
-		"b.json": "{\n  \"genres\": []\n}\n",
+		"a.json":              `{"id":1}`,
+		"b.json":              `{"id":2}`,
+		"/genres/street.json": "{\n  \"id\": \"street\",\n  \"name\": \"Street\",\n  \"description\": \"\",\n  \"photos\": [1]\n}\n",
 	})
 	got, err := c.ApplyGenreSuggestions(t.Context(), baseURLSettings, GenreSuggestions{
 		NewGenres: []NewGroup{{ID: "night", Name: "Night", Description: "Photos taken after dark."}},
@@ -99,7 +102,8 @@ func TestApplyGenreSuggestions(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ApplyGenreSuggestions() error = %v", err)
 	}
-	if got.NewGenres != 1 || got.Photos != 2 || len(got.Changes) != 3 {
+	// The new night.json and street.json, which now lists b; the photo files stay as they are.
+	if got.NewGenres != 1 || got.Photos != 2 || len(got.Changes) != 2 {
 		t.Errorf("ApplyGenreSuggestions() = %+v, want 1 new genre and 2 photos", got)
 	}
 	if w := f.writes(); len(w) != 0 {
@@ -107,12 +111,12 @@ func TestApplyGenreSuggestions(t *testing.T) {
 	}
 	night, _ := stagedContent(t, c, dataRoot+"/genres/night.json")
 	var genre groupJSON
-	if json.Unmarshal([]byte(night.Content), &genre) != nil || genre.Name != "Night" || genre.Parent != nil {
-		t.Errorf("night.json = %s", night.Content)
+	if json.Unmarshal([]byte(night.Content), &genre) != nil || genre.Name != "Night" || genre.Parent != nil || !slices.Equal(genre.Photos, []int{1, 2}) {
+		t.Errorf("night.json = %s, want a and b in it", night.Content)
 	}
-	a, _ := stagedContent(t, c, photosDir+"a.json")
-	if !strings.Contains(a.Content, "\"street\",\n    \"night\"") {
-		t.Errorf("a.json = %s, want night after street", a.Content)
+	street, _ := stagedContent(t, c, dataRoot+"/genres/street.json")
+	if !strings.Contains(street.Content, `"photos": [1, 2]`) {
+		t.Errorf("street.json = %s, want b added after a", street.Content)
 	}
 
 	for name, s := range map[string]GenreSuggestions{

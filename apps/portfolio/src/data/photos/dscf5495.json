@@ -49,8 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["neon", "signage", "typography", "pedestrians", "skyscrapers", "twilight"],
-  "genres": ["street", "architecture"],
   "places": [
     {
       "relation": "near",

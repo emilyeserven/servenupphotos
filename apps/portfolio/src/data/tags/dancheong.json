@@ -2,5 +2,9 @@
   "id": "dancheong",
   "name": "dancheong",
   "description": "colorful painted patterns decorating traditional Korean wooden buildings",
-  "parent": "patterns"
+  "parent": "patterns",
+  "photos": [
+    1, 5, 127, 128, 129, 130, 210, 254, 256, 260, 269, 468, 518, 521, 522, 539, 540, 545, 547, 550,
+    551, 584, 586, 855, 861
+  ]
 }

@@ -2,5 +2,9 @@
   "id": "pine-trees",
   "name": "pine-trees",
   "description": "pine trees in forests, gardens and temple grounds",
-  "parent": "trees"
+  "parent": "trees",
+  "photos": [
+    10, 213, 253, 267, 333, 334, 337, 379, 380, 398, 402, 432, 464, 472, 473, 505, 506, 507, 508,
+    520, 686, 693, 748, 793, 795, 796, 798, 800, 823, 872, 888, 896, 950
+  ]
 }

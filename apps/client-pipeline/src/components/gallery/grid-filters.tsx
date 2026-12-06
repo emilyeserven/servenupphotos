@@ -6,10 +6,11 @@ import { usePhotoLikers } from "#hooks/use-photo-likers";
 import type { InFlightFileRead } from "#queries/photos";
 import { type LocalEdit, useLocalEditsStore } from "#stores/local-edits";
 import type { CombinedPhoto } from "#utils/group-photos";
-import { readEntries } from "#utils/smart-album-photos";
+import { readEntries } from "#utils/read-entries";
 import { editedData } from "#utils/undecided";
 import { CameraFilterBar } from "@servenup/shared/components/camera-filters";
 import { ScriptDisplayProvider } from "@servenup/shared/components/script-display-provider";
+import { type AlbumPicker, useAlbumPickers } from "@servenup/shared/utils/album-pickers";
 import {
   CAMERA_FILTER_KEYS,
   type CameraFilters,
@@ -67,10 +68,14 @@ interface GalleryPhotos {
   paths: Map<number, string>;
 }
 
-/** Who liked each photo, by its ID, and which photo books each file is in, by its path. */
+/**
+ * Who liked each photo, by its ID, which photo books each file is in, by its path, and the albums
+ * plugins pick photos for, such as Smart Albums.
+ */
 interface GalleryGroups {
   likers: ReadonlyMap<number, Liker[]>;
   books: ReadonlyMap<string, BookRef[]>;
+  pickers: readonly AlbumPicker[];
 }
 
 /**
@@ -82,13 +87,16 @@ interface GalleryGroups {
 function galleryPhotos(
   files: GridFile[],
   edits: Record<string, LocalEdit>,
-  { likers, books }: GalleryGroups,
+  { likers, books, pickers }: GalleryGroups,
 ): GalleryPhotos {
   const entries = files.flatMap((file) => {
     const data = editedData(file, edits);
     return typeof data === "object" && data !== null ? [{ path: file.path, data }] : [];
   });
-  const read = readEntries(entries.map(({ data }) => data as CombinedPhoto));
+  const read = readEntries(
+    entries.map(({ data }) => data as CombinedPhoto),
+    pickers,
+  );
   const paths = new Map(read.ids.map((id, index) => [id, entries[index]?.path ?? ""]));
   const photos = read.photos.map((photo) => ({
     ...photo,
@@ -110,7 +118,8 @@ export function useGridFilters<T extends GridFile>(all: T[], files: T[]) {
   // Filters again when the metadata groups change, as a group filter reads them.
   useMetaGroups();
   const books = usePhotoBooks();
-  const groups = useMemo(() => ({ likers, books }), [likers, books]);
+  const pickers = useAlbumPickers();
+  const groups = useMemo(() => ({ likers, books, pickers }), [likers, books, pickers]);
   const { photos: every, paths } = useMemo(
     () => galleryPhotos(all, edits, groups),
     [all, edits, groups],

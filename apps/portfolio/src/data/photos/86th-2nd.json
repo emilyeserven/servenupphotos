@@ -47,8 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["office-album"],
-  "tags": ["subway", "commuters", "platform", "pedestrians", "signage"],
-  "genres": ["street"],
   "places": [
     {
       "relation": "",

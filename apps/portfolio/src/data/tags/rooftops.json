@@ -1,5 +1,9 @@
 {
   "id": "rooftops",
   "name": "rooftops",
-  "description": "roofs seen from above or along a skyline"
+  "description": "roofs seen from above or along a skyline",
+  "photos": [
+    3, 44, 217, 245, 247, 248, 276, 311, 323, 356, 357, 370, 386, 387, 388, 395, 396, 443, 444, 457,
+    460, 461, 462, 491, 500, 561, 570, 601, 711, 745, 766, 783, 786, 787, 830, 831, 835, 944, 949
+  ]
 }

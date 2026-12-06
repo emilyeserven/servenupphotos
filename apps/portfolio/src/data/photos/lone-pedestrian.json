@@ -49,17 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": [
-    "apartments",
-    "road",
-    "crosswalk",
-    "pedestrians",
-    "cars",
-    "trees",
-    "rooftops",
-    "street-lights"
-  ],
-  "genres": [],
   "places": [
     {
       "relation": "below",

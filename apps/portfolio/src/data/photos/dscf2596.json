@@ -49,8 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["road", "apartments", "cars", "beach", "city", "haze"],
-  "genres": ["cityscape", "street"],
   "places": [
     {
       "relation": "overlooking",

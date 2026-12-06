@@ -47,17 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": ["vertical-photos"],
-  "tags": [
-    "alley",
-    "street-art",
-    "murals",
-    "fire-escapes",
-    "balconies",
-    "ironwork",
-    "string-lights",
-    "night"
-  ],
-  "genres": ["street", "architecture"],
   "places": [
     {
       "relation": "in",

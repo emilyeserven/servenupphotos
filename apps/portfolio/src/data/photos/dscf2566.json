@@ -47,8 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["coastline", "beach", "road", "apartments", "cars", "city"],
-  "genres": ["cityscape", "landscape"],
   "places": [
     {
       "relation": "overlooking",

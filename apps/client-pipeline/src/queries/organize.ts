@@ -1,7 +1,7 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
 import type { InFlightPullRequest, PublishResult } from "#queries/photos";
 import { del, post, put, requestJson } from "#queries/request";
-import { type PendingSave, changesByFolder, photoChanges } from "#queries/scan-changes";
+import { type PendingSave, changesByFolder, changesByKind } from "#queries/scan-changes";
 import { groupId } from "@servenup/shared/utils/entry-ids";
 
 /**
@@ -69,11 +69,6 @@ export interface Group {
    * absent while it's shown.
    */
   hidden?: boolean;
-  /**
-   * For a Smart Album, the portfolio Grid's filters that pick its photos, by their URL names, such
-   * as `{ "tag": "night" }`; missing for an album of chosen photos.
-   */
-  rules?: Record<string, unknown>;
   /** True for a favorite tag, listed first on the Tags page and in the Tags field; absent otherwise. */
   favorite?: boolean;
   path: string;
@@ -295,17 +290,6 @@ export const setAlbumHiddenMutation = albumsMutation(
   ({ hidden }) => ({ hidden }),
 );
 
-/**
- * Saves `rules`, the portfolio Grid's filters by their URL names, as the album's Smart Album rules,
- * or makes it an album of chosen photos again with null, as a change waiting for Commit.
- */
-export const setAlbumRulesMutation = albumsMutation(
-  "rules",
-  ({ id }: { id: string; rules: Record<string, unknown> | null }) =>
-    `/api/organize/albums/${encodeURIComponent(id)}/rules`,
-  ({ rules }) => ({ rules }),
-);
-
 /** The mutation options that PUT `body` to `/api/organize/tags/<key>` and save the tag files it changes. */
 function tagsMutation<T>(key: string, body: (vars: T) => unknown) {
   return mutationOptions({
@@ -437,7 +421,7 @@ interface PhotoGroupsResult extends PendingSave {
 /** Adds albums, tags and genres to the photo files at `paths`, as changes waiting for Commit. */
 export const addPhotoGroupsMutation = mutationOptions({
   mutationKey: ["photos", "groups"],
-  meta: { saves: true, changes: (result) => photoChanges(result as PhotoGroupsResult) },
+  meta: { saves: true, changes: (result) => changesByKind(result as PhotoGroupsResult) },
   mutationFn: (add: PhotoGroups & { paths: string[] }) =>
     post<PhotoGroupsResult>("/api/photos/groups", add),
 });

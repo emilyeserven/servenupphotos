@@ -1,5 +1,10 @@
 {
   "id": "buddhism",
   "name": "buddhism",
-  "description": "Buddhist temples, statues, lanterns, offerings and rituals"
+  "description": "Buddhist temples, statues, lanterns, offerings and rituals",
+  "photos": [
+    261, 262, 308, 309, 310, 312, 315, 324, 328, 339, 349, 350, 376, 378, 384, 385, 455, 464, 465,
+    534, 537, 538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 553, 554, 555, 556, 557, 559, 560,
+    591, 854, 855, 856, 857, 858, 859, 860, 861, 862, 863
+  ]
 }

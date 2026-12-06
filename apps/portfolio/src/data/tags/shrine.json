@@ -1,5 +1,9 @@
 {
   "id": "shrine",
   "name": "shrine",
-  "description": "shrines of any faith, such as Shinto shrines and Korean royal ancestral shrines"
+  "description": "shrines of any faith, such as Shinto shrines and Korean royal ancestral shrines",
+  "photos": [
+    252, 254, 255, 329, 348, 381, 505, 507, 509, 510, 511, 512, 759, 760, 762, 779, 780, 803, 804,
+    806, 807, 808, 814, 815, 817, 823, 824, 834, 835, 836, 837, 838, 841, 842, 843, 845, 903, 907
+  ]
 }

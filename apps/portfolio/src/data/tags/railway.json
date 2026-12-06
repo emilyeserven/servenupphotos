@@ -1,5 +1,9 @@
 {
   "id": "railway",
   "name": "railway",
-  "description": "railway tracks and the trains on them"
+  "description": "railway tracks and the trains on them",
+  "photos": [
+    7, 22, 24, 44, 64, 65, 74, 116, 151, 156, 314, 340, 738, 739, 825, 846, 847, 848, 851, 918, 919,
+    924, 938, 940, 942, 943, 944, 952, 954
+  ]
 }

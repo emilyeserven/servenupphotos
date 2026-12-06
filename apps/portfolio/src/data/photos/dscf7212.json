@@ -47,8 +47,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["city", "river", "bridges", "apartments", "traffic", "aerial-view"],
-  "genres": ["cityscape"],
   "places": [
     {
       "relation": "from",

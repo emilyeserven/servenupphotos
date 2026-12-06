@@ -49,8 +49,6 @@
   "manualAperture": false,
   "customLens": null,
   "albums": [],
-  "tags": ["hangul", "signage", "neon", "cars", "pedestrians", "night"],
-  "genres": ["street"],
   "places": [
     {
       "relation": "in",
