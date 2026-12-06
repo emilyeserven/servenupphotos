@@ -1,22 +1,32 @@
 import { ChevronRightIcon } from "lucide-react";
-import { CustomLensFields, CustomLensesNote } from "#components/custom-lens-card";
-import { type CustomLens } from "#queries/lenses";
+import { LensFields } from "#components/lens-card";
 import { type LensChoice } from "#utils/custom-lens";
+import type { FieldRules } from "#utils/field-rules";
+import type { CombinedPhoto } from "#utils/group-photos";
 
 interface LensSectionProps {
+  /** The photo's JSON as last saved. */
+  photo: CombinedPhoto;
   value: LensChoice;
   onChange: (value: LensChoice) => void;
-  lenses: CustomLens[];
+  rules: FieldRules;
   /** Whether it starts open, as it does when the saved photo has a custom lens or a manual aperture. */
   defaultOpen: boolean;
   disabled: boolean;
 }
 
 /**
- * The saved photo's custom lens and manual aperture, under a Lens heading that collapses them,
- * inside the Lens and overrides card.
+ * The saved photo's lens (such as its custom lens) and manual aperture, under a Lens heading that
+ * collapses them, inside the Lens and overrides card.
  */
-export function LensSection({ value, onChange, lenses, defaultOpen, disabled }: LensSectionProps) {
+export function LensSection({
+  photo,
+  value,
+  onChange,
+  rules,
+  defaultOpen,
+  disabled,
+}: LensSectionProps) {
   return (
     <details open={defaultOpen} className="group/lens flex flex-col">
       <summary className="hover:bg-muted/50 -mx-2 flex cursor-pointer list-none items-center gap-2 rounded-lg px-2 py-1 [&::-webkit-details-marker]:hidden">
@@ -28,9 +38,15 @@ export function LensSection({ value, onChange, lenses, defaultOpen, disabled }: 
       </summary>
       <div className="mt-3 flex flex-col gap-3">
         <p className="text-muted-foreground text-sm">
-          Saving changes writes it, with the overrides, over the JSON. <CustomLensesNote />
+          Saving changes writes it, with the overrides, over the JSON.
         </p>
-        <CustomLensFields value={value} onChange={onChange} lenses={lenses} disabled={disabled} />
+        <LensFields
+          photo={photo}
+          value={value}
+          onChange={onChange}
+          rules={rules}
+          disabled={disabled}
+        />
       </div>
     </details>
   );

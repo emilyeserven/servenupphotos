@@ -71,6 +71,7 @@ const CAMERA_OVERRIDES = {
   enabled: true,
   switchedOn: true,
   requires: [],
+  fieldRules: true,
 };
 
 /** The Changelog plugin, switched on, as GET /api/plugins lists it. */
@@ -202,6 +203,7 @@ const LENSES = {
   enabled: true,
   switchedOn: true,
   requires: [],
+  fieldRules: true,
 };
 
 /** The Likes plugin, switched on, as GET /api/plugins lists it. */

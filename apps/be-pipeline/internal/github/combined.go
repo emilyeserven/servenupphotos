@@ -14,8 +14,6 @@ type CombinedFiles struct {
 	// Places and Localizations are PLACES.json and LOCALIZATIONS.json.
 	Places        InFlightAllPhotos `json:"places"`
 	Localizations InFlightAllPhotos `json:"localizations"`
-	// Lenses is LENSES.json, the custom lenses.
-	Lenses InFlightAllPhotos `json:"lenses"`
 	// Captions is CAPTIONS.json, the caption templates.
 	Captions InFlightAllPhotos `json:"captions"`
 	// PluginSwitches is PLUGINS.json, each plugin's switch from Settings,

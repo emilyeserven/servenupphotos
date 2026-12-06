@@ -4,9 +4,7 @@ import {
   type OverrideSet,
   type OverrideValue,
 } from "#queries/field-rules";
-import type { CustomLens } from "#queries/lenses";
 import { canonicalJson } from "#utils/combined";
-import { chosenLensFields } from "#utils/custom-lens";
 import type { CombinedPhoto } from "#utils/group-photos";
 
 /** A photo's EXIF value of each override field, null where it has none. */
@@ -14,28 +12,29 @@ export type ExifValues = Record<OverrideField, OverrideValue>;
 
 /**
  * One plugin's field rules (such as Camera Overrides'): the fields it writes over a photo with the
- * EXIF values `exif`, empty for none.
+ * EXIF values `exif`, empty for none. `photo` is the photo's JSON, for a rule that goes by something
+ * picked for the photo, as Custom Lenses' goes by its `customLens`.
  */
-export type FieldRule = (exif: ExifValues) => OverrideSet;
+export type FieldRule = (exif: ExifValues, photo: CombinedPhoto) => OverrideSet;
 
 /** Every switched-on plugin's field rules, which a photo's fields are worked out with together. */
 export interface FieldRules {
   /** Each switched-on plugin's rules, in plugin ID order, so a later one's value for a field wins. */
   rules: FieldRule[];
   /**
-   * Set while no switched-on plugin gives field rules: the fields rules already changed in a saved
-   * photo then keep their value, rather than going back to their EXIF value, as the backend does.
+   * Set while a plugin with field rules is off: the fields rules already changed in a saved photo
+   * then keep their value, rather than going back to their EXIF value, as the backend does.
    */
   frozen: boolean;
 }
 
-/** No field rules: what the pages work with while no switched-on plugin gives any. */
+/** No field rules, frozen: what the pages work with while no switched-on plugin gives any. */
 export const NO_FIELD_RULES: FieldRules = { rules: [], frozen: true };
 
-/** The photo JSON field that keeps the EXIF values of the fields the overrides or a custom lens changed. */
+/** The photo JSON field that keeps the EXIF values of the fields the field rules changed. */
 const EXIF_ORIGINALS = "exifOriginals";
 
-/** The fields the overrides or a custom lens changed in photo, with their EXIF values; empty when none. */
+/** The fields the field rules changed in photo, with their EXIF values; empty when none. */
 function originals(photo: CombinedPhoto): Record<string, unknown> {
   const kept = photo[EXIF_ORIGINALS];
   return typeof kept === "object" && kept !== null ? (kept as Record<string, unknown>) : {};
@@ -69,17 +68,13 @@ function startingValues(photo: CombinedPhoto, exif: ExifValues, frozen: boolean)
 }
 
 /**
- * Every override field of photo once the field rules are made over its EXIF values, then its custom
- * lens's fields, and its exifOriginals: the EXIF values they replaced. A field none sets is its EXIF
- * value (or, while the rules are frozen, the value it has), as the backend applies them.
+ * Every override field of photo once the field rules are made over its EXIF values, and its
+ * exifOriginals: the EXIF values they replaced. A field none sets is its EXIF value (or, while the
+ * rules are frozen, the value it has), as the backend applies them.
  */
-function overriddenFields(
-  rules: FieldRules,
-  lenses: CustomLens[],
-  photo: CombinedPhoto,
-): Record<string, unknown> {
+function overriddenFields(rules: FieldRules, photo: CombinedPhoto): Record<string, unknown> {
   const exif = exifValues(photo);
-  const sets = [...rules.rules.map((rule) => rule(exif)), chosenLensFields(lenses, photo)];
+  const sets = rules.rules.map((rule) => rule(exif, photo));
   const out = Object.assign(startingValues(photo, exif, rules.frozen), ...sets);
   const kept = OVERRIDE_FIELDS.filter(({ field }) => !sameValue(out[field], exif[field]));
   out[EXIF_ORIGINALS] = Object.fromEntries(kept.map(({ field }) => [field, exif[field]]));
@@ -98,14 +93,33 @@ function changes(photo: CombinedPhoto, field: string, to: unknown): boolean {
 }
 
 /**
- * The fields applying the field rules and its custom lens to photo would change, with their new
- * values; empty when none.
+ * The fields applying the field rules (such as Camera Overrides' and the photo's custom lens) to
+ * photo would change, with their new values; empty when none.
  */
-export function overrideChanges(
-  rules: FieldRules,
-  lenses: CustomLens[],
-  photo: CombinedPhoto,
-): Record<string, unknown> {
-  const next = overriddenFields(rules, lenses, photo);
+export function overrideChanges(rules: FieldRules, photo: CombinedPhoto): Record<string, unknown> {
+  const next = overriddenFields(rules, photo);
   return Object.fromEntries(Object.entries(next).filter(([f, to]) => changes(photo, f, to)));
+}
+
+/** One plugin's field rules as the pages put them together: its ID and its rule, if it gives one. */
+export interface PluginRule {
+  plugin: string;
+  rule?: FieldRule;
+}
+
+/**
+ * The field rules of the switched-on plugins' `given` rules, in plugin ID order, with `own`'s
+ * plugin's rule in place of the one it gives when `own` is given; frozen while any plugin with field
+ * rules is off (`off`), as the backend applies them, and none, frozen, while no such plugin is on.
+ */
+export function fieldRulesOf(
+  given: PluginRule[],
+  off: boolean,
+  own?: Required<PluginRule>,
+): FieldRules {
+  const rules = given.flatMap(({ plugin, rule }) => {
+    if (own && plugin === own.plugin) return [own.rule];
+    return rule ? [rule] : [];
+  });
+  return rules.length === 0 ? NO_FIELD_RULES : { rules, frozen: off };
 }

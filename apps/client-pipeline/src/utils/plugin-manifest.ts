@@ -64,7 +64,7 @@ export interface PluginManifest {
    * The fields the plugin writes over a photo's EXIF values, such as a camera's full name, from its
    * own data files as the next Commit will have them, as its backend's `FieldRules` writes them: the
    * Photo page shows and applies them, and photo book captions use them. Leave it out when the
-   * plugin writes none; while no plugin gives them, what earlier rules wrote stays.
+   * plugin writes none; while a plugin that gives them is off, what earlier rules wrote stays.
    */
   fieldRules?: (data: CombinedData | undefined) => FieldRule;
   /**

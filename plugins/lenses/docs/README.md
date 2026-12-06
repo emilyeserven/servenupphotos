@@ -4,16 +4,16 @@ Custom lenses are lenses the photos' EXIF doesn't name well, such as a manual le
 
 ## What's in it
 
-- **`client-pipeline`** (`@servenup/lenses-client-pipeline`): the page, a file route in `src/routes/lenses/`, and its sidebar entry (`components/CustomLensesNavItem.tsx`, in the `sidebar.configuration` slot). The old `/custom-lenses` address redirects to it.
-- **`be-pipeline`**: registers the plugin, with the `aperture` icon on its Settings tile. Its ID is `lenses`, the folder its files were already kept in.
+- **`client-pipeline`** (`@servenup/lenses-client-pipeline`): the page, a file route in `src/routes/lenses/`; its sidebar entry (`components/CustomLensesNavItem.tsx`, in the `sidebar.configuration` slot); the Photo page's custom lens dropdown (`components/CustomLensPicker.tsx`, in the `photo-page.lens` slot, the first slot it added); and its [field rules](../../../docs/plugin-architecture.md#how-plugins-load) (`fieldRules` in its manifest, `utils/lens-rule.ts`), which give a photo its lens's fields on the Photo page and in photo book captions. The old `/custom-lenses` address redirects to the page.
+- **`be-pipeline`**: registers the plugin, with the `aperture` icon on its Settings tile; its data kind, the lens files (`Kind`, key `lenses`); the save routes, `PUT` and `DELETE /api/lenses/<id>`; and its `FieldRules`, which Update Data's **Overrides and custom lenses** applies. Its ID is `lenses`, the folder its files were already kept in, so no file moved.
 
-The lens files and their save routes (`/api/lenses/…`), the Photo page's lens picker and applying a photo's lens are still the host's for now.
+It's the first plugin whose field rules read the photo's own JSON rather than only its EXIF values: the host hands each rule the photo's fields too, so the rule can go by the photo's `customLens`. The Manual/unknown aperture box under the dropdown stays the host's, since it works without a custom lens; it's ticked and locked while a field rule, such as the chosen lens, sets the aperture as manual.
 
-> **Frontend analogy:** like moving a route into a lazily loaded feature module behind a feature flag: the screen stays the same, but its sidebar link and its page only load while the flag is on.
+> **Frontend analogy:** like moving a route into a lazily loaded feature module behind a feature flag: the screen stays the same, but its sidebar link, its page and its dropdown only load while the flag is on.
 
 ## With the plugin off
 
-The sidebar has no **Custom Lenses** entry, and `/lenses` says **Page not found**. Nothing else changes yet: the lens files stay, the Photo page still lists the lenses to pick, and Update Data's **Overrides and custom lenses** still applies them.
+The lens files stay where they are, the sidebar has no **Custom Lenses** entry, `/lenses` says **Page not found**, and the Photo page has no custom lens dropdown, only the Manual/unknown aperture box. Saved photos keep what their lens already wrote, even through Update Data's **Overrides and custom lenses** and the Photo page's **Apply overrides**, unless a camera override that's still on sets the same field: that override then wins, as it would for a photo with no custom lens. Their `customLens` stays, so switching the plugin back on picks up where it left off.
 
 ## The file
 
@@ -36,7 +36,7 @@ Each lens is one file, `lenses/<id>.json`, and **Commit** combines them into `le
 
 ## The photo
 
-A photo keeps the lens chosen for it as `customLens`, the lens's ID, or `null`. The lens's fields are made over the photo's EXIF values right after the [camera overrides](../../camera-overrides/docs/README.md), so they win over a rule that sets the same field, and the EXIF values they replace are kept in `exifOriginals` the same way. That's why Update Data's **Overrides and custom lenses** keeps a photo's lens: it applies the camera overrides and then the photo's custom lens. Custom lenses don't need the Camera Overrides plugin: they work the same with it off. After a lens is changed, the same button brings its photos up to date; after it's removed, its photos go back to their EXIF lens (their `customLens` stays, naming a lens that's gone, and the Photo page shows it as removed).
+A photo keeps the lens chosen for it as `customLens`, the lens's ID, or `null`; that field is still in the photo's JSON for now. The lens's fields are made over the photo's EXIF values right after the [camera overrides](../../camera-overrides/docs/README.md) (field rules run in plugin ID order, and `camera-overrides` comes before `lenses`), so they win over a rule that sets the same field, and the EXIF values they replace are kept in `exifOriginals` the same way. That's why Update Data's **Overrides and custom lenses** keeps a photo's lens: it applies the camera overrides and then the photo's custom lens. Custom lenses don't need the Camera Overrides plugin: they work the same with it off. After a lens is changed, the same button brings its photos up to date; after it's removed, its photos go back to their EXIF lens (their `customLens` stays, naming a lens that's gone, and the Photo page shows it as removed).
 
 > **Frontend analogy:** `customLens` is a foreign key, like a `categoryId` on a product. The photo stores the ID, and the lens's fields are joined in when the photo's JSON is worked out, so changing the lens once changes every photo that points at it.
 

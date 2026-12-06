@@ -3,7 +3,6 @@
   { "folder": "albums", "all": "ALLALBUMS.json" },
   { "folder": "places", "all": "PLACES.json" },
   { "folder": "localizations", "all": "LOCALIZATIONS.json" },
-  { "folder": "lenses", "all": "LENSES.json" },
   { "folder": "captions", "all": "CAPTIONS.json" },
   { "folder": "plugins", "all": "PLUGINS.json" },
   { "folder": "grid-views", "all": "GRIDVIEWS.json" },
@@ -27,6 +26,7 @@
     "all": "INSTAGRAMNOTSTORED.json",
     "plugin": "instagram"
   },
+  { "folder": "lenses", "all": "LENSES.json", "plugin": "lenses" },
   { "folder": "likes", "all": "LIKES.json", "plugin": "likes" },
   { "folder": "metadata-groups", "all": "METADATAGROUPS.json", "plugin": "metadata-groups" },
   { "folder": "photo-sets", "all": "PHOTOSETS.json", "plugin": "photo-sets" },

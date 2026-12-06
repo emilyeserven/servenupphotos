@@ -1,4 +1,9 @@
-import { byName, newEntryId, settingEntries, settingMutations } from "#queries/data-files";
+import {
+  byName,
+  newEntryId,
+  settingEntries,
+  settingMutations,
+} from "@servenup/client-pipeline/src/queries/data-files";
 
 /**
  * A custom lens file: a lens the photos' EXIF doesn't name well, such as a manual lens adapted to

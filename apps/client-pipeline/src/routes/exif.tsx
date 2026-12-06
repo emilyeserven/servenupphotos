@@ -155,7 +155,7 @@ function PhotoPage() {
             onDetailsChange={setDetails}
             groups={groups}
             onGroupsChange={setGroups}
-            lenses={lensSettings.lenses}
+            rules={lensSettings.rules}
             onLensChange={setLens}
             saved={saved}
           />

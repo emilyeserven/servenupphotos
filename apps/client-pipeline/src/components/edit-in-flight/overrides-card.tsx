@@ -34,7 +34,7 @@ export function OverridesCard({
   disabled,
   children,
 }: OverridesCardProps) {
-  const changes = overrideChanges(settings.rules, settings.lenses, photo);
+  const changes = overrideChanges(settings.rules, photo);
   const fields = Object.entries(changes);
   return (
     <Card>

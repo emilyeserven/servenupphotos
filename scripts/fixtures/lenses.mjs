@@ -1,8 +1,8 @@
-// Sample answers for the routes in routes_cameras.go: the custom lenses.
+// Sample answers for the Custom Lenses plugin's routes (plugins/lenses/be-pipeline): saving and removing a custom lens.
 import { FOLDER, added, pendingSave } from "./shared.mjs";
 
 /** The sample answers for the custom lens routes, keyed "METHOD /api/path". */
-export function camerasFixtures() {
+export function lensesFixtures() {
   return {
     "DELETE /api/lenses/7artisans-12mm-f2-8": () => ({
       ...pendingSave(),

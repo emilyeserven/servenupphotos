@@ -12,6 +12,15 @@
       ],
       "default": "./src/components/*"
     },
+    "#queries/*": {
+      "types": [
+        "./src/queries/*.ts",
+        "./src/queries/*.tsx",
+        "./src/queries/*/index.ts",
+        "./src/queries/*"
+      ],
+      "default": "./src/queries/*"
+    },
     "#routes/*": {
       "types": [
         "./src/routes/*.ts",
@@ -20,14 +29,27 @@
         "./src/routes/*"
       ],
       "default": "./src/routes/*"
+    },
+    "#utils/*": {
+      "types": [
+        "./src/utils/*.ts",
+        "./src/utils/*.tsx",
+        "./src/utils/*/index.ts",
+        "./src/utils/*"
+      ],
+      "default": "./src/utils/*"
     }
   },
   "exports": {
     ".": "./src/index.ts"
   },
+  "scripts": {
+    "test": "node --import ../../../scripts/test-aliases-register.mjs --test --test-reporter=dot \"src/utils/*.test.ts\""
+  },
   "dependencies": {
     "@servenup/client-pipeline": "workspace:*",
     "@servenup/shared": "workspace:*",
+    "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",
     "lucide-react": "catalog:",
     "react": "catalog:"

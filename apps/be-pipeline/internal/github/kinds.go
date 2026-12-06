@@ -39,7 +39,6 @@ var dataKinds = []combinedKind{
 	{name: "albums", folder: Albums.Folder, allFile: Albums.AllFile},
 	{name: "places", folder: Places.Folder, allFile: Places.AllFile},
 	{name: "localizations", folder: Localizations.Folder, allFile: Localizations.AllFile},
-	{name: "lenses", folder: Lenses.Folder, allFile: Lenses.AllFile},
 	{name: "captions", folder: Captions.Folder, allFile: Captions.AllFile},
 	{name: "plugins", folder: PluginSwitches.Folder, allFile: PluginSwitches.AllFile},
 	{name: "gridviews", folder: GridViews.Folder, allFile: GridViews.AllFile},

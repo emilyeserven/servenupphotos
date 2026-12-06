@@ -9,8 +9,8 @@ import (
 )
 
 // exifOriginalsField is the photo JSON field that keeps the EXIF values of
-// the fields a plugin's field rules (such as Camera Overrides') or the photo's
-// custom lens changed.
+// the fields a plugin's field rules (such as Camera Overrides' or the photo's
+// custom lens) changed.
 const exifOriginalsField = "exifOriginals"
 
 // PluginOn reports whether a plugin is switched on right now.
@@ -21,7 +21,7 @@ type PluginOn func(p plugin.Plugin) bool
 type FieldRules struct {
 	// rules are each switched-on plugin's rules, in plugin ID order, so a
 	// later plugin's value for a field wins.
-	rules []func(exif map[string]json.RawMessage) map[string]json.RawMessage
+	rules []func(exif, photo map[string]json.RawMessage) map[string]json.RawMessage
 	// frozen is set while a plugin with field rules is off: the fields
 	// rules already changed in a saved photo then keep their value instead of
 	// going back to their EXIF value.
@@ -78,7 +78,7 @@ func ApplyFieldRules(rules FieldRules, s exif.Sanitized) exif.Sanitized {
 	if json.Unmarshal(raw, &fields) != nil {
 		return s
 	}
-	maps.Copy(fields, overriddenFields(rules, nil, fields))
+	maps.Copy(fields, overriddenFields(rules, fields))
 	raw, _ = json.Marshal(fields)
 	var out exif.Sanitized
 	if json.Unmarshal(raw, &out) != nil {
@@ -89,12 +89,11 @@ func ApplyFieldRules(rules FieldRules, s exif.Sanitized) exif.Sanitized {
 
 // overriddenFields is every plugin.ExifFields value of a photo with the
 // fields, top-level JSON values as its file has them, once the field rules
-// are made over its EXIF values, then its custom lens's (see lensFields), and
-// its exifOriginalsField. The EXIF values are the fields' own, or the ones
+// are made over its EXIF values, and its exifOriginalsField. The EXIF values are the fields' own, or the ones
 // exifOriginalsField kept when a rule changed them, so applying the rules
 // again starts from EXIF, and a field no rule sets any more goes back to its
 // EXIF value, unless the rules are frozen, when it keeps the value it has.
-func overriddenFields(rules FieldRules, lenses []CustomLens, fields map[string]json.RawMessage) map[string]json.RawMessage {
+func overriddenFields(rules FieldRules, fields map[string]json.RawMessage) map[string]json.RawMessage {
 	original := exifValues(fields)
 	out := maps.Clone(original)
 	if rules.frozen {
@@ -103,9 +102,8 @@ func overriddenFields(rules FieldRules, lenses []CustomLens, fields map[string]j
 		}
 	}
 	for _, rule := range rules.rules {
-		maps.Copy(out, rule(original))
+		maps.Copy(out, rule(original, fields))
 	}
-	maps.Copy(out, lensFields(lenses, fields[customLensField]))
 	kept := map[string]json.RawMessage{}
 	for _, f := range plugin.ExifFields {
 		if !plugin.SameJSON(out[f], original[f]) {

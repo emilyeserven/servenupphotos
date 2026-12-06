@@ -1,5 +1,6 @@
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
+import { type CustomLens, customLenses } from "#queries/lenses";
 import { LensEditor } from "#routes/lenses/-components/LensEditor";
 import { GitHubGate } from "@servenup/client-pipeline/src/components/organize-page";
 import { Page } from "@servenup/client-pipeline/src/components/page";
@@ -12,7 +13,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@servenup/client-pipeline/src/components/ui/card";
-import { type CustomLens, customLenses } from "@servenup/client-pipeline/src/queries/lenses";
 import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
 import { useCombinedData } from "@servenup/client-pipeline/src/stores/combined-data";
 import { chosenLens } from "@servenup/client-pipeline/src/utils/custom-lens";

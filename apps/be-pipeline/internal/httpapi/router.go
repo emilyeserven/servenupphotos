@@ -128,7 +128,6 @@ func routes(d routeDeps) http.Handler {
 	registerBucketRoutes(mux, d)
 	registerOrganizeRoutes(mux, d)
 	registerPlacesRoutes(mux, d)
-	registerCameraRoutes(mux, d)
 	registerCaptionRoutes(mux, d)
 	registerGridViewRoutes(mux, d)
 	registerDataRoutes(mux, d)

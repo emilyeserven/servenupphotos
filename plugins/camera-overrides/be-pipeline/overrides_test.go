@@ -38,8 +38,8 @@ func photo(fields map[string]string) map[string]json.RawMessage {
 }
 
 // set is what rules write over the photo, as compact JSON by field.
-func set(rules func(map[string]json.RawMessage) map[string]json.RawMessage, fields map[string]string) string {
-	b, _ := json.Marshal(rules(photo(fields)))
+func set(rules func(exif, photo map[string]json.RawMessage) map[string]json.RawMessage, fields map[string]string) string {
+	b, _ := json.Marshal(rules(photo(fields), nil))
 	return string(b)
 }
 

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { type OverrideRule, type Overrides } from "#queries/overrides";
 import { OriginalExif } from "#routes/camera-overrides/-components/OriginalExif";
 import { RuleCard } from "#routes/camera-overrides/-components/RuleCard";
-import { onlyThese, type OverrideSubject } from "#utils/overrides";
+import { asWritten, type OverrideSubject } from "#utils/overrides";
 import { EntryEditorButtons } from "@servenup/client-pipeline/src/components/entry-buttons";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import {
@@ -14,8 +14,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@servenup/client-pipeline/src/components/ui/card";
-import { customLenses } from "@servenup/client-pipeline/src/queries/lenses";
-import { useCombinedData } from "@servenup/client-pipeline/src/stores/combined-data";
+import { useFieldRules } from "@servenup/client-pipeline/src/hooks/use-field-rules";
 import { overrideChanges } from "@servenup/client-pipeline/src/utils/field-rules";
 import type { CombinedPhoto } from "@servenup/client-pipeline/src/utils/group-photos";
 
@@ -128,10 +127,9 @@ interface EffectProps {
 
 /** How many of the camera's or lens's photos the rules, as written, would change. */
 function Effect({ overrides, subject, photos }: EffectProps) {
-  const lenses = customLenses(useCombinedData().data);
-  const changed = photos.filter(
-    (p) => Object.keys(overrideChanges(onlyThese(overrides), lenses, p)).length,
-  );
+  // The other plugins' rules (such as a photo's custom lens) apply too, as Update Data applies them.
+  const rules = useFieldRules({ plugin: "camera-overrides", rule: asWritten(overrides) });
+  const changed = photos.filter((p) => Object.keys(overrideChanges(rules, p)).length);
   return (
     <p className="text-muted-foreground text-sm">
       As written, these rules change {changed.length} of {photos.length} photos already saved

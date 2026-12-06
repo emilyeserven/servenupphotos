@@ -110,12 +110,12 @@ func parse(files []json.RawMessage, field string) []Override {
 // fieldRules is the plugin's plugin.FieldRules: a photo gets its lens's override first and then
 // its camera's, so where both set a field the camera's rule wins, since its rules are the more
 // specific ones. Both are matched against the photo's EXIF values.
-func fieldRules(files map[string][]json.RawMessage) func(map[string]json.RawMessage) map[string]json.RawMessage {
+func fieldRules(files map[string][]json.RawMessage) func(exif, photo map[string]json.RawMessage) map[string]json.RawMessage {
 	cameras, lenses := parse(files[CameraKind.Folder], "camera"), parse(files[LensKind.Folder], "lens")
 	if len(cameras) == 0 && len(lenses) == 0 {
 		return nil
 	}
-	return func(exif map[string]json.RawMessage) map[string]json.RawMessage {
+	return func(exif, _ map[string]json.RawMessage) map[string]json.RawMessage {
 		out := map[string]json.RawMessage{}
 		for _, o := range []*Override{overrideFor(lenses, "lens", exif), overrideFor(cameras, "camera", exif)} {
 			if o != nil {

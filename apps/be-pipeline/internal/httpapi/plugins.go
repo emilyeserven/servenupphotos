@@ -36,6 +36,10 @@ type pluginInfo struct {
 	// Requires are the IDs of the plugins it needs on, such as "instagram";
 	// empty when it needs none.
 	Requires []string `json:"requires"`
+	// FieldRules is whether the plugin writes over the photos' EXIF values
+	// (plugin.Plugin.FieldRules), so the pages know to keep what its rules
+	// already wrote while it's off; left out when it doesn't.
+	FieldRules bool `json:"fieldRules,omitempty"`
 }
 
 // pluginSwitch is the body of PUT /plugins/{id}.
@@ -72,6 +76,7 @@ func infoOf(store *settings.Store, p plugin.Plugin) pluginInfo {
 	return pluginInfo{
 		ID: p.ID, Name: p.Name, Description: p.Description, Icon: p.Icon,
 		Enabled: pluginOn(store)(p), SwitchedOn: switchedOn(store)(p), Requires: requires,
+		FieldRules: p.FieldRules != nil,
 	}
 }
 

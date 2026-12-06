@@ -13,7 +13,7 @@ import (
 // ExifFields are the photo JSON fields read from EXIF that a plugin's
 // FieldRules can write over, such as a camera's full name: the ones Sanitize
 // reads, except the photo's size, and manualAperture. A photo keeps the EXIF
-// value of each one a rule (or its custom lens) changed in its exifOriginals.
+// value of each one a rule changed in its exifOriginals.
 var ExifFields = []string{
 	"camera", "lens", "aperture", "manualAperture", "exposure", "iso", "focalLength", "gpsPosition", "createDate",
 	"country", "state", "city",
@@ -24,12 +24,14 @@ var ExifFields = []string{
 // plugin's own data files (its DataKinds), by folder, as the next Commit will
 // have them, and returns the rules those files make: a function from a
 // photo's EXIF values (each of ExifFields, as compact JSON, null when the
-// photo has none) to the fields to write over them, nil for none.
+// photo has none) and its file's top-level fields, for a rule that goes by
+// something picked for the photo (such as Custom Lenses' customLens), to the
+// fields to write over them, nil for none.
 //
 // > Frontend analogy: it's like a selector factory. The host calls it with
 // the plugin's slice of the store once, then calls the selector it returns
 // for each photo.
-type FieldRules func(files map[string][]json.RawMessage) func(exif map[string]json.RawMessage) map[string]json.RawMessage
+type FieldRules func(files map[string][]json.RawMessage) func(exif, photo map[string]json.RawMessage) map[string]json.RawMessage
 
 // ExifValue is value compacted, or a sentence saying what's wrong unless
 // field is one of ExifFields and value is of the type the photo files give

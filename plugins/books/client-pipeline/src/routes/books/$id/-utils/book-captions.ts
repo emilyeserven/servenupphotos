@@ -14,7 +14,6 @@ import {
 } from "@servenup/books-shared/src/utils/photo-book-slot-caption";
 import { useFieldRules } from "@servenup/client-pipeline/src/hooks/use-field-rules";
 import { captionTemplates } from "@servenup/client-pipeline/src/queries/captions";
-import { customLenses } from "@servenup/client-pipeline/src/queries/lenses";
 import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
 import {
   useChangedPhotoFiles,
@@ -42,17 +41,15 @@ export function useBookTemplate(book: PhotoBook | undefined) {
 
 /**
  * A photo's fields as its caption fills them in: its data with the changes not committed yet and
- * the switched-on plugins' field rules (such as Camera Overrides') and custom lens made over it, even ones not applied to the photo
+ * the switched-on plugins' field rules (such as Camera Overrides' and the custom lens's) made over it, even ones not applied to the photo
  * file yet.
  */
 export function usePhotoFields() {
-  const { data } = useCombinedData();
   const changed = useChangedPhotoFiles();
   const rules = useFieldRules();
-  const lenses = useMemo(() => customLenses(data), [data]);
   return (photo: SocialPhoto): Record<string, unknown> => {
     const saved = (currentData(photo, changed) ?? {}) as Record<string, unknown>;
-    return { ...saved, ...overrideChanges(rules, lenses, saved) };
+    return { ...saved, ...overrideChanges(rules, saved) };
   };
 }
 
