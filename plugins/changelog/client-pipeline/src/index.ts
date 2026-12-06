@@ -3,7 +3,7 @@ import type { PluginManifest } from "@servenup/client-pipeline/src/utils/plugin-
 
 /**
  * Changelog: the page that lists the pull requests merged into the repository in Settings by day
- * (`src/routes/changelog/`, `docs/changelog.md`), linked from the sidebar's Configuration section.
+ * (`src/routes/changelog/`, `plugins/changelog/docs/README.md`), linked from the sidebar's Configuration section.
  */
 const manifest: PluginManifest = {
   id: "changelog",

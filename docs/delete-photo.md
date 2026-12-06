@@ -8,15 +8,15 @@ The Photo page (`/exif?edit=<path>`) has a **Delete photo** card at the end of *
 | --- | --- |
 | The photo's JSON file | Deleted. A photo only saved in the app is just dropped; one in the portfolio leaves it when the pull request merges, and `ALLPHOTOS.json` with it |
 | Albums | Its ID comes out of every album's `photoOrder`, `covers` and `layout` (a row left with neither photos nor text goes), as **Remove** on an album page does |
-| Other photos' `unselected` | Its ID comes out of their `winners` ([Unselected Photos](compare-groups.md#unselected-photos)); every other byte of those files stays |
-| The bio | It comes off the bio's photos, which name it by path ([Bio](bio.md)) |
-| Viewer likes | Its ID comes out of each viewer's `photos` ([Viewer Likes](viewer-likes.md)) |
-| Photo books | A place on a page that held it is left empty, with its caption ([Photo Book](photo-book.md)) |
-| Trip lines | It comes out of the day's segments, hand-made order, trip stops' casual photos and areas. A spot or stop that came after it comes after the photo before it instead (a stop after the day's first photo becomes first). A segment left with fewer than two points, or an area with no photos, goes ([Trip Lines](trip-lines.md)) |
+| Other photos' `unselected` | Its ID comes out of their `winners` ([Unselected Photos](../plugins/compare/docs/README.md#unselected-photos)); every other byte of those files stays |
+| The bio | It comes off the bio's photos, which name it by path ([Bio](../plugins/bio/docs/README.md)) |
+| Viewer likes | Its ID comes out of each viewer's `photos` ([Viewer Likes](../plugins/likes/docs/README.md)) |
+| Photo books | A place on a page that held it is left empty, with its caption ([Photo Book](../plugins/books/docs/README.md)) |
+| Trip lines | It comes out of the day's segments, hand-made order, trip stops' casual photos and areas. A spot or stop that came after it comes after the photo before it instead (a stop after the day's first photo becomes first). A segment left with fewer than two points, or an area with no photos, goes ([Trip Lines](../plugins/trips/docs/trip-lines.md)) |
 
 A photo's compare group and its other marks are in its own file, so they go with it. A file without an `id` has nothing pointing at it by ID, so only the bio and photo books are looked at. Nothing is saved when the photo's file, or any photo file whose `unselected` names it, can't be read.
 
-Then, with the JSON saved, the backend deletes from R2 right away, as removing a photo in flight does: the image the Photos in Flight page shows for it, every resized version, the Square Thumbnail and its Thumbnail Preview, and its [unedited original](unedited-originals.md) (the key in its `raw-vs-edited/<photo ID>.json`, which the delete removes too) with that original's versions. It answers even when an image couldn't be deleted, saying why. Discarding the pending change brings the JSON back, but not the images.
+Then, with the JSON saved, the backend deletes from R2 right away, as removing a photo in flight does: the image the Photos in Flight page shows for it, every resized version, the Square Thumbnail and its Thumbnail Preview, and its [unedited original](../plugins/raw-vs-edited/docs/README.md) (the key in its `raw-vs-edited/<photo ID>.json`, which the delete removes too) with that original's versions. It answers even when an image couldn't be deleted, saying why. Discarding the pending change brings the JSON back, but not the images.
 
 The editor gives way to what the delete did: the other files it changed (all waiting for Commit), what was deleted from R2 and anything that couldn't be, with links back to the Gallery and Photos in Flight. Opening another photo clears it.
 

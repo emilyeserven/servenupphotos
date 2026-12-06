@@ -2,7 +2,7 @@
 
 The Photo page (`/exif?edit=<path>`) has a **Pixelate faces** card for a photo already in R2. It hides faces behind blocks of color on every resized version, the Square Thumbnail and its Thumbnail Preview, so the portfolio never shows them. The original JPEG in R2 isn't changed (see [What isn't hidden](#what-isnt-hidden)).
 
-The [Quality Check](quality-check.md#license-plates-and-faces) can ask an LLM which photos show faces or license plates to hide, and links each one here.
+The [Quality Check](../plugins/quality-check/docs/README.md#license-plates-and-faces) can ask an LLM which photos show faces or license plates to hide, and links each one here.
 
 ## Picking the faces
 
@@ -68,7 +68,7 @@ A photo pixelated before the areas were saved in its JSON has nothing to reapply
 
 ## Unedited originals
 
-A photo's [unedited original](unedited-originals.md#in-the-pipeline-the-photo-pages-original-section), with the Raw vs Edited plugin on, has its own **Pixelate the original** card, the same editor on the original, starting from the photo's areas scaled into the edit's crop. The portfolio won't show the original until its areas are saved against the photo's current ones.
+A photo's [unedited original](../plugins/raw-vs-edited/docs/README.md#in-the-pipeline-the-photo-pages-original-section), with the Raw vs Edited plugin on, has its own **Pixelate the original** card, the same editor on the original, starting from the photo's areas scaled into the edit's crop. The portfolio won't show the original until its areas are saved against the photo's current ones.
 
 ## What isn't hidden
 

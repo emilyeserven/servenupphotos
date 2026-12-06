@@ -3,7 +3,7 @@ import type { PortfolioPluginManifest } from "@servenup/portfolio/src/utils/plug
 
 /**
  * Related Photos: the photo viewer's More like this drawer and the Related button that opens it,
- * listing each photo's related photos from RELATEDPHOTOS.json (`docs/more-like-this.md`). With the
+ * listing each photo's related photos from RELATEDPHOTOS.json (`plugins/related-photos/docs/README.md`). With the
  * plugin off, the viewer has neither.
  */
 const manifest: PortfolioPluginManifest = {

@@ -4,7 +4,7 @@ import type { PortfolioPluginManifest } from "@servenup/portfolio/src/utils/plug
 
 /**
  * Photo Books: the portfolio's Books page and each book's Book viewer (`src/routes/books/`), and
- * their link in the site menu once a book is on the portfolio (`docs/portfolio-books.md`).
+ * their link in the site menu once a book is on the portfolio (`plugins/books/docs/portfolio-books.md`).
  */
 const manifest: PortfolioPluginManifest = {
   id: "books",

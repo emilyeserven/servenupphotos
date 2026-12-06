@@ -6,7 +6,7 @@ import type { PluginManifest } from "@servenup/client-pipeline/src/utils/plugin-
  * Photo Books: the Photo Books list, each book's editor with its Info, Layouts, Photo Pages, Book,
  * Cover and List tabs, and Import Book (`src/routes/books/`), its link in the sidebar's Publish
  * section, and the photo books each photo is in, for the Gallery's Book filter
- * (`docs/photo-book.md`).
+ * (`plugins/books/docs/README.md`).
  */
 const manifest: PluginManifest = {
   id: "books",

@@ -5,7 +5,7 @@ import type { PluginManifest } from "@servenup/client-pipeline/src/utils/plugin-
 
 /**
  * Printing: the Print Quality and Print Queue pages (`src/routes/printing/`), their section in
- * the sidebar, and its Settings page for the print sizes (`docs/printing.md`).
+ * the sidebar, and its Settings page for the print sizes (`plugins/printing/docs/README.md`).
  */
 const manifest: PluginManifest = {
   id: "printing",

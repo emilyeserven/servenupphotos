@@ -1,6 +1,6 @@
 # EXIF in R2
 
-The pipeline keeps a photo's details in its photo JSON, and some of them change after the photo is uploaded: a time fixed by [Times across timezones](timezone-shift.md) goes into `customCreateDate`, a city typed on the Photo page into `customCity`, a [camera override](camera-overrides.md) renames a lens. The original JPEG in R2 keeps the EXIF it was uploaded with, so anyone downloading it, and Lightroom when it's imported again, sees the old values.
+The pipeline keeps a photo's details in its photo JSON, and some of them change after the photo is uploaded: a time fixed by [Times across timezones](timezone-shift.md) goes into `customCreateDate`, a city typed on the Photo page into `customCity`, a [camera override](../plugins/camera-overrides/docs/README.md) renames a lens. The original JPEG in R2 keeps the EXIF it was uploaded with, so anyone downloading it, and Lightroom when it's imported again, sees the old values.
 
 **Update Data → EXIF in R2** (`/update-data/r2-exif`) finds where the two differ. Each change is made in Lightroom first, by hand, since the pipeline can't reach Lightroom's catalog; then it's ticked as **Done in Lightroom** and written into the original in R2, one photo at a time. Lightroom is the source of truth, so no backup of the original is kept: if a write goes wrong, export the photo from Lightroom again and swap it in with [Replace image](replace-image.md).
 

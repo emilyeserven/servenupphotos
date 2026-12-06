@@ -12,7 +12,7 @@ import type { PluginManifest } from "@servenup/client-pipeline/src/utils/plugin-
  * Unselected Photos for the ones that didn't win (`src/routes/compare/`), Autogroup, where an LLM
  * suggests groups (`src/routes/compare/autogroup/`), the Compare button on the Gallery's tiles,
  * Photos in Flight and its drafts, the near duplicates note after a save, the Dashboard's Open
- * Compare sets card, and the Unselected mark (`docs/compare-groups.md`). It tells the host which
+ * Compare sets card, and the Unselected mark (`plugins/compare/docs/README.md`). It tells the host which
  * photos are unselected, so its drafts lists and prompts leave them out.
  */
 const manifest: PluginManifest = {

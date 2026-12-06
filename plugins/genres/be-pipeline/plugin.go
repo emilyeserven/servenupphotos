@@ -1,5 +1,5 @@
 // Package genres registers the Genres plugin: the pipeline's Genres pages, Reorganize Genres and
-// Genre Suggestions (docs/photographic-genres.md), and the genre files, genres/<id>.json, each
+// Genre Suggestions (plugins/genres/docs/README.md), and the genre files, genres/<id>.json, each
 // listing its photos, which Commit combines into ALLGENRES.json as a kind of this plugin's own. The
 // genre routes are still the host's until they move here.
 package genres

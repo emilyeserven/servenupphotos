@@ -7,7 +7,7 @@ const ALL_PHOTOS = /[/\\]ALLPHOTOS(\.local)?\.json$/;
  * The photo fields only the pipeline uses, which the pipeline writes: the photographer-only notes,
  * the edits made to each original's EXIF in R2, and an unedited original saved in the photo's own
  * file before the Raw vs Edited plugin kept them in files of its own, whose JPEG's address must
- * never reach the site (docs/unedited-originals.md).
+ * never reach the site (plugins/raw-vs-edited/docs/README.md).
  */
 const PRIVATE_KEYS = ["notes", "r2ExifEdits", "original"];
 

@@ -1,7 +1,7 @@
 // Package books registers the Photo Books plugin: the Photo Book page, where photo books are laid
 // out page by page with their covers, layouts and Places Index and saved as a PDF (or PDF for
 // Blurb) or as images, and the portfolio's Books page, which shows the books chosen for it
-// (docs/photo-book.md, docs/portfolio-books.md). Each book is one photo data file,
+// (plugins/books/docs/README.md, plugins/books/docs/portfolio-books.md). Each book is one photo data file,
 // books/<id>.json, which Commit combines into BOOKS.json, and the standard layouts every book can
 // use are books-layouts/standard.json, combined into BOOKSLAYOUTS.json. The files stay as they are
 // while the plugin is off.

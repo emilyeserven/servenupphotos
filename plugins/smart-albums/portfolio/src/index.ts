@@ -4,7 +4,7 @@ import type { PortfolioPluginManifest } from "@servenup/portfolio/src/utils/plug
 /**
  * Smart Albums on the portfolio: each Smart Album's page, its strip on the Albums page, the Grid's
  * Groups filter and its counts and a spotlight zone showing it all see the photos its rules match
- * (`docs/smart-albums.md`).
+ * (`plugins/smart-albums/docs/README.md`).
  */
 const manifest: PortfolioPluginManifest = {
   id: "smart-albums",

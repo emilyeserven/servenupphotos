@@ -4,7 +4,7 @@ import type { PortfolioPluginManifest } from "@servenup/portfolio/src/utils/plug
 
 /**
  * Bio: the portfolio's Bio page (`src/routes/bio/`), and its link in the site menu while the bio has
- * any text or photos (`docs/bio.md`).
+ * any text or photos (`plugins/bio/docs/README.md`).
  */
 const manifest: PortfolioPluginManifest = {
   id: "bio",

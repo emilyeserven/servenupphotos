@@ -1,7 +1,7 @@
 // Package trips registers the Trips plugin: the pipeline's Trip Lines page,
 // which marks each day's route, the Trips that name runs of days with the
 // legs between them, and each day's story for the portfolio's Trip pages
-// (docs/trips.md, docs/trip-lines.md, docs/trip-pages.md). The Trips are
+// (plugins/trips/docs/README.md, plugins/trips/docs/trip-lines.md, plugins/trips/docs/trip-pages.md). The Trips are
 // trips/<id>.json, combined into TRIPS.json, and the days' lines and stories
 // trips-lines/<day>.json and trips-lines/story-<day>.json, combined into
 // TRIPSLINES.json. Every Commit bakes them into trips-lines/TRIPLINES.geo.json

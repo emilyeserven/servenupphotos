@@ -49,4 +49,4 @@ When the answer names a photo but gives it no place (an empty `"place"`), **Revi
 
 > **Frontend analogy:** the same dry run and commit as Bulk tagging, with the dry run done client-side: parsing the answer is a pure function of the pasted text and the cached places query, like a `useMemo` over form input.
 
-With the [Hermes](../hermes.md) plugin on, **Send to Hermes** sits above the answer box and sends the place prompt the copy button would copy, in a "Bulk places" session, putting the reply in the box to review. Hermes runs a full agent turn with its tools, so it can open the map links and search the map sites itself.
+With the [Hermes](../../plugins/hermes/docs/README.md) plugin on, **Send to Hermes** sits above the answer box and sends the place prompt the copy button would copy, in a "Bulk places" session, putting the reply in the box to review. Hermes runs a full agent turn with its tools, so it can open the map links and search the map sites itself.
