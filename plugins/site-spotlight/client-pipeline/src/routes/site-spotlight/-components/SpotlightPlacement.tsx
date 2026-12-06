@@ -1,5 +1,5 @@
-import type { Focus } from "#utils/spotlight-focus-edits";
-import { cn } from "#utils/utils";
+import type { Focus } from "#routes/site-spotlight/-utils/spotlight-focus-edits";
+import { cn } from "@servenup/client-pipeline/src/utils/utils";
 
 /** The spots the focus point can be put on the screen, by row and then by column. */
 const SPOTS = [20, 50, 80].flatMap((y) => [20, 50, 80].map((x) => ({ x, y })));

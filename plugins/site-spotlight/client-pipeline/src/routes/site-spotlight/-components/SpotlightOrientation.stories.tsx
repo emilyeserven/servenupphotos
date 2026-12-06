@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { SpotlightOrientationPicker } from "#components/spotlight-orientation";
+import { SpotlightOrientationPicker } from "#routes/site-spotlight/-components/SpotlightOrientation";
 
 const meta = {
   component: SpotlightOrientationPicker,

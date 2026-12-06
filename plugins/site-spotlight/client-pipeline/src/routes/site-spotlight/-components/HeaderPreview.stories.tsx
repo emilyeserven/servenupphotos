@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { HeaderPreview } from "#components/header-preview";
-import { storyFile } from "#utils/story-data";
+import { HeaderPreview } from "#routes/site-spotlight/-components/HeaderPreview";
+import { storyFile } from "@servenup/client-pipeline/src/utils/story-data";
 
 const meta = {
   component: HeaderPreview,

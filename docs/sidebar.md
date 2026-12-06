@@ -34,7 +34,7 @@ Below them every page is listed under its section, with the pages in its submenu
   - Photo Books (from the Photo Books plugin, while it's on)
   - Bio
     - Describe my style
-  - Site Spotlight
+  - Site Spotlight (from the Site Spotlight plugin, while it's on)
   - User Likes
   - Graph Presets (the Graph plugin)
   - Instagram (from the Instagram plugin, while it's on)
