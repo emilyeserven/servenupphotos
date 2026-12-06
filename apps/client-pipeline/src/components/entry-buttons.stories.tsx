@@ -1,13 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { Busy, EntryEditorButtons, RemoveEntryButton, SaveNote } from "#components/entry-buttons";
-import { deleteCaptionTemplateMutation, saveCaptionTemplateMutation } from "#queries/captions";
+import { settingMutations } from "#queries/data-files";
 import type { CaptionTemplate } from "@servenup/shared/utils/caption-place-form";
 
+/** Saving and removing a caption template, as the Caption Templates plugin's editor does. */
+const templateMutations = settingMutations<CaptionTemplate>("captions");
+
 /** What saving or removing a caption template answers. */
-type TemplateResult = Awaited<
-  ReturnType<NonNullable<typeof saveCaptionTemplateMutation.mutationFn>>
->;
+type TemplateResult = Awaited<ReturnType<NonNullable<typeof templateMutations.save.mutationFn>>>;
 
 const template: CaptionTemplate = {
   id: "instagram",
@@ -21,8 +22,8 @@ const meta = {
   args: {
     next: { ...template, template: "{title}, {city}" },
     saved: template,
-    save: saveCaptionTemplateMutation,
-    remove: deleteCaptionTemplateMutation,
+    save: templateMutations.save,
+    remove: templateMutations.remove,
     saveLabel: "Save template",
     removeLabel: "Remove template",
     onSaved: fn(),

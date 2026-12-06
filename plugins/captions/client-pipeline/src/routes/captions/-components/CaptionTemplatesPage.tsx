@@ -1,5 +1,6 @@
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
+import { captionTemplates } from "#queries/captions";
 import { TemplateEditor } from "#routes/captions/-components/TemplateEditor";
 import { GitHubGate } from "@servenup/client-pipeline/src/components/organize-page";
 import { Page } from "@servenup/client-pipeline/src/components/page";
@@ -12,7 +13,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@servenup/client-pipeline/src/components/ui/card";
-import { captionTemplates } from "@servenup/client-pipeline/src/queries/captions";
 import type { CombinedData } from "@servenup/client-pipeline/src/queries/photos";
 import { useCombinedData } from "@servenup/client-pipeline/src/stores/combined-data";
 import { platformLabel } from "@servenup/client-pipeline/src/utils/social-posts";

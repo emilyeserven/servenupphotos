@@ -457,7 +457,7 @@ const USAGE = [
   ["bio", true, 1],
   ["books", true, 0],
   ["camera-overrides", true, 4],
-  ["captions", false],
+  ["captions", true, 4],
   ["changelog", false],
   ["color", false],
   ["compare", true, 0],

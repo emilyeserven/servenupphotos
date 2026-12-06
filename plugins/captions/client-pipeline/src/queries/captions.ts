@@ -1,4 +1,9 @@
-import { byName, newEntryId, settingEntries, settingMutations } from "#queries/data-files";
+import {
+  byName,
+  newEntryId,
+  settingEntries,
+  settingMutations,
+} from "@servenup/client-pipeline/src/queries/data-files";
 import type { CaptionTemplate } from "@servenup/shared/utils/caption-place-form";
 
 function isTemplate(value: unknown): value is CaptionTemplate {
