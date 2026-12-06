@@ -19,6 +19,7 @@ func init() {
 		ID:          ID,
 		Name:        "Smart Albums",
 		Description: "Fills an album with every photo its saved rules match, such as every vertical photo from a Trip, rather than photos picked by hand.",
+		Icon:        "wand-sparkles",
 		// Smart Albums were in the pipeline before it had plugins, so anyone
 		// who made one keeps it until they switch the plugin off.
 		OnByDefault: true,

@@ -16,6 +16,7 @@ func init() {
 		ID:          ID,
 		Name:        "Changelog",
 		Description: "Lists what changed in the pipeline and the portfolio, from the pull requests merged into the repository in Settings, by day.",
+		Icon:        "history",
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,

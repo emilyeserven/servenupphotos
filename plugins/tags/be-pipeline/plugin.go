@@ -18,8 +18,10 @@ var Kind = plugin.GroupKind(ID, "tag", "ALLTAGS.json")
 func init() {
 	// Every tag tool reads every photo file, so the BFF waits as long as
 	// they may take.
-	plugin.Register(plugin.GroupToolsPlugin("Tags", "The Tags pages, Small Tags and the LLM tag tools in the pipeline, and the Tags page on the portfolio.", Kind, toolTimeout,
+	p := plugin.GroupToolsPlugin("Tags", "The Tags pages, Small Tags and the LLM tag tools in the pipeline, and the Tags page on the portfolio.", Kind, toolTimeout,
 		func(r *plugin.Router, data plugin.Data, groups plugin.PhotoGroups) {
 			(&server{data: data, groups: groups}).addRoutes(r)
-		}))
+		})
+	p.Icon = "tags"
+	plugin.Register(p)
 }

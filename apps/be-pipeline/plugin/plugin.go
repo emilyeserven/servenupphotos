@@ -34,6 +34,10 @@ type Plugin struct {
 	// Description is one sentence on the Plugins settings page saying what
 	// the plugin adds.
 	Description string
+	// Icon is the Lucide icon (https://lucide.dev/icons) on the plugin's
+	// tile on the Plugins settings page, by its kebab-case name, such as
+	// "book-open". Empty shows a puzzle piece.
+	Icon string
 	// OnByDefault turns the plugin on until its switch is first flipped.
 	OnByDefault bool
 	// Requires are the IDs of the plugins this one builds on, such as

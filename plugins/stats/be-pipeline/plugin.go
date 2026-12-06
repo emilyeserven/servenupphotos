@@ -15,6 +15,7 @@ func init() {
 		ID:          ID,
 		Name:        "Numbers",
 		Description: "Adds the portfolio's Numbers page, which counts your photos by gear, place and time.",
+		Icon:        "chart-pie",
 		// It was part of the portfolio before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,

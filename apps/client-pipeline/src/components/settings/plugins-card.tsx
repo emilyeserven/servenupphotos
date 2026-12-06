@@ -1,7 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { LinkIcon } from "lucide-react";
 import { ErrorNote } from "#components/error-note";
 import { QueryResult } from "#components/query-result";
-import { SettingsSwitch } from "#components/settings-switch";
+import { PluginIcon } from "#components/settings/plugin-icon";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import {
   type PluginInfo,
@@ -9,7 +10,8 @@ import {
   pluginsQuery,
   switchPluginMutation,
 } from "#queries/plugins";
-import { type PluginNode, pluginTree, requiredOff } from "#utils/plugin-requires";
+import { type RequiresNotes, pluginTree, requiresNotes, treeOrder } from "#utils/plugin-requires";
+import { cn } from "#utils/utils";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 
 /** The plugins list with one plugin replaced by its saved state. */
@@ -17,22 +19,8 @@ function withSaved(old: PluginsResponse | undefined, saved: PluginInfo) {
   return old && { plugins: old.plugins.map((p) => (p.id === saved.id ? saved : p)) };
 }
 
-/**
- * Says a plugin whose switch is on stays off until the plugins it needs (needsOff, by name) are on;
- * nothing while its switch is off or none is off.
- */
-function NeedsNote({ on, needsOff }: { on: boolean; needsOff: string[] }) {
-  if (!on || needsOff.length === 0) return null;
-  return (
-    <p className="pl-7 text-sm text-amber-700 dark:text-amber-400">
-      Stays off until {needsOff.join(" and ")} is turned on, since it needs{" "}
-      {needsOff.length === 1 ? "it" : "them"}.
-    </p>
-  );
-}
-
-/** One plugin's switch, saved as soon as it's flipped, and the plugins it needs that are off (by name). */
-function PluginSwitch({ plugin, needsOff }: { plugin: PluginInfo; needsOff: string[] }) {
+/** A plugin's switch, saved as soon as it's flipped, and where it shows: where it's going while saving. */
+function usePluginSwitch(plugin: PluginInfo) {
   const queryClient = useQueryClient();
   const flip = useMutation({
     ...switchPluginMutation,
@@ -44,45 +32,83 @@ function PluginSwitch({ plugin, needsOff }: { plugin: PluginInfo; needsOff: stri
       void queryClient.invalidateQueries({ queryKey: pluginsQuery.queryKey });
     },
   });
-  // While saving, show the switch where it's going.
   const shown = flip.variables && flip.isPending ? flip.variables.enabled : plugin.switchedOn;
+  return { flip, shown };
+}
+
+/** The notes under a plugin's description about the plugins it needs and that need it. */
+function RequiresLines({ notes }: { notes: RequiresNotes }) {
   return (
-    <div className="flex flex-col gap-1">
-      <SettingsSwitch
-        id={`plugin-${plugin.id}`}
-        config={{ name: plugin.id, label: plugin.name, help: plugin.description }}
-        value={shown}
-        onChange={(enabled) => flip.mutate({ id: plugin.id, enabled })}
-      />
-      <NeedsNote on={shown} needsOff={needsOff} />
+    <>
+      {notes.warning && (
+        <p className="text-sm text-amber-700 dark:text-amber-400">{notes.warning}</p>
+      )}
+      {notes.notes.map((note) => (
+        <p key={note} className="text-muted-foreground flex items-center gap-1.5 text-xs">
+          <LinkIcon aria-hidden className="size-3.5 shrink-0" />
+          {note}
+        </p>
+      ))}
+    </>
+  );
+}
+
+/**
+ * One plugin's tile: its icon, name and what it adds, with its switch. Clicking anywhere on the
+ * tile flips it. A plugin that's on has its icon filled in.
+ */
+function PluginTile({ plugin, plugins }: { plugin: PluginInfo; plugins: PluginInfo[] }) {
+  const { flip, shown } = usePluginSwitch(plugin);
+  const id = `plugin-${plugin.id}`;
+  return (
+    <div
+      className={cn(
+        "bg-card hover:border-primary/40 relative flex flex-col gap-3 rounded-lg border p-4 transition-colors",
+        plugin.enabled && "border-primary/25",
+      )}
+    >
+      <div className="flex items-start gap-3">
+        <span
+          className={cn(
+            "flex size-10 shrink-0 items-center justify-center rounded-md",
+            plugin.enabled
+              ? "bg-primary text-primary-foreground"
+              : "bg-muted text-muted-foreground",
+          )}
+        >
+          <PluginIcon name={plugin.icon} className="size-5" />
+        </span>
+        {/* The label covers the whole tile, so clicking anywhere on it flips the switch. */}
+        <label
+          htmlFor={id}
+          className="min-w-0 flex-1 cursor-pointer pt-2.5 text-sm leading-tight font-medium after:absolute after:inset-0 after:rounded-lg"
+        >
+          {plugin.name}
+        </label>
+        <input
+          id={id}
+          type="checkbox"
+          role="switch"
+          className="accent-primary relative z-10 mt-2.5 size-4 shrink-0 cursor-pointer"
+          checked={shown}
+          aria-describedby={`${id}-help`}
+          onChange={(event) => flip.mutate({ id: plugin.id, enabled: event.target.checked })}
+        />
+      </div>
+      <p id={`${id}-help`} className="text-muted-foreground text-sm">
+        {plugin.description}
+      </p>
+      <RequiresLines notes={requiresNotes(plugins, plugin, shown)} />
       {flip.isError && <ErrorNote error={flip.error} />}
     </div>
   );
 }
 
 /**
- * A plugin's switch with the switches of the plugins that require it nested under it, indented
- * beside a line, so it's clear turning it off turns them off too.
- */
-function PluginBranch({ node, plugins }: { node: PluginNode<PluginInfo>; plugins: PluginInfo[] }) {
-  return (
-    <div className="flex flex-col gap-4">
-      <PluginSwitch plugin={node.plugin} needsOff={requiredOff(plugins, node.plugin)} />
-      {node.children.length > 0 && (
-        <div className="ml-2 flex flex-col gap-4 border-l pl-5">
-          {node.children.map((child) => (
-            <PluginBranch key={child.plugin.id} node={child} plugins={plugins} />
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
-/**
- * Settings' Plugins card: a switch for each plugin the backend has, which turns its pages and its
- * backend routes on or off without a restart (`docs/plugin-architecture.md`), each plugin nested
- * under the one it requires.
+ * Settings' Plugins card: a grid of tiles, one for each plugin the backend has, each with its icon
+ * and a switch that turns its pages and its backend routes on or off without a restart
+ * (`docs/plugin-architecture.md`). A plugin's tile comes right after the tile of the plugin it
+ * requires.
  */
 export function PluginsCard() {
   const plugins = useQuery(pluginsQuery);
@@ -101,9 +127,11 @@ export function PluginsCard() {
             data.plugins.length === 0 ? (
               <EmptyNote>No plugins are installed yet.</EmptyNote>
             ) : (
-              pluginTree(data.plugins).map((node) => (
-                <PluginBranch key={node.plugin.id} node={node} plugins={data.plugins} />
-              ))
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                {treeOrder(pluginTree(data.plugins)).map((plugin) => (
+                  <PluginTile key={plugin.id} plugin={plugin} plugins={data.plugins} />
+                ))}
+              </div>
             )
           }
         </QueryResult>

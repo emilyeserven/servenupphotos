@@ -22,6 +22,7 @@ func init() {
 		ID:          ID,
 		Name:        "Photo Books",
 		Description: "Lays out photo books page by page, with their covers, layouts and Places Index, saves them as a PDF for printing or Blurb, and shows the chosen ones on the portfolio's Books page.",
+		Icon:        "book-open",
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,
