@@ -13,6 +13,7 @@ func init() {
 		ID:          ID,
 		Name:        "Lightroom Albums",
 		Description: "Plans Lightroom albums by stage, with the next ones to work on shown on the Dashboard.",
+		Icon:        "folder-tree",
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,

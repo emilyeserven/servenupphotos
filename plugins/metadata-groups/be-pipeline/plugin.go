@@ -19,6 +19,7 @@ func init() {
 		ID:          ID,
 		Name:        "Metadata Groups",
 		Description: "Names groups of the photos' cameras, lenses and settings, such as wide-angle focal lengths, for the portfolio's filters and Numbers page.",
+		Icon:        "aperture",
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,

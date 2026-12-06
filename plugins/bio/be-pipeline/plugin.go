@@ -23,6 +23,7 @@ func init() {
 		ID:          ID,
 		Name:        "Bio",
 		Description: "Writes the bio the portfolio will show about you, with your self-portraits and photos in order.",
+		Icon:        "user-round",
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,

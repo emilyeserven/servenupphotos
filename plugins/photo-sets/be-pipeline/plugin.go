@@ -18,6 +18,7 @@ func init() {
 		ID:          ID,
 		Name:        "Photo Sets",
 		Description: "Keeps a few photos together as one marker on the portfolio's map, however far in or out it's zoomed.",
+		Icon:        "layers",
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,

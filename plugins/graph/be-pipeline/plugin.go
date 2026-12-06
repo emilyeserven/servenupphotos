@@ -18,6 +18,7 @@ func init() {
 		ID:          ID,
 		Name:        "Graph",
 		Description: "Adds the portfolio's Graph page, where visitors graph your photos' counts, and the Graph Presets page for its ready-made graphs.",
+		Icon:        "chart-column",
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,

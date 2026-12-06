@@ -21,6 +21,7 @@ func init() {
 		ID:          ID,
 		Name:        "Likes",
 		Description: "Lets visitors like photos on the portfolio and list them on My Likes, imports the lists they send, and finds the photos several of them liked.",
+		Icon:        "heart",
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,

@@ -7,6 +7,7 @@ const ANALYTICS = {
   name: "Analytics",
   description:
     "Counts visits to the published portfolio with Umami, one page view per page, plus events for likes and filter changes.",
+  icon: "chart-line",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -18,6 +19,7 @@ const BIO = {
   name: "Bio",
   description:
     "Writes the bio the portfolio will show about you, with your self-portraits and photos in order.",
+  icon: "user-round",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -29,6 +31,7 @@ const BOOKS = {
   name: "Photo Books",
   description:
     "Lays out photo books page by page, with their covers, layouts and Places Index, saves them as a PDF for printing or Blurb, and shows the chosen ones on the portfolio's Books page.",
+  icon: "book-open",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -40,6 +43,7 @@ const CAMERA_OVERRIDES = {
   name: "Camera Overrides",
   description:
     "Writes better names and values over what a camera's or a lens's EXIF says, such as a lens's real name for an adapted manual lens.",
+  icon: "sliders-horizontal",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -51,6 +55,7 @@ const CHANGELOG = {
   name: "Changelog",
   description:
     "Lists what changed in the pipeline and the portfolio, from the pull requests merged into the repository in Settings, by day.",
+  icon: "history",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -62,6 +67,7 @@ const COMPARE = {
   name: "Compare",
   description:
     "Weighs similar photos head-to-head in compare groups to pick which to post, finds near duplicates, and keeps the photos that didn't win off the portfolio.",
+  icon: "scale",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -73,6 +79,7 @@ const GEAR_PHOTOS = {
   name: "Gear Photos",
   description:
     "Gives your cameras and lenses their own pictures and a few words, shown in the Gear & settings info pane.",
+  icon: "camera",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -83,6 +90,7 @@ const GENRES = {
   id: "genres",
   name: "Genres",
   description: "The Genres pages, Reorganize Genres and Genre Suggestions in the pipeline.",
+  icon: "shapes",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -94,6 +102,7 @@ const GRAPH = {
   name: "Graph",
   description:
     "Adds the portfolio's Graph page, where visitors graph your photos' counts, and the Graph Presets page for its ready-made graphs.",
+  icon: "chart-column",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -105,6 +114,7 @@ const HERMES = {
   name: "Hermes",
   description:
     "Sends the pipeline's prompts to Hermes Agent and puts its answer in the answer box, with the model you pick.",
+  icon: "bot",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -116,6 +126,7 @@ const INSTAGRAM = {
   name: "Instagram",
   description:
     "Plans one photo a day for Instagram on a calendar, with a preview of the feed's grid and the posts still to put up.",
+  icon: "calendar-days",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -127,6 +138,7 @@ const LIKES = {
   name: "Likes",
   description:
     "Lets visitors like photos on the portfolio and list them on My Likes, imports the lists they send, and finds the photos several of them liked.",
+  icon: "heart",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -138,6 +150,7 @@ const LUCKY = {
   name: "Lucky",
   description:
     "Adds the portfolio's Lucky page, which shows a few rows of photos picked at random.",
+  icon: "clover",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -160,6 +173,7 @@ const METADATA_GROUPS = {
   name: "Metadata Groups",
   description:
     "Names groups of the photos' cameras, lenses and settings, such as wide-angle focal lengths, for the portfolio's filters and Numbers page.",
+  icon: "aperture",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -171,6 +185,7 @@ const PHOTO_SETS = {
   name: "Photo Sets",
   description:
     "Keeps a few photos together as one marker on the portfolio's map, however far in or out it's zoomed.",
+  icon: "layers",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -182,6 +197,7 @@ const POST_TO_INSTAGRAM = {
   name: "Post Directly to Instagram",
   description:
     "Queues planned posts and posts them to Instagram at their time, with the token saved here.",
+  icon: "send",
   enabled: true,
   switchedOn: true,
   requires: ["instagram"],
@@ -192,6 +208,7 @@ const PRINTING = {
   id: "printing",
   name: "Printing",
   description: "Checks how clear a photo prints at a size, and keeps a print queue from one album.",
+  icon: "printer",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -203,6 +220,7 @@ const QUALITY_CHECK = {
   name: "Quality Check",
   description:
     "Checks photos' crops, license plates, faces and places before they're posted, flagging the ones that fail for re-edit.",
+  icon: "shield-check",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -214,6 +232,7 @@ const RAW_VS_EDITED = {
   name: "Raw vs Edited",
   description:
     "Keeps each photo's unedited original to compare with the edit, and shows the ones you pick on the portfolio's Raw vs Edited page.",
+  icon: "square-split-horizontal",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -225,6 +244,7 @@ const RELATED_PHOTOS = {
   name: "Related Photos",
   description:
     "Finds the photos like each one, or picks them by hand, for the portfolio's More like this drawer.",
+  icon: "gallery-horizontal",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -236,6 +256,7 @@ const SMART_ALBUMS = {
   name: "Smart Albums",
   description:
     "Fills an album with every photo its saved rules match, such as every vertical photo from a Trip, rather than photos picked by hand.",
+  icon: "wand-sparkles",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -247,6 +268,7 @@ const STATS = {
   name: "Numbers",
   description:
     "Adds the portfolio's Numbers page, which counts your photos by gear, place and time.",
+  icon: "chart-pie",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -258,6 +280,7 @@ const TAGS = {
   name: "Tags",
   description:
     "The Tags pages, Small Tags and the LLM tag tools in the pipeline, and the Tags page on the portfolio.",
+  icon: "tags",
   enabled: true,
   switchedOn: true,
   requires: [],
@@ -269,6 +292,7 @@ const TRIPS = {
   name: "Trips",
   description:
     "Marks each day's route on the map, names trips on the Timeline with the legs between their days, and writes their Trip pages.",
+  icon: "route",
   enabled: true,
   switchedOn: true,
   requires: ["maps"],
@@ -280,6 +304,7 @@ const LIGHTROOM_ALBUMS = {
   name: "Lightroom Albums",
   description:
     "Plans Lightroom albums by stage, with the next ones to work on shown on the Dashboard.",
+  icon: "folder-tree",
   enabled: true,
   switchedOn: true,
   requires: [],

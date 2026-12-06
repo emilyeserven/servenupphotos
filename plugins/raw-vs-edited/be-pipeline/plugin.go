@@ -20,6 +20,7 @@ func init() {
 		ID:          ID,
 		Name:        "Raw vs Edited",
 		Description: "Keeps each photo's unedited original to compare with the edit, and shows the ones you pick on the portfolio's Raw vs Edited page.",
+		Icon:        "square-split-horizontal",
 		// It was part of the pipeline and the portfolio before plugins, so
 		// it stays on until it's switched off.
 		OnByDefault: true,

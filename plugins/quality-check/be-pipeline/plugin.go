@@ -15,6 +15,7 @@ func init() {
 		ID:          ID,
 		Name:        "Quality Check",
 		Description: "Checks photos' crops, license plates, faces and places before they're posted, flagging the ones that fail for re-edit.",
+		Icon:        "shield-check",
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,

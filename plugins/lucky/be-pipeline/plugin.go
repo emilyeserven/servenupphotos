@@ -15,6 +15,7 @@ func init() {
 		ID:          ID,
 		Name:        "Lucky",
 		Description: "Adds the portfolio's Lucky page, which shows a few rows of photos picked at random.",
+		Icon:        "clover",
 		// It was part of the portfolio before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,

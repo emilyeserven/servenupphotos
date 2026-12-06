@@ -24,6 +24,9 @@ type pluginInfo struct {
 	Name string `json:"name"`
 	// Description is one sentence saying what the plugin adds.
 	Description string `json:"description"`
+	// Icon is the Lucide icon on the plugin's tile, by its kebab-case name,
+	// such as "book-open"; empty when the plugin names none.
+	Icon string `json:"icon"`
 	// Enabled is whether the plugin is on: its switch is on, and so is
 	// every plugin it requires.
 	Enabled bool `json:"enabled"`
@@ -67,7 +70,7 @@ func infoOf(store *settings.Store, p plugin.Plugin) pluginInfo {
 		requires = []string{}
 	}
 	return pluginInfo{
-		ID: p.ID, Name: p.Name, Description: p.Description,
+		ID: p.ID, Name: p.Name, Description: p.Description, Icon: p.Icon,
 		Enabled: pluginOn(store)(p), SwitchedOn: switchedOn(store)(p), Requires: requires,
 	}
 }

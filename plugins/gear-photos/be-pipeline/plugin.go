@@ -21,6 +21,7 @@ func init() {
 		ID:          ID,
 		Name:        "Gear Photos",
 		Description: "Gives your cameras and lenses their own pictures and a few words, shown in the Gear & settings info pane.",
+		Icon:        "camera",
 		// It was part of the pipeline before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,
