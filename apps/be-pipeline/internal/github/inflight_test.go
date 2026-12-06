@@ -131,8 +131,8 @@ func TestInFlightListsPendingChanges(t *testing.T) {
 	if got.PullRequest != nil || len(got.Files) != 1 || !got.Files[0].Pending || got.Files[0].FileURL != "" {
 		t.Errorf("InFlight() = %+v, want the pending photo without a pull request or a page on GitHub", got)
 	}
-	if len(got.Tags.Files) != 1 || !got.Tags.Files[0].Pending {
-		t.Errorf("Tags.Files = %+v, want the pending tag", got.Tags.Files)
+	if len(got.PluginKinds["tags"].Files) != 1 || !got.PluginKinds["tags"].Files[0].Pending {
+		t.Errorf("Tags.Files = %+v, want the pending tag", got.PluginKinds["tags"].Files)
 	}
 	if w := f.writes(); len(w) != 0 {
 		t.Errorf("wrote to GitHub: %v", w)

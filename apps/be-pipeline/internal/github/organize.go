@@ -42,12 +42,15 @@ type Kind struct {
 // tags and genres never collide.
 var (
 	Albums = Kind{Name: "album", Folder: "albums", AllFile: "ALLALBUMS.json"}
-	Tags   = Kind{Name: "tag", Folder: "tags", AllFile: "ALLTAGS.json", ListsPhotos: true}
+	// Tags are the Tags plugin's data kind (plugins/tags), named here for
+	// the tag routes and tag tools the host still answers until they move
+	// into the plugin.
+	Tags = Kind{Name: "tag", Folder: "tags", AllFile: "ALLTAGS.json", ListsPhotos: true}
 	// Genres are the photographic genres, such as street or landscape: the
 	// Genres plugin's data kind (plugins/genres), named here for the genre
 	// routes the host still answers until they move into the plugin.
 	Genres = Kind{Name: "genre", Folder: "genres", AllFile: "ALLGENRES.json", ListsPhotos: true}
-	kinds  = []Kind{Albums, Tags}
+	kinds  = []Kind{Albums}
 )
 
 // organizeKinds is the host's kinds, then each plugin kind whose files list
