@@ -171,7 +171,7 @@ func (c *Client) InFlight(ctx context.Context, gh settings.GitHub) (InFlightResu
 	result := InFlightResult{
 		Repo: w.t.repo.FullName, Folder: folder, Files: []InFlightFile{}, PullRequest: w.inFlightPullRequest(),
 	}
-	members := w.photoMembers()
+	members, keys := w.photoMembers(), w.photoKeyValues()
 	for _, p := range w.changed(folder, AllPhotosFile) {
 		if w.status(p) == statusRemoved {
 			continue
@@ -179,7 +179,7 @@ func (c *Client) InFlight(ctx context.Context, gh settings.GitHub) (InFlightResu
 		file := InFlightFile{Path: p, Status: w.status(p), FileURL: w.fileURL(p), Pending: w.isPending(p)}
 		file.Data, file.Error = w.json(p)
 		if file.Error == "" {
-			file.Data = withMembers(file.Data, members)
+			file.Data = withPhotoKeys(withMembers(file.Data, members), photoKeysOf(keys, file.Data))
 		}
 		file.PhotoName, file.ImageURL, file.ImageKey = photoRef(p, file.Data)
 		file.BaseFile = w.baseFile(p)

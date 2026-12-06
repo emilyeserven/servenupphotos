@@ -75,6 +75,20 @@ type DataKind struct {
 	// "has" genres in every answer, like a selector joining two slices, but
 	// the stored list is on each genre, the way a playlist lists its songs.
 	ListsPhotos bool
+	// PhotoKey makes each of the kind's files one photo's value of that key,
+	// such as "places", in place of the photo file holding it: the file is
+	// named by the photo's ID (<folder>/<photo id>.json) and is
+	// { "id": <photo id>, "<PhotoKey>": [...] }, a list. The host gives every
+	// photo file it answers with (to the pages and to Data.Photos) the key
+	// from the photo's file, or an empty list; when a page saves a photo with
+	// that key, it takes the key out of the photo file and saves the kind's
+	// file instead, removing it when the list is empty. Deleting a photo
+	// removes its file. "" for a kind that doesn't hold a photo's key.
+	//
+	// > Frontend analogy: a field split out of a record into a table of its
+	// own keyed by the record's ID, with a selector that joins it back, so
+	// components still read photo.places.
+	PhotoKey string
 	// HidesPhoto is the IDs of the photos one of the kind's files keeps off
 	// the portfolio, or none, such as the photos that lost in a compare
 	// group, whose images may be gone from R2. Commit leaves every photo a

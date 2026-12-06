@@ -30,6 +30,7 @@ const COMBINED_KINDS = [
   "bio",
   "compare",
   "photosets",
+  "placesphotos",
   "rawvsedited",
   "relatedphotos",
   "smartalbums",
@@ -126,6 +127,12 @@ export const KIND_INFO: Record<CombinedKind, KindInfo> = {
     heading: "Photo Sets",
     pending: "Photo Set",
     folder: "photo-sets",
+  },
+  placesphotos: {
+    file: "PLACESPHOTOS.json",
+    heading: "Photos' places",
+    pending: "photo's places",
+    folder: "places-photos",
   },
   rawvsedited: {
     file: "RAWVSEDITED.json",

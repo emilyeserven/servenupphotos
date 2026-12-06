@@ -52,7 +52,7 @@ func (c *Client) Update(ctx context.Context, gh settings.GitHub, file, newName s
 	if !isPhotoData(folder, file) {
 		return UpdatedFile{}, publishErr(http.StatusBadRequest, "Only photo JSON files in %s can be edited.", folder)
 	}
-	content, edits, perr := storedPhotoContent(data)
+	content, edits, keys, perr := storedPhotoContent(data)
 	if perr != nil {
 		return UpdatedFile{}, perr
 	}
@@ -72,6 +72,13 @@ func (c *Client) Update(ctx context.Context, gh settings.GitHub, file, newName s
 	groups, perr := updatedMembers(w, edits)
 	if perr != nil {
 		return UpdatedFile{}, perr
+	}
+	if id, ok := photoID(content); ok {
+		keyed, perr := w.photoKeyChanges(id, keys)
+		if perr != nil {
+			return UpdatedFile{}, perr
+		}
+		groups = append(groups, keyed...)
 	}
 	result := UpdatedFile{Path: dest, Before: json.RawMessage(current), Data: json.RawMessage(content), Changes: groups}
 	if w.pr != nil {
@@ -149,18 +156,23 @@ func photoContent(data json.RawMessage) ([]byte, *PublishError) {
 }
 
 // storedPhotoContent is data, a photo file as a page sends it, as it's
-// saved, without its groups of the kinds that list their photos, and the
-// edits that give it those groups (see withoutMembers).
-func storedPhotoContent(data json.RawMessage) ([]byte, map[string]memberEdit, *PublishError) {
+// saved, without its groups of the kinds that list their photos or its photo
+// keys, the edits that give it those groups (see withoutMembers), and the
+// photo keys' values it gave (see withoutPhotoKeys).
+func storedPhotoContent(data json.RawMessage) ([]byte, map[string]memberEdit, map[string]json.RawMessage, *PublishError) {
 	content, perr := photoContent(data)
 	if perr != nil {
-		return nil, nil, perr
+		return nil, nil, nil, perr
 	}
 	content, edits, err := withoutMembers(content)
 	if err != nil {
-		return nil, nil, publishErr(http.StatusBadRequest, "The photo data must be a JSON object with lists of IDs.")
+		return nil, nil, nil, publishErr(http.StatusBadRequest, "The photo data must be a JSON object with lists of IDs.")
 	}
-	return content, edits, nil
+	content, keys, err := withoutPhotoKeys(content)
+	if err != nil {
+		return nil, nil, nil, publishErr(http.StatusBadRequest, "The photo data must be a JSON object with lists of IDs.")
+	}
+	return content, edits, keys, nil
 }
 
 // withGroupFiles is changes with each of groups' content after the save.

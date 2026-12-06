@@ -43,7 +43,8 @@ type Photo struct {
 	Tags   []string `json:"tags,omitempty"`
 	Genres []string `json:"genres,omitempty"`
 	// Places are where the photo was taken, as places from PLACES.json;
-	// none when they're left out.
+	// none when they're left out. They're saved in the photo's file of the
+	// Places plugin's places-photos (see plugin.DataKind.PhotoKey).
 	Places []PhotoPlace `json:"places,omitempty"`
 	// NoGPS marks a photo that won't have a GPS position on purpose, as
 	// ticked on the Photo page; saved as the file's "noGps".
@@ -94,10 +95,6 @@ type photoJSON struct {
 	// photographic genres aren't here: each tag and genre file lists its
 	// photos (see Kind.ListsPhotos).
 	Albums []string `json:"albums"`
-	// Places are where the photo was taken, by place ID, each with how the
-	// photo relates to it. The place name is kept in PlaceName too, for the
-	// portfolio.
-	Places []PhotoPlace `json:"places"`
 	// NoGPS marks a photo that won't have a GPS position on purpose, such
 	// as a studio photo, set on the Photo page. Needs Attention leaves it
 	// out of its rows for photos without GPS and without a place.
@@ -176,7 +173,7 @@ func newPhotoJSON(file string, s exif.Sanitized) photoJSON {
 	}
 	return photoJSON{
 		Title: s.Title, Comment: s.Comment, AltText: s.AltText, Notes: s.Notes, File: file, Sanitized: s, Albums: []string{},
-		Places: []PhotoPlace{}, SpotlightZones: []string{}, SocialPosts: []SocialPost{},
+		SpotlightZones: []string{}, SocialPosts: []SocialPost{},
 	}
 }
 
@@ -269,7 +266,6 @@ func (c *Client) Publish(ctx context.Context, gh settings.GitHub, photo Photo) (
 	id := w.nextID(folder)
 	data.ID = &id
 	data.Albums = appendMissing(data.Albums, photo.Albums)
-	data.Places = append(data.Places, photo.Places...)
 	data.NoGPS = photo.NoGPS
 	data.Colors, data.PerceptualHash = photo.Colors, photo.PerceptualHash
 	content, err := json.MarshalIndent(data, "", "  ")
@@ -279,6 +275,14 @@ func (c *Client) Publish(ctx context.Context, gh settings.GitHub, photo Photo) (
 	groups, perr := newPhotoMembers(w, id, photo)
 	if perr != nil {
 		return PublishResult{}, perr
+	}
+	if len(photo.Places) > 0 {
+		rows, _ := json.Marshal(photo.Places)
+		places, perr := w.photoKeyChanges(id, map[string]json.RawMessage{photoPlacesKey: rows})
+		if perr != nil {
+			return PublishResult{}, perr
+		}
+		groups = append(groups, places...)
 	}
 	return c.saveNewFile(w, path, w.stampAdded(append(content, '\n'), c.now()), groups...)
 }
