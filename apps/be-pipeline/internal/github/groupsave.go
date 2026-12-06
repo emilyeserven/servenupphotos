@@ -139,4 +139,3 @@ func newGroupFile(w *workspace, kind Kind, groups map[string][]Group, t NewGroup
 func parentsFirst(groups []NewGroup) []NewGroup {
 	return plugin.ParentsFirst(groups, func(g NewGroup) string { return g.ID }, func(g NewGroup) string { return g.Parent })
 }
-
