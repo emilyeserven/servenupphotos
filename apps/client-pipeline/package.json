@@ -94,6 +94,7 @@
     "@servenup/gear-photos-client-pipeline": "workspace:*",
     "@servenup/genres-client-pipeline": "workspace:*",
     "@servenup/graph-client-pipeline": "workspace:*",
+    "@servenup/grid-client-pipeline": "workspace:*",
     "@servenup/hermes-client-pipeline": "workspace:*",
     "@servenup/instagram-client-pipeline": "workspace:*",
     "@servenup/lenses-client-pipeline": "workspace:*",

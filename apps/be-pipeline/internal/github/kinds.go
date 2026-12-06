@@ -41,7 +41,6 @@ var dataKinds = []combinedKind{
 	{name: "localizations", folder: Localizations.Folder, allFile: Localizations.AllFile},
 	{name: "captions", folder: Captions.Folder, allFile: Captions.AllFile},
 	{name: "plugins", folder: PluginSwitches.Folder, allFile: PluginSwitches.AllFile},
-	{name: "gridviews", folder: GridViews.Folder, allFile: GridViews.AllFile},
 }
 
 // combinedKinds is every kind of combined data, photos first: the host's own,

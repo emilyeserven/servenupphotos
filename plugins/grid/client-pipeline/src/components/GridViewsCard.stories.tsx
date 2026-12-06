@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { GridViewsCard } from "#components/settings/grid-views-card";
+import { GridViewsCard } from "#components/GridViewsCard";
 
 const meta = { component: GridViewsCard } satisfies Meta<typeof GridViewsCard>;
 

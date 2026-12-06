@@ -113,6 +113,11 @@ func init() {
 	plugin.Register(plugin.Plugin{ID: "genres", DataKinds: []plugin.DataKind{{
 		Key: "genres", Name: "genre", Folder: "genres", AllFile: "ALLGENRES.json", ListsPhotos: true,
 	}}})
+	// A stand-in for the Grid plugin's view switches, so Commit still combines
+	// GRIDVIEWS.json in the tests here.
+	plugin.Register(plugin.Plugin{ID: "grid", DataKinds: []plugin.DataKind{{
+		Key: "gridviews", Name: "Grid view switch", Folder: "grid-views", AllFile: "GRIDVIEWS.json",
+	}}})
 	// A stand-in for the Custom Lenses plugin, so Commit still combines
 	// LENSES.json in the tests here, and keeps each photo's customLens in
 	// lenses-photos (plugin.DataKind.PhotoValue): a photo whose customLens is a

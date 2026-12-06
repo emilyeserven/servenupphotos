@@ -20,7 +20,7 @@ Each tile ends with how much data the plugin has (`GET /api/plugins/usage`, `uti
 
 > **Frontend analogy:** it's like a bundle analyzer's "unused modules" view: each plugin reports which folders and fields are its own, and the page sums them, so a zero means nothing in the photo data would miss the plugin.
 
-**Grid views** (`/settings/grid-views`) has a checkbox for each of the portfolio Grid's views (Square, Natural and Table), saved as a change waiting for Commit; see [Portfolio Grid](../plugins/grid/docs/grid.md#switching-views-off).
+The Grid plugin's page, **Grid** (`/settings/grid`), has a checkbox for each of the portfolio Grid's views (Square, Natural and Table), saved as a change waiting for Commit; see [Portfolio Grid](../plugins/grid/docs/grid.md#switching-views-off). It was the host's **Grid views** page, and the old `/settings/grid-views` address opens it.
 
 Next, **Edit in Pipeline (Chrome extension)** downloads the [Chrome extension](chrome-extension.md) made for the pipeline's own address, with the steps to install it.
 

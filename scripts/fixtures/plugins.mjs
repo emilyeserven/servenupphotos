@@ -451,7 +451,7 @@ const USAGE = [
   ["gear-photos", true, 0],
   ["genres", true, 9],
   ["graph", true, 0],
-  ["grid", false],
+  ["grid", true, 0],
   ["hermes", false, 0, { settings: true }],
   ["instagram", true, 12],
   ["lenses", true, 2],
