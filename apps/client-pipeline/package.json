@@ -88,6 +88,7 @@
     "@servenup/bio-client-pipeline": "workspace:*",
     "@servenup/books-client-pipeline": "workspace:*",
     "@servenup/camera-overrides-client-pipeline": "workspace:*",
+    "@servenup/captions-client-pipeline": "workspace:*",
     "@servenup/changelog-client-pipeline": "workspace:*",
     "@servenup/compare-client-pipeline": "workspace:*",
     "@servenup/face-pixelation-client-pipeline": "workspace:*",

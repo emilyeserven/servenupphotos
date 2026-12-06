@@ -30,7 +30,7 @@ Below them every page is listed under its section, with the pages in its submenu
     - Tools: Bulk tagging, Tag library, Tag pruning, Tag descriptions
   - Trip Lines (from the Trips plugin, while it's on)
 - **Publish**
-  - Captions (the Caption Templates page)
+  - Captions (from the Caption Templates plugin, while it's on)
   - Photo Books (from the Photo Books plugin, while it's on)
   - Bio
     - Describe my style

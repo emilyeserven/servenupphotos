@@ -5,7 +5,6 @@ import {
   LayoutGridIcon,
   type LucideIcon,
   MessageSquareQuoteIcon,
-  MessageSquareTextIcon,
   PaletteIcon,
   PlaneIcon,
   PuzzleIcon,
@@ -97,7 +96,6 @@ export const navGroups: readonly NavGroup[] = [
   {
     title: "Publish",
     items: [
-      { title: "Captions", url: "/caption-templates", icon: MessageSquareTextIcon },
       {
         title: "Prompts",
         url: "/prompts",

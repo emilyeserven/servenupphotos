@@ -74,6 +74,18 @@ const CAMERA_OVERRIDES = {
   fieldRules: true,
 };
 
+/** The Caption Templates plugin, switched on, as GET /api/plugins lists it. */
+const CAPTIONS = {
+  id: "captions",
+  name: "Caption Templates",
+  description:
+    "Writes captions for social media posts and the Photo Book from templates with placeholders for a photo's fields.",
+  icon: "message-square-text",
+  enabled: true,
+  switchedOn: true,
+  requires: [],
+};
+
 /** The Changelog plugin, switched on, as GET /api/plugins lists it. */
 const CHANGELOG = {
   id: "changelog",
@@ -444,6 +456,7 @@ const USAGE = [
   ["bio", true, 1],
   ["books", true, 0],
   ["camera-overrides", true, 4],
+  ["captions", false],
   ["changelog", false],
   ["color", false],
   ["compare", true, 0],
@@ -501,6 +514,7 @@ export function pluginsFixtures() {
         BIO,
         BOOKS,
         CAMERA_OVERRIDES,
+        CAPTIONS,
         CHANGELOG,
         COLOR,
         COMPARE,
@@ -540,6 +554,7 @@ export function pluginsFixtures() {
     "PUT /api/plugins/bio": ({ body }) => switched(BIO, body),
     "PUT /api/plugins/books": ({ body }) => switched(BOOKS, body),
     "PUT /api/plugins/camera-overrides": ({ body }) => switched(CAMERA_OVERRIDES, body),
+    "PUT /api/plugins/captions": ({ body }) => switched(CAPTIONS, body),
     "PUT /api/plugins/changelog": ({ body }) => switched(CHANGELOG, body),
     "PUT /api/plugins/color": ({ body }) => switched(COLOR, body),
     "PUT /api/plugins/compare": ({ body }) => switched(COMPARE, body),

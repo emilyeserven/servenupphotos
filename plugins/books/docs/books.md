@@ -13,7 +13,7 @@ On a book's page, **All photo books** goes back to the list. Under it, six tabs,
 
 # Info
 
-**Name** renames the book, **Photos from** picks the album its photos come from, **Captions from** picks the [caption template](../../../docs/caption-templates.md) its captions are filled in with, and **Remove book** removes it after asking.
+**Name** renames the book, **Photos from** picks the album its photos come from, **Captions from** picks the [caption template](../../captions/docs/README.md) its captions are filled in with, and **Remove book** removes it after asking.
 
 **Page size** takes the page's width and height in inches, centimeters, millimeters, points or pixels, starting at BookWright's large landscape page, 12.5 × 10.625 in. Only the shape is used: every page on every tab is drawn with width over height as its `aspect-ratio`, shown beside the fields as a small black page. A side that isn't a number more than 0 isn't saved.
 
