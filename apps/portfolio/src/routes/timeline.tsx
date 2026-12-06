@@ -9,8 +9,6 @@ import { PhotoThumbnailButton } from "#components/photo-thumbnail";
 import { SiteHomeLink } from "#components/site-home-link";
 import { TechnicalInfo } from "#components/technical-info";
 import { TimelineDisplayOptions } from "#components/timeline-display-options";
-import { MonthMaps, TripLinesButton, useMonthTripLines } from "#components/timeline-month-map";
-import { RouteSketches, TimelineRouteSketch } from "#components/timeline-route-sketch";
 import { TimelineScrubber } from "#components/timeline-scrubber";
 import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "#utils/shown-photo";
 import {
@@ -22,6 +20,12 @@ import {
   type TimelineDisplaySearch,
 } from "#utils/timeline-display";
 import { withOldTimelineLinks } from "#utils/timeline-old-links";
+import {
+  monthExtensions,
+  pluginDayName,
+  timelineExtensions,
+  withTimelineProviders,
+} from "#utils/timeline-plugins";
 import { useRememberViewOptions } from "#utils/view-options";
 import { CameraFilterBar } from "@servenup/shared/components/camera-filters";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
@@ -40,7 +44,6 @@ import { isoDate } from "@servenup/shared/utils/dates";
 import { hasFilters, parseFilters, type PhotoFilters } from "@servenup/shared/utils/photo-filters";
 import type { Photo, PhotoImage } from "@servenup/shared/utils/photos";
 import { parseTextSearch, searchPhotos } from "@servenup/shared/utils/text-search";
-import { labelOn } from "@servenup/shared/utils/timeline-labels";
 import { cn } from "@servenup/shared/utils/utils";
 
 /** A photo with resized versions in R2, which is all the lightbox can show. */
@@ -132,15 +135,15 @@ function TimelineView() {
           }
         />
       </header>
-      <RouteSketches>
+      {withTimelineProviders(
         <PhotoMonths
           photos={inRange}
           filtered={isFiltered(search)}
           display={display}
           onOpen={show}
           listRef={setList}
-        />
-      </RouteSketches>
+        />,
+      )}
       <TimelineScrubber list={list} above={header} byDay={display.ticks === "days"} />
       <PhotoLightbox photo={shown} photos={inRange} onShow={show} onClose={close} />
     </div>
@@ -180,8 +183,18 @@ function PhotoMonths({
 }
 
 /**
- * A month's heading and its photos, which the heading's button hides and shows again, with its trip
- * line maps under it when its **Trip lines** button has them open.
+ * Whether a month's plugin panels, such as Trips' trip line maps, are open. They start as the
+ * display option says, and changing the option opens or closes every month's again.
+ */
+function usePanelsOpen(option: boolean): [boolean, () => void] {
+  const [state, setState] = useState({ option, open: option });
+  const open = state.option === option ? state.open : option;
+  return [open, () => setState({ option, open: !open })];
+}
+
+/**
+ * A month's heading and its photos, which the heading's button hides and shows again, with each
+ * plugin's button beside it, such as Trips' **Trip lines**, and its panel under it while open.
  */
 function MonthSection({
   month,
@@ -190,7 +203,9 @@ function MonthSection({
 }: RowOptions & { month: string; monthPhotos: Photo[] }) {
   const [open, setOpen] = useState(true);
   const listId = useId();
-  const lines = useMonthTripLines(monthPhotos, options.display.maps);
+  const [panelsOpen, togglePanels] = usePanelsOpen(options.display.maps);
+  const panelsId = useId();
+  const panel = { monthPhotos, open: panelsOpen, onToggle: togglePanels };
   return (
     <li
       data-month={month}
@@ -212,11 +227,17 @@ function MonthSection({
       {/* At the right end of the heading's line, but not in the heading, so it scrolls away with
           the month instead of sticking with it. */}
       <div className="absolute top-1.5 right-0 z-[11]">
-        {open && <TripLinesButton lines={lines} />}
+        {open &&
+          monthExtensions.map(({ id, Button }) => (
+            <Button key={id} {...panel} id={`${panelsId}-${id}`} />
+          ))}
       </div>
       {open && (
         <div id={listId} className="flex flex-col gap-4">
-          <MonthMaps lines={lines} />
+          {panelsOpen &&
+            monthExtensions.map(({ id, Panel }) => (
+              <Panel key={id} {...panel} id={`${panelsId}-${id}`} />
+            ))}
           <ol className="flex flex-col gap-4">
             {groupByDate(monthPhotos, "EEEE, MMMM d").map(([day, dayPhotos]) => (
               <DaySection key={day} day={day} dayPhotos={dayPhotos} {...options} />
@@ -284,7 +305,10 @@ function DaySection({
       <h3 className="sticky top-10 z-[5] -mx-1 flex items-center gap-2 bg-background px-1 py-1 text-xs font-medium text-muted-foreground">
         <span className="shrink-0">{day}</span>
         <DayLabel label={label} />
-        <TimelineRouteSketch day={dayFormat(dayPhotos, "yyyy-MM-dd")} />
+        {timelineExtensions.map(
+          ({ id, DayEnd }) =>
+            DayEnd && <DayEnd key={id} day={dayFormat(dayPhotos, "yyyy-MM-dd")} />,
+        )}
       </h3>
       <ul className="flex flex-col gap-3">
         {dayPhotos.map((photo) => (
@@ -306,13 +330,13 @@ function dayFormat(dayPhotos: Photo[], pattern: string): string {
   return first ? format(first.takenAt, pattern) : "";
 }
 
-/** The timeline label of the days the photos were taken, or "" without one. */
+/** The plugins' name for the days the photos were taken, such as a Trip's, or "" without one. */
 function dayLabel(dayPhotos: Photo[]): string {
   const [first] = dayPhotos;
-  return first ? labelOn(isoDate(first.takenAt)) : "";
+  return first ? pluginDayName(isoDate(first.takenAt)) : "";
 }
 
-/** The day's timeline label beside its date; nothing without one. */
+/** The day's name beside its date; nothing without one. */
 function DayLabel({ label }: { label: string }) {
   if (!label) return null;
   return (
