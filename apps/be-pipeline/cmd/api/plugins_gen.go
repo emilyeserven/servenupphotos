@@ -30,5 +30,6 @@ import (
 	_ "github.com/emilyeserven/servenupphotos/plugins/smart-albums/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/stats/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/tags/be-pipeline"
+	_ "github.com/emilyeserven/servenupphotos/plugins/timeline/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/trips/be-pipeline"
 )

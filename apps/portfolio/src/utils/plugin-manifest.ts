@@ -26,9 +26,23 @@ export interface PluginView {
   hasContent: boolean;
   /**
    * True for a main view, such as the Maps plugin's Map: a big icon tile in the site menu and on
-   * the homepage, before the portfolio's own, rather than a lesser view listed under them.
+   * the homepage, rather than a lesser view listed under them.
    */
   main?: boolean;
+  /**
+   * Where a main view's tile sits among the big tiles, lowest first, beside the portfolio's own
+   * (`MAIN_VIEW_ORDER` in `utils/portfolio-views.ts`), such as the Timeline plugin's between the
+   * Map and Color. Left out, it comes first.
+   */
+  order?: number;
+  /**
+   * True for a view with the portfolio's filters, such as the Timeline plugin's: the site menu's
+   * link to it carries the filters from the page it's on and the view's settings as it was last
+   * left, as it does for the portfolio's own views, rather than opening it with no filters.
+   */
+  carriesFilters?: boolean;
+  /** True for a view with a text search box, such as the Timeline: the site menu's link carries the search to it. */
+  searchBox?: boolean;
 }
 
 /**
@@ -56,7 +70,10 @@ export interface PortfolioPluginManifest {
   metaGroups?: MetaGroup[];
   /** Its section on the Albums page after the albums, such as Trips' Trip pages, with its photos. */
   albums?: AlbumsExtension;
-  /** What it adds to the Timeline, such as Trips' names beside a Trip's days and its route sketches. */
+  /**
+   * What it adds to the Timeline plugin's page, such as Trips' names beside a Trip's days and its
+   * route sketches; nothing is drawn while the Timeline plugin is off.
+   */
   timeline?: TimelineExtension;
   /** The groups of photos it keeps together on the map, with their marker and key row. */
   map?: MapExtension;

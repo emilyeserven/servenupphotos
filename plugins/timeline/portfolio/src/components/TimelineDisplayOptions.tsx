@@ -1,16 +1,16 @@
 import {
-  OptionCheckbox,
-  OptionChoices,
-  OptionGroup,
-  ViewOptionsButton,
-} from "#components/view-options-button";
-import {
   DEFAULT_TIMELINE_DISPLAY,
   THUMB_SIZES,
   TICK_CHOICES,
   type TimelineDisplay,
 } from "#utils/timeline-display";
-import { monthExtensions } from "#utils/timeline-plugins";
+import {
+  OptionCheckbox,
+  OptionChoices,
+  OptionGroup,
+  ViewOptionsButton,
+} from "@servenup/portfolio/src/components/view-options-button";
+import { monthExtensions } from "@servenup/portfolio/src/utils/timeline-plugins";
 
 /** The **Each month** checkbox's label, from the first plugin with month panels; none without one. */
 const monthOption = monthExtensions[0]?.option;

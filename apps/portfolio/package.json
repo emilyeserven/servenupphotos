@@ -63,6 +63,7 @@
     "@servenup/smart-albums-portfolio": "workspace:*",
     "@servenup/stats-portfolio": "workspace:*",
     "@servenup/tags-portfolio": "workspace:*",
+    "@servenup/timeline-portfolio": "workspace:*",
     "@servenup/trips-portfolio": "workspace:*",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",

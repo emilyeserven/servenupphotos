@@ -30,5 +30,6 @@ use (
 	./plugins/smart-albums/be-pipeline
 	./plugins/stats/be-pipeline
 	./plugins/tags/be-pipeline
+	./plugins/timeline/be-pipeline
 	./plugins/trips/be-pipeline
 )

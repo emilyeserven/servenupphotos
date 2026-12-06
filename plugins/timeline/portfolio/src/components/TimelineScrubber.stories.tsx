@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { TimelineScrubber } from "#components/timeline-scrubber";
+import { TimelineScrubber } from "#components/TimelineScrubber";
 
 /** A list of month sections under a header, with the scrubber beside it. */
 function ScrubberDemo({ byDay }: { byDay: boolean }) {

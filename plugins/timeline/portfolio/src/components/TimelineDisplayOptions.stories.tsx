@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { TimelineDisplayOptions } from "#components/timeline-display-options";
+import { TimelineDisplayOptions } from "#components/TimelineDisplayOptions";
 import { DEFAULT_TIMELINE_DISPLAY } from "#utils/timeline-display";
 
 const meta = {

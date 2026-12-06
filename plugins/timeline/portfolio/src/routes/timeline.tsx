@@ -2,15 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { format } from "date-fns";
 import { CalendarClock, ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
-import { PhotoComment } from "#components/photo-comment";
-import { PhotoLightbox } from "#components/photo-lightbox";
-import { PhotoLocation } from "#components/photo-location";
-import { PhotoThumbnailButton } from "#components/photo-thumbnail";
-import { SiteHomeLink } from "#components/site-home-link";
-import { TechnicalInfo } from "#components/technical-info";
-import { TimelineDisplayOptions } from "#components/timeline-display-options";
-import { TimelineScrubber } from "#components/timeline-scrubber";
-import { parseShownPhoto, type ShownPhotoSearch, useShownPhoto } from "#utils/shown-photo";
+import { TimelineDisplayOptions } from "#components/TimelineDisplayOptions";
+import { TimelineScrubber } from "#components/TimelineScrubber";
 import {
   parseTimelineDisplay,
   resolveTimelineDisplay,
@@ -20,13 +13,24 @@ import {
   type TimelineDisplaySearch,
 } from "#utils/timeline-display";
 import { withOldTimelineLinks } from "#utils/timeline-old-links";
+import { PhotoComment } from "@servenup/portfolio/src/components/photo-comment";
+import { PhotoLightbox } from "@servenup/portfolio/src/components/photo-lightbox";
+import { PhotoLocation } from "@servenup/portfolio/src/components/photo-location";
+import { PhotoThumbnailButton } from "@servenup/portfolio/src/components/photo-thumbnail";
+import { SiteHomeLink } from "@servenup/portfolio/src/components/site-home-link";
+import { TechnicalInfo } from "@servenup/portfolio/src/components/technical-info";
+import {
+  parseShownPhoto,
+  type ShownPhotoSearch,
+  useShownPhoto,
+} from "@servenup/portfolio/src/utils/shown-photo";
 import {
   monthExtensions,
   pluginDayName,
   timelineExtensions,
   withTimelineProviders,
-} from "#utils/timeline-plugins";
-import { useRememberViewOptions } from "#utils/view-options";
+} from "@servenup/portfolio/src/utils/timeline-plugins";
+import { useRememberViewOptions } from "@servenup/portfolio/src/utils/view-options";
 import { CameraFilterBar } from "@servenup/shared/components/camera-filters";
 import { EmptyNote } from "@servenup/shared/components/empty-note";
 import { photos as allPhotos } from "@servenup/shared/utils/all-photos";
