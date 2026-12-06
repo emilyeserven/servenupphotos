@@ -113,8 +113,8 @@ func TestCommitCombined(t *testing.T) {
 	if tree := f.committedTree(); !maps.Equal(tree, want) {
 		t.Errorf("committed %q, want %q", tree, want)
 	}
-	if !got.Changed || got.CommitSHA != "commit-1" || len(got.Files) != 22 || got.NewPullRequest {
-		t.Errorf("CommitCombined() = %+v, want commit-1 with twenty-two files", got)
+	if !got.Changed || got.CommitSHA != "commit-1" || len(got.Files) != 23 || got.NewPullRequest {
+		t.Errorf("CommitCombined() = %+v, want commit-1 with twenty-three files", got)
 	}
 	if got.Counts["photos"] != 2 || got.Counts["albums"] != 1 || got.Counts["tags"] != 0 {
 		t.Errorf("counts = %v, want 2 photos, 1 album, 0 tags", got.Counts)
