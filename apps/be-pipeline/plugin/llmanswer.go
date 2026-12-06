@@ -2,7 +2,6 @@ package plugin
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 	"strings"
 )
@@ -25,13 +24,20 @@ const UnreadableAnswer = "The answer has no JSON object that can be read. Paste 
 func ParseLLMAnswer(text string, answer any) error {
 	start, end := strings.Index(text, "{"), strings.LastIndex(text, "}")
 	if start < 0 || end < start {
-		return errors.New(UnreadableAnswer) //nolint:staticcheck,revive // A sentence for the page.
+		return AnswerError(UnreadableAnswer)
 	}
 	if err := unmarshalPasted(text[start:end+1], answer); err != nil {
-		return fmt.Errorf("The answer isn't the JSON the prompt asks for (%v). Ask the LLM to answer with only that JSON.", err) //nolint:staticcheck,revive // A sentence for the page.
+		return AnswerError(fmt.Sprintf("The answer isn't the JSON the prompt asks for (%v). Ask the LLM to answer with only that JSON.", err))
 	}
 	return nil
 }
+
+// AnswerError is why a pasted LLM answer can't be read, as sentences for the
+// page, such as UnreadableAnswer.
+type AnswerError string
+
+// Error is the sentences the page shows.
+func (e AnswerError) Error() string { return string(e) }
 
 // quotesAround is the quotes, straight or curly, an answer sometimes leaves
 // around a name.
