@@ -83,5 +83,11 @@
     "@types/react-dom": "catalog:",
     "storybook": "catalog:",
     "typescript": "catalog:"
+  },
+  "movedPages": {
+    "/photo-book?book=$id": "/books/$id",
+    "/photo-book": "/books",
+    "/photo-books": "/books",
+    "/photo-books/$": "/books/$"
   }
 }

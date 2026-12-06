@@ -70,5 +70,8 @@
     "@types/react": "catalog:",
     "storybook": "catalog:",
     "typescript": "catalog:"
+  },
+  "movedPages": {
+    "/gear-pictures": "/gear-photos"
   }
 }

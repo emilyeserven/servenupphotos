@@ -55,7 +55,7 @@ function NothingQueued() {
   return (
     <EmptyNote className="rounded-md border border-dashed p-6 text-center">
       Nothing is queued. Queue photos from{" "}
-      <Link to="/instagram-planned" className="text-foreground underline underline-offset-4">
+      <Link to="/instagram/planned" className="text-foreground underline underline-offset-4">
         Planned Posts
       </Link>
       , and the backend posts each one at its time.

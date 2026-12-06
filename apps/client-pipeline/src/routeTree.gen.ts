@@ -10,34 +10,21 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AlbumSuggestionsRouteImport } from './routes/album-suggestions'
 import { Route as AllPhotosRouteImport } from './routes/all-photos'
 import { Route as AltTextRouteImport } from './routes/alt-text'
 import { Route as BucketRouteImport } from './routes/bucket'
-import { Route as BulkPlacesRouteImport } from './routes/bulk-places'
 import { Route as BulkUploadRouteImport } from './routes/bulk-upload'
 import { Route as CaptionTemplatesRouteImport } from './routes/caption-templates'
-import { Route as CustomLensesRouteImport } from './routes/custom-lenses'
 import { Route as DescribeStyleRouteImport } from './routes/describe-style'
 import { Route as ExifRouteImport } from './routes/exif'
 import { Route as GalleryRouteImport } from './routes/gallery'
-import { Route as GearPicturesRouteImport } from './routes/gear-pictures'
-import { Route as GenreSuggestionsRouteImport } from './routes/genre-suggestions'
 import { Route as InFlightRouteImport } from './routes/in-flight'
-import { Route as InstagramPlannedRouteImport } from './routes/instagram-planned'
-import { Route as LocationNamesRouteImport } from './routes/location-names'
-import { Route as PhotoBookRouteImport } from './routes/photo-book'
 import { Route as QuickEditRouteImport } from './routes/quick-edit'
 import { Route as ReEditRouteImport } from './routes/re-edit'
-import { Route as ReorganizeGenresRouteImport } from './routes/reorganize-genres'
 import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as SharedLikesRouteImport } from './routes/shared-likes'
 import { Route as SiteSpotlightRouteImport } from './routes/site-spotlight'
 import { Route as SizesRouteImport } from './routes/sizes'
-import { Route as SmallTagsRouteImport } from './routes/small-tags'
-import { Route as TimelineLabelsRouteImport } from './routes/timeline-labels'
 import { Route as UpdateDataRouteImport } from './routes/update-data'
-import { Route as ViewerLikesRouteImport } from './routes/viewer-likes'
 import { Route as AlbumsIndexRouteImport } from './../../../plugins/albums/client-pipeline/src/routes/albums/index'
 import { Route as AlbumsIdRouteImport } from './../../../plugins/albums/client-pipeline/src/routes/albums/$id'
 import { Route as BioIndexRouteImport } from './../../../plugins/bio/client-pipeline/src/routes/bio/index'
@@ -55,8 +42,6 @@ import { Route as LightroomAlbumsIndexRouteImport } from './../../../plugins/lig
 import { Route as LikesIndexRouteImport } from './../../../plugins/likes/client-pipeline/src/routes/likes/index'
 import { Route as LocalizationsIndexRouteImport } from './../../../plugins/localizations/client-pipeline/src/routes/localizations/index'
 import { Route as MetadataGroupsIndexRouteImport } from './../../../plugins/metadata-groups/client-pipeline/src/routes/metadata-groups/index'
-import { Route as PhotoBooksDotindexRouteImport } from './routes/photo-books.index'
-import { Route as PhotoBooksDotsplatRouteImport } from './routes/photo-books.$'
 import { Route as PhotoSetsIndexRouteImport } from './../../../plugins/photo-sets/client-pipeline/src/routes/photo-sets/index'
 import { Route as PlacesIndexRouteImport } from './../../../plugins/places/client-pipeline/src/routes/places/index'
 import { Route as PrintingIndexRouteImport } from './../../../plugins/printing/client-pipeline/src/routes/printing/index'
@@ -66,13 +51,8 @@ import { Route as RelatedPhotosIndexRouteImport } from './../../../plugins/relat
 import { Route as SettingsDotindexRouteImport } from './routes/settings.index'
 import { Route as SettingsDotsectionRouteImport } from './routes/settings.$section'
 import { Route as Settings_DotstatusRouteImport } from './routes/settings_.status'
-import { Route as TagDataDotindexRouteImport } from './routes/tag-data.index'
-import { Route as TagDataDotsectionRouteImport } from './routes/tag-data.$section'
-import { Route as TagToolsDotsectionRouteImport } from './routes/tag-tools.$section'
 import { Route as TagsIndexRouteImport } from './../../../plugins/tags/client-pipeline/src/routes/tags/index'
 import { Route as TagsIdRouteImport } from './../../../plugins/tags/client-pipeline/src/routes/tags/$id'
-import { Route as TripLinesDotindexRouteImport } from './routes/trip-lines.index'
-import { Route as TripLinesDotsplatRouteImport } from './routes/trip-lines.$'
 import { Route as TripsIndexRouteImport } from './../../../plugins/trips/client-pipeline/src/routes/trips/index'
 import { Route as UpdateDataDotindexRouteImport } from './routes/update-data.index'
 import { Route as UpdateDataDotsectionRouteImport } from './routes/update-data.$section'
@@ -104,11 +84,6 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AlbumSuggestionsRoute = AlbumSuggestionsRouteImport.update({
-  id: '/album-suggestions',
-  path: '/album-suggestions',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AllPhotosRoute = AllPhotosRouteImport.update({
   id: '/all-photos',
   path: '/all-photos',
@@ -124,11 +99,6 @@ const BucketRoute = BucketRouteImport.update({
   path: '/bucket',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BulkPlacesRoute = BulkPlacesRouteImport.update({
-  id: '/bulk-places',
-  path: '/bulk-places',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const BulkUploadRoute = BulkUploadRouteImport.update({
   id: '/bulk-upload',
   path: '/bulk-upload',
@@ -137,11 +107,6 @@ const BulkUploadRoute = BulkUploadRouteImport.update({
 const CaptionTemplatesRoute = CaptionTemplatesRouteImport.update({
   id: '/caption-templates',
   path: '/caption-templates',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CustomLensesRoute = CustomLensesRouteImport.update({
-  id: '/custom-lenses',
-  path: '/custom-lenses',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DescribeStyleRoute = DescribeStyleRouteImport.update({
@@ -159,34 +124,9 @@ const GalleryRoute = GalleryRouteImport.update({
   path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GearPicturesRoute = GearPicturesRouteImport.update({
-  id: '/gear-pictures',
-  path: '/gear-pictures',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GenreSuggestionsRoute = GenreSuggestionsRouteImport.update({
-  id: '/genre-suggestions',
-  path: '/genre-suggestions',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const InFlightRoute = InFlightRouteImport.update({
   id: '/in-flight',
   path: '/in-flight',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InstagramPlannedRoute = InstagramPlannedRouteImport.update({
-  id: '/instagram-planned',
-  path: '/instagram-planned',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LocationNamesRoute = LocationNamesRouteImport.update({
-  id: '/location-names',
-  path: '/location-names',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PhotoBookRoute = PhotoBookRouteImport.update({
-  id: '/photo-book',
-  path: '/photo-book',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QuickEditRoute = QuickEditRouteImport.update({
@@ -199,19 +139,9 @@ const ReEditRoute = ReEditRouteImport.update({
   path: '/re-edit',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ReorganizeGenresRoute = ReorganizeGenresRouteImport.update({
-  id: '/reorganize-genres',
-  path: '/reorganize-genres',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SharedLikesRoute = SharedLikesRouteImport.update({
-  id: '/shared-likes',
-  path: '/shared-likes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SiteSpotlightRoute = SiteSpotlightRouteImport.update({
@@ -224,24 +154,9 @@ const SizesRoute = SizesRouteImport.update({
   path: '/sizes',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SmallTagsRoute = SmallTagsRouteImport.update({
-  id: '/small-tags',
-  path: '/small-tags',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TimelineLabelsRoute = TimelineLabelsRouteImport.update({
-  id: '/timeline-labels',
-  path: '/timeline-labels',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const UpdateDataRoute = UpdateDataRouteImport.update({
   id: '/update-data',
   path: '/update-data',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ViewerLikesRoute = ViewerLikesRouteImport.update({
-  id: '/viewer-likes',
-  path: '/viewer-likes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AlbumsIndexRoute = AlbumsIndexRouteImport.update({
@@ -329,16 +244,6 @@ const MetadataGroupsIndexRoute = MetadataGroupsIndexRouteImport.update({
   path: '/metadata-groups/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PhotoBooksDotindexRoute = PhotoBooksDotindexRouteImport.update({
-  id: '/photo-books/',
-  path: '/photo-books/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PhotoBooksDotsplatRoute = PhotoBooksDotsplatRouteImport.update({
-  id: '/photo-books/$',
-  path: '/photo-books/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PhotoSetsIndexRoute = PhotoSetsIndexRouteImport.update({
   id: '/photo-sets/',
   path: '/photo-sets/',
@@ -384,21 +289,6 @@ const Settings_DotstatusRoute = Settings_DotstatusRouteImport.update({
   path: '/settings/status',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TagDataDotindexRoute = TagDataDotindexRouteImport.update({
-  id: '/tag-data/',
-  path: '/tag-data/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TagDataDotsectionRoute = TagDataDotsectionRouteImport.update({
-  id: '/tag-data/$section',
-  path: '/tag-data/$section',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TagToolsDotsectionRoute = TagToolsDotsectionRouteImport.update({
-  id: '/tag-tools/$section',
-  path: '/tag-tools/$section',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const TagsIndexRoute = TagsIndexRouteImport.update({
   id: '/tags/',
   path: '/tags/',
@@ -407,16 +297,6 @@ const TagsIndexRoute = TagsIndexRouteImport.update({
 const TagsIdRoute = TagsIdRouteImport.update({
   id: '/tags/$id',
   path: '/tags/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TripLinesDotindexRoute = TripLinesDotindexRouteImport.update({
-  id: '/trip-lines/',
-  path: '/trip-lines/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TripLinesDotsplatRoute = TripLinesDotsplatRouteImport.update({
-  id: '/trip-lines/$',
-  path: '/trip-lines/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TripsIndexRoute = TripsIndexRouteImport.update({
@@ -550,44 +430,27 @@ const TripsTripIdRoute = TripsTripIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/album-suggestions': typeof AlbumSuggestionsRoute
   '/all-photos': typeof AllPhotosRoute
   '/alt-text': typeof AltTextRoute
   '/bucket': typeof BucketRoute
-  '/bulk-places': typeof BulkPlacesRoute
   '/bulk-upload': typeof BulkUploadRoute
   '/caption-templates': typeof CaptionTemplatesRoute
-  '/custom-lenses': typeof CustomLensesRoute
   '/describe-style': typeof DescribeStyleRoute
   '/exif': typeof ExifRoute
   '/gallery': typeof GalleryRoute
-  '/gear-pictures': typeof GearPicturesRoute
-  '/genre-suggestions': typeof GenreSuggestionsRoute
   '/in-flight': typeof InFlightRoute
-  '/instagram-planned': typeof InstagramPlannedRoute
-  '/location-names': typeof LocationNamesRoute
-  '/photo-book': typeof PhotoBookRoute
   '/quick-edit': typeof QuickEditRoute
   '/re-edit': typeof ReEditRoute
-  '/reorganize-genres': typeof ReorganizeGenresRoute
   '/settings': typeof SettingsRouteWithChildren
-  '/shared-likes': typeof SharedLikesRoute
   '/site-spotlight': typeof SiteSpotlightRoute
   '/sizes': typeof SizesRoute
-  '/small-tags': typeof SmallTagsRoute
-  '/timeline-labels': typeof TimelineLabelsRoute
   '/update-data': typeof UpdateDataRouteWithChildren
-  '/viewer-likes': typeof ViewerLikesRoute
   '/albums/$id': typeof AlbumsIdRouteWithChildren
   '/genres/$id': typeof GenresIdRoute
-  '/photo-books/$': typeof PhotoBooksDotsplatRoute
   '/prompts/describe-style': typeof PromptsDotdescribeStyleRoute
   '/settings/$section': typeof SettingsDotsectionRoute
   '/settings/status': typeof Settings_DotstatusRoute
-  '/tag-data/$section': typeof TagDataDotsectionRoute
-  '/tag-tools/$section': typeof TagToolsDotsectionRoute
   '/tags/$id': typeof TagsIdRoute
-  '/trip-lines/$': typeof TripLinesDotsplatRoute
   '/update-data/$section': typeof UpdateDataDotsectionRoute
   '/albums/': typeof AlbumsIndexRoute
   '/bio/': typeof BioIndexRoute
@@ -604,16 +467,13 @@ export interface FileRoutesByFullPath {
   '/likes/': typeof LikesIndexRoute
   '/localizations/': typeof LocalizationsIndexRoute
   '/metadata-groups/': typeof MetadataGroupsIndexRoute
-  '/photo-books/': typeof PhotoBooksDotindexRoute
   '/photo-sets/': typeof PhotoSetsIndexRoute
   '/places/': typeof PlacesIndexRoute
   '/printing/': typeof PrintingIndexRoute
   '/prompts/': typeof PromptsDotindexRoute
   '/related-photos/': typeof RelatedPhotosIndexRoute
   '/settings/': typeof SettingsDotindexRoute
-  '/tag-data/': typeof TagDataDotindexRoute
   '/tags/': typeof TagsIndexRoute
-  '/trip-lines/': typeof TripLinesDotindexRoute
   '/trips/': typeof TripsIndexRoute
   '/update-data/': typeof UpdateDataDotindexRoute
   '/albums/$id/info': typeof AlbumsIdInfoRoute
@@ -641,41 +501,24 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/album-suggestions': typeof AlbumSuggestionsRoute
   '/all-photos': typeof AllPhotosRoute
   '/alt-text': typeof AltTextRoute
   '/bucket': typeof BucketRoute
-  '/bulk-places': typeof BulkPlacesRoute
   '/bulk-upload': typeof BulkUploadRoute
   '/caption-templates': typeof CaptionTemplatesRoute
-  '/custom-lenses': typeof CustomLensesRoute
   '/describe-style': typeof DescribeStyleRoute
   '/exif': typeof ExifRoute
   '/gallery': typeof GalleryRoute
-  '/gear-pictures': typeof GearPicturesRoute
-  '/genre-suggestions': typeof GenreSuggestionsRoute
   '/in-flight': typeof InFlightRoute
-  '/instagram-planned': typeof InstagramPlannedRoute
-  '/location-names': typeof LocationNamesRoute
-  '/photo-book': typeof PhotoBookRoute
   '/quick-edit': typeof QuickEditRoute
   '/re-edit': typeof ReEditRoute
-  '/reorganize-genres': typeof ReorganizeGenresRoute
-  '/shared-likes': typeof SharedLikesRoute
   '/site-spotlight': typeof SiteSpotlightRoute
   '/sizes': typeof SizesRoute
-  '/small-tags': typeof SmallTagsRoute
-  '/timeline-labels': typeof TimelineLabelsRoute
-  '/viewer-likes': typeof ViewerLikesRoute
   '/genres/$id': typeof GenresIdRoute
-  '/photo-books/$': typeof PhotoBooksDotsplatRoute
   '/prompts/describe-style': typeof PromptsDotdescribeStyleRoute
   '/settings/$section': typeof SettingsDotsectionRoute
   '/settings/status': typeof Settings_DotstatusRoute
-  '/tag-data/$section': typeof TagDataDotsectionRoute
-  '/tag-tools/$section': typeof TagToolsDotsectionRoute
   '/tags/$id': typeof TagsIdRoute
-  '/trip-lines/$': typeof TripLinesDotsplatRoute
   '/update-data/$section': typeof UpdateDataDotsectionRoute
   '/albums': typeof AlbumsIndexRoute
   '/bio': typeof BioIndexRoute
@@ -692,16 +535,13 @@ export interface FileRoutesByTo {
   '/likes': typeof LikesIndexRoute
   '/localizations': typeof LocalizationsIndexRoute
   '/metadata-groups': typeof MetadataGroupsIndexRoute
-  '/photo-books': typeof PhotoBooksDotindexRoute
   '/photo-sets': typeof PhotoSetsIndexRoute
   '/places': typeof PlacesIndexRoute
   '/printing': typeof PrintingIndexRoute
   '/prompts': typeof PromptsDotindexRoute
   '/related-photos': typeof RelatedPhotosIndexRoute
   '/settings': typeof SettingsDotindexRoute
-  '/tag-data': typeof TagDataDotindexRoute
   '/tags': typeof TagsIndexRoute
-  '/trip-lines': typeof TripLinesDotindexRoute
   '/trips': typeof TripsIndexRoute
   '/update-data': typeof UpdateDataDotindexRoute
   '/albums/$id/info': typeof AlbumsIdInfoRoute
@@ -730,44 +570,27 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/album-suggestions': typeof AlbumSuggestionsRoute
   '/all-photos': typeof AllPhotosRoute
   '/alt-text': typeof AltTextRoute
   '/bucket': typeof BucketRoute
-  '/bulk-places': typeof BulkPlacesRoute
   '/bulk-upload': typeof BulkUploadRoute
   '/caption-templates': typeof CaptionTemplatesRoute
-  '/custom-lenses': typeof CustomLensesRoute
   '/describe-style': typeof DescribeStyleRoute
   '/exif': typeof ExifRoute
   '/gallery': typeof GalleryRoute
-  '/gear-pictures': typeof GearPicturesRoute
-  '/genre-suggestions': typeof GenreSuggestionsRoute
   '/in-flight': typeof InFlightRoute
-  '/instagram-planned': typeof InstagramPlannedRoute
-  '/location-names': typeof LocationNamesRoute
-  '/photo-book': typeof PhotoBookRoute
   '/quick-edit': typeof QuickEditRoute
   '/re-edit': typeof ReEditRoute
-  '/reorganize-genres': typeof ReorganizeGenresRoute
   '/settings': typeof SettingsRouteWithChildren
-  '/shared-likes': typeof SharedLikesRoute
   '/site-spotlight': typeof SiteSpotlightRoute
   '/sizes': typeof SizesRoute
-  '/small-tags': typeof SmallTagsRoute
-  '/timeline-labels': typeof TimelineLabelsRoute
   '/update-data': typeof UpdateDataRouteWithChildren
-  '/viewer-likes': typeof ViewerLikesRoute
   '/albums/$id': typeof AlbumsIdRouteWithChildren
   '/genres/$id': typeof GenresIdRoute
-  '/photo-books/$': typeof PhotoBooksDotsplatRoute
   '/prompts/describe-style': typeof PromptsDotdescribeStyleRoute
   '/settings/$section': typeof SettingsDotsectionRoute
   '/settings_/status': typeof Settings_DotstatusRoute
-  '/tag-data/$section': typeof TagDataDotsectionRoute
-  '/tag-tools/$section': typeof TagToolsDotsectionRoute
   '/tags/$id': typeof TagsIdRoute
-  '/trip-lines/$': typeof TripLinesDotsplatRoute
   '/update-data/$section': typeof UpdateDataDotsectionRoute
   '/albums/': typeof AlbumsIndexRoute
   '/bio/': typeof BioIndexRoute
@@ -784,16 +607,13 @@ export interface FileRoutesById {
   '/likes/': typeof LikesIndexRoute
   '/localizations/': typeof LocalizationsIndexRoute
   '/metadata-groups/': typeof MetadataGroupsIndexRoute
-  '/photo-books/': typeof PhotoBooksDotindexRoute
   '/photo-sets/': typeof PhotoSetsIndexRoute
   '/places/': typeof PlacesIndexRoute
   '/printing/': typeof PrintingIndexRoute
   '/prompts/': typeof PromptsDotindexRoute
   '/related-photos/': typeof RelatedPhotosIndexRoute
   '/settings/': typeof SettingsDotindexRoute
-  '/tag-data/': typeof TagDataDotindexRoute
   '/tags/': typeof TagsIndexRoute
-  '/trip-lines/': typeof TripLinesDotindexRoute
   '/trips/': typeof TripsIndexRoute
   '/update-data/': typeof UpdateDataDotindexRoute
   '/albums/$id/info': typeof AlbumsIdInfoRoute
@@ -823,44 +643,27 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/album-suggestions'
     | '/all-photos'
     | '/alt-text'
     | '/bucket'
-    | '/bulk-places'
     | '/bulk-upload'
     | '/caption-templates'
-    | '/custom-lenses'
     | '/describe-style'
     | '/exif'
     | '/gallery'
-    | '/gear-pictures'
-    | '/genre-suggestions'
     | '/in-flight'
-    | '/instagram-planned'
-    | '/location-names'
-    | '/photo-book'
     | '/quick-edit'
     | '/re-edit'
-    | '/reorganize-genres'
     | '/settings'
-    | '/shared-likes'
     | '/site-spotlight'
     | '/sizes'
-    | '/small-tags'
-    | '/timeline-labels'
     | '/update-data'
-    | '/viewer-likes'
     | '/albums/$id'
     | '/genres/$id'
-    | '/photo-books/$'
     | '/prompts/describe-style'
     | '/settings/$section'
     | '/settings/status'
-    | '/tag-data/$section'
-    | '/tag-tools/$section'
     | '/tags/$id'
-    | '/trip-lines/$'
     | '/update-data/$section'
     | '/albums/'
     | '/bio/'
@@ -877,16 +680,13 @@ export interface FileRouteTypes {
     | '/likes/'
     | '/localizations/'
     | '/metadata-groups/'
-    | '/photo-books/'
     | '/photo-sets/'
     | '/places/'
     | '/printing/'
     | '/prompts/'
     | '/related-photos/'
     | '/settings/'
-    | '/tag-data/'
     | '/tags/'
-    | '/trip-lines/'
     | '/trips/'
     | '/update-data/'
     | '/albums/$id/info'
@@ -914,41 +714,24 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/album-suggestions'
     | '/all-photos'
     | '/alt-text'
     | '/bucket'
-    | '/bulk-places'
     | '/bulk-upload'
     | '/caption-templates'
-    | '/custom-lenses'
     | '/describe-style'
     | '/exif'
     | '/gallery'
-    | '/gear-pictures'
-    | '/genre-suggestions'
     | '/in-flight'
-    | '/instagram-planned'
-    | '/location-names'
-    | '/photo-book'
     | '/quick-edit'
     | '/re-edit'
-    | '/reorganize-genres'
-    | '/shared-likes'
     | '/site-spotlight'
     | '/sizes'
-    | '/small-tags'
-    | '/timeline-labels'
-    | '/viewer-likes'
     | '/genres/$id'
-    | '/photo-books/$'
     | '/prompts/describe-style'
     | '/settings/$section'
     | '/settings/status'
-    | '/tag-data/$section'
-    | '/tag-tools/$section'
     | '/tags/$id'
-    | '/trip-lines/$'
     | '/update-data/$section'
     | '/albums'
     | '/bio'
@@ -965,16 +748,13 @@ export interface FileRouteTypes {
     | '/likes'
     | '/localizations'
     | '/metadata-groups'
-    | '/photo-books'
     | '/photo-sets'
     | '/places'
     | '/printing'
     | '/prompts'
     | '/related-photos'
     | '/settings'
-    | '/tag-data'
     | '/tags'
-    | '/trip-lines'
     | '/trips'
     | '/update-data'
     | '/albums/$id/info'
@@ -1002,44 +782,27 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/album-suggestions'
     | '/all-photos'
     | '/alt-text'
     | '/bucket'
-    | '/bulk-places'
     | '/bulk-upload'
     | '/caption-templates'
-    | '/custom-lenses'
     | '/describe-style'
     | '/exif'
     | '/gallery'
-    | '/gear-pictures'
-    | '/genre-suggestions'
     | '/in-flight'
-    | '/instagram-planned'
-    | '/location-names'
-    | '/photo-book'
     | '/quick-edit'
     | '/re-edit'
-    | '/reorganize-genres'
     | '/settings'
-    | '/shared-likes'
     | '/site-spotlight'
     | '/sizes'
-    | '/small-tags'
-    | '/timeline-labels'
     | '/update-data'
-    | '/viewer-likes'
     | '/albums/$id'
     | '/genres/$id'
-    | '/photo-books/$'
     | '/prompts/describe-style'
     | '/settings/$section'
     | '/settings_/status'
-    | '/tag-data/$section'
-    | '/tag-tools/$section'
     | '/tags/$id'
-    | '/trip-lines/$'
     | '/update-data/$section'
     | '/albums/'
     | '/bio/'
@@ -1056,16 +819,13 @@ export interface FileRouteTypes {
     | '/likes/'
     | '/localizations/'
     | '/metadata-groups/'
-    | '/photo-books/'
     | '/photo-sets/'
     | '/places/'
     | '/printing/'
     | '/prompts/'
     | '/related-photos/'
     | '/settings/'
-    | '/tag-data/'
     | '/tags/'
-    | '/trip-lines/'
     | '/trips/'
     | '/update-data/'
     | '/albums/$id/info'
@@ -1094,43 +854,26 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AlbumSuggestionsRoute: typeof AlbumSuggestionsRoute
   AllPhotosRoute: typeof AllPhotosRoute
   AltTextRoute: typeof AltTextRoute
   BucketRoute: typeof BucketRoute
-  BulkPlacesRoute: typeof BulkPlacesRoute
   BulkUploadRoute: typeof BulkUploadRoute
   CaptionTemplatesRoute: typeof CaptionTemplatesRoute
-  CustomLensesRoute: typeof CustomLensesRoute
   DescribeStyleRoute: typeof DescribeStyleRoute
   ExifRoute: typeof ExifRoute
   GalleryRoute: typeof GalleryRoute
-  GearPicturesRoute: typeof GearPicturesRoute
-  GenreSuggestionsRoute: typeof GenreSuggestionsRoute
   InFlightRoute: typeof InFlightRoute
-  InstagramPlannedRoute: typeof InstagramPlannedRoute
-  LocationNamesRoute: typeof LocationNamesRoute
-  PhotoBookRoute: typeof PhotoBookRoute
   QuickEditRoute: typeof QuickEditRoute
   ReEditRoute: typeof ReEditRoute
-  ReorganizeGenresRoute: typeof ReorganizeGenresRoute
   SettingsRoute: typeof SettingsRouteWithChildren
-  SharedLikesRoute: typeof SharedLikesRoute
   SiteSpotlightRoute: typeof SiteSpotlightRoute
   SizesRoute: typeof SizesRoute
-  SmallTagsRoute: typeof SmallTagsRoute
-  TimelineLabelsRoute: typeof TimelineLabelsRoute
   UpdateDataRoute: typeof UpdateDataRouteWithChildren
-  ViewerLikesRoute: typeof ViewerLikesRoute
   AlbumsIdRoute: typeof AlbumsIdRouteWithChildren
   GenresIdRoute: typeof GenresIdRoute
-  PhotoBooksDotsplatRoute: typeof PhotoBooksDotsplatRoute
   PromptsDotdescribeStyleRoute: typeof PromptsDotdescribeStyleRoute
   Settings_DotstatusRoute: typeof Settings_DotstatusRoute
-  TagDataDotsectionRoute: typeof TagDataDotsectionRoute
-  TagToolsDotsectionRoute: typeof TagToolsDotsectionRoute
   TagsIdRoute: typeof TagsIdRoute
-  TripLinesDotsplatRoute: typeof TripLinesDotsplatRoute
   AlbumsIndexRoute: typeof AlbumsIndexRoute
   BioIndexRoute: typeof BioIndexRoute
   BooksIndexRoute: typeof BooksIndexRoute
@@ -1146,15 +889,12 @@ export interface RootRouteChildren {
   LikesIndexRoute: typeof LikesIndexRoute
   LocalizationsIndexRoute: typeof LocalizationsIndexRoute
   MetadataGroupsIndexRoute: typeof MetadataGroupsIndexRoute
-  PhotoBooksDotindexRoute: typeof PhotoBooksDotindexRoute
   PhotoSetsIndexRoute: typeof PhotoSetsIndexRoute
   PlacesIndexRoute: typeof PlacesIndexRoute
   PrintingIndexRoute: typeof PrintingIndexRoute
   PromptsDotindexRoute: typeof PromptsDotindexRoute
   RelatedPhotosIndexRoute: typeof RelatedPhotosIndexRoute
-  TagDataDotindexRoute: typeof TagDataDotindexRoute
   TagsIndexRoute: typeof TagsIndexRoute
-  TripLinesDotindexRoute: typeof TripLinesDotindexRoute
   TripsIndexRoute: typeof TripsIndexRoute
   BooksIdPartRoute: typeof BooksIdPartRoute
   TagsToolsSectionRoute: typeof TagsToolsSectionRoute
@@ -1186,13 +926,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/album-suggestions': {
-      id: '/album-suggestions'
-      path: '/album-suggestions'
-      fullPath: '/album-suggestions'
-      preLoaderRoute: typeof AlbumSuggestionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/all-photos': {
       id: '/all-photos'
       path: '/all-photos'
@@ -1214,13 +947,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BucketRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/bulk-places': {
-      id: '/bulk-places'
-      path: '/bulk-places'
-      fullPath: '/bulk-places'
-      preLoaderRoute: typeof BulkPlacesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/bulk-upload': {
       id: '/bulk-upload'
       path: '/bulk-upload'
@@ -1233,13 +959,6 @@ declare module '@tanstack/react-router' {
       path: '/caption-templates'
       fullPath: '/caption-templates'
       preLoaderRoute: typeof CaptionTemplatesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/custom-lenses': {
-      id: '/custom-lenses'
-      path: '/custom-lenses'
-      fullPath: '/custom-lenses'
-      preLoaderRoute: typeof CustomLensesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/describe-style': {
@@ -1263,46 +982,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/gear-pictures': {
-      id: '/gear-pictures'
-      path: '/gear-pictures'
-      fullPath: '/gear-pictures'
-      preLoaderRoute: typeof GearPicturesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/genre-suggestions': {
-      id: '/genre-suggestions'
-      path: '/genre-suggestions'
-      fullPath: '/genre-suggestions'
-      preLoaderRoute: typeof GenreSuggestionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/in-flight': {
       id: '/in-flight'
       path: '/in-flight'
       fullPath: '/in-flight'
       preLoaderRoute: typeof InFlightRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/instagram-planned': {
-      id: '/instagram-planned'
-      path: '/instagram-planned'
-      fullPath: '/instagram-planned'
-      preLoaderRoute: typeof InstagramPlannedRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/location-names': {
-      id: '/location-names'
-      path: '/location-names'
-      fullPath: '/location-names'
-      preLoaderRoute: typeof LocationNamesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/photo-book': {
-      id: '/photo-book'
-      path: '/photo-book'
-      fullPath: '/photo-book'
-      preLoaderRoute: typeof PhotoBookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/quick-edit': {
@@ -1319,25 +1003,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReEditRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/reorganize-genres': {
-      id: '/reorganize-genres'
-      path: '/reorganize-genres'
-      fullPath: '/reorganize-genres'
-      preLoaderRoute: typeof ReorganizeGenresRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/settings': {
       id: '/settings'
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/shared-likes': {
-      id: '/shared-likes'
-      path: '/shared-likes'
-      fullPath: '/shared-likes'
-      preLoaderRoute: typeof SharedLikesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/site-spotlight': {
@@ -1354,32 +1024,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SizesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/small-tags': {
-      id: '/small-tags'
-      path: '/small-tags'
-      fullPath: '/small-tags'
-      preLoaderRoute: typeof SmallTagsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/timeline-labels': {
-      id: '/timeline-labels'
-      path: '/timeline-labels'
-      fullPath: '/timeline-labels'
-      preLoaderRoute: typeof TimelineLabelsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/update-data': {
       id: '/update-data'
       path: '/update-data'
       fullPath: '/update-data'
       preLoaderRoute: typeof UpdateDataRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/viewer-likes': {
-      id: '/viewer-likes'
-      path: '/viewer-likes'
-      fullPath: '/viewer-likes'
-      preLoaderRoute: typeof ViewerLikesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/albums/': {
@@ -1501,20 +1150,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MetadataGroupsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/photo-books/': {
-      id: '/photo-books/'
-      path: '/photo-books'
-      fullPath: '/photo-books/'
-      preLoaderRoute: typeof PhotoBooksDotindexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/photo-books/$': {
-      id: '/photo-books/$'
-      path: '/photo-books/$'
-      fullPath: '/photo-books/$'
-      preLoaderRoute: typeof PhotoBooksDotsplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/photo-sets/': {
       id: '/photo-sets/'
       path: '/photo-sets'
@@ -1578,27 +1213,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Settings_DotstatusRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tag-data/': {
-      id: '/tag-data/'
-      path: '/tag-data'
-      fullPath: '/tag-data/'
-      preLoaderRoute: typeof TagDataDotindexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tag-data/$section': {
-      id: '/tag-data/$section'
-      path: '/tag-data/$section'
-      fullPath: '/tag-data/$section'
-      preLoaderRoute: typeof TagDataDotsectionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tag-tools/$section': {
-      id: '/tag-tools/$section'
-      path: '/tag-tools/$section'
-      fullPath: '/tag-tools/$section'
-      preLoaderRoute: typeof TagToolsDotsectionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/tags/': {
       id: '/tags/'
       path: '/tags'
@@ -1611,20 +1225,6 @@ declare module '@tanstack/react-router' {
       path: '/tags/$id'
       fullPath: '/tags/$id'
       preLoaderRoute: typeof TagsIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/trip-lines/': {
-      id: '/trip-lines/'
-      path: '/trip-lines'
-      fullPath: '/trip-lines/'
-      preLoaderRoute: typeof TripLinesDotindexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/trip-lines/$': {
-      id: '/trip-lines/$'
-      path: '/trip-lines/$'
-      fullPath: '/trip-lines/$'
-      preLoaderRoute: typeof TripLinesDotsplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trips/': {
@@ -1851,43 +1451,26 @@ const AlbumsIdRouteWithChildren = AlbumsIdRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AlbumSuggestionsRoute: AlbumSuggestionsRoute,
   AllPhotosRoute: AllPhotosRoute,
   AltTextRoute: AltTextRoute,
   BucketRoute: BucketRoute,
-  BulkPlacesRoute: BulkPlacesRoute,
   BulkUploadRoute: BulkUploadRoute,
   CaptionTemplatesRoute: CaptionTemplatesRoute,
-  CustomLensesRoute: CustomLensesRoute,
   DescribeStyleRoute: DescribeStyleRoute,
   ExifRoute: ExifRoute,
   GalleryRoute: GalleryRoute,
-  GearPicturesRoute: GearPicturesRoute,
-  GenreSuggestionsRoute: GenreSuggestionsRoute,
   InFlightRoute: InFlightRoute,
-  InstagramPlannedRoute: InstagramPlannedRoute,
-  LocationNamesRoute: LocationNamesRoute,
-  PhotoBookRoute: PhotoBookRoute,
   QuickEditRoute: QuickEditRoute,
   ReEditRoute: ReEditRoute,
-  ReorganizeGenresRoute: ReorganizeGenresRoute,
   SettingsRoute: SettingsRouteWithChildren,
-  SharedLikesRoute: SharedLikesRoute,
   SiteSpotlightRoute: SiteSpotlightRoute,
   SizesRoute: SizesRoute,
-  SmallTagsRoute: SmallTagsRoute,
-  TimelineLabelsRoute: TimelineLabelsRoute,
   UpdateDataRoute: UpdateDataRouteWithChildren,
-  ViewerLikesRoute: ViewerLikesRoute,
   AlbumsIdRoute: AlbumsIdRouteWithChildren,
   GenresIdRoute: GenresIdRoute,
-  PhotoBooksDotsplatRoute: PhotoBooksDotsplatRoute,
   PromptsDotdescribeStyleRoute: PromptsDotdescribeStyleRoute,
   Settings_DotstatusRoute: Settings_DotstatusRoute,
-  TagDataDotsectionRoute: TagDataDotsectionRoute,
-  TagToolsDotsectionRoute: TagToolsDotsectionRoute,
   TagsIdRoute: TagsIdRoute,
-  TripLinesDotsplatRoute: TripLinesDotsplatRoute,
   AlbumsIndexRoute: AlbumsIndexRoute,
   BioIndexRoute: BioIndexRoute,
   BooksIndexRoute: BooksIndexRoute,
@@ -1903,15 +1486,12 @@ const rootRouteChildren: RootRouteChildren = {
   LikesIndexRoute: LikesIndexRoute,
   LocalizationsIndexRoute: LocalizationsIndexRoute,
   MetadataGroupsIndexRoute: MetadataGroupsIndexRoute,
-  PhotoBooksDotindexRoute: PhotoBooksDotindexRoute,
   PhotoSetsIndexRoute: PhotoSetsIndexRoute,
   PlacesIndexRoute: PlacesIndexRoute,
   PrintingIndexRoute: PrintingIndexRoute,
   PromptsDotindexRoute: PromptsDotindexRoute,
   RelatedPhotosIndexRoute: RelatedPhotosIndexRoute,
-  TagDataDotindexRoute: TagDataDotindexRoute,
   TagsIndexRoute: TagsIndexRoute,
-  TripLinesDotindexRoute: TripLinesDotindexRoute,
   TripsIndexRoute: TripsIndexRoute,
   BooksIdPartRoute: BooksIdPartRoute,
   TagsToolsSectionRoute: TagsToolsSectionRoute,

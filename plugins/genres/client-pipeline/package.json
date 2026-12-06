@@ -60,5 +60,10 @@
     "@types/react": "catalog:",
     "storybook": "catalog:",
     "typescript": "catalog:"
+  },
+  "movedPages": {
+    "/genre-suggestions": "/genres/suggestions",
+    "/reorganize-genres": "/genres/reorganize",
+    "/update-data/genre-suggestions": "/genres/suggestions"
   }
 }

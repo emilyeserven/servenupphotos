@@ -60,5 +60,15 @@
     "@types/react": "catalog:",
     "storybook": "catalog:",
     "typescript": "catalog:"
+  },
+  "movedPages": {
+    "/small-tags": "/tags/small-tags",
+    "/tag-data": "/tags/tools/bulk-tagging",
+    "/tag-data/$section": "/tags/tools/$section",
+    "/tag-tools/$section": "/tags/tools/$section",
+    "/update-data/bulk-tagging": "/tags/tools/bulk-tagging",
+    "/update-data/tag-descriptions": "/tags/tools/tag-descriptions",
+    "/update-data/tag-library": "/tags/tools/tag-library",
+    "/update-data/tag-pruning": "/tags/tools/tag-pruning"
   }
 }

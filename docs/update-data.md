@@ -9,7 +9,7 @@ Update Data keeps the changes to the photo files as a whole: **Image base URL**,
 - The four tag changes, **Bulk tagging**, **Tag library**, **Tag pruning** and **Tag descriptions**, are the tag tools: each a page of its own (`/tags/tools/<name>`), listed in the **Tags** submenu under a small **Tools** header. They're part of the [Tags plugin](../plugins/tags/docs/README.md), whose `utils/tag-tools.ts` lists them. They used to share a Tag Data page with its own side navigation; an old `/tag-data` link opens Bulk tagging, and `/tag-data/<name>`, `/tag-tools/<name>` and `/update-data/<name>` open that tool.
 - **Location Names** (`/places/location-names`) and **Bulk Places** (`/places/bulk-places`) are under **Places**, in the [Places plugin](../plugins/places/docs/README.md), **Genre Suggestions** (`/genres/suggestions`, in the [Genres plugin](../plugins/genres/docs/README.md#the-genres-plugin)) under **Genres**, and **Album Suggestions** (`/albums/suggestions`, in the [Albums plugin](../plugins/albums/docs/README.md)) under **Albums**, each a page with just its card (`components/update-data/card-page.tsx`).
 
-An old link to one of them, such as `/update-data/tag-library`, opens it where it is now (`movedSections`).
+An old link to one of them, such as `/update-data/tag-library`, opens it where it is now, from the plugin's `movedPages` ([Plugin pages](plugin-architecture.md#plugin-pages)).
 
 ## Parts
 
