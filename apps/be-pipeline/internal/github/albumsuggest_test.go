@@ -38,7 +38,7 @@ func TestPickPhotosWithoutAnAlbum(t *testing.T) {
 		"d.json": `{"tags":["temple","lanterns"],"city":"Osaka"}`,
 		"e.json": `{"albums":[],"city":"Paris"}`,
 	})
-	got, err := c.PickGroupPhotos(t.Context(), baseURLSettings, Albums, plugin.PickOptions{})
+	got, err := c.PickGroupPhotos(t.Context(), baseURLSettings, Albums.Folder, plugin.PickOptions{})
 	if err != nil {
 		t.Fatalf("PickGroupPhotos(albums) error = %v", err)
 	}

@@ -38,10 +38,7 @@ func TestPickAsksForPhotosWithoutAnAlbum(t *testing.T) {
 	groups.Picked = plugin.Pick{Branch: "photo-data", PhotoFiles: 5, Without: 4, Photos: []plugin.PickedPhoto{{Name: "a"}}}
 	add := func(r *plugin.Router) { addRoutes(r, plugin.Services{Data: s.data, PhotoGroups: s.groups}) }
 	rec := plugintest.Send(t, ID, add, http.MethodPost, "/albums/suggestions/pick", `{"skip":["data/photos/z.json"],"count":3}`)
-	var got Pick
-	if err := json.Unmarshal(rec.Body.Bytes(), &got); err != nil || rec.Code != http.StatusOK {
-		t.Fatalf("pick answered %d %s: %v", rec.Code, rec.Body, err)
-	}
+	got := plugintest.Answer[Pick](t, rec)
 	if got.WithoutAlbum != 4 || got.PhotoFiles != 5 || len(got.Photos) != 1 {
 		t.Errorf("pick = %+v, want 4 without an album of 5 photo files and 1 photo", got)
 	}

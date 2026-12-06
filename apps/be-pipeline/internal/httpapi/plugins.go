@@ -150,6 +150,7 @@ func pluginServices(d routeDeps, p plugin.Plugin) plugin.Services {
 		Pictures:    pluginPictures{store: store},
 		Data:        pluginData{store: store, gh: d.gh, kinds: p.DataKinds},
 		Albums:      pluginAlbums{store: store, gh: d.gh, keys: p.AlbumFields},
+		Places:      pluginPlaces{store: store, gh: d.gh},
 		PhotoGroups: pluginGroups{store: store, gh: d.gh, kinds: p.DataKinds},
 		GitHub:      pluginGitHub{store: store, gh: d.gh},
 		Dir:         dir,

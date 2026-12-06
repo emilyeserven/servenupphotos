@@ -1,6 +1,7 @@
 package plugintest
 
 import (
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -18,4 +19,15 @@ func Send(t *testing.T, id string, addRoutes func(*plugin.Router), method, path,
 	rec := httptest.NewRecorder()
 	mux.ServeHTTP(rec, httptest.NewRequestWithContext(t.Context(), method, path, strings.NewReader(body)))
 	return rec
+}
+
+// Answer is the T in rec's body, the answer of a route that Send sent to. It
+// fails the test when the route didn't answer 200 or its body isn't a T.
+func Answer[T any](t *testing.T, rec *httptest.ResponseRecorder) T {
+	t.Helper()
+	var got T
+	if err := json.Unmarshal(rec.Body.Bytes(), &got); err != nil || rec.Code != http.StatusOK {
+		t.Fatalf("the route answered %d %s: %v", rec.Code, rec.Body, err)
+	}
+	return got
 }

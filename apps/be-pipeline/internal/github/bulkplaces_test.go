@@ -4,6 +4,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
 // bulkPlaceRepo starts a fake repo whose photo data pull request has photos,
@@ -28,7 +30,7 @@ func bulkPlaceRepo(t *testing.T, photos map[string]string) (*fakeGitHub, *Client
 	return f, c
 }
 
-func TestPickBulkPlacePhotos(t *testing.T) {
+func TestPickPhotosWithoutPlaces(t *testing.T) {
 	_, c := bulkPlaceRepo(t, map[string]string{
 		"a.json":               `{"id":1,"city":"Seoul","createDate":"2024:04:01 10:00:00"}`,
 		"b.json":               `{"id":2,"city":"Seoul"}`,
@@ -37,9 +39,9 @@ func TestPickBulkPlacePhotos(t *testing.T) {
 		"places-photos/3.json": `{"id":3,"places":[{"relation":"","id":""}]}`,
 		"d.json":               `{"id":4,"city":"Busan"}`,
 	})
-	got, err := c.PickBulkPlacePhotos(t.Context(), baseURLSettings, BulkPlacePickOptions{})
+	got, err := c.PickGroupPhotos(t.Context(), baseURLSettings, Places.Folder, plugin.PickOptions{})
 	if err != nil {
-		t.Fatalf("PickBulkPlacePhotos() error = %v", err)
+		t.Fatalf("PickGroupPhotos(places) error = %v", err)
 	}
 	var names []string
 	for _, p := range got.Photos {
@@ -50,33 +52,11 @@ func TestPickBulkPlacePhotos(t *testing.T) {
 	if want := []string{"a", "c"}; !slices.Equal(names, want) {
 		t.Errorf("picked %v, want %v", names, want)
 	}
-	if got.Unplaced != 3 || got.PhotoFiles != 4 {
-		t.Errorf("PickBulkPlacePhotos() = %+v, want 3 unplaced of 4 photo files", got)
+	if got.Without != 3 || got.PhotoFiles != 4 {
+		t.Errorf("PickGroupPhotos(places) = %+v, want 3 without places of 4 photo files", got)
 	}
-}
-
-func TestPickBulkPlacePhotosLeavesOutNoPlaceFound(t *testing.T) {
-	_, c := bulkPlaceRepo(t, map[string]string{
-		"a.json":               `{"id":1,"city":"Seoul"}`,
-		"b.json":               `{"id":2,"city":"Seoul"}`,
-		"places-photos/2.json": `{"id":2,"places":[{"relation":"in","id":"gwangjang-market"}]}`,
-		"c.json":               `{"id":3,"city":"Seoul"}`,
-	})
-	// b has a place, so remembering it changes nothing.
-	opts := BulkPlacePickOptions{NoPlaceFound: []string{photosDir + "a.json", photosDir + "b.json"}}
-	got, err := c.PickBulkPlacePhotos(t.Context(), baseURLSettings, opts)
-	if err != nil {
-		t.Fatalf("PickBulkPlacePhotos() error = %v", err)
-	}
-	if len(got.Photos) != 1 || got.Photos[0].Name != "c" {
-		t.Errorf("picked %+v, want only c", got.Photos)
-	}
-	if got.Unplaced != 1 || got.NoPlaceFound != 1 {
-		t.Errorf("PickBulkPlacePhotos() = %+v, want 1 unplaced and 1 with no place found", got)
-	}
-	opts.NoPlaceFound = append(opts.NoPlaceFound, photosDir+"c.json")
-	if _, err := c.PickBulkPlacePhotos(t.Context(), baseURLSettings, opts); err == nil {
-		t.Error("PickBulkPlacePhotos() with every photo remembered: want an error, got none")
+	if _, err := c.PickGroupPhotos(t.Context(), baseURLSettings, "localizations", plugin.PickOptions{}); err == nil {
+		t.Error("PickGroupPhotos(localizations) error = nil, want one: photos can't be picked by it")
 	}
 }
 

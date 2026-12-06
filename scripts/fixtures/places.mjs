@@ -1,10 +1,12 @@
-// Sample answers for the routes in routes_places.go.
+// Sample answers for the routes in routes_places.go and the Places plugin's (plugins/places/be-pipeline/tools.go).
+import { bulkTagPick, photosByName } from "./data-helpers.mjs";
 import {
   FOLDER,
   PULL_REQUEST,
   REPO,
   added,
   headLocalizations,
+  headPhotos,
   headPlaces,
   pendingSave,
 } from "./shared.mjs";
@@ -12,6 +14,31 @@ import {
 /** The sample answers for the places routes, keyed "METHOD /api/path". */
 export function placesFixtures() {
   return {
+    "POST /api/places/location-names/preview": {
+      repo: REPO,
+      folder: `${FOLDER}/photos`,
+      branch: PULL_REQUEST.branch,
+      pullRequest: { number: PULL_REQUEST.number, url: PULL_REQUEST.url },
+      photoFiles: headPhotos.length,
+      placeFiles: headPlaces.length,
+      otherNames: 1,
+      unreadable: [],
+      files: headPhotos
+        .filter(({ data }) => data.country === "United States")
+        .map(({ path }) => ({
+          path,
+          fileUrl: "",
+          kind: "photo",
+          changes: [{ field: "country", from: "United States", to: "United States of America" }],
+        })),
+    },
+    "POST /api/places/location-names": () => ({ ...pendingSave(), files: 9, fields: 9 }),
+    "POST /api/places/bulk-places/pick": ({ body }) => {
+      const { untagged, ...pick } = bulkTagPick(body?.count);
+      return { ...pick, unplaced: untagged, noPlaceFound: body?.noPlaceFound?.length ?? 0 };
+    },
+    "POST /api/places/photos-by-name": ({ body }) => photosByName(body?.names ?? []),
+    "POST /api/places/bulk-places": () => ({ ...pendingSave(), newPlaces: 1, photos: 4 }),
     "PUT /api/localizations/country-united-states-of-america": ({ body }) => ({
       ...pendingSave(),
       path: `${FOLDER}/localizations/country-united-states-of-america.json`,
