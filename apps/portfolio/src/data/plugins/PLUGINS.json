@@ -1,0 +1,110 @@
+[
+  {
+    "id": "bio",
+    "enabled": true
+  },
+  {
+    "id": "books",
+    "enabled": true
+  },
+  {
+    "id": "camera-overrides",
+    "enabled": true
+  },
+  {
+    "id": "changelog",
+    "enabled": true
+  },
+  {
+    "id": "color",
+    "enabled": true
+  },
+  {
+    "id": "compare",
+    "enabled": true
+  },
+  {
+    "id": "face-pixelation",
+    "enabled": true
+  },
+  {
+    "id": "gear-photos",
+    "enabled": true
+  },
+  {
+    "id": "genres",
+    "enabled": true
+  },
+  {
+    "id": "graph",
+    "enabled": true
+  },
+  {
+    "id": "grid",
+    "enabled": true
+  },
+  {
+    "id": "hermes",
+    "enabled": true
+  },
+  {
+    "id": "instagram",
+    "enabled": true
+  },
+  {
+    "id": "lenses",
+    "enabled": true
+  },
+  {
+    "id": "lightroom-albums",
+    "enabled": false
+  },
+  {
+    "id": "likes",
+    "enabled": true
+  },
+  {
+    "id": "lucky",
+    "enabled": true
+  },
+  {
+    "id": "metadata-groups",
+    "enabled": true
+  },
+  {
+    "id": "photo-sets",
+    "enabled": false
+  },
+  {
+    "id": "places",
+    "enabled": true
+  },
+  {
+    "id": "printing",
+    "enabled": true
+  },
+  {
+    "id": "quality-check",
+    "enabled": true
+  },
+  {
+    "id": "raw-vs-edited",
+    "enabled": false
+  },
+  {
+    "id": "related-photos",
+    "enabled": false
+  },
+  {
+    "id": "stats",
+    "enabled": true
+  },
+  {
+    "id": "tags",
+    "enabled": true
+  },
+  {
+    "id": "timeline",
+    "enabled": true
+  }
+]
