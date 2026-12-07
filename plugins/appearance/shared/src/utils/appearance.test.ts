@@ -73,6 +73,13 @@ test("a look with an unknown font, a named color or CSS in a color isn't one", (
   );
   assert.equal(isAppearance(null), false);
   assert.equal(isAppearance({ ...paper, mainViews: ["Map"] }), false);
+  const logo = { url: "https://cdn.example/a.png", width: 640, height: 200 };
+  assert.equal(isAppearance({ ...paper, siteName: "Atelier", logo, homepage: {} }), true);
+  assert.equal(isAppearance({ ...paper, homepage: { tiles: "bottom", align: "left" } }), true);
+  assert.equal(isAppearance({ ...paper, homepage: { tiles: "sideways" } }), false);
+  assert.equal(isAppearance({ ...paper, logo: { ...logo, url: "javascript:alert(1)" } }), false);
+  assert.equal(isAppearance({ ...paper, logo: { ...logo, url: 'https://a/b" onload="x' } }), false);
+  assert.equal(isAppearance({ ...paper, siteName: 12 }), false);
   assert.equal(isAppearance({ ...paper, mainViews: ["/grid", "/albums"] }), true);
 });
 

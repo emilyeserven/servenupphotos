@@ -45,6 +45,43 @@ export interface PluginView {
   searchBox?: boolean;
 }
 
+/** Where the homepage puts the showing photo's name, or "off" to leave it out. */
+export type PhotoNamePlace = "bottom-left" | "bottom-center" | "bottom-right" | "top-left" | "off";
+
+/** Which side of the homepage the site's name and tiles line up on. */
+export type HomepageAlign = "left" | "center" | "right";
+
+/** Where the homepage puts its feature tiles: right under the site's name, or along the top or bottom of the screen. */
+export type TilesPlace = "under-title" | "top" | "bottom";
+
+/** How the site's owner laid the homepage out; each part left out keeps the usual place. */
+export interface HomepageLook {
+  /** Where the showing photo's name goes; the bottom left when left out. */
+  photoName?: PhotoNamePlace;
+  /** Which side the site's name and tiles line up on; the center when left out. */
+  align?: HomepageAlign;
+  /** Where the feature tiles go; under the site's name when left out. */
+  tiles?: TilesPlace;
+}
+
+/** The site's logo: a picture the homepage shows in place of the site's name. */
+export interface SiteLogo {
+  /** The picture's link. */
+  url: string;
+  /** Its size in pixels, so the page keeps its room before it loads. */
+  width: number;
+  height: number;
+}
+
+/** What the site's owner picked for the whole site beyond its colors: its name, logo and homepage layout. */
+export interface SiteLook {
+  /** The site's name, on the homepage and in the link back to it; the portfolio's own when left out. */
+  name?: string;
+  /** The logo the homepage shows in place of the name, which becomes its alt text. */
+  logo?: SiteLogo;
+  homepage?: HomepageLook;
+}
+
 /**
  * What a plugin's portfolio part (`plugins/<id>/portfolio/src/index.ts`) adds to the portfolio:
  * its ID, the pages it lists in the site menu and what it adds to the portfolio's slots, the map, the photo viewer, the albums, the Albums page and the Timeline. Its pages themselves are file routes in its
@@ -62,6 +99,11 @@ export interface PortfolioPluginManifest {
    * view not on it is a lesser one. Left out, each view's plugin decides.
    */
   mainViews?: readonly string[];
+  /**
+   * The site's name, logo and homepage layout as its owner picked them, such as the Appearance
+   * plugin's. Left out, the site keeps its own name and the usual homepage.
+   */
+  siteLook?: SiteLook;
   /**
    * The components the plugin adds to each slot, in order. A slot is a place in the portfolio's
    * pages marked `<Slot id="…" />`; `SlotId` lists them all, and `SlotProps` what each passes.

@@ -12,10 +12,13 @@ import (
 
 const look = `{"font":"serif","radius":"small","light":{"background":" #F6F1E7","text":"#2b2620","accent":"#8a4b2a"},"dark":{"background":"#1c1a17","text":"#ede6d8","accent":"#d9a066"}}`
 
-// withMainViews is look with its main features set to the JSON list.
-func withMainViews(list string) string {
-	return strings.TrimSuffix(look, "}") + `,"mainViews":` + list + "}"
+// with is look with one more field, given as JSON.
+func with(field, value string) string {
+	return strings.TrimSuffix(look, "}") + `,"` + field + `":` + value + "}"
 }
+
+// withMainViews is look with its main features set to the JSON list.
+func withMainViews(list string) string { return with("mainViews", list) }
 
 func TestKindIsInTheScriptsList(t *testing.T) {
 	plugintest.CheckKindsListed(t, ID, Kind)
@@ -43,13 +46,18 @@ func TestSaveKeepsTheLookWithItsColorsTidied(t *testing.T) {
 
 func TestSaveRefusesWhatThePortfolioCantDraw(t *testing.T) {
 	cases := map[string]struct{ path, body string }{
-		"another ID":     {"/appearance/other", look},
-		"unknown font":   {"/appearance/site", strings.Replace(look, "serif", "comic", 1)},
-		"unknown radius": {"/appearance/site", strings.Replace(look, "small", "huge", 1)},
-		"a named color":  {"/appearance/site", strings.Replace(look, "#2b2620", "red", 1)},
-		"css in a color": {"/appearance/site", strings.Replace(look, "#d9a066", "#fff;}body{display:none", 1)},
-		"a view by name": {"/appearance/site", withMainViews(`["Map"]`)},
-		"a view twice":   {"/appearance/site", withMainViews(`["/map","/map"]`)},
+		"another ID":            {"/appearance/other", look},
+		"unknown font":          {"/appearance/site", strings.Replace(look, "serif", "comic", 1)},
+		"unknown radius":        {"/appearance/site", strings.Replace(look, "small", "huge", 1)},
+		"a named color":         {"/appearance/site", strings.Replace(look, "#2b2620", "red", 1)},
+		"css in a color":        {"/appearance/site", strings.Replace(look, "#d9a066", "#fff;}body{display:none", 1)},
+		"a view by name":        {"/appearance/site", withMainViews(`["Map"]`)},
+		"a view twice":          {"/appearance/site", withMainViews(`["/map","/map"]`)},
+		"a long name":           {"/appearance/site", with("siteName", `"`+strings.Repeat("a", 81)+`"`)},
+		"a script logo":         {"/appearance/site", with("logo", `{"url":"javascript:alert(1)","width":10,"height":10}`)},
+		"a quoted logo":         {"/appearance/site", with("logo", `{"url":"https://cdn.example/a.png\" onload=\"x","width":10,"height":10}`)},
+		"a sizeless logo":       {"/appearance/site", with("logo", `{"url":"https://cdn.example/a.png","width":0,"height":10}`)},
+		"an unknown tile place": {"/appearance/site", with("homepage", `{"tiles":"sideways"}`)},
 	}
 	for name, c := range cases {
 		data := &plugintest.Data{}
@@ -80,5 +88,30 @@ func TestSaveKeepsThePickedMainFeaturesInOrder(t *testing.T) {
 		if (got == nil) != (c.want == nil) || (got != nil && !slices.Equal(*got, *c.want)) {
 			t.Errorf("%s: saved main features %v, want %v", name, got, c.want)
 		}
+	}
+}
+
+func TestSaveKeepsTheSiteNameLogoAndHomepageLayout(t *testing.T) {
+	data := &plugintest.Data{}
+	body := with("siteName", `" Atelier Nord "`)
+	body = strings.TrimSuffix(body, "}") + `,"logo":{"url":"https://cdn.example/appearance/originals/a-logo.png","width":640,"height":200},"homepage":{"photoName":"off","align":"left"}}`
+	if code := send(t, data, http.MethodPut, "/appearance/site", body); code != http.StatusOK {
+		t.Fatalf("PUT /appearance/site = %d, want 200", code)
+	}
+	saved := data.Entry.(Appearance)
+	if saved.SiteName != "Atelier Nord" {
+		t.Errorf("saved the name %q, want it trimmed", saved.SiteName)
+	}
+	if saved.Logo == nil || saved.Logo.Width != 640 || saved.Homepage == nil || *saved.Homepage != (Homepage{PhotoName: "off", Align: "left"}) {
+		t.Errorf("saved logo %+v and homepage %+v, want both kept as sent", saved.Logo, saved.Homepage)
+	}
+}
+
+func TestALookWithoutSitePartsKeepsThemOut(t *testing.T) {
+	data := &plugintest.Data{}
+	send(t, data, http.MethodPut, "/appearance/site", look)
+	saved := data.Entry.(Appearance)
+	if saved.SiteName != "" || saved.Logo != nil || saved.Homepage != nil {
+		t.Errorf("saved %+v, want no site name, logo or homepage layout", saved)
 	}
 }

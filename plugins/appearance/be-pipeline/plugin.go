@@ -4,6 +4,8 @@
 package appearance
 
 import (
+	"time"
+
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
@@ -20,6 +22,10 @@ func init() {
 		// changes nothing.
 		OnByDefault: true,
 		DataKinds:   []plugin.DataKind{Kind},
-		Routes:      func(r *plugin.Router, s plugin.Services) { entryRoutes(s.Data).Add(r) },
+		Routes: func(r *plugin.Router, s plugin.Services) {
+			entryRoutes(s.Data).Add(r)
+			r.HandleFunc("POST /appearance/logo", handleUploadLogo(s.Pictures))
+		},
+		Timeouts: map[string]time.Duration{"/appearance/logo": logoTimeout},
 	})
 }

@@ -46,14 +46,28 @@ export function appearanceTags(root: string): HtmlTagDescriptor[] {
   return css ? [{ tag: "style", attrs: { id: STYLE_ID }, children: css, injectTo: "head" }] : [];
 }
 
+/** Text with the characters that mean something in HTML written as entities. */
+function escapeHtml(text: string): string {
+  return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
+
 /**
- * Writes the saved look over the portfolio's theme on index.html, and so on every page copied from
- * it. root is the repository's. In dev it's read again on each page load, so a look saved in the
- * pipeline shows after a reload.
+ * index.html with the look's site name as its `<title>`, which the browser tab shows; unchanged
+ * with no look saved or no name picked.
+ */
+export function withSiteTitle(html: string, root: string): string {
+  const name = readAppearance(root)?.siteName?.trim();
+  return name ? html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(name)}</title>`) : html;
+}
+
+/**
+ * Writes the saved look over the portfolio's theme on index.html, and its site name into the
+ * page's title, and so on every page copied from it. root is the repository's. In dev it's read
+ * again on each page load, so a look saved in the pipeline shows after a reload.
  */
 export default function appearancePlugin(root: string): Plugin {
   return {
     name: "appearance",
-    transformIndexHtml: () => appearanceTags(root),
+    transformIndexHtml: (html) => ({ html: withSiteTitle(html, root), tags: appearanceTags(root) }),
   };
 }

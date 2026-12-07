@@ -1,6 +1,8 @@
 import { MapPin } from "lucide-react";
 import { PluginLink } from "#components/plugin-link";
 import { mapViewOf } from "#components/view-on-map-link";
+import { PHOTO_NAME_CLASS } from "#utils/homepage-layout";
+import type { PhotoNamePlace } from "#utils/plugin-manifest";
 import type { Photo } from "@servenup/shared/utils/photos";
 import { cn } from "@servenup/shared/utils/utils";
 
@@ -15,17 +17,29 @@ export const FROSTED =
 const FADE = "transition-opacity duration-2000 motion-reduce:transition-none";
 
 /**
- * A backdrop photo's title at the bottom left, on frosted glass, with a button before it that
+ * A backdrop photo's title at the bottom left (or the `place` picked), on frosted glass, with a button before it that
  * opens the Map zoomed in on where the photo was taken. Photos the map can't place get the title
  * alone, as every photo does while the Maps plugin is off. It fades in and out with its photo, and can't be reached while it's hidden.
  */
-export function BackdropCaption({ photo, seen }: { photo: Photo; seen: boolean }) {
+export function BackdropCaption({
+  photo,
+  seen,
+  place = "bottom-left",
+}: {
+  photo: Photo;
+  seen: boolean;
+  /** Which corner or edge of the screen it sits at; the bottom left by default. */
+  place?: Exclude<PhotoNamePlace, "off">;
+}) {
   const view = mapViewOf(photo);
   const fade = cn(FADE, seen ? "opacity-100" : "opacity-0");
   return (
     <div
       inert={!seen}
-      className="absolute bottom-4 left-4 flex max-w-[calc(100%-2rem)] items-center gap-2 text-white"
+      className={cn(
+        "absolute flex w-max max-w-[calc(100%-2rem)] items-center gap-2 text-white",
+        PHOTO_NAME_CLASS[place],
+      )}
     >
       {view && (
         <PluginLink

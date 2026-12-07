@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import appearancePlugin, { STYLE_ID, appearanceTags, readAppearance } from "#vite";
+import appearancePlugin, { STYLE_ID, appearanceTags, readAppearance, withSiteTitle } from "#vite";
 
 /** A repository folder with these files, by their path from its root. */
 function repo(files: Record<string, unknown>): string {
@@ -24,6 +24,15 @@ const paper = {
   dark: { background: "#1c1a17", text: "#ede6d8", accent: "#d9a066" },
 };
 
+const PAGE = "<head><title>Serven Up Photos</title></head>";
+
+test("a picked site name becomes the page's title, with its HTML characters escaped", () => {
+  const named = repo({ [`${DATA}/APPEARANCE.json`]: [{ ...paper, siteName: " Tom & <Jerry> " }] });
+  assert.equal(withSiteTitle(PAGE, named), "<head><title>Tom &amp; &lt;Jerry&gt;</title></head>");
+  assert.equal(withSiteTitle(PAGE, repo({ [`${DATA}/APPEARANCE.json`]: [paper] })), PAGE);
+  assert.equal(withSiteTitle(PAGE, repo({})), PAGE);
+});
+
 test("with no look saved, nothing is added to the page", () => {
   const root = repo({});
   assert.equal(readAppearance(root), null);
@@ -32,9 +41,9 @@ test("with no look saved, nothing is added to the page", () => {
 
 test("the committed look becomes one style tag in the head", () => {
   const root = repo({ [`${DATA}/APPEARANCE.json`]: [paper] });
-  const transform = appearancePlugin(root).transformIndexHtml as () => unknown;
+  const transform = appearancePlugin(root).transformIndexHtml as (html: string) => unknown;
   const [tag, ...rest] = appearanceTags(root);
-  assert.deepEqual(transform(), [tag]);
+  assert.deepEqual(transform(PAGE), { html: PAGE, tags: [tag] });
   assert.equal(rest.length, 0);
   assert.equal(tag.tag, "style");
   assert.equal(tag.attrs?.id, STYLE_ID);
