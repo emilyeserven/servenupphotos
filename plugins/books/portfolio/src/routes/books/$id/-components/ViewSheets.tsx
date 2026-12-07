@@ -21,13 +21,7 @@ function fittedWidth(aspect: number): string {
 /** One side of a spread: a page of the book, a blank page, or the inside cover in grey. */
 function SpreadSide({ page, look, left }: { page: BookPage; look: PublishedLook; left: boolean }) {
   if (isInsideCover(page)) {
-    return (
-      <div
-        role="img"
-        aria-label={page.name}
-        className="w-1/2 self-stretch bg-neutral-200 dark:bg-neutral-700"
-      />
-    );
+    return <div role="img" aria-label={page.name} className="w-1/2 self-stretch bg-muted" />;
   }
   return (
     <div className="w-1/2">

@@ -432,11 +432,11 @@ function PhotoPopup({ photo, onClose }: { photo: PlacedPhoto; onClose: () => voi
     >
       <p className="font-medium">{photo.title}</p>
       {photo.location && (
-        <p className="text-xs text-neutral-600">
+        <p className="text-xs text-muted-foreground">
           <PhotoLocation location={photo.location} />
         </p>
       )}
-      <p className="text-xs text-neutral-600">
+      <p className="text-xs text-muted-foreground">
         {format(photo.takenAt, "MMM d, yyyy")} · {photo.camera}
       </p>
     </Popup>
