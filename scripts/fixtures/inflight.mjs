@@ -96,6 +96,7 @@ export function inflightFixtures() {
       smartalbums: { folder: `${FOLDER}/smart-albums`, files: [] },
       plugins: { folder: `${FOLDER}/plugins`, files: [] },
       gridviews: { folder: `${FOLDER}/grid-views`, files: [] },
+      appearance: { folder: `${FOLDER}/appearance`, files: [] },
       images: imagesByPath([added.photo]),
     },
     "GET /api/photos/published": {

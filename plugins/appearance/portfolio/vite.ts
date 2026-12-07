@@ -1,0 +1,59 @@
+// The Appearance plugin's build step for the portfolio: writes the look saved in the pipeline's
+// Settings → Appearance over the site's theme, as a <style> in the head of index.html
+// (plugins/appearance/docs/README.md).
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import type { HtmlTagDescriptor, Plugin } from "vite";
+import {
+  type Appearance,
+  appearanceCss,
+  isAppearance,
+} from "@servenup/appearance-shared/src/utils/appearance.ts";
+
+/** Where the committed look is, from the repository root, and the local copy that wins when it's there. */
+const LOOK_FILES = [
+  "apps/portfolio/src/data/appearance/APPEARANCE.local.json",
+  "apps/portfolio/src/data/appearance/APPEARANCE.json",
+];
+
+/** The id of the look's <style> tag, so it's easy to find in the page. */
+export const STYLE_ID = "appearance";
+
+/** The JSON in file, or null when it's unreadable. */
+function readJson(file: string): unknown {
+  try {
+    return JSON.parse(readFileSync(file, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The look in the combined list (APPEARANCE.json) at the first of LOOK_FILES that's there, or null
+ * when none is saved or the one saved isn't a look the portfolio can draw.
+ */
+export function readAppearance(root: string): Appearance | null {
+  const file = LOOK_FILES.map((f) => path.join(root, f)).find((f) => existsSync(f));
+  const list = file ? readJson(file) : null;
+  const look: unknown = Array.isArray(list) ? list[0] : null;
+  return isAppearance(look) ? look : null;
+}
+
+/** The look's <style> tag for the head of index.html: none with no look saved or the default one. */
+export function appearanceTags(root: string): HtmlTagDescriptor[] {
+  const look = readAppearance(root);
+  const css = look ? appearanceCss(look) : "";
+  return css ? [{ tag: "style", attrs: { id: STYLE_ID }, children: css, injectTo: "head" }] : [];
+}
+
+/**
+ * Writes the saved look over the portfolio's theme on index.html, and so on every page copied from
+ * it. root is the repository's. In dev it's read again on each page load, so a look saved in the
+ * pipeline shows after a reload.
+ */
+export default function appearancePlugin(root: string): Plugin {
+  return {
+    name: "appearance",
+    transformIndexHtml: () => appearanceTags(root),
+  };
+}

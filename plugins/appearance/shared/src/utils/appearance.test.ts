@@ -1,0 +1,81 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import {
+  type Appearance,
+  DEFAULT_APPEARANCE,
+  PRESETS,
+  READABLE_CONTRAST,
+  appearanceCss,
+  contrast,
+  isAppearance,
+  sameAppearance,
+  textOn,
+  themeVars,
+} from "#utils/appearance";
+
+const paper = PRESETS.find((preset) => preset.name === "Paper")?.appearance ?? DEFAULT_APPEARANCE;
+
+test("the default look writes nothing over the theme file", () => {
+  assert.equal(appearanceCss(DEFAULT_APPEARANCE), "");
+});
+
+test("a look that changes only the light colors leaves the dark ones to the theme file", () => {
+  const look: Appearance = { ...DEFAULT_APPEARANCE, light: paper.light };
+  const css = appearanceCss(look);
+  assert.match(css, /^html:root:not\(\.dark\)\{--background:#f6f1e7;--foreground:#2b2620;/);
+  assert.doesNotMatch(css, /html:root\.dark/);
+  assert.doesNotMatch(css, /--font-body|--radius/);
+});
+
+test("a look's font and corners are set for both sides, before the colors", () => {
+  const css = appearanceCss(paper);
+  assert.match(css, /^html:root\{--font-body:ui-serif,[^}]*;--radius:0\.25rem\}/);
+  assert.match(css, /html:root\.dark\{--background:#1c1a17;/);
+});
+
+test("in-between colors are mixed from the text and the background", () => {
+  const vars = themeVars(paper.light, "light");
+  assert.equal(vars["--card"], "#f6f1e7");
+  assert.equal(vars["--border"], "color-mix(in oklab, #2b2620 9%, #f6f1e7)");
+  assert.equal(themeVars(paper.dark, "dark")["--card"], "color-mix(in oklab, #ede6d8 7%, #1c1a17)");
+});
+
+test("text on the accent color is whichever of white and near-black reads better", () => {
+  assert.equal(textOn("#171717"), "#ffffff");
+  assert.equal(textOn("#d9a066"), "#0a0a0a");
+  assert.equal(themeVars(paper.light, "light")["--primary-foreground"], "#ffffff");
+});
+
+test("contrast is 21 for black on white and 1 for a color on itself, either way round", () => {
+  assert.equal(Math.round(contrast("#000000", "#ffffff")), 21);
+  assert.equal(contrast("#ffffff", "#000000"), contrast("#000000", "#ffffff"));
+  assert.equal(contrast("#8a4b2a", "#8a4b2a"), 1);
+});
+
+test("every preset is a look the portfolio can draw, with readable text and buttons", () => {
+  for (const { name, appearance } of PRESETS) {
+    assert.ok(isAppearance(appearance), name);
+    for (const mode of ["light", "dark"] as const) {
+      const { background, text, accent } = appearance[mode];
+      assert.ok(contrast(text, background) >= READABLE_CONTRAST, `${name} ${mode} text`);
+      assert.ok(contrast(textOn(accent), accent) >= READABLE_CONTRAST, `${name} ${mode} button`);
+    }
+  }
+});
+
+test("a look with an unknown font, a named color or CSS in a color isn't one", () => {
+  assert.equal(isAppearance({ ...paper, font: "comic" }), false);
+  assert.equal(isAppearance({ ...paper, radius: "toString" }), false);
+  assert.equal(isAppearance({ ...paper, light: { ...paper.light, text: "red" } }), false);
+  assert.equal(
+    isAppearance({ ...paper, dark: { ...paper.dark, accent: "#fff;}body{display:none" } }),
+    false,
+  );
+  assert.equal(isAppearance(null), false);
+});
+
+test("two looks are the same only when every part is", () => {
+  assert.ok(sameAppearance(paper, structuredClone(paper)));
+  assert.equal(sameAppearance(paper, { ...paper, radius: "large" }), false);
+  assert.equal(sameAppearance(paper, { ...paper, dark: DEFAULT_APPEARANCE.dark }), false);
+});

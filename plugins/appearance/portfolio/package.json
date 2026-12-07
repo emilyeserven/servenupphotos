@@ -1,0 +1,23 @@
+{
+  "name": "@servenup/appearance-portfolio",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#vite": "./vite.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=dot vite.test.ts"
+  },
+  "dependencies": {
+    "@servenup/appearance-shared": "workspace:*",
+    "@servenup/portfolio": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

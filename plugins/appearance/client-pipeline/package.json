@@ -1,0 +1,42 @@
+{
+  "name": "@servenup/appearance-client-pipeline",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#components/*": {
+      "types": [
+        "./src/components/*.ts",
+        "./src/components/*.tsx",
+        "./src/components/*/index.ts",
+        "./src/components/*"
+      ],
+      "default": "./src/components/*"
+    },
+    "#queries/*": {
+      "types": [
+        "./src/queries/*.ts",
+        "./src/queries/*.tsx",
+        "./src/queries/*/index.ts",
+        "./src/queries/*"
+      ],
+      "default": "./src/queries/*"
+    }
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@servenup/appearance-shared": "workspace:*",
+    "@servenup/client-pipeline": "workspace:*",
+    "@servenup/shared": "workspace:*",
+    "lucide-react": "catalog:",
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "storybook": "catalog:",
+    "typescript": "catalog:"
+  }
+}

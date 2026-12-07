@@ -12,6 +12,7 @@
 // shared.mjs for the portfolio data and pull request they are built from. This file merges them.
 import { albumLayoutsFixtures } from "./fixtures/album-layouts.mjs";
 import { albumsFixtures } from "./fixtures/albums.mjs";
+import { appearanceFixtures } from "./fixtures/appearance.mjs";
 import { bioFixtures } from "./fixtures/bio.mjs";
 import { booksFixtures } from "./fixtures/books.mjs";
 import { bucketFixtures } from "./fixtures/bucket.mjs";
@@ -65,6 +66,7 @@ export function defaultFixtures() {
   return merge([
     albumLayoutsFixtures(),
     albumsFixtures(),
+    appearanceFixtures(),
     bioFixtures(),
     booksFixtures(),
     bucketFixtures(),
