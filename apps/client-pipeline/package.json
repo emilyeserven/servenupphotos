@@ -79,6 +79,7 @@
     "build-storybook": "storybook build --quiet"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "catalog:",
     "@fontsource-variable/manrope": "catalog:",
     "@fontsource/noto-sans-arabic": "catalog:",
     "@fontsource/noto-sans-jp": "catalog:",

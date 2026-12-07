@@ -19,7 +19,7 @@ const MaxBody = 4 << 10
 
 // Fonts are the fonts a look can pick, by the ID the file keeps. The shared list
 // (shared/utils/appearance.ts) has each one's font stack.
-var Fonts = []string{"manrope", "system", "serif", "rounded", "mono"}
+var Fonts = []string{"inter", "manrope", "system", "serif", "rounded", "mono"}
 
 // Radii are how round a look's corners can be, by the ID the file keeps, from square to very
 // round.
@@ -50,8 +50,11 @@ type Colors struct {
 type Appearance struct {
 	// ID is always FileID: there's one look.
 	ID string `json:"id"`
-	// Font is one of Fonts.
+	// Font is the built-in font of all text, one of Fonts.
 	Font string `json:"font"`
+	// HeadingFont is the built-in font of titles and headings, one of Fonts, or "" for the same
+	// font as the text.
+	HeadingFont string `json:"headingFont,omitempty"`
 	// Radius is one of Radii.
 	Radius string `json:"radius"`
 	// Light is the colors while the visitor's Color theme is light.
@@ -120,11 +123,11 @@ func validColors(c Colors, side string) (Colors, string) {
 // Valid checks a and returns it as it will be saved under id, or the message saying what's
 // wrong.
 func Valid(a Appearance, id string) (Appearance, string) {
-	out := Appearance{ID: id, Font: a.Font, Radius: a.Radius}
+	out := Appearance{ID: id, Font: a.Font, HeadingFont: a.HeadingFont, Radius: a.Radius}
 	if id != FileID {
 		return out, fmt.Sprintf("The look's ID is %q.", FileID)
 	}
-	if !slices.Contains(Fonts, a.Font) {
+	if !slices.Contains(Fonts, a.Font) || (a.HeadingFont != "" && !slices.Contains(Fonts, a.HeadingFont)) {
 		return out, fmt.Sprintf("Pick one of these fonts: %s.", strings.Join(Fonts, ", "))
 	}
 	if !slices.Contains(Radii, a.Radius) {
