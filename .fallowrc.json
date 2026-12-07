@@ -44,6 +44,10 @@
         "patterns": ["apps/*/src/**/plugins.gen.ts", "apps/*/src/**/plugins.gen.tsx"]
       },
       {
+        "name": "build-config",
+        "patterns": ["apps/*/vite.config.ts"]
+      },
+      {
         "name": "photo-data",
         "patterns": ["apps/portfolio/src/data/**"]
       },
@@ -65,6 +69,10 @@
       {
         "from": "plugin-lists",
         "allow": ["plugins", "hosts", "shared", "photo-data"]
+      },
+      {
+        "from": "build-config",
+        "allow": ["hosts", "shared", "photo-data"]
       },
       {
         "from": "shared",

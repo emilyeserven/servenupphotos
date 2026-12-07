@@ -6,6 +6,7 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import { physical, rootRoute } from "@tanstack/virtual-file-routes";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { normalizeBasePath } from "@servenup/bff-pipeline/base-path";
 
 // The plugin and slot lists (src/utils/plugins.gen.ts, src/constants/slots.gen.ts) are git-ignored,
 // so they're written here before Vite reads them (docs/generated-files.md).
@@ -41,7 +42,15 @@ const routes = rootRoute("__root.tsx", [
   ...pluginPages().map((dir) => physical("", dir)),
 ]);
 
+/**
+ * The sub-path the pipeline is served under, from BASE_URL, such as "/photo-pipeline/"; "/" when
+ * it's unset. Vite writes it into the built page's asset links and `import.meta.env.BASE_URL`,
+ * which the router's basepath and every API address start with (docs/base-path.md).
+ */
+const base = normalizeBasePath(process.env.BASE_URL);
+
 export default defineConfig({
+  base,
   plugins: [
     tanstackRouter({ target: "react", autoCodeSplitting: true, virtualRouteConfig: routes }),
     react(),
@@ -74,8 +83,12 @@ export default defineConfig({
   server: {
     // In dev, the BFF (bff-pipeline) runs separately; in prod it serves this build itself.
     // BFF_URL is set by docker-compose.dev.yml, where the BFF is another container.
+    // Under a sub-path, the client asks for <base>api/…, which reaches the BFF without the sub-path.
     proxy: {
-      "/api": process.env.BFF_URL ?? "http://localhost:8080",
+      [`${base}api`]: {
+        target: process.env.BFF_URL ?? "http://localhost:8080",
+        rewrite: (path) => path.slice(base.length - 1),
+      },
     },
   },
 });

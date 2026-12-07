@@ -1,5 +1,6 @@
 import path from "node:path";
 import { DEFAULT_NOMINATIM_URL, DEFAULT_WIKIDATA_URL, serverUrl } from "#utils/area-finder.js";
+import { normalizeBasePath } from "#utils/base-path.js";
 import { overpassUrls } from "#utils/overpass.js";
 import { DEFAULT_PHOTON_URL } from "#utils/photon.js";
 import { DEFAULT_TRANSITLAND_URL } from "#utils/transitland.js";
@@ -13,6 +14,11 @@ export const env = {
   clientDist:
     process.env.CLIENT_DIST ??
     path.resolve(import.meta.dirname, "@servenup/client-pipeline/../dist"),
+  /**
+   * The sub-path the pipeline is served under behind a proxy that keeps it, from BASE_URL, such as
+   * "/photo-pipeline/"; "/" (the default) serves it at the root, as before (docs/base-path.md).
+   */
+  basePath: normalizeBasePath(process.env.BASE_URL),
   /** CARTO_KEY from the repo's .env, which CARTO's basemap tiles need; "" when it isn't set. */
   cartoKey: (process.env.CARTO_KEY ?? "").trim(),
   /** The Nominatim server the area search asks: NOMINATIM_URL, or else OpenStreetMap's. */

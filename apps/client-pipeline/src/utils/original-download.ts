@@ -1,3 +1,4 @@
+import { apiUrl } from "#utils/base-path";
 import { isObject, textOf } from "@servenup/shared/utils/values";
 
 /**
@@ -11,5 +12,5 @@ export function originalHref(data: Record<string, unknown>): string | undefined 
   const params = new URLSearchParams({ key });
   const name = textOf(data.file);
   if (name) params.set("name", name);
-  return `/api/photos/original?${params}`;
+  return apiUrl(`/api/photos/original?${params}`);
 }

@@ -65,6 +65,9 @@ const queryClient = new QueryClient({
 
 const router = createRouter({
   routeTree,
+  // The sub-path the pipeline is served under, such as "/photo-pipeline/" (docs/base-path.md): links
+  // and the address bar keep it, and every page's own paths leave it out.
+  basepath: import.meta.env.BASE_URL,
   context: { queryClient },
   defaultViewTransition: pageFade,
   defaultPreload: "intent",

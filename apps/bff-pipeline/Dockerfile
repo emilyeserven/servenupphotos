@@ -25,11 +25,18 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     pnpm install --frozen-lockfile --filter @servenup/bff-pipeline... --filter @servenup/client-pipeline... \
       --filter "./plugins/*/client-pipeline"
 COPY . .
-RUN pnpm --filter @servenup/client-pipeline --filter @servenup/bff-pipeline build
+# The sub-path the pipeline is served under, such as /photo-pipeline (docs/base-path.md). Vite writes
+# it into the client's built pages and asset links, so it's a build arg; "/" serves it at the root.
+# Declared after the install, so changing it rebuilds only from here.
+ARG BASE_URL=/
+RUN BASE_URL="$BASE_URL" pnpm --filter @servenup/client-pipeline --filter @servenup/bff-pipeline build
 RUN pnpm deploy --legacy --filter @servenup/bff-pipeline --prod /out
 
 FROM node:26-slim AS runtime
-ENV NODE_ENV=production PORT=8080 CLIENT_DIST=/app/public
+# The same sub-path, for the BFF to take off requests at run time, matching the client built above
+# unless the container's own BASE_URL says otherwise.
+ARG BASE_URL=/
+ENV NODE_ENV=production PORT=8080 CLIENT_DIST=/app/public BASE_URL=$BASE_URL
 WORKDIR /app
 COPY --from=build /out/package.json ./
 COPY --from=build /out/node_modules ./node_modules

@@ -10,7 +10,8 @@
  * - the old path aliases `@/`, `@shared/` and `@data/`;
  * - a package importing itself by name instead of with `#…`;
  * - an import of a package its layer may not use: shared code and the photo data import no host or
- *   plugin, a host names a plugin only in its generated plugin list, and a plugin part imports only
+ *   plugin, a host names a plugin only in its generated plugin list and another host only in its
+ *   Vite config, and a plugin part imports only
  *   the host it plugs into, `shared/`, the photo data and its own plugin's `shared` part, never
  *   another plugin or another part of its own (a client part can't import a be part).
  *
@@ -86,10 +87,19 @@ function pluginMayImport(from, to) {
   return true;
 }
 
-/** Whether a host may import this package: shared code and photo data, and a plugin only from its plugin list. */
+/**
+ * A host's Vite config, which builds the host rather than running in it, and so may read another
+ * host's build rules, such as the BFF's BASE_URL rule (docs/base-path.md).
+ */
+const VITE_CONFIG = /[\\/]apps[\\/][^\\/]+[\\/]vite\.config\.ts$/;
+
+/**
+ * Whether a host may import this package: shared code and photo data, a plugin only from its plugin
+ * list, and another host only from its Vite config.
+ */
 function hostMayImport(to, file) {
   if (to.layer === "plugin") return PLUGIN_LIST.test(file);
-  return to.layer !== "host";
+  return to.layer !== "host" || VITE_CONFIG.test(file);
 }
 
 /** Whether a package of each layer may import the package `to`, from this file. */
