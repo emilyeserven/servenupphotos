@@ -7,6 +7,7 @@ use (
 	./plugins/album-layouts/be-pipeline
 	./plugins/albums/be-pipeline
 	./plugins/analytics/be-pipeline
+	./plugins/appearance/be-pipeline
 	./plugins/bio/be-pipeline
 	./plugins/books/be-pipeline
 	./plugins/camera-overrides/be-pipeline

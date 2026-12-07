@@ -4,9 +4,10 @@ import { del, put } from "#queries/request";
 import type { FileChange } from "#utils/optimistic";
 import { entryId } from "@servenup/shared/utils/entry-ids";
 
-/** A kind of setting file saved one per entry and combined by Commit: albums' covers and layouts, metadata groups, camera overrides, lens overrides, custom lenses, caption templates, Trips, viewer likes, trip lines, graph presets, gear pictures, Instagram photos, Not Stored posts, photo books, the photo books' standard layouts, the bio, each photo's compare marks, Photo Sets, unedited originals, each photo's related photos or the Smart Albums' rules. */
+/** A kind of setting file saved one per entry and combined by Commit: albums' covers and layouts, metadata groups, camera overrides, lens overrides, custom lenses, caption templates, Trips, viewer likes, trip lines, graph presets, gear pictures, Instagram photos, Not Stored posts, photo books, the photo books' standard layouts, the bio, each photo's compare marks, Photo Sets, unedited originals, each photo's related photos, the Smart Albums' rules or the portfolio's look. */
 type SettingKind =
   | "albumlayouts"
+  | "appearance"
   | "metainfo"
   | "cameras"
   | "lensoverrides"

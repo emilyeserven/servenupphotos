@@ -49,6 +49,7 @@
     "@servenup/album-layouts-portfolio": "workspace:*",
     "@servenup/albums-portfolio": "workspace:*",
     "@servenup/analytics-portfolio": "workspace:*",
+    "@servenup/appearance-portfolio": "workspace:*",
     "@servenup/bio-portfolio": "workspace:*",
     "@servenup/books-portfolio": "workspace:*",
     "@servenup/color-portfolio": "workspace:*",

@@ -191,6 +191,8 @@ function combinedFiles(
     plugins: combinedFile("plugins", "PLUGINS.json", [], branch),
     // Every Grid view is on, so their switches' combined list is empty.
     gridviews: combinedFile("grid-views", "GRIDVIEWS.json", [], branch),
+    // No look is saved, so the portfolio has its own theme and the list is empty.
+    appearance: combinedFile("appearance", "APPEARANCE.json", [], branch),
   };
 }
 

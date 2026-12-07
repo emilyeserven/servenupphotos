@@ -216,6 +216,9 @@ importers:
       '@servenup/albums-client-pipeline':
         specifier: workspace:*
         version: link:../../plugins/albums/client-pipeline
+      '@servenup/appearance-client-pipeline':
+        specifier: workspace:*
+        version: link:../../plugins/appearance/client-pipeline
       '@servenup/bio-client-pipeline':
         specifier: workspace:*
         version: link:../../plugins/bio/client-pipeline
@@ -427,6 +430,9 @@ importers:
       '@servenup/analytics-portfolio':
         specifier: workspace:*
         version: link:../../plugins/analytics/portfolio
+      '@servenup/appearance-portfolio':
+        specifier: workspace:*
+        version: link:../../plugins/appearance/portfolio
       '@servenup/bio-portfolio':
         specifier: workspace:*
         version: link:../../plugins/bio/portfolio
@@ -732,6 +738,68 @@ importers:
       vite:
         specifier: 'catalog:'
         version: 8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
+
+  plugins/appearance/client-pipeline:
+    dependencies:
+      '@servenup/appearance-shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@servenup/client-pipeline':
+        specifier: workspace:*
+        version: link:../../../apps/client-pipeline
+      '@servenup/shared':
+        specifier: workspace:*
+        version: link:../../../shared
+      lucide-react:
+        specifier: 'catalog:'
+        version: 1.69.0(@types/react@19.3.0)(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+    devDependencies:
+      '@storybook/react-vite':
+        specifier: 'catalog:'
+        version: 11.0.2(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-docgen@8.0.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.2(@types/react@19.3.0)(prettier@3.9.10)(react@19.3.1))(typescript@7.0.2)(vite@8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.0
+      storybook:
+        specifier: 'catalog:'
+        version: 11.0.2(@types/react@19.3.0)(prettier@3.9.10)(react@19.3.1)
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  plugins/appearance/portfolio:
+    dependencies:
+      '@servenup/appearance-shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@servenup/portfolio':
+        specifier: workspace:*
+        version: link:../../../apps/portfolio
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: 'catalog:'
+        version: 8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
+
+  plugins/appearance/shared:
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
 
   plugins/bio/client-pipeline:
     dependencies:
