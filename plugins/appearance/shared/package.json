@@ -16,6 +16,9 @@
   "scripts": {
     "test": "node --import ../../../scripts/test-aliases-register.mjs --test --test-reporter=dot \"src/utils/*.test.ts\""
   },
+  "dependencies": {
+    "@servenup/shared": "workspace:*"
+  },
   "devDependencies": {
     "@types/node": "catalog:",
     "typescript": "catalog:"

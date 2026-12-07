@@ -57,6 +57,12 @@ export interface PortfolioPluginManifest {
   /** The pages it lists in the site menu. */
   views?: PluginView[];
   /**
+   * The pages of the views the site's owner made main, in order, such as `["/grid", "/albums"]`:
+   * every plugin's views are placed by this list instead of by their own `main` and `order`, and a
+   * view not on it is a lesser one. Left out, each view's plugin decides.
+   */
+  mainViews?: readonly string[];
+  /**
    * The components the plugin adds to each slot, in order. A slot is a place in the portfolio's
    * pages marked `<Slot id="…" />`; `SlotId` lists them all, and `SlotProps` what each passes.
    */

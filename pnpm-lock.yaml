@@ -750,6 +750,9 @@ importers:
       '@servenup/shared':
         specifier: workspace:*
         version: link:../../../shared
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.106.1(@types/react@19.3.0)(react@19.3.1)
       lucide-react:
         specifier: 'catalog:'
         version: 1.69.0(@types/react@19.3.0)(react@19.3.1)
@@ -781,6 +784,9 @@ importers:
       '@servenup/portfolio':
         specifier: workspace:*
         version: link:../../../apps/portfolio
+      '@servenup/shared':
+        specifier: workspace:*
+        version: link:../../../shared
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -793,6 +799,10 @@ importers:
         version: 8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
 
   plugins/appearance/shared:
+    dependencies:
+      '@servenup/shared':
+        specifier: workspace:*
+        version: link:../../../shared
     devDependencies:
       '@types/node':
         specifier: 'catalog:'

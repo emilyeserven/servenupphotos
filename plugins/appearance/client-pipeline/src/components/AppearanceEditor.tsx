@@ -1,6 +1,5 @@
 import { LookPreview } from "#components/LookPreview";
 import { ModeColorFields } from "#components/ModeColorFields";
-import { saveAppearanceMutation } from "#queries/appearance";
 import {
   type Appearance,
   FONTS,
@@ -11,10 +10,8 @@ import {
   type RadiusId,
   sameAppearance,
 } from "@servenup/appearance-shared/src/utils/appearance";
-import { SaveState } from "@servenup/client-pipeline/src/components/save-state";
 import { SectionTitle } from "@servenup/client-pipeline/src/components/section-title";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
-import { useDelayedDraft } from "@servenup/client-pipeline/src/hooks/use-delayed-draft";
 import { Segmented } from "@servenup/shared/components/Segmented";
 
 /** The fonts and corner sizes as the choices of their buttons, in the lists' order. */
@@ -57,22 +54,31 @@ function PresetButtons({ look, onPick }: { look: Appearance; onPick: (look: Appe
   );
 }
 
+/** The look with a preset's font, corners and colors, keeping everything else it has. */
+function withPreset(look: Appearance, preset: Appearance): Appearance {
+  const { font, radius, light, dark } = preset;
+  return { ...look, font, radius, light, dark };
+}
+
 /**
- * The portfolio's look being picked: presets, font, corners and each side's colors beside a
- * preview of that side. Each change shows in the previews at once and is saved as a change
- * waiting for Commit shortly after. saved is the look the next Commit has.
+ * The portfolio's colors, font and corners being picked: presets, font, corners and each side's
+ * colors beside a preview of that side. Each change is handed to onChange and shows in the
+ * previews at once.
  */
-export function AppearanceEditor({ saved }: { saved: Appearance }) {
-  const { value: look, update, error, saving } = useDelayedDraft(saved, saveAppearanceMutation);
+export function AppearanceEditor({
+  look,
+  onChange: update,
+}: {
+  look: Appearance;
+  /** Called with the whole look when one of its parts changes. */
+  onChange: (look: Appearance) => void;
+}) {
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <section className="flex flex-col gap-2">
-          <SectionTitle>Start from</SectionTitle>
-          <PresetButtons look={look} onPick={update} />
-        </section>
-        <SaveState saving={saving} error={error} />
-      </div>
+      <section className="flex flex-col gap-2">
+        <SectionTitle>Start from</SectionTitle>
+        <PresetButtons look={look} onPick={(preset) => update(withPreset(look, preset))} />
+      </section>
       <div className="flex flex-wrap gap-6">
         <section className="flex flex-col items-start gap-2">
           <SectionTitle>Font</SectionTitle>

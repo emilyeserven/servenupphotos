@@ -3,6 +3,15 @@
   "private": true,
   "type": "module",
   "imports": {
+    "#utils/*": {
+      "types": [
+        "./src/utils/*.ts",
+        "./src/utils/*.tsx",
+        "./src/utils/*/index.ts",
+        "./src/utils/*"
+      ],
+      "default": "./src/utils/*"
+    },
     "#vite": "./vite.ts"
   },
   "exports": {
@@ -13,7 +22,8 @@
   },
   "dependencies": {
     "@servenup/appearance-shared": "workspace:*",
-    "@servenup/portfolio": "workspace:*"
+    "@servenup/portfolio": "workspace:*",
+    "@servenup/shared": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:",

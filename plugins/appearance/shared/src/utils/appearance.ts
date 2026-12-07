@@ -66,6 +66,12 @@ export interface Appearance {
   light: ModeColors;
   /** The colors while it's dark. */
   dark: ModeColors;
+  /**
+   * The pages of the portfolio views shown as main features (big tiles in the site menu and on the
+   * homepage), in order, such as "/map"; every other view is a lesser one. Left out, each view's
+   * plugin decides, and an empty list makes none main.
+   */
+  mainViews?: string[];
 }
 
 /** The look the portfolio has with nothing saved: the same as its own theme file. */
@@ -131,7 +137,19 @@ function isColors(value: unknown): value is ModeColors {
   );
 }
 
-/** Whether value is a look the portfolio can draw: a known font and corner size, and hex colors. */
+/** Whether value is left out or a list of pages, as a look's main features are. */
+function isPages(value: unknown): boolean {
+  return (
+    value === undefined ||
+    (Array.isArray(value) &&
+      value.every((page) => typeof page === "string" && page.startsWith("/")))
+  );
+}
+
+/**
+ * Whether value is a look the portfolio can draw: a known font and corner size, hex colors and,
+ * when it picks them, main features given as pages.
+ */
 export function isAppearance(value: unknown): value is Appearance {
   const look = value as Partial<Appearance> | null;
   return (
@@ -139,7 +157,8 @@ export function isAppearance(value: unknown): value is Appearance {
     Object.hasOwn(FONTS, look.font ?? "") &&
     Object.hasOwn(RADII, look.radius ?? "") &&
     isColors(look.light) &&
-    isColors(look.dark)
+    isColors(look.dark) &&
+    isPages(look.mainViews)
   );
 }
 
@@ -148,7 +167,7 @@ function sameColors(a: ModeColors, b: ModeColors): boolean {
   return a.background === b.background && a.text === b.text && a.accent === b.accent;
 }
 
-/** Whether two looks are the same in every part. */
+/** Whether two looks have the same font, corners and colors, whatever else they keep. */
 export function sameAppearance(a: Appearance, b: Appearance): boolean {
   return (
     a.font === b.font &&
