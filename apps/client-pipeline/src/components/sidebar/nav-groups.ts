@@ -5,6 +5,7 @@ import {
   LayoutGridIcon,
   type LucideIcon,
   MessageSquareQuoteIcon,
+  PaintbrushIcon,
   PaletteIcon,
   PlaneIcon,
   PuzzleIcon,
@@ -98,6 +99,7 @@ export const navGroups: readonly NavGroup[] = [
   {
     title: "Publish",
     items: [
+      { title: "Portfolio Appearance", url: "/appearance", icon: PaintbrushIcon },
       {
         title: "Prompts",
         url: "/prompts",

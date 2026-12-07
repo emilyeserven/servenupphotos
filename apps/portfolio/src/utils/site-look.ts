@@ -1,20 +1,24 @@
-import type { SiteLook } from "#utils/plugin-manifest";
-import { portfolioPlugins } from "#utils/plugins.gen";
+import { SAVED_LOOK } from "#utils/saved-look";
+import type { HomepageLook, Logo } from "@servenup/shared/utils/appearance";
 
 /** The site's name while its owner hasn't picked one. */
 const DEFAULT_SITE_NAME = "Serven Up Photos";
 
-/** The first switched-on plugin's site look, read the first time it's asked for. */
-let look: SiteLook | undefined;
+/** What the site's owner picked for the whole site beyond its colors: its name, logo and homepage layout. */
+export interface SiteLook {
+  /** The site's name, on the homepage and in the link back to it; the portfolio's own when left out. */
+  name?: string;
+  /** The logo the homepage shows in place of the name, which becomes its alt text. */
+  logo?: Logo;
+  homepage?: HomepageLook;
+}
 
 /**
- * The site's name, logo and homepage layout as its owner picked them (a plugin's `siteLook`), or
- * an empty one while no plugin gives it. It's read on the first call rather than at load, since
- * the plugins' components import this file while `plugins.gen.ts` is still loading them.
+ * The site's name, logo and homepage layout as its owner picked them on the pipeline's Portfolio
+ * Appearance page, or an empty one while no look is saved (`docs/portfolio-appearance.md`).
  */
 export function siteLook(): SiteLook {
-  look ??= portfolioPlugins.find((plugin) => plugin.siteLook)?.siteLook ?? {};
-  return look;
+  return { name: SAVED_LOOK?.siteName, logo: SAVED_LOOK?.logo, homepage: SAVED_LOOK?.homepage };
 }
 
 /** The site's name: the one its owner picked, or the portfolio's own. */

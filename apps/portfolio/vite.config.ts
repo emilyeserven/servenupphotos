@@ -8,6 +8,7 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import { physical, rootRoute } from "@tanstack/virtual-file-routes";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
+import { portfolioAppearance } from "#appearance";
 import { photoPreviewPages } from "#photo-previews";
 import { privatePhotoNotes } from "#private-notes";
 
@@ -140,6 +141,8 @@ export default defineConfig(async ({ command }) => {
       privatePhotoNotes(),
       // Pages at /photos/<id>/ whose link previews show the photo; see docs/photo-viewer.md.
       photoPreviewPages(path.join(import.meta.dirname, "src/data/photos/ALLPHOTOS.json")),
+      // The look picked on the pipeline's Portfolio Appearance page; see docs/portfolio-appearance.md.
+      portfolioAppearance(root),
       ...(await pluginVitePlugins(parts)),
     ],
     resolve: {

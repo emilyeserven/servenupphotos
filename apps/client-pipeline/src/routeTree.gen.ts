@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AllPhotosRouteImport } from './routes/all-photos'
 import { Route as AltTextRouteImport } from './routes/alt-text'
+import { Route as AppearanceRouteImport } from './routes/appearance'
 import { Route as BucketRouteImport } from './routes/bucket'
 import { Route as BulkUploadRouteImport } from './routes/bulk-upload'
 import { Route as DescribeStyleRouteImport } from './routes/describe-style'
@@ -91,6 +92,11 @@ const AllPhotosRoute = AllPhotosRouteImport.update({
 const AltTextRoute = AltTextRouteImport.update({
   id: '/alt-text',
   path: '/alt-text',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppearanceRoute = AppearanceRouteImport.update({
+  id: '/appearance',
+  path: '/appearance',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BucketRoute = BucketRouteImport.update({
@@ -425,6 +431,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/all-photos': typeof AllPhotosRoute
   '/alt-text': typeof AltTextRoute
+  '/appearance': typeof AppearanceRoute
   '/bucket': typeof BucketRoute
   '/bulk-upload': typeof BulkUploadRoute
   '/describe-style': typeof DescribeStyleRoute
@@ -495,6 +502,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/all-photos': typeof AllPhotosRoute
   '/alt-text': typeof AltTextRoute
+  '/appearance': typeof AppearanceRoute
   '/bucket': typeof BucketRoute
   '/bulk-upload': typeof BulkUploadRoute
   '/describe-style': typeof DescribeStyleRoute
@@ -563,6 +571,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/all-photos': typeof AllPhotosRoute
   '/alt-text': typeof AltTextRoute
+  '/appearance': typeof AppearanceRoute
   '/bucket': typeof BucketRoute
   '/bulk-upload': typeof BulkUploadRoute
   '/describe-style': typeof DescribeStyleRoute
@@ -635,6 +644,7 @@ export interface FileRouteTypes {
     | '/'
     | '/all-photos'
     | '/alt-text'
+    | '/appearance'
     | '/bucket'
     | '/bulk-upload'
     | '/describe-style'
@@ -705,6 +715,7 @@ export interface FileRouteTypes {
     | '/'
     | '/all-photos'
     | '/alt-text'
+    | '/appearance'
     | '/bucket'
     | '/bulk-upload'
     | '/describe-style'
@@ -772,6 +783,7 @@ export interface FileRouteTypes {
     | '/'
     | '/all-photos'
     | '/alt-text'
+    | '/appearance'
     | '/bucket'
     | '/bulk-upload'
     | '/describe-style'
@@ -843,6 +855,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AllPhotosRoute: typeof AllPhotosRoute
   AltTextRoute: typeof AltTextRoute
+  AppearanceRoute: typeof AppearanceRoute
   BucketRoute: typeof BucketRoute
   BulkUploadRoute: typeof BulkUploadRoute
   DescribeStyleRoute: typeof DescribeStyleRoute
@@ -924,6 +937,13 @@ declare module '@tanstack/react-router' {
       path: '/alt-text'
       fullPath: '/alt-text'
       preLoaderRoute: typeof AltTextRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/appearance': {
+      id: '/appearance'
+      path: '/appearance'
+      fullPath: '/appearance'
+      preLoaderRoute: typeof AppearanceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bucket': {
@@ -1432,6 +1452,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AllPhotosRoute: AllPhotosRoute,
   AltTextRoute: AltTextRoute,
+  AppearanceRoute: AppearanceRoute,
   BucketRoute: BucketRoute,
   BulkUploadRoute: BulkUploadRoute,
   DescribeStyleRoute: DescribeStyleRoute,

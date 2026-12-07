@@ -1,5 +1,6 @@
 import type { PluginView } from "#utils/plugin-manifest";
 import { portfolioPlugins } from "#utils/plugins.gen";
+import { SAVED_LOOK } from "#utils/saved-look";
 import { placeViews } from "@servenup/shared/utils/view-placement";
 
 /** A plugin's page as the site menu lists it: a main view, such as the Grid, or a lesser one, such as Albums. */
@@ -17,10 +18,10 @@ const pluginViews: PluginView[] = portfolioPlugins.flatMap((p) =>
 );
 
 /**
- * The pages the site's owner made main views, in order, when a switched-on plugin gives them, such
- * as the Appearance plugin's Settings page; without one, each view's own plugin decides.
+ * The pages the site's owner made main views, in order, on the pipeline's Portfolio Appearance
+ * page; without a pick, each view's own plugin decides.
  */
-const pickedMainViews = portfolioPlugins.find((p) => p.mainViews)?.mainViews;
+const pickedMainViews = SAVED_LOOK?.mainViews;
 
 const placed = placeViews(pluginViews, pickedMainViews);
 

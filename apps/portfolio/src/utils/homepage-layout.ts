@@ -3,7 +3,7 @@ import type {
   HomepageLook,
   PhotoNamePlace,
   TilesPlace,
-} from "#utils/plugin-manifest";
+} from "@servenup/shared/utils/appearance";
 
 /** The homepage's layout with every part decided: the owner's pick, or the usual place. */
 export interface HomepageLayout {

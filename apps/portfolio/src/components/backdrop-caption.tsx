@@ -2,7 +2,7 @@ import { MapPin } from "lucide-react";
 import { PluginLink } from "#components/plugin-link";
 import { mapViewOf } from "#components/view-on-map-link";
 import { PHOTO_NAME_CLASS } from "#utils/homepage-layout";
-import type { PhotoNamePlace } from "#utils/plugin-manifest";
+import type { PhotoNamePlace } from "@servenup/shared/utils/appearance";
 import type { Photo } from "@servenup/shared/utils/photos";
 import { cn } from "@servenup/shared/utils/utils";
 

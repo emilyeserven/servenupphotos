@@ -1,12 +1,12 @@
 import { FROSTED } from "#components/backdrop-caption";
-import type { SiteLogo } from "#utils/plugin-manifest";
+import type { Logo } from "@servenup/shared/utils/appearance";
 import { cn } from "@servenup/shared/utils/utils";
 
 /**
  * The homepage's title on frosted glass: the site's name in big letters, or its logo in the
  * name's place, with the name as the logo's alt text so the page's heading still says it.
  */
-export function HomepageTitle({ name, logo }: { name: string; logo?: SiteLogo }) {
+export function HomepageTitle({ name, logo }: { name: string; logo?: Logo }) {
   return (
     <h1
       className={cn(

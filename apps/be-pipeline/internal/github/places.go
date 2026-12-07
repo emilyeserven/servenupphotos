@@ -34,7 +34,11 @@ var (
 	// plugin, named by its ID, which the portfolio's build reads to leave out
 	// the plugins that are off.
 	PluginSwitches = EntryKind{Name: "plugin switch", Folder: "plugins", AllFile: "PLUGINS.json"}
-	entryKinds     = []EntryKind{Places, Localizations, PluginSwitches}
+	// Appearance is the portfolio's look from the Portfolio Appearance page, one
+	// file, appearance/site.json, which the portfolio's build writes over its
+	// theme (docs/portfolio-appearance.md).
+	Appearance = EntryKind{Name: "portfolio look", Folder: "appearance", AllFile: "APPEARANCE.json"}
+	entryKinds = []EntryKind{Places, Localizations, PluginSwitches, Appearance}
 )
 
 // EntryKindByFolder returns the entry kind whose folder is folder, such as

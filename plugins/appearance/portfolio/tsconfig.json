@@ -1,4 +1,0 @@
-{
-  "extends": "../../../apps/portfolio/tsconfig.json",
-  "include": ["src", "vite.ts"]
-}
