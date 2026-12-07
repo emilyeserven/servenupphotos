@@ -372,7 +372,8 @@ The BFF gzips its JSON, scripts and styles, and tells browsers to keep the app's
 
 1. In Coolify, add a resource from this repository with the **Docker Compose** build pack and `/docker-compose.yml` as the Compose file.
 2. Under **Environment Variables**, set `PIPELINE_PORT` to a host port no other app on the Pi uses (it starts at `8080`, the default in `docker-compose.yml`, and Coolify keeps your value when the Compose file changes; [defaults](https://github.com/coollabsio/coolify-docs/blob/main/content/docs/applications/builds/docker-compose.mdx)).
-3. Leave the services' domains empty and deploy. Open `http://<pi-hostname>:<PIPELINE_PORT>`, such as the Pi's Tailscale name; the pipeline has no login, so keep that port on a private network like a tailnet.
+3. To serve the pipeline under a sub-path of a host your reverse proxy shares with other apps, such as `/photo-pipeline`, also set `BASE_URL` to it ([sub-path](docs/base-path.md)); leave it unset to serve it at the root.
+4. Leave the services' domains empty and deploy. Open `http://<pi-hostname>:<PIPELINE_PORT>`, such as the Pi's Tailscale name; the pipeline has no login, so keep that port on a private network like a tailnet.
 
 The `./apps/portfolio/src/data` folder mounted into `be-pipeline` starts empty under Coolify, which keeps relative bind folders in its own folder; the backend then downloads the photo data from GitHub instead. Settings stay on the `pipeline-data` volume across deploys.
 

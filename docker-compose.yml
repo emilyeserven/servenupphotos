@@ -27,8 +27,13 @@ services:
     build:
       context: .
       dockerfile: apps/bff-pipeline/Dockerfile
+      # The sub-path behind a reverse proxy that keeps it, such as /photo-pipeline; "/" serves the
+      # pipeline at the root. Built into the client and read by the BFF, so it's set in both (docs/base-path.md).
+      args:
+        - BASE_URL=${BASE_URL:-/}
     environment:
       PORT: "8080"
+      BASE_URL: ${BASE_URL:-/}
       API_URL: http://be-pipeline:8081
       # From .env, for the routes the BFF answers itself (docs/bff-routes.md): the basemap key, the area search's servers and the transit look-ups'.
       CARTO_KEY: ${CARTO_KEY:-}

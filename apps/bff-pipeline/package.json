@@ -3,6 +3,11 @@
   "private": true,
   "type": "module",
   "imports": {
+    "#app": {
+      "types": "./src/app.ts",
+      "source": "./src/app.ts",
+      "default": "./dist/app.js"
+    },
     "#env": {
       "types": "./src/env.ts",
       "source": "./src/env.ts",
@@ -19,12 +24,15 @@
       "default": "./dist/utils/*"
     }
   },
+  "exports": {
+    "./base-path": "./src/utils/base-path.ts"
+  },
   "scripts": {
     "dev": "tsx watch --conditions=source src/index.ts",
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "tsx --conditions=source --test --test-reporter=dot src/utils/*.test.ts"
+    "test": "tsx --conditions=source --test --test-reporter=dot src/*.test.ts src/utils/*.test.ts"
   },
   "dependencies": {
     "@fastify/compress": "catalog:",

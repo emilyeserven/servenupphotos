@@ -1,9 +1,10 @@
 import { type ErrorBody, apiErrorOf } from "#queries/errors";
+import { apiUrl } from "#utils/base-path";
 
 /**
  * Sends a request to the pipeline's API and reads its JSON answer. A failed request becomes an
  * error carrying the backend's message, so the user sees why, and GitHub's answer when a GitHub
- * call is what failed.
+ * call is what failed. An `/api/…` url is asked for under the pipeline's sub-path (`apiUrl`).
  */
 export async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
   return (await requestJsonResponse<T>(url, init)).data;
@@ -20,7 +21,7 @@ export async function requestJsonResponse<T>(
   url: string,
   init?: RequestInit,
 ): Promise<JsonResponse<T>> {
-  const res = await fetch(url, init);
+  const res = await fetch(apiUrl(url), init);
   const json = (await res.json().catch(() => null)) as (T & ErrorBody) | null;
   if (!res.ok) throw apiErrorOf(url, res.status, json);
   return { data: json as T, headers: res.headers };
@@ -71,7 +72,7 @@ export interface BlobResponse {
  * the same error as `requestJson`'s, read from the backend's JSON error body.
  */
 export async function requestBlob(url: string, init?: RequestInit): Promise<BlobResponse> {
-  const res = await fetch(url, init);
+  const res = await fetch(apiUrl(url), init);
   if (!res.ok) {
     const json = (await res.json().catch(() => null)) as ErrorBody | null;
     throw apiErrorOf(url, res.status, json);

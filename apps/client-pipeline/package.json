@@ -138,6 +138,7 @@
     "zustand": "catalog:"
   },
   "devDependencies": {
+    "@servenup/bff-pipeline": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@tanstack/router-plugin": "catalog:",
