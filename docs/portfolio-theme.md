@@ -11,6 +11,7 @@ To change the colors, font and corners without editing the file, the [Appearance
 `:root` holds the light colors and `.dark` the dark ones, which apply while a visitor's [Color theme](portfolio-settings.md) is dark. Change a color in both. A variable ending in `-foreground` is the text drawn on the color it's named for, so the two need enough contrast with each other.
 
 - `--font-body`: the font of all text. A new font also needs its `@import` in `styles.css`, where Manrope's is.
+- `--font-headings`: the font of titles and headings (every `h1` to `h6`); the text font unless it's set apart.
 - `--radius`: how round corners are. Buttons, cards and menus work theirs out from it.
 - `--background`, `--foreground`: the page and its text.
 - `--card`, `--popover`: boxes on the page and menus over it, map popups included.

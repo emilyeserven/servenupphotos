@@ -57,6 +57,8 @@ func TestSaveRefusesWhatThePortfolioCantDraw(t *testing.T) {
 		"a script logo":         {"/appearance/site", with("logo", `{"url":"javascript:alert(1)","width":10,"height":10}`)},
 		"a quoted logo":         {"/appearance/site", with("logo", `{"url":"https://cdn.example/a.png\" onload=\"x","width":10,"height":10}`)},
 		"a sizeless logo":       {"/appearance/site", with("logo", `{"url":"https://cdn.example/a.png","width":0,"height":10}`)},
+		"css in a font name":    {"/appearance/site", with("googleFonts", `{"body":"Lobster;}body{display:none"}`)},
+		"a link in a font name": {"/appearance/site", with("googleFonts", `{"heading":"Lobster&family=Evil"}`)},
 		"an unknown tile place": {"/appearance/site", with("homepage", `{"tiles":"sideways"}`)},
 	}
 	for name, c := range cases {
@@ -113,5 +115,18 @@ func TestALookWithoutSitePartsKeepsThemOut(t *testing.T) {
 	saved := data.Entry.(Appearance)
 	if saved.SiteName != "" || saved.Logo != nil || saved.Homepage != nil {
 		t.Errorf("saved %+v, want no site name, logo or homepage layout", saved)
+	}
+}
+
+func TestSaveTidiesGoogleFontNamesAndDropsAnEmptyPair(t *testing.T) {
+	data := &plugintest.Data{}
+	send(t, data, http.MethodPut, "/appearance/site", with("googleFonts", `{"body":"  Playfair   Display ","heading":""}`))
+	got := data.Entry.(Appearance).GoogleFonts
+	if got == nil || *got != (GoogleFonts{Body: "Playfair Display"}) {
+		t.Errorf("saved Google Fonts %+v, want Playfair Display for the text alone", got)
+	}
+	send(t, data, http.MethodPut, "/appearance/site", with("googleFonts", `{"body":" ","heading":""}`))
+	if got := data.Entry.(Appearance).GoogleFonts; got != nil {
+		t.Errorf("saved Google Fonts %+v, want none for an empty pair", got)
 	}
 }

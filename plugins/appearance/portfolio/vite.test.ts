@@ -51,6 +51,20 @@ test("the committed look becomes one style tag in the head", () => {
   assert.match(String(tag.children), /--background:#f6f1e7/);
 });
 
+test("a look's Google Fonts are loaded by links ahead of its style", () => {
+  const look = { ...paper, googleFonts: { body: "Playfair Display", heading: "Lobster" } };
+  const tags = appearanceTags(repo({ [`${DATA}/APPEARANCE.json`]: [look] }));
+  assert.deepEqual(
+    tags.map((tag) => tag.attrs?.rel ?? tag.tag),
+    ["preconnect", "preconnect", "stylesheet", "style"],
+  );
+  assert.equal(
+    tags[2]?.attrs?.href,
+    "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lobster:wght@400;500;600;700&display=swap",
+  );
+  assert.match(String(tags[3]?.children), /--font-headings:"Lobster", "Playfair Display",/);
+});
+
 test("the local copy wins over the committed look", () => {
   const root = repo({
     [`${DATA}/APPEARANCE.json`]: [paper],

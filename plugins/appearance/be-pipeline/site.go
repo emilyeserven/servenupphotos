@@ -28,6 +28,40 @@ var (
 	TilesPlaces     = []string{"under-title", "top", "bottom"}
 )
 
+// fontFamily is a Google Fonts family name as the look file keeps it, such as "Playfair Display":
+// letters, digits and single spaces, so it can go into a link and a CSS rule as it is.
+var fontFamily = regexp.MustCompile(`^[A-Za-z0-9]+( [A-Za-z0-9]+)*$`)
+
+// maxFontFamily is the most characters of a Google Fonts family name.
+const maxFontFamily = 60
+
+// GoogleFonts are the fonts from Google Fonts a look uses in place of its built-in font, by their
+// family names. Either can be "".
+type GoogleFonts struct {
+	// Body is the family for all text, or "" for the look's built-in font.
+	Body string `json:"body,omitempty"`
+	// Heading is the family for titles and headings, or "" for the same font as the text.
+	Heading string `json:"heading,omitempty"`
+}
+
+// validGoogleFonts is the fonts with their names tidied to single spaces, or the message saying
+// which isn't a family name. Nil, or one with both left empty, comes back nil.
+func validGoogleFonts(g *GoogleFonts) (*GoogleFonts, string) {
+	if g == nil {
+		return nil, ""
+	}
+	out := GoogleFonts{Body: strings.Join(strings.Fields(g.Body), " "), Heading: strings.Join(strings.Fields(g.Heading), " ")}
+	for _, name := range []string{out.Body, out.Heading} {
+		if name != "" && (len(name) > maxFontFamily || !fontFamily.MatchString(name)) {
+			return nil, fmt.Sprintf("Give a Google Font by its name, such as Playfair Display, not %q.", name)
+		}
+	}
+	if out == (GoogleFonts{}) {
+		return nil, ""
+	}
+	return &out, ""
+}
+
 // Logo is the site's logo: a picture in R2, put there by POST /appearance/logo, which the
 // homepage shows in place of the site's name.
 type Logo struct {
@@ -87,7 +121,7 @@ func validHomepage(h *Homepage) (*Homepage, string) {
 	return &out, ""
 }
 
-// validSite is out with a's site name, logo and homepage layout checked and added, or the
+// validSite is out with a's site name, logo, homepage layout and Google Fonts checked and added, or the
 // message saying what's wrong.
 func validSite(out, a Appearance) (Appearance, string) {
 	out.SiteName = strings.TrimSpace(a.SiteName)
@@ -98,6 +132,9 @@ func validSite(out, a Appearance) (Appearance, string) {
 	if out.Logo, problem = validLogo(a.Logo); problem != "" {
 		return out, problem
 	}
-	out.Homepage, problem = validHomepage(a.Homepage)
+	if out.Homepage, problem = validHomepage(a.Homepage); problem != "" {
+		return out, problem
+	}
+	out.GoogleFonts, problem = validGoogleFonts(a.GoogleFonts)
 	return out, problem
 }

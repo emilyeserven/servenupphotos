@@ -6,7 +6,12 @@ import {
   PRESETS,
   READABLE_CONTRAST,
   appearanceCss,
+  bodyFont,
   contrast,
+  googleFamilies,
+  googleFontsUrl,
+  headingFont,
+  isFontFamily,
   isAppearance,
   sameAppearance,
   textOn,
@@ -31,6 +36,40 @@ test("a look's font and corners are set for both sides, before the colors", () =
   const css = appearanceCss(paper);
   assert.match(css, /^html:root\{--font-body:ui-serif,[^}]*;--radius:0\.25rem\}/);
   assert.match(css, /html:root\.dark\{--background:#1c1a17;/);
+});
+
+test("a Google Font goes ahead of the built-in font, and a heading font ahead of the text's", () => {
+  const look: Appearance = {
+    ...DEFAULT_APPEARANCE,
+    googleFonts: { body: "Playfair Display", heading: "Lobster" },
+  };
+  assert.match(bodyFont(look), /^"Playfair Display", "Manrope Variable",/);
+  assert.match(headingFont(look) ?? "", /^"Lobster", "Playfair Display", "Manrope Variable",/);
+  assert.equal(headingFont(DEFAULT_APPEARANCE), undefined);
+  const css = appearanceCss(look);
+  assert.match(css, /^html:root\{--font-body:"Playfair Display",[^;]*;--font-headings:"Lobster",/);
+  assert.deepEqual(googleFamilies(look), ["Playfair Display", "Lobster"]);
+  assert.deepEqual(
+    googleFamilies({ ...look, googleFonts: { body: "Lobster", heading: "Lobster" } }),
+    ["Lobster"],
+  );
+  assert.deepEqual(googleFamilies(DEFAULT_APPEARANCE), []);
+});
+
+test("the Google Fonts link asks for each family with its spaces as plus signs", () => {
+  assert.equal(
+    googleFontsUrl(["Playfair Display", "Lobster"]),
+    "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lobster:wght@400;500;600;700&display=swap",
+  );
+});
+
+test("a font name with anything but letters, digits and single spaces isn't a family", () => {
+  assert.ok(isFontFamily("M PLUS 1p"));
+  assert.equal(isFontFamily("Lobster;}body{display:none"), false);
+  assert.equal(isFontFamily("Lobster&family=Evil"), false);
+  assert.equal(isFontFamily("Two  Spaces"), false);
+  assert.equal(isAppearance({ ...paper, googleFonts: { body: "Lobster" } }), true);
+  assert.equal(isAppearance({ ...paper, googleFonts: { heading: 'A"B' } }), false);
 });
 
 test("in-between colors are mixed from the text and the background", () => {

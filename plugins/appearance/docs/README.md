@@ -1,6 +1,6 @@
 # Appearance
 
-The **Appearance** plugin (`plugins/appearance/`) changes how the portfolio looks without editing code: **Settings → Appearance** in the pipeline picks its colors in light and in dark, its font and how round its corners are, with a preview, its name or logo and how its homepage is laid out, and which of its views are main features, and the portfolio's next build has them.
+The **Appearance** plugin (`plugins/appearance/`) changes how the portfolio looks without editing code: **Settings → Appearance** in the pipeline picks its colors in light and in dark, its font (one of its own or any from Google Fonts) and how round its corners are, with a preview, its name or logo and how its homepage is laid out, and which of its views are main features, and the portfolio's next build has them.
 
 It's for someone running their own copy of the site: the look is kept in their photo data, not in the code, so pulling a newer version of the code never conflicts with it. It was the first plugin whose `vite.ts` reads a file its own Settings page saves.
 
@@ -9,7 +9,7 @@ It's for someone running their own copy of the site: the look is kept in their p
 **Settings → Appearance** (`/settings/appearance`, `client-pipeline/src/components/AppearanceSettings.tsx`) has:
 
 - **Start from:** presets that fill in everything below. **Default** is the portfolio's own look, so picking it undoes a change.
-- **Font:** Manrope, which the site ships with, or one of four stacks of fonts already on a visitor's device (System, Serif, Rounded, Monospace), so nothing more is downloaded ([Modern Font Stacks](https://modernfontstacks.com/)).
+- **Fonts:** one picker. Manrope, whose files the site ships with, and four stacks of fonts already on a visitor's device (System, Serif, Rounded, Monospace) need nothing from anywhere else ([Modern Font Stacks](https://modernfontstacks.com/)); **Google Font** is the last choice ([Google Fonts](#google-fonts)).
 - **Corners:** Square, Slight, Rounded or Very round.
 - **Light colors** and **Dark colors:** three colors each (**Background**, **Text** and **Accent**), beside a small mock of a portfolio page drawn with them. A warning shows while the text's contrast with the background is under 4.5 to 1, the least WCAG asks of body text ([WCAG 2.2, Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)).
 
@@ -42,6 +42,24 @@ Each part left alone keeps its usual place, so with nothing picked the homepage 
 
 > **Frontend analogy:** the layout choices are variant props: three small enums that pick between sets of flexbox classes, the way a design system's `align="left"` does.
 
+## Google Fonts
+
+Choosing **Google Font** in the **Fonts** picker opens two fields under it, which take the name of any font from [Google Fonts](https://fonts.google.com/), typed as it's listed there, such as Playfair Display:
+
+- **Font for text** is for all of the portfolio's text.
+- **Font for headings** is for titles and headings alone (`h1` to `h6`), so a display font can sit over plain body text. Left empty, headings use the text's font.
+
+Each is kept once its field is left or Enter is pressed, and an empty field takes the font off. The pipeline loads the font too, so the previews draw with it, and a note says so when Google sends no font by that name, since a misspelled name would otherwise only fall back without a word.
+
+- **The font chosen before is the fallback.** The look keeps the built-in font that was chosen before Google Font; the Google Font goes first in the font list and that one after it, so the page reads in it until the Google Font arrives (`display=swap`), and for good if it never does. Choosing a built-in font again takes the Google Fonts off.
+- **Four weights are asked for:** 400, 500, 600 and 700, the ones the portfolio uses. A font with fewer sends what it has, and the browser picks the nearest ([CSS API](https://developers.google.com/fonts/docs/css2)).
+- **A name is letters, digits and single spaces,** up to 60 characters, which the client, the backend and the build step each check, so a name can't carry anything else into the page's head or its CSS.
+- **Visitors' browsers fetch the font from Google.** The build step adds a stylesheet link to `fonts.googleapis.com` and two preconnect hints, so each visit sends the visitor's IP address to Google ([Google Fonts privacy FAQ](https://developers.google.com/fonts/faq/privacy)). The built-in fonts send nothing anywhere, so choose one of those for a site that must not.
+
+The theme has a variable for each: `--font-body`, and `--font-headings`, which is the body's font until this sets it ([Portfolio theme](../../../docs/portfolio-theme.md)).
+
+> **Frontend analogy:** it's the `<link href="https://fonts.googleapis.com/css2?family=…">` snippet Google Fonts gives you to paste into `<head>`, written for you at build time from two text fields, plus the `font-family` rule that uses it.
+
 ## From three colors to a theme
 
 The portfolio's theme has about twenty color variables ([Portfolio theme](../../../docs/portfolio-theme.md)); a look picks three per side and the rest are worked out (`themeVars` in `shared/src/utils/appearance.ts`):
@@ -56,10 +74,10 @@ The preview draws with the same function, by setting the variables on its own bo
 
 ## On the portfolio
 
-The portfolio part is only a build step (`portfolio/vite.ts`), like [Analytics](../../analytics/docs/README.md)'s. It reads the saved look and adds one `<style id="appearance">` to the head of `index.html`, and so to every page copied from it. Its rules set the theme's variables with selectors that outrank the theme file's (`html:root:not(.dark)` and `html:root.dark` over `:root` and `.dark`), so they win wherever they land on the page.
+The portfolio part is only a build step (`portfolio/vite.ts`), like [Analytics](../../analytics/docs/README.md)'s. It reads the saved look and adds one `<style id="appearance">` to the head of `index.html`, and so to every page copied from it, with the links that load its Google Fonts when it has any. Its rules set the theme's variables with selectors that outrank the theme file's (`html:root:not(.dark)` and `html:root.dark` over `:root` and `.dark`), so they win wherever they land on the page.
 
 - **Only what differs is written.** The default look writes nothing, and a look that changes the light colors alone leaves the dark ones to the theme file.
-- **Nothing unchecked reaches the page.** The backend refuses a look whose colors aren't six-digit hex colors, whose font, corners or homepage choices aren't in its lists, or whose logo isn't an https link, and the build step checks again (`isAppearance`) and leaves out a file that fails, so a hand-edited file can't put other CSS or markup in the page. The site's name is escaped before it goes into the page's title.
+- **Nothing unchecked reaches the page.** The backend refuses a look whose colors aren't six-digit hex colors, whose font, corners or homepage choices aren't in its lists, whose logo isn't an https link, or whose Google Font names hold more than letters, digits and spaces, and the build step checks again (`isAppearance`) and leaves out a file that fails, so a hand-edited file can't put other CSS or markup in the page. The site's name is escaped before it goes into the page's title.
 - **Locally:** `APPEARANCE.local.json` from `pnpm photos:local` wins over the committed file, and the dev server reads it again on each page load, so a look saved in the pipeline shows after a reload, before its Commit.
 - **Switched off:** the production build leaves the plugin's `vite.ts` out ([The portfolio](../../../docs/plugin-architecture.md#the-portfolio)), so the site goes back to its theme file. The saved look stays where it is.
 
@@ -69,10 +87,10 @@ What a look doesn't reach is what the theme file doesn't either: colors over a p
 
 - `be-pipeline/`: registers the plugin and its routes, `PUT` and `DELETE /api/appearance/site`, which check the look (`appearance.go`, `site.go`) and save or remove it, and `POST /api/appearance/logo` (`logo.go`). The lists of fonts, corner sizes and homepage choices there name the same IDs as the shared part's.
 - `shared/`: the look's type, the presets, the fonts and corner sizes, the CSS a look becomes and the list of views, with their tests.
-- `client-pipeline/`: the Settings page (`AppearancePage`), its look card's parts (`AppearanceEditor`, `ModeColorFields`, `LookPreview`), its Homepage card (`HomepageCard`, `LogoUpload`, `HomepagePreview`) and its Features card (`FeaturesCard`, `FeaturePlacement`).
+- `client-pipeline/`: the Settings page (`AppearancePage`), its look card's parts (`AppearanceEditor`, `GoogleFontField`, `ModeColorFields`, `LookPreview`), its Homepage card (`HomepageCard`, `LogoUpload`, `HomepagePreview`) and its Features card (`FeaturesCard`, `FeaturePlacement`).
 - `portfolio/`: the build step and its test, and the manifest, which reads the saved look (`src/utils/saved-look.ts`) for what the site needs as it runs.
 
-Adding a font or a corner size is one entry in `FONTS` or `RADII` in the shared part and the same ID in the Go list. A web font also needs its files added to the portfolio, as Manrope's `@fontsource-variable/manrope` import in `styles.css` is.
+Adding a font or a corner size is one entry in `FONTS` or `RADII` in the shared part and the same ID in the Go list. A web font added there, to ship with the site, also needs its files added to the portfolio, as Manrope's `@fontsource-variable/manrope` import in `styles.css` is; a Google Font needs neither.
 
 ## Its files
 
@@ -92,7 +110,8 @@ The look is one file, `appearance/site.json`, a data kind of the plugin's own (`
     "width": 640,
     "height": 200
   },
-  "homepage": { "photoName": "bottom-right", "align": "left", "tiles": "bottom" }
+  "homepage": { "photoName": "bottom-right", "align": "left", "tiles": "bottom" },
+  "googleFonts": { "body": "Inter", "heading": "Playfair Display" }
 }
 ```
 

@@ -51,6 +51,15 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Titles and headings take the theme's heading font, which is the text font unless it's set apart. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-headings);
+  }
 }
 
 @keyframes photo-pop {
