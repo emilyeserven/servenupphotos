@@ -1,0 +1,260 @@
+// The portfolio's look as the Appearance plugin keeps it (appearance/site.json), and the CSS it
+// becomes. The pipeline's Settings → Appearance page draws its preview from this, and the
+// portfolio's build writes it over the theme (plugins/appearance/docs/README.md). It imports
+// nothing, so the build step can load it as it is.
+
+/** The fonts a look can pick, by the ID the file keeps, each with its name and font stack. */
+export const FONTS = {
+  manrope: {
+    label: "Manrope",
+    stack:
+      '"Manrope Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"',
+  },
+  system: {
+    label: "System",
+    stack: 'ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"',
+  },
+  serif: {
+    label: "Serif",
+    stack: 'ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif',
+  },
+  rounded: {
+    label: "Rounded",
+    stack:
+      'ui-rounded, "Hiragino Maru Gothic ProN", Quicksand, Comfortaa, Manjari, "Arial Rounded MT Bold", Calibri, sans-serif',
+  },
+  mono: {
+    label: "Monospace",
+    stack: 'ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace',
+  },
+} as const;
+
+/** A font a look can pick. */
+export type FontId = keyof typeof FONTS;
+
+/** How round a look's corners can be, by the ID the file keeps, each with its name and size. */
+export const RADII = {
+  none: { label: "Square", rem: 0 },
+  small: { label: "Slight", rem: 0.25 },
+  medium: { label: "Rounded", rem: 0.625 },
+  large: { label: "Very round", rem: 1 },
+} as const;
+
+/** How round a look's corners are. */
+export type RadiusId = keyof typeof RADII;
+
+/** The light or the dark side of a look. */
+export type Mode = "light" | "dark";
+
+/** The three colors picked for one side of a look, as hex colors such as "#1b1b1b". */
+export interface ModeColors {
+  /** The page's color. */
+  background: string;
+  /** The color of the page's text. */
+  text: string;
+  /** The color of the main buttons and of a control's chosen choice. */
+  accent: string;
+}
+
+/** The portfolio's look, as appearance/site.json keeps it. */
+export interface Appearance {
+  /** Always "site": there's one look. */
+  id: "site";
+  font: FontId;
+  radius: RadiusId;
+  /** The colors while the visitor's Color theme is light. */
+  light: ModeColors;
+  /** The colors while it's dark. */
+  dark: ModeColors;
+}
+
+/** The look the portfolio has with nothing saved: the same as its own theme file. */
+export const DEFAULT_APPEARANCE: Appearance = {
+  id: "site",
+  font: "manrope",
+  radius: "medium",
+  light: { background: "#ffffff", text: "#0a0a0a", accent: "#171717" },
+  dark: { background: "#0a0a0a", text: "#fafafa", accent: "#e5e5e5" },
+};
+
+/** The looks Settings → Appearance offers to start from, the portfolio's own first. */
+export const PRESETS: { name: string; appearance: Appearance }[] = [
+  { name: "Default", appearance: DEFAULT_APPEARANCE },
+  {
+    name: "Paper",
+    appearance: {
+      id: "site",
+      font: "serif",
+      radius: "small",
+      light: { background: "#f6f1e7", text: "#2b2620", accent: "#8a4b2a" },
+      dark: { background: "#1c1a17", text: "#ede6d8", accent: "#d9a066" },
+    },
+  },
+  {
+    name: "Slate",
+    appearance: {
+      id: "site",
+      font: "system",
+      radius: "medium",
+      light: { background: "#f3f5f8", text: "#111827", accent: "#2563eb" },
+      dark: { background: "#0f172a", text: "#e5e9f0", accent: "#60a5fa" },
+    },
+  },
+  {
+    name: "Forest",
+    appearance: {
+      id: "site",
+      font: "rounded",
+      radius: "large",
+      light: { background: "#f2f5ef", text: "#1c2b22", accent: "#2f6b4f" },
+      dark: { background: "#101914", text: "#e3ece4", accent: "#7fc8a0" },
+    },
+  },
+  {
+    name: "Ink",
+    appearance: {
+      id: "site",
+      font: "mono",
+      radius: "none",
+      light: { background: "#ffffff", text: "#000000", accent: "#000000" },
+      dark: { background: "#000000", text: "#ffffff", accent: "#ffffff" },
+    },
+  },
+];
+
+const HEX = /^#[0-9a-f]{6}$/;
+
+function isColors(value: unknown): value is ModeColors {
+  const colors = value as Partial<ModeColors> | null;
+  return [colors?.background, colors?.text, colors?.accent].every(
+    (color) => typeof color === "string" && HEX.test(color),
+  );
+}
+
+/** Whether value is a look the portfolio can draw: a known font and corner size, and hex colors. */
+export function isAppearance(value: unknown): value is Appearance {
+  const look = value as Partial<Appearance> | null;
+  return (
+    look?.id === "site" &&
+    Object.hasOwn(FONTS, look.font ?? "") &&
+    Object.hasOwn(RADII, look.radius ?? "") &&
+    isColors(look.light) &&
+    isColors(look.dark)
+  );
+}
+
+/** Whether two sides of a look have the same three colors. */
+function sameColors(a: ModeColors, b: ModeColors): boolean {
+  return a.background === b.background && a.text === b.text && a.accent === b.accent;
+}
+
+/** Whether two looks are the same in every part. */
+export function sameAppearance(a: Appearance, b: Appearance): boolean {
+  return (
+    a.font === b.font &&
+    a.radius === b.radius &&
+    sameColors(a.light, b.light) &&
+    sameColors(a.dark, b.dark)
+  );
+}
+
+/** One channel of a hex color, by where its two digits start, made linear as WCAG's luminance wants. */
+function linearChannel(hex: string, at: number): number {
+  const channel = Number.parseInt(hex.slice(at, at + 2), 16) / 255;
+  return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+}
+
+/** How light a hex color is, from 0 (black) to 1 (white), as WCAG's relative luminance. */
+function luminance(hex: string): number {
+  return (
+    0.2126 * linearChannel(hex, 1) + 0.7152 * linearChannel(hex, 3) + 0.0722 * linearChannel(hex, 5)
+  );
+}
+
+/** WCAG's contrast ratio of two hex colors, from 1 (the same) to 21 (black on white). */
+export function contrast(a: string, b: string): number {
+  const [first, second] = [luminance(a), luminance(b)];
+  return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
+}
+
+/** The contrast WCAG asks of body text against its background. */
+export const READABLE_CONTRAST = 4.5;
+
+/** White or near-black, whichever reads better on a hex color, for the text on the accent color. */
+export function textOn(color: string): string {
+  return contrast(color, "#ffffff") >= contrast(color, "#0a0a0a") ? "#ffffff" : "#0a0a0a";
+}
+
+/**
+ * How much of the text color is mixed into the background for each in-between color, in percent,
+ * picked so the default look's colors come out as the portfolio's own theme has them.
+ */
+const MIX: Record<
+  Mode,
+  Record<"card" | "muted" | "mutedText" | "border" | "input" | "ring", number>
+> = {
+  light: { card: 0, muted: 3.5, mutedText: 52, border: 9, input: 9, ring: 34 },
+  dark: { card: 7, muted: 15, mutedText: 67, border: 10, input: 15, ring: 49 },
+};
+
+/**
+ * Every theme variable one side of a look sets, by name: its three colors as they are, and the
+ * rest (boxes, quiet fills, secondary text and lines) mixed from the background and the text.
+ */
+export function themeVars(colors: ModeColors, mode: Mode): Record<string, string> {
+  const { background, text, accent } = colors;
+  const mix = (percent: number) =>
+    percent === 0 ? background : `color-mix(in oklab, ${text} ${percent}%, ${background})`;
+  const amounts = MIX[mode];
+  return {
+    "--background": background,
+    "--foreground": text,
+    "--card": mix(amounts.card),
+    "--card-foreground": text,
+    "--popover": mix(amounts.card),
+    "--popover-foreground": text,
+    "--primary": accent,
+    "--primary-foreground": textOn(accent),
+    "--secondary": mix(amounts.muted),
+    "--secondary-foreground": text,
+    "--muted": mix(amounts.muted),
+    "--muted-foreground": mix(amounts.mutedText),
+    "--accent": mix(amounts.muted),
+    "--accent-foreground": text,
+    "--border": mix(amounts.border),
+    "--input": mix(amounts.input),
+    "--ring": mix(amounts.ring),
+  };
+}
+
+/** The font and corner variables a look sets, leaving out the ones the default look has. */
+function shapeVars(look: Appearance): Record<string, string> {
+  return {
+    ...(look.font === DEFAULT_APPEARANCE.font ? {} : { "--font-body": FONTS[look.font].stack }),
+    ...(look.radius === DEFAULT_APPEARANCE.radius
+      ? {}
+      : { "--radius": `${RADII[look.radius].rem}rem` }),
+  };
+}
+
+/** A CSS rule setting vars on selector, or "" with none to set. */
+function rule(selector: string, vars: Record<string, string>): string {
+  const lines = Object.entries(vars).map(([name, value]) => `${name}:${value}`);
+  return lines.length === 0 ? "" : `${selector}{${lines.join(";")}}`;
+}
+
+/**
+ * The CSS that writes a look over the portfolio's theme file, or "" for the default look. Only
+ * what differs from the default is written, so a look that changes the light colors alone leaves
+ * the theme's dark colors as they are. Each selector outranks the theme file's `:root` and
+ * `.dark`, wherever the rules land on the page.
+ */
+export function appearanceCss(look: Appearance): string {
+  const side = (mode: Mode) =>
+    sameColors(look[mode], DEFAULT_APPEARANCE[mode]) ? {} : themeVars(look[mode], mode);
+  return [
+    rule("html:root", shapeVars(look)),
+    rule("html:root:not(.dark)", side("light")),
+    rule("html:root.dark", side("dark")),
+  ].join("");
+}
