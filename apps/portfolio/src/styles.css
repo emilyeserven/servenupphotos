@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@fontsource-variable/inter";
 @import "@fontsource-variable/manrope";
 /* shared/ and the plugins sit outside this app, so Tailwind is pointed at them to find their classes. */
 @source "../../../shared";
