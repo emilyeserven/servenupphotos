@@ -11,7 +11,9 @@ COPY go.work ./
 COPY apps/be-pipeline/go.mod apps/be-pipeline/go.sum apps/be-pipeline/
 COPY plugins/ plugins/
 WORKDIR /src/apps/be-pipeline
-RUN go mod download
+# The modules land in BuildKit's cache, so an edit under plugins/ doesn't download them all again; the dev
+# container keeps its own copy on the go-mod-cache volume (docker-compose.dev.yml).
+RUN --mount=type=cache,target=/go/pkg/mod go mod download
 COPY apps/be-pipeline/ ./
 EXPOSE 8081
 CMD ["go", "run", "./cmd/api"]
