@@ -64,6 +64,13 @@ type Appearance struct {
 	// site menu and on the homepage), in order, such as "/map"; every other view is a lesser
 	// one. Nil leaves that to each view's plugin, and an empty list makes none main.
 	MainViews *[]string `json:"mainViews,omitempty"`
+	// SiteName is the site's name, on the homepage, in the link back to it and in the browser
+	// tab; "" keeps the portfolio's own.
+	SiteName string `json:"siteName,omitempty"`
+	// Logo is the picture the homepage shows in place of the site's name, or nil for the name.
+	Logo *Logo `json:"logo,omitempty"`
+	// Homepage is how the homepage is laid out, or nil for the usual layout.
+	Homepage *Homepage `json:"homepage,omitempty"`
 }
 
 // validMainViews is the picked pages trimmed, or the message saying which isn't a page, is
@@ -130,8 +137,10 @@ func valid(a Appearance, id string) (Appearance, string) {
 	if out.Dark, problem = validColors(a.Dark, "dark"); problem != "" {
 		return out, problem
 	}
-	out.MainViews, problem = validMainViews(a.MainViews)
-	return out, problem
+	if out.MainViews, problem = validMainViews(a.MainViews); problem != "" {
+		return out, problem
+	}
+	return validSite(out, a)
 }
 
 // entryRoutes are the plugin's routes: PUT /appearance/site saves the look and DELETE

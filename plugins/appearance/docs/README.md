@@ -1,6 +1,6 @@
 # Appearance
 
-The **Appearance** plugin (`plugins/appearance/`) changes how the portfolio looks without editing code: **Settings → Appearance** in the pipeline picks its colors in light and in dark, its font and how round its corners are, with a preview, and which of its views are main features, and the portfolio's next build has them.
+The **Appearance** plugin (`plugins/appearance/`) changes how the portfolio looks without editing code: **Settings → Appearance** in the pipeline picks its colors in light and in dark, its font and how round its corners are, with a preview, its name or logo and how its homepage is laid out, and which of its views are main features, and the portfolio's next build has them.
 
 It's for someone running their own copy of the site: the look is kept in their photo data, not in the code, so pulling a newer version of the code never conflicts with it. It was the first plugin whose `vite.ts` reads a file its own Settings page saves.
 
@@ -28,6 +28,20 @@ The pipeline can't read the portfolio parts' manifests, so the card's list of vi
 
 > **Frontend analogy:** it's a user-ordered nav config laid over the defaults: the saved array of route paths wins when it's there, and each route's own `main` and `order` metadata are only the fallback.
 
+## The homepage
+
+The **Homepage** card sets the site's name and lays the [homepage](../../../docs/portfolio-homepage.md) out, beside a sketch of the result:
+
+- **Site name:** shown on the homepage, in the link back to it at the top of every page and in the site menu, and as the browser tab's title. Left empty, the portfolio keeps its own. Link previews still take their name from `apps/portfolio/photo-previews.ts`.
+- **Logo:** a picture the homepage shows in the name's place, with the name as its alt text. **Upload a logo** puts it in R2 right away, as it is, so a PNG keeps its see-through background (`POST /api/appearance/logo`), and **Use the name instead** takes it off. It's drawn over photos on frosted glass, so a light logo with no background reads best.
+- **Name and tiles line up on the:** left, center or right.
+- **Feature tiles:** right under the name, or along the top or bottom of the screen with the name in the middle on its own.
+- **Photo name:** where the showing photo's name and its map button go (bottom left, center or right, or top left), or **Off** to leave them out. The top right is the site menu's.
+
+Each part left alone keeps its usual place, so with nothing picked the homepage is as it always was. The manifest hands these to the site as `siteLook`, which the homepage and the home link read (`apps/portfolio/src/utils/site-look.ts`, `homepage-layout.ts`), and the build step writes the name into `index.html`'s `<title>`.
+
+> **Frontend analogy:** the layout choices are variant props: three small enums that pick between sets of flexbox classes, the way a design system's `align="left"` does.
+
 ## From three colors to a theme
 
 The portfolio's theme has about twenty color variables ([Portfolio theme](../../../docs/portfolio-theme.md)); a look picks three per side and the rest are worked out (`themeVars` in `shared/src/utils/appearance.ts`):
@@ -45,7 +59,7 @@ The preview draws with the same function, by setting the variables on its own bo
 The portfolio part is only a build step (`portfolio/vite.ts`), like [Analytics](../../analytics/docs/README.md)'s. It reads the saved look and adds one `<style id="appearance">` to the head of `index.html`, and so to every page copied from it. Its rules set the theme's variables with selectors that outrank the theme file's (`html:root:not(.dark)` and `html:root.dark` over `:root` and `.dark`), so they win wherever they land on the page.
 
 - **Only what differs is written.** The default look writes nothing, and a look that changes the light colors alone leaves the dark ones to the theme file.
-- **Nothing unchecked reaches the page.** The backend refuses a look whose colors aren't six-digit hex colors or whose font or corners aren't in its lists, and the build step checks again (`isAppearance`) and leaves out a file that fails, so a hand-edited file can't put other CSS or markup in the page.
+- **Nothing unchecked reaches the page.** The backend refuses a look whose colors aren't six-digit hex colors, whose font, corners or homepage choices aren't in its lists, or whose logo isn't an https link, and the build step checks again (`isAppearance`) and leaves out a file that fails, so a hand-edited file can't put other CSS or markup in the page. The site's name is escaped before it goes into the page's title.
 - **Locally:** `APPEARANCE.local.json` from `pnpm photos:local` wins over the committed file, and the dev server reads it again on each page load, so a look saved in the pipeline shows after a reload, before its Commit.
 - **Switched off:** the production build leaves the plugin's `vite.ts` out ([The portfolio](../../../docs/plugin-architecture.md#the-portfolio)), so the site goes back to its theme file. The saved look stays where it is.
 
@@ -53,9 +67,9 @@ What a look doesn't reach is what the theme file doesn't either: colors over a p
 
 ## Its parts
 
-- `be-pipeline/`: registers the plugin and its routes, `PUT` and `DELETE /api/appearance/site`, which check the look (`appearance.go`) and save or remove it. The lists of fonts and corner sizes there name the same IDs as the shared part's.
+- `be-pipeline/`: registers the plugin and its routes, `PUT` and `DELETE /api/appearance/site`, which check the look (`appearance.go`, `site.go`) and save or remove it, and `POST /api/appearance/logo` (`logo.go`). The lists of fonts, corner sizes and homepage choices there name the same IDs as the shared part's.
 - `shared/`: the look's type, the presets, the fonts and corner sizes, the CSS a look becomes and the list of views, with their tests.
-- `client-pipeline/`: the Settings page (`AppearancePage`), its look card's parts (`AppearanceEditor`, `ModeColorFields`, `LookPreview`) and its Features card (`FeaturesCard`, `FeaturePlacement`).
+- `client-pipeline/`: the Settings page (`AppearancePage`), its look card's parts (`AppearanceEditor`, `ModeColorFields`, `LookPreview`), its Homepage card (`HomepageCard`, `LogoUpload`, `HomepagePreview`) and its Features card (`FeaturesCard`, `FeaturePlacement`).
 - `portfolio/`: the build step and its test, and the manifest, which reads the saved look (`src/utils/saved-look.ts`) for what the site needs as it runs.
 
 Adding a font or a corner size is one entry in `FONTS` or `RADII` in the shared part and the same ID in the Go list. A web font also needs its files added to the portfolio, as Manrope's `@fontsource-variable/manrope` import in `styles.css` is.
@@ -71,10 +85,17 @@ The look is one file, `appearance/site.json`, a data kind of the plugin's own (`
   "radius": "small",
   "light": { "background": "#f6f1e7", "text": "#2b2620", "accent": "#8a4b2a" },
   "dark": { "background": "#1c1a17", "text": "#ede6d8", "accent": "#d9a066" },
-  "mainViews": ["/map", "/timeline", "/albums", "/grid"]
+  "mainViews": ["/map", "/timeline", "/albums", "/grid"],
+  "siteName": "Atelier Nord",
+  "logo": {
+    "url": "https://cdn.example/appearance/originals/1a2b3c4d5e6f-logo.png",
+    "width": 640,
+    "height": 200
+  },
+  "homepage": { "photoName": "bottom-right", "align": "left", "tiles": "bottom" }
 }
 ```
 
-`mainViews` is left out until main features are picked.
+Everything after `dark` is left out until it's picked. An uploaded logo's file is in R2 under `appearance/originals/`; taking the logo off leaves the file there.
 
 With no file, the portfolio has its own theme. The file stays as it is while the plugin is off.

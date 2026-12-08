@@ -1,5 +1,6 @@
 import { AppearanceEditor } from "#components/AppearanceEditor";
 import { FeaturesCard } from "#components/FeaturesCard";
+import { HomepageCard } from "#components/HomepageCard";
 import { saveAppearanceMutation } from "#queries/appearance";
 import type { Appearance } from "@servenup/appearance-shared/src/utils/appearance";
 import { SaveState } from "@servenup/client-pipeline/src/components/save-state";
@@ -37,6 +38,7 @@ export function AppearancePage({ saved }: { saved: Appearance }) {
           <AppearanceEditor look={look} onChange={update} />
         </CardContent>
       </Card>
+      <HomepageCard look={look} onChange={update} />
       <FeaturesCard
         mainViews={look.mainViews}
         onChange={(mainViews) => update({ ...look, mainViews })}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { BackdropCaption } from "#components/backdrop-caption";
+import type { PhotoNamePlace } from "#utils/plugin-manifest";
 import { focusIn, HOMEPAGE_ZONE, type ImagePhoto } from "#utils/spotlight-zones";
 import { useArrowKeys } from "#utils/use-arrow-keys";
 import { isNear, useTurn } from "#utils/use-turn";
@@ -22,12 +23,15 @@ export function PhotoBackdrop({
   photos,
   start,
   onShow,
+  captionPlace = "bottom-left",
 }: {
   photos: ImagePhoto[];
   /** The index of the photo to show first. */
   start?: number;
   /** Called with each photo as it starts showing. */
   onShow?: (photo: ImagePhoto) => void;
+  /** Where the showing photo's title goes, or "off" to leave it out; the bottom left by default. */
+  captionPlace?: PhotoNamePlace;
 }) {
   const { turn, step } = useTurn(photos.length, BACKDROP_MS, start);
   useArrowKeys(step);
@@ -54,8 +58,10 @@ export function PhotoBackdrop({
       )}
       {photos.map(
         (photo, index) =>
+          captionPlace !== "off" &&
           isNear(index, turn, photos.length) && (
             <BackdropCaption
+              place={captionPlace}
               key={photo.id}
               photo={photo}
               seen={index === turn && loaded.has(photo.id)}

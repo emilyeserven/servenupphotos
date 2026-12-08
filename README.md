@@ -129,9 +129,8 @@ Not using an LLM? **Settings › LLM features** turns off every prompt, answer b
 
 These name this site and need your own values:
 
-- `apps/portfolio/index.html`: the `<title>`
+- The name shown on the site and in the browser tab: once the pipeline runs, set **Site name** in **Settings → Appearance** ([Appearance](plugins/appearance/docs/README.md#the-homepage)). Until then the site says "Serven Up Photos" (`apps/portfolio/src/utils/site-look.ts` and the `<title>` in `apps/portfolio/index.html`)
 - `apps/portfolio/photo-previews.ts`: `SITE_URL` and `SITE_NAME`, used in link previews
-- `apps/portfolio/src/components/site-home-link.tsx` and `apps/portfolio/src/routes/index.tsx`: the name shown on the site
 - `apps/client-pipeline/src/utils/quick-edit.ts` (`PORTFOLIO_ORIGIN`) and `apps/client-pipeline/src/utils/chrome-extension.ts` (`PORTFOLIO_HOSTS`): the portfolio's address, for the pipeline's Quick Edit and [Chrome extension](docs/chrome-extension.md)
 
 `grep -rn "servenupphotos.net" apps plugins shared --include=*.ts --include=*.tsx` finds the rest.

@@ -56,6 +56,53 @@ export interface ModeColors {
   accent: string;
 }
 
+/** Where the homepage can put the showing photo's name, by the ID the file keeps, the usual place first. */
+export const PHOTO_NAME_PLACES = {
+  "bottom-left": "Bottom left",
+  "bottom-center": "Bottom center",
+  "bottom-right": "Bottom right",
+  "top-left": "Top left",
+  off: "Off",
+} as const;
+
+/** Where the homepage puts the showing photo's name, or "off" to leave it out. */
+export type PhotoNamePlace = keyof typeof PHOTO_NAME_PLACES;
+
+/** The sides the homepage's name and tiles can line up on, by the ID the file keeps. */
+export const ALIGNS = { left: "Left", center: "Center", right: "Right" } as const;
+
+/** Which side the homepage's name and tiles line up on. */
+export type HomepageAlign = keyof typeof ALIGNS;
+
+/** Where the homepage's feature tiles can go, by the ID the file keeps, the usual place first. */
+export const TILES_PLACES = {
+  "under-title": "Under the name",
+  top: "Top",
+  bottom: "Bottom",
+} as const;
+
+/** Where the homepage puts its feature tiles. */
+export type TilesPlace = keyof typeof TILES_PLACES;
+
+/** How the homepage is laid out; a part left out keeps its usual place. */
+export interface HomepageLook {
+  photoName?: PhotoNamePlace;
+  align?: HomepageAlign;
+  tiles?: TilesPlace;
+}
+
+/** The site's logo: a picture in R2 that the homepage shows in place of the site's name. */
+export interface Logo {
+  /** The picture's public link. */
+  url: string;
+  /** Its size in pixels. */
+  width: number;
+  height: number;
+}
+
+/** The most characters a site's name can have. */
+export const MAX_SITE_NAME = 80;
+
 /** The portfolio's look, as appearance/site.json keeps it. */
 export interface Appearance {
   /** Always "site": there's one look. */
@@ -72,6 +119,12 @@ export interface Appearance {
    * plugin decides, and an empty list makes none main.
    */
   mainViews?: string[];
+  /** The site's name, on the homepage, in the link back to it and in the browser tab; the portfolio's own when left out. */
+  siteName?: string;
+  /** The logo the homepage shows in place of the site's name. */
+  logo?: Logo;
+  /** How the homepage is laid out; the usual layout when left out. */
+  homepage?: HomepageLook;
 }
 
 /** The look the portfolio has with nothing saved: the same as its own theme file. */
@@ -146,9 +199,58 @@ function isPages(value: unknown): boolean {
   );
 }
 
+/** An https link with nothing in it that could end an HTML attribute. */
+const SAFE_LINK = /^https:\/\/[^\s"'<>]+$/;
+
+/** Whether value is left out or a logo: a safe link and a size. */
+function isLogo(value: unknown): boolean {
+  if (value === undefined) return true;
+  const logo = value as Partial<Logo> | null;
+  return (
+    typeof logo?.url === "string" &&
+    SAFE_LINK.test(logo.url) &&
+    Number.isFinite(logo.width) &&
+    Number.isFinite(logo.height)
+  );
+}
+
+/** Whether value is left out or one of choices' IDs. */
+function isChoice(value: unknown, choices: object): boolean {
+  return value === undefined || (typeof value === "string" && Object.hasOwn(choices, value));
+}
+
+/** Whether value is left out or a homepage layout whose parts are each one of their choices. */
+function isHomepage(value: unknown): boolean {
+  if (value === undefined) return true;
+  const homepage = value as HomepageLook | null;
+  return (
+    homepage !== null &&
+    typeof homepage === "object" &&
+    isChoice(homepage.photoName, PHOTO_NAME_PLACES) &&
+    isChoice(homepage.align, ALIGNS) &&
+    isChoice(homepage.tiles, TILES_PLACES)
+  );
+}
+
+/** Whether value is left out or a site name short enough to keep. */
+function isSiteName(value: unknown): boolean {
+  return value === undefined || (typeof value === "string" && value.length <= MAX_SITE_NAME * 4);
+}
+
+/** Whether a look's parts beyond its colors, font and corners are each left out or well formed. */
+function isSiteParts(look: Partial<Appearance>): boolean {
+  return (
+    isPages(look.mainViews) &&
+    isSiteName(look.siteName) &&
+    isLogo(look.logo) &&
+    isHomepage(look.homepage)
+  );
+}
+
 /**
  * Whether value is a look the portfolio can draw: a known font and corner size, hex colors and,
- * when it picks them, main features given as pages.
+ * when it has them, main features given as pages, a site name, a logo with a safe link and a
+ * homepage layout made of known choices.
  */
 export function isAppearance(value: unknown): value is Appearance {
   const look = value as Partial<Appearance> | null;
@@ -158,7 +260,7 @@ export function isAppearance(value: unknown): value is Appearance {
     Object.hasOwn(RADII, look.radius ?? "") &&
     isColors(look.light) &&
     isColors(look.dark) &&
-    isPages(look.mainViews)
+    isSiteParts(look)
   );
 }
 
