@@ -1,4 +1,4 @@
-// Sample answers for the Appearance plugin's routes (plugins/appearance/be-pipeline/appearance.go).
+// Sample answers for the Portfolio Appearance page's routes (apps/be-pipeline/internal/httpapi/routes_appearance.go).
 import { CDN, FOLDER, pendingSave } from "./shared.mjs";
 
 /** What saving or removing the look answers: the file after, with nothing there before. */

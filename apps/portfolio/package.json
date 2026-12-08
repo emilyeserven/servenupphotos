@@ -30,6 +30,7 @@
       ],
       "default": "./src/utils/*"
     },
+    "#appearance": "./appearance.ts",
     "#photo-previews": "./photo-previews.ts",
     "#private-notes": "./private-notes.ts",
     "#routeTree.gen": "./src/routeTree.gen.ts",
@@ -40,7 +41,7 @@
     "build": "vite build --logLevel warn && cp dist/index.html dist/404.html",
     "preview": "vite preview",
     "typecheck": "node ../../scripts/plugins-gen.mjs --lists && tsc --noEmit -p tsconfig.json",
-    "test": "node --import ../../scripts/test-aliases-register.mjs --test --test-reporter=dot src/utils/*.test.ts",
+    "test": "node --import ../../scripts/test-aliases-register.mjs --test --test-reporter=dot src/utils/*.test.ts && node --test --test-reporter=dot appearance.test.ts",
     "storybook": "storybook dev -p 6007",
     "build-storybook": "storybook build --quiet"
   },
@@ -49,7 +50,6 @@
     "@servenup/album-layouts-portfolio": "workspace:*",
     "@servenup/albums-portfolio": "workspace:*",
     "@servenup/analytics-portfolio": "workspace:*",
-    "@servenup/appearance-portfolio": "workspace:*",
     "@servenup/bio-portfolio": "workspace:*",
     "@servenup/books-portfolio": "workspace:*",
     "@servenup/color-portfolio": "workspace:*",

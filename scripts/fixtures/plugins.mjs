@@ -37,18 +37,6 @@ const ANALYTICS = {
   requires: [],
 };
 
-/** The Appearance plugin, switched on, as GET /api/plugins lists it. */
-const APPEARANCE = {
-  id: "appearance",
-  name: "Appearance",
-  description:
-    "Changes the portfolio's look: its colors in light and dark, its font and how round its corners are, with a preview.",
-  icon: "palette",
-  enabled: true,
-  switchedOn: true,
-  requires: [],
-};
-
 /** The Bio plugin, switched on, as GET /api/plugins lists it. */
 const BIO = {
   id: "bio",
@@ -466,7 +454,6 @@ const USAGE = [
   ["album-layouts", true, 3],
   ["albums", true, 42],
   ["analytics", false],
-  ["appearance", true, 0],
   ["bio", true, 1],
   ["books", true, 0],
   ["camera-overrides", true, 4],
@@ -525,7 +512,6 @@ export function pluginsFixtures() {
         ALBUM_LAYOUTS,
         ALBUMS,
         ANALYTICS,
-        APPEARANCE,
         BIO,
         BOOKS,
         CAMERA_OVERRIDES,
@@ -566,7 +552,6 @@ export function pluginsFixtures() {
     "PUT /api/plugins/album-layouts": ({ body }) => switched(ALBUM_LAYOUTS, body),
     "PUT /api/plugins/albums": ({ body }) => switched(ALBUMS, body),
     "PUT /api/plugins/analytics": ({ body }) => switched(ANALYTICS, body),
-    "PUT /api/plugins/appearance": ({ body }) => switched(APPEARANCE, body),
     "PUT /api/plugins/bio": ({ body }) => switched(BIO, body),
     "PUT /api/plugins/books": ({ body }) => switched(BOOKS, body),
     "PUT /api/plugins/camera-overrides": ({ body }) => switched(CAMERA_OVERRIDES, body),

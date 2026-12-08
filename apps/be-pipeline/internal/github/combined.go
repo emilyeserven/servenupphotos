@@ -17,6 +17,9 @@ type CombinedFiles struct {
 	// PluginSwitches is PLUGINS.json, each plugin's switch from Settings,
 	// which the portfolio's build reads.
 	PluginSwitches InFlightAllPhotos `json:"plugins"`
+	// Appearance is APPEARANCE.json, the portfolio's look, which its build
+	// reads.
+	Appearance InFlightAllPhotos `json:"appearance"`
 	// PluginKinds is each plugin's combined lists, by kind key (plugin.DataKind),
 	// written beside the host's in the answer.
 	PluginKinds map[string]InFlightAllPhotos `json:"-"`

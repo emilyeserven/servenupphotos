@@ -1,4 +1,0 @@
-{
-  "extends": "../../../apps/client-pipeline/tsconfig.json",
-  "include": ["src"]
-}

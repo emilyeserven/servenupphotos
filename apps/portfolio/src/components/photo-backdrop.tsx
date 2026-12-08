@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { BackdropCaption } from "#components/backdrop-caption";
-import type { PhotoNamePlace } from "#utils/plugin-manifest";
 import { focusIn, HOMEPAGE_ZONE, type ImagePhoto } from "#utils/spotlight-zones";
 import { useArrowKeys } from "#utils/use-arrow-keys";
 import { isNear, useTurn } from "#utils/use-turn";
+import type { PhotoNamePlace } from "@servenup/shared/utils/appearance";
 import { objectPosition } from "@servenup/shared/utils/spotlight-focus";
 import { useSize } from "@servenup/shared/utils/use-size";
 import { cn } from "@servenup/shared/utils/utils";

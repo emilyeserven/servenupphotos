@@ -4,7 +4,7 @@ The portfolio's look (every color, the font and how round corners are) is the CS
 
 `styles.css` imports it and hands each variable to Tailwind (`@theme inline`), which is what makes classes such as `bg-background`, `text-muted-foreground` and `rounded-lg` follow it ([Tailwind theme variables](https://tailwindcss.com/docs/theme)). The names are shadcn/ui's, so a theme made with a shadcn theme builder pastes straight in ([shadcn/ui theming](https://ui.shadcn.com/docs/theming)). The pipeline has its own look, which this file doesn't change ([Theme](theme.md)).
 
-To change the colors, font and corners without editing the file, the [Appearance plugin](../plugins/appearance/docs/README.md) picks them in the pipeline's Settings and writes them over this file's values when the site is built. Edit the file itself for anything it doesn't offer.
+To change the colors, font and corners without editing the file, [Portfolio Appearance](portfolio-appearance.md) picks them in the pipeline and writes them over this file's values when the site is built. Edit the file itself for anything it doesn't offer.
 
 ## The variables
 

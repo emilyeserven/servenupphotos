@@ -32,4 +32,6 @@ A photo's JSON never holds a plugin's data: a plugin keeps its own files and nam
 
 Each plugin switched in **Settings → Plugins** is `plugins/<id>.json`, `{ "id": "bio", "enabled": false }`, combined into `plugins/PLUGINS.json`, which the portfolio's build reads to leave out the plugins that are off; a plugin with no file is on. See [Plugin architecture](plugin-architecture.md#the-portfolio).
 
+The portfolio's look from the pipeline's **Portfolio Appearance** page is one file, `appearance/site.json`, combined into `appearance/APPEARANCE.json`, which the portfolio's build writes over its theme ([Portfolio Appearance](portfolio-appearance.md#its-files)).
+
 > **Frontend analogy:** it's a normalized store, like a Redux slice keyed by ID: each album and tag holds only the IDs of its photos, and each album or tag is stored once, so renaming one later changes a single file.

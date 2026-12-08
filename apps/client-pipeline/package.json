@@ -85,7 +85,6 @@
     "@fontsource/noto-sans-kr": "catalog:",
     "@servenup/album-layouts-client-pipeline": "workspace:*",
     "@servenup/albums-client-pipeline": "workspace:*",
-    "@servenup/appearance-client-pipeline": "workspace:*",
     "@servenup/bio-client-pipeline": "workspace:*",
     "@servenup/books-client-pipeline": "workspace:*",
     "@servenup/camera-overrides-client-pipeline": "workspace:*",
