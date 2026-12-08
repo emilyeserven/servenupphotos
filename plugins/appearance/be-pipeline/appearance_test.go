@@ -2,6 +2,7 @@ package appearance
 
 import (
 	"net/http"
+	"slices"
 	"strings"
 	"testing"
 
@@ -10,6 +11,11 @@ import (
 )
 
 const look = `{"font":"serif","radius":"small","light":{"background":" #F6F1E7","text":"#2b2620","accent":"#8a4b2a"},"dark":{"background":"#1c1a17","text":"#ede6d8","accent":"#d9a066"}}`
+
+// withMainViews is look with its main features set to the JSON list.
+func withMainViews(list string) string {
+	return strings.TrimSuffix(look, "}") + `,"mainViews":` + list + "}"
+}
 
 func TestKindIsInTheScriptsList(t *testing.T) {
 	plugintest.CheckKindsListed(t, ID, Kind)
@@ -42,6 +48,8 @@ func TestSaveRefusesWhatThePortfolioCantDraw(t *testing.T) {
 		"unknown radius": {"/appearance/site", strings.Replace(look, "small", "huge", 1)},
 		"a named color":  {"/appearance/site", strings.Replace(look, "#2b2620", "red", 1)},
 		"css in a color": {"/appearance/site", strings.Replace(look, "#d9a066", "#fff;}body{display:none", 1)},
+		"a view by name": {"/appearance/site", withMainViews(`["Map"]`)},
+		"a view twice":   {"/appearance/site", withMainViews(`["/map","/map"]`)},
 	}
 	for name, c := range cases {
 		data := &plugintest.Data{}
@@ -50,6 +58,27 @@ func TestSaveRefusesWhatThePortfolioCantDraw(t *testing.T) {
 		}
 		if data.Entry != nil {
 			t.Errorf("%s: saved %+v, want nothing saved", name, data.Entry)
+		}
+	}
+}
+
+func TestSaveKeepsThePickedMainFeaturesInOrder(t *testing.T) {
+	cases := map[string]struct {
+		body string
+		want *[]string
+	}{
+		"none picked yet": {look, nil},
+		"two picked":      {withMainViews(`["/grid"," /albums"]`), &[]string{"/grid", "/albums"}},
+		"none main":       {withMainViews(`[]`), &[]string{}},
+	}
+	for name, c := range cases {
+		data := &plugintest.Data{}
+		if code := send(t, data, http.MethodPut, "/appearance/site", c.body); code != http.StatusOK {
+			t.Fatalf("%s: PUT /appearance/site = %d, want 200", name, code)
+		}
+		got := data.Entry.(Appearance).MainViews
+		if (got == nil) != (c.want == nil) || (got != nil && !slices.Equal(*got, *c.want)) {
+			t.Errorf("%s: saved main features %v, want %v", name, got, c.want)
 		}
 	}
 }

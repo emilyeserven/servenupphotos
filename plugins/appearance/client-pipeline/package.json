@@ -29,6 +29,7 @@
     "@servenup/appearance-shared": "workspace:*",
     "@servenup/client-pipeline": "workspace:*",
     "@servenup/shared": "workspace:*",
+    "@tanstack/react-query": "catalog:",
     "lucide-react": "catalog:",
     "react": "catalog:"
   },

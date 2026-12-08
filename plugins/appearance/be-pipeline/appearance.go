@@ -27,6 +27,12 @@ var Fonts = []string{"manrope", "system", "serif", "rounded", "mono"}
 // round.
 var Radii = []string{"none", "small", "medium", "large"}
 
+// maxMainViews is the most pages a look can make main views, well over the views the portfolio has.
+const maxMainViews = 30
+
+// viewPage is a portfolio view's page as the look file keeps it, such as "/map".
+var viewPage = regexp.MustCompile(`^/[a-z0-9][a-z0-9/-]{0,60}$`)
+
 // hexColor is a color as the look file keeps it, such as "#1b1b1b".
 var hexColor = regexp.MustCompile(`^#[0-9a-f]{6}$`)
 
@@ -41,8 +47,8 @@ type Colors struct {
 	Accent string `json:"accent"`
 }
 
-// Appearance is the look file: the portfolio's font, how round its corners are, and its colors
-// in light and in dark.
+// Appearance is the look file: the portfolio's font, how round its corners are, its colors in
+// light and in dark, and which of its views are main features.
 type Appearance struct {
 	// ID is always FileID: there's one look.
 	ID string `json:"id"`
@@ -54,6 +60,33 @@ type Appearance struct {
 	Light Colors `json:"light"`
 	// Dark is the colors while it's dark.
 	Dark Colors `json:"dark"`
+	// MainViews is the pages of the portfolio views shown as main features (big tiles in the
+	// site menu and on the homepage), in order, such as "/map"; every other view is a lesser
+	// one. Nil leaves that to each view's plugin, and an empty list makes none main.
+	MainViews *[]string `json:"mainViews,omitempty"`
+}
+
+// validMainViews is the picked pages trimmed, or the message saying which isn't a page, is
+// there twice, or that there are too many. Nil stays nil.
+func validMainViews(picked *[]string) (*[]string, string) {
+	if picked == nil {
+		return nil, ""
+	}
+	if len(*picked) > maxMainViews {
+		return nil, fmt.Sprintf("Pick up to %d main features.", maxMainViews)
+	}
+	out := make([]string, 0, len(*picked))
+	for _, page := range *picked {
+		page = strings.TrimSpace(page)
+		if !viewPage.MatchString(page) {
+			return nil, fmt.Sprintf("Give each main feature as its page, such as /map, not %q.", page)
+		}
+		if slices.Contains(out, page) {
+			return nil, fmt.Sprintf("%s is a main feature twice.", page)
+		}
+		out = append(out, page)
+	}
+	return &out, ""
 }
 
 // validColors is c with each color trimmed and lowercased, or the message naming the first of
@@ -94,7 +127,10 @@ func valid(a Appearance, id string) (Appearance, string) {
 	if out.Light, problem = validColors(a.Light, "light"); problem != "" {
 		return out, problem
 	}
-	out.Dark, problem = validColors(a.Dark, "dark")
+	if out.Dark, problem = validColors(a.Dark, "dark"); problem != "" {
+		return out, problem
+	}
+	out.MainViews, problem = validMainViews(a.MainViews)
 	return out, problem
 }
 

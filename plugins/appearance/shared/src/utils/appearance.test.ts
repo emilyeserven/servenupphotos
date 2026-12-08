@@ -72,6 +72,8 @@ test("a look with an unknown font, a named color or CSS in a color isn't one", (
     false,
   );
   assert.equal(isAppearance(null), false);
+  assert.equal(isAppearance({ ...paper, mainViews: ["Map"] }), false);
+  assert.equal(isAppearance({ ...paper, mainViews: ["/grid", "/albums"] }), true);
 });
 
 test("two looks are the same only when every part is", () => {
