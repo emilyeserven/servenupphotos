@@ -14,7 +14,7 @@ func TestSaveAppearanceRefusesALookThePortfolioCantDraw(t *testing.T) {
 	mux.HandleFunc("PUT /appearance/{id}", handleSaveAppearance(nil, nil))
 	for _, path := range []string{"/appearance/site", "/appearance/other"} {
 		rec := httptest.NewRecorder()
-		mux.ServeHTTP(rec, httptest.NewRequest(http.MethodPut, path, strings.NewReader(look)))
+		mux.ServeHTTP(rec, httptest.NewRequestWithContext(t.Context(), http.MethodPut, path, strings.NewReader(look)))
 		if rec.Code != http.StatusBadRequest {
 			t.Errorf("PUT %s = %d, want 400", path, rec.Code)
 		}
