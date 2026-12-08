@@ -8,7 +8,7 @@ interface SegmentedProps<T extends string> {
   onChange: (value: T) => void;
 }
 
-/** A row of joined buttons that picks one of a few options, such as Tree or Board. */
+/** A row of joined buttons that picks one of a few options, such as Tree or Board; it wraps where it has no room for them all. */
 export function Segmented<T extends string>({
   label,
   options,
@@ -16,7 +16,7 @@ export function Segmented<T extends string>({
   onChange,
 }: SegmentedProps<T>) {
   return (
-    <div className="flex rounded-md border p-0.5" role="group" aria-label={label}>
+    <div className="flex flex-wrap rounded-md border p-0.5" role="group" aria-label={label}>
       {options.map((option) => (
         <button
           key={option.value}

@@ -1,9 +1,7 @@
 import { useId } from "react";
-import { HomepagePreview } from "#components/appearance/HomepagePreview";
 import { LogoUpload } from "#components/appearance/LogoUpload";
 import { FieldLabel } from "#components/field-label";
 import { SectionTitle } from "#components/section-title";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
 import { Input } from "#components/ui/input";
 import { Segmented } from "@servenup/shared/components/Segmented";
 import {
@@ -94,27 +92,15 @@ function LayoutFields({ look, onChange }: LookProps) {
 }
 
 /**
- * The Homepage card of Portfolio Appearance: the site's name or a logo in its place, the side
+ * The Homepage settings of Portfolio Appearance: the site's name or a logo in its place, the side
  * the name and tiles line up on, where the tiles go, and where the showing photo's name goes or
- * whether it shows at all, beside a sketch of the homepage laid out that way.
+ * whether it shows at all.
  */
-export function HomepageCard({ look, onChange }: LookProps) {
+export function HomepageSettings({ look, onChange }: LookProps) {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Homepage</CardTitle>
-        <CardDescription>
-          The site's name, and how the portfolio's homepage is laid out over its photos. The name
-          also shows in the link back to the homepage on every page.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-6 lg:flex-row lg:items-start">
-        <div className="flex w-full flex-col gap-6 lg:w-[30rem] lg:shrink-0">
-          <NameFields look={look} onChange={onChange} />
-          <LayoutFields look={look} onChange={onChange} />
-        </div>
-        <HomepagePreview look={look} />
-      </CardContent>
-    </Card>
+    <div className="flex flex-col gap-6">
+      <NameFields look={look} onChange={onChange} />
+      <LayoutFields look={look} onChange={onChange} />
+    </div>
   );
 }

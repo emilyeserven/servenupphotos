@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { AppearanceEditor } from "#components/appearance/AppearanceEditor";
+import { LookSettings } from "#components/appearance/LookSettings";
 import { DEFAULT_APPEARANCE, PRESETS } from "@servenup/shared/utils/appearance";
 
 const meta = {
-  component: AppearanceEditor,
+  component: LookSettings,
   args: { look: DEFAULT_APPEARANCE, onChange: fn() },
-} satisfies Meta<typeof AppearanceEditor>;
+} satisfies Meta<typeof LookSettings>;
 
 export default meta;
 

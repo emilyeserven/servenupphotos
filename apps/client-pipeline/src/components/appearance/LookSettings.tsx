@@ -60,16 +60,20 @@ function withPreset(look: Appearance, preset: Appearance): Appearance {
   return { ...look, font, headingFont, googleFonts, radius, light, dark };
 }
 
-/** The settings of a look, one accordion section each: presets, fonts, corners and each side's colors. */
-function LookSettings({
+/**
+ * The settings of the portfolio's look, one accordion section each: presets, fonts, corners and
+ * each side's colors. Each change is handed to onChange.
+ */
+export function LookSettings({
   look,
   onChange: update,
 }: {
   look: Appearance;
+  /** Called with the whole look when one of its parts changes. */
   onChange: (look: Appearance) => void;
 }) {
   return (
-    <Accordion type="multiple" defaultValue={["presets"]} className="min-w-0 flex-1">
+    <Accordion type="multiple" defaultValue={["presets"]}>
       <AccordionItem value="presets">
         <AccordionTrigger>Presets</AccordionTrigger>
         <AccordionContent>
@@ -110,27 +114,13 @@ function LookSettings({
   );
 }
 
-/**
- * The portfolio's colors, fonts and corners being picked: the settings in accordion sections on
- * the left, and on the right a preview of the look in light and in dark, which stays in view while
- * the settings scroll. Each change is handed to onChange and shows in the previews at once.
- */
-export function AppearanceEditor({
-  look,
-  onChange,
-}: {
-  look: Appearance;
-  /** Called with the whole look when one of its parts changes. */
-  onChange: (look: Appearance) => void;
-}) {
+/** A mock of a portfolio page drawn with the look, in light and then in dark. */
+export function LookPreviews({ look }: { look: Appearance }) {
   return (
-    <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-      <LookSettings look={look} onChange={onChange} />
-      <div className="flex min-w-0 flex-1 flex-col gap-3 lg:sticky lg:top-4">
-        {SIDES.map(({ mode }) => (
-          <LookPreview key={mode} look={look} mode={mode} />
-        ))}
-      </div>
+    <div className="flex flex-col gap-3">
+      {SIDES.map(({ mode }) => (
+        <LookPreview key={mode} look={look} mode={mode} />
+      ))}
     </div>
   );
 }
