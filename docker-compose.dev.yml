@@ -24,6 +24,10 @@ services:
       - "host.docker.internal:host-gateway"
     volumes:
       - pipeline-data:/data
+      # Go's module and build caches outlive the container, so `go run` recompiles only what changed instead of
+      # every dependency each time the image is rebuilt (docs/docker-dev-caches.md).
+      - go-mod-cache:/go/pkg/mod
+      - go-build-cache:/root/.cache/go-build
       # The photo data in this clone, reused instead of downloaded from GitHub when it matches.
       - ./apps/portfolio/src/data:/repo/apps/portfolio/src/data:ro
     develop:
@@ -100,3 +104,5 @@ services:
 
 volumes:
   pipeline-data:
+  go-mod-cache:
+  go-build-cache:

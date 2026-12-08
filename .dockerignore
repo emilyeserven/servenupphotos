@@ -4,4 +4,12 @@
 .env
 .env.*
 !.env.example
-apps/portfolio/src/data/ALLPHOTOS.local.json
+# Written by `pnpm photos:local` before every `pnpm dev`: kept out so a pipeline save doesn't make the images rebuild.
+apps/portfolio/src/data/*/*.local.json
+# Local-only output and the backend's settings (which hold secrets); the dev backend keeps its settings on a volume.
+apps/be-pipeline/bin
+apps/be-pipeline/data
+coverage
+screenshots
+storybook-static
+.fallow
