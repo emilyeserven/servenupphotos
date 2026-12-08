@@ -1,7 +1,12 @@
 import { FontPicker } from "#components/appearance/FontPicker";
 import { LookPreview } from "#components/appearance/LookPreview";
 import { ModeColorFields } from "#components/appearance/ModeColorFields";
-import { SectionTitle } from "#components/section-title";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "#components/ui/accordion";
 import { Button } from "#components/ui/button";
 import { Segmented } from "@servenup/shared/components/Segmented";
 import {
@@ -21,8 +26,8 @@ const RADIUS_OPTIONS = (Object.keys(RADII) as RadiusId[]).map((value) => ({
 
 /** Each side of a look with its heading, light first. */
 const SIDES: { mode: Mode; title: string }[] = [
-  { mode: "light", title: "Light colors" },
-  { mode: "dark", title: "Dark colors" },
+  { mode: "light", title: "Colors (Light)" },
+  { mode: "dark", title: "Colors (Dark)" },
 ];
 
 /** The presets as buttons; the one the look matches is marked as chosen. */
@@ -49,75 +54,83 @@ function PresetButtons({ look, onPick }: { look: Appearance; onPick: (look: Appe
   );
 }
 
-/** The Fonts section: a font picker for the headers and one for the body. */
-function FontPickers({
-  look,
-  onChange,
-}: {
-  look: Appearance;
-  onChange: (look: Appearance) => void;
-}) {
-  return (
-    <section className="flex flex-col gap-3">
-      <SectionTitle>Fonts</SectionTitle>
-      <div className="flex flex-wrap gap-x-10 gap-y-4">
-        <FontPicker part="heading" look={look} onChange={onChange} />
-        <FontPicker part="body" look={look} onChange={onChange} />
-      </div>
-    </section>
-  );
-}
-
 /** The look with a preset's fonts, corners and colors, keeping everything else it has. */
 function withPreset(look: Appearance, preset: Appearance): Appearance {
   const { font, headingFont, googleFonts, radius, light, dark } = preset;
   return { ...look, font, headingFont, googleFonts, radius, light, dark };
 }
 
-/**
- * The portfolio's colors, font and corners being picked: presets, font, corners and each side's
- * colors beside a preview of that side. Each change is handed to onChange and shows in the
- * previews at once.
- */
-export function AppearanceEditor({
+/** The settings of a look, one accordion section each: presets, fonts, corners and each side's colors. */
+function LookSettings({
   look,
   onChange: update,
 }: {
   look: Appearance;
-  /** Called with the whole look when one of its parts changes. */
   onChange: (look: Appearance) => void;
 }) {
   return (
-    <div className="flex flex-col gap-6">
-      <section className="flex flex-col gap-2">
-        <SectionTitle>Start from</SectionTitle>
-        <PresetButtons look={look} onPick={(preset) => update(withPreset(look, preset))} />
-      </section>
-      <FontPickers look={look} onChange={update} />
-      <div className="flex flex-wrap gap-6">
-        <section className="flex flex-col items-start gap-2">
-          <SectionTitle>Corners</SectionTitle>
+    <Accordion type="multiple" defaultValue={["presets"]} className="min-w-0 flex-1">
+      <AccordionItem value="presets">
+        <AccordionTrigger>Presets</AccordionTrigger>
+        <AccordionContent>
+          <PresetButtons look={look} onPick={(preset) => update(withPreset(look, preset))} />
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="fonts">
+        <AccordionTrigger>Fonts</AccordionTrigger>
+        <AccordionContent className="flex flex-col gap-4">
+          <FontPicker part="heading" look={look} onChange={update} />
+          <FontPicker part="body" look={look} onChange={update} />
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="corners">
+        <AccordionTrigger>Corners</AccordionTrigger>
+        <AccordionContent className="flex">
           <Segmented
             label="How round the portfolio's corners are"
             options={RADIUS_OPTIONS}
             value={look.radius}
             onChange={(radius) => update({ ...look, radius })}
           />
-        </section>
-      </div>
+        </AccordionContent>
+      </AccordionItem>
       {SIDES.map(({ mode, title }) => (
-        <section key={mode} className="flex flex-col gap-3">
-          <SectionTitle>{title}</SectionTitle>
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
+        <AccordionItem key={mode} value={mode}>
+          <AccordionTrigger>{title}</AccordionTrigger>
+          <AccordionContent>
             <ModeColorFields
               mode={mode}
               colors={look[mode]}
               onChange={(colors) => update({ ...look, [mode]: colors })}
             />
-            <LookPreview look={look} mode={mode} />
-          </div>
-        </section>
+          </AccordionContent>
+        </AccordionItem>
       ))}
+    </Accordion>
+  );
+}
+
+/**
+ * The portfolio's colors, fonts and corners being picked: the settings in accordion sections on
+ * the left, and on the right a preview of the look in light and in dark, which stays in view while
+ * the settings scroll. Each change is handed to onChange and shows in the previews at once.
+ */
+export function AppearanceEditor({
+  look,
+  onChange,
+}: {
+  look: Appearance;
+  /** Called with the whole look when one of its parts changes. */
+  onChange: (look: Appearance) => void;
+}) {
+  return (
+    <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+      <LookSettings look={look} onChange={onChange} />
+      <div className="flex min-w-0 flex-1 flex-col gap-3 lg:sticky lg:top-4">
+        {SIDES.map(({ mode }) => (
+          <LookPreview key={mode} look={look} mode={mode} />
+        ))}
+      </div>
     </div>
   );
 }

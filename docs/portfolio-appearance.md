@@ -6,12 +6,12 @@ It's for someone running their own copy of the site: the look is kept in their p
 
 ## Picking a look
 
-The page (`apps/client-pipeline/src/routes/appearance.tsx`, its cards in `src/components/appearance/`) has:
+The page (`apps/client-pipeline/src/routes/appearance.tsx`, its cards in `src/components/appearance/`) starts with the **Look** card: its settings on the left, one accordion section each, and on the right a mock of a portfolio page drawn with them in light and in dark, which stays in view while the settings scroll (under them on a narrow screen). The sections are:
 
-- **Start from:** presets that fill in everything below. **Default** is the portfolio's own look, so picking it undoes a change.
+- **Presets:** looks that fill in everything below. **Default** is the portfolio's own look, so picking it undoes a change.
 - **Fonts:** a picker for the **Headers** (titles and headings, `h1` to `h6`) and one for the **Body** (all other text), each with three choices: **Default**, **Built-In** and **Google Font** ([Fonts](#fonts)).
 - **Corners:** Square, Slight, Rounded or Very round.
-- **Light colors** and **Dark colors:** three colors each (**Background**, **Text** and **Accent**), beside a small mock of a portfolio page drawn with them. A warning shows while the text's contrast with the background is under 4.5 to 1, the least WCAG asks of body text ([WCAG 2.2, Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)).
+- **Colors (Light)** and **Colors (Dark):** three colors each (**Background**, **Text** and **Accent**). A warning shows while the text's contrast with the background is under 4.5 to 1, the least WCAG asks of body text ([WCAG 2.2, Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)).
 
 Each change shows in the previews at once and is saved shortly after as a change waiting for Commit. The pipeline itself keeps its own look ([Theme](theme.md)).
 
