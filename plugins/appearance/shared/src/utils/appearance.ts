@@ -100,6 +100,17 @@ export interface Logo {
   height: number;
 }
 
+/**
+ * The fonts from Google Fonts a look uses in place of its built-in font, by their family names as
+ * Google lists them, such as "Playfair Display".
+ */
+export interface GoogleFonts {
+  /** The family for all text; the look's built-in font when left out. */
+  body?: string;
+  /** The family for titles and headings; the same font as the text when left out. */
+  heading?: string;
+}
+
 /** The most characters a site's name can have. */
 export const MAX_SITE_NAME = 80;
 
@@ -125,6 +136,8 @@ export interface Appearance {
   logo?: Logo;
   /** How the homepage is laid out; the usual layout when left out. */
   homepage?: HomepageLook;
+  /** The fonts from Google Fonts used in place of `font`; none when left out. */
+  googleFonts?: GoogleFonts;
 }
 
 /** The look the portfolio has with nothing saved: the same as its own theme file. */
@@ -232,6 +245,28 @@ function isHomepage(value: unknown): boolean {
   );
 }
 
+/** A Google Fonts family name: letters, digits and single spaces, safe in a link and a CSS rule as it is. */
+const FONT_FAMILY = /^[A-Za-z0-9]+( [A-Za-z0-9]+)*$/;
+
+/** Whether text is a Google Fonts family name, such as "Playfair Display". */
+export function isFontFamily(text: string): boolean {
+  return text.length <= 60 && FONT_FAMILY.test(text);
+}
+
+/** Whether value is left out or a family name. */
+function isFamily(value: unknown): boolean {
+  return value === undefined || (typeof value === "string" && isFontFamily(value));
+}
+
+/** Whether value is left out or Google Fonts whose families are each left out or a family name. */
+function isGoogleFonts(value: unknown): boolean {
+  if (value === undefined) return true;
+  const fonts = value as GoogleFonts | null;
+  return (
+    fonts !== null && typeof fonts === "object" && isFamily(fonts.body) && isFamily(fonts.heading)
+  );
+}
+
 /** Whether value is left out or a site name short enough to keep. */
 function isSiteName(value: unknown): boolean {
   return value === undefined || (typeof value === "string" && value.length <= MAX_SITE_NAME * 4);
@@ -243,7 +278,8 @@ function isSiteParts(look: Partial<Appearance>): boolean {
     isPages(look.mainViews) &&
     isSiteName(look.siteName) &&
     isLogo(look.logo) &&
-    isHomepage(look.homepage)
+    isHomepage(look.homepage) &&
+    isGoogleFonts(look.googleFonts)
   );
 }
 
@@ -348,10 +384,60 @@ export function themeVars(colors: ModeColors, mode: Mode): Record<string, string
   };
 }
 
+/**
+ * The font of all of a look's text, as a CSS font-family: its Google Font, when it has one, ahead
+ * of its built-in font, which shows until the Google Font loads or if it can't.
+ */
+export function bodyFont(look: Appearance): string {
+  const family = look.googleFonts?.body;
+  return family ? `"${family}", ${FONTS[look.font].stack}` : FONTS[look.font].stack;
+}
+
+/**
+ * The font of a look's titles and headings, as a CSS font-family: its Google Font for headings
+ * ahead of the text's font, or undefined when headings just use the text's.
+ */
+export function headingFont(look: Appearance): string | undefined {
+  const family = look.googleFonts?.heading;
+  return family ? `"${family}", ${bodyFont(look)}` : undefined;
+}
+
+/** The weights asked of Google Fonts for each family; it sends the ones the family has. */
+const WEIGHTS = "400;500;600;700";
+
+/** The link of the Google Fonts stylesheet for these families, each in the weights the site uses. */
+export function googleFontsUrl(families: string[]): string {
+  const query = families
+    .map((family) => `family=${family.replaceAll(" ", "+")}:wght@${WEIGHTS}`)
+    .join("&");
+  return `https://fonts.googleapis.com/css2?${query}&display=swap`;
+}
+
+/** The Google Fonts families a look uses, the text's first, each once; none for a look without any. */
+export function googleFamilies(look: Appearance): string[] {
+  const { body, heading } = look.googleFonts ?? {};
+  return [
+    ...new Set([body, heading].filter((family) => family !== undefined && family !== "")),
+  ] as string[];
+}
+
+/** The text font variable a look sets, left out when it's the default font with no Google Font. */
+function bodyFontVar(look: Appearance): Record<string, string> {
+  const usual = look.font === DEFAULT_APPEARANCE.font && !look.googleFonts?.body;
+  return usual ? {} : { "--font-body": bodyFont(look) };
+}
+
+/** The heading font variable a look sets, left out when headings use the text's font. */
+function headingFontVar(look: Appearance): Record<string, string> {
+  const font = headingFont(look);
+  return font ? { "--font-headings": font } : {};
+}
+
 /** The font and corner variables a look sets, leaving out the ones the default look has. */
 function shapeVars(look: Appearance): Record<string, string> {
   return {
-    ...(look.font === DEFAULT_APPEARANCE.font ? {} : { "--font-body": FONTS[look.font].stack }),
+    ...bodyFontVar(look),
+    ...headingFontVar(look),
     ...(look.radius === DEFAULT_APPEARANCE.radius
       ? {}
       : { "--radius": `${RADII[look.radius].rem}rem` }),

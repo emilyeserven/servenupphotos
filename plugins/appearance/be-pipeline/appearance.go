@@ -71,6 +71,8 @@ type Appearance struct {
 	Logo *Logo `json:"logo,omitempty"`
 	// Homepage is how the homepage is laid out, or nil for the usual layout.
 	Homepage *Homepage `json:"homepage,omitempty"`
+	// GoogleFonts are the fonts from Google Fonts used in place of Font, or nil for none.
+	GoogleFonts *GoogleFonts `json:"googleFonts,omitempty"`
 }
 
 // validMainViews is the picked pages trimmed, or the message saying which isn't a page, is

@@ -2,9 +2,10 @@ import { SearchIcon } from "lucide-react";
 import type { CSSProperties } from "react";
 import {
   type Appearance,
-  FONTS,
   type Mode,
   RADII,
+  bodyFont,
+  headingFont,
   themeVars,
 } from "@servenup/appearance-shared/src/utils/appearance";
 
@@ -20,7 +21,7 @@ export function LookPreview({ look, mode }: { look: Appearance; mode: Mode }) {
   const style = {
     ...themeVars(look[mode], mode),
     "--radius": `${RADII[look.radius].rem}rem`,
-    fontFamily: FONTS[look.font].stack,
+    fontFamily: bodyFont(look),
   } as CSSProperties;
   return (
     <div
@@ -31,7 +32,7 @@ export function LookPreview({ look, mode }: { look: Appearance; mode: Mode }) {
     >
       <div>
         <p className="text-muted-foreground text-xs">Your portfolio</p>
-        <p className="text-2xl font-semibold">
+        <p className="text-2xl font-semibold" style={{ fontFamily: headingFont(look) }}>
           Grid <span className="text-muted-foreground text-sm font-normal">736 photos</span>
         </p>
       </div>

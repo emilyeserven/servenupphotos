@@ -7,6 +7,8 @@ import type { HtmlTagDescriptor, Plugin } from "vite";
 import {
   type Appearance,
   appearanceCss,
+  googleFamilies,
+  googleFontsUrl,
   isAppearance,
 } from "@servenup/appearance-shared/src/utils/appearance.ts";
 
@@ -39,11 +41,38 @@ export function readAppearance(root: string): Appearance | null {
   return isAppearance(look) ? look : null;
 }
 
-/** The look's <style> tag for the head of index.html: none with no look saved or the default one. */
+/**
+ * The tags that load a look's Google Fonts: a head start on the two servers they come from, then
+ * their stylesheet; none for a look without any ([Google Fonts CSS API](https://developers.google.com/fonts/docs/css2)).
+ */
+function googleFontTags(look: Appearance): HtmlTagDescriptor[] {
+  const families = googleFamilies(look);
+  if (families.length === 0) return [];
+  const link = (attrs: Record<string, string | boolean>): HtmlTagDescriptor => ({
+    tag: "link",
+    attrs,
+    injectTo: "head",
+  });
+  return [
+    link({ rel: "preconnect", href: "https://fonts.googleapis.com" }),
+    link({ rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: true }),
+    link({ rel: "stylesheet", href: googleFontsUrl(families) }),
+  ];
+}
+
+/** The look's <style> tag: none for the default look. */
+function styleTags(look: Appearance): HtmlTagDescriptor[] {
+  const css = appearanceCss(look);
+  return css ? [{ tag: "style", attrs: { id: STYLE_ID }, children: css, injectTo: "head" }] : [];
+}
+
+/**
+ * The look's tags for the head of index.html: the links that load its Google Fonts, then its
+ * <style>; none with no look saved or the default one.
+ */
 export function appearanceTags(root: string): HtmlTagDescriptor[] {
   const look = readAppearance(root);
-  const css = look ? appearanceCss(look) : "";
-  return css ? [{ tag: "style", attrs: { id: STYLE_ID }, children: css, injectTo: "head" }] : [];
+  return look ? [...googleFontTags(look), ...styleTags(look)] : [];
 }
 
 /** Text with the characters that mean something in HTML written as entities. */
