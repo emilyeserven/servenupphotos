@@ -50,6 +50,7 @@ func TestSaveRefusesWhatThePortfolioCantDraw(t *testing.T) {
 	cases := map[string]struct{ id, body string }{
 		"another ID":            {"other", look},
 		"unknown font":          {"site", strings.Replace(look, "serif", "comic", 1)},
+		"unknown heading font":  {"site", with("headingFont", `"comic"`)},
 		"unknown radius":        {"site", strings.Replace(look, "small", "huge", 1)},
 		"a named color":         {"site", strings.Replace(look, "#2b2620", "red", 1)},
 		"css in a color":        {"site", strings.Replace(look, "#d9a066", "#fff;}body{display:none", 1)},
@@ -96,6 +97,12 @@ func TestSaveKeepsTheSiteNameLogoAndHomepageLayout(t *testing.T) {
 	}
 	if saved.Logo == nil || saved.Logo.Width != 640 || saved.Homepage == nil || *saved.Homepage != (Homepage{PhotoName: "off", Align: "left"}) {
 		t.Errorf("saved logo %+v and homepage %+v, want both kept as sent", saved.Logo, saved.Homepage)
+	}
+}
+
+func TestSaveKeepsTheHeadingsOwnFont(t *testing.T) {
+	if got := saved(t, with("headingFont", `"mono"`)).HeadingFont; got != "mono" {
+		t.Errorf("kept the heading font %q, want mono", got)
 	}
 }
 

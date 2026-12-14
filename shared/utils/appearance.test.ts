@@ -43,9 +43,16 @@ test("a Google Font goes ahead of the built-in font, and a heading font ahead of
     ...DEFAULT_APPEARANCE,
     googleFonts: { body: "Playfair Display", heading: "Lobster" },
   };
-  assert.match(bodyFont(look), /^"Playfair Display", "Manrope Variable",/);
-  assert.match(headingFont(look) ?? "", /^"Lobster", "Playfair Display", "Manrope Variable",/);
+  assert.match(bodyFont(look), /^"Playfair Display", "Inter Variable",/);
+  assert.match(headingFont(look) ?? "", /^"Lobster", "Playfair Display", "Inter Variable",/);
   assert.equal(headingFont(DEFAULT_APPEARANCE), undefined);
+  const serifHeadings: Appearance = { ...DEFAULT_APPEARANCE, headingFont: "serif" };
+  assert.match(headingFont(serifHeadings) ?? "", /^ui-serif,/);
+  assert.match(appearanceCss(serifHeadings), /^html:root\{--font-headings:ui-serif,/);
+  assert.match(
+    headingFont({ ...serifHeadings, googleFonts: { heading: "Lobster" } }) ?? "",
+    /^"Lobster", ui-serif,/,
+  );
   const css = appearanceCss(look);
   assert.match(css, /^html:root\{--font-body:"Playfair Display",[^;]*;--font-headings:"Lobster",/);
   assert.deepEqual(googleFamilies(look), ["Playfair Display", "Lobster"]);

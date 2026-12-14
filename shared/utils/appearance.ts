@@ -5,6 +5,11 @@
 
 /** The fonts a look can pick, by the ID the file keeps, each with its name and font stack. */
 export const FONTS = {
+  inter: {
+    label: "Inter",
+    stack:
+      '"Inter Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"',
+  },
   manrope: {
     label: "Manrope",
     stack:
@@ -118,7 +123,10 @@ export const MAX_SITE_NAME = 80;
 export interface Appearance {
   /** Always "site": there's one look. */
   id: "site";
+  /** The built-in font of all text: the default font, Inter, or one picked from the others. */
   font: FontId;
+  /** The built-in font of titles and headings; the same font as the text when left out. */
+  headingFont?: FontId;
   radius: RadiusId;
   /** The colors while the visitor's Color theme is light. */
   light: ModeColors;
@@ -143,7 +151,7 @@ export interface Appearance {
 /** The look the portfolio has with nothing saved: the same as its own theme file. */
 export const DEFAULT_APPEARANCE: Appearance = {
   id: "site",
-  font: "manrope",
+  font: "inter",
   radius: "medium",
   light: { background: "#ffffff", text: "#0a0a0a", accent: "#171717" },
   dark: { background: "#0a0a0a", text: "#fafafa", accent: "#e5e5e5" },
@@ -279,7 +287,8 @@ function isSiteParts(look: Partial<Appearance>): boolean {
     isSiteName(look.siteName) &&
     isLogo(look.logo) &&
     isHomepage(look.homepage) &&
-    isGoogleFonts(look.googleFonts)
+    isGoogleFonts(look.googleFonts) &&
+    (look.headingFont === undefined || Object.hasOwn(FONTS, look.headingFont))
   );
 }
 
@@ -305,10 +314,13 @@ function sameColors(a: ModeColors, b: ModeColors): boolean {
   return a.background === b.background && a.text === b.text && a.accent === b.accent;
 }
 
-/** Whether two looks have the same font, corners and colors, whatever else they keep. */
+/** Whether two looks have the same fonts, corners and colors, whatever else they keep. */
 export function sameAppearance(a: Appearance, b: Appearance): boolean {
   return (
     a.font === b.font &&
+    a.headingFont === b.headingFont &&
+    a.googleFonts?.body === b.googleFonts?.body &&
+    a.googleFonts?.heading === b.googleFonts?.heading &&
     a.radius === b.radius &&
     sameColors(a.light, b.light) &&
     sameColors(a.dark, b.dark)
@@ -395,11 +407,13 @@ export function bodyFont(look: Appearance): string {
 
 /**
  * The font of a look's titles and headings, as a CSS font-family: its Google Font for headings
- * ahead of the text's font, or undefined when headings just use the text's.
+ * ahead of its built-in one, or of the text's font without one; undefined when headings just use
+ * the text's font.
  */
 export function headingFont(look: Appearance): string | undefined {
+  const builtIn = look.headingFont && FONTS[look.headingFont].stack;
   const family = look.googleFonts?.heading;
-  return family ? `"${family}", ${bodyFont(look)}` : undefined;
+  return family ? `"${family}", ${builtIn ?? bodyFont(look)}` : builtIn;
 }
 
 /** The weights asked of Google Fonts for each family; it sends the ones the family has. */

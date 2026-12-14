@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+/* Inter is only for Portfolio Appearance's previews, which draw in the portfolio's default font. */
+@import "@fontsource-variable/inter";
 @import "@fontsource-variable/manrope";
 /* The photo book's Arabic font. */
 @import "./book-fonts.css";

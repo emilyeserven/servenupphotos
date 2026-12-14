@@ -6,9 +6,9 @@
  */
 
 :root {
-  /* The font of all text. Manrope, the Serven Up Websites brand font, is self-hosted (styles.css). */
+  /* The font of all text. Inter is self-hosted (styles.css), as is Manrope, which a look can pick. */
   --font-body:
-    "Manrope Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    "Inter Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
   /* The font of titles and headings; the same as all other text unless it's set apart here. */
   --font-headings: var(--font-body);
   /* How round corners are: buttons, cards and menus all work theirs out from this. */

@@ -9,7 +9,7 @@ It's for someone running their own copy of the site: the look is kept in their p
 The page (`apps/client-pipeline/src/routes/appearance.tsx`, its cards in `src/components/appearance/`) has:
 
 - **Start from:** presets that fill in everything below. **Default** is the portfolio's own look, so picking it undoes a change.
-- **Fonts:** one picker. Manrope, whose files the site ships with, and four stacks of fonts already on a visitor's device (System, Serif, Rounded, Monospace) need nothing from anywhere else ([Modern Font Stacks](https://modernfontstacks.com/)); **Google Font** is the last choice ([Google Fonts](#google-fonts)).
+- **Fonts:** a picker for the **Headers** (titles and headings, `h1` to `h6`) and one for the **Body** (all other text), each with three choices: **Default**, **Built-In** and **Google Font** ([Fonts](#fonts)).
 - **Corners:** Square, Slight, Rounded or Very round.
 - **Light colors** and **Dark colors:** three colors each (**Background**, **Text** and **Accent**), beside a small mock of a portfolio page drawn with them. A warning shows while the text's contrast with the background is under 4.5 to 1, the least WCAG asks of body text ([WCAG 2.2, Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)).
 
@@ -42,19 +42,20 @@ Each part left alone keeps its usual place, so with nothing picked the homepage 
 
 > **Frontend analogy:** the layout choices are variant props: three small enums that pick between sets of flexbox classes, the way a design system's `align="left"` does.
 
-## Google Fonts
+## Fonts
 
-Choosing **Google Font** in the **Fonts** picker opens two fields under it, which take the name of any font from [Google Fonts](https://fonts.google.com/), typed as it's listed there, such as Playfair Display:
+Each of the two pickers, **Headers** and **Body**, says where that part's font comes from:
 
-- **Font for text** is for all of the portfolio's text.
-- **Font for headings** is for titles and headings alone (`h1` to `h6`), so a display font can sit over plain body text. Left empty, headings use the text's font.
+- **Default:** Inter for the body, whose files the site ships with, and the same font as the body for the headers.
+- **Built-In:** a font that needs nothing from anywhere else: Manrope, whose files the site ships with too, or one of four stacks of fonts already on a visitor's device (System, Serif, Rounded, Monospace; [Modern Font Stacks](https://modernfontstacks.com/)). Choosing Built-In picks Manrope until another is picked.
+- **Google Font:** a field for the name of any font from [Google Fonts](https://fonts.google.com/), typed as it's listed there, such as Playfair Display. It's kept once the field is left or Enter is pressed. The pipeline loads the font too, so the previews draw with it, and a note says so when Google sends no font by that name, since a misspelled name would otherwise only fall back without a word.
 
-Each is kept once its field is left or Enter is pressed, and an empty field takes the font off. The pipeline loads the font too, so the previews draw with it, and a note says so when Google sends no font by that name, since a misspelled name would otherwise only fall back without a word.
+Choosing Default or a built-in font takes that part's Google Font off. So a display font from Google can sit over a plain built-in body, or the other way round.
 
-- **The font chosen before is the fallback.** The look keeps the built-in font that was chosen before Google Font; the Google Font goes first in the font list and that one after it, so the page reads in it until the Google Font arrives (`display=swap`), and for good if it never does. Choosing a built-in font again takes the Google Fonts off.
+- **A Google Font has a fallback.** It goes first in the font list, ahead of the part's built-in font (for headers without one, the body's font), so the page reads in that until the Google Font arrives (`display=swap`), and for good if it never does.
 - **Four weights are asked for:** 400, 500, 600 and 700, the ones the portfolio uses. A font with fewer sends what it has, and the browser picks the nearest ([CSS API](https://developers.google.com/fonts/docs/css2)).
 - **A name is letters, digits and single spaces,** up to 60 characters, which the client, the backend and the build step each check, so a name can't carry anything else into the page's head or its CSS.
-- **Visitors' browsers fetch the font from Google.** The build step adds a stylesheet link to `fonts.googleapis.com` and two preconnect hints, so each visit sends the visitor's IP address to Google ([Google Fonts privacy FAQ](https://developers.google.com/fonts/faq/privacy)). The built-in fonts send nothing anywhere, so choose one of those for a site that must not.
+- **Visitors' browsers fetch the font from Google.** The build step adds a stylesheet link to `fonts.googleapis.com` and two preconnect hints, so each visit sends the visitor's IP address to Google ([Google Fonts privacy FAQ](https://developers.google.com/fonts/faq/privacy)). Default and the built-in fonts send nothing anywhere, so choose one of those for a site that must not.
 
 The theme has a variable for each: `--font-body`, and `--font-headings`, which is the body's font until this sets it ([Portfolio theme](portfolio-theme.md)).
 
@@ -86,10 +87,10 @@ What a look doesn't reach is what the theme file doesn't either: colors over a p
 
 - `apps/be-pipeline`: `internal/appearance` checks a look (`Valid`), and `internal/httpapi/appearance.go` has the routes: `PUT` and `DELETE /api/appearance/site`, which save or remove it, and `POST /api/appearance/logo`. The look is one of the host's own kinds of photo data (`github.Appearance`). The lists of fonts, corner sizes and homepage choices in `internal/appearance` name the same IDs as the shared ones.
 - `shared/utils`: the look's type, the presets, the fonts and corner sizes and the CSS a look becomes (`appearance.ts`), the changes the page's fields make (`appearance-fonts.ts`, `appearance-homepage.ts`) and the list of views (`site-views.ts`), with their tests.
-- `apps/client-pipeline`: the page (`routes/appearance.tsx`, `AppearancePage`), its look card's parts (`AppearanceEditor`, `GoogleFontField`, `ModeColorFields`, `LookPreview`), its Homepage card (`HomepageCard`, `LogoUpload`, `HomepagePreview`) and its Features card (`FeaturesCard`, `FeaturePlacement`), all in `src/components/appearance/`.
+- `apps/client-pipeline`: the page (`routes/appearance.tsx`, `AppearancePage`), its look card's parts (`AppearanceEditor`, `FontPicker`, `GoogleFontField`, `ModeColorFields`, `LookPreview`), its Homepage card (`HomepageCard`, `LogoUpload`, `HomepagePreview`) and its Features card (`FeaturesCard`, `FeaturePlacement`), all in `src/components/appearance/`.
 - `apps/portfolio`: the build step and its test (`appearance.ts`), and `src/utils/saved-look.ts`, which reads the saved look for what the site needs as it runs (`site-look.ts`, `portfolio-views.ts`).
 
-Adding a font or a corner size is one entry in `FONTS` or `RADII` in `shared/utils/appearance.ts` and the same ID in the Go list. A web font added there, to ship with the site, also needs its files added to the portfolio, as Manrope's `@fontsource-variable/manrope` import in `styles.css` is; a Google Font needs neither.
+Adding a font or a corner size is one entry in `FONTS` or `RADII` in `shared/utils/appearance.ts` and the same ID in the Go list. A web font added there, to ship with the site, also needs its files added to the portfolio, as Inter's and Manrope's `@fontsource-variable` imports in `styles.css` are (and to the pipeline's `styles.css`, for the previews); a Google Font needs neither.
 
 ## Its files
 
@@ -99,6 +100,7 @@ The look is one file, `appearance/site.json`, a kind of photo data of its own (`
 {
   "id": "site",
   "font": "serif",
+  "headingFont": "manrope",
   "radius": "small",
   "light": { "background": "#f6f1e7", "text": "#2b2620", "accent": "#8a4b2a" },
   "dark": { "background": "#1c1a17", "text": "#ede6d8", "accent": "#d9a066" },
@@ -110,10 +112,10 @@ The look is one file, `appearance/site.json`, a kind of photo data of its own (`
     "height": 200
   },
   "homepage": { "photoName": "bottom-right", "align": "left", "tiles": "bottom" },
-  "googleFonts": { "body": "Inter", "heading": "Playfair Display" }
+  "googleFonts": { "heading": "Playfair Display" }
 }
 ```
 
-Everything after `dark` is left out until it's picked. An uploaded logo's file is in R2 under `appearance/originals/`; taking the logo off leaves the file there.
+`headingFont` and everything after `dark` are left out until they're picked. An uploaded logo's file is in R2 under `appearance/originals/`; taking the logo off leaves the file there.
 
 With no file, the portfolio has its own theme.
