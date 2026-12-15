@@ -148,7 +148,8 @@ export default defineConfig(async ({ command }) => {
     resolve: {
       alias: {
         // main.tsx's route tree, from where this build wrote it when a plugin is switched off.
-        ...(off.size > 0 && { "./routeTree.gen": BUILD_ROUTE_TREE }),
+        // main.tsx imports it as `#routeTree.gen` (package.json's imports), so the alias is that.
+        ...(off.size > 0 && { "#routeTree.gen": BUILD_ROUTE_TREE }),
         // The committed photo data, a package of its own (@servenup/photo-data). An alias too, because
         // Vite's import.meta.glob takes only paths and aliases, not package names.
         "@servenup/photo-data": path.resolve(import.meta.dirname, "./src/data"),
