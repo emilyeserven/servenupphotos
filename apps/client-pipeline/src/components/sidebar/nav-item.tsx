@@ -12,6 +12,8 @@ import {
   SidebarMenuSubItem,
   useSidebar,
 } from "#components/ui/sidebar";
+import { useLlmEnabled } from "#hooks/use-llm-enabled";
+import { navPageShown } from "#utils/llm";
 import { cn } from "#utils/utils";
 
 interface NavItemProps {
@@ -20,9 +22,15 @@ interface NavItemProps {
   onNavigate: () => void;
 }
 
-/** One page in the sidebar: a plain link, or one with a submenu when it has pages under it. */
-export function NavItem({ page, onNavigate }: NavItemProps) {
+/**
+ * One page in the sidebar: a plain link, or one with a submenu when it has pages under it. A page
+ * that's an LLM feature (`llm`), the host's or a plugin's, is left out while they're off, and so
+ * are the ones in its submenu.
+ */
+export function NavItem({ page: listed, onNavigate }: NavItemProps) {
   const pathname = useLocation({ select: (location) => location.pathname });
+  const page = navPageShown(listed, useLlmEnabled());
+  if (!page) return null;
   if (!page.children) {
     return (
       <SidebarMenuItem>

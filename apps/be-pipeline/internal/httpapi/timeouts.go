@@ -19,6 +19,7 @@ const photoReadAllowance = 25 * time.Second
 // little longer than each; the longest matching prefix wins. A new endpoint
 // that gives its work more than defaultRelayTimeout adds a line here.
 var relayTimeouts = map[string]time.Duration{
+	"/appearance/logo":              photoBodyAllowance + logoTimeout,
 	"/exif":                         photoBodyAllowance + overridesTimeout + photoReadAllowance,
 	"/upload":                       photoBodyAllowance + uploadTimeout,
 	"/photos/versions/":             photoBodyAllowance + photoReadAllowance,

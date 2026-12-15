@@ -46,7 +46,6 @@
   "exifOriginals": {},
   "manualAperture": false,
   "spotlightZones": [],
-  "spotlightFocus": null,
   "socialPosts": [],
   "reEdit": {
     "reason": "Crop to 16:9",
@@ -259,15 +258,6 @@
     "samples": 9990
   },
   "notes": "Quality Check (aspect ratio): the Small version is 500 × 273 (1.83:1), not the 16:9 crop for a landscape photo.",
-  "spotlightZoneFocus": {
-    "grid-header": {
-      "focus": {
-        "x": 12,
-        "y": 50
-      },
-      "placement": null
-    }
-  },
   "noGps": false,
   "altText": null
 }

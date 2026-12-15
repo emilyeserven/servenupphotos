@@ -53,3 +53,22 @@ func TestUpdatePluginSettingsSavesOnlyWhenAsked(t *testing.T) {
 		t.Fatalf("plugin settings = %s (%v), want a = 2", raw, err)
 	}
 }
+
+func TestLLMFeaturesAreOnUntilSwitchedOff(t *testing.T) {
+	s := NewStore(filepath.Join(t.TempDir(), "settings.json"))
+	if on, err := s.LLMOn(); err != nil || !on {
+		t.Fatalf("LLMOn() = %v, %v before any save, want on", on, err)
+	}
+	off := false
+	pub, err := s.UpdateLLM(LLMUpdate{Enabled: &off})
+	if err != nil || pub.LLM.Enabled {
+		t.Fatalf("UpdateLLM(off) = %+v, %v, want off", pub.LLM, err)
+	}
+	// An update without the switch keeps it as it is.
+	if pub, _ := s.UpdateLLM(LLMUpdate{}); pub.LLM.Enabled {
+		t.Fatal("an update without enabled turned the LLM features back on")
+	}
+	if on, _ := s.LLMOn(); on {
+		t.Fatal("LLMOn() = true after switching off")
+	}
+}

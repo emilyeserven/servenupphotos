@@ -1,6 +1,6 @@
 # Hermes
 
-The Hermes plugin (`plugins/hermes`) sends the pipeline's LLM prompts to [Hermes Agent](https://hermes-agent.nousresearch.com/docs/) running on your machine, and puts its reply in the page's answer box, instead of copying the prompt into a chat and pasting the answer back. It's off until it's switched on in Settings → Plugins.
+The Hermes plugin (`plugins/hermes`) sends the pipeline's LLM prompts to [Hermes Agent](https://hermes-agent.nousresearch.com/docs/) running on your machine, and puts its reply in the page's answer box, instead of copying the prompt into a chat and pasting the answer back. It's off until it's switched on in Settings → Plugins, and off while **Settings → LLM features** is off, whatever its own switch says (`NeedsLLM`, [LLM features](../../../docs/llm-features.md)).
 
 ## Where it shows
 

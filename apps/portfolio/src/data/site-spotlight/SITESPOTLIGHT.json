@@ -1,0 +1,262 @@
+[
+  {
+    "id": 118,
+    "spotlight": {
+      "focus": {
+        "x": 54,
+        "y": 56
+      },
+      "placement": null,
+      "zones": {
+        "homepage": {
+          "focus": {
+            "x": 52,
+            "y": 78
+          },
+          "placement": null
+        }
+      }
+    }
+  },
+  {
+    "id": 151,
+    "spotlight": {
+      "focus": null,
+      "placement": null,
+      "zones": {
+        "grid-header": {
+          "focus": {
+            "x": 12,
+            "y": 50
+          },
+          "placement": null
+        }
+      }
+    }
+  },
+  {
+    "id": 242,
+    "spotlight": {
+      "focus": null,
+      "placement": null,
+      "zones": {
+        "timeline-header": {
+          "focus": {
+            "x": 28,
+            "y": 72
+          },
+          "placement": null
+        }
+      }
+    }
+  },
+  {
+    "id": 268,
+    "spotlight": {
+      "focus": {
+        "x": 46,
+        "y": 28
+      },
+      "placement": null,
+      "zones": {
+        "homepage": {
+          "focus": {
+            "x": 46,
+            "y": 28
+          },
+          "placement": {
+            "x": 50,
+            "y": 20
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 293,
+    "spotlight": {
+      "focus": {
+        "x": 61,
+        "y": 55
+      },
+      "placement": {
+        "x": 80,
+        "y": 50
+      },
+      "zones": {}
+    }
+  },
+  {
+    "id": 310,
+    "spotlight": {
+      "focus": {
+        "x": 32,
+        "y": 28
+      },
+      "placement": null,
+      "zones": {}
+    }
+  },
+  {
+    "id": 311,
+    "spotlight": {
+      "focus": null,
+      "placement": null,
+      "zones": {
+        "homepage": {
+          "focus": {
+            "x": 44,
+            "y": 51
+          },
+          "placement": null
+        }
+      }
+    }
+  },
+  {
+    "id": 335,
+    "spotlight": {
+      "focus": null,
+      "placement": null,
+      "zones": {
+        "homepage": {
+          "focus": {
+            "x": 31,
+            "y": 27
+          },
+          "placement": null
+        }
+      }
+    }
+  },
+  {
+    "id": 344,
+    "spotlight": {
+      "focus": null,
+      "placement": null,
+      "zones": {
+        "homepage": {
+          "focus": {
+            "x": 50,
+            "y": 14
+          },
+          "placement": null
+        }
+      }
+    }
+  },
+  {
+    "id": 355,
+    "spotlight": {
+      "focus": {
+        "x": 53,
+        "y": 70
+      },
+      "placement": null,
+      "zones": {
+        "homepage": {
+          "focus": {
+            "x": 53,
+            "y": 70
+          },
+          "placement": {
+            "x": 50,
+            "y": 80
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 36,
+    "spotlight": {
+      "focus": {
+        "x": 37,
+        "y": 34
+      },
+      "placement": null,
+      "zones": {}
+    }
+  },
+  {
+    "id": 56,
+    "spotlight": {
+      "focus": {
+        "x": 40,
+        "y": 47
+      },
+      "placement": null,
+      "zones": {}
+    }
+  },
+  {
+    "id": 7,
+    "spotlight": {
+      "focus": {
+        "x": 77,
+        "y": 53
+      },
+      "placement": null,
+      "zones": {
+        "homepage": {
+          "focus": {
+            "x": 79,
+            "y": 49
+          },
+          "placement": null
+        }
+      }
+    }
+  },
+  {
+    "id": 71,
+    "spotlight": {
+      "focus": null,
+      "placement": null,
+      "zones": {
+        "grid-header": {
+          "focus": {
+            "x": 57,
+            "y": 38
+          },
+          "placement": null
+        }
+      }
+    }
+  },
+  {
+    "id": 75,
+    "spotlight": {
+      "focus": null,
+      "placement": null,
+      "zones": {
+        "grid-header": {
+          "focus": {
+            "x": 76,
+            "y": 36
+          },
+          "placement": null
+        }
+      }
+    }
+  },
+  {
+    "id": 84,
+    "spotlight": {
+      "focus": null,
+      "placement": null,
+      "zones": {
+        "timeline-header": {
+          "focus": {
+            "x": 69,
+            "y": 26
+          },
+          "placement": {
+            "x": 80,
+            "y": 50
+          }
+        }
+      }
+    }
+  }
+]

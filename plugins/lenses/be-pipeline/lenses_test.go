@@ -50,17 +50,6 @@ func TestValidRefusesABadLens(t *testing.T) {
 	}
 }
 
-func TestClash(t *testing.T) {
-	others := []json.RawMessage{json.RawMessage(`{"id":"7artisans-21","name":"7Artisans 21mm F1.4"}`)}
-	if got := clash(json.RawMessage(`{"id":"other","name":"7artisans 21MM f1.4"}`), others); got == "" {
-		t.Error("same name, ignoring case: no clash")
-	}
-	// Saving a lens again under its own name is fine.
-	if got := clash(json.RawMessage(`{"id":"7artisans-21","name":"7Artisans 21mm F1.4"}`), others); got != "" {
-		t.Errorf("itself: clash %q", got)
-	}
-}
-
 func TestFieldRules(t *testing.T) {
 	rules := fieldRules(map[string][]json.RawMessage{ID: {
 		json.RawMessage(`{"id":"ttartisan-50","name":"TTArtisan 50mm","focalLength":50,"aperture":null,"manualAperture":true}`),

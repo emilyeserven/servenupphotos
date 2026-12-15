@@ -118,6 +118,90 @@ func (p pluginData) own(folder string) plugin.DataKind {
 	return p.kinds[i]
 }
 
+// pluginAlbums changes the album files for one plugin, with the GitHub
+// settings from Settings: its own fields (its AlbumFields), and which photos
+// are in which albums.
+type pluginAlbums struct {
+	store *settings.Store
+	gh    *github.Client
+	keys  []string
+}
+
+// AddPhotos makes save's new albums and puts each photo in its albums, in one
+// step (github.ApplyAlbumSuggestions).
+func (p pluginAlbums) AddPhotos(ctx context.Context, save plugin.AlbumsSave) (any, error) {
+	cfg, err := p.store.GitHub()
+	if err != nil {
+		return nil, pluginFailure(settingsFailed(err))
+	}
+	suggestions := github.AlbumSuggestions{}
+	for _, a := range save.NewAlbums {
+		suggestions.NewAlbums = append(suggestions.NewAlbums, github.NewGroup(a))
+	}
+	for _, ph := range save.Photos {
+		suggestions.Photos = append(suggestions.Photos, github.AlbumSuggestionsPhoto(ph))
+	}
+	result, err := p.gh.ApplyAlbumSuggestions(ctx, cfg, suggestions)
+	return result, pluginFailure(err)
+}
+
+// SetFields makes each of fields in its album's file as changes waiting for
+// Commit (github.SetAlbumFields), refusing a field the plugin doesn't fill.
+func (p pluginAlbums) SetFields(ctx context.Context, fields []plugin.AlbumField) (any, error) {
+	const failed = "Couldn't save the albums."
+	for _, f := range fields {
+		if !slices.Contains(p.keys, f.Key) {
+			return nil, &plugin.Failure{Status: http.StatusInternalServerError, Message: failed, Body: errorBody(failed)}
+		}
+	}
+	cfg, err := p.store.GitHub()
+	if err != nil {
+		return nil, pluginFailure(settingsFailed(err))
+	}
+	result, err := p.gh.SetAlbumFields(ctx, cfg, fields)
+	return result, pluginFailure(err)
+}
+
+// pluginPlaces changes the place files and the photos' places for a plugin,
+// with the GitHub settings from Settings.
+type pluginPlaces struct {
+	store *settings.Store
+	gh    *github.Client
+}
+
+// GivePhotos makes save's new places and gives each photo its places, in one
+// step (github.ApplyBulkPlaces). save is JSON as the Bulk Places page sends
+// it.
+func (p pluginPlaces) GivePhotos(ctx context.Context, save json.RawMessage) (any, error) {
+	var bulk github.BulkPlaces
+	if err := json.Unmarshal(save, &bulk); err != nil {
+		const failed = "The places to save aren't valid JSON."
+		return nil, &plugin.Failure{Status: http.StatusBadRequest, Message: failed, Body: errorBody(failed)}
+	}
+	cfg, err := p.store.GitHub()
+	if err != nil {
+		return nil, pluginFailure(settingsFailed(err))
+	}
+	result, err := p.gh.ApplyBulkPlaces(ctx, cfg, bulk)
+	return result, pluginFailure(err)
+}
+
+// LocationNames lists the countries, states and cities in the photo and
+// place files that are another name of one (github.PreviewLocationNames), or
+// with apply writes each as the name that wins (github.ApplyLocationNames).
+func (p pluginPlaces) LocationNames(ctx context.Context, apply bool) (any, error) {
+	cfg, err := p.store.GitHub()
+	if err != nil {
+		return nil, pluginFailure(settingsFailed(err))
+	}
+	if apply {
+		result, err := p.gh.ApplyLocationNames(ctx, cfg)
+		return result, pluginFailure(err)
+	}
+	preview, err := p.gh.PreviewLocationNames(ctx, cfg)
+	return preview, pluginFailure(err)
+}
+
 // pluginGroups reads the photo files and saves one plugin's groups that list
 // their photos (its DataKinds with ListsPhotos), with the GitHub settings
 // from Settings.
@@ -138,18 +222,14 @@ func (p pluginGroups) Scan(ctx context.Context) (plugin.PhotoScan, error) {
 	return scan, pluginFailure(err)
 }
 
-// Pick picks photos in none of the groups kept in folder, any kind whose
-// files list their photos (github.PickGroupPhotos).
+// Pick picks photos with nothing from folder: a kind whose files list their
+// photos, the albums or the places (github.PickGroupPhotos).
 func (p pluginGroups) Pick(ctx context.Context, folder string, opts plugin.PickOptions) (plugin.Pick, error) {
-	kind, ok := github.KindByFolder(folder)
-	if !ok || !kind.ListsPhotos {
-		return plugin.Pick{}, groupsFailure("Couldn't pick the photos.")
-	}
 	cfg, err := p.store.GitHub()
 	if err != nil {
 		return plugin.Pick{}, pluginFailure(settingsFailed(err))
 	}
-	pick, err := p.gh.PickGroupPhotos(ctx, cfg, kind, opts)
+	pick, err := p.gh.PickGroupPhotos(ctx, cfg, folder, opts)
 	return pick, pluginFailure(err)
 }
 

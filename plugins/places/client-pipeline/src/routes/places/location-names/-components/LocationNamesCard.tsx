@@ -1,9 +1,6 @@
 import { Link } from "@tanstack/react-router";
+import { applyLocationNamesMutation, locationNamesPreviewQuery } from "#queries/location-names";
 import { FieldChangesCard } from "@servenup/client-pipeline/src/components/field-changes-card";
-import {
-  applyLocationNamesMutation,
-  locationNamesPreviewQuery,
-} from "@servenup/client-pipeline/src/queries/data";
 import { placesQuery } from "@servenup/client-pipeline/src/queries/places";
 import { count } from "@servenup/shared/utils/words";
 

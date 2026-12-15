@@ -14,7 +14,7 @@ import (
 )
 
 // EntryKind is a kind of data file the pipeline saves whole, by ID: places,
-// localizations, caption templates and plugin switches, and each plugin's own kinds (plugin.DataKind). Each is one JSON file in its kind's folder, and Commit
+// localizations and plugin switches, and each plugin's own kinds (plugin.DataKind). Each is one JSON file in its kind's folder, and Commit
 // combines them into the kind's AllFile.
 type EntryKind struct {
 	// Name is the kind's singular name, as shown: "place" or "localization".
@@ -26,22 +26,19 @@ type EntryKind struct {
 }
 
 // The entry kinds. A photo lists its places by ID in its "places" key; a
-// localization notes how a country, city or place is written and said; a
-// caption template is a social media caption with placeholders for a photo's
-// fields, which the Photo page fills in.
+// localization notes how a country, city or place is written and said.
 var (
 	Places        = EntryKind{Name: "place", Folder: "places", AllFile: "PLACES.json"}
 	Localizations = EntryKind{Name: "localization", Folder: "localizations", AllFile: "LOCALIZATIONS.json"}
-	Captions      = EntryKind{Name: "caption template", Folder: "captions", AllFile: "CAPTIONS.json"}
 	// PluginSwitches are the switches in Settings → Plugins, one file per
 	// plugin, named by its ID, which the portfolio's build reads to leave out
 	// the plugins that are off.
 	PluginSwitches = EntryKind{Name: "plugin switch", Folder: "plugins", AllFile: "PLUGINS.json"}
-	// GridViews are the switches for the portfolio Grid's views in Settings →
-	// Portfolio, one file per view, named by its ?view= value, which the
-	// portfolio reads to leave out the views that are off.
-	GridViews  = EntryKind{Name: "Grid view switch", Folder: "grid-views", AllFile: "GRIDVIEWS.json"}
-	entryKinds = []EntryKind{Places, Localizations, Captions, PluginSwitches, GridViews}
+	// Appearance is the portfolio's look from the Portfolio Appearance page, one
+	// file, appearance/site.json, which the portfolio's build writes over its
+	// theme (docs/portfolio-appearance.md).
+	Appearance = EntryKind{Name: "portfolio look", Folder: "appearance", AllFile: "APPEARANCE.json"}
+	entryKinds = []EntryKind{Places, Localizations, PluginSwitches, Appearance}
 )
 
 // EntryKindByFolder returns the entry kind whose folder is folder, such as
@@ -56,11 +53,6 @@ func EntryKindByFolder(folder string) (EntryKind, bool) {
 }
 
 const maxEntryTextLength = 200
-
-// tooLongEntryText reports whether s is longer than an entry's text can be.
-func tooLongEntryText(s string) bool {
-	return utf8.RuneCountInString(s) > maxEntryTextLength
-}
 
 // Place is a place file: somewhere a photo was taken, more exactly than its
 // city, such as Gyeongbokgung Palace.

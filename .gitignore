@@ -18,6 +18,8 @@ apps/client-pipeline/src/utils/plugins.gen.ts
 apps/client-pipeline/src/constants/slots.gen.ts
 apps/portfolio/src/utils/slots.gen.ts
 apps/portfolio/src/utils/plugins.gen.ts
+# Written by scripts/docs-gen.mjs (`pnpm docs:gen`), the start of `pnpm check` and the session start hook (docs/reference-docs.md).
+docs/reference/
 # Made by `pnpm shot`.
 screenshots/
 # Claude Code's personal settings and notes. "Yes, and don't ask again" saves the approved command

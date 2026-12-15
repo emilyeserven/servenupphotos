@@ -20,6 +20,7 @@ function settingsFixture() {
       token: secret,
       includeUntitled: false,
     },
+    llm: { enabled: true },
   };
 }
 
@@ -32,5 +33,10 @@ export function settingsFixtures() {
     "POST /api/settings/github/test": { ok: true, message: `Connected to ${REPO}.` },
     "PUT /api/settings/r2": () => settingsFixture(),
     "PUT /api/settings/github": () => settingsFixture(),
+    // The LLM features switch answers the settings with it as the body asks.
+    "PUT /api/settings/llm": ({ body }) => ({
+      ...settingsFixture(),
+      llm: { enabled: body?.enabled !== false },
+    }),
   };
 }

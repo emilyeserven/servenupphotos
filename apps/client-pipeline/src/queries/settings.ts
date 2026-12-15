@@ -1,4 +1,4 @@
-import { queryOptions } from "@tanstack/react-query";
+import { mutationOptions, queryOptions } from "@tanstack/react-query";
 import { post, put, requestJson } from "#queries/request";
 
 /** All the client ever learns about a stored secret. */
@@ -22,6 +22,11 @@ export interface SettingsResponse {
     token: SecretStatus;
     /** Whether Commit puts untitled photos in ALLPHOTOS.json too; false keeps them as drafts. */
     includeUntitled: boolean;
+  };
+  /** The switch for every LLM feature (Settings → LLM features); on until it's turned off. */
+  llm: {
+    /** Whether the prompts, answer boxes and plugins that talk to an LLM show and work. */
+    enabled: boolean;
   };
 }
 
@@ -63,6 +68,15 @@ export type SettingsBody = Record<string, string | boolean | undefined>;
 export function saveSettings(section: SettingsSection, body: SettingsBody) {
   return put<SettingsResponse>(`/api/settings/${section}`, body);
 }
+
+/**
+ * Turns every LLM feature on or off (Settings → LLM features). The backend refuses its LLM routes
+ * from the next request on, and a plugin that's only an LLM feature, such as Hermes, turns off with
+ * them, so the plugin list is read again too.
+ */
+export const saveLlmSwitchMutation = mutationOptions({
+  mutationFn: (enabled: boolean) => put<SettingsResponse>("/api/settings/llm", { enabled }),
+});
 
 /** Checks unsaved settings; a kept (`undefined`) secret is filled in from the stored one. */
 export function testSettings(section: SettingsSection, body: SettingsBody) {

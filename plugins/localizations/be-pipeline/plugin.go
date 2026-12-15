@@ -17,6 +17,8 @@ func init() {
 		Name:        "Localizations",
 		Description: "Notes how countries, states, cities, places and relation words are written and said where they are, and asks an LLM to fill in the missing ones.",
 		Icon:        "languages",
+		// The localization files are the host's, but its pages fill them.
+		DataFolders: []string{"localizations"},
 		// Its countries, cities and places come from Places.
 		Requires: []string{"places"},
 		// It was part of the pipeline before plugins, so it stays on until

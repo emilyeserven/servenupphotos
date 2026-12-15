@@ -1,15 +1,15 @@
 // Package grid registers the Grid plugin: the portfolio's Grid (/grid), which shows every photo
-// as Square tiles, a Natural grid or a sortable Table (plugins/grid/docs/README.md). It has no
-// routes and no photo data of its own; it's registered so its switch shows in Settings → Plugins.
-// The Grid views settings that switch its Square, Natural and Table views off stay in the host's
-// Settings → Grid views.
+// as Square tiles, a Natural grid or a sortable Table (plugins/grid/docs/README.md), and the
+// switches in Settings → Grid that turn each of those views off, kept as grid-views/<id>.json and
+// read and saved by its routes (views.go).
 package grid
 
 import (
 	"github.com/emilyeserven/servenupphotos/apps/be-pipeline/plugin"
 )
 
-// ID is the plugin's folder name under plugins/ and the portfolio path of its page (/grid).
+// ID is the plugin's folder name under plugins/, the portfolio path of its page (/grid) and the
+// start of its routes and of its data folder (grid-views).
 const ID = "grid"
 
 func init() {
@@ -21,5 +21,7 @@ func init() {
 		// It was part of the portfolio before plugins, so it stays on until
 		// it's switched off.
 		OnByDefault: true,
+		DataKinds:   []plugin.DataKind{ViewsKind},
+		Routes:      func(r *plugin.Router, s plugin.Services) { addRoutes(r, s.Data) },
 	})
 }

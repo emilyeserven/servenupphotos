@@ -12,9 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AllPhotosRouteImport } from './routes/all-photos'
 import { Route as AltTextRouteImport } from './routes/alt-text'
+import { Route as AppearanceRouteImport } from './routes/appearance'
 import { Route as BucketRouteImport } from './routes/bucket'
 import { Route as BulkUploadRouteImport } from './routes/bulk-upload'
-import { Route as CaptionTemplatesRouteImport } from './routes/caption-templates'
 import { Route as DescribeStyleRouteImport } from './routes/describe-style'
 import { Route as ExifRouteImport } from './routes/exif'
 import { Route as GalleryRouteImport } from './routes/gallery'
@@ -29,6 +29,7 @@ import { Route as AlbumsIdRouteImport } from './../../../plugins/albums/client-p
 import { Route as BioIndexRouteImport } from './../../../plugins/bio/client-pipeline/src/routes/bio/index'
 import { Route as BooksIndexRouteImport } from './../../../plugins/books/client-pipeline/src/routes/books/index'
 import { Route as CameraOverridesIndexRouteImport } from './../../../plugins/camera-overrides/client-pipeline/src/routes/camera-overrides/index'
+import { Route as CaptionsIndexRouteImport } from './../../../plugins/captions/client-pipeline/src/routes/captions/index'
 import { Route as ChangelogIndexRouteImport } from './../../../plugins/changelog/client-pipeline/src/routes/changelog/index'
 import { Route as CompareIndexRouteImport } from './../../../plugins/compare/client-pipeline/src/routes/compare/index'
 import { Route as GearPhotosIndexRouteImport } from './../../../plugins/gear-photos/client-pipeline/src/routes/gear-photos/index'
@@ -93,6 +94,11 @@ const AltTextRoute = AltTextRouteImport.update({
   path: '/alt-text',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppearanceRoute = AppearanceRouteImport.update({
+  id: '/appearance',
+  path: '/appearance',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BucketRoute = BucketRouteImport.update({
   id: '/bucket',
   path: '/bucket',
@@ -101,11 +107,6 @@ const BucketRoute = BucketRouteImport.update({
 const BulkUploadRoute = BulkUploadRouteImport.update({
   id: '/bulk-upload',
   path: '/bulk-upload',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CaptionTemplatesRoute = CaptionTemplatesRouteImport.update({
-  id: '/caption-templates',
-  path: '/caption-templates',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DescribeStyleRoute = DescribeStyleRouteImport.update({
@@ -176,6 +177,11 @@ const BooksIndexRoute = BooksIndexRouteImport.update({
 const CameraOverridesIndexRoute = CameraOverridesIndexRouteImport.update({
   id: '/camera-overrides/',
   path: '/camera-overrides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CaptionsIndexRoute = CaptionsIndexRouteImport.update({
+  id: '/captions/',
+  path: '/captions/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChangelogIndexRoute = ChangelogIndexRouteImport.update({
@@ -425,9 +431,9 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/all-photos': typeof AllPhotosRoute
   '/alt-text': typeof AltTextRoute
+  '/appearance': typeof AppearanceRoute
   '/bucket': typeof BucketRoute
   '/bulk-upload': typeof BulkUploadRoute
-  '/caption-templates': typeof CaptionTemplatesRoute
   '/describe-style': typeof DescribeStyleRoute
   '/exif': typeof ExifRoute
   '/gallery': typeof GalleryRoute
@@ -448,6 +454,7 @@ export interface FileRoutesByFullPath {
   '/bio/': typeof BioIndexRoute
   '/books/': typeof BooksIndexRoute
   '/camera-overrides/': typeof CameraOverridesIndexRoute
+  '/captions/': typeof CaptionsIndexRoute
   '/changelog/': typeof ChangelogIndexRoute
   '/compare/': typeof CompareIndexRoute
   '/gear-photos/': typeof GearPhotosIndexRoute
@@ -495,9 +502,9 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/all-photos': typeof AllPhotosRoute
   '/alt-text': typeof AltTextRoute
+  '/appearance': typeof AppearanceRoute
   '/bucket': typeof BucketRoute
   '/bulk-upload': typeof BulkUploadRoute
-  '/caption-templates': typeof CaptionTemplatesRoute
   '/describe-style': typeof DescribeStyleRoute
   '/exif': typeof ExifRoute
   '/gallery': typeof GalleryRoute
@@ -515,6 +522,7 @@ export interface FileRoutesByTo {
   '/bio': typeof BioIndexRoute
   '/books': typeof BooksIndexRoute
   '/camera-overrides': typeof CameraOverridesIndexRoute
+  '/captions': typeof CaptionsIndexRoute
   '/changelog': typeof ChangelogIndexRoute
   '/compare': typeof CompareIndexRoute
   '/gear-photos': typeof GearPhotosIndexRoute
@@ -563,9 +571,9 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/all-photos': typeof AllPhotosRoute
   '/alt-text': typeof AltTextRoute
+  '/appearance': typeof AppearanceRoute
   '/bucket': typeof BucketRoute
   '/bulk-upload': typeof BulkUploadRoute
-  '/caption-templates': typeof CaptionTemplatesRoute
   '/describe-style': typeof DescribeStyleRoute
   '/exif': typeof ExifRoute
   '/gallery': typeof GalleryRoute
@@ -586,6 +594,7 @@ export interface FileRoutesById {
   '/bio/': typeof BioIndexRoute
   '/books/': typeof BooksIndexRoute
   '/camera-overrides/': typeof CameraOverridesIndexRoute
+  '/captions/': typeof CaptionsIndexRoute
   '/changelog/': typeof ChangelogIndexRoute
   '/compare/': typeof CompareIndexRoute
   '/gear-photos/': typeof GearPhotosIndexRoute
@@ -635,9 +644,9 @@ export interface FileRouteTypes {
     | '/'
     | '/all-photos'
     | '/alt-text'
+    | '/appearance'
     | '/bucket'
     | '/bulk-upload'
-    | '/caption-templates'
     | '/describe-style'
     | '/exif'
     | '/gallery'
@@ -658,6 +667,7 @@ export interface FileRouteTypes {
     | '/bio/'
     | '/books/'
     | '/camera-overrides/'
+    | '/captions/'
     | '/changelog/'
     | '/compare/'
     | '/gear-photos/'
@@ -705,9 +715,9 @@ export interface FileRouteTypes {
     | '/'
     | '/all-photos'
     | '/alt-text'
+    | '/appearance'
     | '/bucket'
     | '/bulk-upload'
-    | '/caption-templates'
     | '/describe-style'
     | '/exif'
     | '/gallery'
@@ -725,6 +735,7 @@ export interface FileRouteTypes {
     | '/bio'
     | '/books'
     | '/camera-overrides'
+    | '/captions'
     | '/changelog'
     | '/compare'
     | '/gear-photos'
@@ -772,9 +783,9 @@ export interface FileRouteTypes {
     | '/'
     | '/all-photos'
     | '/alt-text'
+    | '/appearance'
     | '/bucket'
     | '/bulk-upload'
-    | '/caption-templates'
     | '/describe-style'
     | '/exif'
     | '/gallery'
@@ -795,6 +806,7 @@ export interface FileRouteTypes {
     | '/bio/'
     | '/books/'
     | '/camera-overrides/'
+    | '/captions/'
     | '/changelog/'
     | '/compare/'
     | '/gear-photos/'
@@ -843,9 +855,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AllPhotosRoute: typeof AllPhotosRoute
   AltTextRoute: typeof AltTextRoute
+  AppearanceRoute: typeof AppearanceRoute
   BucketRoute: typeof BucketRoute
   BulkUploadRoute: typeof BulkUploadRoute
-  CaptionTemplatesRoute: typeof CaptionTemplatesRoute
   DescribeStyleRoute: typeof DescribeStyleRoute
   ExifRoute: typeof ExifRoute
   GalleryRoute: typeof GalleryRoute
@@ -864,6 +876,7 @@ export interface RootRouteChildren {
   BioIndexRoute: typeof BioIndexRoute
   BooksIndexRoute: typeof BooksIndexRoute
   CameraOverridesIndexRoute: typeof CameraOverridesIndexRoute
+  CaptionsIndexRoute: typeof CaptionsIndexRoute
   ChangelogIndexRoute: typeof ChangelogIndexRoute
   CompareIndexRoute: typeof CompareIndexRoute
   GearPhotosIndexRoute: typeof GearPhotosIndexRoute
@@ -926,6 +939,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AltTextRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/appearance': {
+      id: '/appearance'
+      path: '/appearance'
+      fullPath: '/appearance'
+      preLoaderRoute: typeof AppearanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/bucket': {
       id: '/bucket'
       path: '/bucket'
@@ -938,13 +958,6 @@ declare module '@tanstack/react-router' {
       path: '/bulk-upload'
       fullPath: '/bulk-upload'
       preLoaderRoute: typeof BulkUploadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/caption-templates': {
-      id: '/caption-templates'
-      path: '/caption-templates'
-      fullPath: '/caption-templates'
-      preLoaderRoute: typeof CaptionTemplatesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/describe-style': {
@@ -1043,6 +1056,13 @@ declare module '@tanstack/react-router' {
       path: '/camera-overrides'
       fullPath: '/camera-overrides/'
       preLoaderRoute: typeof CameraOverridesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/captions/': {
+      id: '/captions/'
+      path: '/captions'
+      fullPath: '/captions/'
+      preLoaderRoute: typeof CaptionsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/changelog/': {
@@ -1432,9 +1452,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AllPhotosRoute: AllPhotosRoute,
   AltTextRoute: AltTextRoute,
+  AppearanceRoute: AppearanceRoute,
   BucketRoute: BucketRoute,
   BulkUploadRoute: BulkUploadRoute,
-  CaptionTemplatesRoute: CaptionTemplatesRoute,
   DescribeStyleRoute: DescribeStyleRoute,
   ExifRoute: ExifRoute,
   GalleryRoute: GalleryRoute,
@@ -1453,6 +1473,7 @@ const rootRouteChildren: RootRouteChildren = {
   BioIndexRoute: BioIndexRoute,
   BooksIndexRoute: BooksIndexRoute,
   CameraOverridesIndexRoute: CameraOverridesIndexRoute,
+  CaptionsIndexRoute: CaptionsIndexRoute,
   ChangelogIndexRoute: ChangelogIndexRoute,
   CompareIndexRoute: CompareIndexRoute,
   GearPhotosIndexRoute: GearPhotosIndexRoute,

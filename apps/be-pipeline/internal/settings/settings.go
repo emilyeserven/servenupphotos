@@ -35,6 +35,15 @@ type GitHub struct {
 	IncludeUntitled bool `json:"includeUntitled"`
 }
 
+// LLM is the switch for every LLM feature in the pipeline and its plugins:
+// the prompts to copy, the boxes that read an LLM's answer, and the plugins
+// that talk to an LLM themselves, such as Hermes.
+type LLM struct {
+	// Off turns every LLM feature off. The zero value keeps them on, so a
+	// settings file saved before the switch existed changes nothing.
+	Off bool `json:"off,omitempty"`
+}
+
 // legacyInstagramPlugin is the plugin that took over the Instagram token
 // kept under "instagram" before plugins existed.
 const legacyInstagramPlugin = "post-to-instagram"
@@ -43,6 +52,8 @@ const legacyInstagramPlugin = "post-to-instagram"
 type Settings struct {
 	R2     R2     `json:"r2"`
 	GitHub GitHub `json:"github"`
+	// LLM is whether the LLM features are on (Settings → LLM features).
+	LLM LLM `json:"llm"`
 	// LegacyInstagram is the Instagram token saved before the Post Directly
 	// to Instagram plugin kept its own settings. load moves it there.
 	LegacyInstagram json.RawMessage `json:"instagram,omitempty"`
@@ -79,10 +90,22 @@ type PublicGitHub struct {
 	IncludeUntitled bool         `json:"includeUntitled"`
 }
 
+// PublicLLM is the LLM switch as the pages read it.
+type PublicLLM struct {
+	// Enabled is whether the LLM features are on.
+	Enabled bool `json:"enabled"`
+}
+
 // Public is the client-safe view of Settings.
 type Public struct {
 	R2     PublicR2     `json:"r2"`
 	GitHub PublicGitHub `json:"github"`
+	LLM    PublicLLM    `json:"llm"`
+}
+
+// LLMUpdate flips the LLM switch. A nil Enabled keeps it as it is.
+type LLMUpdate struct {
+	Enabled *bool `json:"enabled"`
 }
 
 // R2Update replaces the R2 settings. A nil SecretAccessKey keeps the stored
@@ -188,6 +211,25 @@ func (s *Store) GitHub() (GitHub, error) {
 	defer s.mu.Unlock()
 	cur, err := s.load()
 	return cur.GitHub, err
+}
+
+// UpdateLLM turns the LLM features on or off and returns the new
+// client-safe view.
+func (s *Store) UpdateLLM(u LLMUpdate) (Public, error) {
+	return s.update(func(cur *Settings) {
+		if u.Enabled != nil {
+			cur.LLM.Off = !*u.Enabled
+		}
+	})
+}
+
+// LLMOn reports whether the LLM features are on, which they are until
+// they're switched off.
+func (s *Store) LLMOn() (bool, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	cur, err := s.load()
+	return !cur.LLM.Off, err
 }
 
 // PluginSettings is the plugin's own saved settings, or nil when it has
@@ -340,6 +382,7 @@ func (cur Settings) public() Public {
 
 			IncludeUntitled: cur.GitHub.IncludeUntitled,
 		},
+		LLM: PublicLLM{Enabled: !cur.LLM.Off},
 	}
 }
 

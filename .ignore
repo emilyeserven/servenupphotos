@@ -6,3 +6,5 @@ apps/portfolio/src/data/
 # code to change: the router's route tree (made by Vite) and pnpm's lockfile.
 apps/client-pipeline/src/routeTree.gen.ts
 pnpm-lock.yaml
+# The generated reference docs are git-ignored, which ripgrep would skip too; searches should find them.
+!docs/reference/

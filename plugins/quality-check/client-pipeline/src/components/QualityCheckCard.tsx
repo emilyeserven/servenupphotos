@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { AspectRatioCheck } from "#components/AspectRatioCheck";
 import { MissingPlacesCheck } from "#components/MissingPlacesCheck";
 import { PixelationCheck } from "#components/PixelationCheck";
+import { LlmOnly } from "@servenup/client-pipeline/src/components/llm-gate";
 import { PhotoScopeToggle } from "@servenup/client-pipeline/src/components/photo-scope-toggle";
 import { ReadingNote } from "@servenup/client-pipeline/src/components/query-result";
 import { ReadProblems } from "@servenup/client-pipeline/src/components/read-problems";
@@ -58,8 +59,11 @@ export function QualityCheckCard() {
           <>
             <AspectRatioCheck key={`aspect-${scope}`} photos={photos} />
             <Separator />
-            <PixelationCheck key={`pixelation-${scope}`} photos={photos} every={every} />
-            <Separator />
+            {/* The pixelation check is a prompt, so it's left out while the LLM features are off. */}
+            <LlmOnly>
+              <PixelationCheck key={`pixelation-${scope}`} photos={photos} every={every} />
+              <Separator />
+            </LlmOnly>
             <MissingPlacesCheck photos={photos} />
           </>
         )}

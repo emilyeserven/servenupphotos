@@ -1,8 +1,9 @@
-import { Link } from "@tanstack/react-router";
 import { WandSparklesIcon } from "lucide-react";
 import { useState } from "react";
+import { PluginLink } from "#components/plugin-link";
 import { Button } from "#components/ui/button";
-import { captionTemplates } from "#queries/captions";
+import { useCaptionTemplates } from "#hooks/use-caption-templates";
+import { usePluginPageOn } from "#hooks/use-plugin-page-on";
 import { useCombinedData } from "#stores/combined-data";
 import { askFirst } from "#stores/confirm";
 import { parseHashtags, type SocialPostDraft } from "#utils/social-posts";
@@ -26,7 +27,7 @@ interface GenerateCaptionProps {
  */
 export function GenerateCaption({ post, photo, disabled, onGenerate }: GenerateCaptionProps) {
   const { data } = useCombinedData();
-  const templates = captionTemplates(data);
+  const templates = useCaptionTemplates();
   const [picked, setPicked] = useState<string | null>(null);
   const template =
     templates.find((t) => t.id === picked) ?? defaultCaptionTemplate(templates, post.platform);
@@ -61,14 +62,23 @@ export function GenerateCaption({ post, photo, disabled, onGenerate }: GenerateC
   );
 }
 
-/** A note linking to the Caption Templates page, for when there are no templates yet. */
+/**
+ * A note linking to the Caption Templates page, for when there are no templates yet; nothing while
+ * the Caption Templates plugin is off, since there's nothing to set up.
+ */
 export function NoTemplates() {
+  const on = usePluginPageOn("/captions");
+  if (!on) return null;
   return (
     <p className="text-muted-foreground text-xs">
       Set up a{" "}
-      <Link to="/caption-templates" className="underline underline-offset-4">
+      <PluginLink
+        to="/captions"
+        className="underline underline-offset-4"
+        fallback="caption template"
+      >
         caption template
-      </Link>{" "}
+      </PluginLink>{" "}
       to generate captions from the photo&apos;s data.
     </p>
   );

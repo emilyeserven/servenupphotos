@@ -12,7 +12,7 @@ import (
 
 // Kind is the plugin's kind of photo data file: one file per custom lens, lenses/<id>.json,
 // which Commit combines into LENSES.json. Two lenses can't share a name, ignoring case.
-var Kind = plugin.DataKind{Key: "lenses", Name: "custom lens", Folder: ID, AllFile: "LENSES.json", Clash: clash}
+var Kind = plugin.DataKind{Key: "lenses", Name: "custom lens", Folder: ID, AllFile: "LENSES.json", Clash: plugin.NameClash("custom lens")}
 
 // photoField is the photo key that holds the ID of the custom lens picked for the photo on the
 // Photo page, or null.
@@ -83,20 +83,6 @@ func valid(l CustomLens) (CustomLens, string) {
 // notPositive reports a number that's 0 or less.
 func notPositive(n *float64) bool {
 	return n != nil && *n <= 0
-}
-
-// clash is Kind's Clash check: a lens being saved can't have another lens's name, ignoring case.
-func clash(entry json.RawMessage, others []json.RawMessage) string {
-	var l CustomLens
-	if json.Unmarshal(entry, &l) != nil {
-		return ""
-	}
-	for _, o := range parse(others) {
-		if o.ID != l.ID && strings.EqualFold(strings.TrimSpace(o.Name), l.Name) {
-			return fmt.Sprintf("There's already a custom lens named %q (%s). Pick another name.", o.Name, o.ID)
-		}
-	}
-	return ""
 }
 
 // fieldRules is the plugin's plugin.Plugin.FieldRules: a photo whose customLens names one of

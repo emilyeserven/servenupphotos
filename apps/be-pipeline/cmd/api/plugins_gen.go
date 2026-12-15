@@ -10,6 +10,7 @@ import (
 	_ "github.com/emilyeserven/servenupphotos/plugins/bio/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/books/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/camera-overrides/be-pipeline"
+	_ "github.com/emilyeserven/servenupphotos/plugins/captions/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/changelog/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/color/be-pipeline"
 	_ "github.com/emilyeserven/servenupphotos/plugins/compare/be-pipeline"

@@ -5,6 +5,7 @@ import { NewBookForm } from "#components/BookSettings";
 import { photoBooks } from "#queries/photo-books";
 import type { PhotoBook } from "@servenup/books-shared/src/utils/photo-book";
 import { bookPages, photosInBook } from "@servenup/books-shared/src/utils/photo-book-order";
+import { LlmOnly } from "@servenup/client-pipeline/src/components/llm-gate";
 import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import {
@@ -53,12 +54,14 @@ function Books({ data }: { data: CombinedData }) {
               <PlusIcon />
               New book
             </Button>
-            <Button variant="outline" size="sm" asChild>
-              <Link to="/books/import">
-                <ImportIcon />
-                Import Book
-              </Link>
-            </Button>
+            <LlmOnly>
+              <Button variant="outline" size="sm" asChild>
+                <Link to="/books/import">
+                  <ImportIcon />
+                  Import Book
+                </Link>
+              </Button>
+            </LlmOnly>
           </div>
         )}
       </div>

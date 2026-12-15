@@ -30,7 +30,8 @@ Below them every page is listed under its section, with the pages in its submenu
     - Tools: Bulk tagging, Tag library, Tag pruning, Tag descriptions
   - Trip Lines (from the Trips plugin, while it's on)
 - **Publish**
-  - Captions (the Caption Templates page)
+  - Portfolio Appearance
+  - Captions (from the Caption Templates plugin, while it's on)
   - Photo Books (from the Photo Books plugin, while it's on)
   - Bio
     - Describe my style
@@ -45,11 +46,12 @@ Below them every page is listed under its section, with the pages in its submenu
 - **Configuration**
   - Settings
     - Status
+    - Plugins (Settings' All plugins page, `/settings/plugins`)
     - Storage: Explore Bucket, Manage Sizes
   - Update Data (each of its subpages)
   - Camera Overrides (from the Camera Overrides plugin)
   - Changelog (from the Changelog plugin)
-  - Gear Pictures (from the Gear Photos plugin)
+  - Gear Pictures (from the Gear Pictures plugin)
   - Custom Lenses (from the Custom Lenses plugin)
   - Metadata Groups (from the Metadata Groups plugin)
 

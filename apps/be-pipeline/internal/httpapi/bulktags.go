@@ -24,39 +24,6 @@ func handleBulkTags[T any](store *settings.Store, kind, failure string, run func
 		})
 }
 
-// handlePickBulkPlacePhotos picks up to the asked number of related photos
-// without places for Bulk Places, leaving out the photos already shown.
-func handlePickBulkPlacePhotos(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return handleBulkTags(store, "photo pick", "Couldn't pick the photos.",
-		func(ctx context.Context, cfg settings.GitHub, req github.BulkPlacePickOptions) (any, error) {
-			return gh.PickBulkPlacePhotos(ctx, cfg, req)
-		})
-}
-
-// photoNames is the body of a photos-by-name lookup: the photo names an LLM's
-// answer gives.
-type photoNames struct {
-	Names []string `json:"names"`
-}
-
-// handleFindPhotosByName finds the photos an LLM's answer names among every
-// photo, so Bulk Places can apply an answer to photos it didn't pick.
-func handleFindPhotosByName(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return handleBulkTags(store, "photo names", "Couldn't find the photos.",
-		func(ctx context.Context, cfg settings.GitHub, req photoNames) (any, error) {
-			return gh.FindPhotosByName(ctx, cfg, req.Names)
-		})
-}
-
-// handleApplyBulkPlaces makes the reviewed new places and gives each photo
-// its places, as changes waiting for Commit.
-func handleApplyBulkPlaces(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return handleBulkTags(store, "bulk places", "Couldn't save the places.",
-		func(ctx context.Context, cfg settings.GitHub, req github.BulkPlaces) (any, error) {
-			return gh.ApplyBulkPlaces(ctx, cfg, req)
-		})
-}
-
 // handlePickAltTextPhotos picks up to the asked number of photos without alt
 // text for the Alt Text page, leaving out the photos already shown.
 func handlePickAltTextPhotos(store *settings.Store, gh *github.Client) http.HandlerFunc {

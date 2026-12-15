@@ -4,6 +4,7 @@ import { PickCount, bulkTagCount } from "#components/bulk-tagging/pick-count";
 import { CopyTextButton } from "#components/copy-text";
 import { Button } from "#components/ui/button";
 import { Spinner } from "#components/ui/spinner";
+import { useLlmEnabled } from "#hooks/use-llm-enabled";
 
 interface PickButtonsProps {
   /** Whether photos have been picked already, so the next pick leaves them out. */
@@ -109,9 +110,10 @@ interface CopyPromptButtonProps {
 /**
  * Copies the prompt for the picked photos, showing "Copied" for a moment once it has, with a
  * button next to it that shows the whole prompt in a modal (which also opens when the browser
- * won't copy, as on a plain HTTP address).
+ * won't copy, as on a plain HTTP address). Nothing while the LLM features are off.
  */
 export function CopyPromptButton({ label, disabled, prompt, onCopied }: CopyPromptButtonProps) {
+  if (!useLlmEnabled()) return null;
   return (
     <CopyTextButton
       label={label}

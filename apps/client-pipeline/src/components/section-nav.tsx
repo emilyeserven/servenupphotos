@@ -15,6 +15,11 @@ export interface NavSection {
   icon: LucideIcon;
   /** A small header shown above it, starting a group such as Plugins in Settings. */
   heading?: string;
+  /**
+   * True for a subpage that's an LLM feature, such as a tag tool that asks an LLM, which the lists
+   * leave out while they're off (`withoutLlm`).
+   */
+  llm?: boolean;
 }
 
 interface SectionNavProps {

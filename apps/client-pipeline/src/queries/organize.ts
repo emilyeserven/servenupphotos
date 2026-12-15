@@ -185,7 +185,11 @@ interface AlbumsResult extends PendingSave {
 }
 
 /** The mutation options that PUT a JSON body to `url` and save the album files it changes. */
-function albumsMutation<T>(key: string, url: (vars: T) => string, body: (vars: T) => unknown) {
+export function albumsMutation<T>(
+  key: string,
+  url: (vars: T) => string,
+  body: (vars: T) => unknown,
+) {
   return mutationOptions({
     mutationKey: ["organize", "albums", key],
     meta: { saves: (result) => (result as AlbumsResult).files > 0, changes: albumChanges },
@@ -302,24 +306,6 @@ export function favoritesFirst<T extends { favorite?: boolean }>(tags: T[]): T[]
  * and landscape photos elsewhere, or "none" to keep the album's order everywhere.
  */
 export type SpotlightOrientation = "screen" | "none";
-
-/** What picking a spotlight spot's album saves. */
-interface SpotlightAlbumChange {
-  zone: string;
-  album: string | null;
-  /** Which photos the spot puts first; left out to keep the spot's current choice. */
-  orientation?: SpotlightOrientation;
-}
-
-/**
- * Makes `album` the one the spotlight spot `zone` shows, or leaves the spot without one when it's
- * null, with the spot's orientation, as changes waiting for Commit.
- */
-export const setSpotlightAlbumMutation = albumsMutation(
-  "spotlight",
-  ({ zone }: SpotlightAlbumChange) => `/api/organize/spotlight/${encodeURIComponent(zone)}`,
-  ({ album, orientation }) => ({ album, orientation }),
-);
 
 /** A photo's albums, tags and genres, by ID, as its JSON lists them. */
 export interface PhotoGroups {

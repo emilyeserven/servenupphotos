@@ -11,7 +11,9 @@ export function CompareNavItem({ onNavigate }: PropsOf<"sidebar.pipeline">) {
         url: "/compare",
         icon: ScaleIcon,
         exact: true,
-        children: [{ title: "Autogroup", url: "/compare/autogroup", icon: SparklesIcon }],
+        children: [
+          { title: "Autogroup", url: "/compare/autogroup", icon: SparklesIcon, llm: true },
+        ],
       }}
       onNavigate={onNavigate}
     />

@@ -18,6 +18,7 @@ export function TagsNavItem({ onNavigate }: PropsOf<"sidebar.organize">) {
             url: "/tags/tools/$section" as const,
             section: tool.slug,
             icon: tool.icon,
+            llm: tool.llm,
             heading: i === 0 ? "Tools" : undefined,
           })),
         ],

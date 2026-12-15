@@ -5,9 +5,10 @@ import {
   LayoutGridIcon,
   type LucideIcon,
   MessageSquareQuoteIcon,
-  MessageSquareTextIcon,
+  PaintbrushIcon,
   PaletteIcon,
   PlaneIcon,
+  PuzzleIcon,
   RefreshCwIcon,
   RotateCcwIcon,
   ScalingIcon,
@@ -35,6 +36,8 @@ export interface NavPage {
   heading?: string;
   /** Pages listed under it in its submenu, such as Small Tags under Tags. */
   children?: readonly NavPage[];
+  /** True for a page that's an LLM feature, such as Alt Text, which the sidebar hides while they're off. */
+  llm?: boolean;
 }
 
 /** One of the sidebar's sections, such as Organize, and its pages. */
@@ -78,7 +81,7 @@ export const navGroups: readonly NavGroup[] = [
         title: "Photo",
         url: "/exif",
         icon: ImageIcon,
-        children: [{ title: "Alt Text", url: "/alt-text", icon: ScanTextIcon }],
+        children: [{ title: "Alt Text", url: "/alt-text", icon: ScanTextIcon, llm: true }],
       },
       { title: "Gallery", url: "/gallery", icon: LayoutGridIcon },
       { title: "Re-Edit", url: "/re-edit", icon: RotateCcwIcon },
@@ -96,13 +99,19 @@ export const navGroups: readonly NavGroup[] = [
   {
     title: "Publish",
     items: [
-      { title: "Captions", url: "/caption-templates", icon: MessageSquareTextIcon },
+      { title: "Portfolio Appearance", url: "/appearance", icon: PaintbrushIcon },
       {
         title: "Prompts",
         url: "/prompts",
         icon: MessageSquareQuoteIcon,
+        llm: true,
         children: [
-          { title: "Describe my style", url: "/prompts/describe-style", icon: PaletteIcon },
+          {
+            title: "Describe my style",
+            url: "/prompts/describe-style",
+            icon: PaletteIcon,
+            llm: true,
+          },
         ],
       },
     ],
@@ -116,6 +125,8 @@ export const navGroups: readonly NavGroup[] = [
         icon: SettingsIcon,
         children: [
           { title: "Status", url: "/settings/status", icon: ActivityIcon },
+          // Settings' All plugins page, where plugins are switched on and off.
+          { title: "Plugins", url: "/settings/$section", section: "plugins", icon: PuzzleIcon },
           // The pages about the R2 bucket, under a Storage header.
           { title: "Explore Bucket", url: "/bucket", icon: DatabaseIcon, heading: "Storage" },
           { title: "Manage Sizes", url: "/sizes", icon: ScalingIcon },

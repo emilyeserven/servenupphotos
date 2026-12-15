@@ -37,7 +37,7 @@ export function GearInfoSlotProvider({
 
 /**
  * A place in the Gear & settings info pane for the camera or lens: whatever the host's plugins add
- * there, such as the Gear Photos plugin's picture of it, or nothing.
+ * there, such as the Gear Pictures plugin's picture of it, or nothing.
  */
 export function GearInfoSlot(props: GearInfoSlotProps) {
   const render = useContext(GearInfoSlotContext);

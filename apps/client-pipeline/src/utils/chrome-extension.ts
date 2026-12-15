@@ -63,7 +63,7 @@ chrome.action.onClicked.addListener((tab) => {
 `;
 }
 
-/** The extension's files, each in its folder, for the pipeline at this address (`location.origin`). */
+/** The extension's files, each in its folder, for the pipeline at this address (`pipelineAddress()`, sub-path included). */
 export function chromeExtensionFiles(pipelineOrigin: string): ZipEntry[] {
   return [
     { path: `${EXTENSION_FOLDER}/manifest.json`, text: manifest(pipelineOrigin) },

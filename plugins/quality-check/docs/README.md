@@ -55,7 +55,7 @@ Each flagged photo links to **Pixelate faces**: the Photo page's Image section (
 
 The **Places** section lists every chosen photo with no place row that has an ID, the same test Bulk Places and the Dashboard's **Photos without a place** use, leaving out [casual photos](../../trips/docs/trip-lines/trip-stops.md#casual-photos), which only show with their place on a Trip page. It needs no button: it's worked out in the browser from the photo data, with local edits, so a photo given a place elsewhere drops off at once. Each row says why the photo has none, which says how to give it one:
 
-- **Has a GPS position**: [Bulk Places](../../places/docs/bulk-places.md) can find its place. When any photo is like this, **Find places for N photos in Bulk Places** opens it.
+- **Has a GPS position**: [Bulk Places](../../places/docs/bulk-places.md) can find its place. When any photo is like this, **Find places for N photos in Bulk Places** opens it. The button is left out while the Places plugin or the [LLM features](../../../docs/llm-features.md) are off.
 - **Bulk Places' LLM found no place for it**: remembered in this browser ([No place found](../../places/docs/bulk-places.md#no-place-found)), so Bulk Places doesn't pick it again.
 - **No GPS position**, or **Marked as going without GPS**: add a position or a place on the Photo page.
 

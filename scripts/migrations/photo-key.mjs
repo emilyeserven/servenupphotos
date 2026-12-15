@@ -4,6 +4,9 @@
 // value is empty gets no file. The key leaves every photo file and ALLPHOTOS.json, the kind's
 // combined file is rebuilt from the files, and every changed file is formatted.
 //
+// `from` names the photo file's keys to take out when the value is built from keys with other
+// names, as site-spotlight.mjs builds a photo's `spotlight` from its three older focus keys.
+//
 // It can be run again: a photo file without the key is left as it is, and a photo file that still
 // has it writes its file again. So after a merge that brings photo files back with the key, take
 // the other side's files and run the migration again.
@@ -17,45 +20,49 @@ const data = path.join(root, "apps/portfolio/src/data");
 
 /**
  * Moves `key` out of every photo file into `<folder>/<photo id>.json`, combined into `allFile`.
- * `valueOf` is the photo's value to keep, or null when it needs no file. Returns how many photo
- * files and key files it wrote.
+ * `valueOf` is the photo's value to keep, or null when it needs no file. `from` is the photo file's
+ * keys to take out, `key` alone unless given. Returns how many photo files and key files it wrote.
  */
-export async function movePhotoKey({ folder: folderName, allFile, key, valueOf }) {
+export async function movePhotoKey({ folder: folderName, allFile, key, from = [key], valueOf }) {
   const folder = path.join(data, folderName);
   await mkdir(folder, { recursive: true });
   const photosFolder = path.join(data, "photos");
   const changed = [];
   for (const name of await entryFiles(photosFolder)) {
-    changed.push(...(await movePhoto(path.join(photosFolder, name), folder, key, valueOf)));
+    changed.push(...(await movePhoto(path.join(photosFolder, name), folder, key, from, valueOf)));
   }
   const photoFiles = changed.filter((file) => file.startsWith(photosFolder)).length;
   const keyFiles = changed.length - photoFiles;
-  changed.push(...(await stripAllPhotos(key)), await combine(folder, allFile));
+  changed.push(...(await stripAllPhotos(from)), await combine(folder, allFile));
   execFileSync("pnpm", ["exec", "oxfmt", ...changed], { cwd: root, stdio: "inherit" });
   return { photoFiles, keyFiles };
 }
 
-/** Takes key out of the photo file, writing its file in folder when it has a value; returns the files it changed. */
-async function movePhoto(file, folder, key, valueOf) {
+/** Takes the from keys out of the photo file, writing its file in folder when it has a value; returns the files it changed. */
+async function movePhoto(file, folder, key, from, valueOf) {
   const photo = await readJson(file);
-  if (!(key in photo)) return [];
+  if (!from.some((name) => name in photo)) return [];
   const value = valueOf(photo);
   const changed = [file];
   if (value !== null) {
-    if (!Number.isInteger(photo.id)) throw new Error(`${file} has ${key} but no ID.`);
+    if (!Number.isInteger(photo.id)) throw new Error(`${file} has ${from.join(", ")} but no ID.`);
     const keyFile = path.join(folder, `${photo.id}.json`);
     await writeJson(keyFile, { id: photo.id, [key]: value });
     changed.push(keyFile);
   }
-  await writeFile(file, withoutKey(await readFile(file, "utf8"), key, 2));
+  const text = await readFile(file, "utf8");
+  await writeFile(
+    file,
+    from.reduce((cut, name) => withoutKey(cut, name, 2), text),
+  );
   return changed;
 }
 
-/** ALLPHOTOS.json without key in each entry, when any has it. */
-async function stripAllPhotos(key) {
+/** ALLPHOTOS.json without the keys in each entry, when any has one. */
+async function stripAllPhotos(keys) {
   const file = path.join(data, "photos/ALLPHOTOS.json");
   const text = await readFile(file, "utf8");
-  const stripped = withoutKey(text, key, 4);
+  const stripped = keys.reduce((cut, key) => withoutKey(cut, key, 4), text);
   if (stripped === text) return [];
   await writeFile(file, stripped);
   return [file];

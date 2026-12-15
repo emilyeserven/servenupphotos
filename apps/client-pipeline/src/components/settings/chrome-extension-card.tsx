@@ -1,11 +1,12 @@
 import { DownloadIcon } from "lucide-react";
 import { Button } from "#components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#components/ui/card";
+import { pipelineAddress } from "#utils/base-path";
 import { chromeExtensionZip, EXTENSION_FOLDER } from "#utils/chrome-extension";
 
 /** Saves the extension's zip, made for the pipeline at this page's own address. */
 function downloadExtension() {
-  const url = URL.createObjectURL(chromeExtensionZip(window.location.origin));
+  const url = URL.createObjectURL(chromeExtensionZip(pipelineAddress()));
   const link = document.createElement("a");
   link.href = url;
   link.download = `${EXTENSION_FOLDER}.zip`;
@@ -26,9 +27,8 @@ export function ChromeExtensionCard() {
         <CardDescription>
           A toolbar button for Chrome: on any page of the portfolio, click it to open the page here
           that edits what you're looking at, the way Quick Edit does with a pasted link. It opens
-          the pipeline at{" "}
-          <span className="font-medium text-foreground">{window.location.origin}</span>, so download
-          it again if you open the pipeline at another address.
+          the pipeline at <span className="font-medium text-foreground">{pipelineAddress()}</span>,
+          so download it again if you open the pipeline at another address.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">

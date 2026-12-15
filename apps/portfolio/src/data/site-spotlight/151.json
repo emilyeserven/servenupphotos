@@ -1,0 +1,16 @@
+{
+  "id": 151,
+  "spotlight": {
+    "focus": null,
+    "placement": null,
+    "zones": {
+      "grid-header": {
+        "focus": {
+          "x": 12,
+          "y": 50
+        },
+        "placement": null
+      }
+    }
+  }
+}

@@ -28,7 +28,10 @@ func init() {
 		Name:        "Hermes",
 		Description: "Sends the pipeline's prompts to Hermes Agent and puts its answer in the answer box, with the model you pick.",
 		Icon:        "bot",
-		Timeouts:    map[string]time.Duration{"/" + ID + "/send": sendTimeout},
+		// Every part of Hermes talks to an LLM, so it's off while the LLM
+		// features are off in Settings.
+		NeedsLLM: true,
+		Timeouts: map[string]time.Duration{"/" + ID + "/send": sendTimeout},
 		Routes: func(r *plugin.Router, s plugin.Services) {
 			(&server{settings: s.Settings, http: &http.Client{}, now: time.Now}).addRoutes(r)
 		},

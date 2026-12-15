@@ -17,7 +17,7 @@ The LLM is asked to:
 1. pick the closest layout for every page with photos, splitting a page with more photos than any layout holds into pages that follow one another, and leaving out the cover and pages without photos,
 2. match each printed photo to a website photo by what it shows, allowing for a different crop or edit, and only when it's sure,
 3. give a printed photo that isn't on the website an empty `"photo"` and a description, and list it under `notOnWebsite`,
-4. copy each page's heading as its title, and a photo's printed caption only when it says more than its title and facts (place, date, camera, settings), since the book's [caption template](../../../docs/caption-templates.md) writes those.
+4. copy each page's heading as its title, and a photo's printed caption only when it says more than its title and facts (place, date, camera, settings), since the book's [caption template](../../captions/docs/README.md) writes those.
 
 The prompt is `bookImportPrompt` in `routes/books/import/-utils/book-import-prompt.ts`.
 

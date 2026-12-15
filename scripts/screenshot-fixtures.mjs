@@ -11,6 +11,8 @@
 // The answers live in scripts/fixtures: one file per backend area (routes_<area>.go), plus
 // shared.mjs for the portfolio data and pull request they are built from. This file merges them.
 import { albumLayoutsFixtures } from "./fixtures/album-layouts.mjs";
+import { albumsFixtures } from "./fixtures/albums.mjs";
+import { appearanceFixtures } from "./fixtures/appearance.mjs";
 import { bioFixtures } from "./fixtures/bio.mjs";
 import { booksFixtures } from "./fixtures/books.mjs";
 import { bucketFixtures } from "./fixtures/bucket.mjs";
@@ -22,7 +24,7 @@ import { dataFixtures } from "./fixtures/data.mjs";
 import { facePixelationFixtures } from "./fixtures/face-pixelation.mjs";
 import { gearPhotosFixtures } from "./fixtures/gear-photos.mjs";
 import { graphFixtures } from "./fixtures/graph.mjs";
-import { gridviewsFixtures } from "./fixtures/gridviews.mjs";
+import { gridFixtures } from "./fixtures/grid.mjs";
 import { hermesFixtures } from "./fixtures/hermes.mjs";
 import { inflightFixtures } from "./fixtures/inflight.mjs";
 import { instagramFixtures } from "./fixtures/instagram.mjs";
@@ -42,6 +44,7 @@ import { relatedPhotosFixtures } from "./fixtures/related-photos.mjs";
 import { routerFixtures } from "./fixtures/router.mjs";
 import { settingsFixtures } from "./fixtures/settings.mjs";
 import { headPhotos, imagesOf } from "./fixtures/shared.mjs";
+import { siteSpotlightFixtures } from "./fixtures/site-spotlight.mjs";
 import { smartAlbumsFixtures } from "./fixtures/smart-albums.mjs";
 import { triplinesFixtures } from "./fixtures/triplines.mjs";
 import { tripsFixtures } from "./fixtures/trips.mjs";
@@ -62,6 +65,8 @@ function merge(areas) {
 export function defaultFixtures() {
   return merge([
     albumLayoutsFixtures(),
+    albumsFixtures(),
+    appearanceFixtures(),
     bioFixtures(),
     booksFixtures(),
     bucketFixtures(),
@@ -73,7 +78,7 @@ export function defaultFixtures() {
     facePixelationFixtures(),
     gearPhotosFixtures(),
     graphFixtures(),
-    gridviewsFixtures(),
+    gridFixtures(),
     hermesFixtures(),
     inflightFixtures(),
     instagramFixtures(),
@@ -92,6 +97,7 @@ export function defaultFixtures() {
     relatedPhotosFixtures(),
     routerFixtures(),
     settingsFixtures(),
+    siteSpotlightFixtures(),
     smartAlbumsFixtures(),
     triplinesFixtures(),
     tripsFixtures(),

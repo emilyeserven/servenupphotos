@@ -14,14 +14,12 @@ type CombinedFiles struct {
 	// Places and Localizations are PLACES.json and LOCALIZATIONS.json.
 	Places        InFlightAllPhotos `json:"places"`
 	Localizations InFlightAllPhotos `json:"localizations"`
-	// Captions is CAPTIONS.json, the caption templates.
-	Captions InFlightAllPhotos `json:"captions"`
 	// PluginSwitches is PLUGINS.json, each plugin's switch from Settings,
 	// which the portfolio's build reads.
 	PluginSwitches InFlightAllPhotos `json:"plugins"`
-	// GridViews is GRIDVIEWS.json, which of the portfolio Grid's views are
-	// switched off, which the portfolio reads.
-	GridViews InFlightAllPhotos `json:"gridviews"`
+	// Appearance is APPEARANCE.json, the portfolio's look, which its build
+	// reads.
+	Appearance InFlightAllPhotos `json:"appearance"`
 	// PluginKinds is each plugin's combined lists, by kind key (plugin.DataKind),
 	// written beside the host's in the answer.
 	PluginKinds map[string]InFlightAllPhotos `json:"-"`

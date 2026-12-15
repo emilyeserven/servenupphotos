@@ -7,7 +7,7 @@ Post Directly to Instagram is a [plugin](../../../docs/plugin-architecture.md) (
 It's on unless it's switched off under **Settings → Plugins**. Off, its Queue tab, its card on Planned Posts and its Settings card are gone, its routes answer 404, and nothing posts; the queue and the token stay saved, and a post whose time came while it was off goes up once it's back on.
 
 - **be-pipeline:** `plugins/post-to-instagram/be-pipeline` registers the plugin, its routes (all under `/post-to-instagram/`) and the scheduler. It cuts photos through `plugin.Services.Photos` and keeps its token through `plugin.Services.Settings`, under `pluginSettings["post-to-instagram"]` in the settings file (a token saved under `instagram` before the plugin existed is moved there).
-- **client-pipeline:** `plugins/post-to-instagram/client-pipeline/src/index.ts` fills three slots: `instagram.tab-list` and `instagram.tab-panels` (the Queue tab) and `instagram-planned.photo` (the **Post on Instagram** card), and its `settings` is the token's page in Settings, **Post to Instagram** (`/settings/post-to-instagram`).
+- **client-pipeline:** `plugins/post-to-instagram/client-pipeline/src/index.ts` fills three slots: `instagram.tab-list` and `instagram.tab-panels` (the Queue tab) and `instagram-planned.photo` (the **Post on Instagram** card), and its `settings` is the token's page in Settings, **Post Directly to Instagram** (`/settings/post-to-instagram`).
 - **Fixtures:** `scripts/fixtures/post-to-instagram.mjs`.
 
 ## Setting up

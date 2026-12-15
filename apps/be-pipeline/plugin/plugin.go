@@ -45,6 +45,12 @@ type Plugin struct {
 	// the Instagram page. While any of them is off, this one is off too,
 	// whatever its own switch says (see On). May be nil.
 	Requires []string
+	// NeedsLLM marks a plugin that is an LLM feature as a whole, such as
+	// Hermes, which sends the prompts to an LLM: while the LLM features are
+	// off in Settings, it's off too, whatever its own switch says. A plugin
+	// with only some LLM features leaves this false and adds those routes
+	// with Router.HandleLLM instead.
+	NeedsLLM bool
 	// Routes adds the plugin's routes to r. It's called once at start-up,
 	// whether the plugin is on or not; r answers 404 for them while it's off.
 	// May be nil.
@@ -61,6 +67,19 @@ type Plugin struct {
 	// DataKinds are the kinds of photo data file the plugin keeps, which
 	// Commit combines like the host's own (see DataKind). May be nil.
 	DataKinds []DataKind
+	// DataFolders are folders of the photo data the host keeps but the
+	// plugin's pages fill, such as "albums" for the Albums plugin, whose
+	// files count as the plugin's data on the Plugins settings page next to
+	// its DataKinds' files. May be nil.
+	DataFolders []string
+	// AlbumFields are the keys of an album file the plugin's pages fill, such
+	// as Site Spotlight's "spotlightZones": the only ones Services.Albums
+	// lets the plugin set. May be nil.
+	AlbumFields []string
+	// PhotoFields are the keys of a photo file the plugin's pages fill, such
+	// as Quality Check's "reEdit": a photo with a value under one
+	// counts as the plugin's data on the Plugins settings page. May be nil.
+	PhotoFields []string
 	// FieldRules writes over the EXIF values of the photos' fields, such as a
 	// camera's full name, from the plugin's own data files: on new photos as
 	// their EXIF is read, and on saved ones through Update Data and the Photo
@@ -96,6 +115,11 @@ type Plugin struct {
 type Services struct {
 	// Enabled reports whether the plugin is switched on right now.
 	Enabled func() bool
+	// LLMEnabled reports whether the LLM features are on right now
+	// (Settings → LLM features), for a plugin's background work or a route
+	// that does more than its LLM part; routes that are only an LLM feature
+	// are added with Router.HandleLLM, which checks it for them.
+	LLMEnabled func() bool
 	// Logger writes the backend's log lines, tagged with the plugin's ID.
 	Logger *slog.Logger
 	// Settings keeps the plugin's own settings in the settings file.
@@ -107,6 +131,13 @@ type Services struct {
 	// Data saves the plugin's own data files (its DataKinds) as changes
 	// waiting for Commit.
 	Data Data
+	// Albums sets the plugin's AlbumFields in the host's album files, as
+	// changes waiting for Commit.
+	Albums Albums
+	// Places makes places, gives photos their places and writes location
+	// names in the host's place and photo files, as changes waiting for
+	// Commit.
+	Places Places
 	// PhotoGroups reads the photo files and saves the plugin's groups that
 	// list their photos, such as tags.
 	PhotoGroups PhotoGroups
@@ -125,12 +156,41 @@ type Router struct {
 	mux     *http.ServeMux
 	id      string
 	enabled func() bool
+	llm     func() bool
 }
 
 // NewRouter is the Router the be-pipeline hands the plugin with this id,
-// adding its routes to mux and asking enabled before each request.
+// adding its routes to mux and asking enabled before each request. Its LLM
+// features are on until WithLLM says otherwise.
 func NewRouter(mux *http.ServeMux, id string, enabled func() bool) *Router {
-	return &Router{mux: mux, id: id, enabled: enabled}
+	return &Router{mux: mux, id: id, enabled: enabled, llm: func() bool { return true }}
+}
+
+// WithLLM has the routes added with HandleLLM ask llm before each request
+// whether the LLM features are on.
+func (r *Router) WithLLM(llm func() bool) *Router {
+	r.llm = llm
+	return r
+}
+
+// LLMOffMessage is the message a route that's an LLM feature answers while
+// the LLM features are off.
+const LLMOffMessage = "LLM features are off. Turn them on in Settings → LLM features."
+
+// HandleLLM adds a route that is an LLM feature, such as one that picks
+// photos for a prompt, reads an LLM's answer or saves what it suggested. It
+// works like HandleFunc, and answers 403 while the LLM features are off in
+// Settings, so switching them off stops the feature in the backend too, not
+// only on the page. pnpm check llm-switch fails on a route that reads an
+// LLM's answer or picks photos for a prompt without it.
+func (r *Router) HandleLLM(pattern string, h http.HandlerFunc) {
+	r.HandleFunc(pattern, func(w http.ResponseWriter, req *http.Request) {
+		if !r.llm() {
+			WriteError(w, http.StatusForbidden, LLMOffMessage)
+			return
+		}
+		h(w, req)
+	})
 }
 
 // HandleFunc adds a route, such as "GET /instagram/queue". Its path must
@@ -159,6 +219,12 @@ func ownsPattern(id, pattern string) bool {
 
 // kebab is a plugin ID: lowercase words joined by hyphens.
 var kebab = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
+
+// IsKebab reports whether id is lowercase words joined by hyphens, as the
+// IDs of plugins, albums and spotlight zones are, such as "grid-header".
+func IsKebab(id string) bool {
+	return kebab.MatchString(id)
+}
 
 var (
 	mu         sync.Mutex

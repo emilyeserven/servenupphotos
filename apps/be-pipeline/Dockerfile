@@ -11,7 +11,9 @@ COPY go.work ./
 COPY apps/be-pipeline/go.mod apps/be-pipeline/go.sum apps/be-pipeline/
 COPY plugins/ plugins/
 WORKDIR /src/apps/be-pipeline
-RUN go mod download
+# The modules land in BuildKit's cache, so an edit under plugins/ doesn't download them all again; the dev
+# container keeps its own copy on the go-mod-cache volume (docker-compose.dev.yml).
+RUN --mount=type=cache,target=/go/pkg/mod go mod download
 COPY apps/be-pipeline/ ./
 EXPOSE 8081
 CMD ["go", "run", "./cmd/api"]
@@ -31,7 +33,7 @@ RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache
     CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags="-s -w" -o /out/api ./cmd/api
 
 # exiftool is a Perl program, so the runtime needs a distro that ships it (go-exiftool shells out to it).
-FROM alpine:3.24
+FROM alpine:3.25
 # Chromium makes the Photo Book's PDFs (internal/bookpdf), with fonts for Helvetica and Arial's stand-ins and for Arabic, Japanese, Chinese and Korean.
 RUN apk add --no-cache exiftool chromium font-liberation font-noto font-noto-arabic font-noto-cjk
 # Chrome's sandbox can't start as nobody in a container; it only opens the book's own pages.

@@ -10,6 +10,7 @@ import { GenreTreeRow } from "#routes/genres/reorganize/-components/GenreTreeRow
 import { genreDraft, genreTreeChanged, genreTreeProblem, genreTreeRows } from "#utils/genre-tree";
 import { Busy } from "@servenup/client-pipeline/src/components/entry-buttons";
 import { ErrorNote } from "@servenup/client-pipeline/src/components/error-note";
+import { LlmOnly } from "@servenup/client-pipeline/src/components/llm-gate";
 import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
 import { Button } from "@servenup/client-pipeline/src/components/ui/button";
 import {
@@ -50,12 +51,15 @@ export function ReorganizeGenresCard() {
           Rename a genre, move it up or down, or put it under a broader genre as a subgenre, such as
           Traditional architecture under Architecture. Filtering by a genre on the portfolio shows
           its subgenres' photos too. Nothing changes until you save, and IDs stay the same, so every
-          photo keeps its genres. To have an LLM suggest new subgenres and move photos into them,
-          use{" "}
-          <Link to="/genres/suggestions" className="text-foreground underline underline-offset-4">
-            Genre Suggestions
-          </Link>{" "}
-          with <span className="text-foreground">Photos with genres</span>.
+          photo keeps its genres.
+          <LlmOnly>
+            {" "}
+            To have an LLM suggest new subgenres and move photos into them, use{" "}
+            <Link to="/genres/suggestions" className="text-foreground underline underline-offset-4">
+              Genre Suggestions
+            </Link>{" "}
+            with <span className="text-foreground">Photos with genres</span>.
+          </LlmOnly>
         </CardDescription>
       </CardHeader>
       <CardContent>

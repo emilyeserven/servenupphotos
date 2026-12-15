@@ -11,7 +11,7 @@ const file = (data: unknown[]): CombinedFile => ({
 });
 
 /**
- * Combined lists with only photos, albums, tags, genres and the photos' places and custom lenses in
+ * Combined lists with only photos, albums, tags, genres and the photos' places, custom lenses and spotlight focus points in
  * them, which is all withListedGroups reads.
  */
 function lists(
@@ -21,6 +21,7 @@ function lists(
   genres: unknown[],
   places: unknown[] = [],
   lenses: unknown[] = [],
+  spotlights: unknown[] = [],
 ) {
   return {
     photos: file(photos),
@@ -29,6 +30,7 @@ function lists(
     genres: file(genres),
     placesphotos: file(places),
     lensesphotos: file(lenses),
+    sitespotlight: file(spotlights),
   } as unknown as CombinedData["base"];
 }
 
@@ -44,6 +46,7 @@ test("withListedGroups gives each photo the albums, tags and genres whose files 
         [{ id: "street", photos: [1] }],
         [{ id: 2, places: [{ relation: "in", id: "seoul-station" }] }],
         [{ id: 1, customLens: "ttartisan-50" }],
+        [{ id: 2, spotlight: { focus: { x: 30, y: 70 }, placement: null, zones: {} } }],
       ),
       branch: "main",
     },
@@ -58,6 +61,7 @@ test("withListedGroups gives each photo the albums, tags and genres whose files 
       genres: ["street"],
       customLens: "ttartisan-50",
       places: [],
+      spotlight: null,
     },
     {
       id: 2,
@@ -66,11 +70,12 @@ test("withListedGroups gives each photo the albums, tags and genres whose files 
       genres: [],
       customLens: null,
       places: [{ relation: "in", id: "seoul-station" }],
+      spotlight: { focus: { x: 30, y: 70 }, placement: null, zones: {} },
     },
   ]);
 });
 
-test("withoutListedGroups takes the albums, tags, genres, places and custom lens back out of a photo file", () => {
+test("withoutListedGroups takes the albums, tags, genres, places, custom lens and spotlight focus points back out of a photo file", () => {
   assert.deepEqual(
     withoutListedGroups({
       id: 1,
@@ -78,6 +83,7 @@ test("withoutListedGroups takes the albums, tags, genres, places and custom lens
       tags: [],
       places: [],
       customLens: null,
+      spotlight: null,
       albums: [],
       title: "B",
     }),

@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { LlmOnly } from "#components/llm-gate";
 import { Textarea } from "#components/ui/textarea";
 import { ALT_TEXT_MAX, ALT_TEXT_TARGET, altTextLength } from "#utils/alt-text";
 import { cn } from "#utils/utils";
@@ -34,11 +35,15 @@ export function PhotoAltTextField({ value, disabled, onChange }: PhotoAltTextFie
       />
       <p id="photo-alt-text-hint" className="text-muted-foreground text-xs">
         Read out by screen readers on the portfolio, and shown when the photo can&apos;t load.
-        Without it, the portfolio uses the title. To write it for many photos at once, use{" "}
-        <Link to="/alt-text" className="underline underline-offset-4">
-          Alt Text
-        </Link>
-        .
+        Without it, the portfolio uses the title.
+        <LlmOnly>
+          {" "}
+          To write it for many photos at once, use{" "}
+          <Link to="/alt-text" className="underline underline-offset-4">
+            Alt Text
+          </Link>
+          .
+        </LlmOnly>
       </p>
     </div>
   );

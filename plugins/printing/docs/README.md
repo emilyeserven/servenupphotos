@@ -1,6 +1,6 @@
 # Printing
 
-The Printing plugin (`plugins/printing`) adds the pipeline's **Printing** section at the bottom of the sidebar, which checks how clear a photo will be printed at a size (**Print Quality**, `/printing`) and lists the photos waiting to be printed (**Print Queue**, `/printing/queue`). It's on unless it's switched off in Settings' Plugins card, which takes the section away and turns its pages away with Page not found.
+The Printing plugin (`plugins/printing`) adds the pipeline's **Printing** section at the bottom of the sidebar, which checks how clear a photo will be printed at a size (**Print Quality**, `/printing`) and lists the photos waiting to be printed (**Print Queue**, `/printing/queue`). It's on unless it's switched off in Settings' Plugins card, which takes the section away and turns its pages away with Page not found. The old `/print-queue` address opens the Print Queue (`movedPages` in the pipeline part's `package.json`).
 
 It was the first plugin with pages of its own ([Plugin architecture](../../../docs/plugin-architecture.md)), so it's the example to copy for that.
 

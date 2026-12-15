@@ -20,10 +20,11 @@ type PhotoGroups interface {
 	// changes nothing.
 	Scan(ctx context.Context) (PhotoScan, error)
 	// Pick picks photos that are in none of the groups kept in folder, a
-	// kind whose files list their photos, for an LLM prompt, as Bulk tagging
-	// does: the first by path and the ones most like it, or with opts.Any
-	// the first ones by path. A pick with nothing left to pick has no
-	// Photos. It changes nothing.
+	// kind whose files list their photos or "albums", for an LLM prompt, as
+	// Bulk tagging does: the first by path and the ones most like it (for
+	// albums, sharing its tags above all), or with opts.Any the first ones
+	// by path. A pick with nothing left to pick has no Photos. It changes
+	// nothing.
 	Pick(ctx context.Context, folder string, opts PickOptions) (Pick, error)
 	// Save makes every change in save as one change waiting for Commit, or
 	// none of them: a *Failure says why, such as a new file that's there

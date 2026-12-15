@@ -1,4 +1,4 @@
-// Sample answers for the Gear Photos plugin's routes (plugins/gear-photos/be-pipeline/gear_routes.go).
+// Sample answers for the Gear Pictures plugin's routes (plugins/gear-photos/be-pipeline/gear_routes.go).
 import { FOLDER, added, pendingSave } from "./shared.mjs";
 
 /** The sample answers for the gear-photos routes, keyed "METHOD /api/path". */

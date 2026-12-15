@@ -11,6 +11,7 @@ import { AskLlmCard } from "#routes/tags/small-tags/-components/AskLlmCard";
 import { usePhotosById } from "#routes/tags/small-tags/-components/SmallPhotos";
 import { SmallTagCard } from "#routes/tags/small-tags/-components/SmallTagCard";
 import { smallTags } from "#routes/tags/small-tags/-utils/small-tags";
+import { LlmOnly } from "@servenup/client-pipeline/src/components/llm-gate";
 import { GitHubGate } from "@servenup/client-pipeline/src/components/organize-page";
 import { Page } from "@servenup/client-pipeline/src/components/page";
 import { QueryResult } from "@servenup/client-pipeline/src/components/query-result";
@@ -60,7 +61,9 @@ function SmallTagList({ library }: { library: TagLibraryExport }) {
     };
   return (
     <div className="flex flex-col gap-6">
-      <AskLlmCard library={library} small={small} />
+      <LlmOnly>
+        <AskLlmCard library={library} small={small} />
+      </LlmOnly>
       <div className="flex flex-col gap-2">
         <p className="text-sm">
           {count(small.length, "tag")} with fewer than {library.minPhotos} photos, of{" "}

@@ -37,6 +37,9 @@ spawnSync(process.execPath, ["scripts/plugins-gen.mjs", "--lists"], {
   stdio: "inherit",
 });
 
+// The git-ignored reference docs, which doc-links, docs and reference-docs read.
+spawnSync(process.execPath, ["scripts/docs-gen.mjs"], { cwd: root, stdio: "inherit" });
+
 const checks = await allChecks();
 const asked = process.argv.slice(2);
 const unknown = asked.filter((name) => !checks.has(name));

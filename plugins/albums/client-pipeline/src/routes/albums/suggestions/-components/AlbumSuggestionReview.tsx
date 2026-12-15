@@ -1,5 +1,11 @@
 import { useState } from "react";
 import {
+  type AlbumPick,
+  type AlbumSuggestion,
+  type AlbumSuggestionsPreview,
+  saveAlbumSuggestionsMutation,
+} from "#queries/album-suggestions";
+import {
   type AlbumChoices,
   albumSuggestionsToSave,
 } from "#routes/albums/suggestions/-utils/album-suggestions";
@@ -8,12 +14,6 @@ import {
   useReviewedSave,
 } from "@servenup/client-pipeline/src/components/bulk-tagging/review-parts";
 import { UnknownPhotos } from "@servenup/client-pipeline/src/components/paste-answer";
-import {
-  type AlbumPick,
-  type AlbumSuggestion,
-  type AlbumSuggestionsPreview,
-  applyAlbumSuggestionsMutation,
-} from "@servenup/client-pipeline/src/queries/album-suggestions";
 import { withOthers } from "@servenup/client-pipeline/src/utils/answered-photos";
 import { NO_CHOICES, photoTagKey, toggled } from "@servenup/client-pipeline/src/utils/bulk-tags";
 import { tileImageUrl } from "@servenup/client-pipeline/src/utils/offline-thumbnails";
@@ -33,7 +33,7 @@ interface AlbumSuggestionReviewProps {
 export function AlbumSuggestionReview({ preview, pick: picked }: AlbumSuggestionReviewProps) {
   const pick = withOthers(picked, preview.others);
   const [choices, setChoices] = useState<AlbumChoices>(NO_CHOICES);
-  const apply = useReviewedSave(applyAlbumSuggestionsMutation);
+  const apply = useReviewedSave(saveAlbumSuggestionsMutation);
   const busy = apply.isPending || apply.isSuccess;
   const save = albumSuggestionsToSave(preview, choices);
   return (

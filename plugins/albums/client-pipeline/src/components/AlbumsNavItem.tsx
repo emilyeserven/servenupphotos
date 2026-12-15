@@ -10,7 +10,14 @@ export function AlbumsNavItem({ onNavigate }: PropsOf<"sidebar.organize">) {
         title: "Albums",
         url: "/albums",
         icon: BookImageIcon,
-        children: [{ title: "Album Suggestions", url: "/albums/suggestions", icon: LightbulbIcon }],
+        children: [
+          {
+            title: "Album Suggestions",
+            url: "/albums/suggestions",
+            icon: LightbulbIcon,
+            llm: true,
+          },
+        ],
       }}
       onNavigate={onNavigate}
     />

@@ -4,7 +4,7 @@ import type { ViewChoice } from "@servenup/portfolio/src/components/view-switche
 /** The Grid's views, by the `?view=` each is kept as: Square and Natural tiles, and the Table. */
 export type GridViewMode = TileMode | "table";
 
-/** One view's switch from the pipeline's Settings → Grid views, as GRIDVIEWS.json lists it. */
+/** One view's switch from the pipeline's Settings → Grid, as GRIDVIEWS.json lists it. */
 export interface GridViewSwitch {
   /** The view's `?view=` value. */
   id: string;

@@ -8,7 +8,13 @@ Its portfolio part has the page (`src/routes/grid.tsx`), the redirect that sends
 
 The site menu and the homepage open it with the filters and text search from the page they're on and its own settings as it was last left (`carriesFilters` and `searchBox` in `grid-view.ts`), as they did before it was a plugin.
 
-What stays in the portfolio and `shared/`, because Lucky, the Map or the pipeline's Gallery use it too: the tiles and Natural rows (`components/photo-tiles.tsx`, `natural-grid.tsx`, `utils/natural-rows.ts`, `ordered-rows.ts`, `grid-size.ts`), the Display Options and view buttons (`components/grid-view-options.tsx`, `view-switcher.tsx`), the distance math (`utils/distance-sort.ts`), the filters (`shared/`) and the remembered view settings (`utils/view-options.ts`). The pipeline's **Settings → Grid views**, which switches single views off, stays in the host too ([Switching views off](grid.md#switching-views-off)).
+What stays in the portfolio and `shared/`, because Lucky, the Map or the pipeline's Gallery use it too: the tiles and Natural rows (`components/photo-tiles.tsx`, `natural-grid.tsx`, `utils/natural-rows.ts`, `ordered-rows.ts`, `grid-size.ts`), the Display Options and view buttons (`components/grid-view-options.tsx`, `view-switcher.tsx`), the distance math (`utils/distance-sort.ts`), the filters (`shared/`) and the remembered view settings (`utils/view-options.ts`).
+
+Its pipeline part (`client-pipeline`) is its Settings page, **Settings → Grid** (`/settings/grid`), which switches single views off ([Switching views off](grid.md#switching-views-off)); the old `/settings/grid-views` address opens it (`movedPages`). Its backend part (`be-pipeline/views.go`) reads and saves those switches at `GET /api/grid/views` and `PUT /api/grid/views/{id}`, which answer 404 while the plugin is off.
+
+## Its files
+
+Each view's switch is `grid-views/<view>.json`, `{ "id": "natural", "enabled": false }`, a data kind of the plugin's own (`gridviews`), combined into `grid-views/GRIDVIEWS.json` by Commit. A view with no file is on. The files stay as they are while the plugin is off.
 
 > **Frontend analogy:** it's a lazily registered route module: the portfolio has no import of it, and the build only adds its route and its tile when the switch file says it's on, like a feature-flagged route left out of the bundle.
 

@@ -12,8 +12,8 @@ import {
   slotCaption,
   templateCaption,
 } from "@servenup/books-shared/src/utils/photo-book-slot-caption";
+import { useCaptionTemplates } from "@servenup/client-pipeline/src/hooks/use-caption-templates";
 import { useFieldRules } from "@servenup/client-pipeline/src/hooks/use-field-rules";
-import { captionTemplates } from "@servenup/client-pipeline/src/queries/captions";
 import type { SocialPhoto } from "@servenup/client-pipeline/src/queries/publish";
 import {
   useChangedPhotoFiles,
@@ -31,8 +31,7 @@ import { captionLists } from "@servenup/shared/utils/caption-template";
  * else the first one for the Photo Book, or else the first one for any platform.
  */
 export function useBookTemplate(book: PhotoBook | undefined) {
-  const { data } = useCombinedData();
-  const templates = captionTemplates(data);
+  const templates = useCaptionTemplates();
   const template = bookTemplate(templates, book, (all) =>
     defaultCaptionTemplate(all, PHOTO_BOOK_PLATFORM.id),
   );

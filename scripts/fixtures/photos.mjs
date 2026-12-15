@@ -12,6 +12,7 @@ import {
   baseGenres,
   baseLocalizations,
   basePhotoLenses,
+  basePhotoSpotlights,
   basePhotoPlaces,
   basePhotos,
   basePlaces,
@@ -140,6 +141,7 @@ function combinedFiles(
     placesphotos,
     rawvsedited,
     relatedphotos,
+    sitespotlight,
     smartalbums,
   ],
   branch,
@@ -183,11 +185,14 @@ function combinedFiles(
     placesphotos: combinedFile("places-photos", "PLACESPHOTOS.json", placesphotos, branch),
     rawvsedited: combinedFile("raw-vs-edited", "RAWVSEDITED.json", rawvsedited, branch),
     relatedphotos: combinedFile("related-photos", "RELATEDPHOTOS.json", relatedphotos, branch),
+    sitespotlight: combinedFile("site-spotlight", "SITESPOTLIGHT.json", sitespotlight, branch),
     smartalbums: combinedFile("smart-albums", "SMARTALBUMS.json", smartalbums, branch),
     // No plugin has been switched off, so the switches' combined list is empty.
     plugins: combinedFile("plugins", "PLUGINS.json", [], branch),
     // Every Grid view is on, so their switches' combined list is empty.
     gridviews: combinedFile("grid-views", "GRIDVIEWS.json", [], branch),
+    // No look is saved, so the portfolio has its own theme and the list is empty.
+    appearance: combinedFile("appearance", "APPEARANCE.json", [], branch),
   };
 }
 
@@ -239,6 +244,7 @@ export function photosFixtures() {
           basePhotoPlaces,
           [],
           baseRelatedPhotos,
+          basePhotoSpotlights,
           baseSmartAlbums,
         ]),
         branch: BASE_BRANCH,
@@ -274,6 +280,8 @@ export function photosFixtures() {
             basePhotoPlaces,
             headOriginals,
             baseRelatedPhotos,
+            basePhotoSpotlights,
+            basePhotoSpotlights,
             baseSmartAlbums,
           ],
           PULL_REQUEST.branch,

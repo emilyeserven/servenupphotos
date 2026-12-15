@@ -5,6 +5,7 @@ import { shownTiers } from "#utils/lower-tier";
 import { withPhotoKey } from "#utils/photo-keys";
 import { type Photo, type PhotoEntry, photosFromData } from "#utils/photos";
 import { photoPlaces } from "#utils/places-photos";
+import { photoSpotlights } from "#utils/site-spotlight-photos";
 
 // ALLPHOTOS.local.json is made by `pnpm photos:local` (which `pnpm dev` runs) and git-ignored, so
 // it's only there locally. A glob, unlike an import, doesn't fail when the file is missing.
@@ -19,12 +20,19 @@ const localData = Object.values(
  * entries, each with the albums, tags and genres whose files list it, as `albums`, `tags` and
  * `genres` (`plugins/albums/docs/README.md`, `plugins/tags/docs/README.md`,
  * `plugins/genres/docs/README.md`), and its places from its
- * `places-photos/<id>.json`, as `places` (`plugins/places/docs/a-photos-places.md`).
+ * `places-photos/<id>.json`, as `places` (`plugins/places/docs/a-photos-places.md`), and its
+ * spotlight focus points from its `site-spotlight/<id>.json`, as `spotlight`
+ * (`plugins/site-spotlight/docs/README.md`).
  */
 function photosWithGroups(entries: PhotoEntry[]): PhotoEntry[] {
   const withAlbums = withGroupMembers(entries, albums, "albums");
   const grouped = withGroupMembers(withGroupMembers(withAlbums, tags, "tags"), genres, "genres");
-  return withPhotoKey(grouped, photoPlaces, "places");
+  return withPhotoKey(
+    withPhotoKey(grouped, photoPlaces, "places"),
+    photoSpotlights,
+    "spotlight",
+    null,
+  );
 }
 
 const localPhotos = localData ? photosFromData(photosWithGroups(localData)) : [];

@@ -24,17 +24,14 @@ type server struct {
 
 // addRoutes adds every route of the plugin to r: Genre Suggestions' pick,
 // preview and save, and Reorganize Genres' save, answered with the host's
-// data and photo groups.
+// data and photo groups. Genre Suggestions is an LLM feature (HandleLLM),
+// refused while the LLM features are off in Settings.
 func addRoutes(r *plugin.Router, data plugin.Data, groups plugin.PhotoGroups) {
 	s := &server{data: data, groups: groups}
-	for pattern, handle := range map[string]http.HandlerFunc{
-		"POST /genres/suggestions/pick":    s.handlePick,
-		"POST /genres/suggestions/preview": s.handlePreview,
-		"POST /genres/suggestions":         s.handleApply,
-		"PUT /genres/tree":                 s.handleSetTree,
-	} {
-		r.HandleFunc(pattern, handle)
-	}
+	r.HandleLLM("POST /genres/suggestions/pick", s.handlePick)
+	r.HandleLLM("POST /genres/suggestions/preview", s.handlePreview)
+	r.HandleLLM("POST /genres/suggestions", s.handleApply)
+	r.HandleFunc("PUT /genres/tree", s.handleSetTree)
 }
 
 // step runs one of the plugin's steps, with toolTimeout (plugin.Step).

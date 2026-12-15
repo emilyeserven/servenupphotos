@@ -5,8 +5,9 @@ import type { Photo, PhotoImage } from "@servenup/shared/utils/photos";
 type ImagePhoto = Photo & { image: PhotoImage };
 
 /**
- * What the portfolio hands the components in each slot that passes them anything, by slot ID. A
- * slot missing here passes nothing.
+ * Every slot of the portfolio, by ID, with what it hands the components in it. Its comment says
+ * where the slot is, which the generated Slots reference (`docs/reference/slots.md`) shows, so `pnpm
+ * check reference-docs` fails on a slot missing here; one that passes nothing is `object`.
  */
 export interface SlotProps {
   /** At the top of the Gear & settings info pane, above the camera's or lens's name: its picture. */
@@ -31,6 +32,8 @@ export interface SlotProps {
   "photo-viewer.end-buttons": {
     photo: ImagePhoto;
   };
+  /** At the top of the Settings page, for how visitors choose to see names written, such as the Localizations plugin's Script display. */
+  "settings.script-display": object;
   /** Over the left side of the photo in the photo viewer, such as the More like this drawer. */
   "photo-viewer.drawer": {
     photo: ImagePhoto;

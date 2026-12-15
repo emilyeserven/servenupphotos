@@ -208,14 +208,6 @@ func bulkTagPhoto(p bulkPhoto, related []string) BulkTagPhoto {
 	return BulkTagPhoto{Path: p.file.path, FileURL: p.file.fileURL, Name: p.name, Data: p.file.pageData(), Related: related}
 }
 
-// appendUnskipped is photos with p added, unless its path is one of skip.
-func appendUnskipped(photos []bulkPhoto, p bulkPhoto, skip []string) []bulkPhoto {
-	if slices.Contains(skip, p.file.path) {
-		return photos
-	}
-	return append(photos, p)
-}
-
 // batchCount is count kept between 1 and maxBulkTagPhotos, or
 // maxBulkTagPhotos when it isn't set, as the Alt Text page picks.
 func batchCount(count int) int {

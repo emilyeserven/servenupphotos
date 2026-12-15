@@ -2,6 +2,7 @@ import { mutationOptions } from "@tanstack/react-query";
 import type { CloudflareResponse } from "#queries/errors";
 import type { BucketImage } from "#queries/photos";
 import type { PublishedName } from "#queries/versions";
+import { apiUrl } from "#utils/base-path";
 import type { Crop } from "#utils/crop";
 
 /** Where an object ended up in R2. */
@@ -68,7 +69,7 @@ async function uploadPhoto({ photo, keepSameName, crop }: UploadRequest): Promis
 
   // Plain fetch rather than api/request's postForm: a failed upload's body carries the photos
   // already under that name and Cloudflare's answer, which toUploadError keeps on the error.
-  const res = await fetch("/api/upload", { method: "POST", body });
+  const res = await fetch(apiUrl("/api/upload"), { method: "POST", body });
   if (!res.ok) throw await toUploadError(res);
   return (await res.json()) as UploadResponse;
 }

@@ -30,12 +30,14 @@ const COMBINED_KINDS = [
   "booklayouts",
   "plugins",
   "gridviews",
+  "appearance",
   "bio",
   "compare",
   "photosets",
   "placesphotos",
   "rawvsedited",
   "relatedphotos",
+  "sitespotlight",
   "smartalbums",
 ] as const;
 
@@ -141,6 +143,7 @@ export const KIND_INFO: Record<CombinedKind, KindInfo> = {
     pending: "Grid view switch",
     folder: "grid-views",
   },
+  appearance: { file: "APPEARANCE.json", heading: "Portfolio look", pending: "portfolio look" },
   bio: { file: "ALLBIO.json", heading: "Bio", pending: "bio" },
   compare: { file: "COMPARE.json", heading: "Compare groups", pending: "compare mark" },
   photosets: {
@@ -166,6 +169,12 @@ export const KIND_INFO: Record<CombinedKind, KindInfo> = {
     heading: "Related photos",
     pending: "related photos file",
     folder: "related-photos",
+  },
+  sitespotlight: {
+    file: "SITESPOTLIGHT.json",
+    heading: "Photos' spotlight focus points",
+    pending: "photo's spotlight focus",
+    folder: "site-spotlight",
   },
   smartalbums: {
     file: "SMARTALBUMS.json",

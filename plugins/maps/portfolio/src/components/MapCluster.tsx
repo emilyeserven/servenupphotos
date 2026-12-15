@@ -53,7 +53,7 @@ function ClusterTitle({ cluster }: { cluster: OpenCluster }) {
   return (
     <div className="min-w-0">
       <p className="truncate font-medium">{cluster.title}</p>
-      <p className="text-xs text-neutral-600 dark:text-neutral-400">Photo Set · {count}</p>
+      <p className="text-xs text-muted-foreground">Photo Set · {count}</p>
     </div>
   );
 }
@@ -75,12 +75,12 @@ function ClusterThumbnails({
             aria-label={`Show ${photo.title}`}
             disabled={!photo.image}
             onClick={() => onOpen(photo)}
-            className="relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-sm bg-neutral-200 outline-none dark:bg-neutral-800 focus-visible:ring-2 focus-visible:ring-sky-500 disabled:cursor-default"
+            className="relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-sm bg-muted outline-none focus-visible:ring-2 focus-visible:ring-sky-500 disabled:cursor-default"
           >
             {photo.image ? (
               <PhotoThumbnail image={photo.image} />
             ) : (
-              <span className="absolute inset-0 flex items-center justify-center p-1 text-center text-[0.65rem] leading-tight text-neutral-600 dark:text-neutral-400">
+              <span className="absolute inset-0 flex items-center justify-center p-1 text-center text-[0.65rem] leading-tight text-muted-foreground">
                 {photo.title}
               </span>
             )}
@@ -113,7 +113,7 @@ export function ClusterCloseButton({ onClose }: { onClose: () => void }) {
       size="icon"
       aria-label="Close"
       onClick={onClose}
-      className="size-7 shrink-0 text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-white/10 dark:hover:text-white"
+      className="size-7 shrink-0 text-muted-foreground hover:bg-accent hover:text-accent-foreground"
     >
       <X aria-hidden />
     </Button>

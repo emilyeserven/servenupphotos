@@ -47,7 +47,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -306,7 +305,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -564,7 +562,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -823,7 +820,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -1081,7 +1077,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -1339,7 +1334,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -1600,7 +1594,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -1861,7 +1854,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -2122,7 +2114,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -2381,7 +2372,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -2642,7 +2632,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -2903,7 +2892,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -3161,7 +3149,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -3420,7 +3407,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -3678,7 +3664,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -3939,10 +3924,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": {
-      "x": 61,
-      "y": 55
-    },
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -4150,10 +4131,6 @@
       "chroma": 23.11,
       "peakChroma": 33.79,
       "samples": 10050
-    },
-    "spotlightPlacement": {
-      "x": 80,
-      "y": 50
     }
   },
   {
@@ -4204,7 +4181,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -4462,7 +4438,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -4720,7 +4695,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -4979,7 +4953,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Pixelate a license plate",
@@ -5241,7 +5214,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -5500,7 +5472,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -5761,7 +5732,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -6025,7 +5995,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -6292,10 +6261,6 @@
       "reason": "Crop to 16:9",
       "date": "2026-11-15"
     },
-    "spotlightFocus": {
-      "x": 77,
-      "y": 53
-    },
     "colors": {
       "average": {
         "hex": "#3f3f3f",
@@ -6502,15 +6467,6 @@
       "peakChroma": 0.01,
       "samples": 10086
     },
-    "spotlightZoneFocus": {
-      "homepage": {
-        "focus": {
-          "x": 79,
-          "y": 49
-        },
-        "placement": null
-      }
-    },
     "notes": "Quality Check (aspect ratio): the Small version is 500 × 333 (3:2), not the 16:9 crop for a landscape photo.",
     "noGps": false,
     "altText": null
@@ -6563,7 +6519,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -6825,7 +6780,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -7087,7 +7041,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -7345,7 +7298,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -7607,7 +7559,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -7874,10 +7825,6 @@
       "reason": "Crop to 16:9",
       "date": "2026-11-15"
     },
-    "spotlightFocus": {
-      "x": 37,
-      "y": 34
-    },
     "colors": {
       "average": {
         "hex": "#5c4542",
@@ -8134,7 +8081,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -8396,7 +8342,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -8658,8 +8603,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -8922,8 +8865,6 @@
     },
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -9181,8 +9122,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -9440,7 +9379,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "fix crop; Crop to 16:9",
@@ -9702,7 +9640,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -9964,7 +9901,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -10223,7 +10159,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -10485,8 +10420,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -10747,7 +10680,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -11009,7 +10941,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -11273,7 +11204,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -11534,8 +11464,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -11796,8 +11724,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -12055,7 +11981,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -12317,7 +12242,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -12579,8 +12503,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -12838,8 +12760,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -13098,7 +13018,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -13368,7 +13287,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -13630,7 +13548,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -13910,7 +13827,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -14172,7 +14088,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -14430,7 +14345,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -14692,7 +14606,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -14951,7 +14864,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -15210,8 +15122,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -15469,8 +15379,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -15731,7 +15639,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -15993,7 +15900,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -16251,7 +16157,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -16513,7 +16418,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -16774,8 +16678,6 @@
     },
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -17036,7 +16938,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -17298,8 +17199,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Pixelate a license plate",
@@ -17563,7 +17462,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Pixelate a license plate",
@@ -17836,7 +17734,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -18106,7 +18003,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -18364,7 +18260,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -18626,8 +18521,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -18886,8 +18779,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -19149,8 +19040,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "06060e0c0d8f4f07",
@@ -19409,8 +19298,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -19671,8 +19558,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "c7d5d717d7474726",
@@ -19931,8 +19816,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -20190,8 +20073,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -20449,7 +20330,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -20713,8 +20593,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Pixelate a license plate",
@@ -20979,8 +20857,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "49d33afae2a2e53c",
@@ -21242,8 +21118,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0f49b36b8e8e8a8c",
@@ -21502,7 +21376,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -21764,8 +21637,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "2f266c4d6d29233a",
@@ -22027,8 +21898,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "6305434d91434212",
@@ -22330,8 +22199,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -22596,8 +22463,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "9211334d2989a9e4",
@@ -22952,8 +22817,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "d1f1c1d1e1e1d1e1",
@@ -23215,8 +23078,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "c6cecb570ea2e28f",
@@ -23489,8 +23350,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "6bfbc7ccc994bae8",
@@ -23764,8 +23623,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "4676cedc45464640",
@@ -24027,8 +23884,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "8aa81f18989a5159",
@@ -24340,8 +24195,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "12913559451bd367",
@@ -24630,7 +24483,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -24894,8 +24746,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "8c0b662d7966220f",
@@ -25157,8 +25007,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "4d29ab8e9b292a2b",
@@ -25440,8 +25288,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "61010210888b8401",
@@ -25700,7 +25546,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Pixelate several faces",
@@ -25967,8 +25812,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "ea531a999b87b19f",
@@ -26257,7 +26100,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -26518,8 +26360,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -26780,8 +26620,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -27042,8 +26880,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -27304,8 +27140,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -27569,8 +27403,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "f5f9636b736766f4",
@@ -27832,8 +27664,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "577363455153344d",
@@ -28095,8 +27925,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0e8d0dcdcf0e0e37",
@@ -28358,8 +28186,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "3e1b7dcccd1f191d",
@@ -28621,8 +28447,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "781a2b0b332b4d33",
@@ -28884,8 +28708,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "1c9d0c0a18198d41",
@@ -29147,8 +28969,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "5f9e96939d997159",
@@ -29410,8 +29230,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "8c1e160e8f8eced4",
@@ -29673,8 +29491,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "994c2c167ad5ce52",
@@ -29936,8 +29752,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "2b35ada5954a090a",
@@ -30199,8 +30013,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "70e860a765e4d64d",
@@ -30462,8 +30274,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "a0f1ffe301cb9600",
@@ -30725,8 +30535,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0b1b16491179645b",
@@ -30988,8 +30796,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "367a1319133b3033",
@@ -31248,8 +31054,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -31513,8 +31317,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "553a0906413b500f",
@@ -31776,8 +31578,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "07656c2d2e2e450d",
@@ -32102,8 +31902,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 5:7",
@@ -32368,8 +32166,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "b0b01931b381878d",
@@ -32631,8 +32427,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -32894,7 +32688,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -33155,8 +32948,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "08840739b4fe6102",
@@ -33415,10 +33206,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": {
-      "x": 32,
-      "y": 28
-    },
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -33679,8 +33466,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "79b9f97e8c1ab875",
@@ -33942,8 +33727,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "8785f2ea82960347",
@@ -34205,8 +33988,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0f0f2b39b16b1323",
@@ -34468,8 +34249,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "3a3f3f27133bb7fb",
@@ -34731,8 +34510,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "afdd969698d8bfff",
@@ -35006,8 +34783,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "f070322b7b999d07",
@@ -35269,8 +35044,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "38e960f084e0c0c1",
@@ -35532,8 +35305,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 5:7",
@@ -35809,8 +35580,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "4193b33b1a76961c",
@@ -36072,8 +35841,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 5:7; Pixelate license plates",
@@ -36338,8 +36105,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "1f51295eccc6e022",
@@ -36601,8 +36366,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 5:7; Pixelate a license plate",
@@ -36867,8 +36630,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "2102434b01d1c745",
@@ -37130,8 +36891,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "050f05c14b1b4e34",
@@ -37393,8 +37152,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "073560f0e464227d",
@@ -37656,8 +37413,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "33916953d4561b53",
@@ -37930,8 +37685,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "f3712f36e5f57327",
@@ -38193,8 +37946,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "2d27143835932b59",
@@ -38456,8 +38207,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "7fffff7b3bb9f1f9",
@@ -38719,8 +38468,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0d15333462313d27",
@@ -38982,8 +38729,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "e0f0c2c24e9696d3",
@@ -39265,8 +39010,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "7971735389895339",
@@ -39548,8 +39291,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 5:7",
@@ -39814,8 +39555,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "a6b8a6a26ececf6f",
@@ -40077,8 +39816,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0b038439b8971303",
@@ -40340,8 +40077,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0f0430b085250101",
@@ -40603,8 +40338,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "8f8888a8323133e3",
@@ -40866,8 +40599,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "1b1bdede4e4d4f2f",
@@ -41129,8 +40860,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "8e0e505455ccccdc",
@@ -41392,8 +41121,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "680ea743aa6a4c4e",
@@ -41655,8 +41382,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "d2c5cdce0f3da6d0",
@@ -41918,8 +41643,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "bb6a4696ae66b01f",
@@ -42181,8 +41904,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0f1d0b0d94b6161f",
@@ -42444,8 +42165,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "c70f515516052e08",
@@ -42707,8 +42426,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "9f1e1a11073bf767",
@@ -42970,8 +42687,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "171713318d89ab2e",
@@ -43233,8 +42948,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "1989ce27094dcc8e",
@@ -43496,8 +43209,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "5717069696ced6df",
@@ -43759,8 +43470,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "160d557939112c4f",
@@ -44034,8 +43743,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "eede64597999b9cb",
@@ -44297,8 +44004,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "ac07d0ecc6a83327",
@@ -44560,8 +44265,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "10941e0f4f511103",
@@ -44823,8 +44526,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "9f9f8e151656cd8e",
@@ -45086,8 +44787,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "41cdcd49cc8f0e97",
@@ -45349,8 +45048,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "419ad0e97919197d",
@@ -45612,8 +45309,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "1733232347146721",
@@ -45875,8 +45570,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "ff3f87d706274c33",
@@ -46135,7 +45828,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -46396,8 +46088,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "333370e0f0e0c020",
@@ -46656,8 +46346,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -46915,7 +46603,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -47173,8 +46860,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -47435,8 +47120,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "7159797c70787430",
@@ -47695,8 +47378,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -47957,8 +47638,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0db3b034b0b4f0f0",
@@ -48220,8 +47899,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "99819723a9b53a33",
@@ -48483,8 +48160,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "49693918981909d9",
@@ -48746,8 +48421,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "07173b3333270707",
@@ -49006,8 +48679,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -49265,8 +48936,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -49524,7 +49193,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -49782,7 +49450,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -50043,8 +49710,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "c8c3aa9e4e162666",
@@ -50306,8 +49971,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "1a12276f4e4e3efe",
@@ -50569,8 +50232,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "45059ab2b21296cd",
@@ -50829,7 +50490,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -51100,7 +50760,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -51366,7 +51025,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -51755,8 +51413,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "787a3b87b3a69793",
@@ -52018,8 +51674,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "1d31e58d3b763a8d",
@@ -52278,7 +51932,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -52549,8 +52202,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0799180e0c0909c1",
@@ -52812,8 +52463,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "ab99792a010b4462",
@@ -53072,7 +52721,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -53342,7 +52990,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -53612,8 +53259,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "c0ccd455e9a8a8d2",
@@ -53872,8 +53517,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -54131,7 +53774,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -54389,8 +54031,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 5:7",
@@ -54652,7 +54292,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -54910,7 +54549,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -55181,8 +54819,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "6b4c2e2e6707262e",
@@ -55441,7 +55077,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -55708,8 +55343,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -55967,7 +55600,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -56237,8 +55869,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "4b1333b627a2338c",
@@ -56500,8 +56130,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "24ecd1c0c554c607",
@@ -56763,8 +56391,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "3e9c4f55550d949a",
@@ -57026,8 +56652,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "57ce8f15978f8f6f",
@@ -57286,7 +56910,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -57555,8 +57178,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "1f1ff06834850f1d",
@@ -57815,8 +57436,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -58077,8 +57696,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "19b9bd51599499b7",
@@ -58340,8 +57957,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "797c3c36a3aaaa4a",
@@ -58603,8 +58218,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "9a1a580f055d480d",
@@ -58945,7 +58558,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -59215,8 +58827,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "8b9d9dd99b09cd8b",
@@ -59475,8 +59085,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -59734,8 +59342,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -59996,8 +59602,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Brighten",
@@ -60258,8 +59862,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Brighten",
@@ -60520,8 +60122,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -60782,8 +60382,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -61044,8 +60642,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -61306,7 +60902,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -61576,8 +61171,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -61838,8 +61431,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "10509e165c5d1b1e",
@@ -62098,7 +61689,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -62368,8 +61958,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "9c498917d6e63230",
@@ -62631,8 +62219,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0d1751591d92393a",
@@ -62891,7 +62477,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -63161,8 +62746,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "4049151696150002",
@@ -63424,8 +63007,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0e0e5e5455d464e4",
@@ -63687,8 +63268,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "2e4daba285b50d42",
@@ -63950,8 +63529,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "2883e64eb16b64e9",
@@ -64213,8 +63790,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 5:7",
@@ -64479,8 +64054,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "00402517abae0400",
@@ -64742,8 +64315,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "7d7c6ecf59595b39",
@@ -65005,8 +64576,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "1010724955170900",
@@ -65268,8 +64837,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Pixelate 1 face",
@@ -65534,8 +65101,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Pixelate license plates",
@@ -65800,8 +65365,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "292d1d2d25ad352f",
@@ -66063,8 +65626,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "122d6dfd5dcdc462",
@@ -66326,8 +65887,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 5:7",
@@ -66592,8 +66151,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "1b1b2b2b233b333f",
@@ -66855,8 +66412,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "00080e0e0f1f0e24",
@@ -67118,8 +66673,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "1406061716161670",
@@ -67381,8 +66934,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "00b2b25555250306",
@@ -67644,8 +67195,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "16b22fafcf59180c",
@@ -67904,7 +67453,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -68175,8 +67723,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "1613195d4f15e463",
@@ -68438,8 +67984,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "67f5737363ea5de4",
@@ -68701,8 +68245,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "d2d0dce8c8e0ccd4",
@@ -68964,8 +68506,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "2d336bca4b9f49d9",
@@ -69249,8 +68789,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "2767091d0d4d0b43",
@@ -69512,8 +69050,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "10048f86ce86c461",
@@ -69775,8 +69311,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "c3c385c7e5a5a527",
@@ -70035,7 +69569,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -70308,8 +69841,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "65870307c7474f07",
@@ -70571,8 +70102,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "a3908e8eae8e0998",
@@ -70834,8 +70363,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0ed68b066a5b0f83",
@@ -71097,8 +70624,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "31a9a39313ab2921",
@@ -71360,8 +70885,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "e78f175e16c7e6fe",
@@ -71623,8 +71146,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "76561e5e6e6a2b69",
@@ -71883,7 +71404,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -72153,8 +71673,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "07032523c70f170f",
@@ -72416,8 +71934,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "072323a3fbbb3303",
@@ -72679,8 +72195,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "4e66222da44ea59c",
@@ -72942,8 +72456,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "2d25d3d2d39fdd1f",
@@ -73205,8 +72717,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "6707470616734747",
@@ -73468,8 +72978,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "38c667b61264980c",
@@ -73728,8 +73236,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -73990,8 +73496,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -74255,8 +73759,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "40716d6921091121",
@@ -74515,8 +74017,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -74777,8 +74277,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "make it vertical, make the lanterns redder",
@@ -75045,8 +74543,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Pixelate several faces",
@@ -75396,8 +74892,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "06179d9e8baecbd3",
@@ -75659,8 +75153,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "c39e74f66e369f9f",
@@ -75922,8 +75414,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "a0f16f6766630e38",
@@ -76182,7 +75672,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -76446,8 +75935,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "59597973bbbbf9c6",
@@ -76706,8 +76193,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -76971,8 +76456,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "654b190ece65b169",
@@ -77234,8 +76717,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "938fce6c0d1d1d1b",
@@ -77494,7 +76975,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -77758,8 +77238,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "c85a5e7952066d6f",
@@ -78021,8 +77499,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "08c8e8a9a403e282",
@@ -78284,8 +77760,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "d2cf0b27aefcb878",
@@ -78544,7 +78018,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -78817,8 +78290,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "1e950f0b23838312",
@@ -79080,8 +78551,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "1f9fd92b8d2f683f",
@@ -79343,8 +78812,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "1f1a3b332363381c",
@@ -79606,8 +79073,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "dbcd4dd7ab678783",
@@ -79869,8 +79334,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "83c8981a050d9b08",
@@ -80132,8 +79595,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "75fb93178fed6933",
@@ -80395,8 +79856,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "5d1b9b8b9b1b9b9b",
@@ -80658,8 +80117,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Pixelate 2 faces; Pixelate 2 faces and a license plate",
@@ -80950,8 +80407,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -81224,8 +80679,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "03021b2b2a1b1105",
@@ -81487,8 +80940,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "f96d57d753565e4d",
@@ -81750,8 +81201,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0fc70b07074eaecb",
@@ -82013,8 +81462,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "dceaccc888d6a28a",
@@ -82273,8 +81720,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -82538,8 +81983,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "4c784c5f431b6e4f",
@@ -82801,8 +82244,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "26376b6773373329",
@@ -83064,8 +82505,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "3f3b3535352d3139",
@@ -83327,8 +82766,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "46451c751b7f7243",
@@ -83590,8 +83027,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "5e6b4fa60e5a5b4d",
@@ -83850,7 +83285,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": ["homepage"],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 5:7",
@@ -84114,7 +83548,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "make the woman on the right more prominent",
@@ -84378,8 +83811,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "50b1210f0f881a15",
@@ -84641,8 +84072,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "00a0202c0e163042",
@@ -84904,8 +84333,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "8d8dcdcc4f6b8ec6",
@@ -85167,8 +84594,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "84a1a6ae269e1edf",
@@ -85430,8 +84855,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "7252493c588e9203",
@@ -85693,8 +85116,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "e6c63757676c69c1",
@@ -85956,8 +85377,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "071e1fa919391f6b",
@@ -86219,8 +85638,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "73677f7f767dafca",
@@ -86479,7 +85896,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -86740,8 +86156,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "5f42f8f0717beb5f",
@@ -87003,8 +86417,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "371e1c4ece6f1f1f",
@@ -87266,8 +86678,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "1c95725014141d29",
@@ -87529,8 +86939,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Pixelate 1 face",
@@ -87871,7 +87279,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -88135,8 +87542,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "02ee810bcf151363",
@@ -88398,8 +87803,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "534306931332535b",
@@ -88661,8 +88064,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "929797db31bba3d3",
@@ -88924,8 +88325,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "600444c052907575",
@@ -89187,8 +88586,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "991e03172f4f1b1b",
@@ -89450,8 +88847,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Pixelate a license plate",
@@ -89727,8 +89122,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0791eeff37e27e10",
@@ -89990,8 +89383,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "463cb87a13125249",
@@ -90253,8 +89644,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "4969eaaafa525407",
@@ -90516,8 +89905,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0d1d198b4cc50100",
@@ -90794,7 +90181,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -91084,8 +90470,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "92b865bc4d31c8ca",
@@ -91347,8 +90731,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "5454dedce32c5953",
@@ -91610,8 +90992,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "8e8d8e9696d437b5",
@@ -91873,8 +91253,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "8a9e9edd9518da2c",
@@ -92136,8 +91514,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "830313c3c5a3a69b",
@@ -92399,8 +91775,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "4042024f5f4de676",
@@ -92662,8 +92036,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0f0c7e38e54d0c2c",
@@ -92925,8 +92297,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "694fcfe8f1717179",
@@ -93188,8 +92558,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "c4064cb096d0f8f3",
@@ -93451,8 +92819,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "1e98e9e9eccc8e0e",
@@ -93711,8 +93077,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -93973,8 +93337,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Pixelate a license plate",
@@ -94236,8 +93598,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -94495,8 +93855,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -94761,8 +94119,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "b999d1bd4baad30f",
@@ -95026,10 +94382,6 @@
       "reason": "Crop to 5:7",
       "date": "2026-11-15"
     },
-    "spotlightFocus": {
-      "x": 46,
-      "y": 28
-    },
     "colors": {
       "average": {
         "hex": "#505050",
@@ -95236,18 +94588,6 @@
       "peakChroma": 0.01,
       "samples": 10086
     },
-    "spotlightZoneFocus": {
-      "homepage": {
-        "focus": {
-          "x": 46,
-          "y": 28
-        },
-        "placement": {
-          "x": 50,
-          "y": 20
-        }
-      }
-    },
     "notes": "Quality Check (aspect ratio): the Small version is 333 × 500 (2:3), not the 5:7 crop for a portrait photo.",
     "noGps": false,
     "altText": null
@@ -95303,8 +94643,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "5c5c4c323a167a8c",
@@ -95566,8 +94904,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "46e65f4b4d05a398",
@@ -95829,8 +95165,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "190c65b7f3f7f674",
@@ -96092,8 +95426,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "5f310d150f0d0d03",
@@ -96355,8 +95687,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0705030110010102",
@@ -96618,8 +95948,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "a161a1a1a3a4a062",
@@ -96878,7 +96206,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -97087,15 +96414,6 @@
       "peakChroma": 30.02,
       "samples": 9828
     },
-    "spotlightZoneFocus": {
-      "homepage": {
-        "focus": {
-          "x": 44,
-          "y": 51
-        },
-        "placement": null
-      }
-    },
     "noGps": false,
     "altText": null,
     "notes": null
@@ -97151,8 +96469,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "7824434747c5c9b8",
@@ -97414,8 +96730,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "e3c272f2e1630da0",
@@ -97677,8 +96991,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "3b2e1e1b0f1f4d0f",
@@ -97937,7 +97249,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -98198,7 +97509,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -98459,7 +97769,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -98720,8 +98029,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "1c1c543436721616",
@@ -98983,8 +98290,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "d8dc9cb43039151f",
@@ -99243,7 +98548,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -99504,7 +98808,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -99762,7 +99065,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -100026,8 +99328,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "bccccccccc4ccd8d",
@@ -100286,7 +99586,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -100548,8 +99847,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "9eaeb6baaeaca8b2",
@@ -100808,7 +100105,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -101108,8 +100404,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Pixelate several faces",
@@ -101371,7 +100665,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -101629,7 +100922,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -101893,8 +101185,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0f0f0f07062dde15",
@@ -102156,8 +101446,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "fcb6aa6d9b198d7d",
@@ -102416,7 +101704,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -102675,7 +101962,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -102937,8 +102223,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "e8a8a8a8acaa8a14",
@@ -103200,8 +102484,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "9cc8709aba64e480",
@@ -103460,7 +102742,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -103724,8 +103005,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "904111585418401a",
@@ -103987,8 +103266,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "beafad0c5c4ee266",
@@ -104247,7 +103524,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -104508,8 +103784,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "feec322e56784006",
@@ -104771,8 +104045,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "cc6868e968697169",
@@ -105034,8 +104306,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "3333732b2b1d1d19",
@@ -105297,8 +104567,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "7df031e5278fdc4f",
@@ -105560,8 +104828,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Pixelate license plates",
@@ -105826,8 +105092,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "c3bd2fc5444e1527",
@@ -106089,8 +105353,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0004298dcdc9c949",
@@ -106349,7 +105611,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -106608,7 +105869,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -106872,8 +106132,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0b2c2a92c2405959",
@@ -107132,7 +106390,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -107394,8 +106651,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "c085c19183c2c4cc",
@@ -107657,8 +106912,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "c1258580a8c446c6",
@@ -107920,8 +107173,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0405053638232ab0",
@@ -108183,8 +107434,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "e080b6cee5f9dbf7",
@@ -108443,7 +107692,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -108707,8 +107955,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "001f1d5d60001501",
@@ -108970,8 +108216,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "08a991a519193d31",
@@ -109233,8 +108477,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "692d0687c2a7af4c",
@@ -109496,8 +108738,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "1e26968ebeaaea07",
@@ -109759,8 +108999,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "203ca9b820323332",
@@ -110022,8 +109260,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "b23369cc4d4f0d55",
@@ -110285,8 +109521,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "631525868f8cbc7e",
@@ -110548,8 +109782,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "e4aae83233374461",
@@ -110811,8 +110043,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "3828851535666416",
@@ -111074,8 +110304,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "6bdaa8a8b92a7aba",
@@ -111337,8 +110565,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "9eea5a129a92c515",
@@ -111600,8 +110826,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "fff3eff3f3756fb6",
@@ -111863,8 +111087,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "573332714d694653",
@@ -112126,8 +111348,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "890c65c606377106",
@@ -112389,8 +111609,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "1f0587a383436b60",
@@ -112652,8 +111870,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "8fcfc9c1454f8703",
@@ -112915,8 +112131,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "7052eae9e9e9e9ab",
@@ -113178,8 +112392,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "7f7373634cf13842",
@@ -113441,8 +112653,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "6a7c2a89c94a2409",
@@ -113704,8 +112914,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "6e70b3ab687167af",
@@ -113967,8 +113175,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "085e5b2c3881b99b",
@@ -114230,8 +113436,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "64583856150c8c86",
@@ -114493,8 +113697,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "c349c8d81a61e747",
@@ -114756,8 +113958,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "91593d0e24954e6a",
@@ -115019,8 +114219,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "445671d999a9469d",
@@ -115282,8 +114480,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "b3aabb0e6e6e6e26",
@@ -115557,8 +114753,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0f610f4929aae097",
@@ -115820,8 +115014,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Pixelate 1 face",
@@ -116105,8 +115297,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "1f462f571b175b6f",
@@ -116368,8 +115558,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "aaaa2a6929aa2b02",
@@ -116631,8 +115819,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "ce5555d4d5965488",
@@ -116894,8 +116080,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "70d569f028a8e1f1",
@@ -117157,8 +116341,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "575d4d5885b5461b",
@@ -117417,7 +116599,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -117675,7 +116856,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -117933,7 +117113,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -118197,8 +117376,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "974fcb074fafa7b2",
@@ -118457,7 +117634,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -118721,8 +117897,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "235555334d792b49",
@@ -118981,7 +118155,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -119240,7 +118413,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -119498,7 +118670,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -119762,8 +118933,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "aef1333b292f2b26",
@@ -120022,7 +119191,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -120232,15 +119400,6 @@
       "samples": 9768
     },
     "notes": "Shows fusuma sliding doors; 'fusuma' isn't a tag, since only 1 photo has them.",
-    "spotlightZoneFocus": {
-      "homepage": {
-        "focus": {
-          "x": 50,
-          "y": 14
-        },
-        "placement": null
-      }
-    },
     "noGps": false,
     "altText": null
   },
@@ -120295,8 +119454,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "94a2088bababc3cb",
@@ -120558,8 +119715,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "fa72afaeaab6aeae",
@@ -120818,7 +119973,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -121079,7 +120233,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -121343,8 +120496,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "b6b4143616366ceb",
@@ -121635,8 +120786,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "7979b97979b9af63",
@@ -121898,8 +121047,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "120d023918585858",
@@ -122158,7 +121305,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -122419,7 +121565,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -122681,8 +121826,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "464a49d58d0d0d4f",
@@ -122944,8 +122087,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "99bbb83e3c2c0a14",
@@ -123207,8 +122348,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "9498d0382c149989",
@@ -123467,7 +122606,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -123726,8 +122864,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -123988,7 +123124,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -124249,7 +123384,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -124507,7 +123641,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "customCreateDate": "2016:12:23 22:07:39",
@@ -124766,7 +123899,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -125024,7 +124156,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -125286,7 +124417,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -125545,7 +124675,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -125806,7 +124935,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -126064,7 +125192,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -126326,7 +125453,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -126587,7 +125713,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -126848,7 +125973,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -127110,7 +126234,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -127372,7 +126495,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -127630,7 +126752,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9; Pixelate 1 face",
@@ -127892,8 +127013,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -128157,8 +127276,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "f5fffffbf17deecf",
@@ -128417,7 +127534,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -128675,7 +127791,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -128937,7 +128052,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -129199,7 +128313,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -129457,7 +128570,6 @@
     "customState": null,
     "customCountry": null,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -129725,7 +128837,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -129992,7 +129103,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -130251,7 +129361,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -130510,7 +129619,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -130768,8 +129876,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Pixelate license plates",
@@ -131033,7 +130139,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -131300,10 +130405,6 @@
       "reason": "Crop to 16:9",
       "date": "2026-11-15"
     },
-    "spotlightFocus": {
-      "x": 40,
-      "y": 47
-    },
     "colors": {
       "average": {
         "hex": "#686868",
@@ -131562,7 +130663,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -131827,8 +130927,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "8c8505111554020f",
@@ -132090,8 +131188,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "3f3f0f0f4b2b24d5",
@@ -132353,8 +131449,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "49242c2c2e46570d",
@@ -132616,8 +131710,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "2e6b4f4f4a8ad40d",
@@ -132879,8 +131971,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "4f2f2d2f1f1f1737",
@@ -133142,8 +132232,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0717175151551717",
@@ -133405,8 +132493,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "6d327acad70f213c",
@@ -133668,8 +132754,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "2921698919696969",
@@ -133931,8 +133015,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "4e0707171716150b",
@@ -134194,8 +133276,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "f6bfbd212926a525",
@@ -134454,7 +133534,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -134718,8 +133797,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "29a4236343ddcf8f",
@@ -134981,8 +134058,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0f0f0f0f0faf2b0f",
@@ -135244,8 +134319,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "f19991b1a9abab33",
@@ -135507,8 +134580,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "92f2464e4f0b52d6",
@@ -135770,8 +134841,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "4e3332e7b3b43b35",
@@ -136033,8 +135102,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "071b36371b0a6777",
@@ -136296,8 +135363,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "ff0fc5840c4c5c4c",
@@ -136559,8 +135624,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "41216323350d131f",
@@ -136822,8 +135885,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "4c0f4643d59b06c7",
@@ -137085,8 +136146,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "7e34516870587c3c",
@@ -137348,8 +136407,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "0cb92a3bb5b67a9b",
@@ -137608,7 +136665,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -137869,7 +136925,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -138130,7 +137185,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -138395,8 +137449,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "cf8dcdae8ece0349",
@@ -138658,8 +137710,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "65dc533333033c6c",
@@ -138918,7 +137968,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -139179,7 +138228,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -139443,7 +138491,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -139704,7 +138751,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "customGpsPosition": null,
     "reEdit": null,
@@ -139963,7 +139009,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -140225,7 +139270,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -140489,8 +139533,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -140755,8 +139797,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "e1e3c1c8c8e0d266",
@@ -141015,7 +140055,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -141282,8 +140321,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "16058543cb0b4b29",
@@ -141542,7 +140579,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -141806,7 +140842,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -142068,7 +141103,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -142332,7 +141366,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -142594,7 +141627,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -142856,7 +141888,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -143114,7 +142145,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -143376,7 +142406,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -143641,8 +142670,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "9ee3301c8f63100c",
@@ -143901,7 +142928,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -144159,7 +143185,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -144417,7 +143442,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Pixelate 1 face",
@@ -144679,7 +143703,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9; Pixelate 1 face",
@@ -144943,7 +143966,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -145207,7 +144229,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -145469,7 +144490,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -145731,7 +144751,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -145995,7 +145014,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -146259,7 +145277,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -146521,7 +145538,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -146797,7 +145813,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -147059,7 +146074,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "mask; Crop to 16:9",
@@ -147321,7 +146335,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -147579,7 +146592,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -147841,7 +146853,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -148102,7 +147113,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -148364,7 +147374,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -148623,7 +147632,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -148887,7 +147895,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -149149,7 +148156,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -149413,7 +148419,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -149675,7 +148680,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -149939,7 +148943,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -150203,7 +149206,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -150465,7 +149467,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -150729,7 +149730,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -150990,7 +149990,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -151251,7 +150250,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -151510,7 +150508,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -151771,7 +150768,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -151981,15 +150977,6 @@
       "samples": 9216
     },
     "notes": null,
-    "spotlightZoneFocus": {
-      "timeline-header": {
-        "focus": {
-          "x": 28,
-          "y": 72
-        },
-        "placement": null
-      }
-    },
     "noGps": false,
     "altText": null
   },
@@ -152041,7 +151028,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -152302,7 +151288,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -152563,7 +151548,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -152821,7 +151805,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -153080,7 +152063,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -153338,7 +152320,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -153596,7 +152577,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -153854,7 +152834,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -154116,7 +153095,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -154384,7 +153362,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -154643,7 +153620,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -154905,7 +153881,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -155167,7 +154142,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -155425,7 +154399,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -155687,8 +154660,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null
   },
@@ -155740,7 +154711,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -156002,7 +154972,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -156269,8 +155238,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -156528,8 +155495,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -156787,7 +155752,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -157045,8 +156009,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -157305,7 +156267,6 @@
     "isSocialMediaEligible": false,
     "websiteSpotlight": null,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "exifOriginals": {
@@ -157574,7 +156535,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -157836,7 +156796,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -158100,8 +157059,6 @@
     },
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -158359,7 +157316,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -158618,7 +157574,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -158876,7 +157831,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -159135,7 +158089,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 5:7",
@@ -159399,7 +158352,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -159657,7 +158609,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -159919,8 +158870,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -160178,8 +159127,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -160437,7 +159384,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -160695,8 +159641,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -160957,7 +159901,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -161216,7 +160159,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -161474,7 +160416,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -161684,15 +160625,6 @@
       "samples": 10115
     },
     "notes": "Shows the castle keep (tenshu), andon lanterns and the Suitoro festival; 'tenshu', 'andon', 'matsuri' and 'suitorou' aren't tags, since each is on only 1–2 photos.\n\nShows the castle keep and andon lanterns, now tagged 'tenshu' and 'andon'; 'matsuri' and 'suitorou' still aren't tags.",
-    "spotlightZoneFocus": {
-      "homepage": {
-        "focus": {
-          "x": 31,
-          "y": 27
-        },
-        "placement": null
-      }
-    },
     "noGps": false,
     "altText": null
   },
@@ -161749,8 +160681,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "b72fb39392d674c3",
@@ -162009,8 +160939,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -162269,7 +161197,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -162527,7 +161454,6 @@
     "customState": null,
     "customCountry": null,
     "spotlightZones": ["homepage"],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -162794,7 +161720,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -163056,7 +161981,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -163314,7 +162238,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -163523,19 +162446,7 @@
       "peakChroma": 5.98,
       "samples": 9975
     },
-    "notes": "Shows letterpress type; 'letterpress' isn't a tag, since only 1 photo has it.",
-    "spotlightZoneFocus": {
-      "timeline-header": {
-        "focus": {
-          "x": 69,
-          "y": 26
-        },
-        "placement": {
-          "x": 80,
-          "y": 50
-        }
-      }
-    }
+    "notes": "Shows letterpress type; 'letterpress' isn't a tag, since only 1 photo has it."
   },
   {
     "title": "Nantucket Dock",
@@ -163585,7 +162496,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -163843,7 +162753,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -164105,7 +163014,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -164367,7 +163275,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -164646,8 +163553,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -164906,7 +163811,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -165168,8 +164072,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -165427,8 +164329,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -165686,7 +164586,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -165948,7 +164847,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -166215,8 +165113,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "7f1f310f62023314",
@@ -166478,8 +165374,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "05030f2db933a911",
@@ -166738,7 +165632,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -167000,7 +165893,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -167259,7 +166151,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -167520,7 +166411,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -167782,8 +166672,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Pixelate license plates",
@@ -168045,7 +166933,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -168309,7 +167196,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -168579,7 +167465,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -168840,7 +167725,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -169110,7 +167994,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -169372,7 +168255,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -169636,7 +168518,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -169900,7 +168781,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -170167,8 +169047,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "aa00859796f0221a",
@@ -170427,7 +169305,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -170691,7 +169568,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -170955,7 +169831,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -171222,8 +170097,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "8c081d05860d4a9a",
@@ -171482,7 +170355,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -171749,8 +170621,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "3537373717373717",
@@ -172012,8 +170882,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "73323f3e7e8e2c5c",
@@ -172272,8 +171140,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -172534,7 +171400,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -172792,7 +171657,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -173051,8 +171915,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -173311,7 +172173,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -173579,7 +172440,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -173838,7 +172698,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -174096,10 +172955,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": {
-      "x": 53,
-      "y": 70
-    },
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -174308,18 +173163,6 @@
       "peakChroma": 2.3,
       "samples": 9828
     },
-    "spotlightZoneFocus": {
-      "homepage": {
-        "focus": {
-          "x": 53,
-          "y": 70
-        },
-        "placement": {
-          "x": 50,
-          "y": 80
-        }
-      }
-    },
     "noGps": false,
     "altText": null,
     "notes": null
@@ -174372,7 +173215,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -174633,8 +173475,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -174895,7 +173735,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -175153,7 +173992,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -175415,7 +174253,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "fix centering; Crop to 16:9",
@@ -175677,8 +174514,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -175939,8 +174774,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -176198,7 +175031,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -176460,7 +175292,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -176722,7 +175553,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -176980,7 +175810,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 5:7",
@@ -177242,8 +176071,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -177502,8 +176329,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Pixelate a license plate",
@@ -177767,8 +176592,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Pixelate a license plate",
@@ -178032,7 +176855,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -178294,7 +177116,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -178552,8 +177373,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -178811,7 +177630,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": ["homepage"],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -179073,7 +177891,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -179332,7 +178149,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -179591,7 +178407,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -179853,7 +178668,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -180111,7 +178925,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -180375,7 +179188,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -180637,7 +179449,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -180901,7 +179712,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -181165,7 +179975,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -181423,8 +180232,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -181682,7 +180489,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -181944,7 +180750,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -182206,7 +181011,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "brighten",
@@ -182467,7 +181271,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 5:7",
@@ -182729,7 +181532,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -182991,8 +181793,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -183250,7 +182050,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -183510,7 +182309,6 @@
     "isSocialMediaEligible": false,
     "websiteSpotlight": null,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Pixelate a license plate",
@@ -183782,7 +182580,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -184040,7 +182837,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -184298,8 +183094,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -184560,7 +183354,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -184773,15 +183566,6 @@
       "samples": 9990
     },
     "notes": "Quality Check (aspect ratio): the Small version is 500 × 273 (1.83:1), not the 16:9 crop for a landscape photo.",
-    "spotlightZoneFocus": {
-      "grid-header": {
-        "focus": {
-          "x": 12,
-          "y": 50
-        },
-        "placement": null
-      }
-    },
     "noGps": false,
     "altText": null
   },
@@ -184833,7 +183617,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -185095,8 +183878,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -185360,7 +184141,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -185622,8 +184402,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -185881,8 +184659,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -186143,7 +184919,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -186401,7 +185176,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -186663,7 +185437,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -186875,16 +185648,7 @@
       "peakChroma": 4.13,
       "samples": 9864
     },
-    "notes": "Quality Check (aspect ratio): the Small version is 500 × 263 (1.90:1), not the 16:9 crop for a landscape photo.",
-    "spotlightZoneFocus": {
-      "grid-header": {
-        "focus": {
-          "x": 57,
-          "y": 38
-        },
-        "placement": null
-      }
-    }
+    "notes": "Quality Check (aspect ratio): the Small version is 500 × 263 (1.90:1), not the 16:9 crop for a landscape photo."
   },
   {
     "title": "Treeface",
@@ -186934,7 +185698,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -187192,8 +185955,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -187451,7 +186212,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -187713,7 +186473,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -187975,8 +186734,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -188234,7 +186991,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -188496,7 +187252,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop out the left area; Crop to 16:9",
@@ -188758,7 +187513,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -189027,8 +187781,6 @@
     "manualAperture": false,
     "noGps": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "perceptualHash": "03060303330f1602",
@@ -189289,8 +188041,6 @@
     },
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -189548,7 +188298,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -189810,7 +188559,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -190072,7 +188820,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -190284,16 +189031,7 @@
       "peakChroma": 55.55,
       "samples": 10050
     },
-    "notes": "Quality Check (aspect ratio): the Small version is 500 × 278 (1.80:1), not the 16:9 crop for a landscape photo.",
-    "spotlightZoneFocus": {
-      "grid-header": {
-        "focus": {
-          "x": 76,
-          "y": 36
-        },
-        "placement": null
-      }
-    }
+    "notes": "Quality Check (aspect ratio): the Small version is 500 × 278 (1.80:1), not the 16:9 crop for a landscape photo."
   },
   {
     "title": "Waiting Room",
@@ -190345,10 +189083,6 @@
     "spotlightZones": ["homepage"],
     "socialPosts": [],
     "reEdit": null,
-    "spotlightFocus": {
-      "x": 54,
-      "y": 56
-    },
     "colors": {
       "average": {
         "hex": "#848484",
@@ -190554,15 +189288,6 @@
       "chroma": 0.01,
       "peakChroma": 0.01,
       "samples": 9620
-    },
-    "spotlightZoneFocus": {
-      "homepage": {
-        "focus": {
-          "x": 52,
-          "y": 78
-        },
-        "placement": null
-      }
     }
   },
   {
@@ -190613,7 +189338,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -190871,7 +189595,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -191132,7 +189855,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -191394,7 +190116,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -191652,7 +190373,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -191914,7 +190634,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": {
       "reason": "Crop to 16:9",
@@ -192178,8 +190897,6 @@
     },
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -192439,8 +191156,6 @@
     },
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -192698,7 +191413,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [
       {
         "platform": "instagram",
@@ -192966,7 +191680,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -193225,8 +191938,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -193487,8 +192198,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
-    "spotlightPlacement": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {
@@ -193749,7 +192458,6 @@
     "exifOriginals": {},
     "manualAperture": false,
     "spotlightZones": [],
-    "spotlightFocus": null,
     "socialPosts": [],
     "reEdit": null,
     "colors": {

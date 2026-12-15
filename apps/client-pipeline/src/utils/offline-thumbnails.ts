@@ -1,4 +1,5 @@
 import { squareThumbnailUrl, thumbnailPreviewUrl } from "#queries/versions";
+import { apiUrl } from "#utils/base-path";
 
 /**
  * The address of a Square Thumbnail, Thumbnail Preview, Small or X-Small version in the backend's offline
@@ -6,7 +7,7 @@ import { squareThumbnailUrl, thumbnailPreviewUrl } from "#queries/versions";
  * when the internet can't be reached.
  */
 function offlineThumbnailUrl(url: string): string {
-  return `/api/thumbnails?${new URLSearchParams({ url })}`;
+  return apiUrl(`/api/thumbnails?${new URLSearchParams({ url })}`);
 }
 
 /**

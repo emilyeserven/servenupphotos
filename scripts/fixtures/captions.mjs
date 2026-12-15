@@ -1,4 +1,4 @@
-// Sample answers for the routes in routes_captions.go.
+// Sample answers for the Caption Templates plugin's routes (plugins/captions/be-pipeline/routes.go).
 import { FOLDER, added, pendingSave } from "./shared.mjs";
 
 /** The sample answers for the captions routes, keyed "METHOD /api/path". */

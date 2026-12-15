@@ -79,6 +79,7 @@
     "build-storybook": "storybook build --quiet"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "catalog:",
     "@fontsource-variable/manrope": "catalog:",
     "@fontsource/noto-sans-arabic": "catalog:",
     "@fontsource/noto-sans-jp": "catalog:",
@@ -88,12 +89,14 @@
     "@servenup/bio-client-pipeline": "workspace:*",
     "@servenup/books-client-pipeline": "workspace:*",
     "@servenup/camera-overrides-client-pipeline": "workspace:*",
+    "@servenup/captions-client-pipeline": "workspace:*",
     "@servenup/changelog-client-pipeline": "workspace:*",
     "@servenup/compare-client-pipeline": "workspace:*",
     "@servenup/face-pixelation-client-pipeline": "workspace:*",
     "@servenup/gear-photos-client-pipeline": "workspace:*",
     "@servenup/genres-client-pipeline": "workspace:*",
     "@servenup/graph-client-pipeline": "workspace:*",
+    "@servenup/grid-client-pipeline": "workspace:*",
     "@servenup/hermes-client-pipeline": "workspace:*",
     "@servenup/instagram-client-pipeline": "workspace:*",
     "@servenup/lenses-client-pipeline": "workspace:*",
@@ -135,6 +138,7 @@
     "zustand": "catalog:"
   },
   "devDependencies": {
+    "@servenup/bff-pipeline": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@tanstack/router-plugin": "catalog:",

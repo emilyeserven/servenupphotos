@@ -91,7 +91,6 @@ export function organizeFixtures() {
       ...pendingSave(),
       files: Object.keys(body?.favorites ?? {}).length,
     }),
-    "PUT /api/organize/spotlight/homepage": { ...pendingSave(), files: 2 },
     "POST /api/photos/groups": ({ body }) => groupsAdded(body),
   };
 }

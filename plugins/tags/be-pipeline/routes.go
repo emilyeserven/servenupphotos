@@ -28,17 +28,18 @@ type server struct {
 
 // addRoutes adds every route of the plugin to r: Bulk tagging, Tag pruning,
 // the Tag library, and the tag names, descriptions and favorites the Tags
-// pages save.
+// pages save. The first three are LLM features (HandleLLM), refused while
+// the LLM features are off in Settings.
 func (s *server) addRoutes(r *plugin.Router) {
-	r.HandleFunc("POST /tags/bulk/untagged", s.handleUntagged)
-	r.HandleFunc("POST /tags/bulk/pick", s.handlePick)
-	r.HandleFunc("POST /tags/bulk/preview", s.handlePreviewBulk)
-	r.HandleFunc("POST /tags/bulk", s.handleApplyBulk)
-	r.HandleFunc("POST /tags/prune/preview", s.handlePreviewPrune)
-	r.HandleFunc("POST /tags/prune", s.handleApplyPrune)
-	r.HandleFunc("POST /tags/library/export", s.handleExportLibrary)
-	r.HandleFunc("POST /tags/library/preview", s.handlePreviewLibrary)
-	r.HandleFunc("POST /tags/library", s.handleApplyLibrary)
+	r.HandleLLM("POST /tags/bulk/untagged", s.handleUntagged)
+	r.HandleLLM("POST /tags/bulk/pick", s.handlePick)
+	r.HandleLLM("POST /tags/bulk/preview", s.handlePreviewBulk)
+	r.HandleLLM("POST /tags/bulk", s.handleApplyBulk)
+	r.HandleLLM("POST /tags/prune/preview", s.handlePreviewPrune)
+	r.HandleLLM("POST /tags/prune", s.handleApplyPrune)
+	r.HandleLLM("POST /tags/library/export", s.handleExportLibrary)
+	r.HandleLLM("POST /tags/library/preview", s.handlePreviewLibrary)
+	r.HandleLLM("POST /tags/library", s.handleApplyLibrary)
 	r.HandleFunc("PUT /tags/names", s.handleNormalizeNames)
 	r.HandleFunc("PUT /tags/descriptions", s.handleSetDescriptions)
 	r.HandleFunc("PUT /tags/favorites", s.handleSetFavorites)

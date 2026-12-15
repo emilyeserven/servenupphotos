@@ -4,6 +4,7 @@
     "scripts/checks/*.mjs",
     "scripts/lint/rules/*.mjs",
     "scripts/migrations/*.mjs",
+    "scripts/reference/*.mjs",
     "plugins/*/portfolio/vite.ts",
     "scripts/storybook-api.mjs"
   ],
@@ -43,6 +44,10 @@
         "patterns": ["apps/*/src/**/plugins.gen.ts", "apps/*/src/**/plugins.gen.tsx"]
       },
       {
+        "name": "build-config",
+        "patterns": ["apps/*/vite.config.ts"]
+      },
+      {
         "name": "photo-data",
         "patterns": ["apps/portfolio/src/data/**"]
       },
@@ -64,6 +69,10 @@
       {
         "from": "plugin-lists",
         "allow": ["plugins", "hosts", "shared", "photo-data"]
+      },
+      {
+        "from": "build-config",
+        "allow": ["hosts", "shared", "photo-data"]
       },
       {
         "from": "shared",

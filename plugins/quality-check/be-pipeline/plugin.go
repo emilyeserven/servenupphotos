@@ -12,7 +12,9 @@ const ID = "quality-check"
 
 func init() {
 	plugin.Register(plugin.Plugin{
-		ID:          ID,
+		ID: ID,
+		// A photo it flagged for re-edit.
+		PhotoFields: []string{"reEdit"},
 		Name:        "Quality Check",
 		Description: "Checks photos' crops, license plates, faces and places before they're posted, flagging the ones that fail for re-edit.",
 		Icon:        "shield-check",

@@ -1,0 +1,19 @@
+{
+  "id": 84,
+  "spotlight": {
+    "focus": null,
+    "placement": null,
+    "zones": {
+      "timeline-header": {
+        "focus": {
+          "x": 69,
+          "y": 26
+        },
+        "placement": {
+          "x": 80,
+          "y": 50
+        }
+      }
+    }
+  }
+}

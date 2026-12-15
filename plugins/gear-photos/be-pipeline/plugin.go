@@ -1,4 +1,4 @@
-// Package gearphotos registers the Gear Photos plugin: the Gear Pictures page, where a camera or
+// Package gearphotos registers the Gear Pictures plugin: the Gear Pictures page, where a camera or
 // lens gets its own picture and a few words about it, which the portfolio's and the Gallery's
 // Gear & settings info pane show (plugins/gear-photos/docs/README.md). Each picture is one photo data file,
 // gear-photos/<id>.json, which Commit combines into GEARPHOTOS.json as a kind of this plugin's
@@ -19,7 +19,7 @@ const ID = "gear-photos"
 func init() {
 	plugin.Register(plugin.Plugin{
 		ID:          ID,
-		Name:        "Gear Photos",
+		Name:        "Gear Pictures",
 		Description: "Gives your cameras and lenses their own pictures and a few words, shown in the Gear & settings info pane.",
 		Icon:        "camera",
 		// It was part of the pipeline before plugins, so it stays on until

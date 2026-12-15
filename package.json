@@ -9,6 +9,7 @@
     "photos:local": "node scripts/combine-photo-data.mjs",
     "shot": "node scripts/screenshot.mjs",
     "plugins:gen": "node scripts/plugins-gen.mjs",
+    "docs:gen": "node scripts/docs-gen.mjs",
     "dev:pipeline": "concurrently -n be,bff,client -c blue,magenta,green \"pnpm run dev:be\" \"pnpm --filter @servenup/bff-pipeline dev\" \"pnpm --filter @servenup/client-pipeline dev\"",
     "dev:be": "cd apps/be-pipeline && go run ./cmd/api",
     "build": "pnpm -r build",

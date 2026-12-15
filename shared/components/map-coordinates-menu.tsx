@@ -103,7 +103,7 @@ function CoordinatesPopup({
           {state === "copied" ? "Copied" : "Copy coordinates"}
         </Button>
         {state === "failed" && (
-          <p className="max-w-48 text-xs text-neutral-600 dark:text-neutral-400">
+          <p className="max-w-48 text-xs text-muted-foreground">
             This browser won't copy from here. Select the numbers above and copy them.
           </p>
         )}

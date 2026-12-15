@@ -89,24 +89,6 @@ func handleSetAlbumPhotoOrder(store *settings.Store, gh *github.Client) http.Han
 		})
 }
 
-// spotlightAlbumBody is the body of a spotlight spot save: the album it
-// shows, or none, and its orientation.
-type spotlightAlbumBody struct {
-	Album       *string `json:"album"`
-	Orientation string  `json:"orientation"`
-}
-
-// handleSetSpotlightAlbum makes the body's album the one the path's spotlight
-// spot shows, or leaves the spot without one when it's empty or null, with
-// the body's orientation ("screen", "none", or missing to keep the spot's),
-// as a change waiting for Commit.
-func handleSetSpotlightAlbum(store *settings.Store, gh *github.Client) http.HandlerFunc {
-	return withGitHubBody(store, publishTimeout, "spotlight album", "Couldn't save the spot's album.",
-		func(ctx context.Context, r *http.Request, cfg settings.GitHub, req spotlightAlbumBody) (any, error) {
-			return gh.SetSpotlightAlbum(ctx, cfg, r.PathValue("zone"), *cmp.Or(req.Album, new(string)), req.Orientation)
-		})
-}
-
 // albumHiddenBody is the body of an album visibility save: whether the
 // portfolio hides the album.
 type albumHiddenBody struct {

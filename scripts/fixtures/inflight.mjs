@@ -92,9 +92,11 @@ export function inflightFixtures() {
       placesphotos: { folder: `${FOLDER}/places-photos`, files: [] },
       rawvsedited: { folder: `${FOLDER}/raw-vs-edited`, files: [groupFile(sampleOriginal)] },
       relatedphotos: { folder: `${FOLDER}/related-photos`, files: [] },
+      sitespotlight: { folder: `${FOLDER}/site-spotlight`, files: [] },
       smartalbums: { folder: `${FOLDER}/smart-albums`, files: [] },
       plugins: { folder: `${FOLDER}/plugins`, files: [] },
       gridviews: { folder: `${FOLDER}/grid-views`, files: [] },
+      appearance: { folder: `${FOLDER}/appearance`, files: [] },
       images: imagesByPath([added.photo]),
     },
     "GET /api/photos/published": {

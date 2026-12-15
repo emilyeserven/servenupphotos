@@ -31,8 +31,9 @@ Pick the path before writing the handler. `pnpm check fixtures` fails on a route
 
 ### Handler
 
-- Add the handler to `apps/be-pipeline/internal/httpapi/<area>.go` as a factory that takes its dependencies (`store *settings.Store`, `gh *github.Client`, storage funcs) and returns an `http.HandlerFunc`, so tests can pass fakes. `captions.go` is a short example.
+- Add the handler to `apps/be-pipeline/internal/httpapi/<area>.go` as a factory that takes its dependencies (`store *settings.Store`, `gh *github.Client`, storage funcs) and returns an `http.HandlerFunc`, so tests can pass fakes. `cameras.go` is a short example.
 - Answer with `writeJSON(w, status, body)`; fail with `writeError(w, status, message)`, or with `writePublishError(w, perr)` after `errors.As(err, &perr)` for a `*github.PublishError` (all in `respond.go`).
+- A route that is an LLM feature (it picks photos for a prompt, reads an LLM's answer or saves what one suggested) is wrapped in `requireLLM(d.store, …)`, so it answers 403 while **Settings → LLM features** is off (`docs/llm-features.md`). _Checked_ by `pnpm check llm-switch`.
 - Add one line to that area's `routes_<area>.go`, such as `mux.HandleFunc("POST /data/thing", handleThing(d.store, d.gh))`; `router.go` calls every `register<Area>Routes`. The pattern has no `/api` prefix: the BFF strips it.
 - A new area gets a `routes_<area>.go` with a `register<Area>Routes(mux *http.ServeMux, d routeDeps)` and one call in `routes` in `router.go`.
 - Handler tests in `httpapi/<area>_test.go` build the router with `NewRouter(nil, store)` or `newRouter` and send `httptest` requests, as `pending_test.go` does.

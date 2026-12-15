@@ -45,16 +45,16 @@ interface BulkPlacesResult extends PendingSave {
  * and the ones an LLM found no place for (`noPlaceFound`, their paths).
  */
 export const pickBulkPlacePhotosMutation = mutationOptions({
-  mutationKey: ["data", "bulk-places", "pick"],
+  mutationKey: ["places", "bulk-places", "pick"],
   mutationFn: (body: { skip: string[]; count: number; noPlaceFound: string[] }) =>
-    post<BulkPlacePick>("/api/data/bulk-places/pick", body),
+    post<BulkPlacePick>("/api/places/bulk-places/pick", body),
 });
 
 /** Makes the new places and gives each photo its places, as changes waiting for Commit. */
 export const applyBulkPlacesMutation = mutationOptions({
-  mutationKey: ["data", "bulk-places", "apply"],
+  mutationKey: ["places", "bulk-places", "apply"],
   meta: { saves: true, changes: (result) => locationChanges(result as BulkPlacesResult) },
-  mutationFn: (bulk: BulkPlaces) => post<BulkPlacesResult>("/api/data/bulk-places", bulk),
+  mutationFn: (bulk: BulkPlaces) => post<BulkPlacesResult>("/api/places/bulk-places", bulk),
 });
 
 /** The photos a pasted answer names, found among every photo, and the names that aren't any photo's. */
@@ -69,6 +69,6 @@ interface PhotosByName {
  * photo, so Bulk Places can apply an answer to photos it didn't pick. It only reads.
  */
 export const findPhotosByNameMutation = mutationOptions({
-  mutationKey: ["data", "photos-by-name"],
-  mutationFn: (names: string[]) => post<PhotosByName>("/api/data/photos-by-name", { names }),
+  mutationKey: ["places", "photos-by-name"],
+  mutationFn: (names: string[]) => post<PhotosByName>("/api/places/photos-by-name", { names }),
 });
