@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { FeaturesCard } from "#components/appearance/FeaturesCard";
+import { FeaturesSettings } from "#components/appearance/FeaturesSettings";
 
 const meta = {
-  component: FeaturesCard,
+  component: FeaturesSettings,
   args: { mainViews: undefined, onChange: fn() },
-} satisfies Meta<typeof FeaturesCard>;
+} satisfies Meta<typeof FeaturesSettings>;
 
 export default meta;
 

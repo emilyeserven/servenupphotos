@@ -6,31 +6,33 @@ It's for someone running their own copy of the site: the look is kept in their p
 
 ## Picking a look
 
-The page (`apps/client-pipeline/src/routes/appearance.tsx`, its cards in `src/components/appearance/`) has:
+The page (`apps/client-pipeline/src/routes/appearance.tsx`, its parts in `src/components/appearance/`) is in two columns. The left third starts with a dropdown showing the open section's title, which switches between the page's sections, **Look**, **Homepage** and **Features**, then has that section's description and settings. The right two thirds are that section's preview, which stays in view while the settings scroll (it goes under them on a narrow screen). A new section is one more entry in `SECTIONS` in `AppearancePage.tsx`, with its settings and its preview.
 
-- **Start from:** presets that fill in everything below. **Default** is the portfolio's own look, so picking it undoes a change.
+**Look**'s settings are one accordion section each, and its preview is a mock of a portfolio page drawn with them in light and in dark:
+
+- **Presets:** looks that fill in everything below. **Default** is the portfolio's own look, so picking it undoes a change.
 - **Fonts:** a picker for the **Headers** (titles and headings, `h1` to `h6`) and one for the **Body** (all other text), each with three choices: **Default**, **Built-In** and **Google Font** ([Fonts](#fonts)).
 - **Corners:** Square, Slight, Rounded or Very round.
-- **Light colors** and **Dark colors:** three colors each (**Background**, **Text** and **Accent**), beside a small mock of a portfolio page drawn with them. A warning shows while the text's contrast with the background is under 4.5 to 1, the least WCAG asks of body text ([WCAG 2.2, Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)).
+- **Colors (Light)** and **Colors (Dark):** three colors each (**Background**, **Text** and **Accent**). A warning shows while the text's contrast with the background is under 4.5 to 1, the least WCAG asks of body text ([WCAG 2.2, Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)).
 
 Each change shows in the previews at once and is saved shortly after as a change waiting for Commit. The pipeline itself keeps its own look ([Theme](theme.md)).
 
 ## Main features
 
-The **Features** card on the same page picks which of the portfolio's views are main features (the big tiles in the site menu and on the [homepage](portfolio-homepage.md)) and in what order, and which are secondary features, the small links under them. Each main feature has arrows to move it and **Make secondary**; each secondary one has **Make main**. Only the views of switched-on plugins are listed.
+The **Features** section picks which of the portfolio's views are main features (the big tiles in the site menu and on the [homepage](portfolio-homepage.md)) and in what order, and which are secondary features, the small links under them, beside a sketch of the site menu with them placed. Each main feature has arrows to move it and **Make secondary**; each secondary one has **Make main**. Only the views of switched-on plugins are listed.
 
 - **Until something is picked, each plugin decides:** Map, Timeline, Color and Grid are main, as their plugins say. The first change starts from that list, and **Back to the usual features** hands the choice back.
 - **Once picked, the list is the whole answer.** A view not on it is secondary, including one a plugin added later. With none picked as main, the homepage shows the secondary features as its tiles, as it does when every main view's plugin is off.
 - **A switched-off plugin keeps its place** in the list, and its view comes back there when it's switched on again.
-- **On the portfolio,** the site menu and homepage read the list from the saved look (`apps/portfolio/src/utils/saved-look.ts`) and place every plugin's views by it (`placeViews` in `shared/utils/view-placement.ts`, which the card uses too). A view still shows only once it has something to show, such as Bio once a bio is written.
+- **On the portfolio,** the site menu and homepage read the list from the saved look (`apps/portfolio/src/utils/saved-look.ts`) and place every plugin's views by it (`placeViews` in `shared/utils/view-placement.ts`, which the section uses too). A view still shows only once it has something to show, such as Bio once a bio is written.
 
-The pipeline can't read the plugins' portfolio manifests, so the card's list of views (`SITE_VIEWS` in `shared/utils/site-views.ts`) repeats each view's page, name and usual place. Its test reads the plugins' sources and fails when a view is missing from the list or placed differently, so a new plugin with a view adds one line there.
+The pipeline can't read the plugins' portfolio manifests, so the section's list of views (`SITE_VIEWS` in `shared/utils/site-views.ts`) repeats each view's page, name and usual place. Its test reads the plugins' sources and fails when a view is missing from the list or placed differently, so a new plugin with a view adds one line there.
 
 > **Frontend analogy:** it's a user-ordered nav config laid over the defaults: the saved array of route paths wins when it's there, and each route's own `main` and `order` metadata are only the fallback.
 
 ## The homepage
 
-The **Homepage** card sets the site's name and lays the [homepage](portfolio-homepage.md) out, beside a sketch of the result:
+The **Homepage** section sets the site's name and lays the [homepage](portfolio-homepage.md) out, beside a sketch of the result:
 
 - **Site name:** shown on the homepage, in the link back to it at the top of every page and in the site menu, and as the browser tab's title. Left empty, the portfolio keeps its own. Link previews still take their name from `apps/portfolio/photo-previews.ts`.
 - **Logo:** a picture the homepage shows in the name's place, with the name as its alt text. **Upload a logo** puts it in R2 right away, as it is, so a PNG keeps its see-through background (`POST /api/appearance/logo`), and **Use the name instead** takes it off. It's drawn over photos on frosted glass, so a light logo with no background reads best.
@@ -87,7 +89,7 @@ What a look doesn't reach is what the theme file doesn't either: colors over a p
 
 - `apps/be-pipeline`: `internal/appearance` checks a look (`Valid`), and `internal/httpapi/appearance.go` has the routes: `PUT` and `DELETE /api/appearance/site`, which save or remove it, and `POST /api/appearance/logo`. The look is one of the host's own kinds of photo data (`github.Appearance`). The lists of fonts, corner sizes and homepage choices in `internal/appearance` name the same IDs as the shared ones.
 - `shared/utils`: the look's type, the presets, the fonts and corner sizes and the CSS a look becomes (`appearance.ts`), the changes the page's fields make (`appearance-fonts.ts`, `appearance-homepage.ts`) and the list of views (`site-views.ts`), with their tests.
-- `apps/client-pipeline`: the page (`routes/appearance.tsx`, `AppearancePage`), its look card's parts (`AppearanceEditor`, `FontPicker`, `GoogleFontField`, `ModeColorFields`, `LookPreview`), its Homepage card (`HomepageCard`, `LogoUpload`, `HomepagePreview`) and its Features card (`FeaturesCard`, `FeaturePlacement`), all in `src/components/appearance/`.
+- `apps/client-pipeline`: the page (`routes/appearance.tsx`, `AppearancePage`, `SectionSwitcher`), the Look section (`LookSettings`, `FontPicker`, `GoogleFontField`, `ModeColorFields`, `LookPreview`), the Homepage section (`HomepageSettings`, `LogoUpload`, `HomepagePreview`) and the Features section (`FeaturesSettings`, `FeaturePlacement`, `FeaturesPreview`), all in `src/components/appearance/`.
 - `apps/portfolio`: the build step and its test (`appearance.ts`), and `src/utils/saved-look.ts`, which reads the saved look for what the site needs as it runs (`site-look.ts`, `portfolio-views.ts`).
 
 Adding a font or a corner size is one entry in `FONTS` or `RADII` in `shared/utils/appearance.ts` and the same ID in the Go list. A web font added there, to ship with the site, also needs its files added to the portfolio, as Inter's and Manrope's `@fontsource-variable` imports in `styles.css` are (and to the pipeline's `styles.css`, for the previews); a Google Font needs neither.

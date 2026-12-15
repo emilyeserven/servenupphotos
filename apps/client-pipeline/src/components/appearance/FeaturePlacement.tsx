@@ -72,7 +72,7 @@ export function FeaturePlacement(props: FeaturePlacementProps) {
   const { views, mainViews, onChange } = props;
   const { main, minor } = placeViews(views, mainViews);
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="flex w-full flex-col gap-6">
       <section className="flex flex-col gap-2">
         <SectionTitle>Main features</SectionTitle>
         {main.length === 0 ? (

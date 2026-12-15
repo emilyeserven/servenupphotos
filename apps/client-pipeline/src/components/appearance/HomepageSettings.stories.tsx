@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { HomepageCard } from "#components/appearance/HomepageCard";
+import { HomepageSettings } from "#components/appearance/HomepageSettings";
 import { DEFAULT_APPEARANCE } from "@servenup/shared/utils/appearance";
 
 const meta = {
-  component: HomepageCard,
+  component: HomepageSettings,
   args: { look: DEFAULT_APPEARANCE, onChange: fn() },
-} satisfies Meta<typeof HomepageCard>;
+} satisfies Meta<typeof HomepageSettings>;
 
 export default meta;
 
